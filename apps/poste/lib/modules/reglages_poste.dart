@@ -73,6 +73,16 @@ class _ReglagesPosteState extends State<ReglagesPoste> {
     }
   }
 
+  /// Un champ de secret : masqué, avec son œil (`<clé>:oeil`).
+  Widget _champSecret(String cle, TextEditingController c, String libelle) =>
+      OeilMotDePasse(
+          nomCle: cle,
+          construire: (_, masque, oeil) => TextField(
+              key: Key(cle),
+              controller: c,
+              obscureText: masque,
+              decoration: InputDecoration(labelText: libelle, suffixIcon: oeil)));
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -128,18 +138,8 @@ class _ReglagesPosteState extends State<ReglagesPoste> {
                 decoration: const InputDecoration(
                     labelText: 'Adresse du relais',
                     hintText: 'sighcnt.nassieratoo.com')),
-            TextField(
-                key: const Key('secret'),
-                controller: _secret,
-                obscureText: true,
-                decoration:
-                    const InputDecoration(labelText: 'Secret de la mère')),
-            TextField(
-                key: const Key('cle'),
-                controller: _cle,
-                obscureText: true,
-                decoration:
-                    const InputDecoration(labelText: 'Clé de clinique')),
+            _champSecret('secret', _secret, 'Secret de la mère'),
+            _champSecret('cle', _cle, 'Clé de clinique'),
             TextField(
                 key: const Key('nom'),
                 controller: _nom,
@@ -175,12 +175,7 @@ class _ReglagesPosteState extends State<ReglagesPoste> {
             const SizedBox(height: 4),
             const Text(
                 'Arrête le service de synchronisation, libère la place au relais, conserve toutes les données. Le secret de la mère est demandé.'),
-            TextField(
-                key: const Key('secret'),
-                controller: _secret,
-                obscureText: true,
-                decoration:
-                    const InputDecoration(labelText: 'Secret de la mère')),
+            _champSecret('secret', _secret, 'Secret de la mère'),
             const SizedBox(height: 12),
             OutlinedButton.icon(
                 key: const Key('desactiver'),

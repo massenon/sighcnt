@@ -262,6 +262,10 @@ void main() {
       expect(t.widget<TextField>(find.byKey(const Key('acces:motdepasse'))).obscureText, isTrue);
       await toucher(t, find.byKey(const Key('acces:oeil')));
       expect(t.widget<TextField>(find.byKey(const Key('acces:motdepasse'))).obscureText, isFalse);
+      expect(t.widget<IconButton>(find.byKey(const Key('acces:oeil'))).tooltip, 'Masquer le mot de passe');
+      await toucher(t, find.byKey(const Key('acces:oeil')));
+      expect(t.widget<TextField>(find.byKey(const Key('acces:motdepasse'))).obscureText, isTrue);
+      expect(t.widget<IconButton>(find.byKey(const Key('acces:oeil'))).tooltip, 'Afficher le mot de passe');
       await fin(t);
     });
 

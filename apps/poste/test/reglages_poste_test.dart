@@ -155,4 +155,22 @@ void main() {
         reason: 'le caissier n\'a pas « Ce poste »');
     expect(find.byKey(const Key('domaine-Financier')), findsOneWidget);
   });
+
+  testWidgets(
+      'les secrets de l\'activation de la mère (secret, clé de clinique) sont masqués et ont chacun leur œil',
+      (t) async {
+    await monter(t, controleur());
+    await ouvrirPoste(t);
+    for (final k in ['secret', 'cle']) {
+      bool masque() => t.widget<TextField>(find.byKey(Key(k))).obscureText;
+      expect(masque(), isTrue, reason: k);
+      expect(find.byKey(Key('$k:oeil')), findsOneWidget, reason: k);
+      await t.ensureVisible(find.byKey(Key('$k:oeil')));
+      await t.tap(find.byKey(Key('$k:oeil')));
+      await t.pump();
+      expect(masque(), isFalse, reason: k);
+    }
+    expect(find.byKey(const Key('relais:oeil')), findsNothing);
+    expect(find.byKey(const Key('nom:oeil')), findsNothing);
+  });
 }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:sigh_domaine/sigh_domaine.dart' show CodeMaj, RefusMaj;
 
 import '../donnees/persistance.dart';
+import '../kit/oeil_mot_de_passe.dart';
 
 /// LA CLÉ DE CHIFFREMENT AU PREMIER DÉMARRAGE (lot MAJ, PRD-MISE-A-JOUR, exigence 10) : un poste dont le fichier de clé est ABSENT ne la fabrique pas en silence. Il demande : « premier poste de
 /// la clinique, créer la clé » ou « restaurer la clé d'une clinique existante » (fichier de sauvegarde de clé et phrase de passe). Sans cela un poste neuf ou remplacé créerait une clé NEUVE, et
@@ -92,7 +93,13 @@ class _EtatDemarrageCle extends State<EcranDemarrageCle> {
                     Expanded(child: Text(_fichier ?? 'Aucun fichier choisi', overflow: TextOverflow.ellipsis)),
                   ]),
                   const SizedBox(height: 12),
-                  TextField(key: const Key('cle:phrase'), controller: _phrase, obscureText: true, decoration: const InputDecoration(labelText: 'Phrase de passe de la sauvegarde de clé')),
+                  OeilMotDePasse(
+                      nomCle: 'cle:phrase',
+                      construire: (_, masque, oeil) => TextField(
+                          key: const Key('cle:phrase'),
+                          controller: _phrase,
+                          obscureText: masque,
+                          decoration: InputDecoration(labelText: 'Phrase de passe de la sauvegarde de clé', suffixIcon: oeil))),
                   const SizedBox(height: 12),
                   ElevatedButton(key: const Key('cle:confirmer'), onPressed: _occupe ? null : _restaurer_, child: const Text('Restaurer la clé')),
                   TextButton(onPressed: _occupe ? null : () => setState(() => _restaurer = false), child: const Text('Retour')),
