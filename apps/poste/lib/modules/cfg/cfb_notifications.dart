@@ -45,20 +45,26 @@ class CfbAudio {
   static bool Function() disponible = () => Platform.isWindows || Platform.isMacOS;
 
   /// Lance un processus, en attend la fin pendant [delaiMax] au plus et rend son code retour. Injectable : un test ne joue pas de son.
+  /// Le délai se mesure en TEMPS RÉEL : le minuteur est créé dans la zone racine (jamais dans la zone d'un test d'écran, dont l'horloge est factice et
+  /// qui refuserait un minuteur resté en attente), et il est ANNULÉ dès que le processus se termine.
   static Future<ResultatProcessus> Function(String exe, List<String> args, Duration delaiMax) lanceur = (exe, args, delaiMax) async {
     final p = await Process.start(exe, args);
     unawaited(p.stdout.drain<void>());
     final erreur = StringBuffer();
     final abonnement = p.stderr.transform(const SystemEncoding().decoder).listen(erreur.write);
-    try {
-      final code = await p.exitCode.timeout(delaiMax);
-      await abonnement.cancel();
-      return ResultatProcessus(code: code, erreur: erreur.toString());
-    } on TimeoutException {
+    final fin = Completer<ResultatProcessus>();
+    final minuteur = Zone.root.createTimer(delaiMax, () {
+      if (fin.isCompleted) return;
       p.kill();
-      await abonnement.cancel();
-      return const ResultatProcessus(delaiDepasse: true);
-    }
+      fin.complete(const ResultatProcessus(delaiDepasse: true));
+    });
+    unawaited(p.exitCode.then((code) {
+      minuteur.cancel();
+      if (!fin.isCompleted) fin.complete(ResultatProcessus(code: code, erreur: erreur.toString()));
+    }));
+    final r = await fin.future;
+    await abonnement.cancel();
+    return r;
   };
 
   /// Joue UN son et dit s'il a vraiment été joué. [fort] : le son grave d'une alerte grave, sinon le son court. Windows : un WAV engendré par le poste,
