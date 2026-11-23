@@ -32,7 +32,7 @@ Hiérarchie : une décision datée (S2, S3) l'emporte sur le texte S1. S1 emploi
 - Existent : versements par modalité et opérateur (collection `versementsCaisse`, lots PAIE-V et PAIE-V2), état de caisse journalier ventilé par modalité, rapprochement mobile money, écran « Remboursements & annulations », factures d'avoir, journal d'audit, gestes réservés de la fiche RBAC (`poste_caisse`, `poste_pharmacie`).
 - Le module M8 est ouvert aux rôles caissier, comptable, DAF, gestionnaire de stock, directeur médical, administrateur, Direction.
 - Le mot « reliquat » désigne déjà le RESTE DÛ d'une facture (écran « Reliquats »). Il garde ce sens (ARBITRÉ, EX-01).
-- Le rôle `pharmacien` est ARCHIVÉ : pharmacie et caisse sont le même rôle `caissier`, séparables par la fiche RBAC (section AC).
+- Le rôle `pharmacien` était ARCHIVÉ (section AC) ; la Direction l'a ROUVERT le 23/11/2026 (section BL point 3). Pharmacie et caisse restent séparables par la fiche RBAC.
 - Non mesuré : le contenu fonctionnel exact de l'écran « Remboursements & annulations » (à lire avant de le raccorder), et la présence d'une catégorie (médicament, consommable, acte) sur chaque ligne de facture.
 
 ## 4. Périmètre
@@ -103,8 +103,8 @@ Source : S2 BK 5. Statut : ARBITRÉ (la Direction a validé la liste proposée ;
 **EX-07** À l'ouverture le système compare le fond déclaré au fond reporté de la clôture précédente du même guichet et dit l'écart. L'écart est nommé et motivé par le caissier, il ne bloque jamais l'ouverture. Au-delà d'un seuil de clinique (vide par défaut, « non évalué » dit) la DAF est alertée. Sans clôture précédente : « fond d'origine inconnu » (INV-05).
 Source : S1, S2 BK 6. Statut : ARBITRÉ.
 
-**EX-08** Sans session OUVERTE sur le guichet, l'encaissement est ABSENT et le moteur le refuse (`SESSION_CAISSE_ABSENTE`). Périmètre : la caisse et la vente de la pharmacie. La facturation (créer une pièce) reste permise.
-Source : S1, S2 BK 4. Statut : ARBITRÉ.
+**EX-08** Sans session OUVERTE sur le guichet, l'encaissement est ABSENT et le moteur le refuse (`SESSION_CAISSE_ABSENTE`). Périmètre : la caisse, la vente de la pharmacie ET la facturation (créer une pièce). AMENDEMENT du 23/11/2026 (section BL point 1) : BK 4 laissait la facturation permise ; la Direction a tranché pour le verrouillage de la facturation aussi, comme `sighcbg`.
+Source : S1, S2 BK 4 amendé par S2 BL 1. Statut : ARBITRÉ (le plus récent l'emporte).
 
 **EX-09** À l'ouverture, les remboursements validés mais non encore payés sont proposés au caissier dans la file « Remboursements à effectuer ».
 Source : S1, S2 BK 15. Statut : ARBITRÉ.
@@ -143,7 +143,7 @@ Source : S2 BK 12 (remarque de la Direction). Statut : ARBITRÉ pour le principe
 ### 7.6 Remboursements
 
 **EX-19** Un caissier ne décaisse qu'un remboursement dont le bon de retour ou l'avoir a été PRÉALABLEMENT validé, par un geste réservé `valider_remboursement`.
-Source : S1, S2 BK 13, réponse Q3 du 23/11/2026. Statut : ARBITRÉ. Défaut : gestionnaire de stock, Directrice Administrative et comptable (le rôle « pharmacien » du texte est archivé), réglable par la fiche RBAC.
+Source : S1, S2 BK 13, réponse Q3 du 23/11/2026. Statut : ARBITRÉ. Défaut : gestionnaire de stock, Directrice Administrative et comptable ; le rôle « pharmacien » est ROUVERT par la Direction le 23/11/2026 (BL 3) et s'ajoute aux valideurs. Réglable par la fiche RBAC.
 
 **EX-20** Tout remboursement référence la pièce et le versement d'origine ; le cumul des remboursements d'un versement ne dépasse jamais ce versement (`REMBOURSEMENT_SUPERIEUR_AU_VERSE`, `REMBOURSEMENT_ORIGINE_ABSENTE`) : pas de double remboursement.
 Source : S1 (`id_transaction_origine`), S2 BK 14. Statut : ARBITRÉ.
@@ -188,7 +188,7 @@ Source : S1, S2 BK 21. Statut : ARBITRÉ.
 |---|---|---|
 | Ouvrir, clôturer une session | Caissier | BK 19 |
 | Valider une clôture | DAF, comptable (jamais l'agent de la session) | BK 10, 19 |
-| Valider un remboursement | Gestionnaire de stock, DAF, comptable (réponse Q3) | BK 13 |
+| Valider un remboursement | Gestionnaire de stock, DAF, comptable, pharmacien (rôle rouvert, BL 3) | BK 13, BL 3 |
 | Alimenter la caisse | DAF, comptable | BK 17, 19 |
 | Éditer et valider l'écriture d'écart | Comptable | BK 12 |
 | Régler coupures et seuils | Administrateur, DAF | BK 19 |

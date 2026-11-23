@@ -3,7 +3,7 @@
 Source : `docs/prd/PRD-M8-session-de-caisse-fond-cloture-remboursements.md` (EX-01 à EX-30), section BK de `docs/decisions/DECISIONS-A-VALIDER.md`, évaluation `docs/prd/EVALUATION-catalogue-externe-vs-existant-23-11-2026.md`.
 Estimation : aucune. Aucune base mesurée ne permet d'en donner une honnête ; chaque étape est bornée par sa vérification, non par une durée.
 Branche : à décider (la branche courante est `claude/sighcnt-monorepo-offline-first-i0v3v9`).
-Version courante du schéma de la maquette : 101. Ce plan en fait UNE montée, à 102 (voir « Schéma et données »).
+Version courante du schéma de la maquette : 101. Section BL (reprise de sighcbg) : le rôle pharmacien est rouvert, la facturation est verrouillée sans session, la prescription sans prix d'achat est refusée (retour sur AL 2) : ces trois points sont à mesurer à l'étape 1 avant l'étape 2. Ce plan en fait UNE montée, à 102 (voir « Schéma et données »).
 
 ## Résultat attendu
 
@@ -39,7 +39,7 @@ Chaque étape laisse le dépôt vert. La maquette passe d'abord ; le domaine, le
 
 ### Étape 3 : moteur de session dans la maquette (ouverture, unicité, blocage, rattachement)
 - Fichiers : `parcours.js` (nouvelle API `PR.sessionCaisse` à côté de `PR.encaisser`), `store.js` (garde de collection).
-- Ce qu'on fait : ouvrir une session (fond par billetage, comparaison au fond reporté, écart nommé et motivé, jamais bloquant), unicité par agent et par guichet (réglage du nombre de sessions), blocage de l'encaissement sans session OUVERTE (`SESSION_CAISSE_ABSENTE`, caisse et vente de la pharmacie seulement), rattachement de chaque versement, encaissement et remboursement à l'identifiant de session, pièces d'avant le lot « non rattachées ». L'agent est celui de la session (INV-10). Le moteur refuse aussi : masquer un bouton ne protège rien.
+- Ce qu'on fait : ouvrir une session (fond par billetage, comparaison au fond reporté, écart nommé et motivé, jamais bloquant), unicité par agent et par guichet (réglage du nombre de sessions), blocage de l'encaissement ET de la facturation sans session OUVERTE (`SESSION_CAISSE_ABSENTE`, caisse, vente de la pharmacie et création de pièce ; amendement BL 1 du 23/11/2026), rattachement de chaque versement, encaissement et remboursement à l'identifiant de session, pièces d'avant le lot « non rattachées ». L'agent est celui de la session (INV-10). Le moteur refuse aussi : masquer un bouton ne protège rien.
 - Pièges : `var` déclaré avant `return` ; une écriture se déclare par `K.commande` ; une sonde se cherche par la référence d'une ligne, jamais par son rang.
 - Vérification : un scénario `--seul=SESSION` qui échoue sur l'arbre d'avant puis passe ; refus nommés lus à l'écran ; 0 erreur JS.
 - Peut être livrée seule : oui.
