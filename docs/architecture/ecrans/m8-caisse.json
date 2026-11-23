@@ -29,6 +29,7 @@
   "Prescriptions à encaisser — 73 à traiter",
   "Pièces de la journée — reçus et reliquats",
   "Ventilation par mode de règlement",
+  "Encaissé du 30/10/2026 par modalité et par opérateur (versements)",
   "Ventilation par nature de prestation",
   "Détail des factures du 30/10/2026"
  ],
@@ -45,6 +46,12 @@
    "Mode de règlement",
    "Opérations",
    "Montant encaissé"
+  ],
+  [
+   "Ventilation",
+   "Modalité ou opérateur",
+   "Versements",
+   "Montant reçu"
   ]
  ],
  "commandes": [
@@ -60,6 +67,6 @@
  "champs": [
   "Journée de caisse"
  ],
- "nbTableaux": 2,
+ "nbTableaux": 3,
  "nbKpis": 4
 }

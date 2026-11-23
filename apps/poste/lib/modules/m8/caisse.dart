@@ -5,6 +5,8 @@ import 'package:sigh_domaine/sigh_domaine.dart';
 import '../../core/jetons_shell.dart';
 import '../../donnees/magasin.dart';
 import '../../donnees/parcours_caisse.dart';
+import '../../donnees/versements_poste.dart';
+import 'saisie_versements.dart';
 import '../../impression/apercu.dart';
 import '../../impression/piece.dart';
 import '../../kit/kit.dart';
@@ -250,6 +252,57 @@ class _EcranCaisseState extends State<EcranCaisse> {
                         droite: true),
                   ], lignes: parMode)),
               const SizedBox(height: 16),
+              // LOT PAIE-V2 (Direction, 23/11/2026, point 11) : l'encaissé du jour par MODALITÉ et par OPÉRATEUR de mobile money, lu sur les VERSEMENTS (une pièce mixte est ventilée par ses
+              // versements). Une pièce d'avant le lot est dite « non ventilée » (modalité non calculable, jamais zéro). Export par le moteur commun des tableaux (geste `exporter_donnees`).
+              Builder(builder: (_) {
+                final v = _ventilation(c);
+                final lignesV = [
+                  for (final x in (v['modalites']! as List).cast<Map>()) {'famille': 'Modalité', 'rubrique': x['libelle'], 'nb': x['nb'], 'montant': x['montant']},
+                  for (final x in (v['operateurs']! as List).cast<Map>()) {'famille': 'Opérateur de mobile money', 'rubrique': x['libelle'], 'nb': x['nb'], 'montant': x['montant']},
+                ];
+                final nv = (v['nonVentile']! as Map).cast<String, Object?>();
+                return Column(crossAxisAlignment: CrossAxisAlignment.stretch, key: const Key('caisse:ventilation-modalites'), children: [
+                  if (lignesV.isEmpty)
+                    CarteSigh(
+                        titre: 'Encaissé du $jourLisible par modalité et par opérateur (versements)',
+                        sansRemplissage: true,
+                        // Sans versement, les colonnes restent DITES (en-têtes) avec le message : le tableau commun n'affiche pas ses en-têtes sur une liste vide.
+                        child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              const Row(children: [
+                                Expanded(child: Text('Ventilation', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: JetonsShell.slate500))),
+                                Expanded(child: Text('Modalité ou opérateur', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: JetonsShell.slate500))),
+                                Expanded(child: Text('Versements', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: JetonsShell.slate500))),
+                                Expanded(child: Text('Montant reçu', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: JetonsShell.slate500))),
+                              ]),
+                              const SizedBox(height: 8),
+                              const Text('Aucun versement enregistré ce jour.', style: TextStyle(fontSize: 14, color: JetonsShell.slate500)),
+                            ])))
+                  else
+                  TableauSigh(
+                    titre: 'Encaissé du $jourLisible par modalité et par opérateur (versements)',
+                    lignes: lignesV.cast<Fiche>(),
+                    taillePage: 15,
+                    nomExport: 'caisse-modalites-$_jour',
+                    messageVide: 'Aucun versement enregistré ce jour.',
+                    colonnes: [
+                      const ColonneTableau(cle: 'famille', libelle: 'Ventilation'),
+                      const ColonneTableau(cle: 'rubrique', libelle: 'Modalité ou opérateur'),
+                      ColonneTableau(cle: 'nb', libelle: 'Versements', droite: true, texte: (x) => '${x['nb']}'),
+                      ColonneTableau(cle: 'montant', libelle: 'Montant reçu', droite: true, texte: (x) => m(x['montant'])),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  NoteSigh(
+                      'Total des versements du jour : ${money(v['total'])} (${nombre(v['nb'])} versement(s)).'
+                      '${n(nv['nb']) > 0 ? ' Non ventilé : ${nombre(nv['nb'])} pièce(s) réglées sans fiche de versement (pièces d’avant le lot) pour ${money(nv['montant'])} : leur modalité n’est pas calculable.' : ''}',
+                      key: const Key('caisse:total-versements'),
+                      icone: LucideIcons.layers,
+                      ton: n(nv['nb']) > 0 ? TonSigh.attention : TonSigh.info),
+                ]);
+              }),
+              const SizedBox(height: 16),
               CarteSigh(
                   titre: 'Ventilation par nature de prestation',
                   sansRemplissage: true,
@@ -395,6 +448,9 @@ class _EcranCaisseState extends State<EcranCaisse> {
 
   /// Le caissier COCHE les prestations que le patient règle ; le total suit la sélection, et non l'inverse : c'est ce renversement qui fait qu'un
   /// paiement partiel libère exactement les examens payés.
+  Map<String, Object?> _ventilation(ContexteEcran c) => ventilationDuJour(
+      c.magasin.collection('versementsCaisse').actives, c.magasin.collection('factures').actives, _jour, modalitesVersementPoste(c.magasin));
+
   void _encaisser(BuildContext ctx, Fiche tache) {
     final c = ContexteEcran.of(ctx);
     final col = c.magasin.collection('factures');
@@ -421,19 +477,7 @@ class _EcranCaisseState extends State<EcranCaisse> {
     ];
     final choisies = {for (final l in lignes) '${l['id']}'};
     final version = ValueNotifier(0);
-    final form = ControleurFormulaire([
-      ChampDef(
-          nom: 'mode',
-          libelle: 'Mode de règlement',
-          type: TypeChamp.select,
-          options: [for (final x in modesPaiement) OptionChamp(x.$1, x.$2)]),
-      const ChampDef(
-          nom: 'reference',
-          libelle: 'Référence de transaction',
-          indicatif: 'N° de transaction, chèque…'),
-    ], {
-      'mode': 'especes'
-    });
+    final saisie = ControleurSaisieVersements();
     afficherModale<void>(ctx,
         titre: 'Encaisser ${tache['reference']}',
         sousTitre: '${fac['numero']}',
@@ -659,7 +703,13 @@ class _EcranCaisseState extends State<EcranCaisse> {
                           ]),
                         ),
                         const SizedBox(height: 12),
-                        FormulaireSigh(controleur: form),
+                        // LOT PAIE-V2 (Direction, 23/11/2026, point 10) : PLUSIEURS versements, dont le total doit être EXACTEMENT celui des prestations cochées.
+                        SaisieVersements(
+                            fiches: modalitesVersementPoste(c.magasin),
+                            jour: iso(c.aujourdhui),
+                            reste: lignes.isEmpty ? n(fac['reliquat']) : total,
+                            cible: lignes.isEmpty ? n(fac['reliquat']) : total,
+                            controleur: saisie),
                       ]);
                 })),
         pied: (fermer) => [
@@ -686,15 +736,20 @@ class _EcranCaisseState extends State<EcranCaisse> {
                           detail: 'Cocher au moins une prestation à régler.');
                       return;
                     }
+                    final saisis = saisie.lire();
+                    if (saisis == null) {
+                      ToastsSigh.afficher(ctx, 'Le formulaire comporte des erreurs.', type: TypeToast.erreur);
+                      return;
+                    }
                     ResultatCaisse res;
                     try {
                       res = encaisserFacture(c.magasin, '${fac['id']}',
                           lignes: lignes.isNotEmpty ? choisies.toList() : null,
-                          montant: lignes.isEmpty ? n(fac['reliquat']) : null,
-                          mode: '${form['mode']}',
+                          totalAttendu: lignes.isEmpty ? n(fac['reliquat']) : null,
+                          versements: saisis,
                           maintenant: c.aujourdhui);
                     } on RefusCaisse catch (e) {
-                      if (e.code == 'VERSEMENT_REFUSE') {
+                      if (e.code == 'VERSEMENT_REFUSE' || e.code.startsWith('VERSEMENT_')) {
                         ToastsSigh.afficher(ctx, 'Encaissement refusé.',
                             type: TypeToast.erreur,
                             detail: e.motif,
@@ -705,10 +760,6 @@ class _EcranCaisseState extends State<EcranCaisse> {
                           ctx, 'Encaissement impossible : ${e.motif}',
                           type: TypeToast.erreur);
                       return;
-                    }
-                    if ('${form['reference']}'.isNotEmpty) {
-                      col.mettreAJour(fac['id'],
-                          {'referenceTransaction': form['reference']});
                     }
                     fermer();
                     annoncerNormalisation(ctx, res.normalisation);
@@ -763,13 +814,7 @@ class _EcranCaisseState extends State<EcranCaisse> {
                               BoutonSigh(
                                   libelle: 'Imprimer le reçu',
                                   icone: LucideIcons.printer,
-                                  onPressed: () => imprimerRecu(
-                                          ctx, col.parId(fac['id'])!,
-                                          versement: {
-                                            'montant': res.montantRegle,
-                                            'modePaiement': form['mode'],
-                                            'reference': form['reference']
-                                          })),
+                                  onPressed: () => imprimerRecu(ctx, col.parId(fac['id'])!, lot: res.versements)),
                             ]);
                   }),
             ]);
@@ -814,6 +859,19 @@ class _EcranCaisseState extends State<EcranCaisse> {
                       somme: (r) => n(r['montant'])),
                 ], lignes: parMode),
                 titre: 'Ventilation par mode de règlement'),
+            BlocTableau(
+                TableauEtat(colonnes: [
+                  ColonneEtat(libelle: 'Ventilation', valeur: (r) => r['famille']),
+                  ColonneEtat(libelle: 'Modalité ou opérateur', valeur: (r) => r['rubrique']),
+                  ColonneEtat(libelle: 'Versements', valeur: (r) => r['nb'], droite: true),
+                  ColonneEtat(libelle: 'Montant', valeur: (r) => m(r['montant']), droite: true),
+                ], lignes: [
+                  for (final x in (_ventilation(c)['modalites']! as List).cast<Map>()) {'famille': 'Modalité', 'rubrique': x['libelle'], 'nb': x['nb'], 'montant': x['montant']},
+                  for (final x in (_ventilation(c)['operateurs']! as List).cast<Map>()) {'famille': 'Opérateur', 'rubrique': x['libelle'], 'nb': x['nb'], 'montant': x['montant']},
+                  if (n((_ventilation(c)['nonVentile']! as Map)['nb']) > 0)
+                    {'famille': 'Non ventilé', 'rubrique': 'pièce(s) sans fiche de versement : modalité non calculable', 'nb': '', 'montant': (_ventilation(c)['nonVentile']! as Map)['montant']},
+                ]),
+                titre: 'Encaissé par modalité et par opérateur (versements du jour)'),
             BlocTableau(
                 TableauEtat(colonnes: [
                   ColonneEtat(

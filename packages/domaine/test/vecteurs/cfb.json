@@ -6941,7 +6941,7 @@
    "kpis": [
     {
      "libelle": "Écrans au périmètre",
-     "valeur": "337",
+     "valeur": "339",
      "indice": null
     },
     {
@@ -6956,7 +6956,7 @@
     },
     {
      "libelle": "Écrans ouverts",
-     "valeur": "335",
+     "valeur": "337",
      "indice": null
     }
    ],
@@ -7220,7 +7220,7 @@
     "boutons": []
    }
   ],
-  "tousEcrans": 337,
+  "tousEcrans": 339,
   "modulesListe": [
    [
     "M2",
@@ -7276,7 +7276,7 @@
     "Facturation & Caisse",
     "receipt",
     "Financier",
-    12
+    14
    ],
    [
     "M9",
@@ -7419,7 +7419,7 @@
    "kpis": [
     {
      "libelle": "Écrans au périmètre",
-     "valeur": "337",
+     "valeur": "339",
      "indice": null
     },
     {
@@ -7434,7 +7434,7 @@
     },
     {
      "libelle": "Écrans ouverts",
-     "valeur": "326",
+     "valeur": "328",
      "indice": null
     }
    ],
@@ -7676,7 +7676,7 @@
    "kpis": [
     {
      "libelle": "Écrans au périmètre",
-     "valeur": "337",
+     "valeur": "339",
      "indice": null
     },
     {
@@ -7691,7 +7691,7 @@
     },
     {
      "libelle": "Écrans ouverts",
-     "valeur": "335",
+     "valeur": "337",
      "indice": null
     }
    ],
@@ -7812,7 +7812,7 @@
      "DASH — Tableaux de bord par poste"
     ]
    ],
-   "nbEcrans": 337
+   "nbEcrans": 339
   },
   "declarerCfg": {
    "fiche": {
@@ -7895,7 +7895,7 @@
    "kpis": [
     {
      "libelle": "Écrans au périmètre",
-     "valeur": "337",
+     "valeur": "339",
      "indice": null
     },
     {

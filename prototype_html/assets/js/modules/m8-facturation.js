@@ -263,10 +263,7 @@
          les confondre empêcherait d'expliquer au guichet pourquoi telle ligne
          est intégralement à la charge du patient. */
       { k: 'dont part NON ASSURÉE (aucune couverture)', v: C.money(partNonAssuree(f, lignes), false) },
-      { k: 'TOTAL DÛ', v: C.money(f.reliquat != null ? f.reliquat : f.partPatient, false) },
-      { k: 'Montant réglé', v: C.money(f.montantPaye, false) },
-      { k: 'Reste à payer', v: C.money(f.reliquat, false) },
-      { k: 'Base normalisée MECeF', v: C.money(f.baseMecef != null ? f.baseMecef : f.montantPaye, false) },
+      /* LOT PAIE-V (Direction, 20/11/2026) : la facture normalisée ne porte QUE le montant total (ci-dessous, en chiffres et en lettres). Ni mode, ni versement, ni réglé, ni reste : le reçu de paiement les détaille. */
     ].filter(Boolean)));
     contenu.appendChild(rep);
 
@@ -278,8 +275,7 @@
     contenu.appendChild(el('p.mt-4.text-\\[9px\\].leading-relaxed.text-slate-600', {
       text: o.proforma
         ? 'Facture pro-forma — document non fiscal, établi à titre d’estimation. Elle ne vaut pas facture normalisée et ne peut servir de justificatif comptable.'
-        : 'Facture normalisée conforme au dispositif de facturation électronique en vigueur en République du Bénin. '
-          + 'Mode de règlement : ' + modeLabel(f.modePaiement) + '.',
+        : 'Facture normalisée conforme au dispositif de facturation électronique en vigueur en République du Bénin.',
     }));
 
     if (!o.proforma && f.numeroMecef) {
@@ -955,6 +951,9 @@
           if (!proforma) {
             var posees = PR.ecrireEncaissement(res.record, reglePiece);
             annulations.push(function () { posees.forEach(function (e) { S.collection('ecritures').archive(e.id); }); });
+            /* LOT PAIE-V : le règlement saisi à l'émission laisse AUSSI sa fiche de versement (une seule fiche, sans exigence de référence : l'écran « Encaisser » porte la saisie complète). */
+            var vh = reglePiece > 0 ? global.SIGH.versements.heritage(res.record, reglePiece, selMode.value) : null;
+            if (vh) annulations.push(function () { S.collection('versementsCaisse').archive(vh.id, 'Création annulée'); });
             /* TOUTE VENTE SOLDÉE EST NORMALISÉE ; une pièce à la charge de l'assureur seul (part patient nulle) n'a rien à normaliser. */
             if (res.record.statutPaiement === 'soldee' && patPiece > 0) {
               var norm = PR.mecef.normaliser(res.record.id, {});
@@ -1565,6 +1564,260 @@
   });
 
   /* ==========================================================================
+   * MODALITÉS DE VERSEMENT (lot PAIE-V2, Direction, 23/11/2026) : un ÉCRAN PROPRE, ouvert par le geste réservé `regler_modalites_versement` (`parGeste`)
+   * --------------------------------------------------------------------------
+   * Les types de versement, les modalités et les opérateurs de mobile money sont des PARAMÈTRES DE CLINIQUE (en base, datés, défaut semé « à valider »). Ils vivaient dans une carte de
+   * l'écran « Paiements » que le caissier ouvre tous les jours : il y voyait un réglage qu'il ne peut pas faire. Un écran propre, ouvert par le seul geste, évite la carte morte et suit la
+   * fiche RBAC (jamais une liste de rôles) ; les commandes (ajouter, modifier, archiver, réactiver) restent ABSENTES sans le droit, le moteur refuse aussi, un archivé ne se supprime pas.
+   * ======================================================================== */
+  global.SIGH.screen('m8-modalites-versement', {
+    title: 'Modalités de versement',
+    description: 'Types de versement, modalités (espèces, mobile money, TPE) et opérateurs de mobile money de la caisse : paramètres de clinique datés.',
+    regle: 'Un réglage de <strong>clinique</strong> : chaque changement est une <strong>version datée</strong> (jamais une réécriture), avec son motif ; un code archivé n’est plus proposé à la saisie mais reste lisible sur les pièces passées '
+      + '(rien ne se supprime, RG-14). La dernière modalité proposée ne s’archive pas. Réservé au droit « Régler les modalités de versement de la caisse » ; un poste fileul ne règle pas (réglage posé à la mère).',
+    render: function (root) {
+      var host = el('div.space-y-4');
+      function carteModalitesVersement() {
+        var VS = global.SIGH.versements, jour = C.iso(C.aujourdhui()), peut = VS.peutRegler();
+        var NOMS = { type: 'Types de versement', modalite: 'Modalités', operateur: 'Opérateurs de mobile money' };
+        var corps = el('div.space-y-3', { 'data-modalites-versement': '' });
+        D.FAMILLES_VERSEMENT.forEach(function (fam) {
+          var vus = {}, lignes = [];
+          D.versionsModalitesVersement(fam).forEach(function (r) { if (!vus[r.code]) { vus[r.code] = true; var v = D.modaliteVersementALaDate(fam, r.code, jour); if (v) lignes.push(v); } });
+          var bloc = el('div', { 'data-famille-versement': fam }, [el('p.text-xs.font-bold.uppercase.text-navy-900', { text: NOMS[fam] })]);
+          lignes.forEach(function (v) {
+            var exig = fam === 'modalite' ? ' · compte ' + v.compte + (v.exigeOperateur ? ' · opérateur exigé' : '') + (v.exigeReference ? ' · référence exigée' : '') : '';
+            bloc.appendChild(el('div.flex.items-center.justify-between.gap-2.border-b.border-slate-100.py-1', { 'data-modalite-code': v.code }, [
+              el('span.text-sm', null, [el('span.font-semibold', { text: v.libelle }), ' (' + v.code + ')' + exig,
+                v.actif === false ? U.badge('Archivée depuis le ' + C.dateFR(v.dateEffet || jour), 'neutral') : null,
+                v.source && /valider/i.test(v.source) && !v.dateEffet ? U.badge('À valider', 'warning') : null]),
+              peut ? el('span.flex.gap-1', null, [
+                K.btn('Modifier', { size: 'sm', attrs: { 'data-modifier-modalite': v.code }, onclick: function () { ouvrir(fam, v); } }),
+                v.actif === false ? K.btn('Réactiver', { size: 'sm', attrs: { 'data-reactiver-modalite': v.code }, onclick: function () { ouvrir(fam, Object.assign({}, v, { actif: true })); } })
+                  : K.btn('Archiver', { size: 'sm', attrs: { 'data-archiver-modalite': v.code }, onclick: function () { archiver(fam, v); } }),
+              ]) : null,
+            ]));
+          });
+          if (peut) bloc.appendChild(el('div.mt-1', null, [K.btn('Ajouter', { size: 'sm', icon: 'plus', attrs: { 'data-ajouter-modalite': fam }, onclick: function () { ouvrir(fam, null); } })]));
+          corps.appendChild(bloc);
+        });
+        if (!peut) corps.appendChild(K.note('Les modalités se règlent par un rôle qui détient le droit « Régler les modalités de versement de la caisse » : ' + global.SIGH.nav.rolesAvecGeste(VS.GESTE).map(function (r) { return global.SIGH.nav.ROLES[r] ? global.SIGH.nav.ROLES[r].label : r; }).join(', ') + '.', { tone: 'info', icon: 'lock' }));
+        function archiver(fam, v) {
+          var fm = U.form([
+            { name: 'dateEffet', label: 'Archivée à partir du', type: 'date', required: true, value: jour },
+            { name: 'motif', label: 'Motif', required: true, col: 'full' },
+          ], { dateEffet: jour });
+          var mo = U.modal({ title: 'Archiver « ' + v.libelle + ' »', subtitle: 'Elle reste lisible sur les pièces passées ; elle n’est plus proposée à la saisie.', size: 'md', body: fm, footer: [
+            K.btn('Annuler', { onclick: function () { mo.close(); } }),
+            K.btn('Archiver', { variant: 'primary', icon: 'archive', attrs: { 'data-confirmer-archivage': '' }, onclick: function () {
+              var x = fm.collect(); if (!x) return;
+              var r = VS.archiver({ famille: fam, code: v.code, dateEffet: x.dateEffet, motif: x.motif });
+              if (!r.ok) { U.toast(r.motif, { type: 'error', detail: r.geste, duration: 9000 }); return; }
+              mo.close(); U.toast('« ' + v.libelle + ' » archivée à partir du ' + C.dateFR(r.dateEffet) + '.', { type: 'success' }); global.SIGH.app.go('m8-modalites-versement');
+            } }),
+          ] });
+        }
+        function ouvrir(fam, v) {
+          var champs = [
+            { name: 'code', label: 'Code', required: true, readonly: !!v, help: 'Minuscules, chiffres et tiret bas (par exemple celtiis).' },
+            { name: 'libelle', label: 'Libellé affiché au guichet', required: true },
+          ];
+          if (fam === 'modalite') {
+            champs.push({ name: 'compte', label: 'Compte comptable de l’encaissement', required: true, help: 'Six chiffres : 571000 pour la caisse, 521000 pour la banque et le mobile money.' });
+            champs.push({ name: 'exigeOperateur', label: 'Exige l’opérateur', type: 'checkbox' });
+            champs.push({ name: 'exigeReference', label: 'Exige la référence de la transaction', type: 'checkbox' });
+          }
+          champs.push({ name: 'dateEffet', label: 'Date d’effet', type: 'date', required: true, value: jour });
+          champs.push({ name: 'motif', label: 'Motif', required: true, col: 'full' });
+          var fm = U.form(champs, Object.assign({ dateEffet: jour }, v || {}));
+          var mo = U.modal({ title: (v ? 'Modifier « ' + v.libelle + ' »' : 'Ajouter : ' + NOMS[fam]), size: 'md', body: fm, footer: [
+            K.btn('Annuler', { onclick: function () { mo.close(); } }),
+            K.btn('Enregistrer', { variant: 'primary', icon: 'save', attrs: { 'data-enregistrer-modalite': '' }, onclick: function () {
+              var x = fm.collect(); if (!x) return;
+              var r = VS.definir(Object.assign({ famille: fam, actif: true }, x));
+              if (!r.ok) { U.toast(r.motif, { type: 'error', detail: r.geste, duration: 9000 }); return; }
+              mo.close(); U.toast('Nouvelle version enregistrée, à effet du ' + C.dateFR(r.dateEffet) + '.', { type: 'success' }); global.SIGH.app.go('m8-modalites-versement');
+            } }),
+          ] });
+        }
+        return U.card('Modalités de versement', corps);
+      }
+      host.appendChild(carteModalitesVersement());
+      root.appendChild(host);
+      return null;
+    },
+  });
+
+  /* ==========================================================================
+   * RAPPROCHEMENT MOBILE MONEY PAR LA RÉFÉRENCE (lot PAIE-V2, Direction, 23/11/2026, point 12) : ouvert par le geste réservé `rapprocher_mobile_money` (`parGeste`)
+   * --------------------------------------------------------------------------
+   * Les versements de mobile money par opérateur et par période, filtrés par référence ; le comptable POINTE chacun contre le relevé de l'opérateur qu'il SAISIT À LA MAIN (montant, référence,
+   * date) : aucun appel à un opérateur. Le pointage est versionné et signé (`pointagesMobileMoney`), un écart est NOMMÉ en francs et motivé, rien ne se supprime.
+   * ======================================================================== */
+  global.SIGH.screen('m8-rapprochement-mobile-money', {
+    title: 'Rapprochement mobile money',
+    description: 'Versements de mobile money par opérateur et par période, rapprochés par leur référence du relevé de l’opérateur saisi à la main.',
+    regle: 'Le rapprochement se fait <strong>à la main</strong> : le comptable recopie la ligne du <strong>relevé de l’opérateur</strong> (référence, montant, date) ; la clinique n’appelle aucun opérateur. Chaque pointage est une '
+      + '<strong>version signée</strong> (qui, quand, sous quel rôle), jamais réécrite : « rapproché » quand le relevé égale le versement, « écart » nommé en francs (motif obligatoire) sinon ; un écart se régularise par un pointage suivant. '
+      + 'Rien ne se supprime. Réservé au droit « Rapprocher le mobile money ».',
+    render: function (root) {
+      var RM = global.SIGH.rapprochementMM, VS = global.SIGH.versements, jour = C.iso(C.aujourdhui());
+      var host = el('div.space-y-4'), zone = el('div.space-y-4');
+      var selOp = el('select.select', { 'data-filtre-operateur': '' }, [el('option', { value: '' }, 'Tous les opérateurs')].concat(D.versionsModalitesVersement('operateur').reduce(function (a, r) { if (a.codes.indexOf(r.code) < 0) { a.codes.push(r.code); a.o.push(el('option', { value: r.code }, D.libelleModaliteVersement('operateur', r.code, jour))); } return a; }, { codes: [], o: [] }).o));
+      var du = el('input.input', { type: 'date', 'data-filtre-du': '', value: C.iso(C.addDays(C.aujourdhui(), -30)) }), au = el('input.input', { type: 'date', 'data-filtre-au': '', value: jour });
+      var ref = el('input.input', { type: 'search', placeholder: 'Référence de la transaction', 'data-filtre-reference': '' });
+      var selEtat = el('select.select', { 'data-filtre-etat': '' }, [['', 'Tous les états'], ['a_rapprocher', 'À rapprocher'], ['rapproche', 'Rapprochés'], ['ecart', 'Écarts']].map(function (x) { return el('option', { value: x[0] }, x[1]); }));
+      host.appendChild(el('div.card', null, el('div.card-body.grid.gap-3.sm\\:grid-cols-5', null, [
+        el('div', null, [el('label.label', { text: 'Opérateur' }), selOp]), el('div', null, [el('label.label', { text: 'Du' }), du]), el('div', null, [el('label.label', { text: 'Au' }), au]),
+        el('div', null, [el('label.label', { text: 'Référence' }), ref]), el('div', null, [el('label.label', { text: 'État' }), selEtat]),
+      ])));
+      host.appendChild(zone);
+      [selOp, du, au, ref, selEtat].forEach(function (c) { c.addEventListener('input', afficher); c.addEventListener('change', afficher); });
+      root.appendChild(host);
+      afficher();
+      return null;
+
+      function afficher() {
+        var rows = RM.versements({ operateur: selOp.value, du: du.value, au: au.value, reference: ref.value, etat: selEtat.value });
+        var tot = RM.totaux(rows);
+        C.clear(zone);
+        zone.appendChild(U.kpiGrid([
+          { label: 'Versements mobile money', value: C.num(rows.length), icon: 'smartphone', tone: 'navy' },
+          { label: 'Montant', value: C.money(C.sum(rows.map(function (x) { return x.versement; }), 'montant')), icon: 'banknote', tone: 'info' },
+          { label: 'À rapprocher', value: C.num(rows.filter(function (x) { return x.etat.code === 'a_rapprocher'; }).length), icon: 'clock', tone: 'warning' },
+          { label: 'Écarts', value: C.num(rows.filter(function (x) { return x.etat.code === 'ecart'; }).length), icon: 'triangle-alert', tone: 'danger' },
+        ]));
+        zone.appendChild(el('div', { 'data-totaux-operateurs': '' }, U.card('Par opérateur', K.miniTable([
+          { label: 'Opérateur', key: 'libelle' }, { label: 'Versements', align: 'right', key: 'nb' },
+          { label: 'Montant', align: 'right', render: function (x) { return C.money(x.montant, false); } },
+          { label: 'Rapprochés', align: 'right', key: 'rapproches' }, { label: 'Écarts', align: 'right', key: 'ecarts' }, { label: 'À rapprocher', align: 'right', key: 'aRapprocher' },
+        ], tot, { empty: 'Aucun versement de mobile money sur cette sélection.' }))));
+        zone.appendChild(U.dataTable({
+          title: 'Versements de mobile money', rows: rows.map(function (x) { return Object.assign({ id: x.versement.id }, x.versement, { _etat: x.etat }); }), exportName: 'rapprochement-mobile-money', pageSize: 15,
+          emptyMessage: 'Aucun versement de mobile money sur cette sélection.',
+          columns: [
+            { key: 'date', label: 'Jour', text: function (v) { return C.dateFR(v.date); }, render: function (v) { return C.dateFR(v.date); } },
+            { key: 'operateurLibelle', label: 'Opérateur' },
+            { key: 'referenceTransaction', label: 'Référence', render: function (v) { return el('span.font-mono', { text: v.referenceTransaction || '' }); } },
+            { key: 'factureNumero', label: 'Pièce' },
+            { key: 'montant', label: 'Montant versé', align: 'right', text: function (v) { return C.money(v.montant, false); }, render: function (v) { return C.money(v.montant, false); } },
+            { key: '_etat', label: 'Rapprochement', text: function (v) { return v._etat.libelle; },
+              render: function (v) { return el('span', { 'data-etat-rapprochement': v._etat.code }, U.badge(v._etat.libelle, v._etat.code === 'rapproche' ? 'success' : (v._etat.code === 'ecart' ? 'danger' : 'warning'))); } },
+          ],
+          rowActions: function (v) {
+            /* Rapprocher est une ÉCRITURE réservée : la commande est ABSENTE sans le geste (jamais grisée), le moteur refuse aussi. Un versement rapproché ne se repointe pas. */
+            if (!RM.peut() || v._etat.code === 'rapproche') return [];
+            return [K.btn(v._etat.code === 'ecart' ? 'Régulariser' : 'Rapprocher', { size: 'sm', variant: 'primary', icon: 'check-check', attrs: { 'data-rapprocher': v.referenceTransaction || '' }, onclick: function () { pointer(v); } })];
+          },
+        }));
+        U.icons(zone);
+      }
+
+      function pointer(v) {
+        var fm = U.form([
+          { name: 'releveReference', label: 'Référence au relevé de l’opérateur', required: true, help: 'À recopier du relevé : c’est elle qui rapproche. Versement : ' + (v.referenceTransaction || '') },
+          { name: 'releveMontant', label: 'Montant au relevé (FCFA)', type: 'money', required: true, min: 1, help: 'Montant versé : ' + C.money(v.montant) },
+          { name: 'releveDate', label: 'Date au relevé', type: 'date', required: true, value: C.iso(C.aujourdhui()) },
+          { name: 'motif', label: 'Motif de l’écart (obligatoire s’il y en a un)', type: 'textarea', rows: 2, col: 'full' },
+        ], { releveDate: C.iso(C.aujourdhui()) });
+        var mo = U.modal({ title: 'Rapprocher ' + (v.operateurLibelle || '') + ' ' + (v.referenceTransaction || ''), subtitle: v.factureNumero + ' · ' + C.money(v.montant), size: 'md', body: fm, footer: [
+          K.btn('Annuler', { onclick: function () { mo.close(); } }),
+          K.btn('Signer le pointage', { variant: 'primary', icon: 'signature', attrs: { 'data-signer-pointage': '' }, onclick: function () {
+            var x = fm.collect(); if (!x) return;
+            var r = RM.pointer(Object.assign({ versementId: v.id }, x));
+            if (!r.ok) { U.toast(r.code + ' : ' + r.motif, { type: 'error', detail: r.geste, duration: 9000 }); return; }
+            mo.close();
+            U.toast(r.etat === 'rapproche' ? 'Versement rapproché (version ' + r.version + ').' : 'Écart de ' + (r.ecart > 0 ? '+' : '') + C.money(r.ecart) + ' consigné (version ' + r.version + ').', { type: r.etat === 'rapproche' ? 'success' : 'warning' });
+            afficher();
+          } }),
+        ] });
+      }
+    },
+  });
+
+  /* LOT PAIE-V / PAIE-V2 : la SAISIE de plusieurs versements, partagée par « Paiements » (reste dû de la pièce) et « Caisse » (total EXACT des prestations cochées, `o.cible`). Elle ne décide de
+     rien : le moteur refuse (`PR.encaisser`). Rend { liste, recap, lire, ajouter, majRecap, nombre, premierMontant }. */
+  function fabriqueSaisieVersements(o) {
+    var VS = global.SIGH.versements, jour = C.iso(C.aujourdhui());
+    var resteCalc = o.reste;
+    var types = VS.actives('type', jour), modalites = VS.actives('modalite', jour), operateurs = VS.actives('operateur', jour);
+        var liste = el('div.space-y-2', { 'data-versements': '' });
+        var recap = el('div.rounded.border.border-slate-200.bg-slate-50.p-2.text-sm', { 'data-recap-versements': '' });
+        var rangs = [];
+
+        function optionsDe(rows, vide) {
+          var o = vide ? [el('option', { value: '' }, vide)] : [];
+          rows.forEach(function (r) { o.push(el('option', { value: r.code }, r.libelle)); });
+          return o;
+        }
+        function lire() {
+          return rangs.filter(function (r) { return !r.retire; }).map(function (r) {
+            var v = { type: r.type.value, modalite: r.modalite.value, montant: r.montant.value === '' ? '' : Number(r.montant.value) };
+            var m = VS.aLaDate('modalite', v.modalite, jour);
+            if (m && m.exigeOperateur) v.operateur = r.operateur.value;
+            if (r.reference.value.trim()) v.referenceTransaction = r.reference.value.trim();
+            return v;
+          });
+        }
+        function majRecap() {
+          var saisis = lire(), total = saisis.reduce(function (n, v) { return n + (Number(v.montant) || 0); }, 0);
+          var cible = o.cible ? o.cible() : null;
+          var apres = (cible != null ? cible : resteCalc) - total;
+          recap.innerHTML = '';
+          recap.appendChild(el('p', { 'data-total-saisi': total }, 'Total saisi : ' + C.money(total)));
+          if (cible != null) {
+            recap.appendChild(el('p.font-semibold' + (apres !== 0 ? '.text-danger-600' : ''), { 'data-reste-apres': apres, 'data-ecart-lignes': apres },
+              apres !== 0 ? 'Écart de ' + C.money(Math.abs(apres)) + ' avec les prestations cochées (' + C.money(cible) + ') : les versements doivent être égaux à leur total'
+                : 'Les versements égalent le total des prestations cochées (' + C.money(cible) + ')'));
+            return;
+          }
+          recap.appendChild(el('p.font-semibold' + (apres < 0 ? '.text-danger-600' : ''), { 'data-reste-apres': apres },
+            apres < 0 ? 'Dépasse le dû de ' + C.money(-apres) : 'Reste dû après ces versements : ' + C.money(apres)));
+          if (apres > 0 && total > 0) recap.appendChild(el('p.text-xs.text-slate-500', { text: 'Le reste se règle le jour même. Une prestation n’est exécutée que lorsque sa ligne est entièrement payée.' }));
+        }
+        function ajouter(init) {
+          init = init || {};
+          var r = { retire: false };
+          r.type = el('select.select', { 'data-v-type': '' }, optionsDe(types));
+          r.modalite = el('select.select', { 'data-v-modalite': '' }, optionsDe(modalites));
+          r.operateur = el('select.select', { 'data-v-operateur': '' }, optionsDe(operateurs));
+          r.reference = el('input.input', { type: 'text', 'data-v-reference': '', placeholder: 'Référence de la transaction' });
+          r.montant = el('input.input', { type: 'number', min: 1, step: 1, 'data-v-montant': '', placeholder: 'Montant (FCFA)' });
+          if (init.type) r.type.value = init.type;
+          if (init.modalite) r.modalite.value = init.modalite;
+          if (init.montant != null) r.montant.value = init.montant;
+          var champOp = el('div', null, [el('label.label', { text: 'Opérateur' }), r.operateur]);
+          var champRef = el('div', null, [el('label.label', { 'data-v-ref-label': '', text: 'Référence de la transaction' }), r.reference]);
+          function majChamps() {
+            var m = VS.aLaDate('modalite', r.modalite.value, jour) || {};
+            champOp.style.display = m.exigeOperateur ? '' : 'none';
+            champRef.querySelector('label').textContent = 'Référence de la transaction' + (m.exigeReference ? ' (obligatoire)' : ' (si elle existe)');
+            majRecap();
+          }
+          r.modalite.addEventListener('change', majChamps);
+          [r.type, r.operateur, r.reference, r.montant].forEach(function (c) { c.addEventListener('input', majRecap); c.addEventListener('change', majRecap); });
+          var retirer = el('button.btn.btn-ghost.btn-sm', { type: 'button', 'data-v-retirer': '', title: 'Retirer ce versement' }, 'Retirer');
+          r.ligne = el('div.grid.grid-cols-2.gap-2.rounded.border.border-slate-200.p-2', { 'data-versement-ligne': '' }, [
+            el('div', null, [el('label.label', { text: 'Type' }), r.type]),
+            el('div', null, [el('label.label', { text: 'Modalité' }), r.modalite]),
+            champOp, champRef,
+            el('div', null, [el('label.label', { text: 'Montant (FCFA)' }), r.montant]),
+            el('div.flex.items-end', null, [retirer]),
+          ]);
+          retirer.addEventListener('click', function () {
+            if (rangs.filter(function (x) { return !x.retire; }).length <= 1) return;
+            r.retire = true; r.ligne.remove(); majRecap();
+          });
+          rangs.push(r); liste.appendChild(r.ligne); majChamps();
+        }
+        ajouter({ type: types.some(function (t) { return t.code === 'solde'; }) ? 'solde' : (types[0] && types[0].code), montant: (o.cible ? o.cible() : resteCalc) > 0 ? (o.cible ? o.cible() : resteCalc) : null });
+    function premierMontant(v) { var u = rangs.filter(function (x) { return !x.retire; }); if (u.length === 1) { u[0].montant.value = v > 0 ? v : ''; majRecap(); } }
+    return { liste: liste, recap: recap, lire: lire, ajouter: ajouter, majRecap: majRecap, nombre: function () { return rangs.filter(function (x) { return !x.retire; }).length; }, premierMontant: premierMontant };
+  }
+
+
+
+  /* ==========================================================================
    * PAIEMENTS
    * ======================================================================== */
   global.SIGH.screen('m8-paiements', {
@@ -1608,6 +1861,7 @@
           } }),
         ] });
       }
+
 
       host.appendChild(U.kpiGrid(D.MODES_PAIEMENT.slice(0, 4).map(function (m) {
         var f = factures().filter(function (x) { return x.modePaiement === m.id; });
@@ -1662,53 +1916,48 @@
       return null;
 
       function encaisser(f) {
+        /* LOT PAIE-V (Direction, 20/11/2026) : autant de versements que nécessaire, de modes différents, saisis dans UNE fenêtre. Le reste dû se calcule en direct (jamais saisi) ;
+           le moteur refuse un versement qui dépasse le dû, une modalité mobile money sans référence, une modalité archivée ; il ne règle que la part du PATIENT. */
+        var VS = global.SIGH.versements, jour = C.iso(C.aujourdhui());
         var epf = PR.etatCaissePrix(f);
-        var resteCalc = epf.manques.length ? C.sum((f.lignes || []).filter(function (l) { return !PR.ligneSansPrix(l) && l.statutPaiement !== 'paye'; }), 'partPatient') : f.reliquat;
-        var form = U.form([
-          { name: 'montant', label: 'Montant encaissé (FCFA)', type: 'money', required: true, min: 1, value: resteCalc },
-          { name: 'modePaiement', label: 'Mode de règlement', type: 'select', required: true, options: D.MODES_PAIEMENT.slice(0, 4).map(function (m) { return { value: m.id, label: m.label }; }) },
-          { name: 'reference', label: 'Référence de la transaction', help: 'N° de transaction Mobile Money ou ticket TPE, le cas échéant.' },
-          { name: 'observation', label: 'Observation', type: 'textarea', rows: 2, col: 'full' },
-        ], { montant: f.reliquat, modePaiement: f.modePaiement });
+        var resteCalc = VS.reste(f);
+        var S1 = fabriqueSaisieVersements({ reste: resteCalc });
+        var liste = S1.liste, recap = S1.recap, lire = S1.lire, ajouter = S1.ajouter;
 
         var body = el('div.space-y-3', null, [
           U.descList([['Facture', f.numero], ['Patient', f.patient],
             ['Montant total', C.money(f.montantTTC)], ['Part patient', C.money(f.partPatient)],
-            ['Déjà réglé', C.money(f.montantPaye)], ['Reste à payer', C.money(f.reliquat)]], 'grid-cols-2'),
-          form,
+            ['Déjà réglé', C.money(f.montantPaye)], ['Reste à payer', C.money(resteCalc)]], 'grid-cols-2'),
+          f.assureur ? K.note('Seule la part du patient se règle en caisse : la part de l’assureur (' + C.money(f.partAssurance) + ') suit le circuit des règlements d’assureurs.', { tone: 'info', icon: 'shield-check' }) : null,
+          liste,
+          el('div', null, [K.btn('Ajouter un versement', { size: 'sm', icon: 'plus', attrs: { 'data-ajouter-versement': '' }, onclick: function () { ajouter({ type: 'solde' }); } })]),
+          recap,
+          el('div', null, [el('label.label', { text: 'Observation' }), el('textarea.textarea', { rows: 2, 'data-v-observation': '' })]),
         ].filter(Boolean));
+        var observation = body.querySelector('[data-v-observation]');
 
         var m = U.modal({
-          title: 'Encaissement', subtitle: f.numero + ' — ' + f.patient, size: 'md', body: body,
+          title: 'Encaissement', subtitle: f.numero + ' — ' + f.patient, size: 'lg', body: body,
           footer: [
             K.btn('Annuler', { onclick: function () { m.close(); } }),
-            K.btn('Valider l’encaissement', {
-              variant: 'primary', icon: 'check',
+            K.commande('Valider les versements', {
+              variant: 'primary', icon: 'check', attrs: { 'data-valider-versements': '' },
               onclick: function () {
-                var v = form.collect();
-                if (!v) { U.toast('Le formulaire comporte des erreurs.', { type: 'error' }); return; }
-                if (v.montant > resteCalc) { U.toast('Le montant dépasse le reste dû (' + C.money(resteCalc) + ').', { type: 'error' }); return; }
-                /* L'encaissement passe par le MOTEUR (E2260) : lignes réglées, analyses et imagerie libérées, tâches d'aval ouvertes, base MECeF et
-                   ÉCRITURE comptable. Il écrivait la facture seule : ni journal, ni déblocage, ni créance de l'assureur. Un versement refusé
-                   (au-delà du dû) l'est en le disant. Un encaissement ne s'annule pas : la correction passe par un remboursement ou un avoir. */
-                var r = PR.encaisser(f.id, { montant: v.montant, mode: v.modePaiement });
-                if (r.refus) { U.toast(r.refus, { type: 'error', duration: 9000 }); return; }
-                if (!(r.montantRegle > 0)) { U.toast('Ce versement ne couvre entièrement aucune ligne de la pièce : régler une ou plusieurs prestations en entier.', { type: 'error' }); return; }
-                /* La référence et l'observation du versement s'ÉCRIVENT sur la facture (même champ que m8-caisse) : sans cela elles
-                   ne vivaient que sur le reçu imprimé une fois, et la réimpression affichait « — ». */
-                var patchReglement = {};
-                if (v.reference) patchReglement.referenceTransaction = v.reference;
-                if (v.observation) patchReglement.observationReglement = v.observation;
-                if (Object.keys(patchReglement).length) S.collection('factures').update(f.id, patchReglement);
+                var saisis = lire();
+                /* L'encaissement passe par le MOTEUR : lignes réglées, analyses et imagerie libérées, tâches d'aval ouvertes, base MECeF et ÉCRITURE comptable par versement. Un
+                   refus nommé (au-delà du dû, référence absente, modalité archivée, part d'un assureur) n'écrit rien. Un encaissement ne s'annule pas : la correction passe par un avoir. */
+                var r = PR.encaisser(f.id, { versements: saisis });
+                if (r.refus) { U.toast(r.refus, { type: 'error', duration: 9000, detail: r.refusNomme && r.refusNomme.code }); return; }
+                if (observation.value.trim()) S.collection('factures').update(f.id, { observationReglement: observation.value.trim() });
                 m.close();
                 if (table) table.refresh();
                 annonceNormalisation(r.normalisation);
-                U.toast('Encaissement de ' + C.money(r.montantRegle) + ' enregistré.', {
+                U.toast('Encaissement de ' + C.money(r.montantRegle) + ' enregistré (' + r.versements.length + ' versement' + (r.versements.length > 1 ? 's' : '') + ').', {
                   type: 'success',
                   detail: (r.restantDu > 0 ? 'Reliquat de ' + C.money(r.restantDu) + '.' : 'Facture soldée.')
-                    + (r.ecritures.length ? ' Écriture comptable posée en brouillon.' : ''),
+                    + (r.ecritures.length ? ' Une écriture comptable par versement, en brouillon.' : ''),
                 });
-                recu(r.facture, v);
+                recu(r.facture, { versements: r.versements });
               },
             }),
           ],
@@ -1721,6 +1970,11 @@
        * examen précis a été payé, et lequel attend encore son règlement.
        */
       function recu(f, v) {
+        /* LOT PAIE-V : le reçu DÉTAILLE les versements de la pièce (type, modalité, opérateur, référence, montant) ; « encaissé ce jour » est la somme du lot qui vient d'être saisi. */
+        var versementsPiece = global.SIGH.versements.deLaPiece(f.id);
+        var lotVerse = v && v.versements ? v.versements : null;
+        var encaisseJour = lotVerse ? C.sum(lotVerse, 'montant') : (v && v.montant != null ? v.montant : (f.dernierReglement ? f.dernierReglement.montant : f.montantPaye));
+        var referencesPiece = versementsPiece.filter(function (x) { return x.referenceTransaction; }).map(function (x) { return x.referenceTransaction; });
         var lignes = f.lignes || [];
         var payees = lignes.filter(function (l) { return l.statutPaiement === 'paye'; });
         var dues = lignes.filter(function (l) { return l.statutPaiement !== 'paye'; });
@@ -1751,11 +2005,22 @@
           /* L'identité imprimée est celle de la date du versement. */
           date: (f.dernierReglement && f.dernierReglement.date) || C.iso(AUJ),
           cartouche: [['Facture', f.numero], ['Patient', f.patient], ['Dossier', f.patientCode],
-            ['Date', C.dateFR(AUJ)], ['Mode de règlement', modeLabel(v ? v.modePaiement : f.modePaiement)],
+            ['Date', C.dateFR(AUJ)], ['Mode de règlement', modeLabel(v && v.modePaiement ? v.modePaiement : f.modePaiement)],
             ['Encaissé par', (f.dernierReglement && f.dernierReglement.encaissePar) || S.currentUser()],
-            ['Référence transaction', (v && v.reference) || f.referenceTransaction || '—'],
+            ['Référence transaction', (v && v.reference) || referencesPiece.join(', ') || f.referenceTransaction || '—'],
             ['RCCM', C.identiteALaDate((f.dernierReglement && f.dernierReglement.date) || C.iso(AUJ)).rccm]],
           contenu: el('div.space-y-3', null, [
+            versementsPiece.length ? el('div', { 'data-recu-versements': '' }, [
+              el('p.text-\\[11px\\].font-bold.uppercase.text-navy-900', { text: 'Versements' }),
+              P.tableau([
+                { label: 'N°', value: function (x) { return String(x.rang); } },
+                { label: 'Heure', value: function (x) { return String(x.horodatage || '').slice(11, 16); } },
+                { label: 'Type', key: 'typeLibelle' },
+                { label: 'Modalité', value: function (x) { return x.modaliteLibelle + (x.operateurLibelle ? ' (' + x.operateurLibelle + ')' : ''); } },
+                { label: 'Référence', value: function (x) { return x.referenceTransaction || 'Sans référence'; } },
+                { label: 'Montant', align: 'right', somme: function (x) { return x.montant || 0; }, value: function (x) { return C.money(x.montant, false); } },
+              ], versementsPiece, { total: true, totalLabel: 'TOTAL VERSÉ' }),
+            ]) : null,
             payees.length ? el('div', null, [
               el('p.text-\\[11px\\].font-bold.uppercase.text-navy-900', { text: 'Prestations réglées' }),
               tableauLignes(payees),
@@ -1764,7 +2029,7 @@
               [{ label: 'Rubrique', key: 'k' }, { label: 'Montant', key: 'v', align: 'right' }], [
                 { k: 'Montant total de la facture', v: C.money(f.montantTTC, false) },
                 { k: 'Part à la charge du patient', v: C.money(f.partPatient, false) },
-                { k: 'Montant encaissé ce jour', v: C.money(v ? v.montant : f.montantPaye, false) },
+                { k: 'Montant encaissé ce jour', v: C.money(encaisseJour, false) },
               ]) : null,
             dues.length ? el('div', null, [
               el('p.mt-3.text-\\[11px\\].font-bold.uppercase.text-danger-700', { text: 'Reste à régler' }),
@@ -1778,7 +2043,7 @@
               { k: 'Montant total de la facture', v: C.money(f.montantTTC, false) },
               f.partAssurance ? { k: 'Part assureur — ' + (f.assureur || ''), v: C.money(f.partAssurance, false) } : null,
               { k: 'Part à la charge du patient', v: C.money(f.partPatient, false) },
-              { k: 'ENCAISSÉ CE JOUR', v: C.money(v ? v.montant : (f.dernierReglement ? f.dernierReglement.montant : f.montantPaye), false) },
+              { k: 'ENCAISSÉ CE JOUR', v: C.money(encaisseJour, false) },
               { k: 'Total réglé à ce jour', v: C.money(f.montantPaye, false) },
               { k: 'RESTE À PAYER', v: C.money(f.reliquat, false) },
             ].filter(Boolean)),
@@ -2224,11 +2489,9 @@
         var totalLigne = el('span.text-lg.font-bold.text-navy-900');
         var resteLigne = el('span.text-sm.text-slate-500');
 
-        var selMode = el('select.select');
-        D.MODES_PAIEMENT.forEach(function (mp) {
-          selMode.appendChild(el('option', { value: mp.id }, mp.label));
-        });
-        var champRef = el('input.input', { type: 'text', placeholder: 'N° de transaction, chèque…' });
+        /* LOT PAIE-V2 (Direction, 23/11/2026, point 10) : PLUSIEURS versements, dont le total doit être EXACTEMENT celui des prestations cochées (jamais d'acompte non affecté ici). */
+        var cibleCaisse = function () { return lignes.length ? C.sum(lignes.filter(function (l) { return choisies[l.id]; }), 'partPatient') : (fac.reliquat || 0); };
+        var S2 = fabriqueSaisieVersements({ reste: cibleCaisse(), cible: cibleCaisse });
 
         var tableau = el('div.max-h-\[18rem\].overflow-auto.rounded-lg.border.border-slate-200');
         var t = el('table.tbl');
@@ -2281,6 +2544,7 @@
           var total = C.sum(sel, 'partPatient');
           var reste = C.sum(lignes, 'partPatient') - total;
           totalLigne.textContent = C.money(total);
+          if (S2) S2.premierMontant(total);
           resteLigne.textContent = reste > 0
             ? 'Reste dû après ce règlement : ' + C.money(reste) + ' — '
               + C.num(lignes.length - sel.length) + ' prestation(s) non réglée(s), non exécutable(s).'
@@ -2309,10 +2573,9 @@
             ]),
             resteLigne,
           ]),
-          el('div.grid.gap-3.sm\\:grid-cols-2', null, [
-            el('div', null, [el('label.label', { text: 'Mode de règlement' }), selMode]),
-            el('div', null, [el('label.label', { text: 'Référence de transaction' }), champRef]),
-          ]),
+          S2.liste,
+          el('div', null, [K.btn('Ajouter un versement', { size: 'sm', icon: 'plus', attrs: { 'data-ajouter-versement': '' }, onclick: function () { S2.ajouter({ type: 'solde' }); } })]),
+          S2.recap,
         ].filter(Boolean));
 
         recalculer();
@@ -2330,7 +2593,7 @@
               },
             }) : null,
             K.btn('Valider l’encaissement', {
-              variant: 'primary', icon: 'check',
+              variant: 'primary', icon: 'check', attrs: { 'data-valider-encaissement-caisse': '' },
               onclick: function () {
                 var sel = selection();
                 if (lignes.length && !sel.length) {
@@ -2341,16 +2604,11 @@
                 }
                 var res;
                 try {
-                  res = PR.encaisser(fac.id, {
-                    lignes: sel.map(function (l) { return l.id; }),
-                    montant: lignes.length ? undefined : fac.reliquat,
-                    mode: selMode.value, utilisateur: S.currentUser(),
-                  });
+                  res = PR.encaisser(fac.id, Object.assign({
+                    versements: S2.lire(), utilisateur: S.currentUser(),
+                  }, lignes.length ? { lignes: sel.map(function (l) { return l.id; }) } : { totalAttendu: fac.reliquat }));
                 } catch (e) { U.toast('Encaissement impossible : ' + e.message, { type: 'error' }); return; }
                 if (res.refus) { U.toast('Encaissement refusé.', { type: 'error', detail: res.refus, duration: 9000 }); return; }
-                if (champRef.value) {
-                  S.collection('factures').update(fac.id, { referenceTransaction: champRef.value });
-                }
                 m.close();
                 refresh();
                 afficher();
@@ -2580,6 +2838,26 @@
             },
           })));
 
+        /* LOT PAIE-V2 (Direction, 23/11/2026, point 11) : l'encaissé du jour par MODALITÉ et par OPÉRATEUR de mobile money, lu sur les VERSEMENTS (une pièce mixte est ventilée par ses versements).
+           Une pièce réglée avant le lot, sans fiche de versement, est DITE « non ventilée » (modalité non calculable, jamais zéro). Export par le moteur commun des tableaux (`exporter_donnees`). */
+        var vent = global.SIGH.versements.ventilation(dateSel.value);
+        var lignesVent = vent.modalites.map(function (x) { return { rubrique: x.libelle, famille: 'Modalité', nb: x.nb, montant: x.montant }; })
+          .concat(vent.operateurs.map(function (x) { return { rubrique: x.libelle, famille: 'Opérateur de mobile money', nb: x.nb, montant: x.montant }; }));
+        vue.appendChild(el('div', { 'data-ventilation-modalites': '', 'data-total-versements': vent.total, 'data-non-ventile': vent.nonVentile.nb }, [
+          U.dataTable({
+            title: 'Encaissé du ' + C.dateFR(dateSel.value) + ' par modalité et par opérateur (versements)', rows: lignesVent, exportName: 'caisse-modalites-' + dateSel.value, pageSize: 15,
+            emptyMessage: 'Aucun versement enregistré ce jour.',
+            columns: [
+              { key: 'famille', label: 'Ventilation' },
+              { key: 'rubrique', label: 'Modalité ou opérateur' },
+              { key: 'nb', label: 'Versements', align: 'right', text: function (x) { return String(x.nb); } },
+              { key: 'montant', label: 'Montant reçu', align: 'right', text: function (x) { return C.money(x.montant, false); }, render: function (x) { return C.money(x.montant, false); } },
+            ],
+          }),
+          K.note('<strong>Total des versements du jour : ' + C.money(vent.total) + '</strong> (' + C.num(vent.nb) + ' versement(s)).'
+            + (vent.nonVentile.nb ? ' <strong>Non ventilé : ' + C.num(vent.nonVentile.nb) + ' pièce(s) réglées sans fiche de versement (pièces d’avant le lot) pour ' + C.money(vent.nonVentile.montant) + ' : leur modalité n’est pas calculable.</strong>' : ''), { tone: vent.nonVentile.nb ? 'warning' : 'info', icon: 'layers' }),
+        ]));
+
         /* Ventilation par mode de règlement */
         var parMode = D.MODES_PAIEMENT.slice(0, 4).map(function (m) {
           var sel = f.filter(function (x) { return x.modePaiement === m.id; });
@@ -2640,6 +2918,17 @@
                 { label: 'Opérations', key: 'nb', align: 'right' },
                 { label: 'Montant', key: 'montant', align: 'right', somme: true },
               ], parMode, { total: true }),
+            ]),
+            el('div', null, [
+              el('p.mb-1.mt-3.text-\\[11px\\].font-bold.uppercase.text-navy-900', { text: 'Encaissé par modalité et par opérateur (versements du jour)' }),
+              P.tableau([
+                { label: 'Ventilation', key: 'famille' }, { label: 'Modalité ou opérateur', key: 'rubrique' },
+                { label: 'Versements', key: 'nb', align: 'right' }, { label: 'Montant', key: 'montant', align: 'right' },
+              ], (function () { var v = global.SIGH.versements.ventilation(dateSel.value);
+                var l = v.modalites.map(function (x) { return { famille: 'Modalité', rubrique: x.libelle, nb: x.nb, montant: C.money(x.montant, false) }; })
+                  .concat(v.operateurs.map(function (x) { return { famille: 'Opérateur', rubrique: x.libelle, nb: x.nb, montant: C.money(x.montant, false) }; }));
+                if (v.nonVentile.nb) l.push({ famille: 'Non ventilé', rubrique: v.nonVentile.nb + ' pièce(s) sans fiche de versement : modalité non calculable', nb: '', montant: C.money(v.nonVentile.montant, false) });
+                return l; })()),
             ]),
             el('div', null, [
               el('p.mb-1.mt-3.text-\\[11px\\].font-bold.uppercase.text-navy-900', { text: 'Détail des factures' }),
