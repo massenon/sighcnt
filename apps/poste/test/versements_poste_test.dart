@@ -171,6 +171,36 @@ void main() {
     });
   });
 
+  group('l’écran Caisse (prestations cochées) : PLUSIEURS versements dont le total égale EXACTEMENT les prestations cochées', () {
+    test('deux prestations cochées sur trois, deux versements (mobile money 10 000 + espèces 5 000) égaux au total coché : seules les cochées sont réglées et libérées', () {
+      final m = jeu();
+      encaisserFacture(m, 'B', lignes: ['L1', 'L3'], versements: [mtn(10000, 'RC1'), esp(5000, 'acompte')], maintenant: auj);
+      final f = m.collection('factures').parId('B')!;
+      expect([for (final l in f['lignes'] as List) (l as Map)['statutPaiement']], ['paye', 'du', 'paye']);
+      expect([f['statutPaiement'], f['reliquat'], f['montantPaye']], ['partielle', 12000, 15000]);
+      expect(m.collection('demandesAnalyses').parId('D2')!['bloqueParPaiement'], true);
+      expect(vp(m, 'B').length, 2);
+    });
+    test('refus nommés : versements différents du total coché, aucune prestation due cochée ; rien n’est écrit', () {
+      final m = jeu();
+      void refuse(List<String> lignes, List<Map<String, Object?>> vs, String code) {
+        try {
+          encaisserFacture(m, 'B', lignes: lignes, versements: vs, maintenant: auj);
+          fail('$code attendu');
+        } on RefusCaisse catch (e) {
+          expect(e.code, code);
+          expect(e.motif, anyOf(contains('aucun acompte non affecté'), contains('Aucune prestation due')));
+        }
+        expect(m.collection('versementsCaisse').actives, isEmpty);
+        expect(m.collection('factures').parId('B')!['montantPaye'], 0);
+      }
+
+      refuse(['L1'], [esp(9000, 'acompte')], 'VERSEMENT_TOTAL_DIFFERENT_DES_LIGNES');
+      refuse(['L1'], [esp(11000)], 'VERSEMENT_TOTAL_DIFFERENT_DES_LIGNES');
+      refuse(['L9'], [esp(10000)], 'VERSEMENT_LIGNES_ABSENTES');
+    });
+  });
+
   group('le réglage des modalités : geste réservé, versions datées, rien ne se supprime', () {
     Fiche regler(Magasin m, {bool droit = true, bool fileul = false, String famille = 'operateur', String code = 'orange', String? dateEffet, bool actif = true, String motif = 'Test PAIE-V'}) =>
         reglerModaliteVersementPoste(m, peutRegler: droit, fileul: fileul, famille: famille, code: code, libelle: 'Orange Money', dateEffet: dateEffet, actif: actif, motif: motif);

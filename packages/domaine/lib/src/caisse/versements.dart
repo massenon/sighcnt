@@ -256,3 +256,22 @@ Map<String, String>? modaliteDepuisMode(Object? mode) => switch ('$mode') {
       'moov' => {'modalite': 'mobile_money', 'operateur': 'moov'},
       _ => null,
     };
+
+/// LOT PAIE-V2 (Direction, 23/11/2026, point 10) : sur l'écran « Caisse » (prestations cochées) le total des versements doit être EXACTEMENT égal au total des lignes cochées (ou à [attendu] pour une
+/// pièce sans lignes) : jamais d'acompte non affecté sur cet écran. Port de `refusTotalLignes` de la maquette. Null si recevable, sinon le refus nommé.
+RefusVersement? refusTotalLignes(Map<String, Object?> fac, List<String>? ligneIds, double total, {num? attendu}) {
+  final lignes = ((fac['lignes'] ?? const []) as List).map((x) => (x as Map).cast<String, Object?>());
+  final cochees = [for (final l in lignes) if ((ligneIds ?? const []).contains(l['id']) && l['statutPaiement'] != 'paye' && !ligneSansPrix(l)) l];
+  if (cochees.isEmpty && attendu == null) {
+    return const RefusVersement('VERSEMENT_LIGNES_ABSENTES', 'Aucune prestation due n’est cochée : les versements n’ont rien à régler.',
+        'Cocher au moins une prestation due, ou régler un montant libre à l’écran « Paiements ».');
+  }
+  final du = attendu != null ? attendu.toDouble() : cochees.fold<double>(0, (n, l) => n + _n(l['partPatient']));
+  if (total != du) {
+    return RefusVersement('VERSEMENT_TOTAL_DIFFERENT_DES_LIGNES',
+        'Les versements (${money(total)}) ne sont pas égaux au total des prestations cochées (${money(du)}) : cet écran n’accepte aucun acompte non affecté.',
+        'Ajuster les versements pour qu’ils égalent ${money(du)}, ou décocher des prestations ; un montant libre se règle à l’écran « Paiements ».',
+        reste: du);
+  }
+  return null;
+}

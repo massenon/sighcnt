@@ -31209,6 +31209,55 @@ async function viderMessages(page) {
     await PAIEV.restituer(depart);
     verifier('Aucune erreur JavaScript', erreursJS.filter((x) => !/Failed to load resource|403|404|409|413|415|401/.test(x)).length === 0, erreursJS.join(' | '));
   });
+
+  await etape(async () => {
+    scenario('Vague 353 : lot PAIE-V2, l’écran « Caisse » (prestations cochées) accepte PLUSIEURS versements dont le total est EXACTEMENT celui des prestations cochées : refus nommé sinon, jamais d’acompte non affecté, seules les prestations cochées sont réglées');
+    erreursJS = [];
+    const depart = await PAIEV.sauver(['factures', 'versementsCaisse', 'ecritures', 'taches', 'demandesAnalyses', 'ordonnances', 'modalitesVersement']);
+    await PAIEV.session('caissier');
+    const pr = await page.evaluate(() => { const S = window.SIGH.store, D = window.SIGH.data, PR = window.SIGH.parcours;
+      const p = S.collection('patients').active().filter((x) => !x.assureur)[0] || S.collection('patients').active()[0];
+      const presc = PR.prescrire({ patientCode: p.code, medecin: 'Sonde', diagnostic: 'Sonde', medicaments: [], analyses: [D.ANALYSES[0].code, D.ANALYSES[1].code, D.ANALYSES[2].code], actes: [] });
+      const t = S.collection('taches').all().filter((x) => x.factureId === presc.facture.id && x.type === 'encaissement')[0];
+      const f = S.collection('factures').get(presc.facture.id);
+      return { fid: f.id, ref: f.numero, lignes: f.lignes.map((l) => [l.id, l.partPatient]), tache: !!t }; });
+    await ouvrir('m8-caisse.html');
+    const ouvrirEnc = () => page.evaluate(async (ref) => {
+      const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+      const tr = [...document.querySelectorAll('#page-content tbody tr')].find((x) => x.textContent.indexOf(ref) >= 0);
+      const b = tr && [...tr.querySelectorAll('button')].find((x) => /Encaisser/.test((x.getAttribute('title') || '') + (x.getAttribute('aria-label') || '') + x.textContent)); if (!b) { window.__dbg = { tr: !!tr, nb: document.querySelectorAll('#page-content tbody tr').length, ref, boutons: tr ? [...tr.querySelectorAll('button')].map((x) => x.title + '|' + x.getAttribute('aria-label') + '|' + x.textContent) : [], premiere: (document.querySelector('#page-content tbody tr') || {}).textContent }; return false; } b.click(); await pause(400); return !!document.querySelector('[data-versements]'); }, pr.ref);
+    const ouvert = await ouvrirEnc();
+    const r0 = await page.evaluate(() => ({ lignes: document.querySelectorAll('[data-versement-ligne]').length, ecart: document.querySelector('[data-ecart-lignes]') && document.querySelector('[data-ecart-lignes]').getAttribute('data-ecart-lignes'), texte: (document.querySelector('[data-recap-versements]') || {}).textContent, mode: [...document.querySelectorAll('label')].some((l) => /Mode de règlement/.test(l.textContent)) }));
+    verifier('L’écran « Caisse » offre la saisie de versements (plus le mode unique) : une ligne, le montant proposé égale le total coché (écart 0)', ouvert && r0.lignes === 1 && Number(r0.ecart) === 0 && /égalent le total/.test(r0.texte) && !r0.mode, JSON.stringify(r0));
+    const total0 = pr.lignes.reduce((n, l) => n + l[1], 0);
+    /* on décoche la dernière prestation : le montant d'une ligne unique suit le total coché */
+    await page.evaluate(async () => { const cb = [...document.querySelectorAll('[role=dialog] input[type=checkbox], .modal input[type=checkbox]')].pop() || [...document.querySelectorAll('input[type=checkbox]')].pop(); cb.click(); await new Promise((r) => setTimeout(r, 200)); });
+    const r1 = await page.evaluate(() => ({ montant: Number(document.querySelector('[data-v-montant]').value), ecart: Number(document.querySelector('[data-ecart-lignes]').getAttribute('data-ecart-lignes')) }));
+    const coche = total0 - pr.lignes[pr.lignes.length - 1][1];
+    verifier('Décocher une prestation : le montant de l’unique ligne suit le total coché, l’écart reste 0', r1.montant === coche && r1.ecart === 0, JSON.stringify([r1, coche]));
+    /* un montant différent : l'écart est DIT, la validation est refusée nommée, rien n'est écrit */
+    await page.evaluate(async () => { const m = document.querySelector('[data-v-montant]'); m.value = String(Number(m.value) - 100); m.dispatchEvent(new Event('input', { bubbles: true })); await new Promise((r) => setTimeout(r, 150)); });
+    const r2 = await page.evaluate(async () => { const t = (document.querySelector('[data-recap-versements]') || {}).textContent; document.querySelector('[data-valider-encaissement-caisse]').click(); await new Promise((r) => setTimeout(r, 500));
+      return { ecartDit: /Écart de 100\s*FCFA/.test(t), toast: /VERSEMENT_TOTAL_DIFFERENT_DES_LIGNES/.test(document.body.innerText), ouvert: !!document.querySelector('[data-versements]') }; });
+    const rien = await page.evaluate((id) => ({ paye: window.SIGH.store.collection('factures').get(id).montantPaye, nb: window.SIGH.store.collection('versementsCaisse').active().filter((v) => v.factureId === id).length }), pr.fid);
+    verifier('Montant inférieur au total coché : l’écart est DIT (100 FCFA), la validation est REFUSÉE nommée (VERSEMENT_TOTAL_DIFFERENT_DES_LIGNES), la fenêtre reste ouverte, rien n’est écrit (jamais d’acompte non affecté)', r2.ecartDit && r2.toast && r2.ouvert && rien.paye === 0 && rien.nb === 0, JSON.stringify([r2, rien]));
+    /* deux versements égaux au total coché : réglé */
+    await page.evaluate(async (coche) => {
+      const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+      const set = (l, sel, v) => { const e = l.querySelector(sel); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); };
+      let l0 = document.querySelectorAll('[data-versement-ligne]')[0];
+      set(l0, '[data-v-modalite]', 'mobile_money'); set(l0, '[data-v-operateur]', 'mtn'); set(l0, '[data-v-reference]', 'CAISSE-M1'); set(l0, '[data-v-montant]', '1000');
+      document.querySelector('[data-ajouter-versement]').click(); await pause(100);
+      const l1 = document.querySelectorAll('[data-versement-ligne]')[1]; set(l1, '[data-v-modalite]', 'especes'); set(l1, '[data-v-montant]', String(coche - 1000)); await pause(150);
+      document.querySelector('[data-valider-encaissement-caisse]').click(); await pause(800); }, coche);
+    const a = await page.evaluate((id) => { const S = window.SIGH.store; const f = S.collection('factures').get(id); const vs = S.collection('versementsCaisse').active().filter((v) => v.factureId === id).slice().reverse();
+      return { lignes: f.lignes.map((l) => l.statutPaiement).join(), paye: f.montantPaye, mode: f.modePaiement, v: vs.map((v) => [v.modalite, v.operateur || null, v.referenceTransaction || null, v.montant]) }; }, pr.fid);
+    verifier('Deux versements (1 000 mobile money MTN référence CAISSE-M1, le reste en espèces) égaux au total coché : SEULES les prestations cochées sont réglées, la dernière reste due, mode « mixte »',
+      a.lignes === 'paye,paye,du' && a.paye === coche && a.mode === 'mixte' && JSON.stringify(a.v) === JSON.stringify([['mobile_money', 'mtn', 'CAISSE-M1', 1000], ['especes', null, null, coche - 1000]]), JSON.stringify(a));
+    await page.evaluate(() => { [...document.querySelectorAll('button')].filter((x) => /Fermer|Annuler/.test(x.textContent)).forEach((x) => x.click()); });
+    await PAIEV.restituer(depart);
+    verifier('Aucune erreur JavaScript', erreursJS.filter((x) => !/Failed to load resource|403|404|409|413|415|401/.test(x)).length === 0, erreursJS.join(' | '));
+  });
   /* LOT PAIE-V FIN */
 
 

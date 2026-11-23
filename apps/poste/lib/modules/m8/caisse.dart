@@ -5,6 +5,8 @@ import 'package:sigh_domaine/sigh_domaine.dart';
 import '../../core/jetons_shell.dart';
 import '../../donnees/magasin.dart';
 import '../../donnees/parcours_caisse.dart';
+import '../../donnees/versements_poste.dart';
+import 'saisie_versements.dart';
 import '../../impression/apercu.dart';
 import '../../impression/piece.dart';
 import '../../kit/kit.dart';
@@ -421,19 +423,7 @@ class _EcranCaisseState extends State<EcranCaisse> {
     ];
     final choisies = {for (final l in lignes) '${l['id']}'};
     final version = ValueNotifier(0);
-    final form = ControleurFormulaire([
-      ChampDef(
-          nom: 'mode',
-          libelle: 'Mode de règlement',
-          type: TypeChamp.select,
-          options: [for (final x in modesPaiement) OptionChamp(x.$1, x.$2)]),
-      const ChampDef(
-          nom: 'reference',
-          libelle: 'Référence de transaction',
-          indicatif: 'N° de transaction, chèque…'),
-    ], {
-      'mode': 'especes'
-    });
+    final saisie = ControleurSaisieVersements();
     afficherModale<void>(ctx,
         titre: 'Encaisser ${tache['reference']}',
         sousTitre: '${fac['numero']}',
@@ -659,7 +649,13 @@ class _EcranCaisseState extends State<EcranCaisse> {
                           ]),
                         ),
                         const SizedBox(height: 12),
-                        FormulaireSigh(controleur: form),
+                        // LOT PAIE-V2 (Direction, 23/11/2026, point 10) : PLUSIEURS versements, dont le total doit être EXACTEMENT celui des prestations cochées.
+                        SaisieVersements(
+                            fiches: modalitesVersementPoste(c.magasin),
+                            jour: iso(c.aujourdhui),
+                            reste: lignes.isEmpty ? n(fac['reliquat']) : total,
+                            cible: lignes.isEmpty ? n(fac['reliquat']) : total,
+                            controleur: saisie),
                       ]);
                 })),
         pied: (fermer) => [
@@ -686,15 +682,20 @@ class _EcranCaisseState extends State<EcranCaisse> {
                           detail: 'Cocher au moins une prestation à régler.');
                       return;
                     }
+                    final saisis = saisie.lire();
+                    if (saisis == null) {
+                      ToastsSigh.afficher(ctx, 'Le formulaire comporte des erreurs.', type: TypeToast.erreur);
+                      return;
+                    }
                     ResultatCaisse res;
                     try {
                       res = encaisserFacture(c.magasin, '${fac['id']}',
                           lignes: lignes.isNotEmpty ? choisies.toList() : null,
-                          montant: lignes.isEmpty ? n(fac['reliquat']) : null,
-                          mode: '${form['mode']}',
+                          totalAttendu: lignes.isEmpty ? n(fac['reliquat']) : null,
+                          versements: saisis,
                           maintenant: c.aujourdhui);
                     } on RefusCaisse catch (e) {
-                      if (e.code == 'VERSEMENT_REFUSE') {
+                      if (e.code == 'VERSEMENT_REFUSE' || e.code.startsWith('VERSEMENT_')) {
                         ToastsSigh.afficher(ctx, 'Encaissement refusé.',
                             type: TypeToast.erreur,
                             detail: e.motif,
@@ -705,10 +706,6 @@ class _EcranCaisseState extends State<EcranCaisse> {
                           ctx, 'Encaissement impossible : ${e.motif}',
                           type: TypeToast.erreur);
                       return;
-                    }
-                    if ('${form['reference']}'.isNotEmpty) {
-                      col.mettreAJour(fac['id'],
-                          {'referenceTransaction': form['reference']});
                     }
                     fermer();
                     annoncerNormalisation(ctx, res.normalisation);
@@ -763,13 +760,7 @@ class _EcranCaisseState extends State<EcranCaisse> {
                               BoutonSigh(
                                   libelle: 'Imprimer le reçu',
                                   icone: LucideIcons.printer,
-                                  onPressed: () => imprimerRecu(
-                                          ctx, col.parId(fac['id'])!,
-                                          versement: {
-                                            'montant': res.montantRegle,
-                                            'modePaiement': form['mode'],
-                                            'reference': form['reference']
-                                          })),
+                                  onPressed: () => imprimerRecu(ctx, col.parId(fac['id'])!, lot: res.versements)),
                             ]);
                   }),
             ]);

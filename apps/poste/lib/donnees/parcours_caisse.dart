@@ -110,6 +110,9 @@ ResultatCaisse encaisserFacture(
   /// LOT PAIE-V (Direction, 20/11/2026) : des versements successifs de modes différents (type, modalite, operateur, referenceTransaction, montant) au lieu d'un
   /// montant et d'un mode uniques. Contrôlés un par un AVANT toute écriture (refus nommés) ; une écriture équilibrée et une fiche PAR versement.
   List<Map<String, Object?>>? versements,
+
+  /// LOT PAIE-V2 : pièce sans lignes réglée par versements sur l'écran « Caisse » : le total attendu (le reste dû), à égaler EXACTEMENT.
+  num? totalAttendu,
 }) {
   var fac = m.collection('factures').parId(factureId);
   if (fac == null) {
@@ -136,6 +139,7 @@ ResultatCaisse encaisserFacture(
     modalites: modalitesVersementPoste(m),
     rangDepart: versementsDePiecePoste(m, fac).length,
     agent: m.utilisateur,
+    totalAttendu: totalAttendu,
   );
   // E2 (corrigé le 31/10/2026) : un versement au-delà du dû d'une pièce sans lignes est REFUSÉ en nommant le défaut ; rien n'est écrit.
   if (r.refus != null) {

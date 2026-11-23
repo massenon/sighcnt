@@ -107,6 +107,8 @@ void main() {
               versements: liste(e['versements']),
               modalites: fiches,
               rangDepart: e['rangDepart'] as int,
+              lignes: e['lignes'] == null ? null : [for (final x in (e['lignes']! as List)) '$x'],
+              totalAttendu: e['totalAttendu'] as num?,
               aujourdhui: '2026-10-30',
               maintenant: '2026-10-30T12:00:00.000Z',
               utilisateur: 'Admin Vecteur',

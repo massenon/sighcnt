@@ -17,10 +17,13 @@ class ControleurSaisieVersements {
 }
 
 class SaisieVersements extends StatefulWidget {
-  const SaisieVersements({super.key, required this.fiches, required this.jour, required this.reste, required this.controleur});
+  const SaisieVersements({super.key, required this.fiches, required this.jour, required this.reste, required this.controleur, this.cible});
   final List<Fiche> fiches;
   final String jour;
   final num reste;
+
+  /// LOT PAIE-V2 : écran « Caisse » : le total des versements doit être EXACTEMENT égal à [cible] (le total des prestations cochées) ; jamais d'acompte non affecté.
+  final num? cible;
   final ControleurSaisieVersements controleur;
 
   @override
@@ -61,8 +64,14 @@ class _SaisieVersementsState extends State<SaisieVersements> {
   void initState() {
     super.initState();
     final types = _actives('type');
-    _lignes.add(_nouvelle(type: types.any((t) => t['code'] == 'solde') ? 'solde' : (types.isEmpty ? null : '${types.first['code']}'), montant: widget.reste > 0 ? widget.reste : null));
+    _lignes.add(_nouvelle(type: types.any((t) => t['code'] == 'solde') ? 'solde' : (types.isEmpty ? null : '${types.first['code']}'), montant: (widget.cible ?? widget.reste) > 0 ? (widget.cible ?? widget.reste) : null));
     widget.controleur._lire = _lire;
+  }
+
+  @override
+  void didUpdateWidget(SaisieVersements old) {
+    super.didUpdateWidget(old);
+    if (widget.cible != old.cible && _lignes.length == 1 && widget.cible != null) _lignes.first.poser('montant', widget.cible! > 0 ? '${widget.cible!.round()}' : '');
   }
 
   @override
@@ -99,7 +108,7 @@ class _SaisieVersementsState extends State<SaisieVersements> {
 
   @override
   Widget build(BuildContext context) {
-    final apres = widget.reste - _total;
+    final apres = (widget.cible ?? widget.reste) - _total;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
       for (var i = 0; i < _lignes.length; i++)
         Container(
@@ -138,9 +147,14 @@ class _SaisieVersementsState extends State<SaisieVersements> {
           decoration: BoxDecoration(color: JetonsShell.slate50, border: Border.all(color: JetonsShell.slate300), borderRadius: BorderRadius.circular(6)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('Total saisi : ${d.money(_total)}', key: const ValueKey('versement-total-saisi')),
-            Text(apres < 0 ? 'Dépasse le dû de ${d.money(-apres)}' : 'Reste dû après ces versements : ${d.money(apres)}',
-                key: const ValueKey('versement-reste-apres'), style: TextStyle(fontWeight: FontWeight.w600, color: apres < 0 ? JetonsShell.danger600 : null)),
-            if (apres > 0 && _total > 0)
+            Text(
+                widget.cible != null
+                    ? (apres != 0
+                        ? 'Écart de ${d.money(apres.abs())} avec les prestations cochées (${d.money(widget.cible)}) : les versements doivent être égaux à leur total'
+                        : 'Les versements égalent le total des prestations cochées (${d.money(widget.cible)})')
+                    : (apres < 0 ? 'Dépasse le dû de ${d.money(-apres)}' : 'Reste dû après ces versements : ${d.money(apres)}'),
+                key: const ValueKey('versement-reste-apres'), style: TextStyle(fontWeight: FontWeight.w600, color: (widget.cible != null ? apres != 0 : apres < 0) ? JetonsShell.danger600 : null)),
+            if (widget.cible == null && apres > 0 && _total > 0)
               const Text('Le reste se règle le jour même. Une prestation n’est exécutée que lorsque sa ligne est entièrement payée.', style: TextStyle(fontSize: 12, color: JetonsShell.slate500)),
           ])),
     ]);

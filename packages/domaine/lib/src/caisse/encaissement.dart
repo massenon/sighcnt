@@ -81,6 +81,9 @@ ResultatEncaissement encaisser(
   List<Map<String, Object?>> modalites = const [],
   int rangDepart = 0,
   String agent = '',
+
+  /// LOT PAIE-V2 : pièce sans lignes réglée par versements sur l'écran « Caisse » : le total attendu (le reste dû), à égaler EXACTEMENT.
+  num? totalAttendu,
 }) {
   ResultatEncaissement refusV(RefusVersement r) => ResultatEncaissement(
       facture: facture,
@@ -135,6 +138,10 @@ ResultatEncaissement encaisser(
   if (versements != null) {
     cv = controlerVersements(facture, versements, aujourdhui, modalites);
     if (!cv.ok) return refusV(cv.refus!);
+    if ((lignes != null && lignes.isNotEmpty) || totalAttendu != null) {
+      final rl = refusTotalLignes(facture, lignes, cv.total, attendu: totalAttendu);
+      if (rl != null) return refusV(rl);
+    }
   }
   // Un acheteur (IFU, nom) se contrôle AVANT toute écriture : un refus nommé n'écrit rien (E2299) ; un taux d'AIB demandé est refusé AIB_FACTURE_PATIENT (lot FISC-2).
   AcheteurMecef? acheteurSaisi;
@@ -176,8 +183,14 @@ ResultatEncaissement encaisser(
     // Les versements s'ajoutent à ce que la pièce a déjà reçu ; une ligne n'est réglée que si le CUMUL la couvre ENTIÈREMENT, dans l'ordre de la pièce.
     // Ce qui ne couvre pas encore une ligne entière reste un acompte non affecté : il compte dans le réglé, il ne débloque rien.
     paye = cv.total;
+    if (lignes != null && lignes.isNotEmpty) {
+      // Écran « Caisse » : les prestations COCHÉES sont celles que les versements règlent (leur total est déjà vérifié égal).
+      for (final l in toutes) {
+        if (lignes.contains(l['id']) && l['statutPaiement'] != 'paye' && !ligneSansPrix(l)) reglees.add(l);
+      }
+    }
     var credit = _n(facture['montantPaye']) + paye - toutes.where((l) => l['statutPaiement'] == 'paye').fold<double>(0, (n, l) => n + _n(l['partPatient']));
-    for (final l in toutes) {
+    for (final l in (lignes != null && lignes.isNotEmpty ? const <Map<String, Object?>>[] : toutes)) {
       if (l['statutPaiement'] == 'paye' || ligneSansPrix(l)) continue;
       final part = _n(l['partPatient']);
       if (part <= credit) {

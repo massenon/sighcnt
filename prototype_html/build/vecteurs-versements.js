@@ -107,9 +107,10 @@ const { ouvrirMaquette, ecrire } = require('./extraire');
       /* 4. les séquences de versements par le moteur d'encaissement, sur des pièces jetables restituées ensuite */
       const p = S.collection('patients').active()[0];
       const poseesPieces = [];
+      const ass_ = (ls) => ls.reduce((n, l) => n + l.partAssureur, 0);
       const mkFac = (id, spec) => {
-        const lignes = spec.lignes.map((a, i) => ({ id: 'L00' + (i + 1), categorie: 'acte', designation: 'Acte ' + (i + 1), quantite: 1, prixUnitaire: a[0] + (a[1] || 0), montant: a[0] + (a[1] || 0), partAssureur: a[1] || 0, partPatient: a[0], statutPaiement: 'du' }));
-        const part = lignes.reduce((n, l) => n + l.partPatient, 0), ass = lignes.reduce((n, l) => n + l.partAssureur, 0);
+        let lignes = spec.lignes.map((a, i) => ({ id: 'L00' + (i + 1), categorie: 'acte', designation: 'Acte ' + (i + 1), quantite: 1, prixUnitaire: a[0] + (a[1] || 0), montant: a[0] + (a[1] || 0), partAssureur: a[1] || 0, partPatient: a[0], statutPaiement: 'du' }));
+        let part = lignes.reduce((n, l) => n + l.partPatient, 0); const ass0 = ass_(lignes); if (spec.partSansLignes) { part = spec.partSansLignes; lignes = []; } const ass = (spec.partSansLignes ? 0 : ass0);
         return S.collection('factures').insert({ id, numero: id, date: spec.date || '2026-10-30', patientId: p.id, patient: 'Patient Vecteur', patientCode: p.code, type: 'Facture', montantTTC: part + ass, montantHT: part + ass,
           partAssurance: ass, partPatient: part, assureur: ass ? 'Assureur Vecteur' : null, montantPaye: 0, reliquat: part, statutPaiement: 'impayee', statutMecef: 'en_attente', lignes }).record;
       };
@@ -122,6 +123,11 @@ const { ouvrirMaquette, ecrire } = require('./extraire');
         { nom: 'refus : dépasse le dû, rien n’est écrit', id: 'FV-S6', lignes: [[15000], [8500]], lots: [[esp(23501)], [esp(15000, 'acompte')]] },
         { nom: 'refus : mobile money sans référence, puis lot accepté', id: 'FV-S7', lignes: [[15000], [8500]], lots: [[mtn(1000, '')], [mtn(1000, 'R7'), esp(22500)]] },
         { nom: 'refus : pièce soldée', id: 'FV-S8', lignes: [[5000]], lots: [[esp(5000)], [esp(1)]] },
+        /* LOT PAIE-V2 (point 10) : l'écran « Caisse » : les versements égalent EXACTEMENT les prestations cochées */
+        { nom: 'Caisse : trois prestations dont deux cochées, deux versements (mobile money 10 000, espèces 5 000) égaux au total coché', id: 'FV-C1', lignes: [[10000], [12000], [5000]], lots: [{ v: [mtn(10000, 'RC1'), esp(5000)], lignes: ['L001', 'L003'] }] },
+        { nom: 'Caisse : refus, les versements ne sont pas égaux au total coché (acompte non affecté refusé)', id: 'FV-C2', lignes: [[10000], [12000]], lots: [{ v: [esp(9000, 'acompte')], lignes: ['L001'] }, { v: [esp(11000)], lignes: ['L001'] }, { v: [esp(10000)], lignes: ['L001'] }] },
+        { nom: 'Caisse : sans prestation passée au moteur le lot est un règlement libre (écran Paiements) ; une ligne déjà payée est refusée, nommée', id: 'FV-C3', lignes: [[10000], [12000]], lots: [{ v: [esp(10000)], lignes: [] }, { v: [esp(10000)], lignes: ['L001'] }, { v: [esp(10000)], lignes: ['L001'] }] },
+        { nom: 'Caisse : pièce sans lignes, total attendu égal au reste', id: 'FV-C4', lignes: [], partSansLignes: 5000, lots: [{ v: [esp(4000)], totalAttendu: 5000 }, { v: [esp(5000)], totalAttendu: 5000 }] },
         { nom: 'un jour de décalage : versement un autre jour que la pièce (marqué horsJour)', id: 'FV-S9', date: '2026-10-29', lignes: [[5000]], lots: [[esp(2000, 'acompte')]] },
       ];
       out.sequences = sequences.map((sq) => {
@@ -129,17 +135,18 @@ const { ouvrirMaquette, ecrire } = require('./extraire');
         poseesPieces.push(f0.id);
         const depart = propre(S.collection('factures').get(f0.id));
         const etapes = []; let ecrituresAvant = [];
-        sq.lots.forEach((versements) => {
+        sq.lots.forEach((lot) => {
+          const versements = Array.isArray(lot) ? lot : lot.v; const optsC = Array.isArray(lot) ? {} : { lignes: lot.lignes, totalAttendu: lot.totalAttendu };
           const factAvant = propre(S.collection('factures').get(f0.id));
           const ecrAvant = propre(S.collection('ecritures').active().filter((e) => e.pieceId === f0.id));
           const nbVers = S.collection('versementsCaisse').active().filter((v) => v.factureId === f0.id).length;
-          const r = PR.encaisser(f0.id, { versements: propre(versements) });
+          const r = PR.encaisser(f0.id, Object.assign({ versements: propre(versements) }, propre(optsC)));
           const g = S.collection('factures').get(f0.id);
           const ecr = S.collection('ecritures').active().filter((e) => e.pieceId === f0.id);
           const nouvelles = ecr.filter((e) => !ecrAvant.some((a) => a.id === e.id));
           const vs = S.collection('versementsCaisse').active().filter((v) => v.factureId === f0.id).slice().reverse();
           etapes.push({
-            versements: propre(versements), factureAvant: factAvant, ecrituresAvant: ecrAvant.map((e) => ({ id: e.id, pieceId: e.pieceId, compte: e.compte, debit: e.debit, credit: e.credit, numero: e.numero, journal: e.journal, statut: e.statut })), rangDepart: nbVers,
+            versements: propre(versements), lignes: optsC.lignes === undefined ? null : propre(optsC.lignes), totalAttendu: optsC.totalAttendu === undefined ? null : optsC.totalAttendu, factureAvant: factAvant, ecrituresAvant: ecrAvant.map((e) => ({ id: e.id, pieceId: e.pieceId, compte: e.compte, debit: e.debit, credit: e.credit, numero: e.numero, journal: e.journal, statut: e.statut })), rangDepart: nbVers,
             sortie: r.refus ? { ok: false, code: r.refusNomme.code, motif: r.refusNomme.motif, rang: r.refusNomme.rang || null, restantDu: r.restantDu }
               : { ok: true, montantRegle: r.montantRegle, restantDu: r.restantDu, lignesReglees: propre(r.lignesReglees.map((l) => l.id)),
                 facture: { statutPaiement: g.statutPaiement, montantPaye: g.montantPaye, reliquat: g.reliquat, modePaiement: g.modePaiement, baseMecef: g.baseMecef, lignes: g.lignes.map((l) => [l.id, l.statutPaiement]) },

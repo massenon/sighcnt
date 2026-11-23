@@ -2406,6 +2406,18 @@
     }
     return { ok: true, lignes: lignes, total: total };
   }
+  /** LOT PAIE-V2 (Direction, 23/11/2026, point 10) : sur l'écran « Caisse » (prestations cochées) le total des versements doit être EXACTEMENT égal au total des lignes cochées : jamais d'acompte
+      non affecté sur cet écran. Pur : null si recevable, sinon le refus nommé. */
+  function refusTotalLignes(fac, ligneIds, total, attendu) {
+    var cochees = ((fac && fac.lignes) || []).filter(function (l) { return (ligneIds || []).indexOf(l.id) >= 0 && l.statutPaiement !== 'paye' && !ligneSansPrix(l); });
+    if (!cochees.length && attendu == null) return refusCfg('VERSEMENT_LIGNES_ABSENTES', 'Aucune prestation due n’est cochée : les versements n’ont rien à régler.', 'Cocher au moins une prestation due, ou régler un montant libre à l’écran « Paiements ».');
+    var du = attendu != null ? Number(attendu) : C.sum(cochees, 'partPatient');
+    if (Number(total) !== du) {
+      return refusCfg('VERSEMENT_TOTAL_DIFFERENT_DES_LIGNES', 'Les versements (' + C.money(total) + ') ne sont pas égaux au total des prestations cochées (' + C.money(du) + ') : cet écran n’accepte aucun acompte non affecté.',
+        'Ajuster les versements pour qu’ils égalent ' + C.money(du) + ', ou décocher des prestations ; un montant libre se règle à l’écran « Paiements ».', { du: du });
+    }
+    return null;
+  }
   /** Le résumé CALCULÉ d'une pièce : versé, reste dû, statut (jamais saisis) et ses versements. */
   function resumeVersements(factureId) {
     var fac = col('factures').get(factureId);
@@ -2516,7 +2528,7 @@
     return refus ? refus.code + ' : ' + refus.motif : null;
   });
   global.SIGH.versements = {
-    GESTE: GESTE_REGLER_MODALITES_VERSEMENT, controler: controlerVersements, controlerUn: refusUnVersement, reste: resteDuPiece, resume: resumeVersements, deLaPiece: versementsDePiece,
+    GESTE: GESTE_REGLER_MODALITES_VERSEMENT, controler: controlerVersements, controlerUn: refusUnVersement, refusTotalLignes: refusTotalLignes, reste: resteDuPiece, resume: resumeVersements, deLaPiece: versementsDePiece,
     definir: definirModaliteVersement, archiver: archiverModaliteVersement, peutRegler: peutReglerModalitesVersement, modaliteDepuisMode: modaliteDepuisMode, modePiece: modePieceDepuis,
     actives: D.modalitesVersementActives, aLaDate: D.modaliteVersementALaDate, libelle: D.libelleModaliteVersement, heritage: versementHeritage,
   };
@@ -2624,6 +2636,10 @@
     if (opts.versements) {
       versementsOk = controlerVersements(fac, opts.versements, aujIso());
       if (!versementsOk.ok) return refusDeVersements(fac, versementsOk);
+      if ((opts.lignes && opts.lignes.length) || opts.totalAttendu != null) {
+        var refusLignes = refusTotalLignes(fac, opts.lignes, versementsOk.total, opts.totalAttendu);
+        if (refusLignes) return refusDeVersements(fac, refusLignes);
+      }
     }
 
     /* La fenêtre « Facture normalisée » (IFU de l'acheteur, nom, AIB) se contrôle AVANT toute écriture : un refus nommé n'écrit rien. */
@@ -2653,8 +2669,12 @@
       /* Les versements s'ajoutent à ce que la pièce a déjà reçu ; une ligne n'est réglée que si le CUMUL la couvre ENTIÈREMENT, dans l'ordre de la pièce (même règle que le montant global).
          Ce qui ne couvre pas encore une ligne entière reste un acompte non affecté : il compte dans le réglé, il ne débloque rien. */
       paye = versementsOk.total;
+      if (opts.lignes && opts.lignes.length) {
+        /* Écran « Caisse » : les prestations COCHÉES sont celles que les versements règlent (leur total est déjà vérifié égal). */
+        toutes.forEach(function (l) { if (opts.lignes.indexOf(l.id) >= 0 && l.statutPaiement !== 'paye' && !ligneSansPrix(l)) reglees.push(l); });
+      }
       var creditV = Number(fac.montantPaye || 0) + paye - C.sum(toutes.filter(function (l) { return l.statutPaiement === 'paye'; }), 'partPatient');
-      toutes.forEach(function (l) {
+      if (!(opts.lignes && opts.lignes.length)) toutes.forEach(function (l) {
         if (l.statutPaiement === 'paye' || ligneSansPrix(l)) return;
         if (l.partPatient <= creditV) { reglees.push(l); creditV -= l.partPatient; }
       });
