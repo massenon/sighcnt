@@ -203,11 +203,14 @@ Future<({bool ok, String secret})> mrcConfirmerNommee(BuildContext context,
             onChanged: (v) => exacte.value = mrcPhraseExacte(phrase, v)),
         if (libelleSecret != null) ...[
           const SizedBox(height: 10),
-          TextField(
-              key: const Key('mrc-secret'),
-              controller: secret,
-              obscureText: true,
-              decoration: InputDecoration(isDense: true, border: const OutlineInputBorder(), labelText: libelleSecret)),
+          OeilMotDePasse(
+              nomCle: 'mrc-secret',
+              construire: (_, masque, oeil) => TextField(
+                  key: const Key('mrc-secret'),
+                  controller: secret,
+                  obscureText: masque,
+                  decoration: InputDecoration(
+                      isDense: true, border: const OutlineInputBorder(), labelText: libelleSecret, suffixIcon: oeil))),
         ],
       ]),
       pied: (fermer) => [

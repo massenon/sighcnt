@@ -17,3 +17,4 @@ export 'toast.dart';
 export 'crud.dart';
 export 'tableau_de_bord.dart';
 export 'file_attente.dart';
+export 'oeil_mot_de_passe.dart';

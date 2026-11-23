@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sigh_domaine/sigh_domaine.dart';
 
 import '../core/jetons_shell.dart';
+import 'oeil_mot_de_passe.dart';
 
 enum TypeChamp {
   texte,
@@ -323,6 +324,15 @@ class _TexteState extends State<_Texte> {
     final d = widget.def;
     final externe = '${widget.ctl[d.nom] ?? ''}';
     if (_t.text != externe) _t.text = externe;
+    if (d.type == TypeChamp.motDePasse) {
+      return OeilMotDePasse(
+          nomCle: 'kit:champ:${d.nom}',
+          construire: (_, masque, oeil) => _champ(d, masque, oeil));
+    }
+    return _champ(d, false, null);
+  }
+
+  Widget _champ(ChampDef d, bool masque, Widget? oeil) {
     return Semantics(
       textField: true,
       label: d.libelle,
@@ -340,11 +350,11 @@ class _TexteState extends State<_Texte> {
               : TextInputType.text,
         },
         style: styleSaisie,
-        obscureText: d.type == TypeChamp.motDePasse,
+        obscureText: masque,
         enableSuggestions: d.type != TypeChamp.motDePasse,
         autocorrect: d.type != TypeChamp.motDePasse,
-        decoration:
-            decorationChamp(indicatif: d.indicatif, erreur: widget.erreur),
+        decoration: decorationChamp(
+            indicatif: d.indicatif, erreur: widget.erreur, suffixe: oeil),
         onChanged: (v) => widget.ctl.poser(d.nom, v),
       ),
     );

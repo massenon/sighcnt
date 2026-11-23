@@ -196,7 +196,11 @@ class ChampAcces extends StatelessWidget {
     this.surValidation,
     this.cle,
     this.autofocus = false,
+    this.nomOeil,
   });
+
+  /// Préfixe de la clé de l'œil d'un champ masqué (`<nomOeil>:oeil`), par défaut la clé du champ.
+  final String? nomOeil;
   final String libelle;
   final TextEditingController controleur;
   final String? indicatif;
@@ -210,7 +214,13 @@ class ChampAcces extends StatelessWidget {
   final bool autofocus;
 
   @override
-  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+  Widget build(BuildContext context) => masque && suffixe == null
+      ? OeilMotDePasse(
+          nomCle: nomOeil ?? nomCleChamp(cle, 'acces:champ'),
+          construire: (_, cache, oeil) => _corps(cache, oeil))
+      : _corps(masque, suffixe);
+
+  Widget _corps(bool masque, Widget? suffixe) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         entete == null
             ? LibelleChamp(libelle)
             : Padding(
