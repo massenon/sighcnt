@@ -201,7 +201,7 @@ _Calcul _calculer(MatriceDroits base, Manifeste manifeste, Iterable<Map<String, 
         final pg = e.parGeste;
         if (pg != null && !e.hub) {
           final ouvert = ferm.ecranActif(e.id, e.module) && surchargeEcranExplicite(id, e.id) != false && (gestesParRole[id]?[pg] ?? false);
-          if (ouvert) droits[e.id] = const Droit(voir: true, editer: false, annuler: false);
+          if (ouvert) droits[e.id] = Droit(voir: true, editer: e.parGesteEcriture, annuler: e.parGesteEcriture);
           continue;
         }
         if (e.hub || !can(id, e)) continue;

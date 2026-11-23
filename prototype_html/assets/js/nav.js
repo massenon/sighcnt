@@ -707,8 +707,8 @@
             { id: 'm8-operations', label: 'Opérations de caisse', icon: 'scroll-text' },
             { id: 'm8-recettes', label: 'Recettes par période', icon: 'trending-up' },
             /* Lot PAIE-V2 : deux écrans ouverts par un GESTE réservé de la fiche RBAC (`parGeste`), jamais par une liste de rôles. */
-            { id: 'm8-modalites-versement', label: 'Modalités de versement', icon: 'settings-2', parGeste: 'regler_modalites_versement' },
-            { id: 'm8-rapprochement-mobile-money', label: 'Rapprochement mobile money', icon: 'smartphone', parGeste: 'rapprocher_mobile_money' },
+            { id: 'm8-modalites-versement', label: 'Modalités de versement', icon: 'settings-2', parGeste: 'regler_modalites_versement', parGesteEcriture: true },
+            { id: 'm8-rapprochement-mobile-money', label: 'Rapprochement mobile money', icon: 'smartphone', parGeste: 'rapprocher_mobile_money', parGesteEcriture: true },
           ],
         },
         {
@@ -1404,6 +1404,7 @@
       universel: !!item.universel,
       /* Un écran ouvert par un GESTE réservé (lecture seule) : sa visibilité vient du droit du geste, jamais d'une liste de rôles (lot SURV). */
       parGeste: item.parGeste || null,
+      parGesteEcriture: !!item.parGesteEcriture,   /* lot PAIE-V2 : l'écran ouvert par le geste ÉCRIT aussi (réglage, pointage) : le geste porte alors le droit d'écrire */
       /* Fichiers de script ajoutés à la page en plus de celui de son module. */
       scripts: item.scripts || null,
       /* Un écran du ruban qui N'EST QU'UNE AUTRE VUE d'un registre porte ses droits (vue mensuelle du calendrier fiscal). */
@@ -1766,7 +1767,8 @@
     if (!o && cano && cano.parGeste) {
       /* Écran ouvert par un geste : VOIR seulement (la lecture restreinte), jamais écrire ni annuler ; les commandes de l'écran ont leurs propres gestes. */
       var vg = droitGeste(roleId, cano.parGeste);
-      return { voir: vg, editer: false, annuler: false, origine: false, parGeste: true, lectureSeule: vg };
+      var ecrit = !!cano.parGesteEcriture;
+      return { voir: vg, editer: ecrit && vg, annuler: ecrit && vg, origine: false, parGeste: true, lectureSeule: vg && !ecrit };
     }
     if (!o && estUniversel(ecranId)) {
       /* Voir et écrire — exprimer un besoin, c'est écrire. Mais jamais

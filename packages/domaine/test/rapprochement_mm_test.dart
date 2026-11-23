@@ -23,6 +23,17 @@ void main() {
     expect(collectionPointagesMobileMoney, 'pointagesMobileMoney');
   });
 
+  test('le pointage voyage (gestion synchronisée, famille A) et ne va JAMAIS vers un téléphone (RG-13) ; l’identité est celle du CONTENU (pièce, opérateur, référence, version)', () {
+    expect(collectionsGestionSynchronisees, contains('pointagesMobileMoney'));
+    expect(collectionsGestionJamaisMobile, contains('pointagesMobileMoney'));
+    M p(Object? version, {String ref = 'MM-1'}) => {'factureNumero': 'F1', 'operateur': 'mtn', 'referenceTransaction': ref, 'version': version};
+    expect(identiteSyncGestion('pointagesMobileMoney', p(1)), startsWith('PMM-'));
+    expect(identiteSyncGestion('pointagesMobileMoney', p(1)), identiteSyncGestion('pointagesMobileMoney', p(1)));
+    expect(identiteSyncGestion('pointagesMobileMoney', p(1)), isNot(identiteSyncGestion('pointagesMobileMoney', p(2))));
+    expect(identiteSyncGestion('pointagesMobileMoney', p(1)), isNot(identiteSyncGestion('pointagesMobileMoney', p(1, ref: 'MM-2'))));
+    expect(identiteSyncGestion('pointagesMobileMoney', {'operateur': 'mtn'}), isNull);
+  });
+
   group('le contrôle d’un pointage : refus nommés (code, motif, geste)', () {
     for (final c in liste(v['controle'])) {
       test('${c['nom']}', () {

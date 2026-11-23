@@ -3424,6 +3424,7 @@
    "universel": false,
    "servant": null,
    "parGeste": "regler_modalites_versement",
+   "parGesteEcriture": true,
    "roles": [
     "caissier",
     "comptable",
@@ -3446,6 +3447,7 @@
    "universel": false,
    "servant": null,
    "parGeste": "rapprocher_mobile_money",
+   "parGesteEcriture": true,
    "roles": [
     "caissier",
     "comptable",

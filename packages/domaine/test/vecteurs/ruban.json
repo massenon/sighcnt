@@ -236,7 +236,9 @@
         "m8-factures-tiers",
         "m8-caisse",
         "m8-operations",
-        "m8-recettes"
+        "m8-recettes",
+        "m8-modalites-versement",
+        "m8-rapprochement-mobile-money"
        ]
       },
       {
@@ -1747,7 +1749,9 @@
         "m8-factures-tiers",
         "m8-caisse",
         "m8-operations",
-        "m8-recettes"
+        "m8-recettes",
+        "m8-modalites-versement",
+        "m8-rapprochement-mobile-money"
        ]
       },
       {
@@ -3289,7 +3293,8 @@
         "m8-factures-tiers",
         "m8-caisse",
         "m8-operations",
-        "m8-recettes"
+        "m8-recettes",
+        "m8-rapprochement-mobile-money"
        ]
       },
       {
