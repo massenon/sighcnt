@@ -2418,6 +2418,34 @@
     }
     return null;
   }
+  /** LOT PAIE-V2 (Direction, 23/11/2026, point 11) : l'ÉTAT DE CAISSE d'un jour par MODALITÉ et par OPÉRATEUR de mobile money, lu sur les VERSEMENTS (une pièce mixte est ventilée par ses versements,
+      jamais par un mode unique de la pièce). Un versement compte au jour où il a été reçu. Les pièces dont un encaissement du jour n'a laissé AUCUN versement (pièces d'avant le lot) sont
+      DITES « non ventilées » : leur modalité est non calculable, ce n'est pas zéro. Pur : rend { modalites, operateurs, total, nb, nonVentile }. */
+  function ventilationDuJour(jour) {
+    var jr = String(jour).slice(0, 10);
+    var vs = colVersements().all().filter(function (v) { return v.statut !== 'archive' && String(v.date).slice(0, 10) === jr; });
+    var parM = {}, parO = {}, ordreM = [], ordreO = [];
+    vs.forEach(function (v) {
+      if (!parM[v.modalite]) { parM[v.modalite] = { code: v.modalite, libelle: v.modaliteLibelle || v.modalite, nb: 0, montant: 0 }; ordreM.push(v.modalite); }
+      parM[v.modalite].nb += 1; parM[v.modalite].montant += Number(v.montant) || 0;
+      if (v.operateur) {
+        if (!parO[v.operateur]) { parO[v.operateur] = { code: v.operateur, libelle: v.operateurLibelle || v.operateur, nb: 0, montant: 0 }; ordreO.push(v.operateur); }
+        parO[v.operateur].nb += 1; parO[v.operateur].montant += Number(v.montant) || 0;
+      }
+    });
+    var ordre = function (codes, famille) { var base = D.versionsModalitesVersement(famille).map(function (r) { return r.code; }); return codes.slice().sort(function (a, b) { var ia = base.indexOf(a), ib = base.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || (a < b ? -1 : 1); }); };
+    var avecVersement = {};
+    vs.forEach(function (v) { avecVersement[v.factureNumero || v.factureId] = true; });
+    var nonV = col('factures').all().filter(function (f) {
+      return f.statut !== 'archive' && f.dernierReglement && String(f.dernierReglement.date).slice(0, 10) === jr && Number(f.dernierReglement.montant) > 0 && !avecVersement[f.numero] && !avecVersement[f.id];
+    });
+    return {
+      jour: jr, nb: vs.length, total: C.sum(vs, 'montant'),
+      modalites: ordre(ordreM, 'modalite').map(function (c) { return parM[c]; }),
+      operateurs: ordre(ordreO, 'operateur').map(function (c) { return parO[c]; }),
+      nonVentile: { nb: nonV.length, montant: nonV.length ? C.sum(nonV.map(function (f) { return { m: Number(f.dernierReglement.montant) }; }), 'm') : 0, pieces: nonV.map(function (f) { return f.numero; }) },
+    };
+  }
   /** Le résumé CALCULÉ d'une pièce : versé, reste dû, statut (jamais saisis) et ses versements. */
   function resumeVersements(factureId) {
     var fac = col('factures').get(factureId);
@@ -2528,7 +2556,7 @@
     return refus ? refus.code + ' : ' + refus.motif : null;
   });
   global.SIGH.versements = {
-    GESTE: GESTE_REGLER_MODALITES_VERSEMENT, controler: controlerVersements, controlerUn: refusUnVersement, refusTotalLignes: refusTotalLignes, reste: resteDuPiece, resume: resumeVersements, deLaPiece: versementsDePiece,
+    GESTE: GESTE_REGLER_MODALITES_VERSEMENT, controler: controlerVersements, controlerUn: refusUnVersement, refusTotalLignes: refusTotalLignes, ventilation: ventilationDuJour, reste: resteDuPiece, resume: resumeVersements, deLaPiece: versementsDePiece,
     definir: definirModaliteVersement, archiver: archiverModaliteVersement, peutRegler: peutReglerModalitesVersement, modaliteDepuisMode: modaliteDepuisMode, modePiece: modePieceDepuis,
     actives: D.modalitesVersementActives, aLaDate: D.modaliteVersementALaDate, libelle: D.libelleModaliteVersement, heritage: versementHeritage,
   };

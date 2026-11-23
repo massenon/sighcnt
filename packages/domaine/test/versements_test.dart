@@ -160,6 +160,34 @@ void main() {
     }
   });
 
+  group('l’état de caisse du jour par modalité et par opérateur (lot PAIE-V2, point 11)', () {
+    final ve = obj(v['ventilation']);
+    final entree = obj(ve['entree']);
+    for (final j in liste(ve['jours'])) {
+      test('journée du ${j['jour']}', () {
+        final r = ventilationDuJour(liste(entree['versements']), liste(entree['factures']), '${j['jour']}', fiches);
+        final s = obj(j['sortie']);
+        expect(r['nb'], s['nb']);
+        expect(r['total'], (s['total']! as num).toDouble());
+        String cle(Object? l) => [for (final x in (l! as List)) '${obj(x)['code']}:${obj(x)['nb']}:${(obj(x)['montant']! as num).toDouble()}'].join(',');
+        expect(cle(r['modalites']), cle(s['modalites']));
+        expect(cle(r['operateurs']), cle(s['operateurs']));
+        final a = obj(r['nonVentile']), b = obj(s['nonVentile']);
+        expect([a['nb'], a['montant'], a['pieces']], [b['nb'], (b['montant']! as num).toDouble(), b['pieces']]);
+      });
+    }
+    test('une pièce mixte est ventilée par ses VERSEMENTS (mobile money et espèces séparés), jamais par un mode unique', () {
+      final r = ventilationDuJour([
+        {'date': '2026-10-30', 'factureNumero': 'F1', 'modalite': 'mobile_money', 'modaliteLibelle': 'Mobile money', 'operateur': 'mtn', 'operateurLibelle': 'MTN Mobile Money', 'montant': 15000},
+        {'date': '2026-10-30', 'factureNumero': 'F1', 'modalite': 'especes', 'modaliteLibelle': 'Espèces', 'montant': 8500},
+      ], [
+        {'id': 'x', 'numero': 'F1', 'dernierReglement': {'date': '2026-10-30T10:00:00Z', 'montant': 23500}}
+      ], '2026-10-30', fiches);
+      expect([for (final x in (r['modalites']! as List)) '${obj(x)['code']}:${obj(x)['montant']}'], ['especes:8500.0', 'mobile_money:15000.0']);
+      expect(obj(r['nonVentile'])['nb'], 0, reason: 'la pièce a ses versements : rien n’est non ventilé');
+    });
+  });
+
   group('le mode porté par la pièce', () {
     for (final c in liste(v['modes'])) {
       test('${c['mode']}', () {

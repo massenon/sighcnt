@@ -2734,6 +2734,26 @@
             },
           })));
 
+        /* LOT PAIE-V2 (Direction, 23/11/2026, point 11) : l'encaissé du jour par MODALITÉ et par OPÉRATEUR de mobile money, lu sur les VERSEMENTS (une pièce mixte est ventilée par ses versements).
+           Une pièce réglée avant le lot, sans fiche de versement, est DITE « non ventilée » (modalité non calculable, jamais zéro). Export par le moteur commun des tableaux (`exporter_donnees`). */
+        var vent = global.SIGH.versements.ventilation(dateSel.value);
+        var lignesVent = vent.modalites.map(function (x) { return { rubrique: x.libelle, famille: 'Modalité', nb: x.nb, montant: x.montant }; })
+          .concat(vent.operateurs.map(function (x) { return { rubrique: x.libelle, famille: 'Opérateur de mobile money', nb: x.nb, montant: x.montant }; }));
+        vue.appendChild(el('div', { 'data-ventilation-modalites': '', 'data-total-versements': vent.total, 'data-non-ventile': vent.nonVentile.nb }, [
+          U.dataTable({
+            title: 'Encaissé du ' + C.dateFR(dateSel.value) + ' par modalité et par opérateur (versements)', rows: lignesVent, exportName: 'caisse-modalites-' + dateSel.value, pageSize: 15,
+            emptyMessage: 'Aucun versement enregistré ce jour.',
+            columns: [
+              { key: 'famille', label: 'Ventilation' },
+              { key: 'rubrique', label: 'Modalité ou opérateur' },
+              { key: 'nb', label: 'Versements', align: 'right', text: function (x) { return String(x.nb); } },
+              { key: 'montant', label: 'Montant reçu', align: 'right', text: function (x) { return C.money(x.montant, false); }, render: function (x) { return C.money(x.montant, false); } },
+            ],
+          }),
+          K.note('<strong>Total des versements du jour : ' + C.money(vent.total) + '</strong> (' + C.num(vent.nb) + ' versement(s)).'
+            + (vent.nonVentile.nb ? ' <strong>Non ventilé : ' + C.num(vent.nonVentile.nb) + ' pièce(s) réglées sans fiche de versement (pièces d’avant le lot) pour ' + C.money(vent.nonVentile.montant) + ' : leur modalité n’est pas calculable.</strong>' : ''), { tone: vent.nonVentile.nb ? 'warning' : 'info', icon: 'layers' }),
+        ]));
+
         /* Ventilation par mode de règlement */
         var parMode = D.MODES_PAIEMENT.slice(0, 4).map(function (m) {
           var sel = f.filter(function (x) { return x.modePaiement === m.id; });
@@ -2794,6 +2814,17 @@
                 { label: 'Opérations', key: 'nb', align: 'right' },
                 { label: 'Montant', key: 'montant', align: 'right', somme: true },
               ], parMode, { total: true }),
+            ]),
+            el('div', null, [
+              el('p.mb-1.mt-3.text-\\[11px\\].font-bold.uppercase.text-navy-900', { text: 'Encaissé par modalité et par opérateur (versements du jour)' }),
+              P.tableau([
+                { label: 'Ventilation', key: 'famille' }, { label: 'Modalité ou opérateur', key: 'rubrique' },
+                { label: 'Versements', key: 'nb', align: 'right' }, { label: 'Montant', key: 'montant', align: 'right' },
+              ], (function () { var v = global.SIGH.versements.ventilation(dateSel.value);
+                var l = v.modalites.map(function (x) { return { famille: 'Modalité', rubrique: x.libelle, nb: x.nb, montant: C.money(x.montant, false) }; })
+                  .concat(v.operateurs.map(function (x) { return { famille: 'Opérateur', rubrique: x.libelle, nb: x.nb, montant: C.money(x.montant, false) }; }));
+                if (v.nonVentile.nb) l.push({ famille: 'Non ventilé', rubrique: v.nonVentile.nb + ' pièce(s) sans fiche de versement : modalité non calculable', nb: '', montant: C.money(v.nonVentile.montant, false) });
+                return l; })()),
             ]),
             el('div', null, [
               el('p.mb-1.mt-3.text-\\[11px\\].font-bold.uppercase.text-navy-900', { text: 'Détail des factures' }),

@@ -169,6 +169,13 @@ const { ouvrirMaquette, ecrire } = require('./extraire');
       out.modes = [[[mtn(1, 'a')]], [[esp(1)]], [[esp(1), esp(1)]], [[esp(1), mtn(1, 'a')]], [[{ type: 'solde', modalite: 'mobile_money', operateur: 'celtiis', montant: 1, referenceTransaction: 'x' }]],
         [[{ type: 'solde', modalite: 'mobile_money', operateur: 'moov', montant: 1, referenceTransaction: 'x' }]], [[{ type: 'solde', modalite: 'tpe', montant: 1 }]]]
         .map((c) => ({ versements: propre(c[0]), mode: VS.modePiece(c[0]) }));
+      /* 7. LOT PAIE-V2 (point 11) : l'état de caisse du jour par modalité et par opérateur, lu sur les versements ; une pièce d'avant le lot est « non ventilée » */
+      const pieceAvant = S.collection('factures').insert({ id: 'FV-AVANT', numero: 'FV-AVANT', date: '2026-10-30', patientId: p.id, patient: 'Patient Vecteur', type: 'Facture', montantTTC: 7000, partPatient: 7000, montantPaye: 7000, reliquat: 0, statutPaiement: 'soldee',
+        dernierReglement: { date: '2026-10-30T08:00:00.000Z', montant: 7000, mode: 'especes' }, lignes: [] }).record; poseesPieces.push(pieceAvant.id);
+      const pieceNette = (f) => ({ id: f.id, numero: f.numero, statut: f.statut, dernierReglement: f.dernierReglement ? { date: f.dernierReglement.date, montant: f.dernierReglement.montant } : null });
+      const versNets = () => S.collection('versementsCaisse').all().filter((v) => v.statut !== 'archive').map((v) => ({ statut: v.statut, date: v.date, factureId: v.factureId, factureNumero: v.factureNumero, modalite: v.modalite, modaliteLibelle: v.modaliteLibelle, operateur: v.operateur || null, operateurLibelle: v.operateurLibelle || null, montant: v.montant }));
+      out.ventilation = { entree: { versements: propre(versNets()), factures: propre(S.collection('factures').all().filter((f) => f.statut !== 'archive' && f.dernierReglement).map(pieceNette)) },
+        jours: ['2026-10-30', '2026-10-31', '2026-10-29'].map((j) => ({ jour: j, sortie: propre(VS.ventilation(j)) })) };
       /* restitution : tout ce que les cas ont posé est archivé (RG-14) */
       ['versementsCaisse', 'ecritures', 'factures'].forEach((c) => S.collection(c).all().forEach((x) => { if (x.statut !== 'archive' && (c !== 'factures' || poseesPieces.indexOf(x.id) >= 0)) S.collection(c).archive(x.id, 'Vecteur : restauration'); }));
       S.collection('modalitesVersement').all().forEach((x) => { if (x.statut !== 'archive' && x.dateEffet) S.collection('modalitesVersement').archive(x.id, 'Vecteur : restauration'); });

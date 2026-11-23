@@ -546,7 +546,7 @@
  ],
  "fiches": [
   {
-   "id": "MVSxmvux6z26dnynb",
+   "id": "MVSxmvux6z2t1xvap",
    "statut": "actif",
    "famille": "modalite",
    "code": "cheque",
@@ -555,7 +555,7 @@
    "dateEffet": "2026-12-20",
    "motif": "Vecteur",
    "source": null,
-   "creeLe": "2026-10-30T12:00:00.510Z",
+   "creeLe": "2026-10-30T12:00:00.533Z",
    "creePar": "Admin Vecteur",
    "compte": "521000",
    "compteLibelle": "Chèque",
@@ -563,7 +563,7 @@
    "exigeOperateur": false
   },
   {
-   "id": "MVSxmvux6z26h8637",
+   "id": "MVSxmvux6z2t8d7u4",
    "statut": "actif",
    "famille": "modalite",
    "code": "mobile_money",
@@ -572,7 +572,7 @@
    "dateEffet": "2026-12-20",
    "motif": "Vecteur",
    "source": null,
-   "creeLe": "2026-10-30T12:00:00.510Z",
+   "creeLe": "2026-10-30T12:00:00.533Z",
    "creePar": "Admin Vecteur",
    "compte": "521000",
    "compteLibelle": "Mobile money",
@@ -580,7 +580,7 @@
    "exigeOperateur": true
   },
   {
-   "id": "MVSxmvux6z260fxgi",
+   "id": "MVSxmvux6z2txrg3u",
    "statut": "actif",
    "famille": "modalite",
    "code": "tpe",
@@ -589,7 +589,7 @@
    "dateEffet": "2026-11-25",
    "motif": "Vecteur : terminal rendu",
    "source": null,
-   "creeLe": "2026-10-30T12:00:00.510Z",
+   "creeLe": "2026-10-30T12:00:00.533Z",
    "creePar": "Admin Vecteur",
    "compte": "521000",
    "compteLibelle": "TPE (carte bancaire)",
@@ -597,7 +597,7 @@
    "exigeOperateur": false
   },
   {
-   "id": "MVSxmvux6z26nxcak",
+   "id": "MVSxmvux6z2sukuib",
    "statut": "actif",
    "famille": "modalite",
    "code": "cheque",
@@ -606,7 +606,7 @@
    "dateEffet": "2026-11-05",
    "motif": "Vecteur : nouvelle modalité",
    "source": null,
-   "creeLe": "2026-10-30T12:00:00.510Z",
+   "creeLe": "2026-10-30T12:00:00.532Z",
    "creePar": "Admin Vecteur",
    "compte": "521000",
    "compteLibelle": "Chèque",
@@ -614,7 +614,7 @@
    "exigeOperateur": false
   },
   {
-   "id": "MVSxmvux6z25f4tpo",
+   "id": "MVSxmvux6z2s57b1r",
    "statut": "actif",
    "famille": "operateur",
    "code": "moov",
@@ -623,11 +623,11 @@
    "dateEffet": "2026-12-10",
    "motif": "Vecteur : contrat renouvelé",
    "source": null,
-   "creeLe": "2026-10-30T12:00:00.509Z",
+   "creeLe": "2026-10-30T12:00:00.532Z",
    "creePar": "Admin Vecteur"
   },
   {
-   "id": "MVSxmvux6z252qkz7",
+   "id": "MVSxmvux6z2siptv0",
    "statut": "actif",
    "famille": "operateur",
    "code": "moov",
@@ -636,7 +636,7 @@
    "dateEffet": "2026-11-25",
    "motif": "Vecteur : contrat résilié",
    "source": null,
-   "creeLe": "2026-10-30T12:00:00.509Z",
+   "creeLe": "2026-10-30T12:00:00.532Z",
    "creePar": "Admin Vecteur"
   },
   {
@@ -2796,7 +2796,7 @@
      }
     ],
     "_creePar": "Admin Vecteur",
-    "_creeLe": "2026-10-30T12:00:00.515Z"
+    "_creeLe": "2026-10-30T12:00:00.535Z"
    },
    "etapes": [
     {
@@ -2859,7 +2859,7 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.515Z"
+      "_creeLe": "2026-10-30T12:00:00.535Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -2996,7 +2996,7 @@
      }
     ],
     "_creePar": "Admin Vecteur",
-    "_creeLe": "2026-10-30T12:00:00.522Z"
+    "_creeLe": "2026-10-30T12:00:00.542Z"
    },
    "etapes": [
     {
@@ -3063,7 +3063,7 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.522Z"
+      "_creeLe": "2026-10-30T12:00:00.542Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -3164,7 +3164,7 @@
         "partPatient": 10000,
         "statutPaiement": "paye",
         "montantRegle": 10000,
-        "payeLe": "2026-10-30T12:00:00.522Z",
+        "payeLe": "2026-10-30T12:00:00.542Z",
         "payePar": "Admin Vecteur"
        },
        {
@@ -3191,11 +3191,11 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.522Z",
+      "_creeLe": "2026-10-30T12:00:00.542Z",
       "modePaiement": "especes",
       "baseMecef": 10000,
       "dernierReglement": {
-       "date": "2026-10-30T12:00:00.522Z",
+       "date": "2026-10-30T12:00:00.542Z",
        "montant": 10000,
        "mode": "especes",
        "lignes": [
@@ -3204,11 +3204,11 @@
        "encaissePar": "Admin Vecteur"
       },
       "_modifiePar": "Admin Vecteur",
-      "_modifieLe": "2026-10-30T12:00:00.522Z"
+      "_modifieLe": "2026-10-30T12:00:00.542Z"
      },
      "ecrituresAvant": [
       {
-       "id": "ECRxmvux6z2isyj73",
+       "id": "ECRxmvux6z32hzdgb",
        "pieceId": "FV-S2",
        "compte": "706000",
        "debit": 0,
@@ -3218,7 +3218,7 @@
        "statut": "brouillon"
       },
       {
-       "id": "ECRxmvux6z2ik9g8p",
+       "id": "ECRxmvux6z32xvmjm",
        "pieceId": "FV-S2",
        "compte": "571000",
        "debit": 10000,
@@ -3334,7 +3334,7 @@
      }
     ],
     "_creePar": "Admin Vecteur",
-    "_creeLe": "2026-10-30T12:00:00.524Z"
+    "_creeLe": "2026-10-30T12:00:00.543Z"
    },
    "etapes": [
     {
@@ -3390,7 +3390,7 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.524Z"
+      "_creeLe": "2026-10-30T12:00:00.543Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -3498,22 +3498,22 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.524Z",
+      "_creeLe": "2026-10-30T12:00:00.543Z",
       "modePaiement": "especes",
       "baseMecef": 0,
       "dernierReglement": {
-       "date": "2026-10-30T12:00:00.524Z",
+       "date": "2026-10-30T12:00:00.543Z",
        "montant": 5000,
        "mode": "especes",
        "lignes": [],
        "encaissePar": "Admin Vecteur"
       },
       "_modifiePar": "Admin Vecteur",
-      "_modifieLe": "2026-10-30T12:00:00.524Z"
+      "_modifieLe": "2026-10-30T12:00:00.543Z"
      },
      "ecrituresAvant": [
       {
-       "id": "ECRxmvux6z2k1w7d8",
+       "id": "ECRxmvux6z34spw2j",
        "pieceId": "FV-S3",
        "compte": "706000",
        "debit": 0,
@@ -3523,7 +3523,7 @@
        "statut": "brouillon"
       },
       {
-       "id": "ECRxmvux6z2k0nhmc",
+       "id": "ECRxmvux6z3419kp8",
        "pieceId": "FV-S3",
        "compte": "571000",
        "debit": 5000,
@@ -3627,7 +3627,7 @@
         "partPatient": 10000,
         "statutPaiement": "paye",
         "montantRegle": 10000,
-        "payeLe": "2026-10-30T12:00:00.524Z",
+        "payeLe": "2026-10-30T12:00:00.544Z",
         "payePar": "Admin Vecteur"
        },
        {
@@ -3643,11 +3643,11 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.524Z",
+      "_creeLe": "2026-10-30T12:00:00.543Z",
       "modePaiement": "especes",
       "baseMecef": 10000,
       "dernierReglement": {
-       "date": "2026-10-30T12:00:00.524Z",
+       "date": "2026-10-30T12:00:00.544Z",
        "montant": 5000,
        "mode": "especes",
        "lignes": [
@@ -3656,11 +3656,11 @@
        "encaissePar": "Admin Vecteur"
       },
       "_modifiePar": "Admin Vecteur",
-      "_modifieLe": "2026-10-30T12:00:00.524Z"
+      "_modifieLe": "2026-10-30T12:00:00.544Z"
      },
      "ecrituresAvant": [
       {
-       "id": "ECRxmvux6z2l844j9",
+       "id": "ECRxmvux6z34f38lm",
        "pieceId": "FV-S3",
        "compte": "706000",
        "debit": 0,
@@ -3670,7 +3670,7 @@
        "statut": "brouillon"
       },
       {
-       "id": "ECRxmvux6z2lpelch",
+       "id": "ECRxmvux6z34ytqzb",
        "pieceId": "FV-S3",
        "compte": "571000",
        "debit": 5000,
@@ -3680,7 +3680,7 @@
        "statut": "brouillon"
       },
       {
-       "id": "ECRxmvux6z2k1w7d8",
+       "id": "ECRxmvux6z34spw2j",
        "pieceId": "FV-S3",
        "compte": "706000",
        "debit": 0,
@@ -3690,7 +3690,7 @@
        "statut": "brouillon"
       },
       {
-       "id": "ECRxmvux6z2k0nhmc",
+       "id": "ECRxmvux6z3419kp8",
        "pieceId": "FV-S3",
        "compte": "571000",
        "debit": 5000,
@@ -3812,7 +3812,7 @@
      }
     ],
     "_creePar": "Admin Vecteur",
-    "_creeLe": "2026-10-30T12:00:00.526Z"
+    "_creeLe": "2026-10-30T12:00:00.545Z"
    },
    "etapes": [
     {
@@ -3886,7 +3886,7 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.526Z"
+      "_creeLe": "2026-10-30T12:00:00.545Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -4009,7 +4009,7 @@
         "partPatient": 9000,
         "statutPaiement": "paye",
         "montantRegle": 9000,
-        "payeLe": "2026-10-30T12:00:00.526Z",
+        "payeLe": "2026-10-30T12:00:00.545Z",
         "payePar": "Admin Vecteur"
        },
        {
@@ -4023,7 +4023,7 @@
         "partPatient": 9000,
         "statutPaiement": "paye",
         "montantRegle": 9000,
-        "payeLe": "2026-10-30T12:00:00.526Z",
+        "payeLe": "2026-10-30T12:00:00.545Z",
         "payePar": "Admin Vecteur"
        },
        {
@@ -4039,11 +4039,11 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.526Z",
+      "_creeLe": "2026-10-30T12:00:00.545Z",
       "modePaiement": "mixte",
       "baseMecef": 18000,
       "dernierReglement": {
-       "date": "2026-10-30T12:00:00.526Z",
+       "date": "2026-10-30T12:00:00.545Z",
        "montant": 18000,
        "mode": "mixte",
        "lignes": [
@@ -4053,11 +4053,11 @@
        "encaissePar": "Admin Vecteur"
       },
       "_modifiePar": "Admin Vecteur",
-      "_modifieLe": "2026-10-30T12:00:00.526Z"
+      "_modifieLe": "2026-10-30T12:00:00.545Z"
      },
      "ecrituresAvant": [
       {
-       "id": "ECRxmvux6z2nguzek",
+       "id": "ECRxmvux6z36kluyr",
        "pieceId": "FV-S4",
        "compte": "706000",
        "debit": 0,
@@ -4067,7 +4067,7 @@
        "statut": "brouillon"
       },
       {
-       "id": "ECRxmvux6z2nj6d2j",
+       "id": "ECRxmvux6z36t7erv",
        "pieceId": "FV-S4",
        "compte": "521000",
        "debit": 9000,
@@ -4077,7 +4077,7 @@
        "statut": "brouillon"
       },
       {
-       "id": "ECRxmvux6z2n7p1d3",
+       "id": "ECRxmvux6z36i5abd",
        "pieceId": "FV-S4",
        "compte": "706000",
        "debit": 0,
@@ -4087,7 +4087,7 @@
        "statut": "brouillon"
       },
       {
-       "id": "ECRxmvux6z2nyba8u",
+       "id": "ECRxmvux6z36w9o2e",
        "pieceId": "FV-S4",
        "compte": "571000",
        "debit": 9000,
@@ -4202,7 +4202,7 @@
      }
     ],
     "_creePar": "Admin Vecteur",
-    "_creeLe": "2026-10-30T12:00:00.528Z"
+    "_creeLe": "2026-10-30T12:00:00.547Z"
    },
    "etapes": [
     {
@@ -4258,7 +4258,7 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.528Z"
+      "_creeLe": "2026-10-30T12:00:00.547Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -4362,7 +4362,7 @@
         "partPatient": 4000,
         "statutPaiement": "paye",
         "montantRegle": 4000,
-        "payeLe": "2026-10-30T12:00:00.529Z",
+        "payeLe": "2026-10-30T12:00:00.547Z",
         "payePar": "Admin Vecteur"
        },
        {
@@ -4378,11 +4378,11 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.528Z",
+      "_creeLe": "2026-10-30T12:00:00.547Z",
       "modePaiement": "especes",
       "baseMecef": 4000,
       "dernierReglement": {
-       "date": "2026-10-30T12:00:00.529Z",
+       "date": "2026-10-30T12:00:00.547Z",
        "montant": 4000,
        "mode": "especes",
        "lignes": [
@@ -4391,11 +4391,11 @@
        "encaissePar": "Admin Vecteur"
       },
       "_modifiePar": "Admin Vecteur",
-      "_modifieLe": "2026-10-30T12:00:00.529Z"
+      "_modifieLe": "2026-10-30T12:00:00.547Z"
      },
      "ecrituresAvant": [
       {
-       "id": "ECRxmvux6z2pvsc6q",
+       "id": "ECRxmvux6z38hc7bv",
        "pieceId": "FV-S5",
        "compte": "706000",
        "debit": 0,
@@ -4405,7 +4405,7 @@
        "statut": "brouillon"
       },
       {
-       "id": "ECRxmvux6z2plkq7b",
+       "id": "ECRxmvux6z38kctxc",
        "pieceId": "FV-S5",
        "compte": "411110",
        "debit": 16500,
@@ -4415,7 +4415,7 @@
        "statut": "brouillon"
       },
       {
-       "id": "ECRxmvux6z2ppcnfg",
+       "id": "ECRxmvux6z38jt0x5",
        "pieceId": "FV-S5",
        "compte": "571000",
        "debit": 4000,
@@ -4526,7 +4526,7 @@
      }
     ],
     "_creePar": "Admin Vecteur",
-    "_creeLe": "2026-10-30T12:00:00.530Z"
+    "_creeLe": "2026-10-30T12:00:00.549Z"
    },
    "etapes": [
     {
@@ -4582,7 +4582,7 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.530Z"
+      "_creeLe": "2026-10-30T12:00:00.549Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -4651,7 +4651,7 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.530Z"
+      "_creeLe": "2026-10-30T12:00:00.549Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -4755,7 +4755,7 @@
      }
     ],
     "_creePar": "Admin Vecteur",
-    "_creeLe": "2026-10-30T12:00:00.531Z"
+    "_creeLe": "2026-10-30T12:00:00.550Z"
    },
    "etapes": [
     {
@@ -4812,7 +4812,7 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.531Z"
+      "_creeLe": "2026-10-30T12:00:00.550Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -4888,7 +4888,7 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.531Z"
+      "_creeLe": "2026-10-30T12:00:00.550Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -5003,7 +5003,7 @@
      }
     ],
     "_creePar": "Admin Vecteur",
-    "_creeLe": "2026-10-30T12:00:00.533Z"
+    "_creeLe": "2026-10-30T12:00:00.552Z"
    },
    "etapes": [
     {
@@ -5048,7 +5048,7 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.533Z"
+      "_creeLe": "2026-10-30T12:00:00.552Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -5141,16 +5141,16 @@
         "partPatient": 5000,
         "statutPaiement": "paye",
         "montantRegle": 5000,
-        "payeLe": "2026-10-30T12:00:00.533Z",
+        "payeLe": "2026-10-30T12:00:00.552Z",
         "payePar": "Admin Vecteur"
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.533Z",
+      "_creeLe": "2026-10-30T12:00:00.552Z",
       "modePaiement": "especes",
       "baseMecef": 5000,
       "dernierReglement": {
-       "date": "2026-10-30T12:00:00.533Z",
+       "date": "2026-10-30T12:00:00.552Z",
        "montant": 5000,
        "mode": "especes",
        "lignes": [
@@ -5159,7 +5159,7 @@
        "encaissePar": "Admin Vecteur"
       },
       "_modifiePar": "Admin Vecteur",
-      "_modifieLe": "2026-10-30T12:00:00.534Z",
+      "_modifieLe": "2026-10-30T12:00:00.552Z",
       "codeRetour": "OK-200",
       "motifRefusMecef": null,
       "ifuClient": null,
@@ -5174,13 +5174,13 @@
       "aibCharge": null,
       "aibChargeArretee": null,
       "numeroMecef": "MECEF2000007",
-      "dateTransmission": "2026-10-30T12:00:00.534Z",
+      "dateTransmission": "2026-10-30T12:00:00.552Z",
       "aibMontant": 0,
       "normalisePar": "Admin Vecteur"
      },
      "ecrituresAvant": [
       {
-       "id": "ECRxmvux6z2uxnbks",
+       "id": "ECRxmvux6z3ca6o81",
        "pieceId": "FV-S8",
        "compte": "706000",
        "debit": 0,
@@ -5190,7 +5190,7 @@
        "statut": "brouillon"
       },
       {
-       "id": "ECRxmvux6z2um67bg",
+       "id": "ECRxmvux6z3cxcmze",
        "pieceId": "FV-S8",
        "compte": "571000",
        "debit": 5000,
@@ -5271,7 +5271,7 @@
      }
     ],
     "_creePar": "Admin Vecteur",
-    "_creeLe": "2026-10-30T12:00:00.534Z"
+    "_creeLe": "2026-10-30T12:00:00.553Z"
    },
    "etapes": [
     {
@@ -5348,7 +5348,7 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.534Z"
+      "_creeLe": "2026-10-30T12:00:00.553Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -5478,7 +5478,7 @@
      }
     ],
     "_creePar": "Admin Vecteur",
-    "_creeLe": "2026-10-30T12:00:00.541Z"
+    "_creeLe": "2026-10-30T12:00:00.554Z"
    },
    "etapes": [
     {
@@ -5536,7 +5536,7 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.541Z"
+      "_creeLe": "2026-10-30T12:00:00.554Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -5607,7 +5607,7 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.541Z"
+      "_creeLe": "2026-10-30T12:00:00.554Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -5678,7 +5678,7 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.541Z"
+      "_creeLe": "2026-10-30T12:00:00.554Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -5782,7 +5782,7 @@
      }
     ],
     "_creePar": "Admin Vecteur",
-    "_creeLe": "2026-10-30T12:00:00.542Z"
+    "_creeLe": "2026-10-30T12:00:00.555Z"
    },
    "etapes": [
     {
@@ -5838,7 +5838,7 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.542Z"
+      "_creeLe": "2026-10-30T12:00:00.555Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -5937,7 +5937,7 @@
         "partPatient": 10000,
         "statutPaiement": "paye",
         "montantRegle": 10000,
-        "payeLe": "2026-10-30T12:00:00.542Z",
+        "payeLe": "2026-10-30T12:00:00.555Z",
         "payePar": "Admin Vecteur"
        },
        {
@@ -5953,11 +5953,11 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.542Z",
+      "_creeLe": "2026-10-30T12:00:00.555Z",
       "modePaiement": "especes",
       "baseMecef": 10000,
       "dernierReglement": {
-       "date": "2026-10-30T12:00:00.542Z",
+       "date": "2026-10-30T12:00:00.555Z",
        "montant": 10000,
        "mode": "especes",
        "lignes": [
@@ -5966,11 +5966,11 @@
        "encaissePar": "Admin Vecteur"
       },
       "_modifiePar": "Admin Vecteur",
-      "_modifieLe": "2026-10-30T12:00:00.542Z"
+      "_modifieLe": "2026-10-30T12:00:00.555Z"
      },
      "ecrituresAvant": [
       {
-       "id": "ECRxmvux6z33gpaa2",
+       "id": "ECRxmvux6z3fw7kge",
        "pieceId": "FV-C3",
        "compte": "706000",
        "debit": 0,
@@ -5980,7 +5980,7 @@
        "statut": "brouillon"
       },
       {
-       "id": "ECRxmvux6z33tujb0",
+       "id": "ECRxmvux6z3fcus9b",
        "pieceId": "FV-C3",
        "compte": "571000",
        "debit": 10000,
@@ -6045,7 +6045,7 @@
         "partPatient": 10000,
         "statutPaiement": "paye",
         "montantRegle": 10000,
-        "payeLe": "2026-10-30T12:00:00.542Z",
+        "payeLe": "2026-10-30T12:00:00.555Z",
         "payePar": "Admin Vecteur"
        },
        {
@@ -6061,11 +6061,11 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.542Z",
+      "_creeLe": "2026-10-30T12:00:00.555Z",
       "modePaiement": "especes",
       "baseMecef": 10000,
       "dernierReglement": {
-       "date": "2026-10-30T12:00:00.542Z",
+       "date": "2026-10-30T12:00:00.555Z",
        "montant": 10000,
        "mode": "especes",
        "lignes": [
@@ -6074,11 +6074,11 @@
        "encaissePar": "Admin Vecteur"
       },
       "_modifiePar": "Admin Vecteur",
-      "_modifieLe": "2026-10-30T12:00:00.542Z"
+      "_modifieLe": "2026-10-30T12:00:00.555Z"
      },
      "ecrituresAvant": [
       {
-       "id": "ECRxmvux6z33gpaa2",
+       "id": "ECRxmvux6z3fw7kge",
        "pieceId": "FV-C3",
        "compte": "706000",
        "debit": 0,
@@ -6088,7 +6088,7 @@
        "statut": "brouillon"
       },
       {
-       "id": "ECRxmvux6z33tujb0",
+       "id": "ECRxmvux6z3fcus9b",
        "pieceId": "FV-C3",
        "compte": "571000",
        "debit": 10000,
@@ -6135,7 +6135,7 @@
     "statutMecef": "en_attente",
     "lignes": [],
     "_creePar": "Admin Vecteur",
-    "_creeLe": "2026-10-30T12:00:00.544Z"
+    "_creeLe": "2026-10-30T12:00:00.556Z"
    },
    "etapes": [
     {
@@ -6168,7 +6168,7 @@
       "statutMecef": "en_attente",
       "lignes": [],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.544Z"
+      "_creeLe": "2026-10-30T12:00:00.556Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -6214,7 +6214,7 @@
       "statutMecef": "en_attente",
       "lignes": [],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.544Z"
+      "_creeLe": "2026-10-30T12:00:00.556Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -6296,7 +6296,7 @@
      }
     ],
     "_creePar": "Admin Vecteur",
-    "_creeLe": "2026-10-30T12:00:00.546Z"
+    "_creeLe": "2026-10-30T12:00:00.557Z"
    },
    "etapes": [
     {
@@ -6341,7 +6341,7 @@
        }
       ],
       "_creePar": "Admin Vecteur",
-      "_creeLe": "2026-10-30T12:00:00.546Z"
+      "_creeLe": "2026-10-30T12:00:00.557Z"
      },
      "ecrituresAvant": [],
      "rangDepart": 0,
@@ -6650,5 +6650,456 @@
    ],
    "mode": "tpe"
   }
- ]
+ ],
+ "ventilation": {
+  "entree": {
+   "versements": [
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S9",
+     "factureNumero": "FV-S9",
+     "modalite": "especes",
+     "modaliteLibelle": "Espèces",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 2000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-C4",
+     "factureNumero": "FV-C4",
+     "modalite": "especes",
+     "modaliteLibelle": "Espèces",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 5000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-C3",
+     "factureNumero": "FV-C3",
+     "modalite": "especes",
+     "modaliteLibelle": "Espèces",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 10000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-C2",
+     "factureNumero": "FV-C2",
+     "modalite": "especes",
+     "modaliteLibelle": "Espèces",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 10000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-C1",
+     "factureNumero": "FV-C1",
+     "modalite": "especes",
+     "modaliteLibelle": "Espèces",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 5000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-C1",
+     "factureNumero": "FV-C1",
+     "modalite": "mobile_money",
+     "modaliteLibelle": "Mobile money",
+     "operateur": "mtn",
+     "operateurLibelle": "MTN Mobile Money",
+     "montant": 10000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S8",
+     "factureNumero": "FV-S8",
+     "modalite": "especes",
+     "modaliteLibelle": "Espèces",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 5000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S7",
+     "factureNumero": "FV-S7",
+     "modalite": "especes",
+     "modaliteLibelle": "Espèces",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 22500
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S7",
+     "factureNumero": "FV-S7",
+     "modalite": "mobile_money",
+     "modaliteLibelle": "Mobile money",
+     "operateur": "mtn",
+     "operateurLibelle": "MTN Mobile Money",
+     "montant": 1000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S6",
+     "factureNumero": "FV-S6",
+     "modalite": "especes",
+     "modaliteLibelle": "Espèces",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 15000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S5",
+     "factureNumero": "FV-S5",
+     "modalite": "mobile_money",
+     "modaliteLibelle": "Mobile money",
+     "operateur": "mtn",
+     "operateurLibelle": "MTN Mobile Money",
+     "montant": 3000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S5",
+     "factureNumero": "FV-S5",
+     "modalite": "especes",
+     "modaliteLibelle": "Espèces",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 4000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S4",
+     "factureNumero": "FV-S4",
+     "modalite": "tpe",
+     "modaliteLibelle": "TPE (carte bancaire)",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 5500
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S4",
+     "factureNumero": "FV-S4",
+     "modalite": "mobile_money",
+     "modaliteLibelle": "Mobile money",
+     "operateur": "mtn",
+     "operateurLibelle": "MTN Mobile Money",
+     "montant": 9000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S4",
+     "factureNumero": "FV-S4",
+     "modalite": "especes",
+     "modaliteLibelle": "Espèces",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 9000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S3",
+     "factureNumero": "FV-S3",
+     "modalite": "especes",
+     "modaliteLibelle": "Espèces",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 12000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S3",
+     "factureNumero": "FV-S3",
+     "modalite": "especes",
+     "modaliteLibelle": "Espèces",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 5000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S3",
+     "factureNumero": "FV-S3",
+     "modalite": "especes",
+     "modaliteLibelle": "Espèces",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 5000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S2",
+     "factureNumero": "FV-S2",
+     "modalite": "especes",
+     "modaliteLibelle": "Espèces",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 17000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S2",
+     "factureNumero": "FV-S2",
+     "modalite": "especes",
+     "modaliteLibelle": "Espèces",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 10000
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S1",
+     "factureNumero": "FV-S1",
+     "modalite": "especes",
+     "modaliteLibelle": "Espèces",
+     "operateur": null,
+     "operateurLibelle": null,
+     "montant": 8500
+    },
+    {
+     "statut": "actif",
+     "date": "2026-10-30",
+     "factureId": "FV-S1",
+     "factureNumero": "FV-S1",
+     "modalite": "mobile_money",
+     "modaliteLibelle": "Mobile money",
+     "operateur": "mtn",
+     "operateurLibelle": "MTN Mobile Money",
+     "montant": 15000
+    }
+   ],
+   "factures": [
+    {
+     "id": "FV-AVANT",
+     "numero": "FV-AVANT",
+     "statut": "actif",
+     "dernierReglement": {
+      "date": "2026-10-30T08:00:00.000Z",
+      "montant": 7000
+     }
+    },
+    {
+     "id": "FV-S9",
+     "numero": "FV-S9",
+     "statut": "actif",
+     "dernierReglement": {
+      "date": "2026-10-30T12:00:00.557Z",
+      "montant": 2000
+     }
+    },
+    {
+     "id": "FV-C4",
+     "numero": "FV-C4",
+     "statut": "actif",
+     "dernierReglement": {
+      "date": "2026-10-30T12:00:00.556Z",
+      "montant": 5000
+     }
+    },
+    {
+     "id": "FV-C3",
+     "numero": "FV-C3",
+     "statut": "actif",
+     "dernierReglement": {
+      "date": "2026-10-30T12:00:00.555Z",
+      "montant": 10000
+     }
+    },
+    {
+     "id": "FV-C2",
+     "numero": "FV-C2",
+     "statut": "actif",
+     "dernierReglement": {
+      "date": "2026-10-30T12:00:00.554Z",
+      "montant": 10000
+     }
+    },
+    {
+     "id": "FV-C1",
+     "numero": "FV-C1",
+     "statut": "actif",
+     "dernierReglement": {
+      "date": "2026-10-30T12:00:00.553Z",
+      "montant": 15000
+     }
+    },
+    {
+     "id": "FV-S8",
+     "numero": "FV-S8",
+     "statut": "actif",
+     "dernierReglement": {
+      "date": "2026-10-30T12:00:00.552Z",
+      "montant": 5000
+     }
+    },
+    {
+     "id": "FV-S7",
+     "numero": "FV-S7",
+     "statut": "actif",
+     "dernierReglement": {
+      "date": "2026-10-30T12:00:00.550Z",
+      "montant": 23500
+     }
+    },
+    {
+     "id": "FV-S6",
+     "numero": "FV-S6",
+     "statut": "actif",
+     "dernierReglement": {
+      "date": "2026-10-30T12:00:00.549Z",
+      "montant": 15000
+     }
+    },
+    {
+     "id": "FV-S5",
+     "numero": "FV-S5",
+     "statut": "actif",
+     "dernierReglement": {
+      "date": "2026-10-30T12:00:00.548Z",
+      "montant": 3000
+     }
+    },
+    {
+     "id": "FV-S4",
+     "numero": "FV-S4",
+     "statut": "actif",
+     "dernierReglement": {
+      "date": "2026-10-30T12:00:00.546Z",
+      "montant": 5500
+     }
+    },
+    {
+     "id": "FV-S3",
+     "numero": "FV-S3",
+     "statut": "actif",
+     "dernierReglement": {
+      "date": "2026-10-30T12:00:00.545Z",
+      "montant": 12000
+     }
+    },
+    {
+     "id": "FV-S2",
+     "numero": "FV-S2",
+     "statut": "actif",
+     "dernierReglement": {
+      "date": "2026-10-30T12:00:00.543Z",
+      "montant": 17000
+     }
+    },
+    {
+     "id": "FV-S1",
+     "numero": "FV-S1",
+     "statut": "actif",
+     "dernierReglement": {
+      "date": "2026-10-30T12:00:00.537Z",
+      "montant": 23500
+     }
+    }
+   ]
+  },
+  "jours": [
+   {
+    "jour": "2026-10-30",
+    "sortie": {
+     "jour": "2026-10-30",
+     "nb": 22,
+     "total": 188500,
+     "modalites": [
+      {
+       "code": "especes",
+       "libelle": "Espèces",
+       "nb": 16,
+       "montant": 145000
+      },
+      {
+       "code": "mobile_money",
+       "libelle": "Mobile money",
+       "nb": 5,
+       "montant": 38000
+      },
+      {
+       "code": "tpe",
+       "libelle": "TPE (carte bancaire)",
+       "nb": 1,
+       "montant": 5500
+      }
+     ],
+     "operateurs": [
+      {
+       "code": "mtn",
+       "libelle": "MTN Mobile Money",
+       "nb": 5,
+       "montant": 38000
+      }
+     ],
+     "nonVentile": {
+      "nb": 1,
+      "montant": 7000,
+      "pieces": [
+       "FV-AVANT"
+      ]
+     }
+    }
+   },
+   {
+    "jour": "2026-10-31",
+    "sortie": {
+     "jour": "2026-10-31",
+     "nb": 0,
+     "total": 0,
+     "modalites": [],
+     "operateurs": [],
+     "nonVentile": {
+      "nb": 0,
+      "montant": 0,
+      "pieces": []
+     }
+    }
+   },
+   {
+    "jour": "2026-10-29",
+    "sortie": {
+     "jour": "2026-10-29",
+     "nb": 0,
+     "total": 0,
+     "modalites": [],
+     "operateurs": [],
+     "nonVentile": {
+      "nb": 0,
+      "montant": 0,
+      "pieces": []
+     }
+    }
+   }
+  ]
+ }
 }

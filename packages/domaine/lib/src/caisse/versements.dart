@@ -275,3 +275,56 @@ RefusVersement? refusTotalLignes(Map<String, Object?> fac, List<String>? ligneId
   }
   return null;
 }
+
+/// LOT PAIE-V2 (Direction, 23/11/2026, point 11) : l'ÉTAT DE CAISSE d'un jour par MODALITÉ et par OPÉRATEUR de mobile money, lu sur les VERSEMENTS (une pièce mixte est ventilée par ses versements).
+/// Port de `SIGH.versements.ventilation` de la maquette. Un versement compte au jour où il a été reçu ; les pièces dont un encaissement du jour n'a laissé AUCUN versement (pièces d'avant le lot) sont
+/// dites « non ventilées » : leur modalité est non calculable, ce n'est pas zéro. [fiches] ordonne les lignes comme les modalités paramétrées.
+Map<String, Object?> ventilationDuJour(List<Map<String, Object?>> versements, List<Map<String, Object?>> factures, String jour, List<Map<String, Object?>> fiches) {
+  final jr = _jour(jour);
+  final vs = [for (final v in versements) if (v['statut'] != 'archive' && _jour(v['date']) == jr) v];
+  final parM = <String, Map<String, Object?>>{}, parO = <String, Map<String, Object?>>{};
+  void ajoute(Map<String, Map<String, Object?>> t, Object? code, Object? libelle, double m) {
+    final k = '$code';
+    final l = t.putIfAbsent(k, () => {'code': k, 'libelle': libelle ?? k, 'nb': 0, 'montant': 0.0});
+    l['nb'] = (l['nb']! as int) + 1;
+    l['montant'] = (l['montant']! as double) + m;
+  }
+
+  for (final v in vs) {
+    ajoute(parM, v['modalite'], v['modaliteLibelle'], _n(v['montant']));
+    if (v['operateur'] != null) ajoute(parO, v['operateur'], v['operateurLibelle'], _n(v['montant']));
+  }
+  List<Map<String, Object?>> ordonne(Map<String, Map<String, Object?>> t, String famille) {
+    final base = [for (final r in versionsModalitesVersement(fiches, famille)) '${r['code']}'];
+    final codes = t.keys.toList()
+      ..sort((a, b) {
+        final ia = base.contains(a) ? base.indexOf(a) : 99, ib = base.contains(b) ? base.indexOf(b) : 99;
+        return ia != ib ? ia.compareTo(ib) : a.compareTo(b);
+      });
+    return [for (final c in codes) t[c]!];
+  }
+
+  final avec = <String>{for (final v in vs) '${v['factureNumero'] ?? v['factureId']}'};
+  final nonV = [
+    for (final f in factures)
+      if (f['statut'] != 'archive' &&
+          f['dernierReglement'] is Map &&
+          _jour((f['dernierReglement']! as Map)['date']) == jr &&
+          _n((f['dernierReglement']! as Map)['montant']) > 0 &&
+          !avec.contains('${f['numero']}') &&
+          !avec.contains('${f['id']}'))
+        f
+  ];
+  return {
+    'jour': jr,
+    'nb': vs.length,
+    'total': vs.fold<double>(0, (n, v) => n + _n(v['montant'])),
+    'modalites': ordonne(parM, 'modalite'),
+    'operateurs': ordonne(parO, 'operateur'),
+    'nonVentile': {
+      'nb': nonV.length,
+      'montant': nonV.fold<double>(0, (n, f) => n + _n((f['dernierReglement']! as Map)['montant'])),
+      'pieces': [for (final f in nonV) '${f['numero']}'],
+    },
+  };
+}

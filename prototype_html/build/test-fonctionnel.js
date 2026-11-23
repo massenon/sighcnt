@@ -31258,6 +31258,36 @@ async function viderMessages(page) {
     await PAIEV.restituer(depart);
     verifier('Aucune erreur JavaScript', erreursJS.filter((x) => !/Failed to load resource|403|404|409|413|415|401/.test(x)).length === 0, erreursJS.join(' | '));
   });
+
+  await etape(async () => {
+    scenario('Vague 354 : lot PAIE-V2, l’état de caisse du jour par modalité et par opérateur de mobile money, lu sur les versements (pièce mixte ventilée, pièce d’avant le lot « non ventilée » jamais zéro), export par le moteur commun au geste exporter_donnees');
+    erreursJS = [];
+    const depart = await PAIEV.sauver(['factures', 'versementsCaisse', 'ecritures', 'taches', 'modalitesVersement']);
+    await PAIEV.session('admin');
+    const a = await page.evaluate(() => { const S = window.SIGH.store, C = window.SIGH.core, PR = window.SIGH.parcours, VS = window.SIGH.versements, N = window.SIGH.nav;
+      const p = S.collection('patients').active()[0]; const j = C.iso(C.aujourdhui());
+      const mk = (num, l) => S.collection('factures').insert({ numero: num, date: j, patientId: p.id, patient: 'Patient PAIEV', patientCode: p.code, type: 'Consultation', montantTTC: l.reduce((n, x) => n + x, 0), montantHT: l.reduce((n, x) => n + x, 0), partAssurance: 0, partPatient: l.reduce((n, x) => n + x, 0), montantPaye: 0, reliquat: l.reduce((n, x) => n + x, 0),
+        statutPaiement: 'impayee', statutMecef: 'en_attente', lignes: l.map((m, i) => ({ id: 'L00' + (i + 1), categorie: 'acte', designation: 'A' + i, quantite: 1, prixUnitaire: m, montant: m, partAssureur: 0, partPatient: m, statutPaiement: 'du' })) }).record;
+      const f1 = mk('FAC-PV-354A', [15000, 8500]), f2 = mk('FAC-PV-354B', [6000]);
+      const avant = VS.ventilation(j);
+      PR.encaisser(f1.id, { versements: [{ type: 'acompte', modalite: 'mobile_money', operateur: 'mtn', referenceTransaction: 'V1', montant: 15000 }, { type: 'solde', modalite: 'especes', montant: 8500 }] });
+      PR.encaisser(f2.id, { versements: [{ type: 'solde', modalite: 'mobile_money', operateur: 'moov', referenceTransaction: 'V2', montant: 6000 }] });
+      const vieille = S.collection('factures').insert({ numero: 'FAC-PV-354V', date: j, patientId: p.id, patient: 'Patient PAIEV', type: 'Consultation', montantTTC: 7000, partPatient: 7000, montantPaye: 7000, reliquat: 0, statutPaiement: 'soldee', dernierReglement: { date: new Date().toISOString(), montant: 7000, mode: 'especes' }, lignes: [] }).record;
+      const v = VS.ventilation(j);
+      return { j, avant: { total: avant.total, nv: avant.nonVentile.nb }, v, droit: { admin: N.droitGeste('admin', 'exporter_donnees'), caissier: N.droitGeste('caissier', 'exporter_donnees') }, vieille: vieille.numero }; });
+    const par = (l, c) => (l.filter((x) => x.code === c)[0] || {}).montant;
+    verifier('Une pièce mixte (15 000 mobile money MTN + 8 500 espèces) et une pièce Moov (6 000) sont ventilées par leurs VERSEMENTS : espèces 8 500, mobile money 21 000, MTN 15 000, Moov 6 000',
+      par(a.v.modalites, 'especes') - (a.avant.total && 0) >= 8500 && a.v.total - a.avant.total === 29500 && a.v.operateurs.filter((x) => x.code === 'mtn').length === 1 && par(a.v.operateurs, 'moov') >= 6000, JSON.stringify(a.v));
+    verifier('La pièce réglée avant le lot (règlement du jour sans fiche de versement) est DITE « non ventilée » (non calculable), pas comptée comme zéro ni répartie au hasard', a.v.nonVentile.nb === a.avant.nv + 1 && a.v.nonVentile.pieces.indexOf('FAC-PV-354V') >= 0 && a.v.nonVentile.montant >= 7000, JSON.stringify(a.v.nonVentile));
+    await ouvrir('m8-caisse.html');
+    const ui = await page.evaluate(() => { const b = document.querySelector('[data-ventilation-modalites]'); const t = b ? b.textContent : '';
+      return { present: !!b, total: b && Number(b.getAttribute('data-total-versements')), nv: b && Number(b.getAttribute('data-non-ventile')), mtn: /MTN Mobile Money/.test(t), mobile: /Mobile money/.test(t), nonVent: /Non ventilé/.test(t) && /n’est pas calculable/.test(t),
+        export: b ? [...b.querySelectorAll('button')].filter((x) => /xport|CSV|Excel|xlsx/i.test(x.textContent + (x.title || '') + (x.getAttribute('aria-label') || ''))).length : -1 }; });
+    verifier('L’écran « État de caisse » porte le bloc par modalité et opérateur (MTN, mobile money), le total des versements et la mention « non ventilé … n’est pas calculable »', ui.present && ui.total >= 29500 && ui.nv >= 1 && ui.mtn && ui.mobile && ui.nonVent, JSON.stringify(ui));
+    verifier('L’export du bloc passe par le moteur commun des tableaux : sa commande suit le geste exporter_donnees (présente pour qui le détient, ABSENTE sinon)', (a.droit.admin ? ui.export >= 1 : ui.export === 0), JSON.stringify([a.droit, ui.export]));
+    await PAIEV.restituer(depart);
+    verifier('Aucune erreur JavaScript', erreursJS.filter((x) => !/Failed to load resource|403|404|409|413|415|401/.test(x)).length === 0, erreursJS.join(' | '));
+  });
   /* LOT PAIE-V FIN */
 
 

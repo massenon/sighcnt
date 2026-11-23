@@ -65,12 +65,12 @@ Map<String, Object?> mtn(num montant, [String? ref = 'M123']) =>
     {'type': 'acompte', 'modalite': 'mobile_money', 'operateur': 'mtn', 'montant': montant, if (ref != null && ref.isNotEmpty) 'referenceTransaction': ref};
 Map<String, Object?> esp(num montant, [String type = 'solde']) => {'type': type, 'modalite': 'especes', 'montant': montant};
 
-Future<void> ouvrir(WidgetTester t, Magasin m, {String role = 'admin'}) async {
+Future<void> ouvrir(WidgetTester t, Magasin m, {String role = 'admin', String ecran = 'm8-paiements'}) async {
   t.view.physicalSize = const Size(1600, 1000);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.resetPhysicalSize);
   await t.pumpWidget(SighPoste(
-      key: UniqueKey(), donnees: donnees, config: ConfigPoste(mode: ModePoste.fileul, role: role), ecranInitial: 'm8-paiements', magasin: m, horloge: () => auj));
+      key: UniqueKey(), donnees: donnees, config: ConfigPoste(mode: ModePoste.fileul, role: role), ecranInitial: ecran, magasin: m, horloge: () => auj));
   for (var i = 0; i < 4; i++) {
     await t.pump(const Duration(milliseconds: 100));
   }
@@ -322,6 +322,22 @@ void main() {
     expect(vp(m, 'A').length, 1);
     expect(find.text('Reçu de paiement'), findsWidgets);
     expect(find.textContaining('VERSEMENTS'), findsWidgets, reason: 'le reçu détaille les versements');
+    await t.pump(const Duration(seconds: 15));
+  });
+
+  testWidgets('état de caisse du jour : l’encaissé par modalité et par opérateur est lu sur les VERSEMENTS (pièce mixte ventilée), la pièce d’avant le lot est dite non ventilée', (t) async {
+    final m = jeu();
+    encaisserFacture(m, 'A', versements: [mtn(15000), esp(8500)], maintenant: auj);
+    // Une pièce réglée AVANT le lot : un règlement du jour, aucune fiche de versement (modalité non calculable, jamais zéro).
+    m.collection('factures').ajouterSansJournal({...piece('V', [7000]), 'statutPaiement': 'soldee', 'montantPaye': 7000, 'reliquat': 0, 'dernierReglement': {'date': auj.toIso8601String(), 'montant': 7000, 'mode': 'especes'}});
+    await ouvrir(t, m, ecran: 'm8-caisse');
+    expect(find.byKey(const Key('caisse:ventilation-modalites')), findsOneWidget);
+    expect(find.textContaining('Mobile money'), findsWidgets);
+    expect(find.textContaining('MTN Mobile Money'), findsWidgets);
+    final note = t.widget<Text>(find.descendant(of: find.byKey(const Key('caisse:total-versements')), matching: find.byType(Text)).first).data!;
+    expect(note, contains(money(23500)));
+    expect(note, contains('Non ventilé : 1 pièce(s)'));
+    expect(note, contains('modalité n’est pas calculable'));
     await t.pump(const Duration(seconds: 15));
   });
 
