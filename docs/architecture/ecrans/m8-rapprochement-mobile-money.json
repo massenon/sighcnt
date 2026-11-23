@@ -1,0 +1,46 @@
+{
+ "id": "m8-rapprochement-mobile-money",
+ "module": "M8",
+ "domaine": "Financier",
+ "libelleManifeste": "Rapprochement mobile money",
+ "acces": "ouvert",
+ "titre": "Rapprochement mobile money",
+ "description": "Versements de mobile money par opérateur et par période, rapprochés par leur référence du relevé de l’opérateur saisi à la main.",
+ "fil": [
+  "Accueil",
+  "Financier",
+  "Facturation & Caisse",
+  "Rapprochement mobile money"
+ ],
+ "actions": [
+  "Tableau de bord facturation",
+  "Nouvelle facture",
+  "Facturation & Caisse"
+ ],
+ "regle": [],
+ "onglets": [],
+ "kpis": [
+  "Versements mobile money",
+  "Montant",
+  "À rapprocher",
+  "Écarts"
+ ],
+ "cartes": [
+  "Par opérateur",
+  "Versements de mobile money"
+ ],
+ "tableaux": [],
+ "commandes": [
+  "Colonnes",
+  "Exporter"
+ ],
+ "champs": [
+  "Opérateur",
+  "Du",
+  "Au",
+  "Référence",
+  "État"
+ ],
+ "nbTableaux": 0,
+ "nbKpis": 4
+}
