@@ -19,7 +19,7 @@ Engendré par `prototype_html/build/gen-schema-pg.js` à partir du magasin du pr
 | `m5` — M5 Laboratoire | 9 | 0 | 135 | 0 |
 | `m6` — M6 Pharmacie & stocks | 8 | 1 | 82 | 0 |
 | `m7` — M7 Achats & fournisseurs | 6 | 4 | 78 | 0 |
-| `m8` — M8 Facturation & caisse | 9 | 2 | 223 | 29 |
+| `m8` — M8 Facturation & caisse | 10 | 2 | 241 | 3 |
 | `m9` — M9 Assurances & créances | 5 | 1 | 60 | 0 |
 | `socle` — Socle commun (référentiels lus par plusieurs modules) | 4 | 0 | 59 | 0 |
 | `sup` — Support | 1 | 0 | 17 | 0 |
@@ -3539,7 +3539,7 @@ Table fille `m8.factures_tiers_lignes` — 0 lignes : ligne_id text, montant int
 | `motif_archivage` | _motifArchivage | text |  |
 | `reglement_numero` | reglementNumero | text |  |
 
-### `m8.modalites_versement` (collection « modalitesVersement », 8 fiches)
+### `m8.modalites_versement` (collection « modalitesVersement », 0 fiches)
 
 | Colonne | Champ | Type | Référence |
 |---|---|---|---|
@@ -3558,6 +3558,29 @@ Table fille `m8.factures_tiers_lignes` — 0 lignes : ligne_id text, montant int
 | `compte_libelle` | compteLibelle | text |  |
 | `exige_operateur` | exigeOperateur | boolean |  |
 | `exige_reference` | exigeReference | boolean |  |
+
+### `m8.pointages_mobile_money` (collection « pointagesMobileMoney », 3 fiches)
+
+| Colonne | Champ | Type | Référence |
+|---|---|---|---|
+| `id` | id | text |  |
+| `statut` | statut | text |  |
+| `versement_id` | versementId | text |  |
+| `facture_numero` | factureNumero | text |  |
+| `operateur` | operateur | text |  |
+| `operateur_libelle` | operateurLibelle | text |  |
+| `reference_transaction` | referenceTransaction | text |  |
+| `montant_versement` | montantVersement | integer |  |
+| `releve_montant` | releveMontant | integer |  |
+| `releve_reference` | releveReference | text |  |
+| `releve_date` | releveDate | date |  |
+| `ecart` | ecart | integer |  |
+| `etat` | etat | text |  |
+| `version` | version | integer |  |
+| `signe_par` | signePar | text |  |
+| `signe_role` | signeRole | text |  |
+| `signe_le` | signeLe | timestamptz |  |
+| `motif` | motif | text |  |
 
 ### `m8.reglements_tiers` (collection « reglementsTiers », 0 fiches)
 
@@ -3609,7 +3632,7 @@ Table fille `m8.factures_tiers_lignes` — 0 lignes : ligne_id text, montant int
 | `modifie_par` | _modifiePar | text |  |
 | `motif` | motif | text |  |
 
-### `m8.versements_caisse` (collection « versementsCaisse », 21 fiches)
+### `m8.versements_caisse` (collection « versementsCaisse », 0 fiches)
 
 | Colonne | Champ | Type | Référence |
 |---|---|---|---|

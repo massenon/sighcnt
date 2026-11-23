@@ -434,7 +434,15 @@ async function viderMessages(page) {
         à l'état de départ par le magasin brut (fiches posées par la sonde archivées, fiches changées rétablies), puis attend l'écriture au serveur. */
     restituer: async (d) => {
       const autres = Object.assign({}, d); const mv = autres.modalitesVersement; delete autres.modalitesVersement;
+      /* `rbac` : une fiche posée par la sonde (rôle sans fiche d'origine) est RETIRÉE du magasin brut, pas archivée : une fiche archivée restreint encore le rôle (il perd les gestes que la fiche ne liste pas)
+         et le scénario suivant en hérite (dépendance d'ordre mesurée : « exporter_donnees » perdu par l'administrateur). */
+      const rb = autres.rbac; delete autres.rbac;
       await FISC2.restituer(autres);
+      if (rb !== undefined) {
+        await attendreEcritures();
+        await page.evaluate((x) => { const S = window.SIGH.store; S.raw().rbac = JSON.parse(x); S.save(); window.SIGH.nav.invaliderRbac(); }, rb);
+        await attendreEcritures();
+      }
       if (mv !== undefined) {
         await page.evaluate((x) => { const S = window.SIGH.store; const saved = JSON.parse(x); const ids = {}; saved.forEach((r) => { ids[r.id] = r; });
           S.raw().modalitesVersement = S.raw().modalitesVersement.map((cur) => ids[cur.id] ? Object.assign({}, ids[cur.id]) : Object.assign({}, cur, { statut: 'archive' }));
@@ -31275,7 +31283,7 @@ async function viderMessages(page) {
       PR.encaisser(f2.id, { versements: [{ type: 'solde', modalite: 'mobile_money', operateur: 'moov', referenceTransaction: 'V2', montant: 6000 }] });
       const vieille = S.collection('factures').insert({ numero: 'FAC-PV-354V', date: j, patientId: p.id, patient: 'Patient PAIEV', type: 'Consultation', montantTTC: 7000, partPatient: 7000, montantPaye: 7000, reliquat: 0, statutPaiement: 'soldee', dernierReglement: { date: new Date().toISOString(), montant: 7000, mode: 'especes' }, lignes: [] }).record;
       const v = VS.ventilation(j);
-      return { j, avant: { total: avant.total, nv: avant.nonVentile.nb }, v, droit: { admin: N.droitGeste('admin', 'exporter_donnees'), caissier: N.droitGeste('caissier', 'exporter_donnees') }, vieille: vieille.numero }; });
+      return { rbacAdmin: JSON.stringify(S.collection('rbac').all().filter((x) => x.role === 'admin').map((x) => [x.statut, Object.keys(x.droitsGestes || {}).length, x.archive])), j, avant: { total: avant.total, nv: avant.nonVentile.nb }, v, droit: { admin: N.droitGeste('admin', 'exporter_donnees'), caissier: N.droitGeste('caissier', 'exporter_donnees') }, vieille: vieille.numero }; });
     const par = (l, c) => (l.filter((x) => x.code === c)[0] || {}).montant;
     verifier('Une pièce mixte (15 000 mobile money MTN + 8 500 espèces) et une pièce Moov (6 000) sont ventilées par leurs VERSEMENTS : espèces 8 500, mobile money 21 000, MTN 15 000, Moov 6 000',
       par(a.v.modalites, 'especes') - (a.avant.total && 0) >= 8500 && a.v.total - a.avant.total === 29500 && a.v.operateurs.filter((x) => x.code === 'mtn').length === 1 && par(a.v.operateurs, 'moov') >= 6000, JSON.stringify(a.v));
@@ -31285,7 +31293,7 @@ async function viderMessages(page) {
       return { present: !!b, total: b && Number(b.getAttribute('data-total-versements')), nv: b && Number(b.getAttribute('data-non-ventile')), mtn: /MTN Mobile Money/.test(t), mobile: /Mobile money/.test(t), nonVent: /Non ventilé/.test(t) && /n’est pas calculable/.test(t),
         export: b ? [...b.querySelectorAll('button')].filter((x) => /xport|CSV|Excel|xlsx/i.test(x.textContent + (x.title || '') + (x.getAttribute('aria-label') || ''))).length : -1 }; });
     verifier('L’écran « État de caisse » porte le bloc par modalité et opérateur (MTN, mobile money), le total des versements et la mention « non ventilé … n’est pas calculable »', ui.present && ui.total >= 29500 && ui.nv >= 1 && ui.mtn && ui.mobile && ui.nonVent, JSON.stringify(ui));
-    verifier('L’export du bloc passe par le moteur commun des tableaux : sa commande suit le geste exporter_donnees (présente pour qui le détient, ABSENTE sinon)', (a.droit.admin ? ui.export >= 1 : ui.export === 0), JSON.stringify([a.droit, ui.export]));
+    verifier('L’export du bloc passe par le moteur commun des tableaux : sa commande suit le geste exporter_donnees (présente pour qui le détient, ABSENTE sinon)', (a.droit.admin ? ui.export >= 1 : ui.export === 0), JSON.stringify([a.droit, ui.export, a.rbacAdmin]));
     await PAIEV.restituer(depart);
     verifier('Aucune erreur JavaScript', erreursJS.filter((x) => !/Failed to load resource|403|404|409|413|415|401/.test(x)).length === 0, erreursJS.join(' | '));
   });

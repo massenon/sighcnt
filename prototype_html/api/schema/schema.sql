@@ -7299,6 +7299,49 @@ ALTER TABLE "m8"."modalites_versement" ADD COLUMN IF NOT EXISTS "extra" jsonb; -
 COMMENT ON TABLE "m8"."modalites_versement" IS 'Collection « modalitesVersement » — M8 Facturation & caisse';
 CREATE INDEX IF NOT EXISTS "ix_modalites_versement_code" ON "m8"."modalites_versement" ("code");
 CREATE INDEX IF NOT EXISTS "ix_modalites_versement_statut" ON "m8"."modalites_versement" ("statut");
+CREATE TABLE IF NOT EXISTS "m8"."pointages_mobile_money" (
+  "id" text PRIMARY KEY,
+  "statut" text,
+  "versement_id" text,
+  "facture_numero" text,
+  "operateur" text,
+  "operateur_libelle" text,
+  "reference_transaction" text,
+  "montant_versement" integer,
+  "releve_montant" integer,
+  "releve_reference" text,
+  "releve_date" date,
+  "ecart" integer,
+  "etat" text,
+  "version" integer,
+  "signe_par" text,
+  "signe_role" text,
+  "signe_le" timestamptz,
+  "motif" text,
+  "extra" jsonb
+);
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "statut" text; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "versement_id" text; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "facture_numero" text; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "operateur" text; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "operateur_libelle" text; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "reference_transaction" text; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "montant_versement" integer; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "releve_montant" integer; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "releve_reference" text; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "releve_date" date; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "ecart" integer; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "etat" text; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "version" integer; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "signe_par" text; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "signe_role" text; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "signe_le" timestamptz; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "motif" text; -- @montee
+ALTER TABLE "m8"."pointages_mobile_money" ADD COLUMN IF NOT EXISTS "extra" jsonb; -- @montee
+COMMENT ON TABLE "m8"."pointages_mobile_money" IS 'Collection « pointagesMobileMoney » — M8 Facturation & caisse';
+CREATE INDEX IF NOT EXISTS "ix_pointages_mobile_money_statut" ON "m8"."pointages_mobile_money" ("statut");
+CREATE INDEX IF NOT EXISTS "ix_pointages_mobile_money_versement_id" ON "m8"."pointages_mobile_money" ("versement_id");
+CREATE INDEX IF NOT EXISTS "ix_pointages_mobile_money_etat" ON "m8"."pointages_mobile_money" ("etat");
 CREATE TABLE IF NOT EXISTS "m8"."reglements_tiers" (
   "id" text PRIMARY KEY,
   "date" date,

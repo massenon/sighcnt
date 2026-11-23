@@ -4344,6 +4344,31 @@ CREATE TABLE IF NOT EXISTS "m8"."modalites_versement" (
 COMMENT ON TABLE "m8"."modalites_versement" IS 'Collection « modalitesVersement » — M8 Facturation & caisse';
 CREATE INDEX IF NOT EXISTS "ix_modalites_versement_code" ON "m8"."modalites_versement" ("code");
 CREATE INDEX IF NOT EXISTS "ix_modalites_versement_statut" ON "m8"."modalites_versement" ("statut");
+CREATE TABLE IF NOT EXISTS "m8"."pointages_mobile_money" (
+  "id" text PRIMARY KEY,
+  "statut" text,
+  "versement_id" text,
+  "facture_numero" text,
+  "operateur" text,
+  "operateur_libelle" text,
+  "reference_transaction" text,
+  "montant_versement" integer,
+  "releve_montant" integer,
+  "releve_reference" text,
+  "releve_date" date,
+  "ecart" integer,
+  "etat" text,
+  "version" integer,
+  "signe_par" text,
+  "signe_role" text,
+  "signe_le" timestamptz,
+  "motif" text,
+  "extra" jsonb
+);
+COMMENT ON TABLE "m8"."pointages_mobile_money" IS 'Collection « pointagesMobileMoney » — M8 Facturation & caisse';
+CREATE INDEX IF NOT EXISTS "ix_pointages_mobile_money_statut" ON "m8"."pointages_mobile_money" ("statut");
+CREATE INDEX IF NOT EXISTS "ix_pointages_mobile_money_versement_id" ON "m8"."pointages_mobile_money" ("versement_id");
+CREATE INDEX IF NOT EXISTS "ix_pointages_mobile_money_etat" ON "m8"."pointages_mobile_money" ("etat");
 CREATE TABLE IF NOT EXISTS "m8"."reglements_tiers" (
   "id" text PRIMARY KEY,
   "date" date,
