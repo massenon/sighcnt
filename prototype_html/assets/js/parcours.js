@@ -2555,6 +2555,105 @@
     var refus = refusUnVersement(fac, rec, rec.date || aujIso(), Math.max(deja, 0));
     return refus ? refus.code + ' : ' + refus.motif : null;
   });
+
+  /* ==========================================================================
+   * LE RAPPROCHEMENT MOBILE MONEY PAR LA RÉFÉRENCE (lot PAIE-V2, Direction, 23/11/2026, point 12)
+   * --------------------------------------------------------------------------
+   * Le comptable POINTE un versement de mobile money contre le RELEVÉ de l'opérateur qu'il saisit à la main (montant, référence, date) : jamais d'appel à un opérateur. Le pointage est une
+   * collection VERSIONNÉE et SIGNÉE (`pointagesMobileMoney`, une fiche par version, jamais réécrite : qui, quand, sous quel rôle) ; l'état d'un versement est celui de sa DERNIÈRE version :
+   * « à rapprocher » (aucun pointage), « rapproché » (relevé égal), « écart » (relevé différent, ÉCART NOMMÉ en francs, motif obligatoire) ; un écart se régularise par une version suivante.
+   * Un versement rapproché ne se repointe pas. Rien ne se supprime. Geste réservé `rapprocher_mobile_money` (droit de la fiche RBAC, jamais un nom de rôle) ; la collection refuse aussi.
+   * ======================================================================== */
+  var GESTE_RAPPROCHER_MM = 'rapprocher_mobile_money';
+  META.pointagesMobileMoney = { module: 'M8', entite: 'pointage mobile money', prefix: 'PMM' };
+  function colPointagesMM() { return col('pointagesMobileMoney'); }
+  function peutRapprocherMM(role) {
+    var N = global.SIGH.nav;
+    return !!(N && N.droitGeste && N.droitGeste(role == null ? roleCourant() : role, GESTE_RAPPROCHER_MM));
+  }
+  function normRefMM(x) { return String(x == null ? '' : x).replace(/\s+/g, '').toUpperCase(); }
+  /** Les pointages d'un versement, de la première à la dernière version. */
+  function pointagesDuVersement(versementId) {
+    return colPointagesMM().all().filter(function (p) { return p.statut !== 'archive' && p.versementId === versementId; }).sort(function (a, b) { return (a.version || 0) - (b.version || 0); });
+  }
+  /** L'état d'un versement : { code: 'a_rapprocher' | 'rapproche' | 'ecart', libelle, ecart?, version, pointage? }. */
+  function etatRapprochementMM(versementId) {
+    var l = pointagesDuVersement(versementId), d = l[l.length - 1];
+    if (!d) return { code: 'a_rapprocher', libelle: 'À rapprocher', version: 0 };
+    return d.etat === 'rapproche' ? { code: 'rapproche', libelle: 'Rapproché', version: d.version, pointage: d } : { code: 'ecart', libelle: 'Écart de ' + (d.ecart > 0 ? '+' : '') + C.money(d.ecart), ecart: d.ecart, version: d.version, pointage: d };
+  }
+  /** Les versements de mobile money filtrés : { operateur, du, au, reference, etat }, du plus récent au plus ancien, chacun avec son état. */
+  function versementsMobileMoney(f) {
+    f = f || {};
+    var ref = normRefMM(f.reference);
+    return colVersements().all().filter(function (v) { return v.statut !== 'archive' && v.modalite === 'mobile_money' && v.operateur; }).filter(function (v) {
+      var j = String(v.date).slice(0, 10);
+      return (!f.operateur || v.operateur === f.operateur) && (!f.du || j >= f.du) && (!f.au || j <= f.au) && (!ref || normRefMM(v.referenceTransaction).indexOf(ref) >= 0);
+    }).map(function (v) { return { versement: v, etat: etatRapprochementMM(v.id) }; })
+      .filter(function (x) { return !f.etat || x.etat.code === f.etat; })
+      .sort(function (a, b) { return String(b.versement.horodatage).localeCompare(String(a.versement.horodatage)); });
+  }
+  /** Totaux par opérateur : { operateur, libelle, nb, montant, rapproches, ecarts, aRapprocher }. */
+  function totauxMobileMoneyParOperateur(rows) {
+    var t = {}, ordre = [];
+    rows.forEach(function (x) {
+      var v = x.versement, o = t[v.operateur];
+      if (!o) { o = t[v.operateur] = { operateur: v.operateur, libelle: v.operateurLibelle || v.operateur, nb: 0, montant: 0, rapproches: 0, ecarts: 0, aRapprocher: 0 }; ordre.push(v.operateur); }
+      o.nb += 1; o.montant += Number(v.montant) || 0;
+      if (x.etat.code === 'rapproche') o.rapproches += 1; else if (x.etat.code === 'ecart') o.ecarts += 1; else o.aRapprocher += 1;
+    });
+    return ordre.sort().map(function (k) { return t[k]; });
+  }
+  /** Contrôle pur d'un pointage : null si recevable, sinon le refus nommé. `s` : { releveMontant, releveReference, releveDate, motif }. */
+  function refusPointageMM(v, existants, s, jourMax) {
+    if (!v) return refusCfg('RAPPROCHEMENT_VERSEMENT_INCONNU', 'Le versement à rapprocher n’existe pas.', 'Choisir un versement de la liste.');
+    if (v.modalite !== 'mobile_money' || !v.operateur) return refusCfg('RAPPROCHEMENT_NON_MOBILE_MONEY', 'Seul un versement de mobile money se rapproche d’un relevé d’opérateur.', 'Choisir un versement de mobile money.');
+    var n = Number(s.releveMontant);
+    if (s.releveMontant === '' || s.releveMontant == null || !isFinite(n) || n !== Math.floor(n) || n <= 0) return refusCfg('RAPPROCHEMENT_MONTANT_INVALIDE', 'Le montant du relevé est un nombre entier de francs strictement positif (reçu « ' + (s.releveMontant == null ? '' : s.releveMontant) + ' »).', 'Saisir le montant tel que le relevé de l’opérateur le porte.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s.releveDate || '')) || (jourMax && String(s.releveDate) > jourMax)) return refusCfg('RAPPROCHEMENT_DATE_INVALIDE', 'La date du relevé est illisible ou dans le futur (reçu « ' + (s.releveDate || '') + ' »).', 'Saisir la date de l’opération au relevé (AAAA-MM-JJ, au plus aujourd’hui).');
+    if (!normRefMM(s.releveReference)) return refusCfg('RAPPROCHEMENT_RELEVE_REFERENCE_ABSENTE', 'La référence du relevé est obligatoire : c’est elle qui rapproche le versement de la ligne du relevé.', 'Recopier la référence de la transaction telle que le relevé de l’opérateur la porte.');
+    if (normRefMM(s.releveReference) !== normRefMM(v.referenceTransaction)) return refusCfg('RAPPROCHEMENT_REFERENCE_DIFFERENTE', 'La référence du relevé (' + s.releveReference + ') n’est pas celle du versement (' + (v.referenceTransaction || 'aucune') + ').', 'Vérifier la ligne du relevé : une autre référence est une autre transaction.');
+    var d = existants[existants.length - 1];
+    if (d && d.etat === 'rapproche') return refusCfg('RAPPROCHEMENT_DEJA_RAPPROCHE', 'Ce versement est déjà rapproché (version ' + d.version + ') : un pointage rapproché ne se reprend pas.', 'Rien à faire ; une erreur se signale à la Direction.');
+    var ecart = n - Number(v.montant);
+    if (ecart !== 0 && String(s.motif || '').trim().length < 3) return refusCfg('RAPPROCHEMENT_ECART_SANS_MOTIF', 'Le relevé (' + C.money(n) + ') diffère du versement (' + C.money(v.montant) + ') : écart de ' + (ecart > 0 ? '+' : '') + C.money(ecart) + '. Un motif est obligatoire.', 'Saisir le motif de l’écart (frais d’opérateur, erreur de saisie, versement partiel).', { ecart: ecart });
+    return null;
+  }
+  function pointerMM(o) {
+    o = o || {};
+    if (!peutRapprocherMM()) return refusCfg('RAPPROCHEMENT_RESERVE', 'Rapprocher un versement de mobile money est un droit réservé de la fiche du rôle : « ' + libelleRole(roleCourant()) + ' » ne l’a pas.', 'Demander à un rôle qui détient le droit « Rapprocher le mobile money » (matrice des droits).', { roles: global.SIGH.nav.rolesAvecGeste(GESTE_RAPPROCHER_MM) });
+    var v = colVersements().get(o.versementId), ex = pointagesDuVersement(o.versementId);
+    var refus = refusPointageMM(v, ex, o, aujIso());
+    if (refus) return refus;
+    var n = Number(o.releveMontant), ecart = n - Number(v.montant);
+    var fiche = { versementId: v.id, factureNumero: v.factureNumero, operateur: v.operateur, operateurLibelle: v.operateurLibelle, referenceTransaction: v.referenceTransaction, montantVersement: Number(v.montant), releveMontant: n,
+      releveReference: String(o.releveReference).trim(), releveDate: String(o.releveDate), ecart: ecart, etat: ecart === 0 ? 'rapproche' : 'ecart', version: ex.length + 1,
+      signePar: acteur(), signeRole: roleCourant(), signeLe: new Date().toISOString() };
+    if (ecart !== 0 || String(o.motif || '').trim()) fiche.motif = String(o.motif).trim();
+    var res = colPointagesMM().insert(fiche, { journal: { action: ecart === 0 ? 'Mobile money : versement rapproché' : 'Mobile money : écart relevé', module: 'M8', entite: 'pointagesMobileMoney', avant: { etat: etatRapprochementMM(v.id).code },
+      apres: { versement: v.id, reference: v.referenceTransaction, version: fiche.version, releve: n, ecart: ecart, signePar: fiche.signePar } } });
+    if (!res) return refusCfg('RAPPROCHEMENT_ECRITURE_REFUSEE', 'Le magasin a refusé l’écriture du pointage.', 'Relire le journal.');
+    return { ok: true, id: res.record.id, etat: fiche.etat, ecart: ecart, version: fiche.version, undo: res.undo };
+  }
+  S.garder('pointagesMobileMoney', function (op, rec) {
+    if (op === 'modifier') {
+      var avant = rec && rec.id ? colPointagesMM().get(rec.id) : null;
+      if (!avant) return null;
+      var fige = Object.keys(avant).filter(function (k) { return k.charAt(0) !== '_' && k !== 'statut'; });
+      return fige.some(function (k) { return JSON.stringify(avant[k] == null ? null : avant[k]) !== JSON.stringify(rec[k] == null ? null : rec[k]); }) ? 'POINTAGE_FIGE : un pointage signé ne se réécrit jamais ; une régularisation est une version suivante.' : null;
+    }
+    if (op !== 'inserer') return null;
+    /* LE MOTEUR REFUSE AUSSI : droit, versement de mobile money, référence égale, écart cohérent et motivé, version suivante, signature : d'où que vienne l'écriture. */
+    if (!peutRapprocherMM()) return 'RAPPROCHEMENT_RESERVE : rapprocher le mobile money est un droit réservé de la fiche du rôle.';
+    var v = colVersements().get(rec.versementId), ex = pointagesDuVersement(rec.versementId);
+    var refus = refusPointageMM(v, ex, rec, aujIso());
+    if (refus) return refus.code + ' : ' + refus.motif;
+    if (rec.version !== ex.length + 1) return 'POINTAGE_VERSION_INCOHERENTE : la version doit être la suivante (' + (ex.length + 1) + ').';
+    if (rec.ecart !== Number(rec.releveMontant) - Number(v.montant) || (rec.etat !== (rec.ecart === 0 ? 'rapproche' : 'ecart'))) return 'POINTAGE_ECART_INCOHERENT : l’écart et l’état se calculent du relevé et du versement.';
+    if (!rec.signePar || !rec.signeLe) return 'POINTAGE_NON_SIGNE : un pointage porte qui l’a signé et quand.';
+    return null;
+  });
+  global.SIGH.rapprochementMM = { GESTE: GESTE_RAPPROCHER_MM, peut: peutRapprocherMM, pointer: pointerMM, controler: refusPointageMM, etat: etatRapprochementMM, versements: versementsMobileMoney, totaux: totauxMobileMoneyParOperateur, pointages: pointagesDuVersement };
   global.SIGH.versements = {
     GESTE: GESTE_REGLER_MODALITES_VERSEMENT, controler: controlerVersements, controlerUn: refusUnVersement, refusTotalLignes: refusTotalLignes, ventilation: ventilationDuJour, reste: resteDuPiece, resume: resumeVersements, deLaPiece: versementsDePiece,
     definir: definirModaliteVersement, archiver: archiverModaliteVersement, peutRegler: peutReglerModalitesVersement, modaliteDepuisMode: modaliteDepuisMode, modePiece: modePieceDepuis,

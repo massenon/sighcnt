@@ -17,7 +17,9 @@
   "Nouvelle facture",
   "Facturation & Caisse"
  ],
- "regle": [],
+ "regle": [
+  "Pièces en attente de prix : 0. Réglage de la clinique : la pièce entière attend le prix (rien ne s’encaisse tant qu’une ligne est sans prix). En vigueur depuis le 01/01/2026 (Défaut semé : la pièce entière attend le prix (proposition à valider, section AM))."
+ ],
  "onglets": [
   "À encaisser",
   "Historique des règlements"
@@ -42,7 +44,8 @@
   ]
  ],
  "commandes": [
-  "À encaisser106",
+  "Régler l’encaissement partiel",
+  "À encaisser114",
   "Historique des règlements",
   "Colonnes",
   "Exporter",

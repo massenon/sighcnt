@@ -41,7 +41,8 @@ const Set<String> collectionsTiersSynchronisees = {'tiersPayeurs', 'facturesTier
 /// la modalité, l'opérateur, la référence et le montant ; deux postes qui rejouent le même versement n'en font qu'un), jamais vers un téléphone (RG-13 : mobile money et références de transaction d'un patient).
 /// Un versement enregistré ne se réécrit jamais ; la MÈRE refuse au rejeu un versement qui ferait dépasser le dû de la part du patient (`refusRejeuVersement`, deux fileuls qui encaissent la même pièce
 /// hors ligne). Les modalités de versement (`modalitesVersement`) sont de la CONFIGURATION de la mère : elles voyagent par le canal de configuration, jamais vers un téléphone.
-const Set<String> collectionsVersementsSynchronisees = {'versementsCaisse'};
+/// LOT PAIE-V2 : le POINTAGE MOBILE MONEY (rapprochement par la référence, versionné et signé) voyage de même (famille A, identité par le contenu : pièce, opérateur, référence, version), jamais vers un téléphone.
+const Set<String> collectionsVersementsSynchronisees = {'versementsCaisse', 'pointagesMobileMoney'};
 const Set<String> collectionsVersementsConfiguration = {'modalitesVersement'};
 const Set<String> collectionsGestionSynchronisees = {'budgets', 'immobilisations', 'couverturesAssurance', 'planAnnuel', 'adoptionsPlan', 'planningsPersonnalises', ...collectionsTiersSynchronisees, ...collectionsVersementsSynchronisees};
 
@@ -103,6 +104,9 @@ String? identiteSyncGestion(String collection, Map<String, Object?> f, {String? 
       if (piece.isEmpty || '${f['horodatage'] ?? ''}'.isEmpty || '${f['montant'] ?? ''}'.isEmpty || '${f['modalite'] ?? ''}'.isEmpty) return null;
       // Le RANG de la pièce fait partie de la clé : deux versements identiques d'un même lot (5 000 en espèces deux fois, même instant) sont deux versements, pas un seul.
       return 'VRS-${_empreinte([piece, f['horodatage'], f['modalite'], f['operateur'], f['referenceTransaction'], f['montant'], f['rang']])}';
+    case 'pointagesMobileMoney':
+      if ('${f['referenceTransaction'] ?? ''}'.isEmpty || '${f['operateur'] ?? ''}'.isEmpty || '${f['version'] ?? ''}'.isEmpty) return null;
+      return 'PMM-${_empreinte([f['factureNumero'], f['operateur'], f['referenceTransaction'], f['version']])}';
     case 'couverturesAssurance':
       final p = (patientSync == null || patientSync.isEmpty) ? '${f['patientId'] ?? ''}' : patientSync;
       if (p.isEmpty) return null;

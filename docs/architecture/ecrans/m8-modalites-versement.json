@@ -1,0 +1,35 @@
+{
+ "id": "m8-modalites-versement",
+ "module": "M8",
+ "domaine": "Financier",
+ "libelleManifeste": "Modalités de versement",
+ "acces": "ouvert",
+ "titre": "Modalités de versement",
+ "description": "Types de versement, modalités (espèces, mobile money, TPE) et opérateurs de mobile money de la caisse : paramètres de clinique datés.",
+ "fil": [
+  "Accueil",
+  "Financier",
+  "Facturation & Caisse",
+  "Modalités de versement"
+ ],
+ "actions": [
+  "Tableau de bord facturation",
+  "Nouvelle facture",
+  "Facturation & Caisse"
+ ],
+ "regle": [],
+ "onglets": [],
+ "kpis": [],
+ "cartes": [
+  "Modalités de versement"
+ ],
+ "tableaux": [],
+ "commandes": [
+  "Modifier",
+  "Archiver",
+  "Ajouter"
+ ],
+ "champs": [],
+ "nbTableaux": 0,
+ "nbKpis": 0
+}

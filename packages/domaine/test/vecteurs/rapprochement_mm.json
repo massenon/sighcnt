@@ -1,0 +1,873 @@
+{
+ "_doc": "ENGENDRÉ par prototype_html/build/vecteurs-rapprochement-mm.js : le rapprochement mobile money piloté dans Chrome, ne pas éditer. Horloge : 30/10/2026 midi.",
+ "aujourdhui": "2026-10-30",
+ "geste": "rapprocher_mobile_money",
+ "detenteurs": [
+  "admin",
+  "comptable",
+  "da"
+ ],
+ "controle": [
+  {
+   "nom": "relevé égal",
+   "versement": {
+    "id": "V1",
+    "modalite": "mobile_money",
+    "operateur": "mtn",
+    "referenceTransaction": "MTN-123",
+    "montant": 15000,
+    "factureNumero": "F1",
+    "operateurLibelle": "MTN Mobile Money"
+   },
+   "existants": [],
+   "saisie": {
+    "releveMontant": 15000,
+    "releveReference": "MTN-123",
+    "releveDate": "2026-10-30",
+    "motif": ""
+   },
+   "jour": "2026-10-30",
+   "sortie": null
+  },
+  {
+   "nom": "référence du relevé avec espaces et casse",
+   "versement": {
+    "id": "V1",
+    "modalite": "mobile_money",
+    "operateur": "mtn",
+    "referenceTransaction": "MTN-123",
+    "montant": 15000,
+    "factureNumero": "F1",
+    "operateurLibelle": "MTN Mobile Money"
+   },
+   "existants": [],
+   "saisie": {
+    "releveMontant": 15000,
+    "releveReference": " mtn-123 ",
+    "releveDate": "2026-10-30",
+    "motif": ""
+   },
+   "jour": "2026-10-30",
+   "sortie": null
+  },
+  {
+   "nom": "versement inconnu",
+   "versement": null,
+   "existants": [],
+   "saisie": {
+    "releveMontant": 15000,
+    "releveReference": "MTN-123",
+    "releveDate": "2026-10-30",
+    "motif": ""
+   },
+   "jour": "2026-10-30",
+   "sortie": {
+    "code": "RAPPROCHEMENT_VERSEMENT_INCONNU",
+    "motif": "Le versement à rapprocher n’existe pas.",
+    "geste": "Choisir un versement de la liste.",
+    "ecart": null
+   }
+  },
+  {
+   "nom": "versement en espèces",
+   "versement": {
+    "id": "V1",
+    "modalite": "especes",
+    "operateur": null,
+    "referenceTransaction": "MTN-123",
+    "montant": 15000,
+    "factureNumero": "F1",
+    "operateurLibelle": "MTN Mobile Money"
+   },
+   "existants": [],
+   "saisie": {
+    "releveMontant": 15000,
+    "releveReference": "MTN-123",
+    "releveDate": "2026-10-30",
+    "motif": ""
+   },
+   "jour": "2026-10-30",
+   "sortie": {
+    "code": "RAPPROCHEMENT_NON_MOBILE_MONEY",
+    "motif": "Seul un versement de mobile money se rapproche d’un relevé d’opérateur.",
+    "geste": "Choisir un versement de mobile money.",
+    "ecart": null
+   }
+  },
+  {
+   "nom": "montant absent",
+   "versement": {
+    "id": "V1",
+    "modalite": "mobile_money",
+    "operateur": "mtn",
+    "referenceTransaction": "MTN-123",
+    "montant": 15000,
+    "factureNumero": "F1",
+    "operateurLibelle": "MTN Mobile Money"
+   },
+   "existants": [],
+   "saisie": {
+    "releveMontant": "",
+    "releveReference": "MTN-123",
+    "releveDate": "2026-10-30",
+    "motif": ""
+   },
+   "jour": "2026-10-30",
+   "sortie": {
+    "code": "RAPPROCHEMENT_MONTANT_INVALIDE",
+    "motif": "Le montant du relevé est un nombre entier de francs strictement positif (reçu «  »).",
+    "geste": "Saisir le montant tel que le relevé de l’opérateur le porte.",
+    "ecart": null
+   }
+  },
+  {
+   "nom": "montant nul",
+   "versement": {
+    "id": "V1",
+    "modalite": "mobile_money",
+    "operateur": "mtn",
+    "referenceTransaction": "MTN-123",
+    "montant": 15000,
+    "factureNumero": "F1",
+    "operateurLibelle": "MTN Mobile Money"
+   },
+   "existants": [],
+   "saisie": {
+    "releveMontant": 0,
+    "releveReference": "MTN-123",
+    "releveDate": "2026-10-30",
+    "motif": ""
+   },
+   "jour": "2026-10-30",
+   "sortie": {
+    "code": "RAPPROCHEMENT_MONTANT_INVALIDE",
+    "motif": "Le montant du relevé est un nombre entier de francs strictement positif (reçu « 0 »).",
+    "geste": "Saisir le montant tel que le relevé de l’opérateur le porte.",
+    "ecart": null
+   }
+  },
+  {
+   "nom": "montant décimal",
+   "versement": {
+    "id": "V1",
+    "modalite": "mobile_money",
+    "operateur": "mtn",
+    "referenceTransaction": "MTN-123",
+    "montant": 15000,
+    "factureNumero": "F1",
+    "operateurLibelle": "MTN Mobile Money"
+   },
+   "existants": [],
+   "saisie": {
+    "releveMontant": 100.5,
+    "releveReference": "MTN-123",
+    "releveDate": "2026-10-30",
+    "motif": ""
+   },
+   "jour": "2026-10-30",
+   "sortie": {
+    "code": "RAPPROCHEMENT_MONTANT_INVALIDE",
+    "motif": "Le montant du relevé est un nombre entier de francs strictement positif (reçu « 100.5 »).",
+    "geste": "Saisir le montant tel que le relevé de l’opérateur le porte.",
+    "ecart": null
+   }
+  },
+  {
+   "nom": "date illisible",
+   "versement": {
+    "id": "V1",
+    "modalite": "mobile_money",
+    "operateur": "mtn",
+    "referenceTransaction": "MTN-123",
+    "montant": 15000,
+    "factureNumero": "F1",
+    "operateurLibelle": "MTN Mobile Money"
+   },
+   "existants": [],
+   "saisie": {
+    "releveMontant": 15000,
+    "releveReference": "MTN-123",
+    "releveDate": "30/10/2026",
+    "motif": ""
+   },
+   "jour": "2026-10-30",
+   "sortie": {
+    "code": "RAPPROCHEMENT_DATE_INVALIDE",
+    "motif": "La date du relevé est illisible ou dans le futur (reçu « 30/10/2026 »).",
+    "geste": "Saisir la date de l’opération au relevé (AAAA-MM-JJ, au plus aujourd’hui).",
+    "ecart": null
+   }
+  },
+  {
+   "nom": "date future",
+   "versement": {
+    "id": "V1",
+    "modalite": "mobile_money",
+    "operateur": "mtn",
+    "referenceTransaction": "MTN-123",
+    "montant": 15000,
+    "factureNumero": "F1",
+    "operateurLibelle": "MTN Mobile Money"
+   },
+   "existants": [],
+   "saisie": {
+    "releveMontant": 15000,
+    "releveReference": "MTN-123",
+    "releveDate": "2026-11-15",
+    "motif": ""
+   },
+   "jour": "2026-10-30",
+   "sortie": {
+    "code": "RAPPROCHEMENT_DATE_INVALIDE",
+    "motif": "La date du relevé est illisible ou dans le futur (reçu « 2026-11-15 »).",
+    "geste": "Saisir la date de l’opération au relevé (AAAA-MM-JJ, au plus aujourd’hui).",
+    "ecart": null
+   }
+  },
+  {
+   "nom": "référence du relevé absente",
+   "versement": {
+    "id": "V1",
+    "modalite": "mobile_money",
+    "operateur": "mtn",
+    "referenceTransaction": "MTN-123",
+    "montant": 15000,
+    "factureNumero": "F1",
+    "operateurLibelle": "MTN Mobile Money"
+   },
+   "existants": [],
+   "saisie": {
+    "releveMontant": 15000,
+    "releveReference": "  ",
+    "releveDate": "2026-10-30",
+    "motif": ""
+   },
+   "jour": "2026-10-30",
+   "sortie": {
+    "code": "RAPPROCHEMENT_RELEVE_REFERENCE_ABSENTE",
+    "motif": "La référence du relevé est obligatoire : c’est elle qui rapproche le versement de la ligne du relevé.",
+    "geste": "Recopier la référence de la transaction telle que le relevé de l’opérateur la porte.",
+    "ecart": null
+   }
+  },
+  {
+   "nom": "référence du relevé différente",
+   "versement": {
+    "id": "V1",
+    "modalite": "mobile_money",
+    "operateur": "mtn",
+    "referenceTransaction": "MTN-123",
+    "montant": 15000,
+    "factureNumero": "F1",
+    "operateurLibelle": "MTN Mobile Money"
+   },
+   "existants": [],
+   "saisie": {
+    "releveMontant": 15000,
+    "releveReference": "MTN-999",
+    "releveDate": "2026-10-30",
+    "motif": ""
+   },
+   "jour": "2026-10-30",
+   "sortie": {
+    "code": "RAPPROCHEMENT_REFERENCE_DIFFERENTE",
+    "motif": "La référence du relevé (MTN-999) n’est pas celle du versement (MTN-123).",
+    "geste": "Vérifier la ligne du relevé : une autre référence est une autre transaction.",
+    "ecart": null
+   }
+  },
+  {
+   "nom": "écart sans motif",
+   "versement": {
+    "id": "V1",
+    "modalite": "mobile_money",
+    "operateur": "mtn",
+    "referenceTransaction": "MTN-123",
+    "montant": 15000,
+    "factureNumero": "F1",
+    "operateurLibelle": "MTN Mobile Money"
+   },
+   "existants": [],
+   "saisie": {
+    "releveMontant": 14000,
+    "releveReference": "MTN-123",
+    "releveDate": "2026-10-30",
+    "motif": ""
+   },
+   "jour": "2026-10-30",
+   "sortie": {
+    "code": "RAPPROCHEMENT_ECART_SANS_MOTIF",
+    "motif": "Le relevé (14 000 FCFA) diffère du versement (15 000 FCFA) : écart de -1 000 FCFA. Un motif est obligatoire.",
+    "geste": "Saisir le motif de l’écart (frais d’opérateur, erreur de saisie, versement partiel).",
+    "ecart": -1000
+   }
+  },
+  {
+   "nom": "écart avec motif (frais d’opérateur)",
+   "versement": {
+    "id": "V1",
+    "modalite": "mobile_money",
+    "operateur": "mtn",
+    "referenceTransaction": "MTN-123",
+    "montant": 15000,
+    "factureNumero": "F1",
+    "operateurLibelle": "MTN Mobile Money"
+   },
+   "existants": [],
+   "saisie": {
+    "releveMontant": 14500,
+    "releveReference": "MTN-123",
+    "releveDate": "2026-10-30",
+    "motif": "Frais de retrait"
+   },
+   "jour": "2026-10-30",
+   "sortie": null
+  },
+  {
+   "nom": "écart positif avec motif",
+   "versement": {
+    "id": "V1",
+    "modalite": "mobile_money",
+    "operateur": "mtn",
+    "referenceTransaction": "MTN-123",
+    "montant": 15000,
+    "factureNumero": "F1",
+    "operateurLibelle": "MTN Mobile Money"
+   },
+   "existants": [],
+   "saisie": {
+    "releveMontant": 15500,
+    "releveReference": "MTN-123",
+    "releveDate": "2026-10-30",
+    "motif": "Versement complété"
+   },
+   "jour": "2026-10-30",
+   "sortie": null
+  },
+  {
+   "nom": "déjà rapproché",
+   "versement": {
+    "id": "V1",
+    "modalite": "mobile_money",
+    "operateur": "mtn",
+    "referenceTransaction": "MTN-123",
+    "montant": 15000,
+    "factureNumero": "F1",
+    "operateurLibelle": "MTN Mobile Money"
+   },
+   "existants": [
+    {
+     "etat": "rapproche",
+     "version": 1
+    }
+   ],
+   "saisie": {
+    "releveMontant": 15000,
+    "releveReference": "MTN-123",
+    "releveDate": "2026-10-30",
+    "motif": ""
+   },
+   "jour": "2026-10-30",
+   "sortie": {
+    "code": "RAPPROCHEMENT_DEJA_RAPPROCHE",
+    "motif": "Ce versement est déjà rapproché (version 1) : un pointage rapproché ne se reprend pas.",
+    "geste": "Rien à faire ; une erreur se signale à la Direction.",
+    "ecart": null
+   }
+  },
+  {
+   "nom": "régularisation d’un écart",
+   "versement": {
+    "id": "V1",
+    "modalite": "mobile_money",
+    "operateur": "mtn",
+    "referenceTransaction": "MTN-123",
+    "montant": 15000,
+    "factureNumero": "F1",
+    "operateurLibelle": "MTN Mobile Money"
+   },
+   "existants": [
+    {
+     "etat": "ecart",
+     "version": 1
+    }
+   ],
+   "saisie": {
+    "releveMontant": 15000,
+    "releveReference": "MTN-123",
+    "releveDate": "2026-10-30",
+    "motif": "Régularisé"
+   },
+   "jour": "2026-10-30",
+   "sortie": null
+  }
+ ],
+ "versements": [
+  {
+   "id": "VRSxmvux6z3rqofhp",
+   "statut": "actif",
+   "date": "2026-10-30",
+   "horodatage": "2026-10-30T12:00:00.567Z",
+   "factureNumero": "FR-A",
+   "factureId": "FR-A",
+   "modalite": "mobile_money",
+   "operateur": "mtn",
+   "operateurLibelle": "MTN Mobile Money",
+   "referenceTransaction": "MTN-A1",
+   "montant": 15000
+  },
+  {
+   "id": "VRSxmvux6z3s4ime3",
+   "statut": "actif",
+   "date": "2026-10-30",
+   "horodatage": "2026-10-30T12:00:00.568Z",
+   "factureNumero": "FR-B",
+   "factureId": "FR-B",
+   "modalite": "mobile_money",
+   "operateur": "moov",
+   "operateurLibelle": "Moov Money",
+   "referenceTransaction": "MOOV-B1",
+   "montant": 6000
+  },
+  {
+   "id": "VRSxmvux6z3tl473l",
+   "statut": "actif",
+   "date": "2026-10-30",
+   "horodatage": "2026-10-30T12:00:00.569Z",
+   "factureNumero": "FR-C",
+   "factureId": "FR-C",
+   "modalite": "mobile_money",
+   "operateur": "mtn",
+   "operateurLibelle": "MTN Mobile Money",
+   "referenceTransaction": "MTN-C1",
+   "montant": 4000
+  },
+  {
+   "id": "VRSxmvux6z3u2oxs8",
+   "statut": "actif",
+   "date": "2026-10-30",
+   "horodatage": "2026-10-30T12:00:00.570Z",
+   "factureNumero": "FR-E",
+   "factureId": "FR-E",
+   "modalite": "especes",
+   "operateur": null,
+   "operateurLibelle": null,
+   "referenceTransaction": null,
+   "montant": 3000
+  }
+ ],
+ "sequence": [
+  {
+   "nom": "sans le geste (caissier)",
+   "role": "caissier",
+   "droit": false,
+   "versementId": "VRSxmvux6z3rqofhp",
+   "saisie": {
+    "releveMontant": 15000,
+    "releveReference": "MTN-A1",
+    "releveDate": "2026-10-30"
+   },
+   "sortie": {
+    "ok": false,
+    "code": "RAPPROCHEMENT_RESERVE"
+   },
+   "etatApres": "a_rapprocher",
+   "versionApres": 0
+  },
+  {
+   "nom": "relevé égal : rapproché",
+   "role": "comptable",
+   "droit": true,
+   "versementId": "VRSxmvux6z3rqofhp",
+   "saisie": {
+    "releveMontant": 15000,
+    "releveReference": "MTN-A1",
+    "releveDate": "2026-10-30"
+   },
+   "sortie": {
+    "ok": true,
+    "etat": "rapproche",
+    "ecart": 0,
+    "version": 1
+   },
+   "etatApres": "rapproche",
+   "versionApres": 1
+  },
+  {
+   "nom": "déjà rapproché : refusé",
+   "role": "comptable",
+   "droit": true,
+   "versementId": "VRSxmvux6z3rqofhp",
+   "saisie": {
+    "releveMontant": 15000,
+    "releveReference": "MTN-A1",
+    "releveDate": "2026-10-30"
+   },
+   "sortie": {
+    "ok": false,
+    "code": "RAPPROCHEMENT_DEJA_RAPPROCHE"
+   },
+   "etatApres": "rapproche",
+   "versionApres": 1
+  },
+  {
+   "nom": "Moov : écart sans motif",
+   "role": "da",
+   "droit": true,
+   "versementId": "VRSxmvux6z3s4ime3",
+   "saisie": {
+    "releveMontant": 5500,
+    "releveReference": "MOOV-B1",
+    "releveDate": "2026-10-30"
+   },
+   "sortie": {
+    "ok": false,
+    "code": "RAPPROCHEMENT_ECART_SANS_MOTIF"
+   },
+   "etatApres": "a_rapprocher",
+   "versionApres": 0
+  },
+  {
+   "nom": "Moov : écart motivé",
+   "role": "da",
+   "droit": true,
+   "versementId": "VRSxmvux6z3s4ime3",
+   "saisie": {
+    "releveMontant": 5500,
+    "releveReference": "MOOV-B1",
+    "releveDate": "2026-10-30",
+    "motif": "Frais de l’opérateur"
+   },
+   "sortie": {
+    "ok": true,
+    "etat": "ecart",
+    "ecart": -500,
+    "version": 1
+   },
+   "etatApres": "ecart",
+   "versionApres": 1
+  },
+  {
+   "nom": "Moov : régularisation",
+   "role": "admin",
+   "droit": true,
+   "versementId": "VRSxmvux6z3s4ime3",
+   "saisie": {
+    "releveMontant": 6000,
+    "releveReference": "moov-b1",
+    "releveDate": "2026-10-30",
+    "motif": "Frais remboursés"
+   },
+   "sortie": {
+    "ok": true,
+    "etat": "rapproche",
+    "ecart": 0,
+    "version": 2
+   },
+   "etatApres": "rapproche",
+   "versionApres": 2
+  },
+  {
+   "nom": "référence différente",
+   "role": "comptable",
+   "droit": true,
+   "versementId": "VRSxmvux6z3tl473l",
+   "saisie": {
+    "releveMontant": 4000,
+    "releveReference": "MTN-X",
+    "releveDate": "2026-10-30"
+   },
+   "sortie": {
+    "ok": false,
+    "code": "RAPPROCHEMENT_REFERENCE_DIFFERENTE"
+   },
+   "etatApres": "a_rapprocher",
+   "versionApres": 0
+  },
+  {
+   "nom": "versement en espèces",
+   "role": "comptable",
+   "droit": true,
+   "versementId": "VRSxmvux6z3u2oxs8",
+   "saisie": {
+    "releveMontant": 3000,
+    "releveReference": "X",
+    "releveDate": "2026-10-30"
+   },
+   "sortie": {
+    "ok": false,
+    "code": "RAPPROCHEMENT_NON_MOBILE_MONEY"
+   },
+   "etatApres": "a_rapprocher",
+   "versionApres": 0
+  }
+ ],
+ "versions": [
+  {
+   "statut": "actif",
+   "versementId": "VRSxmvux6z3rqofhp",
+   "factureNumero": "FR-A",
+   "operateur": "mtn",
+   "operateurLibelle": "MTN Mobile Money",
+   "referenceTransaction": "MTN-A1",
+   "montantVersement": 15000,
+   "releveMontant": 15000,
+   "releveReference": "MTN-A1",
+   "releveDate": "2026-10-30",
+   "ecart": 0,
+   "etat": "rapproche",
+   "version": 1,
+   "signePar": "Acteur comptable",
+   "signeRole": "comptable",
+   "signeLe": "2026-10-30T12:00:00.572Z"
+  },
+  {
+   "statut": "actif",
+   "versementId": "VRSxmvux6z3s4ime3",
+   "factureNumero": "FR-B",
+   "operateur": "moov",
+   "operateurLibelle": "Moov Money",
+   "referenceTransaction": "MOOV-B1",
+   "montantVersement": 6000,
+   "releveMontant": 5500,
+   "releveReference": "MOOV-B1",
+   "releveDate": "2026-10-30",
+   "ecart": -500,
+   "etat": "ecart",
+   "version": 1,
+   "signePar": "Acteur da",
+   "signeRole": "da",
+   "signeLe": "2026-10-30T12:00:00.574Z",
+   "motif": "Frais de l’opérateur"
+  },
+  {
+   "statut": "actif",
+   "versementId": "VRSxmvux6z3s4ime3",
+   "factureNumero": "FR-B",
+   "operateur": "moov",
+   "operateurLibelle": "Moov Money",
+   "referenceTransaction": "MOOV-B1",
+   "montantVersement": 6000,
+   "releveMontant": 6000,
+   "releveReference": "moov-b1",
+   "releveDate": "2026-10-30",
+   "ecart": 0,
+   "etat": "rapproche",
+   "version": 2,
+   "signePar": "Acteur admin",
+   "signeRole": "admin",
+   "signeLe": "2026-10-30T12:00:00.574Z",
+   "motif": "Frais remboursés"
+  }
+ ],
+ "pointages": [
+  {
+   "id": "PMMxmvux6z3yi6bfw",
+   "statut": "actif",
+   "versementId": "VRSxmvux6z3s4ime3",
+   "factureNumero": "FR-B",
+   "operateur": "moov",
+   "operateurLibelle": "Moov Money",
+   "referenceTransaction": "MOOV-B1",
+   "montantVersement": 6000,
+   "releveMontant": 6000,
+   "releveReference": "moov-b1",
+   "releveDate": "2026-10-30",
+   "ecart": 0,
+   "etat": "rapproche",
+   "version": 2,
+   "signePar": "Acteur admin",
+   "signeRole": "admin",
+   "signeLe": "2026-10-30T12:00:00.574Z",
+   "motif": "Frais remboursés"
+  },
+  {
+   "id": "PMMxmvux6z3y6l55h",
+   "statut": "actif",
+   "versementId": "VRSxmvux6z3s4ime3",
+   "factureNumero": "FR-B",
+   "operateur": "moov",
+   "operateurLibelle": "Moov Money",
+   "referenceTransaction": "MOOV-B1",
+   "montantVersement": 6000,
+   "releveMontant": 5500,
+   "releveReference": "MOOV-B1",
+   "releveDate": "2026-10-30",
+   "ecart": -500,
+   "etat": "ecart",
+   "version": 1,
+   "signePar": "Acteur da",
+   "signeRole": "da",
+   "signeLe": "2026-10-30T12:00:00.574Z",
+   "motif": "Frais de l’opérateur"
+  },
+  {
+   "id": "PMMxmvux6z3wmymbv",
+   "statut": "actif",
+   "versementId": "VRSxmvux6z3rqofhp",
+   "factureNumero": "FR-A",
+   "operateur": "mtn",
+   "operateurLibelle": "MTN Mobile Money",
+   "referenceTransaction": "MTN-A1",
+   "montantVersement": 15000,
+   "releveMontant": 15000,
+   "releveReference": "MTN-A1",
+   "releveDate": "2026-10-30",
+   "ecart": 0,
+   "etat": "rapproche",
+   "version": 1,
+   "signePar": "Acteur comptable",
+   "signeRole": "comptable",
+   "signeLe": "2026-10-30T12:00:00.572Z"
+  }
+ ],
+ "lectures": [
+  {
+   "filtre": {},
+   "lignes": [
+    [
+     "MTN-C1",
+     "a_rapprocher"
+    ],
+    [
+     "MOOV-B1",
+     "rapproche"
+    ],
+    [
+     "MTN-A1",
+     "rapproche"
+    ]
+   ]
+  },
+  {
+   "filtre": {
+    "operateur": "mtn"
+   },
+   "lignes": [
+    [
+     "MTN-C1",
+     "a_rapprocher"
+    ],
+    [
+     "MTN-A1",
+     "rapproche"
+    ]
+   ]
+  },
+  {
+   "filtre": {
+    "operateur": "moov"
+   },
+   "lignes": [
+    [
+     "MOOV-B1",
+     "rapproche"
+    ]
+   ]
+  },
+  {
+   "filtre": {
+    "etat": "a_rapprocher"
+   },
+   "lignes": [
+    [
+     "MTN-C1",
+     "a_rapprocher"
+    ]
+   ]
+  },
+  {
+   "filtre": {
+    "etat": "rapproche"
+   },
+   "lignes": [
+    [
+     "MOOV-B1",
+     "rapproche"
+    ],
+    [
+     "MTN-A1",
+     "rapproche"
+    ]
+   ]
+  },
+  {
+   "filtre": {
+    "etat": "ecart"
+   },
+   "lignes": []
+  },
+  {
+   "filtre": {
+    "reference": "b1"
+   },
+   "lignes": [
+    [
+     "MOOV-B1",
+     "rapproche"
+    ]
+   ]
+  },
+  {
+   "filtre": {
+    "reference": " mtn "
+   },
+   "lignes": [
+    [
+     "MTN-C1",
+     "a_rapprocher"
+    ],
+    [
+     "MTN-A1",
+     "rapproche"
+    ]
+   ]
+  },
+  {
+   "filtre": {
+    "du": "2026-10-31"
+   },
+   "lignes": []
+  },
+  {
+   "filtre": {
+    "au": "2026-10-29"
+   },
+   "lignes": []
+  },
+  {
+   "filtre": {
+    "du": "2026-10-30",
+    "au": "2026-10-30",
+    "operateur": "mtn",
+    "etat": "a_rapprocher"
+   },
+   "lignes": [
+    [
+     "MTN-C1",
+     "a_rapprocher"
+    ]
+   ]
+  }
+ ],
+ "totaux": [
+  {
+   "operateur": "moov",
+   "libelle": "Moov Money",
+   "nb": 1,
+   "montant": 6000,
+   "rapproches": 1,
+   "ecarts": 0,
+   "aRapprocher": 0
+  },
+  {
+   "operateur": "mtn",
+   "libelle": "MTN Mobile Money",
+   "nb": 2,
+   "montant": 19000,
+   "rapproches": 1,
+   "ecarts": 0,
+   "aRapprocher": 1
+  }
+ ]
+}

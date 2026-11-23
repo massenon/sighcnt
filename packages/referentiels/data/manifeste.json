@@ -393,7 +393,9 @@
     "m8-factures-tiers",
     "m8-caisse",
     "m8-operations",
-    "m8-recettes"
+    "m8-recettes",
+    "m8-modalites-versement",
+    "m8-rapprochement-mobile-money"
    ]
   },
   {
@@ -3400,6 +3402,50 @@
    "standalone": false,
    "universel": false,
    "servant": null,
+   "roles": [
+    "caissier",
+    "comptable",
+    "da",
+    "stock",
+    "dm",
+    "admin",
+    "direction"
+   ]
+  },
+  {
+   "id": "m8-modalites-versement",
+   "label": "Modalités de versement",
+   "icone": "settings-2",
+   "module": "M8",
+   "moduleLabel": "Facturation & Caisse",
+   "domaine": "Financier",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "parGeste": "regler_modalites_versement",
+   "roles": [
+    "caissier",
+    "comptable",
+    "da",
+    "stock",
+    "dm",
+    "admin",
+    "direction"
+   ]
+  },
+  {
+   "id": "m8-rapprochement-mobile-money",
+   "label": "Rapprochement mobile money",
+   "icone": "smartphone",
+   "module": "M8",
+   "moduleLabel": "Facturation & Caisse",
+   "domaine": "Financier",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "parGeste": "rapprocher_mobile_money",
    "roles": [
     "caissier",
     "comptable",

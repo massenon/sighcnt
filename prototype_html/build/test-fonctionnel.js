@@ -31043,18 +31043,19 @@ async function viderMessages(page) {
     verifier('Refus nommés : famille inconnue, code invalide, libellé absent, motif absent, compte absent, date antérieure à la dernière version',
       a.refus.famille === 'VERSEMENT_FAMILLE_INCONNUE' && a.refus.code === 'VERSEMENT_CODE_INVALIDE' && a.refus.libelle === 'VERSEMENT_LIBELLE_ABSENT' && a.refus.motif === 'VERSEMENT_MOTIF_ABSENT' && a.refus.compte === 'VERSEMENT_COMPTE_INVALIDE' && a.refus.anterieure === 'DATE_EFFET_ANTERIEURE', JSON.stringify(a.refus));
     verifier('La dernière modalité proposée ne s’archive pas (VERSEMENT_DERNIERE_MODALITE)', a.derniere === 'VERSEMENT_DERNIERE_MODALITE', a.derniere);
-    /* la carte « Modalités de versement » : commandes présentes pour qui a le droit, ABSENTES sinon (jamais grisées) */
+    /* l'ÉCRAN PROPRE « Modalités de versement » (lot PAIE-V2) : ouvert par le geste réservé (`parGeste`), commandes présentes pour qui l'a ; le caissier ne l'ouvre pas et « Paiements » n'en porte plus la carte */
     await PAIEV.restituer(depart);
-    await ouvrir('m8-paiements.html');
+    await ouvrir('m8-modalites-versement.html');
     const ui1 = await page.evaluate(() => { const c = document.querySelector('[data-modalites-versement]'); const D = window.SIGH.data, C = window.SIGH.core, j = C.iso(C.aujourdhui());
       const codes = {}; D.FAMILLES_VERSEMENT.forEach((f) => D.versionsModalitesVersement(f).forEach((r) => { codes[f + '/' + r.code] = D.modaliteVersementALaDate(f, r.code, j); }));
       const att = { codes: Object.keys(codes).length, actifs: Object.keys(codes).filter((k) => codes[k] && codes[k].actif !== false).length };
       return c ? { fam: c.querySelectorAll('[data-famille-versement]').length, ajouter: c.querySelectorAll('[data-ajouter-modalite]').length, modifier: c.querySelectorAll('[data-modifier-modalite]').length, archiver: c.querySelectorAll('[data-archiver-modalite]').length, aValider: /À valider/.test(c.textContent), att } : null; });
+    const ouvre = await page.evaluate(() => { const N = window.SIGH.nav, e = N.get('m8-modalites-versement'); return { admin: !!(e && N.can('admin', e)), da: !!(e && N.can('da', e)), caissier: !!(e && N.can('caissier', e)), comptable: !!(e && N.can('comptable', e)), parGeste: e && e.parGeste }; });
     await PAIEV.session('caissier');
     await ouvrir('m8-paiements.html');
-    const ui2 = await page.evaluate(() => { const c = document.querySelector('[data-modalites-versement]'); return c ? { fam: c.querySelectorAll('[data-famille-versement]').length, ajouter: c.querySelectorAll('[data-ajouter-modalite]').length, modifier: c.querySelectorAll('[data-modifier-modalite]').length, archiver: c.querySelectorAll('[data-archiver-modalite]').length, boutons: c.querySelectorAll('button').length, note: /droit/.test(c.textContent) } : null; });
-    verifier('La carte dit les trois familles ; l’administrateur y a Ajouter (trois), Modifier et Archiver', ui1 && ui1.fam === 3 && ui1.ajouter === 3 && ui1.modifier === ui1.att.codes && ui1.archiver === ui1.att.actifs && ui1.att.codes >= 8 && ui1.aValider, JSON.stringify(ui1));
-    verifier('Pour le caissier, ni Ajouter, ni Modifier, ni Archiver : aucun bouton (commande ABSENTE, jamais grisée) ; la carte dit quel droit manque', ui2 && ui2.fam === 3 && ui2.boutons === 0 && ui2.note, JSON.stringify(ui2));
+    const ui2 = await page.evaluate(() => ({ carte: !!document.querySelector('[data-modalites-versement]'), boutons: document.querySelectorAll('[data-ajouter-modalite],[data-modifier-modalite],[data-archiver-modalite]').length }));
+    verifier('L’écran propre dit les trois familles ; l’administrateur y a Ajouter (trois), Modifier et Archiver', ui1 && ui1.fam === 3 && ui1.ajouter === 3 && ui1.modifier === ui1.att.codes && ui1.archiver === ui1.att.actifs && ui1.att.codes >= 8 && ui1.aValider, JSON.stringify(ui1));
+    verifier('L’écran est ouvert par le GESTE (parGeste regler_modalites_versement) : administrateur et Directrice Administrative oui, caissier et comptable non ; « Paiements » ne porte plus la carte, aucune commande de réglage pour le caissier', ouvre.parGeste === 'regler_modalites_versement' && ouvre.admin && ouvre.da && !ouvre.caissier && !ouvre.comptable && ui2.carte === false && ui2.boutons === 0, JSON.stringify([ouvre, ui2]));
     /* retirer le geste à l'administrateur : le moteur le refuse, citant le droit ; la fiche restaurée, tout revient */
     await PAIEV.session('admin');
     await PAIEV.geste('admin', 'regler_modalites_versement', false);
@@ -31285,6 +31286,70 @@ async function viderMessages(page) {
         export: b ? [...b.querySelectorAll('button')].filter((x) => /xport|CSV|Excel|xlsx/i.test(x.textContent + (x.title || '') + (x.getAttribute('aria-label') || ''))).length : -1 }; });
     verifier('L’écran « État de caisse » porte le bloc par modalité et opérateur (MTN, mobile money), le total des versements et la mention « non ventilé … n’est pas calculable »', ui.present && ui.total >= 29500 && ui.nv >= 1 && ui.mtn && ui.mobile && ui.nonVent, JSON.stringify(ui));
     verifier('L’export du bloc passe par le moteur commun des tableaux : sa commande suit le geste exporter_donnees (présente pour qui le détient, ABSENTE sinon)', (a.droit.admin ? ui.export >= 1 : ui.export === 0), JSON.stringify([a.droit, ui.export]));
+    await PAIEV.restituer(depart);
+    verifier('Aucune erreur JavaScript', erreursJS.filter((x) => !/Failed to load resource|403|404|409|413|415|401/.test(x)).length === 0, erreursJS.join(' | '));
+  });
+
+  await etape(async () => {
+    scenario('Vague 355 : lot PAIE-V2, le rapprochement mobile money par la référence (relevé de l’opérateur saisi à la main, pointage versionné et signé, écart nommé et motivé, geste réservé rapprocher_mobile_money, commande ABSENTE sans lui, la collection refuse aussi, rien ne se supprime)');
+    erreursJS = [];
+    const depart = await PAIEV.sauver(['factures', 'versementsCaisse', 'ecritures', 'taches', 'pointagesMobileMoney', 'modalitesVersement', 'rbac']);
+    await PAIEV.session('comptable');
+    const pr = await page.evaluate(() => { const S = window.SIGH.store, C = window.SIGH.core, PR = window.SIGH.parcours, N = window.SIGH.nav; const p = S.collection('patients').active()[0]; const j = C.iso(C.aujourdhui());
+      const mk = (num, m, op, ref) => { const f = S.collection('factures').insert({ numero: num, date: j, patientId: p.id, patient: 'Patient PAIEV', patientCode: p.code, type: 'Consultation', montantTTC: m, montantHT: m, partAssurance: 0, partPatient: m, montantPaye: 0, reliquat: m, statutPaiement: 'impayee', statutMecef: 'en_attente',
+        lignes: [{ id: 'L001', categorie: 'acte', designation: 'A', quantite: 1, prixUnitaire: m, montant: m, partAssureur: 0, partPatient: m, statutPaiement: 'du' }] }).record;
+        PR.encaisser(f.id, { versements: [{ type: 'solde', modalite: 'mobile_money', operateur: op, referenceTransaction: ref, montant: m }] }); return S.collection('versementsCaisse').active().filter((v) => v.factureId === f.id)[0].id; };
+      const ids = { a: mk('FAC-PV-355A', 15000, 'mtn', 'RMM-A1'), b: mk('FAC-PV-355B', 6000, 'moov', 'RMM-B1'), c: mk('FAC-PV-355C', 4000, 'mtn', 'RMM-C1') };
+      const g = N.GESTES.filter((x) => x.id === 'rapprocher_mobile_money')[0];
+      return { ids, geste: g && g.rolesDefaut.slice().sort().join(','), parGeste: (N.get('m8-rapprochement-mobile-money') || {}).parGeste, droit: { comptable: N.droitGeste('comptable', 'rapprocher_mobile_money'), caissier: N.droitGeste('caissier', 'rapprocher_mobile_money'), da: N.droitGeste('da', 'rapprocher_mobile_money') } }; });
+    verifier('Le geste réservé rapprocher_mobile_money a pour défaut admin, comptable et DA ; il ouvre l’écran (parGeste) ; le caissier ne l’a pas', pr.geste === 'admin,comptable,da' && pr.parGeste === 'rapprocher_mobile_money' && pr.droit.comptable && pr.droit.da && !pr.droit.caissier, JSON.stringify(pr));
+    await ouvrir('m8-rapprochement-mobile-money.html');
+    const lire = () => page.evaluate(() => ({ lignes: [...document.querySelectorAll('#page-content tbody tr')].filter((tr) => tr.querySelector('[data-etat-rapprochement]')).map((tr) => tr.textContent), etats: [...document.querySelectorAll('[data-etat-rapprochement]')].map((x) => x.getAttribute('data-etat-rapprochement')), tot: (document.querySelector('[data-totaux-operateurs]') || {}).textContent || '',
+      boutons: [...document.querySelectorAll('[data-rapprocher]')].map((b) => b.getAttribute('data-rapprocher')) }));
+    const d0 = await lire();
+    verifier('L’écran liste les versements de mobile money (références RMM-A1, RMM-B1, RMM-C1), le total par opérateur (MTN, Moov) et une commande « Rapprocher » par versement non rapproché', ['RMM-A1', 'RMM-B1', 'RMM-C1'].every((r) => d0.lignes.some((l) => l.indexOf(r) >= 0)) && /MTN Mobile Money/.test(d0.tot) && /Moov Money/.test(d0.tot) && ['RMM-A1', 'RMM-B1', 'RMM-C1'].every((r) => d0.boutons.indexOf(r) >= 0), JSON.stringify(d0.boutons));
+    /* filtre par référence et par opérateur */
+    await page.evaluate(async () => { const r = document.querySelector('[data-filtre-reference]'); r.value = 'b1'; r.dispatchEvent(new Event('input', { bubbles: true })); await new Promise((x) => setTimeout(x, 300)); });
+    const d1 = await lire();
+    await page.evaluate(async () => { const r = document.querySelector('[data-filtre-reference]'); r.value = ''; r.dispatchEvent(new Event('input', { bubbles: true })); const o = document.querySelector('[data-filtre-operateur]'); o.value = 'mtn'; o.dispatchEvent(new Event('change', { bubbles: true })); await new Promise((x) => setTimeout(x, 300)); });
+    const d2 = await lire();
+    verifier('Le filtre par référence (« b1 ») ne garde que RMM-B1 ; le filtre par opérateur MTN garde RMM-A1 et RMM-C1', d1.lignes.length === 1 && /RMM-B1/.test(d1.lignes[0]) && d2.lignes.length === 2 && d2.lignes.every((l) => /MTN/.test(l)), JSON.stringify([d1.lignes.length, d2.lignes.length]));
+    await page.evaluate(async () => { const o = document.querySelector('[data-filtre-operateur]'); o.value = ''; o.dispatchEvent(new Event('change', { bubbles: true })); await new Promise((x) => setTimeout(x, 300)); });
+    /* pointer : relevé égal -> rapproché ; écart sans motif -> refus nommé ; avec motif -> écart nommé */
+    const pointer = (ref, o) => page.evaluate(async (x) => {
+      const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+      const b = [...document.querySelectorAll('[data-rapprocher]')].find((y) => y.getAttribute('data-rapprocher') === x.ref); if (!b) return { bouton: false }; b.click(); await pause(300);
+      const dlg = document.querySelector('[data-signer-pointage]').closest('.modal, [role=dialog], .drawer-backdrop') || document;
+      const set = (n, v) => { const e = [...document.querySelectorAll('input,textarea')].find((i) => i.name === n || i.id === 'f_' + n); if (e) { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); } return !!e; };
+      const champs = [set('releveReference', x.o.ref), set('releveMontant', String(x.o.montant)), x.o.motif ? set('motif', x.o.motif) : true];
+      document.querySelector('[data-signer-pointage]').click(); await pause(500);
+      return { bouton: true, champs, texte: document.body.innerText, ouvert: !!document.querySelector('[data-signer-pointage]') }; }, { ref, o });
+    const r1 = await pointer('RMM-A1', { ref: 'rmm-a1', montant: 15000 });
+    const r2 = await pointer('RMM-B1', { ref: 'RMM-B1', montant: 5500 });
+    const r2b = await pointer('RMM-B1', { ref: 'RMM-B1', montant: 5500, motif: 'Frais de l’opérateur' });
+    const d3 = await lire();
+    const etatDe = (ref) => { const i = d3.lignes.findIndex((l) => l.indexOf(ref) >= 0); return i >= 0 ? d3.etats[i] : null; };
+    verifier('Relevé égal (référence recopiée avec une autre casse) : RMM-A1 est « rapproché » et n’offre plus de commande', r1.bouton && r1.champs.every(Boolean) && !r1.ouvert && etatDe('RMM-A1') === 'rapproche' && d3.boutons.indexOf('RMM-A1') < 0, JSON.stringify([r1.champs, r1.ouvert, d3.etats, d3.boutons]));
+    verifier('Relevé de 5 500 pour 6 000 sans motif : refus NOMMÉ RAPPROCHEMENT_ECART_SANS_MOTIF (la fenêtre reste ouverte, rien n’est écrit) ; avec le motif : « écart » nommé en francs (−500)', /RAPPROCHEMENT_ECART_SANS_MOTIF/.test(r2.texte) && r2.ouvert && etatDe('RMM-B1') === 'ecart' && /Écart de/.test(d3.lignes.find((l) => l.indexOf('RMM-B1') >= 0)) && /500/.test(d3.lignes.find((l) => l.indexOf('RMM-B1') >= 0)), JSON.stringify([r2.ouvert, d3.etats, d3.lignes.map((l) => l.slice(0, 120))]));
+    const a = await page.evaluate((ids) => { const S = window.SIGH.store, RM = window.SIGH.rapprochementMM; const lirePointages = () => S.collection('pointagesMobileMoney').all().filter((x) => x.statut !== 'archive').slice().reverse();
+      const saisie = { versementId: ids.b, releveMontant: 6000, releveReference: 'RMM-B1', releveDate: window.SIGH.core.iso(window.SIGH.core.aujourdhui()), motif: 'Frais remboursés' };
+      const reg = RM.pointer(saisie);
+      const dejaRap = RM.pointer({ versementId: ids.a, releveMontant: 15000, releveReference: 'RMM-A1', releveDate: saisie.releveDate });
+      const ids2 = S.collection('pointagesMobileMoney').all().filter((x) => x.statut !== 'archive').map((x) => x.id);
+      /* la collection refuse aussi : modification, insertion incohérente */
+      const P = lirePointages(); const p0 = P[0]; const modif = S.collection('pointagesMobileMoney').update(p0.id, { releveMontant: 1 });
+      const incoh = S.collection('pointagesMobileMoney').insert({ versementId: ids.c, factureNumero: 'FAC-PV-355C', operateur: 'mtn', referenceTransaction: 'RMM-C1', montantVersement: 4000, releveMontant: 4000, releveReference: 'RMM-C1', releveDate: saisie.releveDate, ecart: 999, etat: 'ecart', version: 1, signePar: 'x', signeLe: new Date().toISOString() });
+      const nonSigne = S.collection('pointagesMobileMoney').insert({ versementId: ids.c, factureNumero: 'FAC-PV-355C', operateur: 'mtn', referenceTransaction: 'RMM-C1', montantVersement: 4000, releveMontant: 4000, releveReference: 'RMM-C1', releveDate: saisie.releveDate, ecart: 0, etat: 'rapproche', version: 1 });
+      return { versions: P.map((x) => [x.version, x.etat, x.ecart, x.signePar, x.signeRole, !!x.signeLe, x.motif || null]), reg: { ok: reg.ok, etat: reg.etat, version: reg.version }, dejaRap: dejaRap.code, etatB: RM.etat(ids.b).code, versionB: RM.etat(ids.b).version, modifRefusee: modif === null, incoh: incoh === null, nonSigne: nonSigne === null,
+        n: ids2.length, archives: S.collection('pointagesMobileMoney').all().filter((x) => x.statut === 'archive').length,
+        audit: S.collection('audit').all().filter((x) => /Mobile money : (versement rapproché|écart relevé)/.test(x.action || '')).length }; }, pr.ids);
+    verifier('Versions SIGNÉES (qui, rôle, quand) : RMM-A1 v1 rapproché, RMM-B1 v1 écart −500 motivé puis v2 rapproché (régularisation) ; un rapproché ne se repointe pas (RAPPROCHEMENT_DEJA_RAPPROCHE)', a.versions.length === 3 && a.versions.every((v) => v[3] && v[4] === 'comptable' && v[5]) && a.versions.some((v) => v[0] === 1 && v[1] === 'ecart' && v[2] === -500 && v[6]) && a.reg.ok && a.reg.version === 2 && a.etatB === 'rapproche' && a.versionB === 2 && a.dejaRap === 'RAPPROCHEMENT_DEJA_RAPPROCHE', JSON.stringify(a));
+    verifier('La collection refuse aussi : un pointage signé ne se réécrit pas, un écart incohérent ou un pointage non signé est refusé ; rien n’est supprimé (aucun archivé), chaque pointage est journalisé (RG-12)', a.modifRefusee && a.incoh && a.nonSigne && a.archives === 0 && a.audit >= 3, JSON.stringify([a.modifRefusee, a.incoh, a.nonSigne, a.archives, a.audit]));
+    /* sans le geste : refus nommé, écran fermé */
+    await PAIEV.session('caissier');
+    const c = await page.evaluate((ids) => { const N = window.SIGH.nav, RM = window.SIGH.rapprochementMM; const e = N.get('m8-rapprochement-mobile-money'); const r = RM.pointer({ versementId: ids.c, releveMontant: 4000, releveReference: 'RMM-C1', releveDate: window.SIGH.core.iso(window.SIGH.core.aujourdhui()) });
+      return { ouvre: !!(e && N.can('caissier', e)), code: r.code, droitCite: /Rapprocher le mobile money/.test(r.geste || '') }; }, pr.ids);
+    verifier('Sans le geste : le caissier n’ouvre pas l’écran, le moteur refuse (RAPPROCHEMENT_RESERVE, droit cité) et rien n’est écrit', !c.ouvre && c.code === 'RAPPROCHEMENT_RESERVE' && c.droitCite, JSON.stringify(c));
     await PAIEV.restituer(depart);
     verifier('Aucune erreur JavaScript', erreursJS.filter((x) => !/Failed to load resource|403|404|409|413|415|401/.test(x)).length === 0, erreursJS.join(' | '));
   });

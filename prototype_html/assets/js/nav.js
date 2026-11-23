@@ -231,8 +231,12 @@
     /* Lot PAIE-V (20/11/2026) : régler les modalités de versement de la caisse (types de versement, modalités, opérateurs de mobile money). Droit réservé de la fiche RBAC, jamais un nom de rôle
        dans le moteur ; d'origine l'administrateur et la Directrice Administrative, PROPOSITION À VALIDER (section BI). Il n'ouvre aucun écran : la carte « Modalités de versement » de l'écran
        d'encaissement ne porte la commande que pour qui le détient. Le moteur refuse aussi sans lui (`VERSEMENT_REGLAGE_RESERVE`). */
-    { id: 'regler_modalites_versement', libelle: 'Régler les modalités de versement de la caisse (types, modalités, opérateurs de mobile money)', module: null, ecran: null,
+    { id: 'regler_modalites_versement', libelle: 'Régler les modalités de versement de la caisse (types, modalités, opérateurs de mobile money)', module: 'M8', ecran: 'm8-modalites-versement',
       rolesDefaut: ['admin', 'da'] },
+    /* Lot PAIE-V2 (23/11/2026, point 12) : rapprocher un versement de mobile money d'un relevé d'opérateur saisi à la main (pointage versionné et signé). Droit réservé de la fiche RBAC, défaut
+       le comptable, la Directrice Administrative et l'administrateur (PROPOSITION À VALIDER, section BI) ; il ouvre l'écran `m8-rapprochement-mobile-money` (`parGeste`). */
+    { id: 'rapprocher_mobile_money', libelle: 'Rapprocher le mobile money (pointer un versement contre le relevé de l’opérateur saisi à la main)', module: 'M8', ecran: 'm8-rapprochement-mobile-money',
+      rolesDefaut: ['admin', 'da', 'comptable'] },
     /* Lot MAJ (17/11/2026) : lancer une mise à jour du logiciel sans perte de données (préparer la mise à jour, migrer les données, importer une base ou un export portable, annuler une mise à jour).
        UN seul droit pour la chaîne : ces quatre gestes ont le même risque (ils remplacent ou transforment le magasin du poste) et se suivent dans un même parcours ; Direction 17/11/2026 :
        l'administrateur ET la Directrice Administrative, sur la mère comme sur un fileul. D'origine admin et da, PROPOSITION À VALIDER (section BG). Le moteur refuse aussi sans lui (`MAJ_GESTE_RESERVE`). */
@@ -702,6 +706,9 @@
             { id: 'm8-caisse', label: 'État de caisse journalier', icon: 'calculator' },
             { id: 'm8-operations', label: 'Opérations de caisse', icon: 'scroll-text' },
             { id: 'm8-recettes', label: 'Recettes par période', icon: 'trending-up' },
+            /* Lot PAIE-V2 : deux écrans ouverts par un GESTE réservé de la fiche RBAC (`parGeste`), jamais par une liste de rôles. */
+            { id: 'm8-modalites-versement', label: 'Modalités de versement', icon: 'settings-2', parGeste: 'regler_modalites_versement' },
+            { id: 'm8-rapprochement-mobile-money', label: 'Rapprochement mobile money', icon: 'smartphone', parGeste: 'rapprocher_mobile_money' },
           ],
         },
         {

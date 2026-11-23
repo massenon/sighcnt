@@ -17,7 +17,9 @@
   "Nouvelle facture",
   "Tableau de bord facturation"
  ],
- "regle": [],
+ "regle": [
+  "Total des versements du jour : 1 901 712 FCFA (119 versement(s))."
+ ],
  "onglets": [],
  "kpis": [
   "Factures émises",
@@ -26,8 +28,9 @@
   "Reliquats du jour"
  ],
  "cartes": [
-  "Prescriptions à encaisser — 73 à traiter",
+  "Prescriptions à encaisser — 74 à traiter",
   "Pièces de la journée — reçus et reliquats",
+  "Encaissé du 30/10/2026 par modalité et par opérateur (versements)",
   "Ventilation par mode de règlement",
   "Ventilation par nature de prestation",
   "Détail des factures du 30/10/2026"
@@ -40,6 +43,12 @@
    "Montant",
    "État",
    "Actions"
+  ],
+  [
+   "Ventilation",
+   "Modalité ou opérateur",
+   "Versements",
+   "Montant reçu"
   ],
   [
    "Mode de règlement",
@@ -60,6 +69,6 @@
  "champs": [
   "Journée de caisse"
  ],
- "nbTableaux": 2,
+ "nbTableaux": 3,
  "nbKpis": 4
 }

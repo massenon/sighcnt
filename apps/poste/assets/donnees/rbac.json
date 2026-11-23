@@ -3522,6 +3522,16 @@
     1,
     1
    ],
+   "m8-modalites-versement": [
+    1,
+    0,
+    0
+   ],
+   "m8-rapprochement-mobile-money": [
+    1,
+    0,
+    0
+   ],
    "m9-dashboard": [
     1,
     1,
@@ -7143,6 +7153,16 @@
     1,
     1
    ],
+   "m8-modalites-versement": [
+    1,
+    0,
+    0
+   ],
+   "m8-rapprochement-mobile-money": [
+    1,
+    0,
+    0
+   ],
    "m9-dashboard": [
     1,
     1,
@@ -10296,6 +10316,11 @@
     1,
     1
    ],
+   "m8-rapprochement-mobile-money": [
+    1,
+    0,
+    0
+   ],
    "m9-dashboard": [
     1,
     1,
@@ -13389,11 +13414,23 @@
    {
     "id": "regler_modalites_versement",
     "libelle": "Régler les modalités de versement de la caisse (types, modalités, opérateurs de mobile money)",
-    "module": null,
-    "ecran": null,
+    "module": "M8",
+    "ecran": "m8-modalites-versement",
     "rolesDefaut": [
      "admin",
      "da"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "rapprocher_mobile_money",
+    "libelle": "Rapprocher le mobile money (pointer un versement contre le relevé de l’opérateur saisi à la main)",
+    "module": "M8",
+    "ecran": "m8-rapprochement-mobile-money",
+    "rolesDefaut": [
+     "admin",
+     "da",
+     "comptable"
     ],
     "defautSiEcritSur": null
    },
@@ -13953,6 +13990,7 @@
     "decider_prix": 1,
     "regler_parametres_clinique": 1,
     "regler_modalites_versement": 1,
+    "rapprocher_mobile_money": 1,
     "lancer_mise_a_jour": 1,
     "regler_passerelle_sms": 1,
     "regler_mode_mecef": 1,
@@ -14008,6 +14046,7 @@
     "decider_prix": 1,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14063,6 +14102,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14118,6 +14158,7 @@
     "decider_prix": 1,
     "regler_parametres_clinique": 1,
     "regler_modalites_versement": 1,
+    "rapprocher_mobile_money": 1,
     "lancer_mise_a_jour": 1,
     "regler_passerelle_sms": 1,
     "regler_mode_mecef": 1,
@@ -14173,6 +14214,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14228,6 +14270,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14283,6 +14326,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14338,6 +14382,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14393,6 +14438,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14448,6 +14494,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14503,6 +14550,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 1,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14558,6 +14606,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14613,6 +14662,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14668,6 +14718,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14723,6 +14774,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14778,6 +14830,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14833,6 +14886,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14888,6 +14942,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14943,6 +14998,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -14998,6 +15054,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -15053,6 +15110,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
@@ -15108,6 +15166,7 @@
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
     "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,

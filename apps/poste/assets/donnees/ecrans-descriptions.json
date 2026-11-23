@@ -1253,6 +1253,10 @@
    "titre": "Factures",
    "description": "Ensemble des factures émises, avec suivi du règlement, de la prise en charge assurance et de la transmission MECeF."
   },
+  "m8-modalites-versement": {
+   "titre": "Modalités de versement",
+   "description": "Types de versement, modalités (espèces, mobile money, TPE) et opérateurs de mobile money de la caisse : paramètres de clinique datés."
+  },
   "m8-operations": {
    "titre": "Opérations de caisse",
    "description": "Tickets, factures et avoirs passés en caisse, avec inventaire journalier ou hebdomadaire."
@@ -1264,6 +1268,10 @@
   "m8-proforma": {
    "titre": "Factures pro-forma",
    "description": "Estimations remises au patient ou à l’assureur avant réalisation des prestations."
+  },
+  "m8-rapprochement-mobile-money": {
+   "titre": "Rapprochement mobile money",
+   "description": "Versements de mobile money par opérateur et par période, rapprochés par leur référence du relevé de l’opérateur saisi à la main."
   },
   "m8-recettes": {
    "titre": "Recettes par période",
