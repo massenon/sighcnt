@@ -24,8 +24,13 @@ Future<void> chargerPolices() async {
   final m =
       RegExp(r'"name":\s*"lucide_icons_flutter",\s*"rootUri":\s*"([^"]+)"')
           .firstMatch(cfg)!;
-  final racine = m.group(1)!.replaceFirst('file://', '');
+  // Un rootUri est absolu (file:///C:/...) ou relatif au dossier du fichier (../ pour un paquet du depot).
+  final racine = File('.dart_tool/package_config.json')
+      .absolute
+      .uri
+      .resolve(m.group(1)!.endsWith('/') ? m.group(1)! : '${m.group(1)!}/')
+      .toFilePath();
   lucide.addFont(Future.value(ByteData.view(
-      File('$racine/assets/lucide.ttf').readAsBytesSync().buffer)));
+      File('${racine}assets/lucide.ttf').readAsBytesSync().buffer)));
   await lucide.load();
 }
