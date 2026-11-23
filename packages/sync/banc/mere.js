@@ -66,13 +66,15 @@ const FAMILLES = {
   tiersPayeurs: 'A', facturesTiers: 'A', avoirsTiers: 'A', reglementsTiers: 'A', lettragesTiers: 'A',
   /* Lot PAIE-V : le versement de caisse d'une pièce (A, identité par le contenu, jamais vers un téléphone ; la mère refuse au rejeu un versement qui ferait dépasser le dû de la part du patient). */
   versementsCaisse: 'A',
+  /* Lot PAIE-V2 (point 12) : le pointage mobile money (une fiche signée par version, A, identité par le contenu, jamais vers un téléphone). */
+  pointagesMobileMoney: 'A',
   /* Lot CMD (AQ point 1) : la commande de stock gros voyage (A : champ à champ), identité commune par le contenu posée par le poste (`identiteSyncCommande` du domaine), référence provisoire par poste
      que la mère remplace par le rang définitif à l'adoption (`referenceCommandeDefinitive`), validation jamais écrite directement par un autre poste. Jamais vers un téléphone (RG-13). */
   commandes: 'A',
 };
 const FICHIERS_JAMAIS_MOBILE = new Set(['courriers', 'documentsPatient', 'fichiers', 'lecturesOcr']);
 /* Lot SYNC-CFG : les collections de gestion (identité commune par le contenu, jamais vers un téléphone). */
-const GESTION = new Set(['budgets', 'immobilisations', 'couverturesAssurance', 'planningsPersonnalises', 'planAnnuel', 'adoptionsPlan', 'tiersPayeurs', 'facturesTiers', 'avoirsTiers', 'reglementsTiers', 'lettragesTiers', 'versementsCaisse']);
+const GESTION = new Set(['budgets', 'immobilisations', 'couverturesAssurance', 'planningsPersonnalises', 'planAnnuel', 'adoptionsPlan', 'tiersPayeurs', 'facturesTiers', 'avoirsTiers', 'reglementsTiers', 'lettragesTiers', 'versementsCaisse', 'pointagesMobileMoney']);
 /* Lot TIERS : les champs d'une facture à un tiers payeur qui ne se réécrivent plus une fois la pièce émise (mêmes champs que `tiersChampsFiges` du domaine, dont celle-ci est la copie de référence). */
 const TIERS_FIGES = ['tiersCode', 'tiersVersionId', 'tiersVersion', 'tiersNom', 'ifuAcheteur', 'nomAcheteur', 'tiersAdresse', 'delaiPaiementJours', 'patientId', 'patientNom', 'patientCode', 'date', 'lignes', 'base', 'ht', 'tva', 'numero', 'aibDecision', 'aibTaux', 'aibMontant', 'net', 'partPatientRestante', 'sourcesCle'];
 /* Lot CMD : la commande de stock gros (jamais vers un téléphone ; mêmes règles que `commande_synchronisee.dart`, dont celle-ci est la copie de référence). */
@@ -234,6 +236,19 @@ function traiter(op, app) {
       const deja = db.prepare("SELECT data FROM fiches WHERE collection='versementsCaisse' AND archive=0").all().map((r) => JSON.parse(r.data)).filter((v) => (numero && v.factureNumero ? String(v.factureNumero) === numero : v.factureId === op.champs.factureId)).reduce((n, v) => n + (Number(v.montant) || 0), 0);
       const reste = Math.max(0, Number(fac.data.partPatient != null ? fac.data.partPatient : fac.data.montantTTC) - deja);
       if (!(Number(op.champs.montant) > 0) || Number(op.champs.montant) > reste) return refus('VERSEMENT_SUPERIEUR_AU_DU', `Versement de ${op.champs.montant} refusé : la pièce ${fac.data.numero || ''} ne doit plus que ${reste}. Un versement ne dépasse jamais le dû de la part du patient.`, 'Rendre le trop-perçu ou corriger par un avoir');
+    }
+  }
+
+  /* Lot PAIE-V2 (point 12) : un pointage mobile money signé ne se réécrit jamais, et sa version doit être la SUIVANTE de celles déjà posées pour le même versement (pièce, opérateur, référence). Cette mère de
+     référence ne tient que ces deux règles ; la mère Dart refait le contrôle complet du domaine (`refusRejeuPointage` : référence du relevé, écart motivé, cohérence, signature). */
+  if (op.collection === 'pointagesMobileMoney' && app.role !== 'mere' && (op.type === 'creer' || op.type === 'modifier')) {
+    if (op.type === 'modifier' && f) {
+      const fige = Object.keys(f.data).find((k) => !k.startsWith('_') && k !== 'statut' && Object.prototype.hasOwnProperty.call(op.champs || {}, k) && JSON.stringify(f.data[k]) !== JSON.stringify(op.champs[k]));
+      if (fige) return refus('POINTAGE_FIGE', `Un pointage signé ne se réécrit jamais : le champ « ${fige} » est figé.`, 'Poser une version suivante');
+    } else if (op.type === 'creer' && !f) {
+      const norme = (x) => String(x == null ? '' : x).replace(/\s+/g, '').toUpperCase(); const c = op.champs || {};
+      const deja = db.prepare("SELECT data FROM fiches WHERE collection='pointagesMobileMoney' AND archive=0").all().map((r) => JSON.parse(r.data)).filter((p) => p.factureNumero === c.factureNumero && p.operateur === c.operateur && norme(p.referenceTransaction) === norme(c.referenceTransaction)).length;
+      if (Number(c.version) !== deja + 1) return refus('POINTAGE_VERSION_INCOHERENTE', `La version doit être la suivante (${deja + 1}).`, 'Rejouer le pointage depuis l’état courant du versement');
     }
   }
 

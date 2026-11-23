@@ -34,6 +34,8 @@ Fiche piece(String id, num a, num b) => {
 
 Iterable<Fiche> versements(Magasin m, String factureId) => versementsDePiecePoste(m, m.collection('factures').parId(factureId)!);
 
+Map<String, Object?> esp8500() => {'type': 'solde', 'modalite': 'especes', 'montant': 8500};
+
 void main() {
   test('PAIE-V : les versements voyagent (identité par le contenu), la mère refuse le dépassement du dû au rejeu, deux versements identiques d’un lot restent deux', () async {
     final c = Clinique(9902, '${Directory.systemTemp.createTempSync('sigh-paiev-').path}/mere.sqlite');
@@ -104,6 +106,35 @@ void main() {
           ],
           maintenant: auj);
       await c.converger(() => partout((m) => versements(m, idLocal(m, 'FN-P3')).length == 2), 'les deux versements identiques d’un même lot restent deux partout', apres: 4);
+
+      // 4. LOT PAIE-V2 (point 12) : le POINTAGE mobile money voyage (fiche signée, identité par le contenu), le lien entre postes est le trio pièce, opérateur, référence ; la mère refuse un second pointage
+      //    d'un versement déjà rapproché (refus nommé).
+      final f4 = f1.m.collection('factures').inserer(piece('P5', 15000, 8500), prefixe: 'FAC').fiche;
+      await c.converger(() => partout((m) => m.collection('factures').actives.any((f) => f['numero'] == 'FN-P5')), 'la pièce P5 arrive partout', apres: 4);
+      encaisserFacture(f1.m, '${f4['id']}', versements: [{'type': 'acompte', 'modalite': 'mobile_money', 'operateur': 'mtn', 'referenceTransaction': 'MM-SYNC-1', 'montant': 15000}, esp8500()], maintenant: auj);
+      await c.converger(() => partout((m) => m.collection('versementsCaisse').actives.any((v) => v['referenceTransaction'] == 'MM-SYNC-1')), 'le versement mobile money arrive partout', apres: 4);
+      final vf1 = f1.m.collection('versementsCaisse').actives.firstWhere((v) => v['referenceTransaction'] == 'MM-SYNC-1');
+      final p = pointerMobileMoneyPoste(f1.m, peut: true, role: 'comptable', versementId: vf1['id'], saisie: {'releveReference': 'mm-sync-1', 'releveMontant': 15000, 'releveDate': '2026-10-30'});
+      await c.converger(() => partout((m) => pointagesMobileMoneyPoste(m).length == 1), 'le pointage signé arrive partout', apres: 4);
+      for (final m in [c.mm, f2.m]) {
+        final q = pointagesMobileMoneyPoste(m).single;
+        expect([q['etat'], q['version'], q['signeRole'], q['referenceTransaction']], ['rapproche', 1, 'comptable', 'MM-SYNC-1']);
+        expect('${q['id']}', startsWith('PMM-'), reason: 'identité commune par le contenu');
+        final lie = versementsMobileMoneyPoste(m).firstWhere((x) => x.versement['referenceTransaction'] == 'MM-SYNC-1');
+        expect(lie.etat['code'], 'rapproche', reason: 'le lien entre postes est le trio pièce, opérateur, référence (identifiants locaux distincts)');
+      }
+      // Un second pointage du même versement, écrit par F2 qui ne l'a pas encore vu rapproché (écriture directe) : la mère refuse, nommé.
+      f2.m.collection('pointagesMobileMoney').ajouterSansJournal({...p, 'id': 'PMM-F2-AUTRE', 'version': 2, 'signePar': 'Autre'});
+      var refuse = <Map<String, Object?>>[];
+      final fin2 = DateTime.now().add(const Duration(seconds: 40));
+      while (refuse.isEmpty && DateTime.now().isBefore(fin2)) {
+        await f2.tour();
+        await c.pontM.cycle();
+        refuse = [for (final x in await f2.moteur.refusees()) if ('${x['code']}'.startsWith('RAPPROCHEMENT_') || '${x['code']}'.startsWith('POINTAGE_')) x];
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      }
+      expect(refuse, isNotEmpty, reason: 'la mère refuse un pointage de plus sur un versement rapproché');
+      expect(pointagesMobileMoneyPoste(c.mm).length, 1);
     } finally {
       await c.arreter();
     }

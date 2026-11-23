@@ -262,6 +262,24 @@ class _EcranCaisseState extends State<EcranCaisse> {
                 ];
                 final nv = (v['nonVentile']! as Map).cast<String, Object?>();
                 return Column(crossAxisAlignment: CrossAxisAlignment.stretch, key: const Key('caisse:ventilation-modalites'), children: [
+                  if (lignesV.isEmpty)
+                    CarteSigh(
+                        titre: 'Encaissé du $jourLisible par modalité et par opérateur (versements)',
+                        sansRemplissage: true,
+                        // Sans versement, les colonnes restent DITES (en-têtes) avec le message : le tableau commun n'affiche pas ses en-têtes sur une liste vide.
+                        child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              const Row(children: [
+                                Expanded(child: Text('Ventilation', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: JetonsShell.slate500))),
+                                Expanded(child: Text('Modalité ou opérateur', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: JetonsShell.slate500))),
+                                Expanded(child: Text('Versements', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: JetonsShell.slate500))),
+                                Expanded(child: Text('Montant reçu', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: JetonsShell.slate500))),
+                              ]),
+                              const SizedBox(height: 8),
+                              const Text('Aucun versement enregistré ce jour.', style: TextStyle(fontSize: 14, color: JetonsShell.slate500)),
+                            ])))
+                  else
                   TableauSigh(
                     titre: 'Encaissé du $jourLisible par modalité et par opérateur (versements)',
                     lignes: lignesV.cast<Fiche>(),

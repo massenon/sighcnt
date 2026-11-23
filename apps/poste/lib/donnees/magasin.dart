@@ -11,7 +11,7 @@ import 'circuit_cloture_poste.dart';
 import 'persistance.dart';
 import 'plan_annuel_poste.dart' show gardePlanAnnuelPoste;
 import 'tiers_poste.dart' show gardeFactureTiersPoste, gardeFigeePoste;
-import 'versements_poste.dart' show gardeModaliteVersementPoste, gardeVersementPoste;
+import 'versements_poste.dart' show gardeModaliteVersementPoste, gardePointageMobileMoneyPoste, gardeVersementPoste;
 
 typedef Fiche = Map<String, Object?>;
 
@@ -449,6 +449,7 @@ class Magasin {
     'reglagesPlan': 'M13',
     'modalitesVersement': 'M8',
     'versementsCaisse': 'M8',
+    'pointagesMobileMoney': 'M8',
     'ambulance': 'M13',
     'ambulances': 'M13',
     'materiel': 'M13',
@@ -628,6 +629,8 @@ class Magasin {
         // une version de modalité de versement est figée (tenu AU MOTEUR, comme `S.garder`).
         if (nom == 'versementsCaisse') c.garder((op, f) => gardeVersementPoste(this, op, f));
         if (nom == 'modalitesVersement') c.garder((op, f) => gardeModaliteVersementPoste(this, op, f));
+        // Lot PAIE-V2 : un pointage mobile money signé ne se réécrit jamais et une insertion incohérente (référence, écart, version, signature) est refusée.
+        if (nom == 'pointagesMobileMoney') c.garder((op, f) => gardePointageMobileMoneyPoste(this, op, f));
         if (nom == 'adoptionsPlan') {
           c.garder((op, f) => op == 'inserer' ? null : 'ADOPTION_FIGEE : une adoption ne se réécrit pas ni ne s’annule (RG-14) ; le contenu du plan évolue par version datée.');
         }

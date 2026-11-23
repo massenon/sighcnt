@@ -199,3 +199,63 @@ Fiche? versementHeritagePoste(Magasin m, Fiche facture, num montant, String mode
   };
   return m.collection('versementsCaisse').inserer(fiche, prefixe: 'VRS').fiche;
 }
+
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// LOT PAIE-V2 (Direction, 23/11/2026, point 12) : LE RAPPROCHEMENT MOBILE MONEY PAR LA RÉFÉRENCE, côté poste. Les règles sont au domaine (`rapprochement_mobile_money.dart`, vecteurs de l'écran réel).
+// Le comptable pointe un versement contre le relevé de l'opérateur qu'il saisit à la main (jamais d'appel à un opérateur) ; le pointage est une fiche SIGNÉE par version, jamais réécrite ; le geste
+// réservé `rapprocher_mobile_money` (fiche RBAC) est vérifié par le service, la collection refuse aussi une incohérence (écart, version, signature).
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+/// Les pointages posés (toutes versions).
+List<Fiche> pointagesMobileMoneyPoste(Magasin m) => m.collection('pointagesMobileMoney').actives;
+
+/// La garde de la collection `pointagesMobileMoney` : un pointage signé ne se réécrit jamais ; une insertion incohérente (référence, écart, version, signature) est refusée.
+String? gardePointageMobileMoneyPoste(Magasin m, String operation, Fiche apres) {
+  if (operation == 'modifier') {
+    final avant = m.collection('pointagesMobileMoney').parId(apres['id']);
+    if (avant == null) return null;
+    for (final k in avant.keys) {
+      if (k.startsWith('_') || k == 'statut') continue;
+      if ('${avant[k]}' != '${apres[k]}') return 'POINTAGE_FIGE : un pointage signé ne se réécrit jamais ; une régularisation est une version suivante.';
+    }
+    return null;
+  }
+  if (operation != 'inserer') return null;
+  final versements = m.collection('versementsCaisse').actives;
+  final cible = versements.where((v) => v['id'] == apres['versementId']).firstOrNull ??
+      versements.where((v) => v['factureNumero'] == apres['factureNumero'] && v['operateur'] == apres['operateur'] && '${v['referenceTransaction']}' == '${apres['referenceTransaction']}').firstOrNull;
+  final existants = d.pointagesDuVersement(pointagesMobileMoneyPoste(m), cible?['id'], versement: cible);
+  final r = d.refusRejeuPointage(cible, existants, apres, d.iso(m.horloge()));
+  return r == null ? null : '${r.code} : ${r.motif}';
+}
+
+class RefusRapprochement implements Exception {
+  const RefusRapprochement(this.code, this.motif, [this.geste]);
+  final String code, motif;
+  final String? geste;
+  @override
+  String toString() => '$code : $motif';
+}
+
+/// Les versements de mobile money filtrés (`operateur`, `du`, `au`, `reference`, `etat`), chacun avec son état de rapprochement.
+List<({Fiche versement, Map<String, Object?> etat})> versementsMobileMoneyPoste(Magasin m, [Map<String, Object?> filtre = const {}]) =>
+    d.versementsMobileMoney(m.collection('versementsCaisse').actives, pointagesMobileMoneyPoste(m), filtre);
+
+/// POINTER un versement : [peut] est le droit de la fiche RBAC du rôle de la session (`rapprocher_mobile_money`). Lève le refus nommé ; rend la fiche signée posée.
+Fiche pointerMobileMoneyPoste(Magasin m, {required bool peut, required String role, required Object? versementId, required Map<String, Object?> saisie}) {
+  if (!peut) {
+    throw const RefusRapprochement('RAPPROCHEMENT_RESERVE', 'Rapprocher un versement de mobile money est un droit réservé de la fiche du rôle.',
+        'Demander à un rôle qui détient le droit « Rapprocher le mobile money » (matrice des droits).');
+  }
+  final v = m.collection('versementsCaisse').parId(versementId);
+  final ex = d.pointagesDuVersement(pointagesMobileMoneyPoste(m), versementId, versement: v);
+  final refus = d.refusPointageMobileMoney(v, ex, saisie, d.iso(m.horloge()));
+  if (refus != null) throw RefusRapprochement(refus.code, refus.motif, refus.geste);
+  final fiche = d.fichePointage(v!, ex, saisie, signePar: m.utilisateur, signeRole: role, signeLe: m.horloge().toIso8601String());
+  final ins = m.collection('pointagesMobileMoney').inserer(fiche, prefixe: 'PMM');
+  m.journaliser(fiche['etat'] == 'rapproche' ? 'Mobile money : versement rapproché' : 'Mobile money : écart relevé', 'M8', 'pointagesMobileMoney', '${ins.fiche['id']}',
+      {'etat': d.etatRapprochement(pointagesMobileMoneyPoste(m).where((p) => p['id'] != ins.fiche['id']).toList(), versementId, versement: v)['code']},
+      {'versement': versementId, 'reference': v['referenceTransaction'], 'version': fiche['version'], 'releve': fiche['releveMontant'], 'ecart': fiche['ecart'], 'signePar': fiche['signePar']});
+  return ins.fiche;
+}

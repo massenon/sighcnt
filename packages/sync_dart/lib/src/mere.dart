@@ -32,6 +32,8 @@ import 'package:sigh_domaine/sigh_domaine.dart'
         collectionsGestionSynchronisees,
         collectionsVersementsConfiguration,
         refusRejeuVersement,
+        refusRejeuPointage,
+        pointagesDuVersement,
         qualCollectionsJamaisMobile,
         cpcRefusRejeuBudget,
         cpcRefusRejeuPiece,
@@ -129,6 +131,8 @@ const familleDeBase = <String, String>{
   'tiersPayeurs': 'A', 'facturesTiers': 'A', 'avoirsTiers': 'A', 'reglementsTiers': 'A', 'lettragesTiers': 'A',
   // Lot PAIE-V : le versement de caisse d'une pièce (famille A, identité par le contenu, jamais vers un téléphone). La mère refuse au rejeu un versement qui ferait dépasser le dû.
   'versementsCaisse': 'A',
+  // Lot PAIE-V2 (point 12) : le pointage mobile money (rapprochement par la référence), une fiche signée par version, famille A, identité par le contenu, jamais vers un téléphone. La mère refait le contrôle au rejeu.
+  'pointagesMobileMoney': 'A',
   // Lot CMD (AQ point 1) : la commande de stock gros voyage. Famille A, identité commune par le contenu (`identiteSyncCommande`), référence provisoire par poste que la mère remplace par le rang
   // définitif à l'adoption, validation seulement par décision signée appliquée à la mère. Jamais vers un téléphone (RG-13).
   'commandes': 'A',
@@ -489,6 +493,33 @@ class Mere {
         ];
         final r = refusRejeuVersement(facData, champsOp, deja, modalites);
         if (r != null) return refus(r.code, r.motif, r.geste ?? 'Rendre le trop-perçu ou corriger par un avoir');
+      }
+    }
+
+    // LOT PAIE-V2 : la MÈRE refait au rejeu le contrôle d'un POINTAGE mobile money arrivé d'un autre poste (même fonction que la garde du magasin du poste, domaine) : versement connu et de mobile money,
+    // référence égale, écart motivé, version SUIVANTE, écart et état cohérents, signature ; un pointage déjà posé ne se réécrit jamais (`POINTAGE_FIGE`).
+    if (collection == 'pointagesMobileMoney' && app.role != 'mere' && (type == 'creer' || type == 'modifier')) {
+      if (type == 'modifier') {
+        final avant = f?.data;
+        if (avant != null) {
+          for (final k in avant.keys) {
+            if (k.startsWith('_') || k == 'statut' || !champsOp.containsKey(k)) continue;
+            if ('${avant[k]}' != '${champsOp[k]}') return refus('POINTAGE_FIGE', 'Un pointage signé ne se réécrit jamais : le champ « $k » est figé.', 'Poser une version suivante');
+          }
+        }
+      } else if (f == null) {
+        final versements = <Map<String, Object?>>[
+          for (final r in await base.select("SELECT data FROM fiches WHERE collection='versementsCaisse' AND archive=0")) (jsonDecode(r['data'] as String) as Map).cast<String, Object?>()
+        ];
+        String norme(Object? x) => '${x ?? ''}'.replaceAll(RegExp(r'\s+'), '').toUpperCase();
+        final cible = versements.where((v) => v['factureNumero'] == champsOp['factureNumero'] && v['operateur'] == champsOp['operateur'] && norme(v['referenceTransaction']) == norme(champsOp['referenceTransaction'])).firstOrNull;
+        final pointages = <Map<String, Object?>>[
+          for (final r in await base.select("SELECT data FROM fiches WHERE collection='pointagesMobileMoney' AND archive=0")) (jsonDecode(r['data'] as String) as Map).cast<String, Object?>()
+        ];
+        final existants = pointagesDuVersement(pointages, cible?['id'], versement: cible);
+        final demain = DateTime.now().toUtc().add(const Duration(days: 1)).toIso8601String().substring(0, 10);
+        final r = refusRejeuPointage(cible, existants, champsOp, demain);
+        if (r != null) return refus(r.code, r.motif, r.geste ?? 'Rejouer le pointage depuis l’état courant du versement');
       }
     }
 

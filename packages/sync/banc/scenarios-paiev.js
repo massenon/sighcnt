@@ -91,4 +91,39 @@ module.exports = ({ monde, verifier, attendre, dormir, titre }) => ({
     verifier('avec la clé de clinique (que le relais n\'a pas), l\'enveloppe contient bien la collection du lot : l\'opacité ne vient pas d\'un contenu vide', claires.some((o) => o.collection === 'versementsCaisse'), claires.length);
     await m.fermer();
   },
+  /* Scénario PAIEV2 (lot PAIE-V2, point 12) : le POINTAGE mobile money (rapprochement par la référence) voyage (famille A, une fiche signée par version), jamais vers un téléphone ; un pointage signé ne se
+     réécrit pas (POINTAGE_FIGE) et sa version doit être la suivante (POINTAGE_VERSION_INCOHERENTE) ; le relais ne voit aucune référence de transaction. */
+  async PAIEV2() {
+    titre('PAIEV2 · le pointage mobile money voyage (famille A, signé, une fiche par version), la mère refuse la réécriture et la version non suivante, jamais vers un téléphone, le relais ne voit rien');
+    const m = await monde({ relais: true });
+    await m.mere.tuer();
+    m.mere.opts.cle = Buffer.from(m.clePair, 'hex').toString('base64');
+    await m.mere.demarrer();
+    const cleClinique = Buffer.from(m.clePair, 'hex');
+    const f1 = await m.fileul('F1'); const f2 = await m.fileul('F2');
+    const aTraiter = async () => [...(await f1.etat()).a_traiter, ...(await f2.etat()).a_traiter];
+    const REFM = 'RELEVE-SECRET-MOMO-PAIEV2';
+    const pointage = (extra) => Object.assign({ statut: 'actif', versementId: 'VRS-m', factureNumero: 'FAC-2026-0900', operateur: 'mtn', operateurLibelle: 'MTN Mobile Money', referenceTransaction: REFM, montantVersement: 15000, releveMontant: 15000,
+      releveReference: REFM, releveDate: '2026-11-20', ecart: 0, etat: 'rapproche', version: 1, signePar: 'Comptable', signeRole: 'comptable', signeLe: '2026-11-20T10:00:00.000Z' }, extra || {});
+    await f1.ecrire({ type: 'creer', collection: 'factures', fiche: 'FAC-P1', champs: facture() });
+    await f1.ecrire({ type: 'creer', collection: 'versementsCaisse', fiche: 'VRS-m', champs: versement({ modalite: 'mobile_money', modaliteLibelle: 'Mobile money', compte: '521000', operateur: 'mtn', operateurLibelle: 'MTN Mobile Money', referenceTransaction: REFM }) });
+    await f1.ecrire({ type: 'creer', collection: 'pointagesMobileMoney', fiche: 'PMM-a', champs: pointage() });
+    verifier('le pointage signé (version 1, rapproché) écrit par F1 arrive chez F2 par le journal',
+      await attendre(async () => (await f2.liste('pointagesMobileMoney')).length === 1 && (await f2.liste('versementsCaisse')).length === 1, 15000));
+    await f2.ecrire({ type: 'modifier', collection: 'pointagesMobileMoney', fiche: 'PMM-a', champs: { releveMontant: 1 } });
+    verifier('la mère REFUSE au rejeu la réécriture du montant d\'un pointage signé, en nommant (POINTAGE_FIGE)', await attendre(async () => (await aTraiter()).some((x) => x.code === 'POINTAGE_FIGE'), 15000), await aTraiter());
+    await f2.ecrire({ type: 'creer', collection: 'pointagesMobileMoney', fiche: 'PMM-b', champs: pointage({ version: 3 }) });
+    verifier('la mère REFUSE un pointage dont la version n\'est pas la suivante (POINTAGE_VERSION_INCOHERENTE ou, sur la mère Dart, RAPPROCHEMENT_DEJA_RAPPROCHE : le versement est déjà rapproché)',
+      await attendre(async () => (await aTraiter()).some((x) => x.code === 'POINTAGE_VERSION_INCOHERENTE' || x.code === 'RAPPROCHEMENT_DEJA_RAPPROCHE'), 15000), await aTraiter());
+    const mob = await m.mobile('M1', { profil: 'soignant' });
+    const r = await m.mere.admin('POST', '/admin/lot', { uuid: mob.uuid, fiches: [{ collection: 'pointagesMobileMoney', id: 'PMM-a' }], ttl_ms: 60000 });
+    verifier('un lot de tournée qui nomme un pointage est REFUSÉ en nommant (422 gestion_interdite_au_mobile)', r.status === 422 && r.json.code === 'gestion_interdite_au_mobile', [r.status, r.json]);
+    await attendre(async () => { const e = (await m.mere.admin('GET', '/admin/etat')).json; return e.rep_seq === e.seq_max; }, 15000);
+    const brut = (await m.relais.direct('GET', '/banc/tout')).json;
+    const tout = JSON.stringify({ lignes: brut.lignes, codes: brut.codes, appareils: brut.appareils, meta: brut.meta.filter((x) => x.k !== 'indicateurs') });
+    const octets = brut.lignes.map((l) => Buffer.from(l.ct, 'base64'));
+    const motif = new RegExp(REFM + '|pointagesMobileMoney');
+    verifier('le relais détient le journal chiffré mais AUCUNE référence de transaction, aucun nom de collection, ni en clair ni dans les octets', brut.lignes.length >= 2 && !motif.test(tout) && octets.every((o) => !motif.test(o.toString('latin1'))), brut.lignes.length);
+    await m.fermer();
+  },
 });

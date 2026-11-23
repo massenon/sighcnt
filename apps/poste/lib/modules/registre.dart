@@ -1,3 +1,5 @@
+import 'm8/modalites_versement.dart';
+import 'm8/rapprochement_mobile_money.dart';
 import 'package:flutter/material.dart';
 
 import '../core/config_poste.dart';
@@ -101,6 +103,9 @@ Map<String, ConstruireEcran> ecransPortes(
     'm8-remboursements': (c, cfg) => const EcranRemboursements(),
     'm8-factures': (c, cfg) => const EcranFactures(),
     'm8-paiements': (c, cfg) => const EcranPaiements(),
+    // Lot PAIE-V2 : deux écrans ouverts par un GESTE réservé de la fiche RBAC (`parGeste` du manifeste).
+    'm8-modalites-versement': (c, cfg) => const EcranModalitesVersement(),
+    'm8-rapprochement-mobile-money': (c, cfg) => const EcranRapprochementMobileMoney(),
     'm8-proforma': (c, cfg) => const EcranProforma(),
     'm8-reliquats': (c, cfg) => const EcranReliquats(),
     'm8-recettes': (c, cfg) => const EcranRecettes(),
