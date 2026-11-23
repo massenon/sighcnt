@@ -1,4 +1,7 @@
+import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,31 +15,96 @@ import '../../shell/contexte_ecran.dart';
 import 'cfa_commun.dart';
 import 'cfb_commun.dart';
 
+/// Le résultat d'un processus lancé par le canal sonore : son code retour, une éventuelle sortie d'erreur, et si le délai maximal a été dépassé (le
+/// processus est alors tué).
+class ResultatProcessus {
+  const ResultatProcessus({this.code, this.erreur, this.delaiDepasse = false});
+  final int? code;
+  final String? erreur;
+  final bool delaiDepasse;
+}
+
 /// Le CANAL sonore du poste (`SIGH.notifications.audioDisponible` / `tester`). Le poste n'a pas de moteur de notification : ce sont les deux seules
-/// questions que l'écran pose à la plateforme, et elles s'injectent (un test ne joue pas de son). Par défaut : Windows et macOS savent émettre le bip du
-/// système ; ailleurs le canal est déclaré INDISPONIBLE — l'alerte visuelle demeure entière, le son n'est jamais un point de défaillance.
+/// questions que l'écran pose à la plateforme, et elles s'injectent (un test ne joue pas de son). Par défaut : Windows et macOS savent émettre un son ;
+/// ailleurs le canal est déclaré INDISPONIBLE, l'alerte visuelle demeure entière, le son n'est jamais un point de défaillance.
+///
+/// LE TEST DIT LA VÉRITÉ (lot PETITES-CORR) : le son est lu par un processus dont on ATTEND la fin, avec un délai maximal, et dont on lit le CODE
+/// RETOUR. Avant, le processus était lancé en mode détaché et le test rendait « émis » dès le lancement : un fichier absent, un lecteur en échec ou
+/// un périphérique indisponible restaient invisibles. Limite : un code 0 prouve que le système a accepté et joué le flux, pas que le haut-parleur est
+/// branché ni que le volume est audible.
 class CfbAudio {
   const CfbAudio._();
+
+  /// Le code du refus quand le son n'a pas pu être joué.
+  static const String codeRefus = 'SON_NON_JOUE';
+
+  /// Le délai maximal d'une lecture : au delà, le processus est tué et le test dit qu'il n'a pas fini.
+  static Duration delaiMax = const Duration(seconds: 20);
+
+  static String Function() plateforme = () => Platform.operatingSystem;
   static bool Function() disponible = () => Platform.isWindows || Platform.isMacOS;
 
-  /// Joue UN son : [fort] pour une alerte grave, court sinon. Le son sort par le système (Windows : sons du système lus par PowerShell ; macOS : `afplay`),
-  /// et à défaut par le bip de la plateforme. Rend faux si rien n'a pu être lancé. Injectable : un test ne joue pas de son.
-  static Future<bool> Function({bool fort}) jouer = ({bool fort = false}) async {
+  /// Lance un processus, en attend la fin pendant [delaiMax] au plus et rend son code retour. Injectable : un test ne joue pas de son.
+  static Future<ResultatProcessus> Function(String exe, List<String> args, Duration delaiMax) lanceur = (exe, args, delaiMax) async {
+    final p = await Process.start(exe, args);
+    unawaited(p.stdout.drain<void>());
+    final erreur = StringBuffer();
+    final abonnement = p.stderr.transform(const SystemEncoding().decoder).listen(erreur.write);
     try {
-      if (Platform.isWindows) {
-        // `Play()` est asynchrone : la pause garde le processus en vie le temps du son.
-        final son = fort ? 'Hand' : 'Asterisk';
-        await Process.start('powershell', ['-NoProfile', '-NonInteractive', '-WindowStyle', 'Hidden', '-Command', '[System.Media.SystemSounds]::$son.Play(); Start-Sleep -Milliseconds 900'],
-            mode: ProcessStartMode.detached);
-        return true;
-      }
-      if (Platform.isMacOS) {
-        await Process.start('afplay', [fort ? '/System/Library/Sounds/Basso.aiff' : '/System/Library/Sounds/Ping.aiff'], mode: ProcessStartMode.detached);
-        return true;
-      }
-    } catch (_) {
-      // On retombe sur le bip de la plateforme.
+      final code = await p.exitCode.timeout(delaiMax);
+      await abonnement.cancel();
+      return ResultatProcessus(code: code, erreur: erreur.toString());
+    } on TimeoutException {
+      p.kill();
+      await abonnement.cancel();
+      return const ResultatProcessus(delaiDepasse: true);
     }
+  };
+
+  /// Joue UN son et dit s'il a vraiment été joué. [fort] : le son grave d'une alerte grave, sinon le son court. Windows : un WAV engendré par le poste,
+  /// lu par PowerShell (`SoundPlayer.PlaySync`, erreurs fatales), ce qui ne dépend pas du thème « Aucun son » du système ; macOS : `afplay`.
+  static Future<({bool joue, String? motif})> jouerDetail({bool fort = false}) async {
+    try {
+      final String exe;
+      final List<String> args;
+      switch (plateforme()) {
+        case 'windows':
+          final chemin = _ecrireWav(fort: fort);
+          exe = 'powershell';
+          args = [
+            '-NoProfile',
+            '-NonInteractive',
+            '-WindowStyle',
+            'Hidden',
+            '-Command',
+            "\$ErrorActionPreference='Stop'; (New-Object System.Media.SoundPlayer '${chemin.replaceAll("'", "''")}').PlaySync()",
+          ];
+        case 'macos':
+          exe = 'afplay';
+          args = [fort ? '/System/Library/Sounds/Basso.aiff' : '/System/Library/Sounds/Ping.aiff'];
+        default:
+          return _refus('aucun lecteur de son sur ce système');
+      }
+      final r = await lanceur(exe, args, delaiMax);
+      if (r.delaiDepasse) return _refus('la lecture n’a pas fini en ${delaiMax.inSeconds} s');
+      if (r.code == 0) return (joue: true, motif: null);
+      final ligne = (r.erreur ?? '').trim().split('\n').first.trim();
+      return _refus(ligne.isEmpty ? 'code retour ${r.code}' : (ligne.length > 120 ? '${ligne.substring(0, 120)}…' : ligne));
+    } catch (_) {
+      return _refus('le lecteur de son n’a pas pu être lancé');
+    }
+  }
+
+  static ({bool joue, String? motif}) _refus(String raison) => (
+        joue: false,
+        motif: '$codeRefus : le son n’a pas pu être joué sur ce poste ($raison). Vérifiez le volume et le périphérique de sortie du système.',
+      );
+
+  /// Joue UN son pour une alerte réelle. Si la lecture échoue, le bip de la plateforme est le dernier recours : une alerte ne se perd pas. (Le TEST de
+  /// sonorisation, lui, n'a pas de dernier recours : il dit si la lecture a eu lieu.)
+  static Future<bool> Function({bool fort}) jouer = ({bool fort = false}) async {
+    final r = await jouerDetail(fort: fort);
+    if (r.joue) return true;
     try {
       await SystemSound.play(SystemSoundType.alert);
       return true;
@@ -47,9 +115,48 @@ class CfbAudio {
 
   static Future<({bool joue, String? motif})> Function() tester = () async {
     if (!disponible()) return (joue: false, motif: 'Aucun périphérique audio détecté.');
-    final ok = await jouer(fort: false);
-    return ok ? (joue: true, motif: null) : (joue: false, motif: 'Le système a refusé la lecture, réessayer.');
+    return jouerDetail(fort: false);
   };
+
+  /// Écrit le WAV du poste s'il manque ou si sa taille diffère (un fichier tronqué ne se joue pas) et rend son chemin.
+  static String _ecrireWav({required bool fort}) {
+    final octets = _wav(frequence: fort ? 440 : 880, secondes: fort ? 0.6 : 0.3);
+    final f = File('${Directory.systemTemp.path}${Platform.pathSeparator}sigh-son-${fort ? 'grave' : 'simple'}.wav');
+    if (!f.existsSync() || f.lengthSync() != octets.length) f.writeAsBytesSync(octets, flush: true);
+    return f.path;
+  }
+
+  /// Un WAV PCM 16 bits, mono, 22 050 Hz : une sinusoïde dont l'amplitude monte puis retombe (sans claquement).
+  static Uint8List _wav({required double frequence, required double secondes}) {
+    const taux = 22050;
+    final n = (taux * secondes).round();
+    final donnees = ByteData(n * 2);
+    for (var i = 0; i < n; i++) {
+      final enveloppe = math.sin(math.pi * i / n);
+      donnees.setInt16(i * 2, (math.sin(2 * math.pi * frequence * i / taux) * enveloppe * 0.4 * 32767).round(), Endian.little);
+    }
+    final tete = ByteData(44);
+    void texte(int o, String s) {
+      for (var i = 0; i < s.length; i++) {
+        tete.setUint8(o + i, s.codeUnitAt(i));
+      }
+    }
+
+    texte(0, 'RIFF');
+    tete.setUint32(4, 36 + n * 2, Endian.little);
+    texte(8, 'WAVE');
+    texte(12, 'fmt ');
+    tete.setUint32(16, 16, Endian.little);
+    tete.setUint16(20, 1, Endian.little);
+    tete.setUint16(22, 1, Endian.little);
+    tete.setUint32(24, taux, Endian.little);
+    tete.setUint32(28, taux * 2, Endian.little);
+    tete.setUint16(32, 2, Endian.little);
+    tete.setUint16(34, 16, Endian.little);
+    texte(36, 'data');
+    tete.setUint32(40, n * 2, Endian.little);
+    return Uint8List.fromList([...tete.buffer.asUint8List(), ...donnees.buffer.asUint8List()]);
+  }
 }
 
 const _idParams = 'notificationsSon';
