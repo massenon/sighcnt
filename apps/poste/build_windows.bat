@@ -25,7 +25,7 @@ if not defined ISCC ( echo ECHEC : Inno Setup 6 est introuvable ^(ISCC.exe^). In
 echo   flutter : OK ^| ISCC : %ISCC%
 
 echo.
-echo [2/9] Fermeture de l'application ^(un sqlite3.dll verrouille ferait echouer le build^)
+echo [2/9] Fermeture de l'application ^(un sqlite3mc.dll verrouille ferait echouer le build^)
 taskkill /F /IM %EXE% >nul 2>&1
 taskkill /F /IM flutter_tester.exe >nul 2>&1
 echo   OK
@@ -64,7 +64,7 @@ for %%D in (msvcp140.dll vcruntime140.dll vcruntime140_1.dll) do (
 
 echo.
 echo [8/9] Verification des fichiers a installer ^(le premier absent est nomme^)
-for %%F in ("%SORTIE%\%EXE%" "%SORTIE%\flutter_windows.dll" "%SORTIE%\sqlite3.dll" "%SORTIE%\data\app.so" "%SORTIE%\data\icudtl.dat" "%SORTIE%\data\flutter_assets" "windows\runner\resources\app_icon.ico" "installer\sigh_poste.iss") do (
+for %%F in ("%SORTIE%\%EXE%" "%SORTIE%\flutter_windows.dll" "%SORTIE%\sqlite3mc.dll" "%SORTIE%\data\app.so" "%SORTIE%\data\icudtl.dat" "%SORTIE%\data\flutter_assets" "windows\runner\resources\app_icon.ico" "installer\sigh_poste.iss") do (
   if not exist %%F ( echo ECHEC : fichier ou dossier manquant : %%~F & goto :echec )
 )
 echo   OK
