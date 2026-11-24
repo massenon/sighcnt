@@ -125,7 +125,7 @@ Chacun se livre seul, avec un test qui échoue sur l'arbre d'avant puis passe, m
 2. R05 : `build_windows.bat` contrôle `sqlite3mc.dll`. Vérifier d'abord quel fichier le build produit réellement (non vérifié). Joindre la garde `SIGH_ADMIN` si la Direction la veut.
 3. R04 : tests du relais portables sous Windows (`AvecPuitsSmtp`, script Node de satisfaction) : fait disparaître les 24 échecs préexistants.
 4. R80 : délai de réponse du relais en réglage daté (règle 6) ; à ajouter aux paramètres de la famille relais, valeur par défaut à mesurer sur le relais cPanel.
-5. R26 : retirer « (draf1 §23) » de `cfb_regles.dart:28` (une ligne, vérifier qu'aucune sonde de la maquette ne lit ce texte : maquette d'abord).
+5. R26 : retirer « (draf1 §23) » de `cfb_regles.dart:28` (une ligne, vérifier qu'aucune sonde de la maquette ne lit ce texte : maquette d'abord). **FAIT le 25/11/2026** : retiré dans `configuration.js:1601` et `cfb_regles.dart:28`, aucune sonde ni vecteur ne lisait ce texte, garde `texte_sans_renvoi_cadrage_test.dart` (rouge avec la mutation, verte sans). `npm run lint` et `npm run check` de la maquette non relancés.
 6. R85 (partie « Direction + date », sept lignes) et R86 (vérification SAGE) : retraits ciblés, un par un, maquette d'abord.
 7. R11 : « Financier » devient « Finances » par `nav.js` puis `npm run pages`.
 8. R07 : version `?v=` des feuilles du panneau et barre de défilement.

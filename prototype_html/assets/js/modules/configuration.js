@@ -1598,7 +1598,7 @@
   global.SIGH.screen('cfg-regles', {
     title: 'Règles métier versionnées',
     description: 'Matrice de traçabilité : chaque règle du système est rattachée au document de cadrage qui la fonde.',
-    regle: 'Chaque donnée issue d’un document de cadrage est <strong>reliée à sa source</strong> (draf1 §23). '
+    regle: 'Chaque donnée issue d’un document de cadrage est <strong>reliée à sa source</strong>. '
       + 'Une nouvelle note de service crée une nouvelle version : l’historique antérieur demeure intact.',
     render: function (root) {
       var host = el('div.space-y-4');
