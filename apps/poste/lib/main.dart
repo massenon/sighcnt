@@ -172,10 +172,22 @@ Future<void> main() async {
     LiaisonMaj.service = maj;
   }
   final stockage = StockageFichier('$dossierDonnees/poste.json', cle: cle);
+  // Les adresses des interfaces réseau de CETTE machine : l'adresse du relais ne peut pas être l'une d'elles sur le port de la mère (lot PETITES-CORR, étape 4).
+  final adressesDeCePoste = <String>{};
+  try {
+    for (final i in await NetworkInterface.list()) {
+      for (final a in i.addresses) {
+        adressesDeCePoste.add(a.address.toLowerCase());
+      }
+    }
+  } catch (_) {/* liste indisponible : seules les adresses de boucle locale sont refusées */}
+  const portDeLaMere = 9000;
   final activation = ActivationMere(
     stockage: stockage,
+    portMere: portDeLaMere,
+    adressesLocales: () => adressesDeCePoste,
     service: ServiceMereLocal(ConfigMere(
-        port: 9000,
+        port: portDeLaMere,
         dbChemin: '$dossierDonnees/mere.db',
         admin: secretAdmin.isEmpty ? 'admin-local' : secretAdmin,
         cleStockage: cleSqlite,

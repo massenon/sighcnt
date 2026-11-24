@@ -102,7 +102,7 @@ Aucune nouvelle opération pour les étapes 1 à 5. L'étape 6 écrit des fiches
 
 ## Avancement (24/11/2026)
 
-Branche `claude/petites-corrections`. Étapes 1, 2 et 3 faites. Étapes 4, 5 et 6 non commencées.
+Branche `claude/petites-corrections`. Étapes 1 à 5 faites (24/11/2026). Étape 6 non commencée, derrière les réponses de la Direction.
 
 | Étape | État | Preuve |
 |---|---|---|
@@ -110,6 +110,8 @@ Branche `claude/petites-corrections`. Étapes 1, 2 et 3 faites. Étapes 4, 5 et 
 | Aide `aide_polices.dart` sous Windows | Faite (hors plan, nécessaire pour tester) | Chemin Lucide valide sous Windows ; mutation rouge restaurée |
 | 2 Œil, poste | Faite | 7 tests du composant, cas ajoutés aux écrans d'accès et aux réglages, mutation rouge restaurée ; 154 tests des écrans touchés verts |
 | 3 Œil, relais | Faite, vérification visuelle manquante | 9 tests Node (rouges avant, verts après), mutation rouge restaurée, jetons CSS à jour ; `php artisan test tests/Feature` : 189 passent, 24 échouent (voir ci-dessous) |
+| 4 Refus d'une adresse de relais qui est celle de ce poste | Faite | Règle pure `refusAdresseRelaisLocale` (`packages/domaine/lib/src/mere/adresse_relais.dart`, 6 tests), code `RELAIS_EST_CE_POSTE`, branchée AVANT toute requête dans `ActivationMere.activer` (2 tests du poste : refus sans appel réseau ni écriture ; relais d'essai sur un autre port permis) ; adresses de la machine et port injectés ; mutations rouges restaurées (SHA-256). La liste des interfaces réelles n'a été essayée sur aucune machine |
+| 5 Plein écran | Faite | Défaut `non` et F11 déjà prouvés par `demarrage_poste_test` et `barre_gestes_test` ; garde ajoutée `plein_ecran_garde_test.dart` (3 tests : défaut, un seul appel de démarrage derrière `SIGH_PLEIN_ECRAN`, aucun `setFullScreen(true)` ailleurs) ; mutation rouge restaurée. Le plein écran réel n'a pas été essayé |
 
 **Suite complète du poste (Windows, concurrence par défaut) : 3 035 passent, 4 ignorés, 51 échouent.** Tous expliqués :
 - 30 passent au rejeu des fichiers concernés ensemble ;

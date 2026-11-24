@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:sigh_domaine/sigh_domaine.dart' show refusAdresseRelaisLocale;
 import 'package:sigh_sync/sigh_sync.dart';
 
 import '../core/config_poste.dart';
@@ -119,7 +120,15 @@ class ActivationMere {
   ActivationMere(
       {required this.stockage,
       required this.service,
-      required this.relaisPour});
+      required this.relaisPour,
+      this.portMere = 9000,
+      this.adressesLocales = _aucuneAdresse});
+
+  /// Le port du service de la mère de ce poste (celui de la configuration) et les adresses des interfaces réseau de la machine : l'adresse du relais
+  /// ne peut pas être celle de ce poste sur ce port (refus nommé `RELAIS_EST_CE_POSTE`, avant toute requête).
+  final int portMere;
+  final Set<String> Function() adressesLocales;
+  static Set<String> _aucuneAdresse() => const {};
   final StockageParametres stockage;
   final ServiceMere service;
 
@@ -147,6 +156,8 @@ class ActivationMere {
       throw ActivationRefusee('relais_invalide',
           'Adresse du relais invalide (ex. sighcnt.nassieratoo.com).');
     }
+    final soi = refusAdresseRelaisLocale(adresse: relais, portMere: portMere, adressesLocales: adressesLocales());
+    if (soi != null) throw ActivationRefusee(soi.code, '${soi.motif} ${soi.geste}');
     if (secretMere.trim().isEmpty) {
       throw ActivationRefusee(
           'secret_requis', 'Le secret de la mère est obligatoire.');

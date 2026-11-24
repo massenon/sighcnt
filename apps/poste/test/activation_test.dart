@@ -55,6 +55,32 @@ void main() {
         stockage: stockage, service: service, relaisPour: (_, __) => relais);
   });
 
+  test('PETITES-CORR 4 : une adresse de relais qui est celle de ce poste (port de la mère) est refusée AVANT tout appel, rien n’est écrit', () async {
+    activation = ActivationMere(
+        stockage: stockage,
+        service: service,
+        relaisPour: (_, __) => relais,
+        portMere: 9000,
+        adressesLocales: () => {'192.168.8.101'});
+    for (final a in ['192.168.8.101:9000', 'http://127.0.0.1:9000', 'localhost:9000']) {
+      await expectLater(
+          activation.activer(relais: a, secretMere: 's', cleClinique: cle),
+          throwsA(isA<ActivationRefusee>().having((e) => e.code, 'code', 'RELAIS_EST_CE_POSTE').having((e) => e.motif, 'motif', contains('relais web'))),
+          reason: a);
+    }
+    expect(relais.appels, isEmpty, reason: 'aucune requête réseau');
+    expect(service.marche, isFalse);
+    final p = await activation.parametres();
+    expect(p.mode, ModePoste.fileul, reason: 'le poste reste fileul');
+  });
+
+  test('PETITES-CORR 4 : le relais d’essai local sur un autre port reste permis', () async {
+    activation = ActivationMere(
+        stockage: stockage, service: service, relaisPour: (_, __) => relais, portMere: 9000, adressesLocales: () => {'192.168.8.101'});
+    final p = await activation.activer(relais: 'http://127.0.0.1:8099', secretMere: 's', cleClinique: cle);
+    expect(p.mode, ModePoste.mere);
+  });
+
   test('premier démarrage : poste fileul, identifiant créé et conservé',
       () async {
     final p = await activation.parametres();
