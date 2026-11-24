@@ -99,3 +99,24 @@ Aucune nouvelle opération pour les étapes 1 à 5. L'étape 6 écrit des fiches
 - `cd apps/poste && flutter analyze && flutter test`, `cd packages/domaine && dart test`, `cd apps/web && php artisan test`, `php artisan relais:jetons-css --verifier`, `cd packages/rbac && node --test` verts.
 - Chaque correction a un test qui échoue sur l'arbre d'avant puis passe, avec une mutation rouge restaurée à l'identique (SHA-256).
 - `CLAUDE.md` (ligne du lot, sans `VERSION`), `docs/architecture/HISTORIQUE-CLAUDE-MD.md`, `docs/architecture/ECARTS-MAQUETTE.md` (écarts numérotés après E3150, en tenant compte du lot SESS-CAISSE) et la section BL à jour ; la liste de ce qui n'est PAS vérifié écrite.
+
+## Avancement (24/11/2026)
+
+Branche `claude/petites-corrections`. Étapes 1, 2 et 3 faites. Étapes 4, 5 et 6 non commencées.
+
+| Étape | État | Preuve |
+|---|---|---|
+| 1 Test du son | Faite | 8 tests avec faux lanceur, 2 lectures réelles sous Windows (code 0 ; fichier absent : code 1), mutation rouge restaurée (SHA-256). Un correctif a suivi : le minuteur de 20 s est créé hors de la zone de test (régression trouvée par les écrans) |
+| Aide `aide_polices.dart` sous Windows | Faite (hors plan, nécessaire pour tester) | Chemin Lucide valide sous Windows ; mutation rouge restaurée |
+| 2 Œil, poste | Faite | 7 tests du composant, cas ajoutés aux écrans d'accès et aux réglages, mutation rouge restaurée ; 154 tests des écrans touchés verts |
+| 3 Œil, relais | Faite, vérification visuelle manquante | 9 tests Node (rouges avant, verts après), mutation rouge restaurée, jetons CSS à jour ; `php artisan test tests/Feature` : 189 passent, 24 échouent (voir ci-dessous) |
+
+**Suite complète du poste (Windows, concurrence par défaut) : 3 035 passent, 4 ignorés, 51 échouent.** Tous expliqués :
+- 30 passent au rejeu des fichiers concernés ensemble ;
+- 20 passent quand les fichiers sont lancés un par un (`--concurrency=1`) : ce sont des conflits entre fichiers lancés en parallèle ;
+- 1 échoue aussi sur l'arbre d'AVANT les changements (`m14_roles_test.dart`, « tentatives refusées : la barre d'alerte... », comparaison d'un horodatage `30/10/2026 à 09h05`), donc préexistant et sans lien avec le lot.
+Sous Windows, lancer la suite avec `flutter test --concurrency=1` ; la suite complète ainsi n'a PAS été relancée.
+
+**Relais, 24 échecs préexistants** : `SmtpTest` (12) et `RecuperationCleTest` (12), tous par `proc_open(/dev/null)` dans `tests/Concerns/AvecPuitsSmtp.php:38`, utilitaire propre à Linux. `php artisan test` sans argument échoue aussi : il cherche `tests/Unit`, qui n'existe pas.
+
+**Non vérifié** : le rendu de l'œil aux quatre largeurs (`tests/navigateur/visuel.cjs` exige Playwright et Chromium, absents) ; la navigation clavier ; le haut-parleur ; la modale de la mère et les champs SMTP et compte n'ont pas de test d'écran propre ; Linux et macOS.
