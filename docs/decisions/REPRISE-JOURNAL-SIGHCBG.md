@@ -154,6 +154,31 @@ Les lots MOYEN (R12, R15, R17, R21, R22, R23, R24, R25, R29, R30, R33, R37, R38,
 
 ## 5. Conflits et décisions qui reviennent à la Direction
 
+### Réponses de la Direction du 24/11/2026 (D1 à D15)
+
+| Point | Réponse | Conséquence pour les lots |
+|---|---|---|
+| D1 écoute réseau de la mère | Ne pas reprendre | E1381 inchangé. L'écoute réseau ne se reprend qu'avec réglage en base et TLS (voir D2). |
+| D2 architecture des fileuls | Ajouter l'ADR-0010 en complément du mode pair, **plus tard, après TLS** | Écrire une nouvelle ADR (renumérotée) qui dit lequel gagne quand la mère répond, SANS code. Le lot relais F ne démarre pas avant le lot MERE-RESEAU-LOCAL (réglage d'écoute en base et TLS). D'ici là, la clinique tourne en mode pair par le relais seul (`DEPLOIEMENT-CLINIQUE-MODE-PAIR.md`). D1 et D2 sont ainsi compatibles : la décision de D1 vaut jusqu'à ce lot. |
+| D3 fenêtre blanche | Attendre de reproduire | Aucun changement du lanceur Windows sans constat sur un installateur de sighcnt. |
+| D4 article sans prix | **Toute ligne sans prix** est refusée à la composition | Remplace le lot TARIF-FIX-2 pour tout le périmètre (médicaments, analyses, actes, examens) : `prix_manquant.dart` et l'alerte dérivée `prix_manquant` perdent leur objet, l'ancienne règle « le médecin prescrit toujours » tombe. À porter par une décision datée dans CLAUDE.md. Question à poser au corps médical avant le code : que fait le médecin d'une analyse ou d'un acte absent de la grille (bloquer la prescription le jour même ?). |
+| D5 MECeF | Référentiel en base seulement | Types de facture, groupes de taxe et d'AIB, modes de paiement en base versionnée par date. Aucun contrat d'adaptateur, aucun numéro simulé. |
+| D6 catalogue tarifaire | Retirer le libellé seulement | Le modèle de données garde deux prix. |
+| D7 import par un fileul | Stock initial et bon de transfert seulement | Le personnel et les produits restent réservés à la mère (`JEU_RESERVE_A_LA_MERE`). |
+| D8 clôture annuelle | `cloture_seul` comme valeur par défaut semée du circuit réglable | Pas de droit fixe : le circuit reste réglé en base. |
+| D9 SMS à toute heure | Confirmé | Heure vide par défaut. La ligne SMS-R de CLAUDE.md est mise à jour dans le lot. |
+| D10 sigles RG-xx et CDCT | Un seul lot, maquette puis vecteurs puis poste | Garde de test adaptée. Les refus gardent leur code et leur geste. Le bloc RG de CLAUDE.md n'est jamais touché. |
+| D11 validation en masse | Reprendre avec refus nommés par ligne | Tests obligatoires : jamais l'auteur, professionnel nommé exigé pour la check-liste du bloc. |
+| D12 « fileul jamais vu » | Réglage en base, défaut un jour | Remplace les trois jours de BL U 11. |
+| D13 régimes d'imposition | Semer en « proposition à valider » | Levée par la confirmation écrite de l'expert-comptable. |
+| D14 textes médicaux | Semer en « écrit, en attente de validation » | Jamais validés par la Direction. Un consentement non validé ne se signe pas. |
+| D15 pharmacien rouvert | Dans le lot Session de caisse | La ligne « 16 rôles » de CLAUDE.md est mise à jour alors. |
+| D16 numérotation des ADR | Règle de méthode appliquée | Toute ADR de sighcbg reprise est renumérotée, jamais copiée sous son numéro. Cette règle n'a pas été posée comme question. |
+
+Questions qui restent ouvertes après ces réponses : le comportement du médecin face à une ligne sans prix (D4, corps médical), le certificat de l'écoute réseau (D1 et D2, au moment du lot MERE-RESEAU-LOCAL), la confirmation de l'expert-comptable (D13).
+
+### Détail des décisions (état avant réponse)
+
 Pour chaque point, cocher UNE option. « Qui tranche » est indiqué ; un marquage « à valider » qui attend un professionnel nommé reste tel (règle 9).
 
 **D1. Écoute réseau de la mère (cas a), qui tranche : la Direction, avec l'avis du responsable de la sécurité du poste.**
