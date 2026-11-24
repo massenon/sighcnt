@@ -9,6 +9,7 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="stylesheet" href="{{ asset('css/jetons.css') }}">
     <link rel="stylesheet" href="{{ asset('css/panneau.css') }}">
+    <script src="{{ asset('js/oeil-mdp.js') }}" defer></script>
 </head>
 <body>
 <main class="connexion">
@@ -21,7 +22,7 @@
         <label for="courriel">Courriel</label>
         <input id="courriel" name="courriel" type="email" value="{{ old('courriel') }}" autocomplete="username" required autofocus @error('courriel') aria-invalid="true" aria-describedby="erreur-courriel" @enderror>
         <label for="mot_de_passe">Mot de passe</label>
-        <input id="mot_de_passe" name="mot_de_passe" type="password" autocomplete="current-password" required>
+        <span class="mdp"><input id="mot_de_passe" name="mot_de_passe" type="password" autocomplete="current-password" required>@include('panneau._oeil')</span>
         @error('courriel') <div class="erreur" id="erreur-courriel" role="alert">{{ $message }}</div> @enderror
         <p><button class="btn" type="submit">Se connecter</button></p>
     </form>

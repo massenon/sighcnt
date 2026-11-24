@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="{{ asset('css/jetons.css') }}">
     <link rel="stylesheet" href="{{ asset('css/panneau.css') }}">
     <script>document.documentElement.classList.add('js')</script>
+    <script src="{{ asset('js/oeil-mdp.js') }}" defer></script>
     @livewireStyles
 </head>
 <body>

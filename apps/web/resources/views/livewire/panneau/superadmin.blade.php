@@ -35,11 +35,11 @@
     </div>
     <form class="formulaire" wire:submit="changerMotDePasse">
         <label for="actuel">Mot de passe actuel</label>
-        <input id="actuel" type="password" wire:model="actuel" autocomplete="current-password" required>
+        <span class="mdp"><input id="actuel" type="password" wire:model="actuel" autocomplete="current-password" required>@include('panneau._oeil')</span>
         <label for="nouveau">Nouveau mot de passe (8 caractères au moins)</label>
-        <input id="nouveau" type="password" wire:model="nouveau" autocomplete="new-password" required>
+        <span class="mdp"><input id="nouveau" type="password" wire:model="nouveau" autocomplete="new-password" required>@include('panneau._oeil')</span>
         <label for="confirmation">Confirmation</label>
-        <input id="confirmation" type="password" wire:model="confirmation" autocomplete="new-password" required>
+        <span class="mdp"><input id="confirmation" type="password" wire:model="confirmation" autocomplete="new-password" required>@include('panneau._oeil')</span>
         <p><button class="btn" type="submit">Changer le mot de passe</button></p>
     </form>
     <p class="note">Le double facteur n’est pas encore pris en charge par le relais : la colonne le dit au lieu de le laisser supposer.</p>

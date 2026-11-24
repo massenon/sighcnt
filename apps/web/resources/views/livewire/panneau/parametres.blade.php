@@ -46,7 +46,7 @@
         </label>
         <label><input type="checkbox" x-model="f.verifier_certificat"> Vérifier le certificat du serveur</label>
         <label>Identifiant <input type="text" autocomplete="off" x-model="f.utilisateur" aria-label="Identifiant SMTP"></label>
-        <label>Mot de passe <input type="password" autocomplete="new-password" x-model="f.mdp" :placeholder="mdpDefini ? 'Défini (laisser vide pour conserver)' : 'Aucun mot de passe'" aria-label="Mot de passe SMTP"></label>
+        <label>Mot de passe <span class="mdp"><input type="password" autocomplete="new-password" x-model="f.mdp" :placeholder="mdpDefini ? 'Défini (laisser vide pour conserver)' : 'Aucun mot de passe'" aria-label="Mot de passe SMTP">@include('panneau._oeil')</span></label>
         <label x-show="mdpDefini"><input type="checkbox" x-model="f.effacer_mdp"> Effacer le mot de passe enregistré</label>
         <label>Adresse d'expéditeur <input type="email" x-model="f.expediteur" placeholder="relais@clinique.bj" aria-label="Adresse d'expéditeur"></label>
         <label>Nom d'expéditeur <input type="text" x-model="f.expediteur_nom" aria-label="Nom d'expéditeur"></label>
@@ -64,8 +64,8 @@
         <label><input type="checkbox" x-model="actif"> Activer la récupération par courriel</label>
         <div x-show="actif">
             <input type="email" x-model="courriel" placeholder="Courriel de récupération" aria-label="Courriel de récupération">
-            <input type="password" autocomplete="off" x-model="cle" placeholder="Clé de la clinique (64 hex)" aria-label="Clé de la clinique" size="60">
-            <input type="password" autocomplete="off" x-model="phrase" placeholder="Phrase secrète (12 caractères)" aria-label="Phrase secrète">
+            <span class="mdp"><input type="password" autocomplete="off" x-model="cle" placeholder="Clé de la clinique (64 hex)" aria-label="Clé de la clinique" size="60">@include('panneau._oeil')</span>
+            <span class="mdp"><input type="password" autocomplete="off" x-model="phrase" placeholder="Phrase secrète (12 caractères)" aria-label="Phrase secrète">@include('panneau._oeil')</span>
         </div>
         <button type="button" @click="enregistrer()">Enregistrer</button>
         <button type="button" x-show="coffre" @click="envoyer()">Envoyer le coffre par courriel</button>
