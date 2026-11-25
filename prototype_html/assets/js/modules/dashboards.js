@@ -4270,8 +4270,8 @@
     description: 'Recettes par groupe de prestation, charges par centre de co\u00fbts, et le b\u00e9n\u00e9fice brut par groupe \u2014 rapprochement arr\u00eat\u00e9.',
     regle: 'Les <strong>recettes</strong> se lisent par groupe de prestation (les cat\u00e9gories des lignes '
       + 'payables) ; les <strong>charges</strong> par centre de co\u00fbts (\u00e9critures VALID\u00c9ES de classe 6). '
-      + 'Le rapprochement centre \u2192 groupe a \u00e9t\u00e9 <strong>ARR\u00caT\u00c9 par la Direction le 01/09/2026</strong> '
-      + 'et s\u2019affiche centre par centre, contestable ligne \u00e0 ligne. Les charges <strong>transverses</strong> '
+      + 'Le rapprochement centre \u2192 groupe '
+      + 's\u2019affiche centre par centre, contestable ligne \u00e0 ligne. Les charges <strong>transverses</strong> '
       + '(administration, entretien, ambulance) ne sont pas ventil\u00e9es : les r\u00e9partir exigerait une cl\u00e9 '
       + 'qu\u2019aucun document ne donne \u2014 le b\u00e9n\u00e9fice brut se lit AVANT elles. '
       + '<strong>Les deux colonnes viennent de DEUX registres</strong> : les recettes des lignes de '

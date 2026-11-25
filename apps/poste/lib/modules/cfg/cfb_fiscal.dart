@@ -255,7 +255,7 @@ class _EtatFiscalite extends State<EcranFiscalite> {
             cfbNote(
                 'Impôt sur les sociétés. L’impôt de l’exercice se paie par anticipation : l’impôt de l’année précédente est divisé en quatre acomptes, versés les 10 mars, 10 juin, 10 septembre et 10 décembre. Le 30 avril de l’année suivante, la liquidation du solde ajuste à la hausse ou à la baisse, en même temps que le dépôt des états financiers.',
                 icone: LucideIcons.landmark),
-            cfaSource('${cfbCalendrierFiscal.first.source} : le calendrier de la CCIB et des acomptes d’impôt sur les sociétés a été confirmé par la Direction le 25/08/2026 (déclaration prévisionnelle de fin de mois, puis deux tranches de 50 % aux 10 mars et 10 juin pour la CCIB ; quatre acomptes aux 10 mars, 10 juin, 10 septembre et 10 décembre pour l’impôt sur les sociétés, liquidation du solde et dépôt des états financiers au 30 avril de l’année suivante).'),
+            cfaSource('${cfbCalendrierFiscal.first.source} : le calendrier de la CCIB et des acomptes d’impôt sur les sociétés a été arrêté (déclaration prévisionnelle de fin de mois, puis deux tranches de 50 % aux 10 mars et 10 juin pour la CCIB ; quatre acomptes aux 10 mars, 10 juin, 10 septembre et 10 décembre pour l’impôt sur les sociétés, liquidation du solde et dépôt des états financiers au 30 avril de l’année suivante).'),
           ]);
         });
   }
@@ -805,7 +805,7 @@ class _EtatComptabilite extends State<EcranComptabilite> {
                   ]),
                   _encart('Ce que supporte un agent', agentOrtb, key: const Key('cfb:ortb:agent')),
                   cfbNote(
-                      'Le prélèvement est annuel, non mensuel : chaque redevance n’apparaît que sur le bulletin de son mois. Les porter chaque mois majorerait les retenues de onze douzièmes. Les deux parts restent distinguées jusqu’au bulletin et à l’état des cotisations. Paramètres ${ortb['dateEffet'] != null ? 'en vigueur depuis le ${_dateFr(ortb['dateEffet'])}' : 'd’origine (précision de la Direction du 20/08/2026)'}.'),
+                      'Le prélèvement est annuel, non mensuel : chaque redevance n’apparaît que sur le bulletin de son mois. Les porter chaque mois majorerait les retenues de onze douzièmes. Les deux parts restent distinguées jusqu’au bulletin et à l’état des cotisations. Paramètres ${ortb['dateEffet'] != null ? 'en vigueur depuis le ${_dateFr(ortb['dateEffet'])}' : 'd’origine'}.'),
                 ], espace: 12)),
             CarteSigh(titre: 'Versions antérieures des obligations et des paramètres ORTB', child: _tableHistorique(cf)),
             CarteSigh(
@@ -820,7 +820,7 @@ class _EtatComptabilite extends State<EcranComptabilite> {
                   ('Journalisation', 'RG-12 : chaque paiement validé, chaque version et chaque validation porte son auteur et sa date.'),
                 ])),
             cfaSource(
-                'Précisions du comptable de la clinique (réunion du 19 août 2026), complétées des arbitrages de la Direction des 20 et 25 août 2026 ; validation et versions datées : décision de la Direction du 06/11/2026.'),
+                'Précisions du comptable de la clinique (réunion du 19 août 2026), validation et versions datées en base.'),
           ]);
         });
   }

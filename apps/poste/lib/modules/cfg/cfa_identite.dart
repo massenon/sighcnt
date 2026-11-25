@@ -24,7 +24,7 @@ class EcranEntetes extends StatefulWidget with EcranMaquette {
   String get description => 'L’unique identité légale imprimée sur tous les états de la clinique.';
   @override
   String get regle =>
-      'Depuis l’arbitrage de la Direction du 31/08/2026, tous les états portent le même en-tête : celui de la version de l’identité légale en force à la date de la pièce. L’identité se corrige en un seul endroit (Identité & papier à en-tête, Paramètres fiscaux), se valide, et chaque pièce imprimée la reprend.';
+      'Tous les états portent le même en-tête : celui de la version de l’identité légale en force à la date de la pièce. L’identité se corrige en un seul endroit (Identité & papier à en-tête, Paramètres fiscaux), se valide, et chaque pièce imprimée la reprend.';
 
   @override
   State<EcranEntetes> createState() => _EtatEntetes();

@@ -2140,7 +2140,7 @@
 
       host.appendChild(K.source(D.CALENDRIER_FISCAL[0].source
         + ' — le calendrier de la CCIB et des acomptes d’impôt sur les sociétés a été '
-          + '<strong>confirmé par la Direction le 25/08/2026</strong> (déclaration prévisionnelle puis deux tranches de 50 % pour la CCIB, '
+          + '<strong>arrêté</strong> (déclaration prévisionnelle puis deux tranches de 50 % pour la CCIB, '
           + 'quatre acomptes pour l’impôt sur les sociétés, liquidation du solde puis dépôt des états financiers). '
           + 'Les jours affichés sont ceux des obligations en vigueur : elles se modifient, datées, à l’écran Paramètres comptables & obligations.'));
 
@@ -4162,7 +4162,7 @@
         K.note('Le prélèvement est <strong>annuel</strong>, non mensuel : chaque redevance n’apparaît que '
           + 'sur le bulletin de son mois. Les porter chaque mois majorerait les retenues de onze douzièmes. '
           + 'Les deux parts restent distinguées jusqu’au bulletin et à l’état des cotisations. Paramètres '
-          + (ortb.dateEffet ? 'en vigueur depuis le ' + C.dateFR(ortb.dateEffet) : 'd’origine (précision de la Direction du 20/08/2026)') + '.',
+          + (ortb.dateEffet ? 'en vigueur depuis le ' + C.dateFR(ortb.dateEffet) : 'd’origine') + '.',
         { tone: 'info' }),
       ]), [
         fileul ? null : K.commande('Modifier les paramètres ORTB', { size: 'sm', icon: 'pencil', moduleCode: 'CFG', onclick: function () { modifierOrtbUI(ortb, peindre); } }),
@@ -4184,7 +4184,7 @@
       ], 'grid-cols-1')));
 
       host.appendChild(K.source('Précisions du comptable de la clinique (réunion du 19 août 2026), '
-        + 'complétées des arbitrages de la Direction des 20 et 25 août 2026 ; validation et versions datées : décision de la Direction du 06/11/2026.'));
+        + 'validation et versions datées en base.'));
 
       root.appendChild(host);
       U.icons(root);
@@ -4246,7 +4246,7 @@
   global.SIGH.screen('cfg-entetes', {
     title: 'Papier à en-tête officiel',
     description: 'L’unique identité légale imprimée sur tous les états de la clinique.',
-    regle: 'Depuis l’arbitrage de la Direction du 31/08/2026, <strong>tous les états portent le même '
+    regle: '<strong>Tous les états portent le même '
       + 'en-tête</strong> : celui de la version de l’identité légale <strong>en force à la date de la pièce</strong>. '
       + 'L’identité se corrige en un seul endroit (Identité & papier à en-tête, Paramètres fiscaux), se valide, '
       + 'et chaque pièce imprimée la reprend.',
