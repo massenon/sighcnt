@@ -30,6 +30,10 @@ const String pcCleMajAgeCopie = 'maj.ageMaxCopieHeures';
 const String pcCleMajRetourArriere = 'maj.retourArriereMinutes';
 const String pcCleMajEcartVersion = 'maj.ecartVersionTolere';
 
+/// Lot R80 (25/11/2026) : le délai de réponse du relais (millisecondes), relu par le poste au DÉMARRAGE de son moteur (jamais vers un téléphone : le mobile garde sa constante).
+/// Défaut 1500 (la valeur d'avant) et bornes 500 à 30000 : PROPOSITIONS à valider, la valeur réelle reste à mesurer sur le relais cPanel de la clinique.
+const String pcCleRelaisDelaiReponse = 'relais.delaiReponseMs';
+
 const String _source = 'Valeur d’avant (constante du code), semée telle quelle : décisions 10 et 14 de la Direction du 15/11/2026 (DECISIONS-A-VALIDER, section AH)';
 
 /// Ce qu'une clé déclare de plus qu'une définition L0 : ses bornes (entier de [min] à [max]) et son unité.
@@ -48,6 +52,7 @@ const List<BornesParametreClinique> pcBornes = [
   BornesParametreClinique(pcCleMajAgeCopie, 1, 168, unite: 'heures'),
   BornesParametreClinique(pcCleMajRetourArriere, 5, 480, unite: 'minutes'),
   BornesParametreClinique(pcCleMajEcartVersion, 0, 5, unite: 'version(s)'),
+  BornesParametreClinique(pcCleRelaisDelaiReponse, 500, 30000, unite: 'ms'),
 ];
 
 BornesParametreClinique? pcBornesDe(String cle) {
@@ -136,6 +141,17 @@ const List<DefinitionParametre> pcDefinitions = [
     source: 'Lot MAJ (17/11/2026) : défaut d’une version, à valider par la Direction',
     branche: true,
     appliquePar: 'Lot MAJ',
+  ),
+  DefinitionParametre(
+    cle: pcCleRelaisDelaiReponse,
+    famille: pcFamille,
+    type: TypeParametre.entier,
+    defaut: 1500,
+    libelle: 'Relais : délai de réponse attendu (millisecondes)',
+    aide: 'Au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du poste : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Le mobile garde sa valeur propre.',
+    source: 'Lot R80 (25/11/2026) : défaut 1500 ms (valeur d’avant), bornes 500 à 30000 : propositions à valider, valeur réelle à mesurer sur le relais cPanel de la clinique',
+    branche: true,
+    appliquePar: 'Lot R80',
   ),
 ];
 
@@ -250,6 +266,14 @@ String pcStatutLot(Map<String, Object?> lot, String date, int preavis) {
   final a = DateTime.parse('${p.substring(0, 10)}T00:00:00Z'), b = DateTime.parse('${date}T00:00:00Z');
   final j = (a.difference(b).inHours / 24).round();
   return j < 0 ? 'perime' : (j <= preavis ? 'alerte' : 'actif');
+}
+
+/// Lot R80 : le délai de réponse du relais (ms) en vigueur à [date]. Une valeur écrite hors bornes est REFUSÉE nommément (`StateError` `PARAMETRE_HORS_BORNES`) : l'appelant choisit son repli, jamais un silence.
+int delaiReponseRelaisDe(List<Map<String, Object?>> versions, String date) {
+  final v = pcValeur(versions, pcCleRelaisDelaiReponse, date);
+  final r = pcControler(pcCleRelaisDelaiReponse, v);
+  if (r != null) throw StateError('${r.code} : ${r.motif}');
+  return v;
 }
 
 /// Lot MAJ : les réglages de la mise à jour en vigueur à [date] (AAAA-MM-JJ), lus au registre : jamais une constante du code.

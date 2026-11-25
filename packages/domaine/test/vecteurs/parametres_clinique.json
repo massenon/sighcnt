@@ -27,6 +27,10 @@
   {
    "cle": "maj.ecartVersionTolere",
    "texte": "1 version(s)"
+  },
+  {
+   "cle": "relais.delaiReponseMs",
+   "texte": "1 500 ms"
   }
  ],
  "definitions": [
@@ -85,6 +89,14 @@
    "max": 5,
    "unite": "version(s)",
    "libelle": "Mise à jour : écart de version de format toléré entre la mère et un fileul"
+  },
+  {
+   "cle": "relais.delaiReponseMs",
+   "defaut": 1500,
+   "min": 500,
+   "max": 30000,
+   "unite": "ms",
+   "libelle": "Relais : délai de réponse attendu (millisecondes)"
   }
  ],
  "semence": [
@@ -128,6 +140,12 @@
    "id": "PCL-007",
    "cle": "maj.ecartVersionTolere",
    "valeur": 1,
+   "dateEffet": null
+  },
+  {
+   "id": "PCL-008",
+   "cle": "relais.delaiReponseMs",
+   "valeur": 1500,
    "dateEffet": null
   }
  ],

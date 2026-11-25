@@ -23,7 +23,9 @@ void main() {
       expect(def.mobile, isFalse);
     }
     for (final e in lm(v['ecran'])) {
-      expect(e['texte'], '${pcDefinitions.firstWhere((x) => x.cle == e['cle']).defaut} ${pcBornesDe('${e['cle']}')!.unite}', reason: 'l\'écran réel au défaut semé');
+      // L'écran groupe les milliers par une espace (« 1 500 ms ») : on compare sans espaces.
+      String sansEspace(String s) => s.replaceAll(RegExp(r'\s'), '');
+      expect(sansEspace('${e['texte']}'), sansEspace('${pcDefinitions.firstWhere((x) => x.cle == e['cle']).defaut} ${pcBornesDe('${e['cle']}')!.unite}'), reason: 'l\'écran réel au défaut semé');
     }
   });
 
@@ -83,5 +85,28 @@ void main() {
     expect(pcDelaiPeremption(const [], '2026-11-16'), 90, reason: 'aucune version : le défaut semé de la définition');
     expect(pcTranches(const [], '2026-11-16').courte, 30);
     expect(pcTranches(const [], '2026-11-16').longue, 90);
+  });
+
+  test('lot R80 : le delai de reponse du relais est un reglage de clinique (defaut 1500, bornes 500 a 30000, jamais vers un telephone, lu a la date, refus nomme hors bornes)', () {
+    expect(pcCleRelaisDelaiReponse, 'relais.delaiReponseMs');
+    final def = pcDefinitions.firstWhere((d) => d.cle == pcCleRelaisDelaiReponse);
+    expect(def.defaut, 1500);
+    expect(def.famille, pcFamille);
+    expect(def.mobile, isFalse);
+    expect(def.aide, contains('prochain démarrage'));
+    expect(pcBornesDe(pcCleRelaisDelaiReponse)!.min, 500);
+    expect(pcBornesDe(pcCleRelaisDelaiReponse)!.max, 30000);
+    expect(pcBornesDe(pcCleRelaisDelaiReponse)!.unite, 'ms');
+    expect(delaiReponseRelaisDe(const [], '2026-11-25'), 1500, reason: 'sans version : le défaut semé');
+    List<Map<String, Object?>> avec(Object valeur, String effet) => [
+          {'statut': 'actif', ...Parametre.fromJson({...Parametres.semer(def).toJson(), 'valeur': valeur, 'dateEffet': effet, 'version': 1}).toJson()}
+        ];
+    expect(delaiReponseRelaisDe(avec(15000, '2026-12-01'), '2026-11-30'), 1500, reason: 'avant la date d\'effet : le défaut');
+    expect(delaiReponseRelaisDe(avec(15000, '2026-12-01'), '2026-12-01'), 15000);
+    expect(pcControler(pcCleRelaisDelaiReponse, 499)?.code, 'PARAMETRE_HORS_BORNES');
+    expect(pcControler(pcCleRelaisDelaiReponse, 500), isNull);
+    expect(pcControler(pcCleRelaisDelaiReponse, 30000), isNull);
+    expect(pcControler(pcCleRelaisDelaiReponse, 30001)?.code, 'PARAMETRE_HORS_BORNES');
+    expect(() => delaiReponseRelaisDe(avec(100, '2026-11-01'), '2026-11-25'), throwsA(isA<StateError>().having((e) => e.message, 'message', contains('PARAMETRE_HORS_BORNES'))));
   });
 }

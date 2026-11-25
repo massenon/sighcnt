@@ -28282,9 +28282,9 @@ async function viderMessages(page) {
       return { lus, cellules, boutons: document.querySelectorAll('#page-content [data-regler-parametre]').length, semence: S.collection('parametresClinique').active().filter((v) => !v.dateEffet).length, geste: !!window.SIGH.nav.geste('regler_parametres_clinique'),
         detenteurs: window.SIGH.nav.rolesAvecGeste('regler_parametres_clinique').slice().sort() };
     });
-    verifier('Les sept paramètres de clinique sont SEMÉS en base (90, 30, 90 et, lot PTA, la tolérance de l’alerte du plan annuel à 0, puis lot MAJ : 24 h, 30 min, une version), l’écran « Règles métier versionnées » les montre avec « Régler » ; le geste réservé est au manifeste, détenu d’origine par l’administrateur et la Directrice Administrative',
-      etat0.semence === 7 && etat0.lus['maj.ageMaxCopieHeures'] === 24 && etat0.lus['plan.graceRetardJours'] === 0 && etat0.lus['stock.delaiPeremptionJours'] === 90 && etat0.lus['creances.trancheCourteJours'] === 30 && etat0.lus['creances.trancheLongueJours'] === 90
-      && etat0.cellules.length === 7 && etat0.cellules.some((c) => c[0] === 'stock.delaiPeremptionJours' && /^90 jours$/.test(c[1])) && etat0.boutons === 7 && etat0.geste
+    verifier('Les huit paramètres de clinique sont SEMÉS en base (90, 30, 90 et, lot PTA, la tolérance de l’alerte du plan annuel à 0, puis lot MAJ : 24 h, 30 min, une version, puis lot R80 : délai de réponse du relais 1500 ms), l’écran « Règles métier versionnées » les montre avec « Régler » ; le geste réservé est au manifeste, détenu d’origine par l’administrateur et la Directrice Administrative',
+      etat0.semence === 8 && etat0.lus['relais.delaiReponseMs'] === 1500 && etat0.lus['maj.ageMaxCopieHeures'] === 24 && etat0.lus['plan.graceRetardJours'] === 0 && etat0.lus['stock.delaiPeremptionJours'] === 90 && etat0.lus['creances.trancheCourteJours'] === 30 && etat0.lus['creances.trancheLongueJours'] === 90
+      && etat0.cellules.length === 8 && etat0.cellules.some((c) => c[0] === 'stock.delaiPeremptionJours' && /^90 jours$/.test(c[1])) && etat0.cellules.some((c) => c[0] === 'relais.delaiReponseMs' && /^1500 ms$/.test(c[1])) && etat0.boutons === 8 && etat0.geste
       && JSON.stringify(etat0.detenteurs) === JSON.stringify(['admin', 'da']), JSON.stringify(etat0));
 
     /* un lot qui périme dans 100 jours : « valide » sous le préavis de 90 jours */
