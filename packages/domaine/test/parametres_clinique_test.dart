@@ -109,4 +109,28 @@ void main() {
     expect(pcControler(pcCleRelaisDelaiReponse, 30001)?.code, 'PARAMETRE_HORS_BORNES');
     expect(() => delaiReponseRelaisDe(avec(100, '2026-11-01'), '2026-11-25'), throwsA(isA<StateError>().having((e) => e.message, 'message', contains('PARAMETRE_HORS_BORNES'))));
   });
+
+  test('lot R80-PAIR : le delai de reponse du relais du moteur PAIR est un reglage distinct (defaut 3000, bornes 500 a 30000, jamais vers un telephone, lu a la date, refus nomme hors bornes)', () {
+    expect(pcCleRelaisDelaiReponsePair, 'relais.delaiReponsePairMs');
+    expect(pcCleRelaisDelaiReponsePair, isNot(pcCleRelaisDelaiReponse));
+    final def = pcDefinitions.firstWhere((d) => d.cle == pcCleRelaisDelaiReponsePair);
+    expect(def.defaut, 3000, reason: 'la valeur d\'avant du moteur pair : aucun comportement ne change');
+    expect(def.famille, pcFamille);
+    expect(def.mobile, isFalse);
+    expect(def.aide, contains('prochain démarrage'));
+    expect(pcBornesDe(pcCleRelaisDelaiReponsePair)!.min, 500);
+    expect(pcBornesDe(pcCleRelaisDelaiReponsePair)!.max, 30000);
+    expect(pcBornesDe(pcCleRelaisDelaiReponsePair)!.unite, 'ms');
+    expect(delaiReponseRelaisPairDe(const [], '2026-11-25'), 3000, reason: 'sans version : le défaut semé');
+    List<Map<String, Object?>> avec(Object valeur, String effet) => [
+          {'statut': 'actif', ...Parametre.fromJson({...Parametres.semer(def).toJson(), 'valeur': valeur, 'dateEffet': effet, 'version': 1}).toJson()}
+        ];
+    expect(delaiReponseRelaisPairDe(avec(8000, '2026-12-01'), '2026-11-30'), 3000, reason: 'avant la date d\'effet : le défaut');
+    expect(delaiReponseRelaisPairDe(avec(8000, '2026-12-01'), '2026-12-01'), 8000);
+    expect(pcControler(pcCleRelaisDelaiReponsePair, 499)?.code, 'PARAMETRE_HORS_BORNES');
+    expect(pcControler(pcCleRelaisDelaiReponsePair, 500), isNull);
+    expect(pcControler(pcCleRelaisDelaiReponsePair, 30000), isNull);
+    expect(pcControler(pcCleRelaisDelaiReponsePair, 30001)?.code, 'PARAMETRE_HORS_BORNES');
+    expect(() => delaiReponseRelaisPairDe(avec(100, '2026-11-01'), '2026-11-25'), throwsA(isA<StateError>().having((e) => e.message, 'message', contains('PARAMETRE_HORS_BORNES'))));
+  });
 }

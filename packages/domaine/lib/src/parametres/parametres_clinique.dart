@@ -34,6 +34,9 @@ const String pcCleMajEcartVersion = 'maj.ecartVersionTolere';
 /// Défaut 1500 (la valeur d'avant) et bornes 500 à 30000 : PROPOSITIONS à valider, la valeur réelle reste à mesurer sur le relais cPanel de la clinique.
 const String pcCleRelaisDelaiReponse = 'relais.delaiReponseMs';
 
+/// Lot R80-PAIR (25/11/2026) : le délai de réponse du relais pour le moteur PAIR (ADR-0006), relu au DÉMARRAGE de ce moteur, jamais vers un téléphone. Défaut 3000 (la valeur d'avant du moteur pair) et bornes 500 à 30000 : PROPOSITIONS à valider.
+const String pcCleRelaisDelaiReponsePair = 'relais.delaiReponsePairMs';
+
 const String _source = 'Valeur d’avant (constante du code), semée telle quelle : décisions 10 et 14 de la Direction du 15/11/2026 (DECISIONS-A-VALIDER, section AH)';
 
 /// Ce qu'une clé déclare de plus qu'une définition L0 : ses bornes (entier de [min] à [max]) et son unité.
@@ -53,6 +56,7 @@ const List<BornesParametreClinique> pcBornes = [
   BornesParametreClinique(pcCleMajRetourArriere, 5, 480, unite: 'minutes'),
   BornesParametreClinique(pcCleMajEcartVersion, 0, 5, unite: 'version(s)'),
   BornesParametreClinique(pcCleRelaisDelaiReponse, 500, 30000, unite: 'ms'),
+  BornesParametreClinique(pcCleRelaisDelaiReponsePair, 500, 30000, unite: 'ms'),
 ];
 
 BornesParametreClinique? pcBornesDe(String cle) {
@@ -152,6 +156,17 @@ const List<DefinitionParametre> pcDefinitions = [
     source: 'Lot R80 (25/11/2026) : défaut 1500 ms (valeur d’avant), bornes 500 à 30000 : propositions à valider, valeur réelle à mesurer sur le relais cPanel de la clinique',
     branche: true,
     appliquePar: 'Lot R80',
+  ),
+  DefinitionParametre(
+    cle: pcCleRelaisDelaiReponsePair,
+    famille: pcFamille,
+    type: TypeParametre.entier,
+    defaut: 3000,
+    libelle: 'Relais : délai de réponse attendu en mode pair (millisecondes)',
+    aide: 'Mode pair seulement (échange entre postes par le relais) : au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du moteur pair : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Distinct du délai du mode fileul.',
+    source: 'Lot R80-PAIR (25/11/2026) : défaut 3000 ms (valeur d’avant du moteur pair), bornes 500 à 30000 : propositions à valider, valeur réelle à mesurer sur le relais cPanel de la clinique',
+    branche: true,
+    appliquePar: 'Lot R80-PAIR',
   ),
 ];
 
@@ -272,6 +287,14 @@ String pcStatutLot(Map<String, Object?> lot, String date, int preavis) {
 int delaiReponseRelaisDe(List<Map<String, Object?>> versions, String date) {
   final v = pcValeur(versions, pcCleRelaisDelaiReponse, date);
   final r = pcControler(pcCleRelaisDelaiReponse, v);
+  if (r != null) throw StateError('${r.code} : ${r.motif}');
+  return v;
+}
+
+/// Lot R80-PAIR : le délai de réponse du relais (ms) du moteur PAIR en vigueur à [date]. Hors bornes : refus nommé (`StateError` `PARAMETRE_HORS_BORNES`), comme [delaiReponseRelaisDe].
+int delaiReponseRelaisPairDe(List<Map<String, Object?>> versions, String date) {
+  final v = pcValeur(versions, pcCleRelaisDelaiReponsePair, date);
+  final r = pcControler(pcCleRelaisDelaiReponsePair, v);
   if (r != null) throw StateError('${r.code} : ${r.motif}');
   return v;
 }

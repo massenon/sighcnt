@@ -31,6 +31,10 @@
   {
    "cle": "relais.delaiReponseMs",
    "texte": "1 500 ms"
+  },
+  {
+   "cle": "relais.delaiReponsePairMs",
+   "texte": "3 000 ms"
   }
  ],
  "definitions": [
@@ -97,6 +101,14 @@
    "max": 30000,
    "unite": "ms",
    "libelle": "Relais : délai de réponse attendu (millisecondes)"
+  },
+  {
+   "cle": "relais.delaiReponsePairMs",
+   "defaut": 3000,
+   "min": 500,
+   "max": 30000,
+   "unite": "ms",
+   "libelle": "Relais : délai de réponse attendu en mode pair (millisecondes)"
   }
  ],
  "semence": [
@@ -146,6 +158,12 @@
    "id": "PCL-008",
    "cle": "relais.delaiReponseMs",
    "valeur": 1500,
+   "dateEffet": null
+  },
+  {
+   "id": "PCL-009",
+   "cle": "relais.delaiReponsePairMs",
+   "valeur": 3000,
    "dateEffet": null
   }
  ],

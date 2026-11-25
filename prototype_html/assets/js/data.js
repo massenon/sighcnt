@@ -2062,6 +2062,9 @@
     /* Lot R80 (25/11/2026) : le délai de réponse du relais, relu par le poste au DÉMARRAGE de son moteur, jamais vers un téléphone. Défaut 1500 (valeur d'avant) et bornes 500 à 30000 : PROPOSITIONS à valider, valeur réelle à mesurer sur le relais cPanel de la clinique. */
     { cle: 'relais.delaiReponseMs', libelle: 'Relais : délai de réponse attendu (millisecondes)', unite: 'ms', defaut: 1500, min: 500, max: 30000, module: 'M14',
       aide: 'Au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du poste : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Le mobile garde sa valeur propre.' },
+    /* Lot R80-PAIR (25/11/2026) : le délai de réponse du relais pour le moteur PAIR (ADR-0006), relu au DÉMARRAGE de ce moteur, jamais vers un téléphone. Défaut 3000 (valeur d'avant, `delaiReponsePairDefautMs`) et bornes 500 à 30000 : PROPOSITIONS à valider. */
+    { cle: 'relais.delaiReponsePairMs', libelle: 'Relais : délai de réponse attendu en mode pair (millisecondes)', unite: 'ms', defaut: 3000, min: 500, max: 30000, module: 'M14',
+      aide: 'Mode pair seulement (échange entre postes par le relais) : au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du moteur pair : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Distinct du délai du mode fileul.' },
   ];
   function semenceParametresClinique() {
     return PARAMETRES_CLINIQUE.map(function (d, i) {
