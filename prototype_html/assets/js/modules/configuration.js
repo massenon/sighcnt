@@ -4929,18 +4929,32 @@
           { label: 'Mode de ce poste', value: mere ? 'Mère' : 'Fileul', icon: mere ? 'server' : 'monitor', tone: mere ? 'success' : 'navy' },
           { label: 'Service de synchronisation', value: mere ? 'En marche' : 'Arrêté', icon: 'power', tone: mere ? 'success' : 'neutral' },
         ]));
+        /* Lot R45 (Direction, 23/11/2026) : DEUX blocs côte à côte (empilés sous 1024 px, l'activation d'abord) : l'activation, et la santé de la synchronisation. */
+        var activation = el('div.space-y-3');
         if (!mere) {
-          hote.appendChild(K.note('À faire sur le <strong>serveur local</strong> uniquement. Exige l’adresse du relais, le <strong>secret de la mère</strong> et la <strong>clé de clinique</strong>.', { tone: 'info', icon: 'info' }));
+          activation.appendChild(K.note('À faire sur le <strong>serveur local</strong> uniquement. Exige l’adresse du relais, le <strong>secret de la mère</strong> et la <strong>clé de clinique</strong>.', { tone: 'info', icon: 'info' }));
           var b = el('button.btn.btn-primary.btn-sm', { type: 'button', text: 'Activer le mode mère' });
-          hote.appendChild(K.note('<strong>Prototype : simulation.</strong> Aucune déclaration au relais ni démarrage de service n’a lieu, et rien n’est enregistré : le poste redevient fileul au rechargement de l’écran.', { tone: 'warning', icon: 'triangle-alert' }));
+          activation.appendChild(K.note('<strong>Prototype : simulation.</strong> Aucune déclaration au relais ni démarrage de service n’a lieu, et rien n’est enregistré : le poste redevient fileul au rechargement de l’écran.', { tone: 'warning', icon: 'triangle-alert' }));
           b.addEventListener('click', function () { U.toast('Simulation : aucun mode enregistré, l’état n’est tenu que le temps de cet écran.', { type: 'info' }); mere = true; peindre(); });
-          hote.appendChild(b);
+          activation.appendChild(b);
         } else {
-          hote.appendChild(K.note('Les modules du groupe <strong>Poste mère</strong> sont maintenant disponibles pour l’administrateur et la DAF.', { tone: 'success', icon: 'check' }));
+          activation.appendChild(K.note('Les modules du groupe <strong>Poste mère</strong> sont maintenant disponibles pour l’administrateur et la DAF.', { tone: 'success', icon: 'check' }));
           var d = el('button.btn.btn-secondary.btn-sm', { type: 'button', text: 'Désactiver le mode mère' });
           d.addEventListener('click', function () { mere = false; peindre(); });
-          hote.appendChild(d);
+          activation.appendChild(d);
         }
+        /* La santé : le prototype ne synchronise rien, donc il ne mesure rien et le DIT (« non mesuré », jamais « synchronisé » ni zéro). */
+        var sante = U.descList([
+          ['Mode du poste', mere ? 'Mère' : 'Fileul'],
+          ['Service de synchronisation', mere ? 'En marche' : 'Arrêté'],
+          ['Liaison avec la mère', 'Non mesurée : le prototype ne synchronise rien'],
+          ['Opérations en attente d’envoi', 'Non mesurées'],
+          ['Une seule mère par clinique', 'Le relais refuse une seconde déclaration en nommant la première'],
+        ], 'grid-cols-1');
+        hote.appendChild(el('div.grid.gap-4.lg\\:grid-cols-2', null, [
+          U.card('Activation du mode mère', activation),
+          U.card('Santé de la synchronisation', sante),
+        ]));
       }
       root.appendChild(hote); peindre(); return null;
     },

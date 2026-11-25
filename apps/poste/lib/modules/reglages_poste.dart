@@ -1,18 +1,24 @@
 import 'package:flutter/material.dart';
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:sigh_domaine/sigh_domaine.dart' show dateFR;
 
+import '../core/config_poste.dart';
 import '../core/controleur_poste.dart';
 import '../core/theme.dart';
 import '../kit/kit.dart';
 import '../mere/activation.dart';
 import '../shell/contexte_ecran.dart';
+import '../sync/etat_sync.dart';
 
 /// « Ce poste » : où l'on active le MODE MÈRE sur le serveur local, et où on le désactive. Réservé à l'administrateur
 /// et à la DAF. Un seul poste peut être mère : le relais refuse la deuxième déclaration en nommant la première.
 class ReglagesPoste extends StatefulWidget with EcranMaquette {
-  const ReglagesPoste({super.key, required this.controleur});
+  const ReglagesPoste({super.key, required this.controleur, this.etatSync});
   final ControleurPoste controleur;
+
+  /// L'état de la synchronisation, LU SUR LA MÊME SOURCE que la pastille de la barre (lot R45). Absent : « non mesurée », jamais « synchronisé ».
+  final SourceEtatSync? etatSync;
 
   // L'en-tête de `cfg-poste` de la maquette (titre, description, règle) : le mode du poste se lit en deux indicateurs, puis la note de ce qu'il exige.
   @override
@@ -83,12 +89,54 @@ class _ReglagesPosteState extends State<ReglagesPoste> {
               obscureText: masque,
               decoration: InputDecoration(labelText: libelle, suffixIcon: oeil)));
 
+  /// « 24/11/2026 à 09:05 ».
+  static String _quand(DateTime d) => '${dateFR(d)} à ${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+
+  /// Le bloc de SANTÉ de la synchronisation (lot R45) : l'état de la liaison lu à la source de la pastille, ce que le poste porte, puis l'activation de la mère.
+  /// Rien n'est inventé : ce que le poste ne sait pas (port, version du schéma, journal de synchronisation) n'est pas affiché ; une mesure absente se dit.
+  Widget _blocSante(ControleurPoste ctl) {
+    final c = ctl.config;
+    final source = widget.etatSync;
+    final e = source?.value;
+    return CarteSigh(
+        key: const Key('reglages:bloc-sante'),
+        titre: 'Santé de la synchronisation',
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          DescListeSigh([
+            ('Liaison', e == null ? 'Non mesurée' : e.libelle),
+            if (e?.depuis != null && e!.niveau != NiveauSync.synchronise) ('Depuis', _quand(e.depuis!)),
+            ('Opérations en attente d’envoi', e == null ? 'Non mesurées' : '${e.enAttente}'),
+            ('Refus à traiter', e == null ? 'Non mesurés' : '${e.aTraiter}'),
+          ]),
+          const SizedBox(height: 16),
+          const Divider(height: 1),
+          const SizedBox(height: 16),
+          Text('Activation de la mère', style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: 8),
+          if (c.estMere)
+            DescListeSigh([
+              ('Active depuis', ctl.activeDepuis == null ? null : _quand(ctl.activeDepuis!)),
+              ('Relais déclaré', ctl.relais),
+              ('Nom du poste', c.nomPoste),
+            ])
+          else
+            const Text('Ce poste n’est pas la mère : aucune activation n’est déclarée au relais.', key: Key('reglages:sans-activation')),
+          const SizedBox(height: 12),
+          const NoteSigh('Une seule mère par clinique : le relais refuse une seconde déclaration en nommant la première.'),
+        ]));
+  }
+
   @override
   Widget build(BuildContext context) {
+    final source = widget.etatSync;
     return ListenableBuilder(
-      listenable: widget.controleur,
+      listenable: Listenable.merge([widget.controleur, if (source != null) source]),
       builder: (context, _) {
         final c = widget.controleur.config;
+        final formulaire = CarteSigh(
+            key: const Key('reglages:bloc-formulaire'),
+            titre: 'Activation du mode mère',
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: _formulaire(context, c)));
         return ListView(shrinkWrap: true, padding: const EdgeInsets.all(16), children: [
           KpiGrilleSigh(kpis: [
             KpiSigh(
@@ -99,6 +147,26 @@ class _ReglagesPosteState extends State<ReglagesPoste> {
             KpiSigh(libelle: 'Service de synchronisation', valeur: c.estMere ? 'En marche' : 'Arrêté', icone: LucideIcons.power, ton: c.estMere ? TonSigh.succes : TonSigh.neutre),
           ]),
           const SizedBox(height: 16),
+          // Deux blocs côte à côte à partir de 1024 px (comme la maquette), empilés dessous : l'activation d'abord, la santé ensuite.
+          LayoutBuilder(builder: (context, k) {
+            final sante = _blocSante(widget.controleur);
+            if (k.maxWidth < 1024) {
+              return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [formulaire, const SizedBox(height: 16), sante]);
+            }
+            return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(child: formulaire),
+              const SizedBox(width: 16),
+              Expanded(child: sante),
+            ]);
+          }),
+        ]);
+      },
+    );
+  }
+
+  /// Le contenu du bloc d'activation : la note, le mode courant, l'avertissement, puis l'activation (fileul) ou la désactivation (mère). Clés inchangées.
+  List<Widget> _formulaire(BuildContext context, ConfigPoste c) {
+    return [
           if (!c.estMere)
             const NoteSigh('À faire sur le serveur local uniquement. Exige l’adresse du relais, le secret de la mère et la clé de clinique.')
           else
@@ -153,7 +221,7 @@ class _ReglagesPosteState extends State<ReglagesPoste> {
                     style: TextStyle(color: ThemeSigh.danger)),
               ),
             const SizedBox(height: 12),
-            Row(children: [
+            Wrap(spacing: 12, runSpacing: 8, children: [
               FilledButton.icon(
                   key: const Key('activer'),
                   onPressed: _occupe ? null : _activer,
@@ -162,7 +230,6 @@ class _ReglagesPosteState extends State<ReglagesPoste> {
                       Text(_occupe ? 'Activation…' : 'Activer le mode mère')),
               // Reprise après sinistre : proposée SEULEMENT quand le relais a dit « une mère existe » (jamais d'emblée).
               if (_codeErreur == 'mere_deja_active') ...[
-                const SizedBox(width: 12),
                 OutlinedButton(
                     key: const Key('remplacer'),
                     onPressed: _occupe ? null : () => _activer(remplacer: true),
@@ -183,8 +250,6 @@ class _ReglagesPosteState extends State<ReglagesPoste> {
                 icon: const Icon(Icons.power_settings_new),
                 label: const Text('Désactiver le mode mère')),
           ],
-        ]);
-      },
-    );
+    ];
   }
 }

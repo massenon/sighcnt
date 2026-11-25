@@ -11,10 +11,14 @@ class ControleurPoste extends ChangeNotifier {
   final ActivationMere activation;
   ConfigPoste _config;
   DateTime? _activeDepuis;
+  String? _relais;
   String? _avertissement;
 
   ConfigPoste get config => _config;
   DateTime? get activeDepuis => _activeDepuis;
+
+  /// Le relais DÉCLARÉ par la mère (réglage `parametres`), vide après désactivation : lu par l'écran « Ce poste » (lot R45).
+  String? get relais => _relais;
 
   /// Dernier avertissement de désactivation (place de mère non libérée au relais).
   String? get avertissement => _avertissement;
@@ -24,6 +28,7 @@ class ControleurPoste extends ChangeNotifier {
     _config =
         ConfigPoste(mode: p.mode, role: _config.role, nomPoste: p.nomPoste);
     _activeDepuis = p.activeDepuis;
+    _relais = p.mode == ModePoste.mere && p.relais.isNotEmpty ? p.relais : null;
     notifyListeners();
   }
 
@@ -43,6 +48,7 @@ class ControleurPoste extends ChangeNotifier {
     _config =
         ConfigPoste(mode: p.mode, role: _config.role, nomPoste: p.nomPoste);
     _activeDepuis = p.activeDepuis;
+    _relais = p.relais.isNotEmpty ? p.relais : null;
     _avertissement = null;
     notifyListeners();
   }
@@ -54,6 +60,7 @@ class ControleurPoste extends ChangeNotifier {
         role: _config.role,
         nomPoste: r.parametres.nomPoste);
     _activeDepuis = null;
+    _relais = null;
     _avertissement = r.avertissement;
     notifyListeners();
   }

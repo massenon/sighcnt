@@ -579,6 +579,8 @@ class SighPoste extends StatelessWidget {
   }
 
   Widget _coque(ConfigPoste cfg, ControleurPoste? ctl) {
+    // La MÊME source alimente la pastille de la barre et le bloc « Santé de la synchronisation » de « Ce poste » (lot R45).
+    final source = etatSync ?? ValueNotifier(const EtatSync(niveau: NiveauSync.horsLigne));
     final cl = cfg.estMere
         ? (client ??
             ClientMere(base: Uri.parse(adresseMere), secretAdmin: secretAdmin))
@@ -592,11 +594,10 @@ class SighPoste extends StatelessWidget {
       fenetre: fenetre,
       parametres: parametres,
       ouvrirTrancher: ouvrirTrancher,
-      ecrans: ecransPortes(controleur: ctl, client: cl),
+      ecrans: ecransPortes(controleur: ctl, client: cl, etatSync: source),
       magasin: magasin,
       horloge: horloge,
-      etatSync: etatSync ??
-          ValueNotifier(const EtatSync(niveau: NiveauSync.horsLigne)),
+      etatSync: source,
     );
   }
 }

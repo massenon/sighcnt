@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../core/config_poste.dart';
 import '../core/controleur_poste.dart';
 import '../mere/client_mere.dart';
+import '../sync/etat_sync.dart';
 import 'auth/registre_auth.dart';
 import 'cfg/registre_cfg.dart';
 import 'dash/registre_dash.dart';
@@ -57,7 +58,7 @@ const rolesAdminMere = {'admin', 'da'};
 ///
 /// Les droits ne sont PAS décidés ici : le ruban n'affiche que ce que la matrice RBAC ouvre au rôle.
 Map<String, ConstruireEcran> ecransPortes(
-    {ControleurPoste? controleur, ClientMere? client}) {
+    {ControleurPoste? controleur, ClientMere? client, SourceEtatSync? etatSync}) {
   // Le lot (b) de la console mère lit le service par ce client (voir mere/mrb_source.dart).
   mrbClientMere = client;
   Mrc.brancher(client: client, controleur: controleur);
@@ -111,7 +112,7 @@ Map<String, ConstruireEcran> ecransPortes(
     'm8-recettes': (c, cfg) => const EcranRecettes(),
     'm8-operations': (c, cfg) => const EcranOperations(),
     if (controleur != null)
-      'cfg-poste': (c, cfg) => ReglagesPoste(controleur: controleur),
+      'cfg-poste': (c, cfg) => ReglagesPoste(controleur: controleur, etatSync: etatSync),
     // Modules complémentaires de la MÈRE (le domaine « Poste mère » n'existe que sur la mère, voir Manifeste.ruban).
     if (client != null) ...{
       ...ecransMEREPour(client),
