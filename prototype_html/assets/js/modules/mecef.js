@@ -883,7 +883,6 @@
           name: 'regimeTva', label: 'Régime de TVA', type: 'select', required: true,
           options: F.regimesTva.map(function (r) { return { value: r.id, label: r.label }; }),
           value: F.regimeTva,
-          help: 'Le régime exonéré est celui relevé sur la facture de référence : à confirmer avec le service comptable.',
         },
         { name: 'tauxAib', label: 'Taux d’AIB (%)', type: 'number', value: TAUX_AIB, min: 0, max: 100, help: 'Acompte sur impôt assis sur les bénéfices, prélevé à la source.' },
         { name: 'devise', label: 'Devise', value: C.BRAND.devise, readonly: true },
@@ -1007,11 +1006,7 @@
         ['Acompte AIB', TAUX_AIB + ' % du montant hors taxes'],
       ], 'grid-cols-1')));
 
-      apercu.appendChild(K.note('Le régime <strong>exonéré</strong> est celui relevé sur la facture de référence certifiée MECeF, '
-        + 'où la TVA est portée à zéro et le net à payer vaut le hors-taxes augmenté du seul AIB. '
-        + 'Ce choix doit être <strong>confirmé par le service comptable</strong> pour les prestations de la clinique.',
-        { tone: 'warning', icon: 'help-circle' }));
-
+      /* Lot R43 (Direction, 23/11/2026) : le bandeau du régime exonéré est retiré de l'écran (la règle et son « à confirmer » restent à E2272). */
       apercu.appendChild(U.card('Contrôles automatiques à l’émission', el('div.space-y-2', null, [
         controle('Numérotation strictement séquentielle', true),
         controle('IFU émetteur renseigné', true),

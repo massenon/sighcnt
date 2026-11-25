@@ -1450,8 +1450,6 @@ class _EtatConfig extends State<EcranMecefConfig> {
             libelle: 'Régime de TVA',
             type: TypeChamp.select,
             requis: true,
-            aide:
-                'Le régime exonéré est celui relevé sur la facture de référence : à confirmer avec le service comptable.',
             options: [for (final r in p.regimes) OptionChamp(r.id, r.libelle)]),
         const ChampDef(
             nom: 'tauxAib',
@@ -1571,11 +1569,6 @@ class _EtatConfig extends State<EcranMecefConfig> {
                   ('Taux de TVA appliqué', '${p.tauxTva} %'),
                   ('Acompte AIB', '${p.tauxAib} % du montant hors taxes'),
                 ])),
-            const SizedBox(height: 16),
-            const NoteSigh(
-                'Le régime exonéré est celui relevé sur la facture de référence certifiée MECeF, où la TVA est portée à zéro et le net à payer vaut le hors-taxes augmenté du seul AIB. Ce choix doit être confirmé par le service comptable pour les prestations de la clinique.',
-                ton: TonSigh.attention,
-                icone: LucideIcons.circleHelp),
             const SizedBox(height: 16),
             CarteSigh(
                 titre: 'Contrôles automatiques à l’émission',
