@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sigh_domaine/sigh_domaine.dart' show smsCleActif;
+import 'package:sigh_domaine/sigh_domaine.dart' show smsCleActif, smsCleRappelHeure, smsCleRappelHeureMatin;
+import 'package:sigh_poste/core/service_parametres.dart';
 import 'package:sigh_poste/donnees/magasin.dart';
 import 'package:sigh_poste/donnees/sms_poste.dart';
 import 'package:sigh_poste/kit/kit.dart';
@@ -68,9 +69,27 @@ void main() {
     }
     expect(find.text('Défini dans le .env du relais'), findsNWidgets(3));
     expect(find.text('Rappel du matin même'), findsOneWidget, reason: 'lot SMS-R, Direction du 16/11/2026 : l\'écran dit le rappel du matin');
-    expect(find.textContaining('à 7 h le jour du rendez-vous'), findsOneWidget, reason: 'défaut semé, lu en base');
+    // Lot R49 : les heures du rappel sont VIDES par défaut : l'écran dit « non évalué », jamais un faux 18 h ni 7 h.
+    expect(find.textContaining('heure du matin non évaluée : réglage vide'), findsOneWidget, reason: 'défaut semé VIDE, lu en base');
+    expect(find.textContaining('heure d’envoi non évaluée : réglage vide'), findsOneWidget);
+    expect(find.textContaining('Aucune (réglage vide : non évalué)'), findsOneWidget, reason: 'heures calmes vides');
+    expect(find.textContaining('18 h'), findsNothing);
+    expect(find.textContaining('à 7 h'), findsNothing);
     expect(enregistrer, findsOneWidget);
     expect(tester, findsOneWidget);
+  });
+
+  casM14('cfg-sms : une heure RENSEIGNÉE s’affiche telle quelle (la veille à 18 h, le matin à 7 h), l’ancien comportement à cette heure', (t) async {
+    final m = magasinM14();
+    installer(m, FausseSource());
+    final svc = serviceParametres(m, auteur: () => 'admin', horloge: () => m.horloge());
+    svc.semerDefauts();
+    expect(svc.regler(smsCleRappelHeure, '18', '2020-01-01', motif: 'test').ok, isTrue);
+    expect(svc.regler(smsCleRappelHeureMatin, '7', '2020-01-01', motif: 'test').ok, isTrue);
+    await ouvrirM14(t, m, 'cfg-sms');
+    expect(find.textContaining('la veille à 18 h'), findsOneWidget);
+    expect(find.textContaining('à 7 h le jour du rendez-vous'), findsOneWidget);
+    expect(find.textContaining('non évaluée'), findsNothing);
   });
 
   casM14('cfg-sms : sans le geste réservé (Direction : lecture seule), les commandes sont ABSENTES', (t) async {

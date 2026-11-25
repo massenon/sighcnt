@@ -107,11 +107,30 @@ class SmsPoste extends ChangeNotifier {
     return v is num ? v.toInt() : defaut;
   }
 
-  int get rappelHeure => _entier(smsCleRappelHeure, smsRappelHeureDefaut);
-  int get rappelHeureMatin => _entier(smsCleRappelHeureMatin, smsRappelHeureMatinDefaut);
+  /// Lot R49 : une heure VIDE (défaut, ou version semée d'avant le lot) rend `null` = aucune restriction d'heure ; l'écran le DIT, jamais un faux 18 h.
+  int? _heure(String cle) {
+    final r = _parametres.valeurA(cle, _aujourdhui);
+    return smsHeureResolue(r.ok ? r.valeur : null);
+  }
+
+  int? get rappelHeure => _heure(smsCleRappelHeure);
+  int? get rappelHeureMatin => _heure(smsCleRappelHeureMatin);
   int get anniversaireHeure => _entier(smsCleAnniversaireHeure, smsAnniversaireHeureDefaut);
-  int get calmeDebut => _entier(smsCleCalmeDebut, smsCalmeDebutDefaut);
-  int get calmeFin => _entier(smsCleCalmeFin, smsCalmeFinDefaut);
+  int? get calmeDebut => _heure(smsCleCalmeDebut);
+  int? get calmeFin => _heure(smsCleCalmeFin);
+
+  /// Lot R49 : la phrase de l'écran pour l'heure d'envoi du rappel de la veille (vide : « non évalué », dit en toutes lettres).
+  String get rappelVeilleTexte => rappelHeure == null
+      ? 'à toute heure, dès que la mère le calcule, pour un rendez-vous des 24 prochaines heures (heure d’envoi non évaluée : réglage vide)'
+      : 'la veille à $rappelHeure h';
+
+  /// Lot R49 : la phrase de l'écran pour le rappel du matin même.
+  String get rappelMatinTexte => rappelHeureMatin == null
+      ? 'dès le calcul de la mère (heure du matin non évaluée : réglage vide), si le rendez-vous n’a été connu de la mère qu’après l’envoi de la veille'
+      : 'à $rappelHeureMatin h le jour du rendez-vous, si celui-ci n’a été connu de la mère qu’après l’envoi de la veille ; jamais à l’heure du rendez-vous ni après';
+
+  /// Lot R49 : les heures calmes (vides : aucune restriction).
+  String get calmesTexte => calmeDebut == null || calmeFin == null ? 'Aucune (réglage vide : non évalué)' : 'de $calmeDebut h à $calmeFin h';
 
   RefusSmsPoste get _sansMere => const RefusSmsPoste('MERE_REQUISE', 'la passerelle SMS se lit, et ses gestes se lancent, sur le poste mère', 'Ouvrir cet écran sur le poste mère.');
   RefusSmsPoste get _reserve => const RefusSmsPoste('GESTE_RESERVE', 'le réglage de la passerelle SMS est un droit réservé de la fiche RBAC', 'Demander à l\'administrateur ou à la Directrice Administrative.');
