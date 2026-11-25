@@ -27,21 +27,38 @@ trait AvecPuitsSmtp
         $args = ['--port=0', '--dossier='.$this->puitsDossier];
         if (($options['tls'] ?? 'aucun') !== 'aucun') {
             $this->puitsCert = $this->puitsDossier.'/cert.pem';
-            $cmd = sprintf('openssl req -x509 -newkey rsa:2048 -nodes -keyout %1$s -out %1$s.crt -days 1 -subj /CN=127.0.0.1 2>/dev/null && cat %1$s.crt >> %1$s && mv %1$s %2$s', escapeshellarg($this->puitsDossier.'/k.pem'), escapeshellarg($this->puitsCert));
-            exec($cmd);
+            $this->creerCertificatAutoSigne($this->puitsCert);
             $args[] = '--cert='.$this->puitsCert;
         }
         foreach ($options as $k => $v) {
             $args[] = "--$k=$v";
         }
         $cmd = array_merge([PHP_BINARY, __DIR__.'/../outils/puits_smtp.php'], $args);
-        $this->puitsProcessus = proc_open($cmd, [1 => ['pipe', 'w'], 2 => ['file', '/dev/null', 'a']], $pipes);
+        $this->puitsProcessus = proc_open($cmd, [1 => ['pipe', 'w'], 2 => ['file', PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null', 'a']], $pipes);
         stream_set_timeout($pipes[1], 10);
         $ligne = fgets($pipes[1]);
         if (! $ligne || ! preg_match('/PRET (\d+)/', $ligne, $m)) {
             $this->fail('le puits SMTP n\'a pas démarré');
         }
         $this->puitsPort = (int) $m[1];
+    }
+
+    /**
+     * Certificat auto-signé ET clé dans un même fichier PEM, par l'extension openssl de PHP (aucun binaire `openssl`, aucun shell : portable). Un fichier de
+     * configuration minimal est écrit à côté, car PHP n'en trouve pas sous Windows.
+     */
+    private function creerCertificatAutoSigne(string $chemin): void
+    {
+        $cnf = $this->puitsDossier.'/openssl.cnf';
+        file_put_contents($cnf, "[req]\ndistinguished_name = dn\nprompt = no\nx509_extensions = v3\n[dn]\nCN = 127.0.0.1\n[v3]\nbasicConstraints = CA:TRUE\n");
+        $options = ['config' => $cnf, 'digest_alg' => 'sha256', 'private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA];
+        $cle = openssl_pkey_new($options);
+        $csr = $cle ? openssl_csr_new(['commonName' => '127.0.0.1'], $cle, $options) : false;
+        $x509 = $csr ? openssl_csr_sign($csr, null, $cle, 1, $options) : false;
+        if (! $x509 || ! openssl_pkey_export($cle, $pemCle, null, $options) || ! openssl_x509_export($x509, $pemCert)) {
+            $this->fail('le certificat de test n\'a pas pu être créé : '.(string) openssl_error_string());
+        }
+        file_put_contents($chemin, $pemCle.$pemCert);
     }
 
     protected function arreterPuits(): void

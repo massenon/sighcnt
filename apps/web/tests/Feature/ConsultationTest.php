@@ -61,7 +61,9 @@ class ConsultationTest extends TestCase
 
     private function exigerNode(): void
     {
-        if (trim((string) shell_exec('command -v node')) === '') {
+        // `command -v` n'existe pas sous cmd.exe (Windows) : `where` y tient lieu de recherche dans le PATH.
+        $recherche = PHP_OS_FAMILY === 'Windows' ? 'where node 2>NUL' : 'command -v node 2>/dev/null';
+        if (trim((string) shell_exec($recherche)) === '') {
             $this->markTestSkipped('Node absent : l\'interopérabilité du script du navigateur n\'est pas mesurable ici.');
         }
     }
