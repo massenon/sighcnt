@@ -4,6 +4,7 @@ import 'package:sigh_domaine/sigh_domaine.dart';
 
 import '../../core/jetons_shell.dart';
 import '../../donnees/magasin.dart';
+import '../../impression/apercu.dart';
 import '../../impression/piece.dart';
 import '../../kit/kit.dart';
 import '../../shell/contexte_ecran.dart';
@@ -120,27 +121,32 @@ class _VueGenerateurState extends State<_VueGenerateur> {
         nbAssureurs: m.collection('assureurs').actives.length,
       );
 
-  void _generer(BuildContext ctx, ContexteEcran c) {
+  /// La pièce du rapport. Sans [modele] : celle du formulaire. Avec [modele] (« Télécharger le PDF du modèle », lot R27) : titre, destinataire (celui que le
+  /// chargement du modèle poserait) et sections du modèle ; période, dates, sous-titre et filigrane restent ceux du formulaire. Un refus se nomme, `null` alors.
+  PieceA4? _piece(BuildContext ctx, ContexteEcran c, {RapModele? modele}) {
     final v = _f!.valider();
     if (v == null) {
       ToastsSigh.afficher(ctx, 'Le formulaire comporte des erreurs.',
           type: TypeToast.erreur);
-      return;
+      return null;
     }
-    final cochees = [
-      for (final s in rapSections)
-        if (_coche[s.id] == true) s.id
-    ];
-    final refus =
-        rapRefusGeneration(titre: '${v['titre']}', sectionsCochees: cochees);
+    final cochees = modele != null
+        ? [...rapChargerModele(modele).sections]
+        : [
+            for (final s in rapSections)
+              if (_coche[s.id] == true) s.id
+          ];
+    final titre = modele?.nom ?? '${v['titre']}';
+    final destinataire = modele != null ? rapChargerModele(modele).destinataire : '${v['destinataire'] ?? ''}';
+    final refus = rapRefusGeneration(titre: titre, sectionsCochees: cochees);
     if (refus != null) {
       ToastsSigh.afficher(ctx, refus, type: TypeToast.erreur);
-      return;
+      return null;
     }
     final r = rapComposerRapport(
-        titre: '${v['titre']}',
+        titre: titre,
         sousTitre: '${v['sousTitre'] ?? ''}',
-        destinataire: '${v['destinataire'] ?? ''}',
+        destinataire: destinataire,
         periode: '${v['periode']}',
         dateDebut: v['dateDebut'],
         dateFin: v['dateFin'],
@@ -151,9 +157,7 @@ class _VueGenerateurState extends State<_VueGenerateur> {
     String jour(Object? d) => rapMs(d) == null
         ? ''
         : dateFR(DateTime.fromMillisecondsSinceEpoch(rapMs(d)!, isUtc: true));
-    rapApercu(
-        ctx,
-        PieceA4(
+    return PieceA4(
           titre: r.titre,
           sousTitre: r.sousTitre,
           filigrane: r.filigrane,
@@ -163,7 +167,7 @@ class _VueGenerateurState extends State<_VueGenerateur> {
           cartouche: r.cartouche,
           // Les filtres EN FORCE de la page : listes d'abord, puis les dates (`filtresDeLaPage()`).
           filtres: rapFiltresEnForce([
-            ('Destinataire', '${v['destinataire'] ?? ''}'),
+            ('Destinataire', destinataire),
             ('Période *', '${v['periode']}'),
             ('Filigrane', '${v['filigrane'] ?? ''}'),
             ('Du', jour(v['dateDebut'])),
@@ -188,7 +192,18 @@ class _VueGenerateurState extends State<_VueGenerateur> {
             const Signature('Le Directeur Médical',
                 nom: 'BASSONGUI Chabi Séko'),
           ],
-        ));
+        );
+  }
+
+  void _generer(BuildContext ctx, ContexteEcran c) {
+    final p = _piece(ctx, c);
+    if (p != null) rapApercu(ctx, p);
+  }
+
+  /// « Télécharger le PDF du modèle » (lot R27) : l'icône de chaque carte ; le clic sur la carte charge toujours le modèle.
+  Future<void> _telecharger(BuildContext ctx, ContexteEcran c, RapModele m) async {
+    final p = _piece(ctx, c, modele: m);
+    if (p != null) await telechargerPdf(ctx, p);
   }
 
   @override
@@ -265,7 +280,8 @@ class _VueGenerateurState extends State<_VueGenerateur> {
                   padding: EdgeInsets.only(top: i == 0 ? 0 : 8),
                   // Le bouton de la maquette se lit « nom » + « destinataire » SANS espace (deux blocs d'un même `<button>`, écart E1044) : l'infobulle
                   // porte cette forme jointe, qui est celle que la fiche extraite attend ; la carte affiche les deux lignes.
-                  child: Tooltip(
+                  child: Row(children: [
+                    Expanded(child: Tooltip(
                       message: '${m.nom}${m.destinataire}',
                       waitDuration: const Duration(milliseconds: 600),
                       child: InkWell(
@@ -309,6 +325,15 @@ class _VueGenerateurState extends State<_VueGenerateur> {
                                               height: 16 / 12)),
                                     ])),
                               ]))))),
+                    const SizedBox(width: 8),
+                    Tooltip(
+                        message: 'Télécharger le PDF du modèle',
+                        child: IconButton(
+                            key: Key('rap:telecharger:$i'),
+                            icon: const Icon(LucideIcons.download, size: 16),
+                            color: JetonsShell.slate600,
+                            onPressed: () => _telecharger(context, c, m))),
+                  ])),
           ])),
     ]);
     return LayoutBuilder(builder: (context, k) {

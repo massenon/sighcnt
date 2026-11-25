@@ -1487,9 +1487,13 @@
    "boutons": [
     "Prévisualiser et imprimer",
     "Rapport d’activité mensuelDirection",
+    "Télécharger le PDF du modèle",
     "Situation des stocksGestion des stocks",
+    "Télécharger le PDF du modèle",
     "Rapport financier trimestrielDirection",
-    "Bilan socialRessources humaines"
+    "Télécharger le PDF du modèle",
+    "Bilan socialRessources humaines",
+    "Télécharger le PDF du modèle"
    ],
    "notes": [
     "Activité — patients, consultations, hospitalisations",

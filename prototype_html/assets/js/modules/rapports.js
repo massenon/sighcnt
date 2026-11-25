@@ -198,7 +198,7 @@
 
       var lateral = el('div.space-y-4');
       lateral.appendChild(U.card('Génération', el('div.space-y-2', null, [
-        K.btn('Prévisualiser et imprimer', { variant: 'primary', icon: 'printer', onclick: generer }),
+        K.btn('Prévisualiser et imprimer', { variant: 'primary', icon: 'printer', onclick: function () { generer(); } }),
         K.note('Le rapport reprend automatiquement l’entête et le pied de page officiels de la clinique.', { tone: 'info' }),
       ])));
       lateral.appendChild(U.card('Modèles enregistrés', el('div.space-y-2', null, [
@@ -211,8 +211,16 @@
       root.appendChild(host);
       return null;
 
+      /* Lot R27 (Direction, 21/11/2026) : chaque modèle porte une commande « Télécharger le PDF du modèle » : le rapport préparé avec CE modèle (titre, destinataire et
+         sections du modèle ; période, dates et filigrane du formulaire) s'ouvre sur le papier à en-tête officiel, d'où l'agent l'enregistre en PDF (le navigateur
+         de la maquette n'a pas d'autre voie). Le clic sur la carte charge toujours le modèle. */
       function modele(nom, dest, sections) {
-        return el('button.flex.w-full.items-center.gap-3.rounded-lg.border.border-slate-200.px-3.py-2\\.5.text-left.transition-colors.hover\\:border-navy-300.hover\\:bg-navy-50', {
+        return el('div.flex.items-center.gap-2', null, [modeleCarte(nom, dest, sections),
+          K.iconBtn('download', 'Télécharger le PDF du modèle', function () { generer({ nom: nom, dest: dest, sections: sections }); }, 'ghost')]);
+      }
+
+      function modeleCarte(nom, dest, sections) {
+        return el('button.flex.min-w-0.flex-1.items-center.gap-3.rounded-lg.border.border-slate-200.px-3.py-2\\.5.text-left.transition-colors.hover\\:border-navy-300.hover\\:bg-navy-50', {
           type: 'button',
           onclick: function () {
             f.controls.titre.value = nom;
@@ -229,10 +237,12 @@
         ]);
       }
 
-      function generer() {
+      function generer(modele) {
         var v = f.collect();
         if (!v) { U.toast('Le formulaire comporte des erreurs.', { type: 'error' }); return; }
-        var actives = Object.keys(choix).filter(function (k) { return choix[k].checked; });
+        /* Le destinataire d'un modèle hors liste (« Gestion des stocks ») sort pour « Usage interne », comme après le chargement du modèle (E1040). */
+        if (modele) v = Object.assign({}, v, { titre: modele.nom, destinataire: ['Direction', 'Conseil de gestion', 'Partenaire technique', 'Usage interne'].indexOf(modele.dest) !== -1 ? modele.dest : '' });
+        var actives = modele ? modele.sections.slice() : Object.keys(choix).filter(function (k) { return choix[k].checked; });
         if (!actives.length) { U.toast('Sélectionner au moins une section.', { type: 'error' }); return; }
 
         var contenu = el('div.space-y-4');

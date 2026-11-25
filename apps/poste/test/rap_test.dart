@@ -511,6 +511,73 @@ void main() {
       expect(find.text('Éditions enregistrées'), findsOneWidget);
     });
 
+    // Lot R27 (reprise sighcbg) : « Télécharger le PDF du modèle » sur chaque carte, et l'erreur d'enregistrement n'est jamais avalée.
+    group('téléchargement des modèles (R27)', () {
+      final ancien = ImpressionPoste.telecharger;
+      final ancienEnreg = ImpressionPoste.enregistrer;
+      tearDown(() {
+        ImpressionPoste.telecharger = ancien;
+        ImpressionPoste.enregistrer = ancienEnreg;
+      });
+
+      // La génération du PDF est une vraie entrée-sortie : on laisse l'horloge réelle tourner, puis on fait avancer l'horloge du test.
+      Future<void> attendre(WidgetTester t) async {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 1500)));
+        await t.pump(const Duration(milliseconds: 300));
+      }
+
+      for (final (i, m) in rapModeles.indexed) {
+        casM14("le modèle « ${m.nom} » se télécharge en PDF (en-tête %PDF, nom de la pièce, chemin dit)", (t) async {
+          final ecrits = <(List<int>, String)>[];
+          ImpressionPoste.telecharger = (pdf, nom) async {
+            ecrits.add((pdf, nom));
+            return '/choisi/$nom.pdf';
+          };
+          await _ouvrir(t, _m(), 'rapports-generateur');
+          await toucherM14(t, find.byKey(Key('rap:telecharger:$i')));
+          await attendre(t);
+          expect(ecrits, hasLength(1), reason: 'un seul fichier écrit');
+          final (octets, nom) = ecrits.single;
+          expect(String.fromCharCodes(octets.take(5)), '%PDF-');
+          expect(octets.length, greaterThan(2000));
+          expect(nom, startsWith('CNT-'));
+          expect(find.text('PDF téléchargé.'), findsOneWidget);
+          expect(find.text('/choisi/$nom.pdf'), findsOneWidget);
+          expect(find.byKey(const Key('impression:filtres')), findsNothing, reason: "le téléchargement n'ouvre pas l'aperçu");
+        });
+      }
+
+      casM14('annulation de la boîte « Enregistrer sous » : dite, aucun fichier', (t) async {
+        ImpressionPoste.telecharger = (pdf, nom) async => null;
+        await _ouvrir(t, _m(), 'rapports-generateur');
+        await toucherM14(t, find.byKey(const Key('rap:telecharger:0')));
+        await attendre(t);
+        expect(find.text('Téléchargement annulé : aucun fichier n’a été écrit.'), findsOneWidget);
+        expect(find.text('PDF téléchargé.'), findsNothing);
+      });
+
+      casM14("échec d'écriture : dit avec sa cause, jamais avalé", (t) async {
+        ImpressionPoste.telecharger = (pdf, nom) async => throw const FileSystemException('Accès refusé', '/interdit/x.pdf');
+        await _ouvrir(t, _m(), 'rapports-generateur');
+        await toucherM14(t, find.byKey(const Key('rap:telecharger:1')));
+        await attendre(t);
+        expect(find.text('Téléchargement impossible : le PDF n’a pas été écrit.'), findsOneWidget);
+        expect(find.textContaining('Accès refusé'), findsOneWidget);
+        expect(find.text('PDF téléchargé.'), findsNothing);
+      });
+
+      casM14("« Enregistrer en PDF » de l'aperçu : l'erreur d'écriture se dit avec sa cause", (t) async {
+        ImpressionPoste.enregistrer = (pdf, nom) async => throw const FileSystemException('Disque plein', '/tmp/x.pdf');
+        await _ouvrir(t, _m(), 'rapports-generateur');
+        await toucherM14(t, find.widgetWithText(BoutonSigh, 'Prévisualiser et imprimer'));
+        await toucherM14(t, find.widgetWithText(BoutonSigh, 'Enregistrer en PDF'));
+        await attendre(t);
+        expect(find.text('Enregistrement impossible : le PDF n’a pas été écrit.'), findsOneWidget);
+        expect(find.textContaining('Disque plein'), findsOneWidget);
+        expect(find.text('PDF enregistré.'), findsNothing);
+      });
+    });
+
     casM14(
         'fermé aux profils qui n\'écrivent pas : le médecin n\'y accède pas ; le comptable, oui',
         (t) async {
