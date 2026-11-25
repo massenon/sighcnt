@@ -1,6 +1,6 @@
 # Reprise du journal des modifications de sighcbg dans sighcnt
 
-Rédigé le 24/11/2026. Source : `C:\Projects\sighcbg\docs\baguidi\JOURNAL-MODIFICATIONS.md` (269 lignes, lu en entier). Complète la section BL de `docs/decisions/DECISIONS-A-VALIDER.md` (reprise du 23/11/2026) et `docs/plans/PLAN-petites-corrections.md`. Rien n'est codé par ce document.
+Rédigé le 24/11/2026. Source : `C:\Projects\sighcbg\docs\baguidi\JOURNAL-MODIFICATIONS.md` (269 lignes à la première lecture, 295 à la mise à jour du 25/11/2026 : voir la section 7). Complète la section BL de `docs/decisions/DECISIONS-A-VALIDER.md` (reprise du 23/11/2026) et `docs/plans/PLAN-petites-corrections.md`. Rien n'est codé par ce document.
 
 ## 1. Méthode et limites
 
@@ -281,3 +281,64 @@ Constat. « Tout valider (N) » et « Valider toute la numérotation » valident
 | R77 | Identité de l'éditeur | éditeur |
 | R34 | Rapprochement Mobile Money et état de caisse par modalité de sighcbg | pas « non applicable » mais SANS REPRISE : sighcnt a déjà une conception plus complète (PAIE-V2) |
 | R51, R53, R60, R70 | Plan annuel, planning personnalisé et équipe du Surveillant, schéma v2, commandes et budgets | déjà présents (sources d'origine) : rien à reprendre |
+
+## 7. Mise à jour du 25/11/2026 : lignes 270 à 295 du journal de sighcbg
+
+Le journal (`C:\Projects\sighcbg\docs\baguidi\JOURNAL-MODIFICATIONS.md`) fait maintenant 295 lignes, contre 269 lors de la première lecture. Les 26 lignes ajoutées (chantiers `tr-t56` à `tr-t77` et entrées du 25/11/2026) ont été lues en entier. Les lignes 1 à 269 n'ont pas été relues : leur état de la section 2 vaut toujours.
+
+**Méthode et limite.** Confrontation par `git grep` d'identifiants (gestes, codes de refus, écrans, classes) dans sighcnt hors `docs/` et hors Markdown. Zéro occurrence prouve l'absence du NOM, pas du comportement. Rien n'a été exécuté ni vu à l'écran. Les mentions « Testé » sont celles de sighcbg.
+
+### 7.1 Correctifs de cause racine à MESURER d'abord (défauts probables hérités de la même souche)
+
+Ce sont des défauts, pas des fonctions : si sighcnt les a, ils sont à corriger même sans décision de la Direction. Aucun n'est reproduit sur sighcnt.
+
+| Réf. | Défaut décrit par sighcbg | Identifiant cherché dans sighcnt | État | Suite |
+|---|---|---|---|---|
+| R90 | Console de la mère muette : des routes d'administration servies sous le verrou de la mère reprenaient ce verrou (`depot.dart`, verrou réentrant), la mère ne répondait plus (tr-t60) | `mere_sans_reponse` : 0 | NON VÉRIFIÉ | Chercher le verrou et les routes `/admin/*` de `packages/sync_dart`, écrire un test qui échoue (route admin appelée pendant un dépôt), puis corriger |
+| R91 | Après « activer la mère », l'adresse et le secret du relais n'allaient qu'au client d'activation : la mère démarrait avec `relais: ''` (pont inactif), « code jamais émis » (tr-t62) | `relais_non_configure`, `relaisActive` : 0 | NON VÉRIFIÉ | Lire `ServiceMere.demarrer` et l'activation, test : activer puis vérifier que le pont a l'adresse |
+| R92 | Code d'appairage émis mais jamais affiché : garde `mounted` sur un écran reconstruit pendant l'émission (tr-t66) | `AffichageCodeStable`, `code_non_affiche` : 0 | NON VÉRIFIÉ | Vérifier si sighcnt affiche le code d'appairage avec le même garde |
+| R93 | Délai de 1,5 s du fileul dépassé par un relais chargé, code sans empreinte accepté par le relais (tr-t23, tr-t70) | délai déjà réglable (R80, R80-PAIR) ; code sans empreinte : non cherché | PARTIEL | Seul le délai est traité ; le refus d'un code sans empreinte est à mesurer au relais |
+| R94 | « Modifier le prix » ouvrait « Nouvelle prestation » (code de grille d'un type de pièce non résolu) ; éditeur riche absent de la modification d'un type de pièce ; modification d'un patient qui levait une erreur de type (tr-t64) | `modifier_ouvre_edition` : 0 ; `PRESTATION_INTROUVABLE` existe mais pour les imports, autre sens | NON VÉRIFIÉ | Essayer l'écran réel ; à la maquette d'abord si le défaut y est |
+| R95 | Banc et essais e2e instables en parallèle : caches Laravel partagés, pas d'OPcache, ports réutilisés (tr-t48) | non cherché | NON VÉRIFIÉ | Mesurer sur le banc de sighcnt avant de reprendre |
+
+### 7.2 Portables par petits lots (maquette d'abord quand un libellé ou une forme change)
+
+| Réf. | Contenu | État dans sighcnt | Taille |
+|---|---|---|---|
+| R96 | « Direction » remplace « DAF » et « DA » dans les textes de validation et d'arbitrage (tr-t77) | `Valider (Direction)`, `Direction attendue` : 0 ; les libellés qui nomment le rôle restent | PETIT, à faire avec la règle R85 (une garde) |
+| R97 | Pastille « En attente du premier échange » : un fileul appairé sans échange réussi ne dit plus « Synchronisé » (tr-t57) | 0 | PETIT, maquette puis poste, règle « jamais un faux vert » |
+| R98 | Bandeau « type(s) de pièce sans tarif » calculé contre le catalogue, absent si le catalogue est vide (tr-t68) | non cherché finement | PETIT, à mesurer |
+| R99 | Rangées de compteurs de même hauteur (`KpiGrilleSigh` option `selonNombre`, jetons d'espacement) (tr-t65) | la classe `KpiGrilleSigh` existe (`kit/carte.dart`), l'option `selonNombre` : 0 | PETIT, rendu à voir à l'écran |
+| R100 | Plus aucune mention « NS 131/07 » ou « (NS xxx) » à l'écran, donnée gardée (tr-t63) | « NS 131/07 » présent dans le domaine (`adm_notes_donnees.dart`, `cfb_donnees.dart`, `rhb_regles.dart`) : dire s'il s'affiche | PETIT, comme R85 |
+| R101 | Tableau d'appairage réduit aux colonnes essentielles, menu « Colonnes » (tr-t63) | dépend de l'écran d'appairage de sighcnt | MOYEN, après R92 |
+
+### 7.3 Fonctions absentes : décision de la Direction ou lot à part
+
+| Réf. | Contenu | État | Pourquoi une décision |
+|---|---|---|---|
+| R102 | Fonctions administrables : liste des fonctions d'un agent en collection `fonctions` (CRUD) complétant une semence de 23 fonctions, jeu livré à 14 secteurs, migration `0007_fonctions.sql` | `FonctionsClinique`, `fonctionsSemence` : 0 | Demande propre à sighcbg. Vérifier d'abord si la liste de sighcnt est aussi une constante de 15 entrées (règle 6 : un paramétrable est en base). La semence de 23 fonctions est une proposition à valider |
+| R103 | Rôles supplémentaires : rôle RH actif avec 51 écrans (tr-t56), Responsable Bloc Opératoire, Responsable Radiologie, Responsable Assurance, avec leurs tableaux de bord | `responsable_bloc`, `responsable_assurance`, `dash-responsable-*` : 0 | Contredit l'arbitrage du socle « 16 rôles ». À ne pas créer sans réponse de la Direction (à l'inverse, `emettre_facture_tiers` existe déjà chez sighcnt) |
+| R104 | Boîtier MECeF en USB : liaison réglable et datée, « Tester le boîtier », adaptateur USB sans émission (tr-t58) ; recherches e-MCF | `AdaptateurMecefUsb`, `liaisonMecef` : 0 | Aucun jeu de commandes du boîtier n'est publié : règle 1, rien ne se devine. La liaison réglable est reprenable, l'émission non |
+| R105 | Réseau local : port de la mère réglable (`PORT_OCCUPE`, `PORT_INVALIDE`), règle de pare-feu et démarrage automatique par l'installateur, écran « Réseau local » (tr-t75, tr-t76) | 0 | Se rattache au gros lot MERE-RESEAU-LOCAL et à l'ADR-0010 renumérotée (D16) |
+| R106 | Appairage et canal par le relais : utilisateur attribué (tr-t37), demande d'accès d'un fileul (tr-t47, tr-t50, tr-t51), fileuls par le relais (tr-t38, tr-t44), vrai QR de la clé (tr-t69), service obligatoire au code d'un soignant (`SERVICE_REQUIS`) | `POSTE_ATTRIBUE_A_UN_AUTRE`, `gerer_appairage`, `cheminFileul`, `SERVICE_REQUIS` : 0 | GROS, PRD et plan. Le paquet `qr` est déjà utilisé par sighcnt (satisfaction, badge) |
+| R107 | Types de pièces certifiantes vidés du jeu livré, aller-retour par jeu d'import `types-piece` (tr-t73) | `types-piece` est cité dans `cfa_pieces.dart` : à lire | MOYEN, dépend de ce que sighcnt livre déjà |
+| R108 | Essais de parcours automatisés sur la vraie mère et le vrai relais (tr-t70) | non porté | MOYEN, utile mais dépend de R106 |
+
+### 7.4 Conflits avec la doctrine de sighcnt (à ne pas appliquer à l'aveugle)
+
+- **Fiches d'aide de l'assistant « validées par la Direction »** (tr-t71, 9 sur 9 validées au 25/11). La règle 9 de sighcnt réserve la validation à un professionnel nommé. Une validation de la Direction ne la remplace pas : reprendre les textes, jamais l'état « validé » (`PROFESSIONNEL_NOMME_REQUIS` : 0 chez sighcnt).
+- **Rôles** : voir R103 (arbitrage du socle « 16 rôles »).
+
+### 7.5 NON APPLICABLE ou hors code
+
+- Manuels PDF, pages de garde, pied de page unique, contrôle des textes interdits (tr-t67, tr-t45, tr-t55 et ligne du pied de page).
+- Coordonnées de l'éditeur dans le relais, le mobile et l'installateur (tr-t72) : fichier privé hors dépôt propre à sighcbg, à rapprocher de R77.
+- Douze agents de la clinique et leurs comptes (`preparer_agents`, `GraineAgentsPoste`) : données privées de sighcbg, aucun nom réel n'entre dans git.
+- Mise en service du serveur de la clinique et du relais de sighcbg (dernière ligne du journal) : déploiement de sighcbg, aucune consigne pour sighcnt.
+
+### 7.6 Ordre proposé
+
+1. R90, R91, R92 : mesurer (un test qui échoue, ou la preuve que le défaut n'existe pas), car ce sont des défauts qui bloquent l'activation de la mère.
+2. R96, R97, R99, R100 : petits lots de texte et de présentation, une garde chacun.
+3. R94, R95, R93 : à mesurer, puis corriger si présents.
+4. R102, R103, R104, R105, R106 : à soumettre à la Direction avant tout code.
