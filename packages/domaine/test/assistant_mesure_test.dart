@@ -91,7 +91,7 @@ void main() {
     });
 
     test('le bloc engendré du document de couverture est celui du catalogue (on régénère, on n’édite pas)', () {
-      final doc = File('$_repo/docs/architecture/ASSISTANT-couverture-des-intentions.md').readAsStringSync();
+      final doc = File('$_repo/docs/architecture/ASSISTANT-couverture-des-intentions.md').readAsStringSync().replaceAll('\r\n', '\n');
       final a = doc.indexOf(balisesDebut);
       final b = doc.indexOf(balisesFin);
       expect(a, greaterThan(-1));
@@ -103,7 +103,7 @@ void main() {
 
   group('document de couverture : la matrice de droits', () {
     test('le bloc engendré de la matrice du document est celui que rbac.json donne', () {
-      final doc = File('$_repo/docs/architecture/ASSISTANT-couverture-des-intentions.md').readAsStringSync();
+      final doc = File('$_repo/docs/architecture/ASSISTANT-couverture-des-intentions.md').readAsStringSync().replaceAll('\r\n', '\n');
       final a = doc.indexOf(balisesMatriceDebut);
       final b = doc.indexOf(balisesMatriceFin);
       expect(a, greaterThan(-1));
@@ -114,7 +114,7 @@ void main() {
 
   group('transcription des 100 questions', () {
     test('les cent questions sont celles de l’annexe, sans correction', () {
-      final annexe = File('$_repo/docs/prd/ANNEXE-ASSISTANT-100-questions-AST-0.md').readAsStringSync();
+      final annexe = File('$_repo/docs/prd/ANNEXE-ASSISTANT-100-questions-AST-0.md').readAsStringSync().replaceAll('\r\n', '\n');
       final dansAnnexe = <int, String>{};
       for (final l in annexe.split('\n')) {
         final m = RegExp(r'^\|\s*(\d+)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|$').firstMatch(l);

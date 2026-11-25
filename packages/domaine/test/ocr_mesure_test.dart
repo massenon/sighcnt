@@ -187,20 +187,20 @@ void main() {
 
   group('la ligne de commande du banc', () {
     test('sans moteur demandé, le banc REFUSE de choisir (code 2) ; avec --aide il explique', () async {
-      final r = await Process.run(Platform.resolvedExecutable, ['run', 'tool/mesure_ocr.dart', '--dossier', dossier]);
+      final r = await Process.run(Platform.resolvedExecutable, ['run', 'tool/mesure_ocr.dart', '--dossier', dossier], stdoutEncoding: utf8, stderrEncoding: utf8);
       expect(r.exitCode, 2);
       expect('${r.stderr}', contains('Le banc ne choisit aucun moteur'));
-      final a = await Process.run(Platform.resolvedExecutable, ['run', 'tool/mesure_ocr.dart', '--aide']);
+      final a = await Process.run(Platform.resolvedExecutable, ['run', 'tool/mesure_ocr.dart', '--aide'], stdoutEncoding: utf8, stderrEncoding: utf8);
       expect(a.exitCode, 0);
       expect('${a.stdout}', contains('--commande'));
     });
     test('un moteur factice sur le dossier synthétique : le rapport est écrit', () async {
       final sortie = Directory.systemTemp.createTempSync('sigh-cli-ocr-');
       try {
-        final r = await Process.run(Platform.resolvedExecutable, ['run', 'tool/mesure_ocr.dart', '--dossier', dossier, '--sortie', sortie.path, '--moteur', 'factice-parfait,factice-sans-accents']);
+        final r = await Process.run(Platform.resolvedExecutable, ['run', 'tool/mesure_ocr.dart', '--dossier', dossier, '--sortie', sortie.path, '--moteur', 'factice-parfait,factice-sans-accents'], stdoutEncoding: utf8, stderrEncoding: utf8);
         expect(r.exitCode, 0, reason: '${r.stderr}');
         expect('${r.stdout}', contains('factice-parfait 0.1 : 3 scan(s) lu(s), 0 refusé(s), mots corrects 100.0 %'));
-        expect(sortie.listSync().map((e) => e.path.split('/').last), contains(startsWith('rapport-ocr-')));
+        expect(sortie.listSync().map((e) => e.path.split(RegExp(r'[\\/]')).last), contains(startsWith('rapport-ocr-')));
       } finally {
         sortie.deleteSync(recursive: true);
       }
