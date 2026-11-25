@@ -134,7 +134,9 @@ Chacun se livre seul, avec un test qui échoue sur l'arbre d'avant puis passe, m
 9. R59 (partie) : `maj.arretMaxMinutes` seul, avec `ARRET_TROP_LONG` non bloquant.
 10. R43, R27, R45, R10 : retraits et mises en page, à reprendre écran par écran après lecture des captures de sighcbg (`docs/modifications/captures-direction-2026-11-23/`).
 11. R09 : correctif du lanceur Windows, EN DERNIER des petits parce qu'il ne se prouve que sur Windows : voir D3.
-12. R02 : tests de garde indépendants des chemins, à mesurer (non vérifié qu'il y ait un défaut).
+12. R02 : tests de garde indépendants des chemins, à mesurer (non vérifié qu'il y ait un défaut). **FAIT le 25/11/2026** (`e4a9df38`, `f7a4f433`) : il y avait bien un défaut, 21 échecs sur Windows UTC+1 (fuseau 17, CRLF 3, encodage de la console 1), tous dans les TESTS du domaine. Suite complète du domaine mesurée dans l'arbre principal : 4 866 verts, 0 échec, 107 ignorés (déjà marqués `skip`, aucun ajouté). Correction par `rebaserInstants` (`test/aide_vecteurs.dart`) : chaque instant en `Z` d'un vecteur est relu comme la même heure murale dans le fuseau de la machine, sans toucher aux vecteurs ni aux attentes ; `.replaceAll('
+', '
+')` sur les lectures de documents ; `stdoutEncoding: utf8` sur les `Process.run`. Fuseaux essayés : UTC, UTC+1, UTC+9 verts. RESTE : sous `TZ=EST5` (UTC-5), 10 échecs dans 5 fichiers hors lot (`bloc_regles_test`, `ass_m9_test`, `paie_test` 6, `prise_en_charge_test`, `rha_regles_test`), cause non analysée (date seule contre instant local), sans effet pour la clinique (UTC+1). À décider : les sorties du domaine sont en heure locale du poste (`toLocal`, `DateTime(...)`), comme un navigateur, alors que `agInstant` et `_iso` écrivent en UTC ; cohérent avec la maquette mais un vecteur reste dépendant du fuseau d'enregistrement. Non vérifié : Linux, macOS, fuseaux à heure d'été, vrai fuseau Olson (Dart sous Windows lit `Asia/Tokyo` comme UTC).
 13. R49 : réglage d'heure des SMS vide par défaut, quand la Direction aura confirmé que BL point 4 vaut ordre de remplacer SMS-R et BD.
 
 ## 4. Les gros lots, avec dépendances
