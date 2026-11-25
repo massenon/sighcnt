@@ -7,13 +7,24 @@ import 'dart:io';
 import 'package:sigh_domaine/sigh_domaine.dart';
 import 'package:test/test.dart';
 
+import 'aide_vecteurs.dart' show rebaserInstants;
+
 typedef F = Map<String, Object?>;
 
 List<F> liste(Object? v) => ((v ?? const []) as List).map((x) => (x as Map).cast<String, Object?>()).toList();
 F carte(Object? v) => (v as Map).cast<String, Object?>();
 String nt(Object? s) => '$s'.replaceAll(RegExp(r'[\s  ]+'), ' ').trim();
 String sans(Object? s) => '$s'.replaceAll(RegExp(r'[\s  ]+'), '');
-List<F> jeu(String nom) => liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/$nom.json').readAsStringSync()));
+/// Les vecteurs ont été tirés dans un Chrome en UTC. Seuls les registres d'imagerie se lisent en heure locale (délai tracé, arrondi à l'heure) : leurs
+/// instants `dateHeure` et `renduLe` sont rebasés sur le fuseau de la machine. Tout le reste se range par jour ou par mois sur le préfixe de l'instant (comme la
+/// maquette) et reste tel quel.
+Object? _surMurale(String nom, Object? brut) => const {'demandesImagerie', 'resultatsImagerie'}.contains(nom)
+    ? [
+        for (final f in brut as List)
+          {for (final e in (f as Map).entries) e.key: const {'dateHeure', 'renduLe'}.contains(e.key) ? rebaserInstants(e.value) : e.value}
+      ]
+    : brut;
+List<F> jeu(String nom) => liste(_surMurale(nom, jsonDecode(File('../../apps/poste/assets/donnees/jeu/$nom.json').readAsStringSync())));
 List<F> actives(List<F> l) => [for (final x in l) if (x['statut'] != 'archive') x];
 
 String libelleMode(String id) =>

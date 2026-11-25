@@ -45,7 +45,7 @@ void main() {
     fail('vecteurs absents : lancer `node prototype_html/build/vecteurs-resultats.js`');
   }
   final v = (jsonDecode(f.readAsStringSync()) as Map).cast<String, Object?>();
-  final maintenant = DateTime(2026, 10, 30, 12);
+  final maintenant = DateTime.utc(2026, 10, 30, 12);
   final t0 = DateTime.utc(2026, 10, 30, 12);
 
   group('états du résultat', () {
@@ -272,7 +272,7 @@ void main() {
       expect(r.contains('Globules rouges'), isFalse, reason: 'zéro est falsy, comme dans la maquette');
     });
     test('l\'âge s\'écrit comme sur une pièce : exact, ou déclaré et vieilli depuis sa déclaration', () {
-      final auj = DateTime(2026, 10, 30, 12);
+      final auj = DateTime.utc(2026, 10, 30, 12);
       expect(ageTexte({'dateNaissance': '1990-05-01'}, auj), '36 ans');
       expect(ageTexte({'dateNaissance': '2026-01-01'}, auj), '0 an');
       expect(ageTexte({'age': 45}, auj), '45 ans (âge déclaré)');
@@ -353,7 +353,7 @@ void main() {
     final demandes = liste(ent['demandes']);
     final patients = liste(ent['patients']);
     final examens = liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/examensLabo.json').readAsStringSync()));
-    final aujourdhui = DateTime(2026, 10, 30, 12);
+    final aujourdhui = DateTime.utc(2026, 10, 30, 12);
     for (final c in liste(v['stats'])) {
       final fl = (c['filtres'] as Map).cast<String, Object?>();
       test('${c['nom']}', () {
@@ -400,10 +400,10 @@ void main() {
       });
     }
     test('les bornes d\'une périodicité se terminent aujourd\'hui', () {
-      final b = bornesPeriodeLabo('mois', DateTime(2026, 10, 30, 12))!;
+      final b = bornesPeriodeLabo('mois', DateTime.utc(2026, 10, 30, 12))!;
       expect(b.au, '2026-10-30');
       expect(b.du, '2026-10-01');
-      expect(bornesPeriodeLabo('libre', DateTime(2026, 10, 30)), isNull);
+      expect(bornesPeriodeLabo('libre', DateTime.utc(2026, 10, 30)), isNull);
     });
   });
 }

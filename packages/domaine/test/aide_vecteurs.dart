@@ -34,3 +34,27 @@ void memes(Object? obtenu, Object? attendu, String chemin,
     expect(obtenu, attendu, reason: chemin);
   }
 }
+/// Les vecteurs de la maquette ont été tirés d'un Chrome dont le fuseau était UTC : un instant s'y lit « 09h00 » et une date locale construite à 09 h
+/// y vaut `...T09:00:00.000Z`. Le domaine, lui, lit et écrit l'heure LOCALE de la machine (comme le navigateur). Sur une machine dont le fuseau n'est pas
+/// UTC, [rebaserInstants] réinterprète donc chaque instant `...Z` du vecteur comme la même HEURE MURALE dans le fuseau de la machine : l'heure lue, les
+/// durées et les instants engendrés redeviennent ceux que la maquette a vus, sans toucher au fichier de vecteurs ni à aucune attente.
+final _instantZ = RegExp(r'^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(\.\d{1,3})?Z$');
+
+Object? rebaserInstants(Object? v) {
+  if (v is Map) return {for (final e in v.entries) e.key: rebaserInstants(e.value)};
+  if (v is List) return [for (final x in v) rebaserInstants(x)];
+  if (v is String) {
+    final m = _instantZ.firstMatch(v);
+    if (m == null) return v;
+    final ms = m[7] == null ? 0 : int.parse(m[7]!.substring(1).padRight(3, '0'));
+    return DateTime(int.parse(m[1]!), int.parse(m[2]!), int.parse(m[3]!), int.parse(m[4]!), int.parse(m[5]!), int.parse(m[6]!), ms)
+        .toUtc()
+        .toIso8601String();
+  }
+  return v;
+}
+
+/// Un objet JSON lu d'un fichier, ses instants rebasés sur le fuseau de la machine (voir [rebaserInstants]).
+Map<String, Object?> lireJsonRebase(String chemin) =>
+    (rebaserInstants(jsonDecode(File(chemin).readAsStringSync())) as Map).cast<String, Object?>();
+

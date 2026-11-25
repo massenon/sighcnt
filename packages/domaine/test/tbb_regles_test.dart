@@ -6,6 +6,8 @@ import 'dart:io';
 import 'package:sigh_domaine/sigh_domaine.dart';
 import 'package:test/test.dart';
 
+import 'aide_vecteurs.dart' show rebaserInstants;
+
 typedef M = Map<String, Object?>;
 M obj(Object? o) => (o as Map).cast<String, Object?>();
 List<M> liste(Object? o) => [for (final x in (o as List)) obj(x)];
@@ -16,11 +18,11 @@ String esp(String s) => s.replaceAll(RegExp(r'\s+'), ' ');
 
 List<M> jeu(String nom) {
   final f = File('$_jeu/$nom.json');
-  return f.existsSync() ? liste(jsonDecode(f.readAsStringSync())) : <M>[];
+  return f.existsSync() ? liste(rebaserInstants(jsonDecode(f.readAsStringSync()))) : <M>[];
 }
 
 void main() {
-  final v = obj(jsonDecode(File('test/vecteurs/tbb_dash.json').readAsStringSync()));
+  final v = obj(rebaserInstants(jsonDecode(File('test/vecteurs/tbb_dash.json').readAsStringSync())));
   final auj = DateTime(2026, 10, 30, 10);
   final ajouts = obj(v['_ajouts']);
 

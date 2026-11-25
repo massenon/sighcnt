@@ -102,7 +102,7 @@ Object? _neutre(Object? x) {
 }
 
 void main() {
-  final v = lireVecteurs('consultation');
+  final v = (rebaserInstants(lireVecteurs('consultation')) as Map).cast<String, Object?>();
   final cat = (v['catalogues'] as Map).cast<String, Object?>();
   final jour = DateTime.parse('${v['jourCourant']}T12:00:00');
 

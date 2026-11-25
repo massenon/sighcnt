@@ -8,7 +8,7 @@ String _s(Object? v) => '${v ?? ''}'.replaceAll(RegExp(r'[\s  ]'), '');
 
 void main() {
   final d = lireVecteurs('hospitalisation');
-  final auj = DateTime(2026, 8, 16, 10);
+  final auj = DateTime.utc(2026, 8, 16, 10);
   Map<String, Object?> m(Object? x) => (x as Map).cast<String, Object?>();
 
   test('référentiels : chambres, lits, types, unités, orientations, relais', () {
@@ -103,7 +103,7 @@ void main() {
     }
     final h = m(m(o['orientation'])['hospitalisation']);
     final src = jeu.firstWhere((x) => x['reference'] == 'OBS-2026-0001');
-    final adm = hosAdmissionDepuisObservation(src, DateTime(2026, 8, 16, 9, 55), 'Aggravation constatée', 'H00001');
+    final adm = hosAdmissionDepuisObservation(src, DateTime.utc(2026, 8, 16, 9, 55), 'Aggravation constatée', 'H00001');
     memes(adm, h['admission'], 'admission', ignorer: {'id'});
   });
 

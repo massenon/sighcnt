@@ -7,11 +7,13 @@ import 'dart:io';
 import 'package:sigh_domaine/sigh_domaine.dart';
 import 'package:test/test.dart';
 
+import 'aide_vecteurs.dart' show rebaserInstants;
+
 typedef M = Map<String, Object?>;
 M obj(Object? o) => (o as Map).cast<String, Object?>();
 List<M> liste(Object? o) => [for (final x in (o as List)) obj(x)];
-M lire(String nom) => obj(jsonDecode(File('test/vecteurs/$nom.json').readAsStringSync()));
-List<M> jeuDossier(String nom) => liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/$nom.json').readAsStringSync()));
+M lire(String nom) => obj(rebaserInstants(jsonDecode(File('test/vecteurs/$nom.json').readAsStringSync())));
+List<M> jeuDossier(String nom) => liste(rebaserInstants(jsonDecode(File('../../apps/poste/assets/donnees/jeu/$nom.json').readAsStringSync())));
 
 /// Les espaces (ordinaires, insécables, fines) ne comptent pas dans les comparaisons de libellés.
 String s(Object? v) => '$v'.replaceAll(RegExp(r'[\s  ]'), '');
