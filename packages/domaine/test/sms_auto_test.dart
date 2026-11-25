@@ -6,12 +6,12 @@ import 'package:test/test.dart';
 import 'aide_vecteurs.dart';
 
 ReglageSmsAuto _reglage(Map<String, Object?> j) => ReglageSmsAuto(
-      rappelHeure: j['rappelHeure'] as int,
-      rappelHeureMatin: j['rappelHeureMatin'] as int,
+      rappelHeure: j['rappelHeure'] as int?,
+      rappelHeureMatin: j['rappelHeureMatin'] as int?,
       rappelJoursAvant: j['rappelJoursAvant'] as int,
       anniversaireHeure: j['anniversaireHeure'] as int,
-      calmeDebut: j['calmeDebut'] as int,
-      calmeFin: j['calmeFin'] as int,
+      calmeDebut: j['calmeDebut'] as int?,
+      calmeFin: j['calmeFin'] as int?,
       horizonJours: j['horizonJours'] as int,
       toleranceMinutes: j['toleranceMinutes'] as int,
       modeleRappel: j['modeleRappel'] as String,
@@ -52,10 +52,10 @@ void main() {
   });
 
   group('défauts semés et réglage', () {
-    test('les défauts validés par la Direction (AQ 27 et 28)', () {
+    test('les défauts : vœux à 9 h et rappel la veille validés (AQ 27 et 28), les HEURES du rappel et des heures calmes VIDES (lot R49, BL point 4 : 18 h, 7 h et 21 h à 7 h remplacés)', () {
       const r = ReglageSmsAuto();
-      expect([r.rappelHeure, r.rappelJoursAvant, r.anniversaireHeure, r.calmeDebut, r.calmeFin], [18, 1, 9, 21, 7]);
-      expect(r.rappelHeureMatin, 7, reason: 'rappel du matin : 7 h par défaut (à valider)');
+      expect([r.rappelJoursAvant, r.anniversaireHeure], [1, 9]);
+      expect([r.rappelHeure, r.rappelHeureMatin, r.calmeDebut, r.calmeFin], [null, null, null, null], reason: 'vide = aucune restriction d\'heure, jamais un faux 18 h');
       expect(r.actif, isFalse, reason: 'désactivés par défaut : proposition à valider');
       expect(smsVerifierReglage(r), isNull, reason: 'les modèles par défaut sont valides');
     });
@@ -69,12 +69,19 @@ void main() {
       }
       expect(parFamillesJamaisMobile, contains('sms'));
       expect(parFamillesReglageDedie, contains('sms'));
-      expect(definitionDeParametre(smsCleRappelHeure)!.defaut, 18);
+      for (final cle in [smsCleRappelHeure, smsCleRappelHeureMatin, smsCleCalmeDebut, smsCleCalmeFin]) {
+        expect(definitionDeParametre(cle)!.defaut, smsHeureVide, reason: '$cle : semé VIDE (lot R49)');
+        expect(definitionDeParametre(cle)!.defaut, '');
+      }
       expect(definitionDeParametre(smsCleAnniversaireHeure)!.defaut, 9);
     });
 
     test('les bornes du réglage sont refusées en les nommant', () {
       expect(smsVerifierReglage(const ReglageSmsAuto(rappelHeure: 24))?.code, 'HEURE_HORS_BORNES');
+      expect(smsVerifierReglage(const ReglageSmsAuto(rappelHeure: 0, rappelHeureMatin: 23, calmeDebut: 0, calmeFin: 23)), isNull, reason: 'les bornes 0 et 23 sont permises');
+      expect(smsVerifierReglage(const ReglageSmsAuto(calmeDebut: 21))?.code, 'HEURES_CALMES_INCOMPLETES', reason: 'lot R49 : les heures calmes se règlent par paire');
+      expect(smsVerifierReglage(const ReglageSmsAuto(calmeFin: 7))?.code, 'HEURES_CALMES_INCOMPLETES');
+      expect(smsVerifierReglage(const ReglageSmsAuto(calmeDebut: 25, calmeFin: 7))?.code, 'HEURE_HORS_BORNES');
       expect(smsVerifierReglage(const ReglageSmsAuto(rappelJoursAvant: 8))?.code, 'JOURS_HORS_BORNES');
       expect(smsVerifierReglage(const ReglageSmsAuto(rappelHeureMatin: 24))?.code, 'HEURE_HORS_BORNES');
       expect(smsVerifierReglage(const ReglageSmsAuto(rappelHeureMatin: -1))?.code, 'HEURE_HORS_BORNES');
@@ -87,26 +94,28 @@ void main() {
     });
   });
 
-  group('rappel du matin même (Direction, 16/11/2026) : ce que les vecteurs ne disent pas', () {
+  group('rappel du matin même (Direction, 16/11/2026) : ce que les vecteurs ne disent pas (réglage RENSEIGNÉ : 18 h, 7 h, heures calmes 21 h à 7 h)', () {
+    // Lot R49 : ces heures ne sont plus des défauts, elles sont posées EXPLICITEMENT (renseigné = l'ancien comportement).
+    const ancien = ReglageSmsAuto(rappelHeure: 18, rappelHeureMatin: 7, calmeDebut: 21, calmeFin: 7);
     const patient = {'id': 'P1', 'nom': 'DOSSOU', 'prenom': 'Awa', 'telephone': '01 97 00 00 01'};
     Map<String, Object?> rdv(String date, {String id = 'C1', String statut = 'planifiee'}) =>
         {'id': id, 'patientId': 'P1', 'date': date, 'statut': statut, 'medecin': 'Dr SECRET', 'service': 'Maternité', 'motif': 'grossesse'};
-    PlanSms plan(DateTime maintenant, List<Map<String, Object?>> rdvs, {ReglageSmsAuto reglage = const ReglageSmsAuto(), Set<String> deposes = const {}}) => smsPlanifier(
+    PlanSms plan(DateTime maintenant, List<Map<String, Object?>> rdvs, {ReglageSmsAuto reglage = ancien, Set<String> deposes = const {}}) => smsPlanifier(
         maintenant: maintenant, reglage: reglage, consultations: rdvs, patients: const [patient], deces: const [], employes: const [], clinique: 'Clinique', telephone: '+22901000000', dejaDeposes: deposes);
 
-    test('la clé du paramètre est celle de la Direction et son défaut est 7 h, posé en base (jamais une constante du moteur)', () {
+    test('la clé du paramètre est celle de la Direction ; son défaut est VIDE depuis le lot R49 (7 h remplacé), posé en base (jamais une constante du moteur)', () {
       expect(smsCleRappelHeureMatin, 'sms.rappelRdv.heureMatin');
       final d = definitionDeParametre(smsCleRappelHeureMatin)!;
-      expect(d.defaut, 7);
+      expect(d.defaut, '');
       expect(d.famille, smsFamille);
       expect(d.mobile, isFalse, reason: 'réglage de clinique : jamais vers un téléphone');
-      expect(d.source, contains('à valider'));
+      expect(d.source, contains('BL point 4'));
     });
 
     test('JAMAIS APRÈS L\'HEURE DU RENDEZ-VOUS, quelle que soit l\'heure du matin réglée et l\'heure du rendez-vous', () {
       for (var h = 0; h < 24; h++) {
         for (final quand in ['2026-11-17T00:30', '2026-11-17T06:59', '2026-11-17T07:00', '2026-11-17T07:01', '2026-11-17T12:00', '2026-11-17T23:59']) {
-          final p = plan(DateTime(2026, 11, 16, 19, 30), [rdv(quand)], reglage: ReglageSmsAuto(rappelHeureMatin: h));
+          final p = plan(DateTime(2026, 11, 16, 19, 30), [rdv(quand)], reglage: ReglageSmsAuto(rappelHeure: 18, rappelHeureMatin: h, calmeDebut: 21, calmeFin: 7));
           for (final e in p.envois) {
             expect(e.heureEnvoi.isBefore(DateTime.parse(quand)), isTrue, reason: 'matin $h h, rendez-vous $quand : envoi à ${e.heureEnvoi}');
             expect(e.heureEnvoi.day, 17, reason: 'le matin du jour du rendez-vous');
@@ -143,6 +152,89 @@ void main() {
       final tard = plan(DateTime(2026, 11, 17, 9, 30), [rdv('2026-11-17T15:00')]);
       expect(tard.envois, isEmpty);
       expect(tard.ecartes.single.raison, 'HEURE_PASSEE');
+    });
+  });
+
+  group('lot R49 : pas de restriction d\'heure (Direction, BL point 4), heures VIDES par défaut', () {
+    const patient = {'id': 'P1', 'nom': 'DOSSOU', 'prenom': 'Awa', 'telephone': '01 97 00 00 01'};
+    Map<String, Object?> rdv(String date, {String id = 'C1', String statut = 'planifiee'}) => {'id': id, 'patientId': 'P1', 'date': date, 'statut': statut, 'medecin': 'Dr SECRET', 'service': 'Maternité', 'motif': 'grossesse'};
+    PlanSms plan(DateTime maintenant, List<Map<String, Object?>> rdvs, {ReglageSmsAuto reglage = const ReglageSmsAuto()}) => smsPlanifier(
+        maintenant: maintenant, reglage: reglage, consultations: rdvs, patients: const [patient], deces: const [], employes: const [], clinique: 'Clinique', telephone: '+22901000000');
+
+    test('à TOUTE heure : un rendez-vous pris à 3 h, 12 h ou 23 h 59 pour les 24 prochaines heures est rappelé tout de suite, jamais reporté', () {
+      for (final h in [0, 3, 6, 12, 18, 21, 23]) {
+        final maintenant = DateTime(2026, 11, 16, h, 17);
+        final quand = maintenant.add(const Duration(hours: 5));
+        String deux(int n) => n.toString().padLeft(2, '0');
+        final iso = '${quand.year}-${deux(quand.month)}-${deux(quand.day)}T${deux(quand.hour)}:${deux(quand.minute)}';
+        final p = plan(maintenant, [rdv(iso)]);
+        expect(p.envois.map((e) => e.cle), ['rappel_rdv:C1:${iso.substring(0, 10)}'], reason: 'à $h h 17, rendez-vous $iso');
+        expect(p.envois.single.heureEnvoi, maintenant, reason: 'à $h h 17 : part dès le calcul, ni 18 h ni 7 h');
+      }
+    });
+
+    test('JAMAIS pour un rendez-vous passé ou à l\'instant même, jamais au-delà de 24 h (pas encore calculé)', () {
+      final maintenant = DateTime(2026, 11, 16, 17);
+      expect(plan(maintenant, [rdv('2026-11-16T16:59')]).envois, isEmpty);
+      expect(plan(maintenant, [rdv('2026-11-16T17:00')]).envois, isEmpty);
+      expect(plan(maintenant, [rdv('2026-11-16T17:01')]).envois, hasLength(1));
+      expect(plan(maintenant, [rdv('2026-11-17T17:00')]).envois, hasLength(1), reason: 'dans exactement 24 h');
+      expect(plan(maintenant, [rdv('2026-11-17T17:01')]).envois, isEmpty, reason: 'au-delà de 24 h : le calcul de la mère le reprendra');
+    });
+
+    test('UNE fois par rendez-vous : la clé est celle du rendez-vous, la même à chaque calcul (le relais ne double rien)', () {
+      final a = plan(DateTime(2026, 11, 16, 17), [rdv('2026-11-17T10:00')]).envois.single;
+      final b = plan(DateTime(2026, 11, 16, 17, 50), [rdv('2026-11-17T10:00')]).envois.single;
+      expect(a.cle, b.cle);
+      expect(a.cle, 'rappel_rdv:C1:2026-11-17');
+      expect(a.type, 'rappel_rdv', reason: 'même type : le plafond du relais (200) et son journal sont inchangés');
+    });
+
+    test('le contenu ne change pas : le prénom (rappel de la veille sans {{nom}}), jamais le médecin, le service ni le motif ; consentement et statut gardés', () {
+      final p = plan(DateTime(2026, 11, 16, 22, 30), [rdv('2026-11-17T09:00')]);
+      final e = p.envois.single;
+      for (final interdit in ['SECRET', 'Maternité', 'Maternite', 'grossesse', 'Dr ']) {
+        expect(e.texte, isNot(contains(interdit)), reason: interdit);
+      }
+      expect(e.texte, contains('09h00'));
+      expect(plan(DateTime(2026, 11, 16, 22, 30), [rdv('2026-11-17T09:00', statut: 'annulee')]).envois, isEmpty);
+      final sans = smsPlanifier(
+          maintenant: DateTime(2026, 11, 16, 22, 30),
+          reglage: const ReglageSmsAuto(),
+          consultations: [rdv('2026-11-17T09:00')],
+          patients: [{...patient, 'consentementSms': false}],
+          deces: const [],
+          employes: const [],
+          clinique: 'Clinique',
+          telephone: '+22901000000');
+      expect(sans.envois, isEmpty);
+      expect(sans.ecartes.single.raison, 'CONSENTEMENT_RETIRE');
+    });
+
+    test('RENSEIGNÉ : l\'ancien comportement à cette heure (la veille à 18 h, reportée par les heures calmes) ; le matin vide part tout de suite', () {
+      final veille = plan(DateTime(2026, 11, 16, 17), [rdv('2026-11-17T10:30')], reglage: const ReglageSmsAuto(rappelHeure: 18));
+      expect(veille.envois.single.heureEnvoi, DateTime(2026, 11, 16, 18), reason: 'heure renseignée : le rappel attend 18 h');
+      final matinVide = plan(DateTime(2026, 11, 16, 19, 30), [rdv('2026-11-17T10:30')], reglage: const ReglageSmsAuto(rappelHeure: 18));
+      expect(matinVide.envois.single.cle, 'rappel_rdv_matin:C1:2026-11-17');
+      expect(matinVide.envois.single.heureEnvoi, DateTime(2026, 11, 16, 19, 30), reason: 'heure du matin vide : tout de suite, pas 7 h');
+      final calmes = plan(DateTime(2026, 11, 16, 22, 30), [rdv('2026-11-17T10:30')], reglage: const ReglageSmsAuto(calmeDebut: 21, calmeFin: 7));
+      expect(calmes.envois.single.heureEnvoi, DateTime(2026, 11, 17, 7), reason: 'heures calmes renseignées : reporté à leur fin');
+    });
+
+    test('la LECTURE d\'une heure du registre : vide, texte, entier, illisible ; la version SEMÉE est toujours vide (installation d\'avant : 18, 7, 21, 7 ne survivent pas)', () {
+      expect(smsLireHeure(null), isNull);
+      expect(smsLireHeure(''), isNull);
+      expect(smsLireHeure('  '), isNull);
+      expect(smsLireHeure('abc'), isNull);
+      expect(smsLireHeure('18'), 18);
+      expect(smsLireHeure(7), 7);
+      expect(smsLireHeure(24), 24, reason: 'jamais ramené en silence : smsVerifierReglage le refuse nommément');
+      expect(smsLireHeure(18, graine: true), isNull);
+      expect(smsHeureResolue(const ResolutionParametre(18, 'version', 0, null)), isNull, reason: 'version 0 = la graine, même portant 18');
+      expect(smsHeureResolue(const ResolutionParametre(18, 'defaut', 0, null)), isNull);
+      expect(smsHeureResolue(const ResolutionParametre('18', 'version', 1, '2026-12-01')), 18, reason: 'une version DATÉE posée par la Direction est lue');
+      expect(smsHeureResolue(const ResolutionParametre('', 'version', 2, '2027-01-01')), isNull, reason: 'revenir à vide par une version datée');
+      expect(smsHeureResolue(null), isNull);
     });
   });
 

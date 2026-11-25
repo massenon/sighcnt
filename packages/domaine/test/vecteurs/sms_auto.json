@@ -1699,6 +1699,704 @@
    }
   },
   {
+   "op": "planifier",
+   "nom": "heures vides : rendez-vous demain 10 h 30 vu à 19 h 30 : rappel immédiat, sans médecin ni motif",
+   "entree": {
+    "maintenant": "2026-11-16T19:30",
+    "clinique": "Clinique Nassièra Too",
+    "telephone": "+22901000000",
+    "reglage": {
+     "rappelHeure": null,
+     "rappelHeureMatin": null,
+     "rappelJoursAvant": 1,
+     "anniversaireHeure": 9,
+     "calmeDebut": null,
+     "calmeFin": null,
+     "horizonJours": 2,
+     "toleranceMinutes": 120,
+     "modeleRappel": "{{clinique}} : rappel de votre rendez-vous le {{date}} à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleRappelMatin": "{{clinique}} : bonjour {{nom}}, rappel de votre rendez-vous aujourd’hui à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleAnniversairePatient": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Portez-vous bien.",
+     "modeleAnniversairePersonnel": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Merci pour votre engagement."
+    },
+    "consultations": [
+     {
+      "id": "C1",
+      "patientId": "P1",
+      "date": "2026-11-17T10:30",
+      "statut": "planifiee",
+      "medecin": "Dr SECRET",
+      "motif": "paludisme"
+     }
+    ],
+    "patients": [
+     {
+      "id": "P1",
+      "nom": "DOSSOU",
+      "prenom": "Awa",
+      "telephone": "01 97 00 00 01",
+      "dateNaissance": "1990-01-15"
+     }
+    ],
+    "deces": [],
+    "employes": []
+   },
+   "attendu": {
+    "envois": [
+     {
+      "cle": "rappel_rdv:C1:2026-11-17",
+      "type": "rappel_rdv",
+      "numero": "+2290197000001",
+      "texte": "Clinique Nassièra Too : rappel de votre rendez-vous le 17/11/2026 à 10h30. Pour le modifier, appelez le +22901000000.",
+      "heureEnvoi": "2026-11-16T19:30"
+     }
+    ],
+    "ecartes": []
+   }
+  },
+  {
+   "op": "planifier",
+   "nom": "heures vides : rendez-vous demain 7 h 00 vu à 22 h 30 : rappel immédiat, en pleine nuit",
+   "entree": {
+    "maintenant": "2026-11-16T22:30",
+    "clinique": "Clinique Nassièra Too",
+    "telephone": "+22901000000",
+    "reglage": {
+     "rappelHeure": null,
+     "rappelHeureMatin": null,
+     "rappelJoursAvant": 1,
+     "anniversaireHeure": 9,
+     "calmeDebut": null,
+     "calmeFin": null,
+     "horizonJours": 2,
+     "toleranceMinutes": 120,
+     "modeleRappel": "{{clinique}} : rappel de votre rendez-vous le {{date}} à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleRappelMatin": "{{clinique}} : bonjour {{nom}}, rappel de votre rendez-vous aujourd’hui à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleAnniversairePatient": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Portez-vous bien.",
+     "modeleAnniversairePersonnel": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Merci pour votre engagement."
+    },
+    "consultations": [
+     {
+      "id": "C1",
+      "patientId": "P1",
+      "date": "2026-11-17T07:00",
+      "statut": "planifiee",
+      "medecin": "Dr SECRET",
+      "motif": "paludisme"
+     }
+    ],
+    "patients": [
+     {
+      "id": "P1",
+      "nom": "DOSSOU",
+      "prenom": "Awa",
+      "telephone": "01 97 00 00 01",
+      "dateNaissance": "1990-01-15"
+     }
+    ],
+    "deces": [],
+    "employes": []
+   },
+   "attendu": {
+    "envois": [
+     {
+      "cle": "rappel_rdv:C1:2026-11-17",
+      "type": "rappel_rdv",
+      "numero": "+2290197000001",
+      "texte": "Clinique Nassièra Too : rappel de votre rendez-vous le 17/11/2026 à 07h00. Pour le modifier, appelez le +22901000000.",
+      "heureEnvoi": "2026-11-16T22:30"
+     }
+    ],
+    "ecartes": []
+   }
+  },
+  {
+   "op": "planifier",
+   "nom": "heures vides : rendez-vous dans exactement 24 h : encore dans la fenêtre",
+   "entree": {
+    "maintenant": "2026-11-16T17:00",
+    "clinique": "Clinique Nassièra Too",
+    "telephone": "+22901000000",
+    "reglage": {
+     "rappelHeure": null,
+     "rappelHeureMatin": null,
+     "rappelJoursAvant": 1,
+     "anniversaireHeure": 9,
+     "calmeDebut": null,
+     "calmeFin": null,
+     "horizonJours": 2,
+     "toleranceMinutes": 120,
+     "modeleRappel": "{{clinique}} : rappel de votre rendez-vous le {{date}} à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleRappelMatin": "{{clinique}} : bonjour {{nom}}, rappel de votre rendez-vous aujourd’hui à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleAnniversairePatient": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Portez-vous bien.",
+     "modeleAnniversairePersonnel": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Merci pour votre engagement."
+    },
+    "consultations": [
+     {
+      "id": "C1",
+      "patientId": "P1",
+      "date": "2026-11-17T17:00",
+      "statut": "planifiee",
+      "medecin": "Dr SECRET",
+      "motif": "paludisme"
+     }
+    ],
+    "patients": [
+     {
+      "id": "P1",
+      "nom": "DOSSOU",
+      "prenom": "Awa",
+      "telephone": "01 97 00 00 01",
+      "dateNaissance": "1990-01-15"
+     }
+    ],
+    "deces": [],
+    "employes": []
+   },
+   "attendu": {
+    "envois": [
+     {
+      "cle": "rappel_rdv:C1:2026-11-17",
+      "type": "rappel_rdv",
+      "numero": "+2290197000001",
+      "texte": "Clinique Nassièra Too : rappel de votre rendez-vous le 17/11/2026 à 17h00. Pour le modifier, appelez le +22901000000.",
+      "heureEnvoi": "2026-11-16T17:00"
+     }
+    ],
+    "ecartes": []
+   }
+  },
+  {
+   "op": "planifier",
+   "nom": "heures vides : rendez-vous dans plus de 24 h : pas encore calculé",
+   "entree": {
+    "maintenant": "2026-11-16T17:00",
+    "clinique": "Clinique Nassièra Too",
+    "telephone": "+22901000000",
+    "reglage": {
+     "rappelHeure": null,
+     "rappelHeureMatin": null,
+     "rappelJoursAvant": 1,
+     "anniversaireHeure": 9,
+     "calmeDebut": null,
+     "calmeFin": null,
+     "horizonJours": 2,
+     "toleranceMinutes": 120,
+     "modeleRappel": "{{clinique}} : rappel de votre rendez-vous le {{date}} à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleRappelMatin": "{{clinique}} : bonjour {{nom}}, rappel de votre rendez-vous aujourd’hui à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleAnniversairePatient": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Portez-vous bien.",
+     "modeleAnniversairePersonnel": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Merci pour votre engagement."
+    },
+    "consultations": [
+     {
+      "id": "C1",
+      "patientId": "P1",
+      "date": "2026-11-17T17:01",
+      "statut": "planifiee",
+      "medecin": "Dr SECRET",
+      "motif": "paludisme"
+     }
+    ],
+    "patients": [
+     {
+      "id": "P1",
+      "nom": "DOSSOU",
+      "prenom": "Awa",
+      "telephone": "01 97 00 00 01",
+      "dateNaissance": "1990-01-15"
+     }
+    ],
+    "deces": [],
+    "employes": []
+   },
+   "attendu": {
+    "envois": [],
+    "ecartes": []
+   }
+  },
+  {
+   "op": "planifier",
+   "nom": "heures vides : rendez-vous passé : aucun SMS",
+   "entree": {
+    "maintenant": "2026-11-16T17:00",
+    "clinique": "Clinique Nassièra Too",
+    "telephone": "+22901000000",
+    "reglage": {
+     "rappelHeure": null,
+     "rappelHeureMatin": null,
+     "rappelJoursAvant": 1,
+     "anniversaireHeure": 9,
+     "calmeDebut": null,
+     "calmeFin": null,
+     "horizonJours": 2,
+     "toleranceMinutes": 120,
+     "modeleRappel": "{{clinique}} : rappel de votre rendez-vous le {{date}} à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleRappelMatin": "{{clinique}} : bonjour {{nom}}, rappel de votre rendez-vous aujourd’hui à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleAnniversairePatient": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Portez-vous bien.",
+     "modeleAnniversairePersonnel": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Merci pour votre engagement."
+    },
+    "consultations": [
+     {
+      "id": "C1",
+      "patientId": "P1",
+      "date": "2026-11-16T16:00",
+      "statut": "planifiee",
+      "medecin": "Dr SECRET",
+      "motif": "paludisme"
+     }
+    ],
+    "patients": [
+     {
+      "id": "P1",
+      "nom": "DOSSOU",
+      "prenom": "Awa",
+      "telephone": "01 97 00 00 01",
+      "dateNaissance": "1990-01-15"
+     }
+    ],
+    "deces": [],
+    "employes": []
+   },
+   "attendu": {
+    "envois": [],
+    "ecartes": []
+   }
+  },
+  {
+   "op": "planifier",
+   "nom": "heures vides : rendez-vous à l’instant même : aucun SMS",
+   "entree": {
+    "maintenant": "2026-11-16T17:00",
+    "clinique": "Clinique Nassièra Too",
+    "telephone": "+22901000000",
+    "reglage": {
+     "rappelHeure": null,
+     "rappelHeureMatin": null,
+     "rappelJoursAvant": 1,
+     "anniversaireHeure": 9,
+     "calmeDebut": null,
+     "calmeFin": null,
+     "horizonJours": 2,
+     "toleranceMinutes": 120,
+     "modeleRappel": "{{clinique}} : rappel de votre rendez-vous le {{date}} à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleRappelMatin": "{{clinique}} : bonjour {{nom}}, rappel de votre rendez-vous aujourd’hui à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleAnniversairePatient": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Portez-vous bien.",
+     "modeleAnniversairePersonnel": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Merci pour votre engagement."
+    },
+    "consultations": [
+     {
+      "id": "C1",
+      "patientId": "P1",
+      "date": "2026-11-16T17:00",
+      "statut": "planifiee",
+      "medecin": "Dr SECRET",
+      "motif": "paludisme"
+     }
+    ],
+    "patients": [
+     {
+      "id": "P1",
+      "nom": "DOSSOU",
+      "prenom": "Awa",
+      "telephone": "01 97 00 00 01",
+      "dateNaissance": "1990-01-15"
+     }
+    ],
+    "deces": [],
+    "employes": []
+   },
+   "attendu": {
+    "envois": [],
+    "ecartes": []
+   }
+  },
+  {
+   "op": "planifier",
+   "nom": "heures vides : annulé, personne non enregistrée, consentement retiré, patient inconnu : rien ou écarté et nommé",
+   "entree": {
+    "maintenant": "2026-11-16T19:30",
+    "clinique": "Clinique Nassièra Too",
+    "telephone": "+22901000000",
+    "reglage": {
+     "rappelHeure": null,
+     "rappelHeureMatin": null,
+     "rappelJoursAvant": 1,
+     "anniversaireHeure": 9,
+     "calmeDebut": null,
+     "calmeFin": null,
+     "horizonJours": 2,
+     "toleranceMinutes": 120,
+     "modeleRappel": "{{clinique}} : rappel de votre rendez-vous le {{date}} à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleRappelMatin": "{{clinique}} : bonjour {{nom}}, rappel de votre rendez-vous aujourd’hui à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleAnniversairePatient": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Portez-vous bien.",
+     "modeleAnniversairePersonnel": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Merci pour votre engagement."
+    },
+    "consultations": [
+     {
+      "id": "C1",
+      "patientId": "P1",
+      "date": "2026-11-17T10:30",
+      "statut": "annulee",
+      "medecin": "Dr SECRET",
+      "motif": "paludisme"
+     },
+     {
+      "id": "C2",
+      "patientId": "P1",
+      "date": "2026-11-17T11:30",
+      "statut": "planifiee",
+      "medecin": "Dr SECRET",
+      "motif": "paludisme",
+      "nonPatient": true
+     },
+     {
+      "id": "C3",
+      "patientId": "P2",
+      "date": "2026-11-17T12:30",
+      "statut": "planifiee",
+      "medecin": "Dr SECRET",
+      "motif": "paludisme"
+     },
+     {
+      "id": "C4",
+      "patientId": "PX",
+      "date": "2026-11-17T13:30",
+      "statut": "planifiee",
+      "medecin": "Dr SECRET",
+      "motif": "paludisme"
+     }
+    ],
+    "patients": [
+     {
+      "id": "P1",
+      "nom": "DOSSOU",
+      "prenom": "Awa",
+      "telephone": "01 97 00 00 01",
+      "dateNaissance": "1990-01-15"
+     },
+     {
+      "id": "P2",
+      "nom": "DOSSOU",
+      "prenom": "Awa",
+      "telephone": "01 97 00 00 01",
+      "dateNaissance": "1990-01-15",
+      "consentementSms": false
+     }
+    ],
+    "deces": [],
+    "employes": []
+   },
+   "attendu": {
+    "envois": [],
+    "ecartes": [
+     {
+      "cle": "rappel_rdv:C3:2026-11-17",
+      "raison": "CONSENTEMENT_RETIRE"
+     },
+     {
+      "cle": "rappel_rdv:C4:2026-11-17",
+      "raison": "PATIENT_INCONNU"
+     }
+    ]
+   }
+  },
+  {
+   "op": "planifier",
+   "nom": "heures vides : déjà déposé : reste au plan (le relais ne double rien, la mère ne le retire pas)",
+   "entree": {
+    "maintenant": "2026-11-16T19:30",
+    "clinique": "Clinique Nassièra Too",
+    "telephone": "+22901000000",
+    "reglage": {
+     "rappelHeure": null,
+     "rappelHeureMatin": null,
+     "rappelJoursAvant": 1,
+     "anniversaireHeure": 9,
+     "calmeDebut": null,
+     "calmeFin": null,
+     "horizonJours": 2,
+     "toleranceMinutes": 120,
+     "modeleRappel": "{{clinique}} : rappel de votre rendez-vous le {{date}} à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleRappelMatin": "{{clinique}} : bonjour {{nom}}, rappel de votre rendez-vous aujourd’hui à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleAnniversairePatient": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Portez-vous bien.",
+     "modeleAnniversairePersonnel": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Merci pour votre engagement."
+    },
+    "consultations": [
+     {
+      "id": "C1",
+      "patientId": "P1",
+      "date": "2026-11-17T10:30",
+      "statut": "planifiee",
+      "medecin": "Dr SECRET",
+      "motif": "paludisme"
+     }
+    ],
+    "patients": [
+     {
+      "id": "P1",
+      "nom": "DOSSOU",
+      "prenom": "Awa",
+      "telephone": "01 97 00 00 01",
+      "dateNaissance": "1990-01-15"
+     }
+    ],
+    "deces": [],
+    "employes": [],
+    "dejaDeposes": [
+     "rappel_rdv:C1:2026-11-17"
+    ]
+   },
+   "attendu": {
+    "envois": [
+     {
+      "cle": "rappel_rdv:C1:2026-11-17",
+      "type": "rappel_rdv",
+      "numero": "+2290197000001",
+      "texte": "Clinique Nassièra Too : rappel de votre rendez-vous le 17/11/2026 à 10h30. Pour le modifier, appelez le +22901000000.",
+      "heureEnvoi": "2026-11-16T19:30"
+     }
+    ],
+    "ecartes": []
+   }
+  },
+  {
+   "op": "planifier",
+   "nom": "heures vides : deux rendez-vous : même heure d’envoi, ordre par clé",
+   "entree": {
+    "maintenant": "2026-11-16T19:30",
+    "clinique": "Clinique Nassièra Too",
+    "telephone": "+22901000000",
+    "reglage": {
+     "rappelHeure": null,
+     "rappelHeureMatin": null,
+     "rappelJoursAvant": 1,
+     "anniversaireHeure": 9,
+     "calmeDebut": null,
+     "calmeFin": null,
+     "horizonJours": 2,
+     "toleranceMinutes": 120,
+     "modeleRappel": "{{clinique}} : rappel de votre rendez-vous le {{date}} à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleRappelMatin": "{{clinique}} : bonjour {{nom}}, rappel de votre rendez-vous aujourd’hui à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleAnniversairePatient": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Portez-vous bien.",
+     "modeleAnniversairePersonnel": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Merci pour votre engagement."
+    },
+    "consultations": [
+     {
+      "id": "C2",
+      "patientId": "P2",
+      "date": "2026-11-17T08:00",
+      "statut": "planifiee",
+      "medecin": "Dr SECRET",
+      "motif": "paludisme"
+     },
+     {
+      "id": "C1",
+      "patientId": "P1",
+      "date": "2026-11-17T10:30",
+      "statut": "planifiee",
+      "medecin": "Dr SECRET",
+      "motif": "paludisme"
+     }
+    ],
+    "patients": [
+     {
+      "id": "P1",
+      "nom": "DOSSOU",
+      "prenom": "Awa",
+      "telephone": "01 97 00 00 01",
+      "dateNaissance": "1990-01-15"
+     },
+     {
+      "id": "P2",
+      "nom": "DOSSOU",
+      "prenom": "Koffi",
+      "telephone": "0197000004",
+      "dateNaissance": "1990-01-15"
+     }
+    ],
+    "deces": [],
+    "employes": []
+   },
+   "attendu": {
+    "envois": [
+     {
+      "cle": "rappel_rdv:C1:2026-11-17",
+      "type": "rappel_rdv",
+      "numero": "+2290197000001",
+      "texte": "Clinique Nassièra Too : rappel de votre rendez-vous le 17/11/2026 à 10h30. Pour le modifier, appelez le +22901000000.",
+      "heureEnvoi": "2026-11-16T19:30"
+     },
+     {
+      "cle": "rappel_rdv:C2:2026-11-17",
+      "type": "rappel_rdv",
+      "numero": "+2290197000004",
+      "texte": "Clinique Nassièra Too : rappel de votre rendez-vous le 17/11/2026 à 08h00. Pour le modifier, appelez le +22901000000.",
+      "heureEnvoi": "2026-11-16T19:30"
+     }
+    ],
+    "ecartes": []
+   }
+  },
+  {
+   "op": "planifier",
+   "nom": "heures vides : l’anniversaire garde son heure (9 h) : seules les heures du rappel sont vides",
+   "entree": {
+    "maintenant": "2026-11-16T17:00",
+    "clinique": "Clinique Nassièra Too",
+    "telephone": "+22901000000",
+    "reglage": {
+     "rappelHeure": null,
+     "rappelHeureMatin": null,
+     "rappelJoursAvant": 1,
+     "anniversaireHeure": 9,
+     "calmeDebut": null,
+     "calmeFin": null,
+     "horizonJours": 2,
+     "toleranceMinutes": 120,
+     "modeleRappel": "{{clinique}} : rappel de votre rendez-vous le {{date}} à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleRappelMatin": "{{clinique}} : bonjour {{nom}}, rappel de votre rendez-vous aujourd’hui à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleAnniversairePatient": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Portez-vous bien.",
+     "modeleAnniversairePersonnel": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Merci pour votre engagement."
+    },
+    "consultations": [],
+    "patients": [
+     {
+      "id": "P1",
+      "nom": "DOSSOU",
+      "prenom": "Awa",
+      "telephone": "01 97 00 00 01",
+      "dateNaissance": "1990-11-17"
+     }
+    ],
+    "deces": [],
+    "employes": []
+   },
+   "attendu": {
+    "envois": [
+     {
+      "cle": "anniversaire_patient:P1:2026",
+      "type": "anniversaire_patient",
+      "numero": "+2290197000001",
+      "texte": "Clinique Nassièra Too vous souhaite un joyeux anniversaire, Awa. Portez-vous bien.",
+      "heureEnvoi": "2026-11-17T09:00"
+     }
+    ],
+    "ecartes": []
+   }
+  },
+  {
+   "op": "planifier",
+   "nom": "veille renseignée, matin vide : un rendez-vous vu après 18 h part tout de suite (pas de 7 h)",
+   "entree": {
+    "maintenant": "2026-11-16T19:30",
+    "clinique": "Clinique Nassièra Too",
+    "telephone": "+22901000000",
+    "reglage": {
+     "rappelHeure": 18,
+     "rappelHeureMatin": null,
+     "rappelJoursAvant": 1,
+     "anniversaireHeure": 9,
+     "calmeDebut": 21,
+     "calmeFin": 7,
+     "horizonJours": 2,
+     "toleranceMinutes": 120,
+     "modeleRappel": "{{clinique}} : rappel de votre rendez-vous le {{date}} à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleRappelMatin": "{{clinique}} : bonjour {{nom}}, rappel de votre rendez-vous aujourd’hui à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleAnniversairePatient": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Portez-vous bien.",
+     "modeleAnniversairePersonnel": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Merci pour votre engagement."
+    },
+    "consultations": [
+     {
+      "id": "C1",
+      "patientId": "P1",
+      "date": "2026-11-17T10:30",
+      "statut": "planifiee",
+      "medecin": "Dr SECRET",
+      "motif": "paludisme"
+     }
+    ],
+    "patients": [
+     {
+      "id": "P1",
+      "nom": "DOSSOU",
+      "prenom": "Awa",
+      "telephone": "01 97 00 00 01",
+      "dateNaissance": "1990-01-15"
+     }
+    ],
+    "deces": [],
+    "employes": []
+   },
+   "attendu": {
+    "envois": [
+     {
+      "cle": "rappel_rdv_matin:C1:2026-11-17",
+      "type": "rappel_rdv",
+      "numero": "+2290197000001",
+      "texte": "Clinique Nassièra Too : bonjour Awa, rappel de votre rendez-vous aujourd’hui à 10h30. Pour le modifier, appelez le +22901000000.",
+      "heureEnvoi": "2026-11-16T19:30"
+     }
+    ],
+    "ecartes": []
+   }
+  },
+  {
+   "op": "planifier",
+   "nom": "veille et matin vides, heures calmes renseignées : l’envoi attend la fin des heures calmes (7 h)",
+   "entree": {
+    "maintenant": "2026-11-16T22:30",
+    "clinique": "Clinique Nassièra Too",
+    "telephone": "+22901000000",
+    "reglage": {
+     "rappelHeure": null,
+     "rappelHeureMatin": null,
+     "rappelJoursAvant": 1,
+     "anniversaireHeure": 9,
+     "calmeDebut": 21,
+     "calmeFin": 7,
+     "horizonJours": 2,
+     "toleranceMinutes": 120,
+     "modeleRappel": "{{clinique}} : rappel de votre rendez-vous le {{date}} à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleRappelMatin": "{{clinique}} : bonjour {{nom}}, rappel de votre rendez-vous aujourd’hui à {{heure}}. Pour le modifier, appelez le {{telephone}}.",
+     "modeleAnniversairePatient": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Portez-vous bien.",
+     "modeleAnniversairePersonnel": "{{clinique}} vous souhaite un joyeux anniversaire, {{nom}}. Merci pour votre engagement."
+    },
+    "consultations": [
+     {
+      "id": "C1",
+      "patientId": "P1",
+      "date": "2026-11-17T10:30",
+      "statut": "planifiee",
+      "medecin": "Dr SECRET",
+      "motif": "paludisme"
+     }
+    ],
+    "patients": [
+     {
+      "id": "P1",
+      "nom": "DOSSOU",
+      "prenom": "Awa",
+      "telephone": "01 97 00 00 01",
+      "dateNaissance": "1990-01-15"
+     }
+    ],
+    "deces": [],
+    "employes": []
+   },
+   "attendu": {
+    "envois": [
+     {
+      "cle": "rappel_rdv:C1:2026-11-17",
+      "type": "rappel_rdv",
+      "numero": "+2290197000001",
+      "texte": "Clinique Nassièra Too : rappel de votre rendez-vous le 17/11/2026 à 10h30. Pour le modifier, appelez le +22901000000.",
+      "heureEnvoi": "2026-11-17T07:00"
+     }
+    ],
+    "ecartes": []
+   }
+  },
+  {
    "op": "modele",
    "nom": "modèle valide",
    "entree": {

@@ -66,6 +66,23 @@ const { ouvrirMaquette, ecrire } = require('./extraire');
       planifier('matin : consentement retiré, patient inconnu, annulé : écartés ou rien', { maintenant: '2026-11-16T19:30', patients: [pat('P1', { consentementSms: false })], consultations: [rdv('C1', 'P1', '2026-11-17T10:30'), rdv('C2', 'PX', '2026-11-17T10:30'), rdv('C3', 'P1', '2026-11-17T10:30', { statut: 'annulee' })] });
       planifier('matin : le texte porte le prénom, jamais le médecin, le service ni le motif', Object.assign({}, lendemain, { consultations: [rdv('C1', 'P1', '2026-11-17T10:30', { service: 'Maternité', motif: 'grossesse' })] }));
       planifier('après-demain : encore le rappel de la veille à 18 h, pas le matin', { maintenant: '2026-11-16T19:30', patients: [pat('P1')], consultations: [rdv('C1', 'P1', '2026-11-18T10:30')] });
+      /* Lot R49 (25/11/2026, Direction BL point 4) : les heures du rappel de la veille, du matin et des heures calmes sont VIDES par défaut (null) = aucune restriction d'heure ; renseignées, l'ancien comportement
+         (les cas ci-dessus les posent EXPLICITEMENT : `defaut` est le réglage renseigné 18 h, 7 h, 21 h à 7 h). Vide : le rappel part dès le calcul, pour un rendez-vous à venir dans les 24 h, une seule fois. */
+      const vide = Object.assign({}, defaut, { rappelHeure: null, rappelHeureMatin: null, calmeDebut: null, calmeFin: null });
+      const sans = (nom, plus) => planifier('heures vides : ' + nom, Object.assign({ reglage: vide, patients: [pat('P1')] }, plus));
+      sans('rendez-vous demain 10 h 30 vu à 19 h 30 : rappel immédiat, sans médecin ni motif', { maintenant: '2026-11-16T19:30', consultations: [rdv('C1', 'P1', '2026-11-17T10:30')] });
+      sans('rendez-vous demain 7 h 00 vu à 22 h 30 : rappel immédiat, en pleine nuit', { maintenant: '2026-11-16T22:30', consultations: [rdv('C1', 'P1', '2026-11-17T07:00')] });
+      sans('rendez-vous dans exactement 24 h : encore dans la fenêtre', { maintenant: '2026-11-16T17:00', consultations: [rdv('C1', 'P1', '2026-11-17T17:00')] });
+      sans('rendez-vous dans plus de 24 h : pas encore calculé', { maintenant: '2026-11-16T17:00', consultations: [rdv('C1', 'P1', '2026-11-17T17:01')] });
+      sans('rendez-vous passé : aucun SMS', { maintenant: '2026-11-16T17:00', consultations: [rdv('C1', 'P1', '2026-11-16T16:00')] });
+      sans('rendez-vous à l’instant même : aucun SMS', { maintenant: '2026-11-16T17:00', consultations: [rdv('C1', 'P1', '2026-11-16T17:00')] });
+      sans('annulé, personne non enregistrée, consentement retiré, patient inconnu : rien ou écarté et nommé', { maintenant: '2026-11-16T19:30', patients: [pat('P1'), pat('P2', { consentementSms: false })],
+        consultations: [rdv('C1', 'P1', '2026-11-17T10:30', { statut: 'annulee' }), rdv('C2', 'P1', '2026-11-17T11:30', { nonPatient: true }), rdv('C3', 'P2', '2026-11-17T12:30'), rdv('C4', 'PX', '2026-11-17T13:30')] });
+      sans('déjà déposé : reste au plan (le relais ne double rien, la mère ne le retire pas)', { maintenant: '2026-11-16T19:30', consultations: [rdv('C1', 'P1', '2026-11-17T10:30')], dejaDeposes: ['rappel_rdv:C1:2026-11-17'] });
+      sans('deux rendez-vous : même heure d’envoi, ordre par clé', { maintenant: '2026-11-16T19:30', patients: [pat('P1'), pat('P2', { prenom: 'Koffi', telephone: '0197000004' })], consultations: [rdv('C2', 'P2', '2026-11-17T08:00'), rdv('C1', 'P1', '2026-11-17T10:30')] });
+      sans('l’anniversaire garde son heure (9 h) : seules les heures du rappel sont vides', { maintenant: '2026-11-16T17:00', patients: [pat('P1', { dateNaissance: '1990-11-17' })] });
+      planifier('veille renseignée, matin vide : un rendez-vous vu après 18 h part tout de suite (pas de 7 h)', Object.assign({}, lendemain, { reglage: Object.assign({}, defaut, { rappelHeureMatin: null }) }));
+      planifier('veille et matin vides, heures calmes renseignées : l’envoi attend la fin des heures calmes (7 h)', { maintenant: '2026-11-16T22:30', patients: [pat('P1')], consultations: [rdv('C1', 'P1', '2026-11-17T10:30')], reglage: Object.assign({}, vide, { calmeDebut: 21, calmeFin: 7 }) });
       modele('modèle valide', defaut.modeleRappel);
       modele('variable médecin refusée', 'Rendez-vous avec {{medecin}} le {{date}}');
       modele('variable service refusée', 'Service {{service}}');

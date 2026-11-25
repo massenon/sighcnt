@@ -1,13 +1,18 @@
 // LES ENVOIS AUTOMATIQUES DE SMS (lot SMS-R, ADR-0008) : règles PURES, sans horloge, sans réseau, sans clé. La MÈRE calcule (agenda, dates de naissance, consentements), compose le texte,
 // puis dépose au relais des messages DÉJÀ COMPOSÉS ; le relais les envoie par un cron. Le relais ne reçoit jamais l'annuaire, une date de naissance, un code patient ni un rendez-vous.
 //
-// Défauts VALIDÉS par la Direction (16/11/2026, section AQ, points 27 et 28) : rappel à 18 h la veille d'un rendez-vous, vœux d'anniversaire à 9 h (patients ET personnel), accord du
-// personnel DÉCOCHÉ par défaut, modèles de message par défaut. Heures calmes de 21 h à 7 h (Direction, 07/11/2026). Tout est un PARAMÈTRE EN BASE (famille `sms`, versionné par date).
+// Défauts VALIDÉS par la Direction (16/11/2026, section AQ, points 27 et 28) : vœux d'anniversaire à 9 h (patients ET personnel), accord du personnel DÉCOCHÉ par défaut, modèles de message par
+// défaut. Tout est un PARAMÈTRE EN BASE (famille `sms`, versionné par date).
+// LOT R49 (25/11/2026, DECISIONS-A-VALIDER, section BL point 4 puis BM) : « pas de restriction d'heure, réglage d'heures vide par défaut ». Les heures du rappel de la veille (18 h), du rappel du
+// matin (7 h) et des heures calmes (21 h à 7 h) sont REMPLACÉES : elles sont VIDES par défaut et vide = aucune restriction, le rappel part dès que la mère le calcule. Renseignée, une heure garde
+// l'ancien comportement. « Non évalué » est dit à l'écran de réglage, jamais un faux 18 h.
 // Les valeurs marquées « à valider » ne sont fixées par aucun document : activation (désactivée par défaut), horizon de calcul, tolérance, 29 février.
 //
 // Un modèle n'a que cinq variables : {{nom}} {{date}} {{heure}} {{clinique}} {{telephone}}. Le médecin, le service et le motif n'ont AUCUNE variable : un rappel ne peut donc jamais les nommer.
 // Le texte médical ne quitte jamais la clinique : un modèle qui contient un mot de la liste médicale (proposition à valider par un médecin nommé) est refusé à l'enregistrement.
 library;
+
+import '../parametres/parametres.dart' show ResolutionParametre;
 
 /// La famille de paramètres, réservée à la mère (jamais un téléphone) et réglée à son propre écran.
 const String smsFamille = 'sms';
@@ -31,12 +36,15 @@ const String smsCleModeleAnniversairePatient = 'sms.modele.anniversairePatient';
 const String smsCleModeleAnniversairePersonnel = 'sms.modele.anniversairePersonnel';
 
 const bool smsActifDefaut = false;
-const int smsRappelHeureDefaut = 18;
+/// Lot R49 : les quatre heures sont VIDES par défaut (`null` : aucune restriction d'heure) ; en base, une valeur vide est le texte `''` (l'écriture `null` n'existe pas dans le registre).
+const int? smsRappelHeureDefaut = null;
 const int smsRappelJoursAvantDefaut = 1;
-const int smsRappelHeureMatinDefaut = 7;
+const int? smsRappelHeureMatinDefaut = null;
 const int smsAnniversaireHeureDefaut = 9;
-const int smsCalmeDebutDefaut = 21;
-const int smsCalmeFinDefaut = 7;
+const int? smsCalmeDebutDefaut = null;
+const int? smsCalmeFinDefaut = null;
+/// La valeur SEMÉE d'une heure vide (type texte : `''` = vide, `'18'` = 18 h).
+const String smsHeureVide = '';
 const int smsHorizonJoursDefaut = 2;
 const int smsToleranceMinutesDefaut = 120;
 
@@ -58,6 +66,19 @@ const List<String> smsMotsMedicaux = [
   'diagnostic', 'pathologie', 'maladie', 'seropositif', 'seropositive', 'positif', 'positive', 'negatif', 'negative',
   'grossesse', 'enceinte', 'paludisme', 'palu', 'vih', 'sida', 'diabete', 'cancer', 'tuberculose', 'hepatite',
 ];
+
+/// Lot R49 : lit une valeur d'heure du registre. VIDE (`null`, `''`, illisible, ou la VERSION SEMÉE [graine] : le défaut est « vide », une installation d'avant le lot porte encore 18, 7, 21, 7 en
+/// version 0 et ne doit pas les garder) rend `null` = aucune restriction. Un entier ou un texte de chiffres rend l'heure TELLE QUELLE (un hors bornes est refusé nommément par [smsVerifierReglage],
+/// jamais ramené en silence).
+int? smsLireHeure(Object? valeur, {bool graine = false}) {
+  if (graine) return null;
+  if (valeur is num) return valeur.toInt();
+  if (valeur is String) return int.tryParse(valeur.trim());
+  return null;
+}
+
+/// Lot R49 : [smsLireHeure] d'une valeur RÉSOLUE à une date (la version 0 et le défaut sont la graine).
+int? smsHeureResolue(ResolutionParametre? r) => r == null ? null : smsLireHeure(r.valeur, graine: r.origine != 'version' || r.version == 0);
 
 /// Un refus NOMMÉ : code, motif, geste.
 class RefusSms {
@@ -130,7 +151,7 @@ String smsMasquer(String numero) => '••••${numero.length >= 4 ? numero.s
 class ReglageSmsAuto {
   const ReglageSmsAuto({
     this.actif = smsActifDefaut,
-    this.rappelHeure = smsRappelHeureDefaut,
+    this.rappelHeure = smsRappelHeureDefaut, // Lot R49 : vide = aucune restriction d'heure
     this.rappelJoursAvant = smsRappelJoursAvantDefaut,
     this.rappelHeureMatin = smsRappelHeureMatinDefaut,
     this.anniversaireHeure = smsAnniversaireHeureDefaut,
@@ -144,7 +165,9 @@ class ReglageSmsAuto {
     this.modeleAnniversairePersonnel = smsModeleAnniversairePersonnelDefaut,
   });
   final bool actif;
-  final int rappelHeure, rappelHeureMatin, rappelJoursAvant, anniversaireHeure, calmeDebut, calmeFin, horizonJours, toleranceMinutes;
+  /// Lot R49 : `null` = VIDE = aucune restriction d'heure (le rappel part dès le calcul).
+  final int? rappelHeure, rappelHeureMatin, calmeDebut, calmeFin;
+  final int rappelJoursAvant, anniversaireHeure, horizonJours, toleranceMinutes;
   final String modeleRappel, modeleRappelMatin, modeleAnniversairePatient, modeleAnniversairePersonnel;
 }
 
@@ -205,9 +228,12 @@ DateTime? _anniversaireEn(DateTime naissance, int annee) {
 /// CALCULE les envois automatiques. `maintenant` est l'heure du Bénin. Les fiches sont lues telles que la mère les tient (collections `consultations`, `patients`, `deces`, `employes`) ;
 /// `clinique` et `telephone` viennent de l'identité imprimée (jamais écrits ici).
 ///
-///  - RAPPEL : une consultation `planifiee` d'un patient connu, sans `nonPatient`, dont le jour est (jour d'envoi + joursAvant), part à `rappelHeure` le jour d'envoi.
+///  - LOT R49 (Direction, BL point 4) : `rappelHeure` VIDE (défaut) = AUCUNE restriction d'heure : un rendez-vous encore à venir dans la fenêtre de rappel (24 h par jour avant, au moins 24 h) est rappelé
+///    DÈS MAINTENANT (clé `rappel_rdv:<id>:<jour>`, UNE fois : le relais ne double rien et la clé reste au plan tant que le rendez-vous est à venir) ; jamais pour un rendez-vous passé ; `rappelHeureMatin`
+///    vide : le rappel d'un rendez-vous connu après l'envoi de la veille part aussi tout de suite ; `calmeDebut` ou `calmeFin` vide : aucune heure calme. Renseignées : ce qui suit.
+///  - RAPPEL (heure RENSEIGNÉE) : une consultation `planifiee` d'un patient connu, sans `nonPatient`, dont le jour est (jour d'envoi + joursAvant), part à `rappelHeure` le jour d'envoi.
 ///  - RAPPEL DU MATIN (Direction, 16/11/2026) : un rendez-vous encore à venir dont l'heure d'envoi de la veille est PASSÉE et dont la clé de la veille n'a JAMAIS été déposée ([dejaDeposes]) part le
-///    matin du rendez-vous à `rappelHeureMatin` (7 h par défaut, après les heures calmes), jamais à l'heure du rendez-vous ni après (`MATIN_APRES_LE_RENDEZ_VOUS`), avec le modèle du matin (le prénom,
+///    matin du rendez-vous à `rappelHeureMatin` (heure RENSEIGNÉE ; vide : tout de suite ; après les heures calmes si elles sont réglées), jamais à l'heure du rendez-vous ni après (`MATIN_APRES_LE_RENDEZ_VOUS`), avec le modèle du matin (le prénom,
 ///    jamais le médecin, le service ni le motif). Clé `rappel_rdv_matin:<id>:<jour>` ; même type `rappel_rdv` ; le plafond du jour reste celui du relais (200).
 ///  - ANNIVERSAIRE : un patient (consentement `consentementSms != false`, ACTIVÉ par défaut), un agent (consentement `== true`, DÉCOCHÉ par défaut), à `anniversaireHeure` le jour même ; un patient
 ///    décédé n'en reçoit pas.
@@ -230,12 +256,16 @@ PlanSms smsPlanifier({
   final decedes = {for (final d in deces) '${d['patientId'] ?? ''}'};
   final patientsParId = {for (final p in patients) '${p['id']}': p};
 
+  // Lot R49 : sans heures calmes réglées (les deux), aucune heure n'est reportée.
+  final calmesReglees = reglage.calmeDebut != null && reglage.calmeFin != null;
+  DateTime apresCalmes(DateTime t) => calmesReglees ? smsApresHeuresCalmes(t, reglage.calmeDebut!, reglage.calmeFin!) : t;
+
   void ajouter(String cle, String type, Object? tel, String texte, DateTime heure) {
     final numero = smsNumeroE164(tel);
     if (numero == null) return ecartes.add(SmsEcarte(cle, 'NUMERO_INVALIDE'));
     if (smsMotMedical(texte) != null) return ecartes.add(SmsEcarte(cle, 'MOT_MEDICAL'));
     if (texte.trim().isEmpty || texte.runes.length > smsTexteMax) return ecartes.add(SmsEcarte(cle, 'TEXTE_INVALIDE'));
-    final h = smsApresHeuresCalmes(heure, reglage.calmeDebut, reglage.calmeFin);
+    final h = apresCalmes(heure);
     if (h.isBefore(maintenant.subtract(Duration(minutes: reglage.toleranceMinutes)))) return ecartes.add(SmsEcarte(cle, 'HEURE_PASSEE'));
     envois.add(EnvoiSmsPlanifie(cle: cle, type: type, numero: numero, texte: texte, heureEnvoi: h));
   }
@@ -244,9 +274,11 @@ PlanSms smsPlanifier({
 
   // Le rendez-vous est encore à venir, l'heure d'envoi de la veille est PASSÉE et aucun rappel de la veille n'a jamais été déposé : c'est le cas du matin.
   bool rappelDuMatin(Map<String, Object?> c, DateTime quand) {
+    final heureVeille = reglage.rappelHeure;
+    if (heureVeille == null) return false; // heure de la veille VIDE : le bloc « à toute heure » s'en charge
     if (!quand.isAfter(maintenant)) return false;
-    final veille = DateTime(quand.year, quand.month, quand.day - reglage.rappelJoursAvant, reglage.rappelHeure);
-    return !smsApresHeuresCalmes(veille, reglage.calmeDebut, reglage.calmeFin).isAfter(maintenant) && !dejaDeposes.contains('rappel_rdv:${c['id']}:${_jour(quand)}');
+    final veille = DateTime(quand.year, quand.month, quand.day - reglage.rappelJoursAvant, heureVeille);
+    return !apresCalmes(veille).isAfter(maintenant) && !dejaDeposes.contains('rappel_rdv:${c['id']}:${_jour(quand)}');
   }
 
   final jourRdvMax = DateTime(aujourdhui.year, aujourdhui.month, aujourdhui.day + reglage.horizonJours + reglage.rappelJoursAvant);
@@ -266,7 +298,9 @@ PlanSms smsPlanifier({
       ecartes.add(SmsEcarte(cle, 'CONSENTEMENT_RETIRE'));
       continue;
     }
-    final matin = smsApresHeuresCalmes(DateTime(quand.year, quand.month, quand.day, reglage.rappelHeureMatin), reglage.calmeDebut, reglage.calmeFin);
+    // Lot R49 : heure du matin VIDE : le rappel part tout de suite (le rendez-vous est à venir, vérifié par rappelDuMatin).
+    final heureMatin = reglage.rappelHeureMatin;
+    final matin = apresCalmes(heureMatin == null ? maintenant : DateTime(quand.year, quand.month, quand.day, heureMatin));
     if (!matin.isBefore(quand)) {
       ecartes.add(SmsEcarte(cle, 'MATIN_APRES_LE_RENDEZ_VOUS'));
       continue;
@@ -275,12 +309,36 @@ PlanSms smsPlanifier({
     ajouter(cle, 'rappel_rdv', p['telephone'], texte, matin);
   }
 
+  // Lot R49 : heure de la veille VIDE (défaut) : le rappel d'un rendez-vous encore à venir dans les 24 h (24 h par jour avant, au moins une fois) part DÈS MAINTENANT, une fois par rendez-vous ;
+  // jamais pour un rendez-vous passé ni à l'instant même.
+  if (reglage.rappelHeure == null) {
+    final fenetre = Duration(hours: 24 * (reglage.rappelJoursAvant < 1 ? 1 : reglage.rappelJoursAvant));
+    for (final c in consultations) {
+      final quand = _lireDate(c['date']);
+      if (quand == null || !quand.isAfter(maintenant) || quand.isAfter(maintenant.add(fenetre))) continue;
+      final cle = 'rappel_rdv:${c['id']}:${_jour(quand)}';
+      if (c['statut'] != 'planifiee' || c['nonPatient'] == true || '${c['patientId'] ?? ''}'.isEmpty) continue;
+      final p = patientsParId['${c['patientId']}'];
+      if (p == null) {
+        ecartes.add(SmsEcarte(cle, 'PATIENT_INCONNU'));
+        continue;
+      }
+      if (p['consentementSms'] == false) {
+        ecartes.add(SmsEcarte(cle, 'CONSENTEMENT_RETIRE'));
+        continue;
+      }
+      final texte = smsComposer(reglage.modeleRappel, {'nom': '${p['prenom'] ?? ''}'.trim(), 'date': _dateFr(quand), 'heure': '${_p2(quand.hour)}h${_p2(quand.minute)}', 'clinique': clinique, 'telephone': telephone});
+      ajouter(cle, 'rappel_rdv', p['telephone'], texte, maintenant);
+    }
+  }
+
   for (var k = 0; k <= reglage.horizonJours; k++) {
     final jourEnvoi = DateTime(aujourdhui.year, aujourdhui.month, aujourdhui.day + k);
 
     // RAPPELS : le rendez-vous tombe `joursAvant` jours après le jour d'envoi.
     final jourRdv = DateTime(jourEnvoi.year, jourEnvoi.month, jourEnvoi.day + reglage.rappelJoursAvant);
     for (final c in consultations) {
+      if (reglage.rappelHeure == null) break; // heure de la veille vide : traité plus haut, à toute heure
       final quand = _lireDate(c['date']);
       if (quand == null || _jour(quand) != _jour(jourRdv)) continue;
       if (rappelDuMatin(c, quand)) continue; // le matin du rendez-vous s'en charge (bloc ci-dessus)
@@ -296,7 +354,7 @@ PlanSms smsPlanifier({
         continue;
       }
       final texte = smsComposer(reglage.modeleRappel, {'nom': '${p['prenom'] ?? ''}'.trim(), 'date': _dateFr(quand), 'heure': '${_p2(quand.hour)}h${_p2(quand.minute)}', 'clinique': clinique, 'telephone': telephone});
-      ajouter(cle, 'rappel_rdv', p['telephone'], texte, DateTime(jourEnvoi.year, jourEnvoi.month, jourEnvoi.day, reglage.rappelHeure));
+      ajouter(cle, 'rappel_rdv', p['telephone'], texte, DateTime(jourEnvoi.year, jourEnvoi.month, jourEnvoi.day, reglage.rappelHeure!));
     }
 
     // ANNIVERSAIRES du jour d'envoi.
@@ -337,8 +395,12 @@ PlanSms smsPlanifier({
 
 /// Le contrôle du réglage de clinique : heures de 0 à 23, jours avant de 0 à 7, horizon de 1 à 14 jours, tolérance de 0 à 180 minutes (sous la péremption du relais), modèles valides.
 RefusSms? smsVerifierReglage(ReglageSmsAuto r) {
+  // Lot R49 : une heure VIDE (`null`) n'est pas contrôlée : elle ne restreint rien. Les heures calmes se règlent par PAIRE.
+  if ((r.calmeDebut == null) != (r.calmeFin == null)) {
+    return const RefusSms('HEURES_CALMES_INCOMPLETES', 'les heures calmes se règlent par paire : le début et la fin, ou aucune des deux', 'Renseigner le début ET la fin des heures calmes, ou vider les deux.');
+  }
   for (final (nom, h) in [('rappel', r.rappelHeure), ('rappel du matin', r.rappelHeureMatin), ('anniversaire', r.anniversaireHeure), ('début des heures calmes', r.calmeDebut), ('fin des heures calmes', r.calmeFin)]) {
-    if (h < 0 || h > 23) return RefusSms('HEURE_HORS_BORNES', 'l\'heure du réglage « $nom » doit être de 0 à 23', 'Saisir une heure entière de 0 à 23.');
+    if (h != null && (h < 0 || h > 23)) return RefusSms('HEURE_HORS_BORNES', 'l\'heure du réglage « $nom » doit être de 0 à 23', 'Saisir une heure entière de 0 à 23.');
   }
   if (r.rappelJoursAvant < 0 || r.rappelJoursAvant > 7) return const RefusSms('JOURS_HORS_BORNES', 'le rappel part de 0 à 7 jours avant le rendez-vous', 'Saisir un nombre de jours de 0 à 7.');
   if (r.horizonJours < 1 || r.horizonJours > 14) return const RefusSms('HORIZON_HORS_BORNES', 'l\'horizon de calcul est de 1 à 14 jours', 'Saisir un nombre de jours de 1 à 14.');

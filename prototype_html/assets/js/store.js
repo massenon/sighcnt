@@ -185,7 +185,7 @@
      `rapprocher_mobile_money` (et `regler_modalites_versement`, qui ouvre désormais l'écran propre « Modalités de versement ») et les écrans `m8-rapprochement-mobile-money` et `m8-modalites-versement` entrent
      au manifeste. Sans incrément, un poste n'aurait pas la collection ni les droits.
   */
-  var VERSION = 104;
+  var VERSION = 105;
   var db = null;
   var listeners = {};
 
