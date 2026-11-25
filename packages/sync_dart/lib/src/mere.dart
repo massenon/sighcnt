@@ -254,7 +254,11 @@ class ConfigMere {
     this.matriceChemin = '',
     this.dossierFichiers = '',
     this.formatDonnees = formatDonneesCourant,
+    this.delaiReponseMs = delaiReponseDefautMs,
   });
+
+  /// Lot R80 : le délai de réponse du relais, en millisecondes (réglage de clinique relu par le poste au démarrage).
+  final int delaiReponseMs;
 
   /// Le format des données de CETTE mère (lot MAJ). La mère se met à jour d'abord : un fileul hors tolérance reçoit `426 schema_incompatible` (jamais d'écriture de sa part).
   final int formatDonnees;

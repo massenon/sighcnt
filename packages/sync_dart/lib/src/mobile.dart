@@ -12,6 +12,10 @@ import 'dart:math';
 import 'commun.dart';
 import 'pont.dart' show Enveloppes;
 
+/// Lot R80 : le mobile GARDE son délai (1500 ms) en dur : le réglage de clinique `relais.delaiReponseMs` ne va jamais vers un téléphone.
+const int delaiReponseMobileMs = 1500;
+const Duration _delaiMobile = Duration(milliseconds: delaiReponseMobileMs);
+
 class ConfigMobile {
   ConfigMobile({required this.port, required this.relais, required this.dbChemin, this.nom = 'mobile', this.intervalleMs = 150});
   final int port;
@@ -50,7 +54,7 @@ class Mobile {
     ''');
     if (base.meta('uuid') == null) base.poserMeta('uuid', uuid7());
     suspendu = base.meta('suspendu') == '1';
-    _http.connectionTimeout = const Duration(milliseconds: 1500);
+    _http.connectionTimeout = _delaiMobile;
   }
 
   final ConfigMobile cfg;
@@ -164,13 +168,13 @@ class Mobile {
 
   // --- relais ---------------------------------------------------------------------------------------------------------
   Future<Map<String, Object?>> rel(String methode, String chemin, [Map<String, Object?>? corps]) async {
-    final req = await _http.openUrl(methode, Uri.parse('${cfg.relais}$chemin')).timeout(const Duration(milliseconds: 1500));
+    final req = await _http.openUrl(methode, Uri.parse('${cfg.relais}$chemin')).timeout(_delaiMobile);
     req.headers.contentType = ContentType.json;
     final jeton = base.meta('jeton');
     if (jeton != null && jeton.isNotEmpty) req.headers.set('Authorization', 'Bearer $jeton');
     if (corps != null) req.add(utf8.encode(enJson(corps)));
-    final rep = await req.close().timeout(const Duration(milliseconds: 1500));
-    final texte = await utf8.decoder.bind(rep).join().timeout(const Duration(milliseconds: 1500));
+    final rep = await req.close().timeout(_delaiMobile);
+    final texte = await utf8.decoder.bind(rep).join().timeout(_delaiMobile);
     final j = texte.isEmpty ? <String, Object?>{} : (jsonDecode(texte) as Map).cast<String, Object?>();
     if (rep.statusCode == 401 && j['code'] == 'appareil_revoque') {
       revoque();

@@ -8,6 +8,10 @@ import 'dart:math';
 import 'package:crypto/crypto.dart' as c;
 import 'package:sqlite3/sqlite3.dart';
 
+/// Lot R80 (25/11/2026) : le délai de réponse du relais ou de la mère, en millisecondes. Défaut 1500 (la valeur d'avant), RÉGLAGE de clinique `relais.delaiReponseMs` relu par le poste
+/// au démarrage de son moteur (proposition à valider, à mesurer sur le relais cPanel) ; le mobile n'en reçoit jamais le réglage (voir `delaiReponseMobileMs`).
+const int delaiReponseDefautMs = 1500;
+
 /// `--nom=valeur` → valeur (ou le défaut).
 String arg(List<String> args, String nom, String defaut) {
   for (final a in args) {

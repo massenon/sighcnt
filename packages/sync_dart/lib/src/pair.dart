@@ -14,8 +14,13 @@ import 'commun.dart';
 import 'ordre_copie.dart';
 import 'pont.dart' show Enveloppes;
 
+const int delaiReponsePairDefautMs = 3000;
+
 class ConfigPair {
-  ConfigPair({required this.port, required this.relais, required this.dbChemin, required this.cleHex, this.nom = 'poste', this.decalageMs = 0, this.intervalleMs = 120, this.cleStockage = '', this.droits, this.collectionsCopie = const {}});
+  ConfigPair({required this.port, required this.relais, required this.dbChemin, required this.cleHex, this.nom = 'poste', this.decalageMs = 0, this.intervalleMs = 120, this.cleStockage = '', this.droits, this.collectionsCopie = const {}, this.delaiReponseMs = delaiReponsePairDefautMs});
+
+  /// Lot R80 : le délai de réponse du relais, en millisecondes. Défaut 3000 (la valeur d'avant de ce moteur : il n'est PAS encore branché sur le réglage de clinique).
+  final int delaiReponseMs;
   final int port, decalageMs, intervalleMs;
   final String relais, dbChemin, cleHex, nom, cleStockage;
 
@@ -52,19 +57,20 @@ class FileulPair {
   final Enveloppes env;
   final HorlogePair horloge;
   late final DroitsOperation droits;
-  final HttpClient _client = HttpClient()..connectionTimeout = const Duration(seconds: 3);
+  Duration get _delai => Duration(milliseconds: cfg.delaiReponseMs);
+  late final HttpClient _client = HttpClient()..connectionTimeout = _delai;
   HttpServer? _serveur;
   bool horsLigne = false, _enCours = false;
   int cycles = 0;
 
   Future<(int, Map<String, Object?>)> _relais(String methode, String chemin, [Object? corps]) async {
-    final req = await _client.openUrl(methode, Uri.parse('${cfg.relais}$chemin')).timeout(const Duration(seconds: 3));
+    final req = await _client.openUrl(methode, Uri.parse('${cfg.relais}$chemin')).timeout(_delai);
     req.headers.contentType = ContentType.json;
     final jeton = base.meta('jeton');
     if (jeton != null) req.headers.set('Authorization', 'Bearer $jeton');
     if (corps != null) req.add(utf8.encode(enJson(corps)));
-    final rep = await req.close().timeout(const Duration(seconds: 3));
-    final texte = await utf8.decoder.bind(rep).join().timeout(const Duration(seconds: 3));
+    final rep = await req.close().timeout(_delai);
+    final texte = await utf8.decoder.bind(rep).join().timeout(_delai);
     Map<String, Object?> j = {};
     try {
       final d = jsonDecode(texte);

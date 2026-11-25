@@ -60,7 +60,8 @@ class Pont {
   late List<int> _cleOctets;
   late Enveloppes env;
   final List<Map<String, Object?>> alertes = [];
-  final HttpClient _http = HttpClient()..connectionTimeout = const Duration(milliseconds: 1500);
+  Duration get _delai => Duration(milliseconds: mere.cfg.delaiReponseMs);
+  late final HttpClient _http = HttpClient()..connectionTimeout = _delai;
   final List<Timer> _minuteries = [];
 
   String get cleBase64 => base64.encode(_cleOctets);
@@ -82,12 +83,12 @@ class Pont {
   }
 
   Future<Map<String, Object?>> rel(String methode, String chemin, [Map<String, Object?>? corps]) async {
-    final req = await _http.openUrl(methode, Uri.parse('${mere.cfg.relais}$chemin')).timeout(const Duration(milliseconds: 1500));
+    final req = await _http.openUrl(methode, Uri.parse('${mere.cfg.relais}$chemin')).timeout(_delai);
     req.headers.contentType = ContentType.json;
     req.headers.set('x-mere', mere.cfg.secretRelais);
     if (corps != null) req.add(utf8.encode(enJson(corps)));
-    final rep = await req.close().timeout(const Duration(milliseconds: 1500));
-    final texte = await utf8.decoder.bind(rep).join().timeout(const Duration(milliseconds: 1500));
+    final rep = await req.close().timeout(_delai);
+    final texte = await utf8.decoder.bind(rep).join().timeout(_delai);
     final j = texte.isEmpty ? <String, Object?>{} : (jsonDecode(texte) as Map).cast<String, Object?>();
     if (rep.statusCode >= 400) throw Err(rep.statusCode, '${j['code'] ?? 'http_${rep.statusCode}'}', '${j['motif'] ?? ''}');
     _dernierOk = maintenantMs();
