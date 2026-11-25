@@ -454,6 +454,56 @@ void main() {
     });
   });
 
+  // ============================================================================================================================ R10 : MARGES, NOTE RETIRÉE
+  group('écrans d\'accès : marges et notes (R10)', () {
+    cas('large (1400 px) : la carte est CENTRÉE dans la moitié droite avec 64 px de marge intérieure (et garde ses 448 px)', (t) async {
+      await monter(t, poste(), session: SessionPoste(exigeConnexion: true, horloge: () => auj), taille: const Size(1400, 1000));
+      final scene = find.byKey(const Key('acces:scene'));
+      final carte = find.byKey(const Key('acces:carte'));
+      expect(t.getSize(scene).width, 1152);
+      expect(t.getSize(carte).width, 448);
+      final moitie = t.getTopLeft(scene).dx + 576;
+      expect(t.getTopLeft(carte).dx - moitie, 64, reason: 'marge intérieure à gauche de la carte');
+      expect(t.getTopRight(scene).dx - t.getTopRight(carte).dx, 64, reason: 'marge intérieure à droite de la carte');
+      final milieu = t.getTopLeft(scene).dy + t.getSize(scene).height / 2;
+      expect((t.getTopLeft(carte).dy + t.getSize(carte).height / 2 - milieu).abs(), lessThan(1), reason: 'centrée verticalement');
+      await fin(t);
+    });
+
+    cas('1100 px : 32 px de marge extérieure, 64 px de marge intérieure autour de la carte', (t) async {
+      await monter(t, poste(), session: SessionPoste(exigeConnexion: true, horloge: () => auj), taille: const Size(1100, 1000));
+      final scene = find.byKey(const Key('acces:scene'));
+      expect(t.getTopLeft(scene).dx, 32);
+      expect(1100 - t.getTopRight(scene).dx, 32);
+      // Moitié droite de 518 px : la carte y prend 518 - 2 x 64 = 390 px (c'est ici que la marge intérieure de 64 px SE VOIT, à 1152 px elle est absorbée par le centrage).
+      final carte = find.byKey(const Key('acces:carte'));
+      expect(t.getSize(carte).width, 390);
+      expect(t.getTopLeft(carte).dx - (t.getTopLeft(scene).dx + t.getSize(scene).width / 2), 64);
+      expect(t.getTopRight(scene).dx - t.getTopRight(carte).dx, 64);
+      await fin(t);
+    });
+
+    cas('sous 1024 px : marges d\'avant (16 px extérieur, 24 px intérieur), la carte reste lisible', (t) async {
+      await monter(t, poste(), session: SessionPoste(exigeConnexion: true, horloge: () => auj), taille: const Size(900, 1000));
+      final scene = find.byKey(const Key('acces:scene'));
+      expect(t.getTopLeft(scene).dx, 16);
+      expect(t.getSize(find.byKey(const Key('acces:carte'))).width, greaterThan(400));
+      await fin(t);
+    });
+
+    cas('mot de passe oublié : la note « Aucun message n\'est envoyé » est retirée, le geste et sa journalisation demeurent', (t) async {
+      final m = poste();
+      await monter(t, m, ecran: 'auth-forgot');
+      expect(find.byKey(const Key('acces:simulation')), findsNothing);
+      expect(find.textContaining('Aucun message n’est envoyé'), findsNothing);
+      await saisir(t, 'acces:identifiant', 'a.kassa');
+      await bouton(t, 'Envoyer les instructions');
+      expect(audit(m, 'Demande de réinitialisation du mot de passe').single['reference'], 'a.kassa');
+      await t.pump(const Duration(milliseconds: 1300));
+      await fin(t);
+    });
+  });
+
   // ============================================================================================================================ OUBLI / RÉINITIALISATION / 2FA
   group('mot de passe oublié, réinitialisation, double facteur', () {
     cas('mot de passe oublié : le geste est journalisé, le message est celui du poste (écart assumé E2279 : la maquette dit ne rien enregistrer), puis la réinitialisation s’ouvre', (t) async {

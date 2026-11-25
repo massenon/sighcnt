@@ -85,8 +85,10 @@ class SceneAcces extends StatelessWidget {
             style: const TextStyle(color: JetonsShell.navy300, fontSize: 12, height: 16 / 12)),
       ]));
 
+  /// Lot R10 (Direction, 23/11/2026) : la carte de saisie est CENTRÉE (haut/bas et gauche/droite) dans la moitié droite, avec une marge intérieure de 64 px
+  /// au-delà de 1024 px (24 px en dessous). À 1152 px de scène, 576 - 2 x 64 = 448 : la carte garde sa largeur pleine.
   Widget _carte(bool large, IdentiteImprimee id) => Padding(
-      padding: EdgeInsets.all(large ? 40 : 24),
+      padding: EdgeInsets.all(large ? 64 : 24),
       child: Center(
           child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 448),
@@ -147,6 +149,7 @@ class SceneAcces extends StatelessWidget {
         body: LayoutBuilder(builder: (context, c) {
           final large = c.maxWidth >= 1024;
           final scene = ClipRRect(
+              key: const Key('acces:scene'),
               borderRadius: BorderRadius.circular(24),
               child: Container(
                   decoration: const BoxDecoration(
@@ -167,7 +170,10 @@ class SceneAcces extends StatelessWidget {
                               child: Stack(children: [
                                 // Le panneau remplit la hauteur que la carte de saisie donne à la scène (la carte seule détermine la taille).
                                 Positioned(left: 0, top: 0, bottom: 0, width: k.maxWidth / 2, child: _panneau(_identite(context))),
-                                Padding(padding: EdgeInsets.only(left: k.maxWidth / 2), child: _carte(true, _identite(context))),
+                                // La carte occupe au moins la hauteur de la scène : elle y est centrée (haut/bas), pas collée en haut (lot R10).
+                                Padding(
+                                    padding: EdgeInsets.only(left: k.maxWidth / 2),
+                                    child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 640), child: _carte(true, _identite(context)))),
                               ])))
                     else
                       _carte(false, _identite(context)),
@@ -177,7 +183,8 @@ class SceneAcces extends StatelessWidget {
                   constraints: BoxConstraints(minHeight: c.maxHeight),
                   child: Center(
                       child: Padding(
-                          padding: EdgeInsets.all(large ? 16 : 16),
+                          // Marge extérieure de la scène : 32 px au-delà de 1024 px (les 16 px d'avant sont jugés trop faibles), 16 px en dessous (lot R10).
+                          padding: EdgeInsets.all(large ? 32 : 16),
                           child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1152), child: scene)))));
         }));
   }

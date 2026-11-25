@@ -163,8 +163,11 @@ class NoteSigh extends StatelessWidget {
   final TonSigh ton;
   final IconData icone;
 
+  /// Lot R10 (Direction, 23/11/2026) : une note SANS texte ne s'affiche pas (un cadre vide ne dit rien), comme à la maquette.
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => texte.trim().isEmpty ? const SizedBox.shrink() : _cadre();
+
+  Widget _cadre() => Container(
         key: const Key('kit:note'),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(

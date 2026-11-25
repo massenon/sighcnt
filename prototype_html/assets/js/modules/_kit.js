@@ -94,6 +94,9 @@
   /** Bandeau d'information rattaché à une règle de gestion ou à un document. */
   function note(texte, opts) {
     opts = opts || {};
+    /* Lot R10 (Direction, 23/11/2026) : une note SANS texte ne s'affiche pas (un cadre bleu vide ne dit rien). Le nœud existe, masqué (l'attribut hidden
+       n'ajoute aucun espacement), parce que les appelants l'ajoutent tel quel. */
+    if (texte == null || String(texte).trim() === '') { var vide = el('div'); vide.hidden = true; return vide; }
     var tone = opts.tone || 'info';
     var d = el('div.flex.items-start.gap-2.rounded-lg.border.px-3.py-2', {
       class: 'border-' + tone + '-200 bg-' + tone + '-50',

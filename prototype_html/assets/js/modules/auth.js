@@ -89,7 +89,9 @@
     }));
 
     /* --- Carte de saisie, détachée sur le fond ---------------------------- */
-    var main = el('main.relative.flex.items-center.justify-center.p-4.sm\\:p-6.lg\\:p-10');
+    /* Lot R10 (Direction, 23/11/2026) : la carte de saisie reste CENTRÉE (haut/bas et gauche/droite) avec une marge intérieure de 64 px (lg:p-16) dans la moitié
+       droite de la scène ; la marge extérieure de la scène est de 32 px (lg:p-8, 16 px jugés trop faibles). */
+    var main = el('main.relative.flex.items-center.justify-center.p-4.sm\\:p-6.lg\\:p-16');
     var colonne = el('div.w-full.max-w-md');
     var card = el('div.rounded-2xl.bg-white.p-6.shadow-pop.sm\\:p-8');
 
@@ -124,7 +126,7 @@
     grille.appendChild(main);
     scene.appendChild(grille);
 
-    var wrap = el('div.flex.min-h-screen.items-center.justify-center.bg-slate-100.p-4.sm\\:p-6.lg\\:p-4');
+    var wrap = el('div.flex.min-h-screen.items-center.justify-center.bg-slate-100.p-4.sm\\:p-6.lg\\:p-8');
     wrap.appendChild(scene);
     return wrap;
   }
