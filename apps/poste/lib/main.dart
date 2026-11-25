@@ -39,6 +39,7 @@ import 'core/identifiants.dart';
 import 'core/service_installation.dart';
 import 'core/parametres_poste.dart';
 import 'core/theme.dart';
+import 'donnees/parametres_clinique_poste.dart' show delaiReponseRelaisPoste;
 import 'mere/activation.dart';
 import 'mere/client_mere.dart';
 import 'modules/auth/acc_session.dart';
@@ -171,6 +172,23 @@ Future<void> main() async {
     formatMaj = demarrage.format;
     LiaisonMaj.service = maj;
   }
+  // Lot R80 : le magasin est ouvert AVANT la mère et le moteur, pour que le délai de réponse du relais (paramètre de clinique `relais.delaiReponseMs`) se relise
+  // à leur création (au démarrage du poste, jamais à chaud).
+  final magasin = await Magasin.depuisAssets(Magasin.collectionsDuJeu);
+  // Le magasin se range sur disque : comptes, mots de passe (hachés), saisies et journal survivent à la fermeture du poste. Sans cela, tout repartait du
+  // jeu d'origine à chaque lancement. Les fichiers sont en clair (le chiffrement SQLCipher est l'étape suivante du plan).
+  // Les fichiers sont CHIFFRÉS (AES-256-GCM, clé liée à la session Windows par DPAPI) ; `SIGH_CHIFFREMENT=non` les garde en clair (développement).
+  if (chiffrementActif != 'non') {
+    CleLocale.courante = CleLocale('$dossierDonnees/cle-poste.bin');
+    // La même clé locale protège la clé de la clinique dans `pair.json` (jamais en clair sur le disque).
+    ConfigPairPoste.cleLocale = await CleLocale.courante!.obtenir();
+  }
+  final persistance = PersistanceFichiers('$dossierDonnees/magasin', cle: cle);
+  if (repartirAZero == 'oui') await persistance.mettreDeCote();
+  // Un jeu d'origine qui change (nouvelle version) n'écrase rien : ses fiches de référentiel manquantes sont ajoutées au magasin enregistré.
+  await magasin.brancherPersistance(persistance, fusionnables: {...cfbEssentielles, valCollectionValidations, ...tarCollectionsReferentiel}.difference({'utilisateurs', 'identifiants'}));
+  CfbPersistance.disponible = () => true;
+  final delaiReponseMs = delaiReponseRelaisPoste(magasin, DateTime.now());
   final stockage = StockageFichier('$dossierDonnees/poste.json', cle: cle);
   // Les adresses des interfaces réseau de CETTE machine : l'adresse du relais ne peut pas être l'une d'elles sur le port de la mère (lot PETITES-CORR, étape 4).
   final adressesDeCePoste = <String>{};
@@ -194,7 +212,8 @@ Future<void> main() async {
         // Lot D5 : les fichiers numérisés de la mère vivent dans le MÊME dossier que ceux de ce poste (adressés par empreinte, même clé) : un scan déposé ici est aussitôt chez la mère.
         dossierFichiers: '$dossierDonnees/fichiers',
         dossierSauvegardes: '$dossierDonnees/sauvegardes',
-        formatDonnees: formatMaj)),
+        formatDonnees: formatMaj,
+        delaiReponseMs: delaiReponseMs)),
     relaisPour: (relais, secret) => RelaisMereHttp(
         base: Uri.parse(relais), secretMere: secret, client: http.Client()),
   );
@@ -217,22 +236,9 @@ Future<void> main() async {
       dbChemin: '$dossierDonnees/poste.db',
       cleStockage: cleSqlite,
       formatDonnees: formatMaj,
+      delaiReponseMs: delaiReponseMs,
       mere: params.rejoint && params.adresseMere.isNotEmpty ? params.adresseMere : adresseMere)
     ..demarrer();
-  final magasin = await Magasin.depuisAssets(Magasin.collectionsDuJeu);
-  // Le magasin se range sur disque : comptes, mots de passe (hachés), saisies et journal survivent à la fermeture du poste. Sans cela, tout repartait du
-  // jeu d'origine à chaque lancement. Les fichiers sont en clair (le chiffrement SQLCipher est l'étape suivante du plan).
-  // Les fichiers sont CHIFFRÉS (AES-256-GCM, clé liée à la session Windows par DPAPI) ; `SIGH_CHIFFREMENT=non` les garde en clair (développement).
-  if (chiffrementActif != 'non') {
-    CleLocale.courante = CleLocale('$dossierDonnees/cle-poste.bin');
-    // La même clé locale protège la clé de la clinique dans `pair.json` (jamais en clair sur le disque).
-    ConfigPairPoste.cleLocale = await CleLocale.courante!.obtenir();
-  }
-  final persistance = PersistanceFichiers('$dossierDonnees/magasin', cle: cle);
-  if (repartirAZero == 'oui') await persistance.mettreDeCote();
-  // Un jeu d'origine qui change (nouvelle version) n'écrase rien : ses fiches de référentiel manquantes sont ajoutées au magasin enregistré.
-  await magasin.brancherPersistance(persistance, fusionnables: {...cfbEssentielles, valCollectionValidations, ...tarCollectionsReferentiel}.difference({'utilisateurs', 'identifiants'}));
-  CfbPersistance.disponible = () => true;
   // LA MISE À JOUR : les réglages se LISENT en base à chaque garde (paramètres de clinique `maj.*`, datés), les gestes du système se branchent ici, et le journal de la mise à jour est VERSÉ au journal d'audit
   // (RG-12) au démarrage : le magasin en mémoire n'est jamais réécrit par-dessus une base qu'une opération vient de remplacer, d'où ce versement différé (un repère évite tout doublon).
   LiaisonMaj.figerMagasin = magasin.ecrireMaintenant;

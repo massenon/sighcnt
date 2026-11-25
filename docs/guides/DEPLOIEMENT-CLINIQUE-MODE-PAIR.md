@@ -52,6 +52,7 @@ Matériel : la mère, le PC de la Direction (Wi-Fi) et un PC en câble.
 | 5 | Éteindre la mère, saisir, rallumer la mère | la mère reprend ce qui est provisoire | ☐ |
 | 6 | Saisie contradictoire sur deux postes (même stock) | refus nommé ou collision signalée, jamais de stock négatif (RG-03) | ☐ |
 | 7 | Redémarrer un PC | il reprend sans nouvel appairage | ☐ |
+| 8 | Mesurer le délai réel de réponse du relais cPanel de la clinique : depuis le poste mère, vingt appels successifs à une requête simple du relais, chronométrés un à un, à deux moments de la journée (calme, pleine activité) ; noter le plus lent | le plus lent reste nettement sous le réglage `relais.delaiReponseMs` (proposition : sous la moitié) ; sinon l'augmenter à l'écran « Règles métier versionnées » (motif obligatoire, effet au PROCHAIN DÉMARRAGE du poste). Le défaut de 1,5 s est une proposition à valider : il n'a jamais été mesuré sur ce relais | ☐ |
 
 Noter pour chaque ligne : date, poste, résultat réel, capture si échec.
 

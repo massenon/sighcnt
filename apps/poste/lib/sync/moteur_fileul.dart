@@ -17,11 +17,14 @@ class MoteurFileul {
 
   /// `dbChemin` = fichier SQLite du poste (`:memory:` en test). `mere` = adresse de la mère, ex. `http://192.168.1.10:9000`.
   static MoteurFileul creer(
-      {required String dbChemin, required String mere, String nom = 'poste', String cleStockage = '', int? formatDonnees}) {
+      {required String dbChemin, required String mere, String nom = 'poste', String cleStockage = '', int? formatDonnees, int delaiReponseMs = delaiReponseDefautMs}) {
     final f = Fileul(ConfigFileul(
-        port: 0, mere: mere, dbChemin: dbChemin, nom: nom, cleStockage: cleStockage, formatDonnees: formatDonnees ?? formatDonneesCourant));
+        port: 0, mere: mere, dbChemin: dbChemin, nom: nom, cleStockage: cleStockage, formatDonnees: formatDonnees ?? formatDonneesCourant, delaiReponseMs: delaiReponseMs));
     return MoteurFileul._(f);
   }
+
+  /// Lot R80 : le délai de réponse de la mère avec lequel ce moteur a été créé (relu du réglage de clinique au démarrage du poste).
+  int get delaiReponseMs => _fileul.cfg.delaiReponseMs;
 
   /// Lance la boucle de synchronisation (sans serveur de commande : l'application n'expose aucun port).
   void demarrer() => unawaited(_fileul.boucle());

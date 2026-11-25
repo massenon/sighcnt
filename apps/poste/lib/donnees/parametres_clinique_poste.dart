@@ -17,6 +17,17 @@ TranchesCreances tranchesCreancesPoste(Magasin m, DateTime jour) => pcTranches(m
 /// Le statut d'un lot au jour [jour], selon le préavis LU à ce jour.
 String statutLotPoste(Magasin m, Fiche lot, DateTime jour) => pcStatutLot(lot, parametreDateIso(jour), preavisPeremptionPoste(m, jour));
 
+/// Lot R80 : le délai de réponse du relais (ms) en vigueur au jour [jour], relu au DÉMARRAGE du moteur (un changement s'applique au prochain démarrage du poste). Une valeur illisible ou
+/// hors bornes laisse le défaut semé : un réglage abîmé n'empêche jamais le poste de démarrer.
+int delaiReponseRelaisPoste(Magasin m, DateTime jour) {
+  final fiches = m.collection(parCollectionParametres).toutes, date = parametreDateIso(jour);
+  try {
+    return delaiReponseRelaisDe(fiches, date);
+  } catch (_) {
+    return pcDefinitions.firstWhere((d) => d.cle == pcCleRelaisDelaiReponse).defaut as int;
+  }
+}
+
 /// Les lots avec leur statut RECALCULÉ au jour [jour] selon le préavis lu (copies : la fiche n'est pas réécrite). Pour les tableaux de bord, qui lisaient le
 /// statut écrit à la saisie (la maquette le recalcule à la date depuis le lot PARAM-CLINIQUE).
 List<Fiche> lotsAuJour(Magasin m, Iterable<Fiche> lots, DateTime jour) {
