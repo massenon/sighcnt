@@ -155,7 +155,7 @@ void main() {
     await monter(t, c);
     expect(find.byKey(const Key('domaine-Système')), findsNothing,
         reason: 'le caissier n\'a pas « Ce poste »');
-    expect(find.byKey(const Key('domaine-Financier')), findsOneWidget);
+    expect(find.byKey(const Key('domaine-Finances')), findsOneWidget);
   });
 
   // Lot R45 (reprise sighcbg) : « Ce poste » en DEUX blocs, l'activation et la santé de la synchronisation.
