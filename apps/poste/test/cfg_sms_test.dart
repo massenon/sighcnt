@@ -72,7 +72,9 @@ void main() {
     // Lot R49 : les heures du rappel sont VIDES par défaut : l'écran dit « non évalué », jamais un faux 18 h ni 7 h.
     expect(find.textContaining('heure du matin non évaluée : réglage vide'), findsOneWidget, reason: 'défaut semé VIDE, lu en base');
     expect(find.textContaining('heure d’envoi non évaluée : réglage vide'), findsOneWidget);
-    expect(find.textContaining('Aucune (réglage vide : non évalué)'), findsOneWidget, reason: 'heures calmes vides');
+    expect(find.textContaining('Aucune (réglage vide : non évalué)'), findsNWidgets(2), reason: 'heures calmes vides : début et fin');
+    expect(find.text('Début des heures calmes (heure)'), findsOneWidget, reason: 'libellés de la maquette (parité N1)');
+    expect(find.text('Fin des heures calmes (heure)'), findsOneWidget);
     expect(find.textContaining('18 h'), findsNothing);
     expect(find.textContaining('à 7 h'), findsNothing);
     expect(enregistrer, findsOneWidget);
