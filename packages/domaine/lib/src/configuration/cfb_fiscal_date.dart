@@ -535,7 +535,7 @@ String cfbTexteEtat(CfbEtatConfiguration e, String objet, String Function(String
 // Obligations fiscales et paramètres ORTB : versions datées
 // =============================================================================================================================================
 
-const String cfbSourceObligations = 'Précisions du comptable (réunion du 19/08/2026) ; calendrier confirmé par la Direction le 25/08/2026';
+const String cfbSourceObligations = 'Précisions du comptable (réunion du 19/08/2026) ; calendrier arrêté';
 
 /// La fiche d'une obligation de la SEMENCE (`D.semenceObligations()`) : `type: 'obligation'`, `dateEffet` nul (depuis l'ouverture), non validée.
 CfaFiche cfbFicheDepuisObligation(CfbObligation o, {String? id}) => {
@@ -602,7 +602,7 @@ const cfbObligationCnssVersement = CfbObligation(
     100,
     null,
     'Versement des cotisations, distinct de la déclaration CNSS. À confirmer par la CNSS, non arrêtée.',
-    'Page CNSS « Déclaration et paiement » : versement dans les quinze jours, employeur de plus de vingt salariés : mensuel. À confirmer par la CNSS, non arrêtée (décision de la Direction du 09/11/2026).',
+    'Page CNSS « Déclaration et paiement » : versement dans les quinze jours, employeur de plus de vingt salariés : mensuel. À confirmer par la CNSS, non arrêtée.',
     true);
 
 /// La fiche de la semence de cette obligation (`FIS20`) : à poser quand la base ne la porte pas (ni en vigueur, ni à l'historique).

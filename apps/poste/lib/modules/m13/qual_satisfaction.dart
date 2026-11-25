@@ -27,7 +27,7 @@ class EcranSatisfaction extends StatefulWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'Tout est calculé depuis les réponses recueillies — le recueil se fait à l’écran des enquêtes. Le questionnaire, proposé faute de document de cadrage, a été validé par la Direction le 01/09/2026 ; il reste modifiable à l’écran des enquêtes.';
+      'Tout est calculé depuis les réponses recueillies — le recueil se fait à l’écran des enquêtes. Le questionnaire, proposé faute de document de cadrage, a été validé ; il reste modifiable à l’écran des enquêtes.';
 
   @override
   State<EcranSatisfaction> createState() => _EtatSatisfaction();
@@ -82,7 +82,7 @@ class _EtatSatisfaction extends State<EcranSatisfaction> {
                   icone: LucideIcons.circleHelp)
             else
               NoteSigh(
-                  'Questionnaire validé par la Direction${enq['valideLe'] != null ? ' le ${dateJj(enq['valideLe'])}' : ''}. Les réponses du jeu de démonstration restent marquées comme telles par leur champ « saisi par ».',
+                  'Questionnaire validé. Les réponses du jeu de démonstration restent marquées comme telles par leur champ « saisi par ».',
                   icone: LucideIcons.circleCheck),
             const SizedBox(height: 16),
             CarteSigh(

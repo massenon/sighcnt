@@ -1805,13 +1805,13 @@
 
     ['IS-1', 'Impôt sur les sociétés — 1er acompte', 'annuelle', 10, 2, 25, null,
       'Premier des quatre acomptes trimestriels, assis sur l’impôt de l’exercice précédent divisé par quatre. '
-      + 'Calendrier confirmé par la Direction le 25/08/2026.'],
+      + 'Calendrier arrêté.'],
     ['IS-2', 'Impôt sur les sociétés — 2e acompte', 'annuelle', 10, 5, 25, null, 'Deuxième acompte trimestriel.'],
     ['IS-3', 'Impôt sur les sociétés — 3e acompte', 'annuelle', 10, 8, 25, null, 'Troisième acompte trimestriel.'],
     ['IS-4', 'Impôt sur les sociétés — 4e acompte', 'annuelle', 10, 11, 25, null, 'Quatrième acompte trimestriel.'],
     ['IS-SOLDE', 'Liquidation du solde de l’impôt sur les sociétés', 'annuelle', 30, 3, null, null,
       'PRÉALABLEMENT au dépôt des états financiers. Ajuste à la hausse ou à la '
-      + 'baisse les acomptes versés l’exercice précédent — confirmé par la Direction le 25/08/2026.'],
+      + 'baisse les acomptes versés l’exercice précédent, calendrier arrêté.'],
     ['ETATS-FIN', 'Dépôt des états financiers', 'annuelle', 30, 3, null, null,
       'Pour l’exercice clos, après la liquidation du solde.'],
 
@@ -1822,11 +1822,11 @@
     ['PATENTE-2', 'Patente — solde', 'annuelle', 30, 3, 50, null, 'Seconde moitié.'],
 
     ['CCIB-DECL', 'CCIB — déclaration prévisionnelle', 'annuelle', 28, 1, null, null,
-      'La déclaration prévisionnelle précède le premier acompte. Calendrier confirmé par la Direction le 25/08/2026.'],
+      'La déclaration prévisionnelle précède le premier acompte. Calendrier arrêté.'],
     ['CCIB-1', 'CCIB — 1re tranche', 'annuelle', 10, 2, 50, 'Déclaration prévisionnelle de la CCIB',
       'Contribution annuelle réglée en deux tranches égales ; son montant est un paramètre du calendrier. '
-      + 'Premier acompte (50 %), confirmé par la Direction le 25/08/2026.'],
-    ['CCIB-2', 'CCIB — 2e tranche', 'annuelle', 10, 5, 50, null, 'Seconde tranche (50 %), confirmée par la Direction le 25/08/2026.'],
+      + 'Premier acompte (50 %), calendrier arrêté.'],
+    ['CCIB-2', 'CCIB — 2e tranche', 'annuelle', 10, 5, 50, null, 'Seconde tranche (50 %), calendrier arrêté.'],
 
     ['TVM', 'Taxe sur véhicules à moteur', 'annuelle', 30, 3, 100, null,
       'Une fois par an, au plus tard à l’échéance.'],
@@ -1843,7 +1843,7 @@
        Dernier élément de la liste : les identifiants des obligations déjà posées ne se décalent pas. */
     ['CNSS-VERSEMENT', 'Cotisations sociales CNSS, versement', 'mensuelle', 15, null, 100, null,
       'Versement des cotisations, distinct de la déclaration CNSS. À confirmer par la CNSS, non arrêtée.',
-      'Page CNSS « Déclaration et paiement » : versement dans les quinze jours, employeur de plus de vingt salariés : mensuel. À confirmer par la CNSS, non arrêtée (décision de la Direction du 09/11/2026).'],
+      'Page CNSS « Déclaration et paiement » : versement dans les quinze jours, employeur de plus de vingt salariés : mensuel. À confirmer par la CNSS, non arrêtée.'],
   ].map(function (e, i) {
     return {
       id: 'FIS' + C.pad(i + 1, 2), code: e[0], libelle: e[1],
@@ -1880,7 +1880,7 @@
    * amorçage, page ouverte sans serveur). Elles ne CRÉENT jamais la collection :
    * un `collection()` posé pendant le semis ferait semer en boucle.
    * ======================================================================== */
-  var SOURCE_OBLIGATIONS = 'Précisions du comptable (réunion du 19/08/2026) ; calendrier confirmé par la Direction le 25/08/2026';
+  var SOURCE_OBLIGATIONS = 'Précisions du comptable (réunion du 19/08/2026) ; calendrier arrêté';
 
   function semenceObligations() {
     var out = CALENDRIER_FISCAL.map(function (o) {

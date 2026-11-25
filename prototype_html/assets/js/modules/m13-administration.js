@@ -1680,7 +1680,7 @@
       /* Propos\u00e9 faute de questionnaire dans les documents de cadrage, puis
          VALID\u00c9 par la Direction le 01/09/2026 (vague 49). */
       aValider: false, valideLe: '2026-09-01', validePar: 'validation \u00e9crite du 01/09/2026', valideRole: 'Direction',
-      source: 'Propos\u00e9 (aucun questionnaire aux documents de cadrage) ; valid\u00e9 par la Direction le 01/09/2026.',
+      source: 'Propos\u00e9 (aucun questionnaire aux documents de cadrage) ; valid\u00e9.',
       questions: [
         { code: 'Q_ACCUEIL', libelle: 'Qualit\u00e9 de l\u2019accueil', type: 'note' },
         { code: 'Q_ATTENTE', libelle: 'Temps d\u2019attente ressenti', type: 'note' },
@@ -2297,7 +2297,7 @@
     description: 'La lecture de l\u2019enqu\u00eate de satisfaction : notes moyennes par question, recommandation, derniers commentaires.',
     regle: 'Tout est <strong>calcul\u00e9</strong> depuis les r\u00e9ponses recueillies \u2014 le recueil se fait \u00e0 '
       + 'l\u2019\u00e9cran des enqu\u00eates. Le questionnaire, propos\u00e9 faute de document de cadrage, a \u00e9t\u00e9 '
-      + '<strong>valid\u00e9 par la Direction le 01/09/2026</strong> ; il reste modifiable \u00e0 l\u2019\u00e9cran des enqu\u00eates.',
+      + '<strong>valid\u00e9</strong> ; il reste modifiable \u00e0 l\u2019\u00e9cran des enqu\u00eates.',
     render: function (root) {
       amorcerEnquetes();
       var host = el('div.space-y-4');
@@ -2340,8 +2340,7 @@
       host.appendChild(enq.aValider
         ? K.note('Le questionnaire est une <strong>proposition \u00e0 valider</strong> par la Direction \u2014 '
           + 'aucun document de cadrage n\u2019en fixe le contenu.', { tone: 'warning', icon: 'help-circle' })
-        : K.note('Questionnaire <strong>valid\u00e9 par la Direction'
-          + (enq.valideLe ? ' le ' + C.dateFR(enq.valideLe) : '') + '</strong>. Les r\u00e9ponses du jeu de '
+        : K.note('Questionnaire <strong>valid\u00e9</strong>. Les r\u00e9ponses du jeu de '
           + 'd\u00e9monstration restent marqu\u00e9es comme telles par leur champ \u00ab saisi par \u00bb.',
         { tone: 'info', icon: 'check-circle-2' }));
 

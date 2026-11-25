@@ -50,7 +50,7 @@ class PanneauParametres extends StatelessWidget {
                     // Famille AIB (lot L2) : l'état de la charge et du branchement, et ce que le branchement écrirait sur les achats.
                     if (e.key == 'bareme_aib') SectionAibAchats(c: c, estMere: estMere),
                   ], espace: 12)),
-            cfaSource('Défauts : décisions de la Direction du 09/11/2026 (DECISIONS-A-VALIDER, section D). Rien n’est codé dans l’écran : valeurs et versions sont en base.'),
+            cfaSource('Valeurs par défaut semées en base. Rien n’est codé dans l’écran : valeurs et versions sont en base.'),
           ]);
         });
   }

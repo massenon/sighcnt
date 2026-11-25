@@ -9108,7 +9108,7 @@ async function viderMessages(page) {
     await ouvrir('adm-satisfaction.html');
     const satis = await page.evaluate(() => {
       const t = document.body.textContent;
-      return /Note moyenne globale/.test(t) && /validé par la Direction/i.test(t)
+      return /Note moyenne globale/.test(t) && /Questionnaire validé\./.test(t) && !/par la Direction le/i.test(t)
         && /Recommanderaient la clinique/.test(t);
     });
     verifier('La satisfaction est CALCULÉE et le questionnaire porte sa validation (vague 49)', satis);
@@ -9253,7 +9253,7 @@ async function viderMessages(page) {
     await ouvrir('adm-satisfaction.html');
     const satisfaction = await page.evaluate(() => {
       const t = document.body.textContent;
-      return /validé par la Direction/i.test(t) && !/proposition à valider/i.test(t);
+      return /Questionnaire validé\./.test(t) && !/par la Direction le/i.test(t) && !/proposition à valider/i.test(t);
     });
     verifier('Le questionnaire de satisfaction est annoncé VALIDÉ — plus une proposition', satisfaction);
 
