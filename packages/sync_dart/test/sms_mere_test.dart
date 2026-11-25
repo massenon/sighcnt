@@ -91,6 +91,9 @@ Future<void> regler(Mere m, Map<String, Object?> valeurs) async {
   }
 }
 
+/// Lot R49 : les heures du rappel et des heures calmes sont VIDES par défaut ; ces tests de l'ANCIEN comportement les RENSEIGNENT explicitement (18 h la veille, 7 h le matin, heures calmes de 21 h à 7 h).
+const Map<String, Object?> reglageAncien = {smsCleActif: true, smsCleRappelHeure: '18', smsCleRappelHeureMatin: '7', smsCleCalmeDebut: '21', smsCleCalmeFin: '7'};
+
 Future<void> fiche(Mere m, String c, String id, Map<String, Object?> data) => m.ecrire(c, id, Fiche(data, {}, false));
 
 void main() {
@@ -131,7 +134,7 @@ void main() {
   });
 
   test('actifs : le relais reçoit des messages composés, avec des identifiants opaques, et RIEN d\'autre', () async {
-    await regler(m, {smsCleActif: true});
+    await regler(m, reglageAncien);
     final r = await sms.passe();
     expect([r['calcules'], r['planifies'], r['existants']], [3, 3, 0]);
     expect(relais.lignes.length, 3);
@@ -153,7 +156,7 @@ void main() {
   });
 
   test('idempotent : un second calcul ne double rien', () async {
-    await regler(m, {smsCleActif: true});
+    await regler(m, reglageAncien);
     await sms.passe();
     final r = await sms.passe();
     expect([r['planifies'], r['existants']], [0, 3]);
@@ -161,7 +164,7 @@ void main() {
   });
 
   test('un rendez-vous annulé, un consentement retiré, un numéro corrigé retirent l\'envoi planifié', () async {
-    await regler(m, {smsCleActif: true});
+    await regler(m, reglageAncien);
     await sms.passe();
     expect(relais.planifies(), 3);
     await fiche(m, 'consultations', 'C1', {'patientId': 'P2', 'date': '2026-11-17T10:30', 'statut': 'annulee'});
@@ -174,7 +177,7 @@ void main() {
   });
 
   test('un rendez-vous déplacé : l\'ancien envoi est retiré, le nouveau est déposé', () async {
-    await regler(m, {smsCleActif: true});
+    await regler(m, reglageAncien);
     await sms.passe();
     await fiche(m, 'consultations', 'C1', {'patientId': 'P2', 'date': '2026-11-18T09:00', 'statut': 'planifiee'});
     final r = await sms.passe();
@@ -185,7 +188,7 @@ void main() {
   });
 
   test('un envoi parti ne se retire pas : le relais le dit, la mère le garde « parti »', () async {
-    await regler(m, {smsCleActif: true});
+    await regler(m, reglageAncien);
     await sms.passe();
     relais.lignes.values.firstWhere((l) => l['type'] == 'rappel_rdv')['etat'] = 'envoye';
     await fiche(m, 'consultations', 'C1', {'patientId': 'P2', 'date': '2026-11-17T10:30', 'statut': 'annulee'});
@@ -204,7 +207,7 @@ void main() {
     Iterable<Map<String, Object?>> rappels() => relais.lignes.values.where((l) => l['type'] == 'rappel_rdv');
 
     test('un rendez-vous vu APRÈS 18 h part le matin du rendez-vous à 7 h, avec le prénom, sans médecin ni motif ; le relais ne reçoit rien de plus', () async {
-      await regler(m, {smsCleActif: true});
+      await regler(m, reglageAncien);
       final tard = construire(a: soir);
       final r = await tard.passe();
       expect(r['calcules'], 3, reason: 'le rappel du matin, les deux vœux du 17');
@@ -220,7 +223,7 @@ void main() {
     });
 
     test('la veille déjà déposée à 17 h n\'est JAMAIS doublée par le matin, même après 18 h : un seul rappel pour le rendez-vous', () async {
-      await regler(m, {smsCleActif: true});
+      await regler(m, reglageAncien);
       await sms.passe();
       expect(rappels().length, 1);
       expect(rappels().single['heureEnvoi'], DateTime(2026, 11, 16, 18).millisecondsSinceEpoch);
@@ -232,7 +235,7 @@ void main() {
     });
 
     test('idempotent : un second calcul du soir ne double pas le rappel du matin', () async {
-      await regler(m, {smsCleActif: true});
+      await regler(m, reglageAncien);
       final tard = construire(a: soir);
       await tard.passe();
       final r = await tard.passe();
@@ -242,7 +245,7 @@ void main() {
     });
 
     test('l\'heure du matin est LUE EN BASE : réglée à 8 h, le rappel part à 8 h ; jamais à l\'heure du rendez-vous ni après', () async {
-      await regler(m, {smsCleActif: true, smsCleRappelHeureMatin: 8});
+      await regler(m, {...reglageAncien, smsCleRappelHeureMatin: '8'});
       final tard = construire(a: soir);
       await tard.passe();
       expect(rappels().single['heureEnvoi'], DateTime(2026, 11, 17, 8).millisecondsSinceEpoch);
@@ -255,8 +258,75 @@ void main() {
     });
   });
 
+  group('lot R49 : à toute heure (Direction, BL point 4), heures vides par défaut', () {
+    Iterable<Map<String, Object?>> rappels() => relais.lignes.values.where((l) => l['type'] == 'rappel_rdv');
+
+    test('le réglage lu par la mère : les quatre heures sont VIDES par défaut (jamais 18, 7, 21, 7) et se lisent quand elles sont posées', () async {
+      final r = await sms.reglage();
+      expect([r.rappelHeure, r.rappelHeureMatin, r.calmeDebut, r.calmeFin], [null, null, null, null]);
+      await regler(m, reglageAncien);
+      final p = await sms.reglage();
+      expect([p.rappelHeure, p.rappelHeureMatin, p.calmeDebut, p.calmeFin], [18, 7, 21, 7]);
+    });
+
+    test('une installation d\'AVANT le lot (version 0 semée à 18, 7, 21, 7) ne garde pas ces heures : la version semée est le défaut, donc vide', () async {
+      for (final (cle, v) in [(smsCleRappelHeure, 18), (smsCleRappelHeureMatin, 7), (smsCleCalmeDebut, 21), (smsCleCalmeFin, 7)]) {
+        await m.ecrire(parCollectionParametres, '$cle@defaut@0', Fiche({'cle': cle, 'famille': 'sms', 'type': 'entier', 'valeur': v, 'defaut': v, 'dateEffet': null, 'version': 0, 'auteur': 'semis', 'mobile': false, 'sensible': false}, {}, false));
+      }
+      final r = await sms.reglage();
+      expect([r.rappelHeure, r.rappelHeureMatin, r.calmeDebut, r.calmeFin], [null, null, null, null]);
+    });
+
+    test('heures vides : le rappel d\'un rendez-vous des prochaines 24 h part TOUT DE SUITE (à 17 h, à 22 h 30), le relais reçoit l\'heure du calcul, pas 18 h', () async {
+      await regler(m, {smsCleActif: true});
+      final r = await sms.passe();
+      expect(r['calcules'], 3, reason: 'le rappel et les deux vœux');
+      expect(rappels().single['heureEnvoi'], maintenant.millisecondsSinceEpoch);
+      final nuit = construire(a: DateTime(2026, 11, 16, 22, 30));
+      await fiche(m, 'consultations', 'C2', {'patientId': 'P1', 'date': '2026-11-17T06:30', 'statut': 'planifiee'});
+      await nuit.passe();
+      final c2 = rappels().firstWhere((l) => '${l['texte']}'.contains('06h30'));
+      expect(c2['heureEnvoi'], DateTime(2026, 11, 16, 22, 30).millisecondsSinceEpoch, reason: 'pris à 22 h 30 pour 6 h 30 : rappel immédiat, jamais reporté à 7 h (après le rendez-vous)');
+      nuit.arreter();
+    });
+
+    test('UNE fois : un second calcul plus tard ne double rien et ne réécrit pas l\'heure d\'un message parti', () async {
+      await regler(m, {smsCleActif: true});
+      await sms.passe();
+      rappels().single['etat'] = 'envoye';
+      final plus = construire(a: DateTime(2026, 11, 16, 17, 50));
+      final r = await plus.passe();
+      expect(r['planifies'], 0);
+      expect(rappels().length, 1);
+      final ligne = await m.base.select("SELECT heure, etat FROM sms_depots WHERE type='rappel_rdv'");
+      expect('${ligne.single['etat']}', 'envoye', reason: 'l’état du relais est gardé tel quel');
+      expect('${ligne.single['heure']}', '2026-11-16T17:00', reason: 'l\'heure du premier dépôt est gardée une fois le message parti');
+      plus.arreter();
+    });
+
+    test('JAMAIS pour un rendez-vous passé ni trop lointain : rien de déposé, et le rappel encore planifié d\'un rendez-vous maintenant passé est retiré', () async {
+      await regler(m, {smsCleActif: true});
+      await sms.passe();
+      expect(relais.planifies(), 3);
+      final apres = construire(a: DateTime(2026, 11, 17, 11, 0));
+      final r = await apres.passe();
+      expect(r['retires'], greaterThanOrEqualTo(1));
+      expect(rappels().every((l) => l['etat'] == 'retire'), isTrue, reason: 'le rendez-vous de 10 h 30 est passé à 11 h : plus aucun SMS pour lui');
+      await fiche(m, 'consultations', 'C9', {'patientId': 'P2', 'date': '2026-11-19T10:00', 'statut': 'planifiee'});
+      await apres.passe();
+      expect(rappels().any((l) => l['etat'] == 'planifie'), isFalse, reason: 'à plus de 24 h : pas encore calculé');
+      apres.arreter();
+    });
+
+    test('heures renseignées : l\'ancien comportement à cette heure est conservé (la veille à 18 h)', () async {
+      await regler(m, {smsCleActif: true, smsCleRappelHeure: '18'});
+      await sms.passe();
+      expect(rappels().single['heureEnvoi'], DateTime(2026, 11, 16, 18).millisecondsSinceEpoch);
+    });
+  });
+
   test('relais injoignable : refus nommé enregistré, rien d\'inventé', () async {
-    await regler(m, {smsCleActif: true});
+    await regler(m, reglageAncien);
     final mort = construire(url: 'http://127.0.0.1:1');
     await expectLater(mort.passe(), throwsA(isA<ErreurSms>().having((e) => e.code, 'code', 'RELAIS_INJOIGNABLE')));
     final e = await mort.etat();
@@ -269,7 +339,7 @@ void main() {
   });
 
   test('l\'état ne rend ni numéro en clair ni texte', () async {
-    await regler(m, {smsCleActif: true});
+    await regler(m, reglageAncien);
     await sms.passe();
     final brut = jsonEncode(await sms.etat());
     for (final interdit in ['0197000', '97000001', 'Awa', 'rendez-vous', 'DOSSOU']) {
@@ -288,7 +358,7 @@ void main() {
   });
 
   test('un changement de fiche relance le calcul quelques secondes plus tard, regroupé', () async {
-    await regler(m, {smsCleActif: true});
+    await regler(m, reglageAncien);
     sms.signaler();
     sms.signaler();
     sms.signaler();

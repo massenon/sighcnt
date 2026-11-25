@@ -104,6 +104,12 @@ class SmsMere {
       return x is num ? x.toInt() : d;
     }
 
+    // Lot R49 : une heure VIDE (défaut, texte vide, ou version semée d'avant le lot) = aucune restriction d'heure ; jamais un faux 18 h.
+    int? heure(String c) {
+      final res = Parametres.resoudre(c, versions.where((x) => x.cle == c).toList(), jour, definition: definitionDeParametre(c));
+      return smsHeureResolue(res.ok ? res.valeur : null);
+    }
+
     String texte(String c, String d) {
       final x = v(c);
       return x is String && x.trim().isNotEmpty ? x : d;
@@ -111,12 +117,12 @@ class SmsMere {
 
     return ReglageSmsAuto(
       actif: v(smsCleActif) == true,
-      rappelHeure: entier(smsCleRappelHeure, smsRappelHeureDefaut),
-      rappelHeureMatin: entier(smsCleRappelHeureMatin, smsRappelHeureMatinDefaut),
+      rappelHeure: heure(smsCleRappelHeure),
+      rappelHeureMatin: heure(smsCleRappelHeureMatin),
       rappelJoursAvant: entier(smsCleRappelJoursAvant, smsRappelJoursAvantDefaut),
       anniversaireHeure: entier(smsCleAnniversaireHeure, smsAnniversaireHeureDefaut),
-      calmeDebut: entier(smsCleCalmeDebut, smsCalmeDebutDefaut),
-      calmeFin: entier(smsCleCalmeFin, smsCalmeFinDefaut),
+      calmeDebut: heure(smsCleCalmeDebut),
+      calmeFin: heure(smsCleCalmeFin),
       horizonJours: entier(smsCleHorizonJours, smsHorizonJoursDefaut),
       toleranceMinutes: entier(smsCleToleranceMinutes, smsToleranceMinutesDefaut),
       modeleRappel: texte(smsCleModeleRappel, smsModeleRappelDefaut),
@@ -219,7 +225,7 @@ class SmsMere {
           if (etat == 'refuse') refus['${x['code']}'] = (refus['${x['code']}'] ?? 0) + 1;
           final local = etat == 'existant' ? '${x['etatMessage'] ?? 'planifie'}' : (etat == 'refuse' ? 'refuse' : 'planifie');
           await verrou.executer(() => base.exec('''INSERT INTO sms_depots(id,cle,type,heure,numero_masque,etat) VALUES(?,?,?,?,?,?)
-              ON CONFLICT(id) DO UPDATE SET heure=excluded.heure, numero_masque=excluded.numero_masque, etat=excluded.etat''', [id, e.cle, e.type, _iso(e.heureEnvoi), smsMasquer(e.numero), local]));
+              ON CONFLICT(id) DO UPDATE SET heure=CASE WHEN sms_depots.etat='planifie' AND excluded.etat='planifie' THEN excluded.heure ELSE sms_depots.heure END, numero_masque=excluded.numero_masque, etat=excluded.etat''', [id, e.cle, e.type, _iso(e.heureEnvoi), smsMasquer(e.numero), local]));
         }
       }
 
@@ -295,6 +301,7 @@ class SmsMere {
       'reglage': {
         'actif': r.actif,
         'rappelHeure': r.rappelHeure,
+        'rappelHeureMatin': r.rappelHeureMatin,
         'rappelJoursAvant': r.rappelJoursAvant,
         'anniversaireHeure': r.anniversaireHeure,
         'calmeDebut': r.calmeDebut,
