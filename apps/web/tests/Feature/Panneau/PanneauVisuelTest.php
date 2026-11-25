@@ -3,6 +3,7 @@
 namespace Tests\Feature\Panneau;
 
 use App\Models\User;
+use App\Relais\AssetVersionne;
 use App\Relais\JetonsCss;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -124,6 +125,47 @@ class PanneauVisuelTest extends TestCase
         $this->get(route('panneau.connexion'))->assertOk()->assertSee('css/jetons.css', false)->assertSee('class="connexion"', false);
         $v = (string) file_get_contents(base_path('resources/views/satisfaction/formulaire.blade.php'));
         $this->assertStringContainsString("public_path('css/jetons.css')", $v, 'la CSP interdit une feuille externe : les jetons sont inclus en ligne');
+    }
+
+    /** Reprise sighcbg R07 : l'adresse d'une feuille porte `?v=` et l'empreinte de son contenu (un correctif repart chez le navigateur, un fichier inchangé reste en cache). */
+    public function test_les_feuilles_du_panneau_sont_versionnees_par_leur_contenu(): void
+    {
+        $u = User::factory()->create();
+        $pages = [
+            'connexion' => $this->get(route('panneau.connexion'))->assertOk()->getContent(),
+            'tableau' => $this->actingAs($u)->get(route('panneau.tableau'))->assertOk()->getContent(),
+        ];
+        foreach (['css/jetons.css', 'css/panneau.css'] as $f) {
+            $empreinte = substr(md5_file(public_path($f)), 0, 10);
+            foreach ($pages as $nom => $html) {
+                $this->assertStringContainsString(asset($f).'?v='.$empreinte, $html, "$nom : $f sans version");
+                $this->assertStringNotContainsString('href="'.asset($f).'"', $html, "$nom : $f sans ?v=");
+            }
+        }
+    }
+
+    public function test_la_version_suit_le_contenu_du_fichier(): void
+    {
+        $chemin = 'css/zz-essai-version.css';
+        $f = public_path($chemin);
+        file_put_contents($f, 'a{color:red}');
+        try {
+            $avant = AssetVersionne::url($chemin);
+            $this->assertSame($avant, AssetVersionne::url($chemin), 'un fichier inchangé garde son adresse');
+            file_put_contents($f, 'a{color:blue}');
+            $this->assertNotSame($avant, AssetVersionne::url($chemin), 'un fichier modifié change d’adresse');
+        } finally {
+            @unlink($f);
+        }
+    }
+
+    public function test_la_barre_laterale_defile_sans_barre_de_defilement_visible(): void
+    {
+        $css = (string) file_get_contents(base_path('public/css/panneau.css'));
+        preg_match('/\.barre \{[^}]*\}/', $css, $regle);
+        $this->assertStringContainsString('overflow-y: auto', $regle[0], 'la barre reste défilable');
+        $this->assertStringContainsString('scrollbar-width: none', $regle[0]);
+        $this->assertStringContainsString('.barre::-webkit-scrollbar { display: none; }', $css);
     }
 
     public function test_aucun_tiret_cadratin_dans_les_vues_et_feuilles_du_panneau(): void

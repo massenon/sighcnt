@@ -16,7 +16,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Coque : barre latérale + contenu */
 .coque { display: grid; grid-template-columns: var(--barre-largeur) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
-.barre { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; background: var(--navy-950); color: var(--navy-100); padding: 16px 12px; }
+.barre { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; background: var(--navy-950); color: var(--navy-100); padding: 16px 12px; }
+.barre::-webkit-scrollbar { display: none; }
 .barre :focus-visible { outline-color: var(--navy-200); }
 .marque { display: flex; flex-direction: column; padding: 8px 12px 16px; border-bottom: 1px solid var(--navy-800); margin-bottom: 12px; }
 .marque strong { font-size: 18px; letter-spacing: .02em; color: white; }

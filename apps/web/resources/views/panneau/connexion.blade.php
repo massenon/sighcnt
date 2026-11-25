@@ -7,9 +7,9 @@
     <meta name="color-scheme" content="light">
     <title>Connexion · Relais SIGH-CNT</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
-    <link rel="stylesheet" href="{{ asset('css/jetons.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/panneau.css') }}">
-    <script src="{{ asset('js/oeil-mdp.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ \App\Relais\AssetVersionne::url('css/jetons.css') }}">
+    <link rel="stylesheet" href="{{ \App\Relais\AssetVersionne::url('css/panneau.css') }}">
+    <script src="{{ \App\Relais\AssetVersionne::url('js/oeil-mdp.js') }}" defer></script>
 </head>
 <body>
 <main class="connexion">

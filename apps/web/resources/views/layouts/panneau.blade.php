@@ -7,10 +7,10 @@
     <meta name="color-scheme" content="light">
     <title>{{ $titre ?? 'Panneau du relais' }} · SIGH-CNT</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
-    <link rel="stylesheet" href="{{ asset('css/jetons.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/panneau.css') }}">
+    <link rel="stylesheet" href="{{ \App\Relais\AssetVersionne::url('css/jetons.css') }}">
+    <link rel="stylesheet" href="{{ \App\Relais\AssetVersionne::url('css/panneau.css') }}">
     <script>document.documentElement.classList.add('js')</script>
-    <script src="{{ asset('js/oeil-mdp.js') }}" defer></script>
+    <script src="{{ \App\Relais\AssetVersionne::url('js/oeil-mdp.js') }}" defer></script>
     @livewireStyles
 </head>
 <body>
