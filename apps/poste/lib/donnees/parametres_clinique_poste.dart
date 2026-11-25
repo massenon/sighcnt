@@ -28,6 +28,17 @@ int delaiReponseRelaisPoste(Magasin m, DateTime jour) {
   }
 }
 
+/// Lot R80-PAIR : le délai de réponse du relais (ms) du moteur PAIR en vigueur au jour [jour], relu au DÉMARRAGE de ce moteur. Valeur illisible ou hors bornes : le défaut semé (3000),
+/// le poste démarre toujours.
+int delaiReponseRelaisPairPoste(Magasin m, DateTime jour) {
+  final fiches = m.collection(parCollectionParametres).toutes, date = parametreDateIso(jour);
+  try {
+    return delaiReponseRelaisPairDe(fiches, date);
+  } catch (_) {
+    return pcDefinitions.firstWhere((d) => d.cle == pcCleRelaisDelaiReponsePair).defaut as int;
+  }
+}
+
 /// Les lots avec leur statut RECALCULÉ au jour [jour] selon le préavis lu (copies : la fiche n'est pas réécrite). Pour les tableaux de bord, qui lisaient le
 /// statut écrit à la saisie (la maquette le recalcule à la date depuis le lot PARAM-CLINIQUE).
 List<Fiche> lotsAuJour(Magasin m, Iterable<Fiche> lots, DateTime jour) {

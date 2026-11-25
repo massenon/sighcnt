@@ -16,8 +16,11 @@ class MoteurPair {
   final Magasin _magasin;
   Timer? _miroir;
 
-  static MoteurPair creer({required Magasin magasin, required String dbChemin, required String relais, required String cleHex, String nom = 'poste', DroitsOperation? droits}) =>
-      MoteurPair._(FileulPair(ConfigPair(port: 0, relais: relais, dbChemin: dbChemin, cleHex: cleHex, nom: nom, droits: droits, collectionsCopie: collectionsDuPont)), magasin);
+  static MoteurPair creer({required Magasin magasin, required String dbChemin, required String relais, required String cleHex, String nom = 'poste', DroitsOperation? droits, int delaiReponseMs = delaiReponsePairDefautMs}) =>
+      MoteurPair._(FileulPair(ConfigPair(port: 0, relais: relais, dbChemin: dbChemin, cleHex: cleHex, nom: nom, droits: droits, collectionsCopie: collectionsDuPont, delaiReponseMs: delaiReponseMs)), magasin);
+
+  /// Lot R80-PAIR : le délai de réponse du relais avec lequel ce moteur a été créé (relu du réglage de clinique `relais.delaiReponsePairMs` au démarrage du poste).
+  int get delaiReponseMs => _pair.cfg.delaiReponseMs;
 
   /// Pour les tests : un moteur sur un [FileulPair] déjà construit.
   factory MoteurPair.pour(FileulPair pair, Magasin magasin) => MoteurPair._(pair, magasin);

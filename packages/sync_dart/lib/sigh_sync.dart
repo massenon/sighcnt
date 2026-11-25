@@ -6,7 +6,7 @@ export 'src/mere.dart' show Mere, ConfigMere, collectionsFichiersJamaisMobile, f
 export 'src/fichiers_mere.dart' show FichiersMere, chargerMatriceRbac;
 export 'src/fileul.dart' show Fileul, ConfigFileul;
 export 'src/mobile.dart' show Mobile, ConfigMobile;
-export 'src/pair.dart' show FileulPair, ConfigPair;
+export 'src/pair.dart' show FileulPair, ConfigPair, delaiReponsePairDefautMs;
 export 'src/sms_mere.dart' show SmsMere, ErreurSms, collectionsSmsSurveillees;
 export 'src/smtp.dart' show ConfigSmtp, EtapeSmtp, ResultatSmtp, envoyerSmtp;
 export 'src/stockage_fichiers.dart' show StockageFichiers, ErreurFichier, FichierRange, MetaFichier, EtatLocalFichier;

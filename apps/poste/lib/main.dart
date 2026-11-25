@@ -39,7 +39,7 @@ import 'core/identifiants.dart';
 import 'core/service_installation.dart';
 import 'core/parametres_poste.dart';
 import 'core/theme.dart';
-import 'donnees/parametres_clinique_poste.dart' show delaiReponseRelaisPoste;
+import 'donnees/parametres_clinique_poste.dart' show delaiReponseRelaisPoste, delaiReponseRelaisPairPoste;
 import 'mere/activation.dart';
 import 'mere/client_mere.dart';
 import 'modules/auth/acc_session.dart';
@@ -475,6 +475,8 @@ Future<void> main() async {
           relais: cp.relais,
           cleHex: cp.cleHex,
           nom: cp.nom,
+          // Lot R80-PAIR : le délai de réponse du relais du mode pair, relu ICI au démarrage (réglage de clinique `relais.delaiReponsePairMs`, défaut 3000).
+          delaiReponseMs: delaiReponseRelaisPairPoste(magasin, DateTime.now()),
           droits: droitsDepuisMatrice(
               peutEditer: matrice.peutEditer,
               peutAnnuler: matrice.peutAnnuler,
