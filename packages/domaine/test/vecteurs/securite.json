@@ -17036,22 +17036,22 @@
   {
    "code": "M8",
    "label": "Facturation & Caisse",
-   "domaine": "Financier"
+   "domaine": "Finances"
   },
   {
    "code": "M9",
    "label": "Assurances & Créances",
-   "domaine": "Financier"
+   "domaine": "Finances"
   },
   {
    "code": "MECEF",
    "label": "MECeF — Facture normalisée",
-   "domaine": "Financier"
+   "domaine": "Finances"
   },
   {
    "code": "M12",
    "label": "Comptabilité SYSCOHADA",
-   "domaine": "Financier"
+   "domaine": "Finances"
   },
   {
    "code": "M10",

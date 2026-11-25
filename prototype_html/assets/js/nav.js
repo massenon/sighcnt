@@ -680,7 +680,7 @@
       ],
     },
     {
-      domain: 'Financier',
+      domain: 'Finances',
       icon: 'wallet',
       modules: [
         {

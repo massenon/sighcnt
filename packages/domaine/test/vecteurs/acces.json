@@ -1272,7 +1272,7 @@
     "liensSysteme": []
    },
    {
-    "titre": "Financier",
+    "titre": "Finances",
     "modules": [
      {
       "titre": "Facturation & Caisse",
@@ -2621,28 +2621,28 @@
     "titre": "Facturation & Caisse",
     "code": "M8",
     "resume": "Facturation, encaissements, reliquats et état de caisse journalier.",
-    "domaine": "Domaine Financier",
+    "domaine": "Domaine Finances",
     "href": "pages/hub-m8.php"
    },
    {
     "titre": "Assurances & Créances",
     "code": "M9",
     "resume": "Compagnies partenaires, cartes d’assurés, prises en charge, factures mensuelles et créances.",
-    "domaine": "Domaine Financier",
+    "domaine": "Domaine Finances",
     "href": "pages/hub-m9.php"
    },
    {
     "titre": "MECeF — Facture normalisée",
     "code": "MECEF",
     "resume": "Facture normalisée : structure fiscale, transmission, avoirs et journal des transactions certifiées.",
-    "domaine": "Domaine Financier",
+    "domaine": "Domaine Finances",
     "href": "pages/hub-mecef.php"
    },
    {
     "titre": "Comptabilité SYSCOHADA",
     "code": "M12",
     "resume": "Comptabilité SYSCOHADA : plan comptable, journaux, écritures équilibrées, balance et états financiers.",
-    "domaine": "Domaine Financier",
+    "domaine": "Domaine Finances",
     "href": "pages/hub-m12.php"
    },
    {
@@ -3009,22 +3009,22 @@
    {
     "valeur": "M8",
     "label": "M8 — Facturation & Caisse",
-    "domaine": "Financier"
+    "domaine": "Finances"
    },
    {
     "valeur": "M9",
     "label": "M9 — Assurances & Créances",
-    "domaine": "Financier"
+    "domaine": "Finances"
    },
    {
     "valeur": "MECEF",
     "label": "MECEF — MECeF — Facture normalisée",
-    "domaine": "Financier"
+    "domaine": "Finances"
    },
    {
     "valeur": "M12",
     "label": "M12 — Comptabilité SYSCOHADA",
-    "domaine": "Financier"
+    "domaine": "Finances"
    },
    {
     "valeur": "M10",

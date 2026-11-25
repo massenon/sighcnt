@@ -4058,7 +4058,7 @@
   ],
   "m8-caisse": [
    "Accueil",
-   "Financier",
+   "Finances",
    "Facturation & Caisse",
    "État de caisse journalier"
   ],
@@ -4074,7 +4074,7 @@
   ],
   "m12-ecritures": [
    "Accueil",
-   "Financier",
+   "Finances",
    "Comptabilité SYSCOHADA",
    "Écritures comptables"
   ],

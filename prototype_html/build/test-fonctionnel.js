@@ -1744,7 +1744,7 @@ async function viderMessages(page) {
     /* Bascule vers un autre domaine */
     await page.evaluate(() => {
       const t = [...document.querySelectorAll('#app-menubar [role="tab"]')]
-        .find((b) => b.textContent.trim() === 'Financier');
+        .find((b) => b.textContent.trim() === 'Finances');
       if (t) t.click();
     });
     await pause(250);
@@ -1757,19 +1757,19 @@ async function viderMessages(page) {
          CONCORDANCE entre ce que le manifeste déclare et ce que le ruban
          peint qui vaut assertion. */
       const attendu = window.SIGH.nav.tree(window.SIGH.store.session().role)
-        .filter((d) => d.domain === 'Financier')
+        .filter((d) => d.domain === 'Finances')
         .reduce((n, d) => n + d.modules.length, 0);
       return { domaine: actif ? actif.textContent.trim() : null,
         groupes: p.querySelectorAll('.ribbon-row').length, attendu: attendu };
     });
     verifier('Un clic sur un onglet déploie son domaine',
-      apres.domaine === 'Financier' && apres.groupes === apres.attendu && apres.attendu > 0,
+      apres.domaine === 'Finances' && apres.groupes === apres.attendu && apres.attendu > 0,
       apres.domaine + ' — ' + apres.groupes + ' groupes');
 
     /* Repli au second clic, puis mémorisation d'une page à l'autre */
     await page.evaluate(() => {
       const t = [...document.querySelectorAll('#app-menubar [role="tab"]')]
-        .find((b) => b.textContent.trim() === 'Financier');
+        .find((b) => b.textContent.trim() === 'Finances');
       if (t) t.click();
     });
     await pause(200);
