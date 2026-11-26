@@ -10,7 +10,7 @@ import '../../impression/identite_poste.dart';
 import '../../impression/piece.dart';
 import '../../kit/kit.dart';
 import '../../shell/contexte_ecran.dart';
-import '../../sync/configuration_sync.dart' show ApplicateurConfiguration;
+import '../../donnees/demandes_mecef_poste.dart';
 import '../../donnees/mecef_caisse_poste.dart';
 import '../../donnees/mecef_poste.dart';
 import '../m14/commun_m14.dart' show libelleRole;
@@ -1175,19 +1175,28 @@ class EcranMecefJournal extends StatelessWidget with EcranMaquette {
 
 /// `mecef-config` — « Configuration fiscale » : identifiants légaux, numérotation, régime de TVA, transmission. SIMULATION : l'enregistrement est
 /// journalisé mais n'est pas relu par les écrans (écart E13) — les taux restent ceux du référentiel.
+///
+/// LOT MECEF-CAISSE (26/11/2026) : le même écran sert DEUX entrées du manifeste. `mecef-config` (complet) et `mecef-boitier` (« Boîtier de ce poste », [restreint]) : l'écran de la CAISSE, avec le mode,
+/// l'imprimante, le test du boîtier et l'état de la caisse, SANS la fiscalité de la clinique. Mêmes cartes, mêmes gestes réservés : aucune règle écrite deux fois.
 class EcranMecefConfig extends StatefulWidget with EcranMaquette {
-  const EcranMecefConfig({super.key});
+  const EcranMecefConfig({super.key, this.restreint = false});
+
+  /// Vrai pour « Boîtier de ce poste » : seulement les cartes de la caisse.
+  final bool restreint;
 
   @override
-  String get titre => 'Configuration fiscale';
+  String get titre => restreint ? 'Boîtier de ce poste' : 'Configuration fiscale';
 
   @override
-  String get description =>
-      'Paramètres d’émission : identifiants légaux, numérotation, taux de TVA et préfixes.';
+  String get description => restreint
+      ? 'Le mode de certification, l’imprimante de caisse et le test du boîtier branché à ce poste.'
+      : 'Paramètres d’émission : identifiants légaux, numérotation, taux de TVA et préfixes.';
 
   @override
-  String get regle =>
-      'Ces paramètres alimentent automatiquement toutes les factures normalisées : ils ne doivent jamais être saisis facture par facture.';
+  String get regle => restreint
+      ? 'Cet écran est celui de la caisse : le mode de certification (boîtier ou e-MECeF) et l’imprimante de caisse se règlent ici, par deux droits réservés de la fiche du rôle ; le test du boîtier est un troisième droit, distinct, et il n’écrit rien. '
+          'Un réglage fait sur un poste de caisse est signé et déposé à la mère, qui le vérifie puis le diffuse aux autres postes. La fiscalité de la clinique (identité, taux, numérotation) se lit à « Configuration fiscale ».'
+      : 'Ces paramètres alimentent automatiquement toutes les factures normalisées : ils ne doivent jamais être saisis facture par facture.';
 
   @override
   State<EcranMecefConfig> createState() => _EtatConfig();
@@ -1203,6 +1212,73 @@ class _EtatConfig extends State<EcranMecefConfig> {
     super.dispose();
   }
 
+  /// Le dernier résultat du test du boîtier (affiché à l'écran, jamais « relié » sans adaptateur réel).
+  ResultatTestBoitier? _resultatTest;
+
+  /// Le réglage du poste : direct sur la mère, SIGNÉ et DÉPOSÉ à la mère sur un fileul (lot MECEF-CAISSE).
+  DemandesMecefPoste _demandes(ContexteEcran c) => DemandesMecefPoste(c.magasin, matrice: c.donnees?.matrice, horloge: () => c.aujourdhui, etiquette: 'F');
+
+  /// Dit le résultat d'un réglage : refus nommé, demande déposée à la mère, ou réglage posé. Rend vrai quand c'est réglé ou déposé.
+  bool _direResultat(BuildContext ctx, ({RefusMecef? refus, String? mode}) r, String message) {
+    if (r.refus != null) {
+      ToastsSigh.afficher(ctx, '${r.refus!.code} : ${r.refus!.motif}', type: TypeToast.erreur, detail: r.refus!.geste, duree: const Duration(seconds: 9));
+      return false;
+    }
+    if (r.mode == 'deposee') {
+      ToastsSigh.afficher(ctx, 'Demande déposée à la mère.',
+          type: TypeToast.succes, detail: 'Signée avec votre nom. La mère la vérifie, la pose et la diffuse aux autres postes dès qu’elle est joignable ; le travail courant n’est pas bloqué.', duree: const Duration(seconds: 9));
+    } else {
+      ToastsSigh.afficher(ctx, message, type: TypeToast.succes);
+    }
+    return true;
+  }
+
+  /// TESTER LE BOÎTIER (lot MECEF-CAISSE) : geste réservé distinct du réglage ; commande ABSENTE sans lui, le moteur refuse aussi. N'écrit rien ; le résultat est NOMMÉ.
+  void _tester(BuildContext ctx, ContexteEcran c) {
+    final d = _demandes(c);
+    final r = mecefTesterBoitier(
+        aDroit: d.peutTester(c.role),
+        adaptateur: adaptateurDuPoste(c.magasin, c.aujourdhui),
+        libelleRole: libelleRole(c.magasin, c.role),
+        rolesQuiLeDetiennent: _detenteurs(c, mecefGesteTester));
+    if (!r.ok) {
+      ToastsSigh.afficher(ctx, '${r.code} : ${r.motif}', type: TypeToast.erreur, detail: r.geste, duree: const Duration(seconds: 9));
+      return;
+    }
+    setState(() => _resultatTest = r);
+    ToastsSigh.afficher(ctx, '${r.code} : ${r.motif}', type: TypeToast.attention, detail: r.geste, duree: const Duration(seconds: 9));
+  }
+
+  Widget _boutonTester(BuildContext ctx, ContexteEcran c) {
+    final peut = c.donnees?.matrice.droitGeste(c.role, mecefGesteTester) ?? false;
+    if (!peut) return const SizedBox.shrink();
+    return BoutonSigh(libelle: 'Tester le boîtier', icone: LucideIcons.plugZap, variante: VarianteBouton.secondaire, onPressed: () => _tester(ctx, c));
+  }
+
+  /// La carte du test du boîtier : l'écran de la caisse.
+  Widget _carteBoitier(ContexteEcran c) {
+    final peut = c.donnees?.matrice.droitGeste(c.role, mecefGesteTester) ?? false;
+    return Builder(builder: (ctx) {
+      final r = _resultatTest;
+      return CarteSigh(
+          titre: 'Boîtier de facturation normalisée',
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            const NoteSigh(
+                'Le boîtier est branché à ce poste de caisse. Aucun document remis ne donne son modèle, son interface ni son protocole : le test dit ce qui est vrai (non configuré), jamais « relié » sans adaptateur réel.',
+                icone: LucideIcons.info),
+            const SizedBox(height: 12),
+            if (peut)
+              Align(alignment: Alignment.centerLeft, child: _boutonTester(ctx, c))
+            else
+              NoteSigh('Le test se fait par un rôle qui détient le droit « Tester le boîtier » : ${_detenteurs(c, mecefGesteTester)}.', icone: LucideIcons.lock),
+            if (r != null) ...[
+              const SizedBox(height: 12),
+              NoteSigh('${r.code} : ${r.motif}${r.geste == null ? '' : ' ${r.geste}'}', ton: TonSigh.attention, icone: LucideIcons.plugZap),
+            ],
+          ]));
+    });
+  }
+
   /// Les rôles qui détiennent un geste réservé, nommés (liste DÉRIVÉE de la fiche RBAC, jamais recopiée).
   String _detenteurs(ContexteEcran c, String geste) {
     final ids = c.donnees?.matrice.matriceGestes.rolesAvec(geste) ?? const <String>[];
@@ -1216,7 +1292,7 @@ class _EtatConfig extends State<EcranMecefConfig> {
   Widget _carteMode(ContexteEcran c) {
     final mag = c.magasin;
     final fileul = ServiceInstallation.de(mag).rattache;
-    final peut = !fileul && c.droit.editer && (c.donnees?.matrice.droitGeste(c.role, mecefGesteMode) ?? false);
+    final peut = c.droit.editer && (c.donnees?.matrice.droitGeste(c.role, mecefGesteMode) ?? false);
     return ListenableBuilder(
         listenable: mag.collection(parCollectionParametres),
         builder: (ctx, _) {
@@ -1238,14 +1314,16 @@ class _EtatConfig extends State<EcranMecefConfig> {
                   const NoteSigh(
                       'Boîtier physique : en attente des réponses du fournisseur. Le modèle, l’interface et le protocole du boîtier ne figurent dans aucun document remis (dix questions au fournisseur et à la DGI restent à poser). Aucun numéro n’est fabriqué comme s’il était fiscal : tant que l’adaptateur du boîtier n’est pas branché, une vente reste en attente de certification.'),
                 const SizedBox(height: 12),
-                if (fileul)
-                  const NoteSigh(ApplicateurConfiguration.motifGarde, icone: LucideIcons.lock)
-                else if (!peut)
+                if (!peut)
                   NoteSigh('Le mode se règle par un rôle qui détient le droit « Régler le mode de facturation normalisée » : ${_detenteurs(c, mecefGesteMode)}.', icone: LucideIcons.lock)
-                else
+                else ...[
+                  if (fileul)
+                    const NoteSigh('Ce poste est rattaché à une mère : le réglage est signé avec votre nom et déposé à la mère, qui le vérifie puis le diffuse aux autres postes.', icone: LucideIcons.send),
+                  if (fileul) const SizedBox(height: 12),
                   Align(
                       alignment: Alignment.centerLeft,
                       child: BoutonSigh(libelle: 'Régler le mode', icone: LucideIcons.settings, onPressed: () => _ouvrirMode(ctx, c, actuel))),
+                ],
               ]));
         });
   }
@@ -1273,19 +1351,15 @@ class _EtatConfig extends State<EcranMecefConfig> {
                   onPressed: () {
                     final v = form.valider();
                     if (v == null) return;
-                    final refus = reglerModeMecefDuPoste(mag,
-                        mode: v['mode'],
-                        gesteAccorde: c.donnees?.matrice.droitGeste(c.role, mecefGesteMode) ?? false,
+                    final r = _demandes(c).poser(
                         fileul: ServiceInstallation.de(mag).rattache,
-                        libelleRole: libelleRole(mag, c.role),
-                        rolesQuiLeDetiennent: _detenteurs(c, mecefGesteMode),
-                        horloge: () => c.aujourdhui);
-                    if (refus != null) {
-                      ToastsSigh.afficher(ctx, '${refus.code} : ${refus.motif}', type: TypeToast.erreur, detail: refus.geste, duree: const Duration(seconds: 9));
-                      return;
-                    }
+                        type: mecefTypeMode,
+                        valeur: {'mode': v['mode']},
+                        role: c.role,
+                        acteur: mag.utilisateur,
+                        motif: 'Réglé à « ${widget.restreint ? 'Boîtier de ce poste' : 'Configuration fiscale'} ».');
+                    if (!_direResultat(ctx, r, 'Mode enregistré : ${mecefLibellesModes[v['mode']] ?? v['mode']}.')) return;
                     fermer();
-                    ToastsSigh.afficher(ctx, 'Mode enregistré : ${mecefLibellesModes[v['mode']] ?? v['mode']}.', type: TypeToast.succes);
                   }),
             ]);
   }
@@ -1346,12 +1420,14 @@ class _EtatConfig extends State<EcranMecefConfig> {
                 const SizedBox(height: 12),
                 const NoteSigh('Cette imprimante sort les tickets de caisse (rouleau 80 mm). Elle ne remplace pas le boîtier de certification.', icone: LucideIcons.printer),
                 const SizedBox(height: 12),
-                if (fileul)
-                  const NoteSigh(ApplicateurConfiguration.motifGarde, icone: LucideIcons.lock)
-                else if (!peut)
+                if (!peut)
                   NoteSigh('L’imprimante se règle par un rôle qui détient le droit « Régler l’imprimante de caisse » : ${_detenteurs(c, mecefGesteImprimante)}.', icone: LucideIcons.lock)
-                else
+                else ...[
+                  if (fileul)
+                    const NoteSigh('Ce poste est rattaché à une mère : le réglage est signé avec votre nom et déposé à la mère, qui le vérifie puis le diffuse aux autres postes.', icone: LucideIcons.send),
+                  if (fileul) const SizedBox(height: 12),
                   Align(alignment: Alignment.centerLeft, child: BoutonSigh(libelle: 'Régler l’imprimante', icone: LucideIcons.settings, onPressed: () => _ouvrirImprimante(ctx, c, v))),
+                ],
               ]));
         });
   }
@@ -1379,22 +1455,16 @@ class _EtatConfig extends State<EcranMecefConfig> {
                   icone: LucideIcons.save,
                   onPressed: () {
                     final date = '${form['dateEffet'] ?? ''}';
-                    final refus = reglerImprimanteDuPoste(mag,
-                        gesteAccorde: c.donnees?.matrice.droitGeste(c.role, mecefGesteImprimante) ?? false,
+                    final r = _demandes(c).poser(
                         fileul: ServiceInstallation.de(mag).rattache,
-                        libelleRole: libelleRole(mag, c.role),
-                        rolesQuiLeDetiennent: _detenteurs(c, mecefGesteImprimante),
-                        nom: '${form['nom'] ?? ''}',
-                        liaison: '${form['liaison'] ?? ''}',
+                        type: mecefTypeImprimante,
+                        valeur: {'nom': '${form['nom'] ?? ''}', 'liaison': '${form['liaison'] ?? ''}'},
+                        role: c.role,
+                        acteur: mag.utilisateur,
                         dateEffet: date.length >= 10 ? date.substring(0, 10) : date,
-                        motif: '${form['motif'] ?? ''}',
-                        horloge: () => c.aujourdhui);
-                    if (refus != null) {
-                      ToastsSigh.afficher(ctx, '${refus.code} : ${refus.motif}', type: TypeToast.erreur, detail: refus.geste, duree: const Duration(seconds: 9));
-                      return;
-                    }
+                        motif: '${form['motif'] ?? ''}');
+                    if (!_direResultat(ctx, r, 'Imprimante enregistrée : ${form['nom']}, ${libelleLiaisonImprimante('${form['liaison']}')}.')) return;
                     fermer();
-                    ToastsSigh.afficher(ctx, 'Imprimante enregistrée : ${form['nom']}, ${libelleLiaisonImprimante('${form['liaison']}')}.', type: TypeToast.succes);
                   }),
             ]);
   }
@@ -1496,6 +1566,18 @@ class _EtatConfig extends State<EcranMecefConfig> {
         'archivageAuto': true,
       });
     }
+    // L'ÉCRAN DE LA CAISSE (lot MECEF-CAISSE) : sans la fiscalité de la clinique.
+    if (widget.restreint) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        _carteMode(c),
+        const SizedBox(height: 16),
+        _carteImprimante(c),
+        const SizedBox(height: 16),
+        _carteBoitier(c),
+        const SizedBox(height: 16),
+        _carteEtatCaisse(c),
+      ]);
+    }
     return LayoutBuilder(builder: (context, k) {
       final carteConfig = CarteSigh(
         titre: 'Paramètres fiscaux',
@@ -1527,18 +1609,8 @@ class _EtatConfig extends State<EcranMecefConfig> {
                         detail:
                             'Simulation (E13) : les paramètres fiscaux ne sont pas conservés et les factures normalisées continuent d’utiliser les valeurs de référence.');
                   }),
-            BoutonSigh(
-                libelle: 'Tester la connexion au dispositif',
-                icone: LucideIcons.plugZap,
-                variante: VarianteBouton.secondaire,
-                // Lot L3 : le test n'annonce plus une connexion qu'aucun appareil n'a établie (ni délai de réponse inventé) ; sans adaptateur il refuse en nommant.
-                onPressed: () {
-                  final refus = adaptateurDuPoste(mag, c.aujourdhui).refus;
-                  if (refus != null) {
-                    ToastsSigh.afficher(context, '${refus.code} : ${refus.motif}',
-                        type: TypeToast.attention, detail: refus.geste, duree: const Duration(seconds: 9));
-                  }
-                }),
+            // Lot MECEF-CAISSE : « Tester le boîtier » est un geste réservé (commande ABSENTE sans lui) ; le test n'annonce jamais une connexion qu'aucun appareil n'a établie.
+            _boutonTester(context, c),
           ]),
         ]),
       );

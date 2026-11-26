@@ -445,6 +445,7 @@
     "mecef-transmission",
     "mecef-avoirs",
     "mecef-journal",
+    "mecef-boitier",
     "mecef-config"
    ]
   },
@@ -3779,6 +3780,23 @@
     "da",
     "admin",
     "direction"
+   ]
+  },
+  {
+   "id": "mecef-boitier",
+   "label": "Boîtier de ce poste",
+   "icone": "plug-zap",
+   "module": "MECEF",
+   "moduleLabel": "MECeF — Facture normalisée",
+   "domaine": "Finances",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "caissier",
+    "da",
+    "admin"
    ]
   },
   {

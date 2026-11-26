@@ -254,7 +254,7 @@
       rolesDefaut: ['admin', 'da', 'caissier'] },
     /* Lot MECEF-CAISSE (26/11/2026, demande de la Direction) : la caisse règle le mode et l'imprimante ET TESTE le boîtier depuis son poste ; le test est un geste réservé distinct
        (jamais confondu avec le réglage). D'origine : caissier, Directrice Administrative, administrateur. Le test n'écrit rien et ne fabrique aucun numéro fiscal. */
-    { id: 'tester_boitier', libelle: 'Tester la liaison avec le boîtier de facturation normalisée (sans rien émettre)', module: 'M8', ecran: 'mecef-config',
+    { id: 'tester_boitier', libelle: 'Tester la liaison avec le boîtier de facturation normalisée (sans rien émettre)', module: 'M8', ecran: 'mecef-boitier',
       rolesDefaut: ['admin', 'da', 'caissier'] },
     /* Lot TIERS (Direction, 16/11/2026, section AQ point 36) : la FACTURE À UN TIERS PAYEUR (entreprise, assureur, convention qui prend un patient en charge) est une vente normalisée DISTINCTE de la
        facture du patient. DEUX gestes réservés de la fiche RBAC, jamais une liste de rôles dans le moteur ni l'écran : ÉMETTRE (tenir la fiche du tiers, proposer et émettre la facture, enregistrer un règlement
@@ -740,6 +740,8 @@
             { id: 'mecef-transmission', label: 'Transmission & réponses', icon: 'signal' },
             { id: 'mecef-avoirs', label: 'Avoirs & annulations', icon: 'file-minus-2' },
             { id: 'mecef-journal', label: 'Journal des transactions', icon: 'scroll-text' },
+            /* Lot MECEF-CAISSE (26/11/2026) : l'écran de la CAISSE (mode, imprimante, test du boîtier), sans la fiscalité de la clinique. Réservé d'origine aux trois rôles qui détiennent les gestes. */
+            { id: 'mecef-boitier', label: 'Boîtier de ce poste', icon: 'plug-zap', roles: ['caissier', 'da', 'admin'] },
             { id: 'mecef-config', label: 'Configuration fiscale', icon: 'settings-2' },
           ],
         },

@@ -99,6 +99,8 @@ Map<String, ConstruireEcran> ecransPortes(
     'mecef-avoirs': (c, cfg) => const EcranMecefAvoirs(),
     'mecef-journal': (c, cfg) => const EcranMecefJournal(),
     'mecef-config': (c, cfg) => const EcranMecefConfig(),
+    // Lot MECEF-CAISSE : l'écran de la caisse (mode, imprimante, test du boîtier), même écran sans la fiscalité de la clinique.
+    'mecef-boitier': (c, cfg) => const EcranMecefConfig(restreint: true),
     'm8-facture-avoir': (c, cfg) => const EcranFactureAvoir(),
     'm8-factures-tiers': (c, cfg) => const EcranFacturesTiers(),
     'm8-remboursements': (c, cfg) => const EcranRemboursements(),

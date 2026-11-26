@@ -16,6 +16,7 @@ library;
 import '../parametres/service.dart' show parametreDateIso;
 import '../validation/validation.dart' show valInstant;
 import 'caisse.dart';
+import 'mode.dart' show AdaptateurMecef;
 import 'montants.dart' show RefusMecef;
 
 /// Les demandes de réglage MECeF d'un fileul (famille A de la synchronisation).
@@ -171,4 +172,46 @@ ApplicationDemandeMecef? mecefAppliquerDemande(
       motif: '${demande['motif'] ?? ''}',
       refus: null,
       champsDemande: {'etat': mecefEtatAppliquee, 'traiteLe': valInstant(maintenant)});
+}
+
+/// Ce que rend le TEST du boîtier : un refus de droit, ou un résultat NOMMÉ. Il n'écrit rien, ne fabrique aucun numéro et ne dit JAMAIS « relié » sans adaptateur réel.
+class ResultatTestBoitier {
+  const ResultatTestBoitier({required this.ok, required this.relie, required this.mode, required this.code, required this.motif, required this.geste});
+  final bool ok;
+  final bool relie;
+  final String? mode;
+  final String code;
+  final String motif;
+  final String? geste;
+}
+
+/// `TEST_BOITIER_RESERVE` : le test est un geste réservé de la fiche RBAC ([mecefGesteTester]), distinct du réglage. Le moteur refuse même si le bouton a été masqué ou non.
+/// Un adaptateur non configuré rend son refus nommé (`MECEF_NON_CONFIGURE`, motif, geste) comme RÉSULTAT du test (`ok`, jamais `relie`) ; un adaptateur branché dont aucun test de
+/// liaison n'est défini rend `TEST_NON_DEFINI` : rien ne se devine (règle 1), « relié » n'est jamais affirmé.
+ResultatTestBoitier mecefTesterBoitier({
+  required bool aDroit,
+  required AdaptateurMecef adaptateur,
+  String libelleRole = 'ce rôle',
+  String rolesQuiLeDetiennent = 'aucun rôle ne le détient',
+}) {
+  if (!aDroit) {
+    return ResultatTestBoitier(
+        ok: false,
+        relie: false,
+        mode: null,
+        code: 'TEST_BOITIER_RESERVE',
+        motif: 'Tester le boîtier est un droit réservé de la fiche du rôle (« $mecefGesteTester ») : « $libelleRole » ne l’a pas.',
+        geste: 'Demander le test à un rôle qui détient le droit « Tester la liaison avec le boîtier » ($rolesQuiLeDetiennent).');
+  }
+  if (!adaptateur.configure) {
+    final r = adaptateur.refus!;
+    return ResultatTestBoitier(ok: true, relie: false, mode: adaptateur.mode, code: r.code, motif: r.motif, geste: r.geste);
+  }
+  return ResultatTestBoitier(
+      ok: true,
+      relie: false,
+      mode: adaptateur.mode,
+      code: 'TEST_NON_DEFINI',
+      motif: 'L’adaptateur est branché mais aucun test de liaison n’est défini pour cet appareil : rien n’est supposé.',
+      geste: 'Fournir le jeu de commandes de l’appareil.');
 }

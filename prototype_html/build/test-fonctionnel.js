@@ -18127,13 +18127,13 @@ async function viderMessages(page) {
     verifier('Au geste, sans droit d’écriture (comptable, caissier) : l’écran de configuration s’ouvre mais n’offre aucune commande de réglage du mode ni champ actif, et dit qui règle',
       Object.keys(sansDroit).every((r) => sansDroit[r].ouverte ? (!sansDroit[r].regler && sansDroit[r].actifs === 0 && sansDroit[r].dit) : true) && Object.keys(sansDroit).some((r) => sansDroit[r].ouverte), JSON.stringify(sansDroit));
 
-    /* « Tester la connexion » ne ment plus */
+    /* « Tester le boîtier » (ex « Tester la connexion », lot MECEF-CAISSE) ne ment plus */
     const test = await page.evaluate(async () => {
-      [...document.querySelectorAll('#page-content button')].find((b) => b.textContent.indexOf('Tester la connexion') >= 0).click();
+      [...document.querySelectorAll('#page-content button')].find((b) => b.textContent.indexOf('Tester le boîtier') >= 0).click();
       await new Promise((r) => setTimeout(r, 400));
       return [...document.querySelectorAll('.toast, [role="status"]')].map((t) => t.textContent.trim()).join(' | ');
     });
-    verifier('« Tester la connexion » en e-MECeF refuse en nommant (MECEF_NON_CONFIGURE) et n’annonce AUCUNE connexion établie ni délai de réponse', /MECEF_NON_CONFIGURE/.test(test) && /dossier d’interface DGI requis/.test(test) && !/340 ms|établie/.test(test), test.slice(0, 300));
+    verifier('« Tester le boîtier » en e-MECeF refuse en nommant (MECEF_NON_CONFIGURE) et n’annonce AUCUNE connexion établie ni délai de réponse', /MECEF_NON_CONFIGURE/.test(test) && /dossier d’interface DGI requis/.test(test) && !/340 ms|établie/.test(test), test.slice(0, 300));
 
     /* --- 3. l'émission en e-MECeF : encaissée, en attente, AUCUN numéro --------------------------------------------------------------- */
     const n0 = await compteNumeros(), ap0 = await appareil();
@@ -28880,9 +28880,9 @@ async function viderMessages(page) {
     const sauve = await page.evaluate(() => { const S = window.SIGH.store; return { mode: S.reglage('mecefMode', undefined), imp: S.reglage('imprimanteCaisse', null), fileul: S.reglage('posteFileul', false) }; });
     const d0 = await lireEcran();
     const g0 = await page.evaluate(() => { const N = window.SIGH.nav; return { mode: N.rolesAvecGeste('regler_mode_mecef').slice().sort(), imp: N.rolesAvecGeste('regler_imprimante_caisse').slice().sort(), g1: !!N.geste('regler_mode_mecef'), g2: !!N.geste('regler_imprimante_caisse') }; });
-    verifier('Départ : l’imprimante est SEMÉE (Xprinter XP-Q800, thermique, rouleau 80 mm, liaison « à vérifier à l’arrière de l’appareil »), jamais une liaison supposée ; les deux gestes réservés sont au manifeste, détenus d’origine par l’administrateur et la Directrice Administrative',
+    verifier('Départ : l’imprimante est SEMÉE (Xprinter XP-Q800, thermique, rouleau 80 mm, liaison « à vérifier à l’arrière de l’appareil »), jamais une liaison supposée ; les deux gestes réservés sont au manifeste, détenus d’origine par l’administrateur, la Directrice Administrative et le caissier (lot MECEF-CAISSE)',
       d0.modele === 'Xprinter XP-Q800' && /Thermique, rouleau 80 mm/.test(d0.carteImp) && /À vérifier à l’arrière de l’appareil/.test(d0.liaison || '') && /réglage semé par défaut/.test(d0.carteImp)
-      && g0.g1 && g0.g2 && JSON.stringify(g0.mode) === '["admin","da"]' && JSON.stringify(g0.imp) === '["admin","da"]', JSON.stringify({ d0: { modele: d0.modele, liaison: d0.liaison }, g0 }));
+      && g0.g1 && g0.g2 && JSON.stringify(g0.mode) === '["admin","caissier","da"]' && JSON.stringify(g0.imp) === '["admin","caissier","da"]', JSON.stringify({ d0: { modele: d0.modele, liaison: d0.liaison }, g0 }));
     verifier('Le mode boîtier dit « en attente des réponses du fournisseur » (rien n’est supposé du boîtier) et la carte de l’imprimante dit qu’elle ne remplace pas le boîtier de certification',
       /en attente des réponses du fournisseur/.test(d0.mode || '') && /ne remplace pas le boîtier de certification/.test(d0.carteImp), (d0.mode || '').slice(0, 200));
 
@@ -28959,7 +28959,7 @@ async function viderMessages(page) {
       const auj = C.iso(C.aujourdhui());
       const ok0 = { liaison: 'ethernet', nom: 'Caisse réseau', dateEffet: C.iso(C.addDays(C.aujourdhui(), 30)), motif: 'Sonde 270 refus' };
       const n0 = I.versions().length, r = {};
-      S.setSession(Object.assign({}, base, { role: 'caissier' })); r.reserve = I.definir(ok0).code; r.modeReserve = M.definirMode('emecef').code; S.setSession(base);
+      S.setSession(Object.assign({}, base, { role: 'comptable' })); r.reserve = I.definir(ok0).code; r.modeReserve = M.definirMode('emecef').code; S.setSession(base);
       S.setReglage('posteFileul', true); r.fileul = I.definir(ok0).code; r.modeFileul = M.definirMode('emecef').code; S.setReglage('posteFileul', false);
       r.motif = I.definir(Object.assign({}, ok0, { motif: ' ' })).code;
       r.passee = I.definir(Object.assign({}, ok0, { dateEffet: C.iso(C.addDays(C.aujourdhui(), -1)) })).code;
@@ -29023,6 +29023,44 @@ async function viderMessages(page) {
     verifier('Aucune erreur JavaScript', erreursJS.filter((x) => !/Failed to load resource|403|404|409|413|415|401/.test(x)).length === 0, erreursJS.join(' | '));
   });
   /* LOT MECEF-M FIN */
+  /* LOT MECEF-CAISSE DEBUT */
+  await etape(async () => {
+    scenario('Vague 300 : lot MECEF-CAISSE, l’écran « Boîtier de ce poste » est celui de la CAISSE (mode, imprimante, test du boîtier, état de la caisse) sans la fiscalité de la clinique ; « Tester le boîtier » est un geste réservé distinct du réglage, son résultat est NOMMÉ et jamais « relié » ; le moteur refuse sans le droit');
+    erreursJS = [];
+    const CAIS300 = { role: 'caissier', nom: 'CAIS300', nomComplet: 'CAIS300', fonction: 'caissier', identifiant: 's300.caissier', secteur: 'DIR' };
+    await poserSessionServeur(CAIS300);
+    await ouvrir('mecef-boitier.html');
+    const ecran = await page.evaluate(async () => {
+      const boutons = [...document.querySelectorAll('#page-content button')].map((b) => b.textContent.replace(/\s+/g, ' ').trim());
+      const texte = (document.querySelector('#page-content') || {}).textContent || '';
+      const bt = document.querySelector('[data-tester-boitier]');
+      if (bt) bt.click();
+      await new Promise((r) => setTimeout(r, 400));
+      const zone = document.querySelector('[data-zone-test]');
+      return { boutons, texte, resultat: zone ? zone.getAttribute('data-resultat-test') : null, zoneTexte: zone ? zone.textContent : '' };
+    });
+    verifier('La caisse ouvre « Boîtier de ce poste » et y trouve « Régler le mode », « Régler l’imprimante » et « Tester le boîtier »',
+      ['Régler le mode', 'Régler l’imprimante', 'Tester le boîtier'].every((b) => ecran.boutons.some((x) => x.indexOf(b) >= 0)), JSON.stringify(ecran.boutons));
+    verifier('L’écran de la caisse ne porte PAS la fiscalité de la clinique (ni « Mentions portées sur chaque facture », ni « Paramètres fiscaux »)',
+      !/Mentions portées sur chaque facture|Paramètres fiscaux/.test(ecran.texte) && /État de la caisse/.test(ecran.texte), ecran.texte.slice(0, 200));
+    verifier('« Tester le boîtier » nomme son résultat à l’écran (appareil de démonstration, aucune connexion réelle, jamais « relié »)',
+      ecran.resultat === 'APPAREIL_DE_DEMONSTRATION' && /aucune connexion réelle/.test(ecran.zoneTexte) && !/relié/.test(ecran.zoneTexte.replace(/jamais « relié »/g, '')), JSON.stringify({ r: ecran.resultat, t: ecran.zoneTexte.slice(0, 200) }));
+    const moteur = await page.evaluate(() => {
+      const PR = window.SIGH.parcours, N = window.SIGH.nav, S = window.SIGH.store;
+      const sauve = S.session && S.session();
+      const lire = (role) => { S.setSession({ role, nom: 'S300', nomComplet: 'S300', fonction: role }); return { droit: PR.mecef.peutGeste(PR.mecef.GESTE_TESTER), r: PR.mecef.testerBoitier() }; };
+      const out = { caissier: lire('caissier'), da: lire('da'), admin: lire('admin'), medecin: lire('medecin'), distincts: PR.mecef.GESTE_TESTER !== PR.mecef.GESTE_MODE && PR.mecef.GESTE_TESTER !== PR.mecef.GESTE_IMPRIMANTE,
+        porteurs: N.rolesAvecGeste(PR.mecef.GESTE_TESTER).sort().join(','), mode: N.rolesAvecGeste(PR.mecef.GESTE_MODE).sort().join(','), imp: N.rolesAvecGeste(PR.mecef.GESTE_IMPRIMANTE).sort().join(',') };
+      if (sauve) S.setSession(sauve);
+      return out;
+    });
+    verifier('Le moteur : le caissier, la DAF et l’administrateur testent (résultat nommé) ; un médecin est REFUSÉ en nommant (TEST_BOITIER_RESERVE)',
+      moteur.caissier.droit && moteur.da.droit && moteur.admin.droit && !moteur.medecin.droit && moteur.caissier.r.ok && moteur.medecin.r.ok === false && moteur.medecin.r.code === 'TEST_BOITIER_RESERVE', JSON.stringify(moteur));
+    verifier('Les trois gestes (régler le mode, régler l’imprimante, tester) sont DISTINCTS et détenus d’origine par admin, caissier, da',
+      moteur.distincts && moteur.porteurs === 'admin,caissier,da' && moteur.mode === 'admin,caissier,da' && moteur.imp === 'admin,caissier,da', JSON.stringify(moteur));
+    verifier('Aucune erreur JavaScript', erreursJS.filter((x) => !/Failed to load resource|403|404|409|413|415|401/.test(x)).length === 0, erreursJS.join(' | '));
+  });
+  /* LOT MECEF-CAISSE FIN */
 
   /* LOT MIL DEBUT (Vagues 290 à 292) : plus aucune année écrite (numéros, paie, agrégats), horloge posée au 31/12/2026 puis au 01/01/2027 */
   await etape(async () => {

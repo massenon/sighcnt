@@ -1407,6 +1407,10 @@
         "href": "pages/mecef-journal.php"
        },
        {
+        "label": "Boîtier de ce poste",
+        "href": "pages/mecef-boitier.php"
+       },
+       {
         "label": "Configuration fiscale",
         "href": "pages/mecef-config.php"
        }
@@ -2462,7 +2466,7 @@
     ]
    }
   ],
-  "pied": "346 écrans métier recensés au manifeste, plus 23 pages d’accès et système.",
+  "pied": "347 écrans métier recensés au manifeste, plus 23 pages d’accès et système.",
   "retour": "Retour à l’application",
   "homeAdmin": "dash-admin"
  },
@@ -2474,7 +2478,7 @@
    },
    {
     "label": "Écrans disponibles",
-    "valeur": "346"
+    "valeur": "347"
    },
    {
     "label": "Règles de gestion appliquées",
@@ -2795,7 +2799,7 @@
    "Modules fonctionnels",
    "33",
    "Écrans disponibles",
-   "346",
+   "347",
    "Règles de gestion appliquées",
    "14",
    "Profils d’utilisateur",

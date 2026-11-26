@@ -803,7 +803,10 @@
   /* ==========================================================================
    * CONFIGURATION FISCALE
    * ======================================================================== */
-  global.SIGH.screen('mecef-config', {
+  /* Lot MECEF-CAISSE (26/11/2026) : UNE fabrique, DEUX écrans. « Configuration fiscale » (complet, réservé à la comptabilité et à la Direction) et « Boîtier de ce poste » (restreint : le mode, l'imprimante,
+     le test du boîtier et l'état de la caisse, SANS la fiscalité de la clinique), l'écran de la caisse. Les mêmes cartes, les mêmes gestes réservés : aucune règle écrite deux fois. */
+  function ecranMecef(id, restreint, surcharge) {
+  var base = {
     title: 'Configuration fiscale',
     description: 'Paramètres d’émission : identifiants légaux, numérotation, taux de TVA et préfixes.',
     regle: 'Cet écran <strong>affiche</strong> la configuration fiscale en vigueur (identité de la clinique, régime de TVA, taux d’AIB, préfixes). Elle est lue des référentiels du logiciel et <strong>ne se modifie pas ici</strong>, à une exception : le <strong>mode de certification</strong> (boîtier ou e-MECeF) et l’<strong>imprimante de caisse</strong>, réglés par deux droits réservés de la fiche du rôle (administrateur et Directrice Administrative d’origine). L’identité se règle à « Identité & papier à en-tête », le régime de TVA est arrêté par la comptabilité. Rien n’est saisi facture par facture.',
@@ -906,15 +909,7 @@
         f,
         el('div.mt-4.flex.flex-wrap.gap-2', null, [
           /* Lot MECEF-CAISSE : commande d'écriture ABSENTE sans le geste réservé `tester_boitier` ; le moteur refuse aussi. Le test n'annonce jamais une connexion qu'aucun appareil n'a établie. */
-          !PR.mecef.peutGeste(PR.mecef.GESTE_TESTER) ? null : K.btn('Tester le boîtier', {
-            icon: 'plug-zap',
-            attrs: { 'data-tester-boitier': '' },
-            onclick: function () {
-              var r = PR.mecef.testerBoitier();
-              if (!r.ok) { U.toast(r.code + ' : ' + r.motif, { type: 'error', detail: r.geste, duration: 9000 }); return; }
-              U.toast(r.code + ' : ' + r.motif, { type: r.demonstration ? 'info' : 'warning', detail: r.geste || 'Le modèle, l’interface et le protocole du boîtier ne figurent dans aucun document remis.', duration: 9000 });
-            },
-          }),
+          boutonTester(null),
         ]),
       ])));
       /* L'ÉTAT DE LA CAISSE (lot MECEF-M) : ce qui est encaissé sans être normalisé, les avoirs en attente À PART ; un montant qui ne se calcule pas se DIT. */
@@ -987,6 +982,44 @@
         return U.card('Imprimante de caisse', zone);
       }
 
+      /* LE TEST DU BOÎTIER (lot MECEF-CAISSE) : commande ABSENTE sans le geste réservé `tester_boitier`, le moteur refuse aussi (TEST_BOITIER_RESERVE). Il n'écrit rien, ne fabrique aucun numéro fiscal et ne
+         dit jamais « relié » : le résultat est NOMMÉ (code, motif, geste), à l'écran dans [zone] quand l'écran en donne une, et par un message. */
+      function boutonTester(zone) {
+        if (!PR.mecef.peutGeste(PR.mecef.GESTE_TESTER)) return null;
+        return K.btn('Tester le boîtier', {
+          icon: 'plug-zap',
+          attrs: { 'data-tester-boitier': '' },
+          onclick: function () {
+            var r = PR.mecef.testerBoitier();
+            if (!r.ok) { U.toast(r.code + ' : ' + r.motif, { type: 'error', detail: r.geste, duration: 9000 }); return; }
+            var detail = r.geste || 'Le modèle, l’interface et le protocole du boîtier ne figurent dans aucun document remis.';
+            if (zone) {
+              C.clear(zone);
+              zone.appendChild(K.note('<strong>' + r.code + '</strong> : ' + r.motif + ' ' + detail, { tone: r.demonstration ? 'info' : 'warning', icon: 'plug-zap' }));
+              zone.setAttribute('data-resultat-test', r.code);
+            }
+            U.toast(r.code + ' : ' + r.motif, { type: r.demonstration ? 'info' : 'warning', detail: detail, duration: 9000 });
+          },
+        });
+      }
+      function carteBoitier() {
+        var zone = el('div.mt-3', { 'data-zone-test': '' });
+        var bouton = boutonTester(zone);
+        return U.card('Boîtier de facturation normalisée', el('div.space-y-3', null, [
+          K.note('Le boîtier est branché à <strong>ce poste de caisse</strong>. Aucun document remis ne donne son modèle, son interface ni son protocole : le test dit ce qui est vrai (non configuré, ou appareil de démonstration non fiscal), jamais « relié » sans adaptateur réel.', { tone: 'info', icon: 'info' }),
+          bouton ? el('div.flex.gap-2', null, [bouton]) : K.note('Le test se fait par un rôle qui détient le droit « Tester le boîtier » : ' + PR.mecef.nomsRolesGeste(PR.mecef.GESTE_TESTER) + '.', { tone: 'info', icon: 'lock' }),
+          zone,
+        ]));
+      }
+      /* L'ÉCRAN DE LA CAISSE : sans la fiscalité de la clinique. */
+      if (restreint) {
+        host.appendChild(el('div.lg\\:col-span-2', null, [carteMode()]));
+        host.appendChild(carteImprimante());
+        host.appendChild(carteBoitier());
+        host.appendChild(el('div.lg\\:col-span-2', null, [carteEtatCaisse()]));
+        root.appendChild(host);
+        return null;
+      }
       host.insertBefore(el('div.lg\\:col-span-2', null, [carteMode()]), host.firstChild);
       host.insertBefore(el('div.grid.gap-4.lg\\:col-span-2.lg\\:grid-cols-2', null, [carteEtatCaisse(), carteImprimante()]), host.children[1] || null);
       host.appendChild(carte);
@@ -1031,5 +1064,14 @@
         ]);
       }
     },
+  };
+  global.SIGH.screen(id, Object.assign({}, base, surcharge || {}));
+  }
+  ecranMecef('mecef-config', false);
+  ecranMecef('mecef-boitier', true, {
+    title: 'Boîtier de ce poste',
+    description: 'Le mode de certification, l’imprimante de caisse et le test du boîtier branché à ce poste.',
+    regle: 'Cet écran est celui de la <strong>caisse</strong> : le <strong>mode de certification</strong> (boîtier ou e-MECeF) et l’<strong>imprimante de caisse</strong> se règlent ici, par deux droits réservés de la fiche du rôle ; le <strong>test du boîtier</strong> est un troisième droit, distinct, et il n’écrit rien. '
+      + 'Un réglage fait sur un poste de caisse est <strong>signé et déposé à la mère</strong>, qui le vérifie puis le diffuse aux autres postes. La fiscalité de la clinique (identité, taux, numérotation) se lit à « Configuration fiscale ».',
   });
 })(window);

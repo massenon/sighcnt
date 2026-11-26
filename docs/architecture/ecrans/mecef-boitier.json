@@ -1,0 +1,43 @@
+{
+ "id": "mecef-boitier",
+ "module": "MECEF",
+ "domaine": "Finances",
+ "libelleManifeste": "Boîtier de ce poste",
+ "acces": "ouvert",
+ "titre": "Boîtier de ce poste",
+ "description": "Le mode de certification, l’imprimante de caisse et le test du boîtier branché à ce poste.",
+ "fil": [
+  "Accueil",
+  "Finances",
+  "MECeF — Facture normalisée",
+  "Boîtier de ce poste"
+ ],
+ "actions": [
+  "Tableau de bord fiscal",
+  "Factures normalisées",
+  "MECeF — Facture normalisée"
+ ],
+ "regle": [
+  "Boîtier physique : en attente des réponses du fournisseur. Le modèle, l’interface et le protocole du boîtier ne figurent dans aucun document remis (dix questions au fournisseur et à la DGI restent à poser). Aucun numéro n’est fabriqué comme s’il était fiscal : tant que l’adaptateur du boîtier n’est pas branché, une vente reste en attente de certification.",
+  "La liaison réelle n’est pas connue : à vérifier à l’arrière de l’appareil (USB ou Ethernet), puis à régler ici.",
+  "Cette imprimante sort les tickets de caisse (rouleau 80 mm). Elle ne remplace pas le boîtier de certification."
+ ],
+ "onglets": [],
+ "kpis": [],
+ "cartes": [
+  "Mode de certification",
+  "Imprimante de caisse",
+  "Boîtier de facturation normalisée",
+  "État de la caisse"
+ ],
+ "tableaux": [],
+ "commandes": [
+  "Régler le mode",
+  "Régler l’imprimante",
+  "Tester le boîtier",
+  "Voir la file"
+ ],
+ "champs": [],
+ "nbTableaux": 0,
+ "nbKpis": 0
+}

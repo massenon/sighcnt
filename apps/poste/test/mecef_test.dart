@@ -306,7 +306,7 @@ void main() {
     expect(modeMecefDuPoste(m, aujourdhui), 'emecef');
     expect(m.collection('parametres').toutes.where((v) => v['cle'] == 'mecef.mode' && v['valeur'] == 'emecef').length, 1);
     expect(find.textContaining('e-MECeF : non configuré, dossier d’interface DGI requis'), findsOneWidget);
-    await toucher(t, find.text('Tester la connexion au dispositif'));
+    await toucher(t, find.widgetWithText(BoutonSigh, 'Tester le boîtier'));
     expect(find.textContaining('MECEF_NON_CONFIGURE'), findsWidgets);
     expect(find.textContaining('340 ms'), findsNothing);
   });

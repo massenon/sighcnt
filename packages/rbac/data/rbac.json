@@ -3607,6 +3607,11 @@
     1,
     1
    ],
+   "mecef-boitier": [
+    1,
+    1,
+    1
+   ],
    "mecef-config": [
     1,
     1,
@@ -7238,6 +7243,11 @@
     1,
     1
    ],
+   "mecef-boitier": [
+    1,
+    1,
+    1
+   ],
    "mecef-config": [
     1,
     1,
@@ -10020,6 +10030,11 @@
     0
    ],
    "mecef-journal": [
+    1,
+    1,
+    0
+   ],
+   "mecef-boitier": [
     1,
     1,
     0
@@ -13072,6 +13087,11 @@
     0,
     0
    ],
+   "mecef-boitier": [
+    1,
+    0,
+    0
+   ],
    "mecef-config": [
     1,
     0,
@@ -13484,7 +13504,7 @@
     "id": "tester_boitier",
     "libelle": "Tester la liaison avec le boîtier de facturation normalisée (sans rien émettre)",
     "module": "M8",
-    "ecran": "mecef-config",
+    "ecran": "mecef-boitier",
     "rolesDefaut": [
      "admin",
      "da",

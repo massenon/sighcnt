@@ -24,6 +24,7 @@ VerdictDepotMecef deposer({
         maintenant: maintenant ?? DateTime(2026, 11, 26, 9));
 
 void main() {
+  testsTestBoitier();
   test('le TEST du boîtier est un geste distinct des deux gestes de réglage', () {
     expect({mecefGesteMode, mecefGesteImprimante, mecefGesteTester}, hasLength(3));
     expect(mecefGesteTester, 'tester_boitier');
@@ -107,5 +108,49 @@ void main() {
     final c = {'id': 'C', 'etat': mecefEtatAppliquee, 'demandeLe': '2026-11-26T07:00:00'};
     final d = {'id': 'D', 'etat': mecefEtatDeposee, 'statut': 'archive', 'demandeLe': '2026-11-26T06:00:00'};
     expect([for (final x in mecefDemandesEnAttente([a, b, c, d])) x['id']], ['B', 'A']);
+  });
+}
+
+/// LOT MECEF-CAISSE : le TEST du boîtier (geste réservé distinct), résultat NOMMÉ, jamais « relié ».
+class _Branche implements AdaptateurMecef {
+  const _Branche();
+  @override
+  String get mode => 'boitier';
+  @override
+  bool get configure => true;
+  @override
+  RefusMecef? get refus => null;
+  @override
+  Future<ReponseCertification> emettre(DemandeCertification demande) async => throw UnimplementedError();
+}
+
+void testsTestBoitier() {
+  test('TEST DU BOÎTIER : sans le geste réservé, refus nommé TEST_BOITIER_RESERVE (le moteur refuse), même avec un adaptateur', () {
+    final r = mecefTesterBoitier(aDroit: false, adaptateur: const MecefBoitierVide(), libelleRole: 'Médecin', rolesQuiLeDetiennent: 'Caissier, Directrice');
+    expect(r.ok, isFalse);
+    expect(r.code, 'TEST_BOITIER_RESERVE');
+    expect(r.motif, contains('Médecin'));
+    expect(r.geste, contains('Caissier, Directrice'));
+    expect(r.relie, isFalse);
+  });
+
+  test('TEST DU BOÎTIER : adaptateur non configuré, le refus nommé est le RÉSULTAT du test (boîtier et e-MECeF), jamais « relié »', () {
+    final b = mecefTesterBoitier(aDroit: true, adaptateur: const MecefBoitierVide());
+    expect(b.ok, isTrue);
+    expect(b.relie, isFalse);
+    expect(b.mode, 'boitier');
+    expect(b.code, mecefCodeNonConfigure);
+    expect(b.motif, const MecefBoitierVide().refus.motif);
+    final e = mecefTesterBoitier(aDroit: true, adaptateur: const MecefEmecefVide());
+    expect(e.mode, 'emecef');
+    expect(e.code, mecefCodeNonConfigure);
+    expect(e.motif, contains('dossier d’interface DGI requis'));
+  });
+
+  test('TEST DU BOÎTIER : un adaptateur branché sans test défini ne devient pas « relié » (rien ne se devine)', () {
+    final r = mecefTesterBoitier(aDroit: true, adaptateur: const _Branche());
+    expect(r.ok, isTrue);
+    expect(r.relie, isFalse);
+    expect(r.code, 'TEST_NON_DEFINI');
   });
 }

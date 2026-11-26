@@ -1,14 +1,14 @@
 {
  "id": "mecef-config",
  "module": "MECEF",
- "domaine": "Financier",
+ "domaine": "Finances",
  "libelleManifeste": "Configuration fiscale",
  "acces": "ouvert",
  "titre": "Configuration fiscale",
  "description": "Paramètres d’émission : identifiants légaux, numérotation, taux de TVA et préfixes.",
  "fil": [
   "Accueil",
-  "Financier",
+  "Finances",
   "MECeF — Facture normalisée",
   "Configuration fiscale"
  ],
@@ -37,7 +37,7 @@
   "Régler le mode",
   "Voir la file",
   "Régler l’imprimante",
-  "Tester la connexion au dispositif"
+  "Tester le boîtier"
  ],
  "champs": [
   "Raison sociale *",
