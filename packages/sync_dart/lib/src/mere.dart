@@ -1235,6 +1235,14 @@ class Mere {
     annoncerPret(_serveur!.port);
   }
 
+  /// Désactivation de la mère : l'adresse et le secret du relais gardés à l'activation (R91) sont effacés de la base ; un arrêt simple les garde.
+  Future<void> oublierRelais() async {
+    await verrou.executer(() async {
+      await base.poserMeta('relais_adresse', '');
+      await base.poserMeta('relais_secret', '');
+    });
+  }
+
   Future<void> arreter() async {
     horsSite.arreter();
     sms.arreter();

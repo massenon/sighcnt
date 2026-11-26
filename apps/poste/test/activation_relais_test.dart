@@ -119,4 +119,68 @@ void main() {
       await service.arreter();
     }
   });
+
+  Future<Map<String, Object?>> lire(int port, String chemin) async {
+    final c = HttpClient();
+    try {
+      final req = await c.getUrl(Uri.parse('http://127.0.0.1:$port$chemin'));
+      req.headers.set('x-admin', 'adm-test');
+      final rep = await req.close();
+      return (jsonDecode(await utf8.decoder.bind(rep).join()) as Map).cast<String, Object?>();
+    } finally {
+      c.close();
+    }
+  }
+
+  test('R91 : après l’activation, les SMS, la copie hors site et la satisfaction voient le relais saisi', () async {
+    final port = await _portLibre();
+    final service = ServiceMereLocal(config(port));
+    final activation = ActivationMere(stockage: StockageMemoire(), service: service, relaisPour: (_, __) => _RelaisActivation(), portMere: port);
+    try {
+      await activation.activer(relais: 'http://127.0.0.1:${faux.port}', secretMere: 'secret-saisi', cleClinique: 'CLE-DE-CLINIQUE-0123456789');
+      final sms = await lire(port, '/admin/sms/etat');
+      expect(sms['relaisRelie'], isTrue, reason: 'SMS : $sms');
+      expect(faux.recus.where((x) => x.chemin == '/sms/etat' && x.secret == 'secret-saisi'), isNotEmpty,
+          reason: 'la passerelle SMS n’a pas interrogé le relais saisi (reçu : ${faux.recus.map((x) => '${x.chemin}/${x.secret}').toList()})');
+      final horssite = await lire(port, '/admin/horssite/etat');
+      expect(horssite['relaisRelie'], isTrue, reason: 'copie hors site : $horssite');
+      final satisfaction = await service.mere!.satisfaction.etat();
+      expect(satisfaction['relaisRelie'], isTrue, reason: 'satisfaction : $satisfaction');
+    } finally {
+      await service.arreter();
+    }
+  });
+
+  test('R91 : la DÉSACTIVATION efface l’adresse et le secret gardés ; un redémarrage ne rappelle plus le relais', () async {
+    final port = await _portLibre();
+    final service = ServiceMereLocal(config(port));
+    final activation = ActivationMere(stockage: StockageMemoire(), service: service, relaisPour: (_, __) => _RelaisActivation(), portMere: port);
+    await activation.activer(relais: 'http://127.0.0.1:${faux.port}', secretMere: 'secret-saisi', cleClinique: 'CLE-DE-CLINIQUE-0123456789');
+    await activation.desactiver(secretMere: 'secret-saisi');
+    faux.recus.clear();
+    final apres = ServiceMereLocal(config(port));
+    try {
+      await apres.demarrer();
+      final r = await _codeMobile(port);
+      expect(r.statut, isNot(200), reason: 'après désactivation, aucun relais ne doit rester : ${r.corps}');
+      expect((await lire(port, '/admin/sms/etat'))['relaisRelie'], isFalse);
+      expect(faux.recus, isEmpty);
+    } finally {
+      await apres.arreter();
+    }
+  });
+
+  test('R91 : un ARRÊT simple de la mère (console) garde le relais, seule la désactivation l’efface', () async {
+    final port = await _portLibre();
+    final premier = ServiceMereLocal(config(port));
+    await premier.demarrer(relais: 'http://127.0.0.1:${faux.port}', secretRelais: 'secret-saisi');
+    await premier.arreter();
+    final second = ServiceMereLocal(config(port));
+    try {
+      await second.demarrer();
+      expect((await lire(port, '/admin/sms/etat'))['relaisRelie'], isTrue);
+    } finally {
+      await second.arreter();
+    }
+  });
 }

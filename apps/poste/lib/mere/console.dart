@@ -407,7 +407,7 @@ class _ConsoleMereState extends State<ConsoleMere> {
         BoutonSigh(libelle: 'Générer le code', onPressed: () => Navigator.of(context, rootNavigator: true).pop(nom.text.trim())),
       ],
     );
-    if (etiquette == null || etiquette.isEmpty) return;
+    if (etiquette == null || etiquette.isEmpty || !mounted) return;
     // Reprise sighcbg R92 : le navigateur RACINE est pris AVANT l'attente. Un code de téléphone attend le relais ; si la console est reconstruite pendant ce temps,
     // son contexte n'est plus monté alors que le code est déjà consommé : l'affichage ne doit jamais dépendre de lui.
     final racine = Navigator.of(context, rootNavigator: true).context;

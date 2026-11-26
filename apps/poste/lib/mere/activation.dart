@@ -77,7 +77,8 @@ abstract class ServiceMere {
 
   /// [relais] et [secretRelais] : ceux saisis à l'activation (reprise sighcbg R91) ; vides au redémarrage d'une mère déjà activée, qui les relit de sa base.
   Future<void> demarrer({String relais = '', String secretRelais = ''});
-  Future<void> arreter();
+  /// [oublierRelais] : la désactivation efface l'adresse et le secret du relais gardés par la mère ; un arrêt simple (console de la mère) les garde.
+  Future<void> arreter({bool oublierRelais = false});
 }
 
 /// Service réel : `packages/sync_dart` dans le processus de l'application.
@@ -97,10 +98,14 @@ class ServiceMereLocal implements ServiceMere {
     _mere = m;
   }
 
+  /// La mère démarrée (tests et lecture seule).
+  Mere? get mere => _mere;
+
   @override
-  Future<void> arreter() async {
+  Future<void> arreter({bool oublierRelais = false}) async {
     final m = _mere;
     _mere = null;
+    if (oublierRelais) await m?.oublierRelais();
     await m?.arreter();
   }
 }
@@ -201,7 +206,7 @@ class ActivationMere {
       {required String secretMere}) async {
     final p = await parametres();
     if (p.mode != ModePoste.mere) return (parametres: p, avertissement: null);
-    await service.arreter();
+    await service.arreter(oublierRelais: true);
     String? avertissement;
     try {
       await relaisPour(p.relais, secretMere.trim()).desactiver(p.uuidPoste);

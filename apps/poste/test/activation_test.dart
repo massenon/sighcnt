@@ -37,7 +37,7 @@ class FauxService implements ServiceMere {
   }
 
   @override
-  Future<void> arreter() async => marche = false;
+  Future<void> arreter({bool oublierRelais = false}) async => marche = false;
 }
 
 void main() {
