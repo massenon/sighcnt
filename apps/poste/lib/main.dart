@@ -22,6 +22,7 @@ import 'sync/service_demandes_import.dart';
 import 'sync/service_propositions_tarif.dart';
 import 'sync/service_demandes_validation.dart';
 import 'sync/service_demandes_identite.dart';
+import 'sync/service_demandes_mecef.dart';
 import 'sync/service_fichiers.dart';
 import 'sync/service_verdicts_import.dart';
 import 'donnees/tarifs_poste.dart';
@@ -354,6 +355,7 @@ Future<void> main() async {
     ServicePropositionsTarif? propositionsTarif;
     ServiceDemandesValidation? demandesValidation;
     ServiceDemandesIdentite? demandesIdentite;
+    ServiceDemandesMecef? demandesMecef;
     void demarrerPontMere() {
       final transport = TransportMereLocale(port: 9000, admin: secretAdmin.isEmpty ? 'admin-local' : secretAdmin);
       // La mère prend ses numéros de dossier dans le même carnet que les fileuls (RG-01).
@@ -371,6 +373,8 @@ Future<void> main() async {
       demandesValidation ??= ServiceDemandesValidation(magasin)..demarrer();
       // Lot IDENT : la mère applique les DEMANDES D'IDENTITÉ des fileuls habilités (droit de la fiche RBAC revérifié sous le rôle de l'auteur, version datée ajoutée puis propagée).
       demandesIdentite ??= ServiceDemandesIdentite(magasin)..demarrer();
+      // Lot MECEF-CAISSE : la mère applique les DEMANDES DE RÉGLAGE MECeF (mode, imprimante) des caisses (geste réservé revérifié sous le rôle de l'auteur, réglage posé puis propagé).
+      demandesMecef ??= ServiceDemandesMecef(magasin)..demarrer();
     }
     PontActivite creerPontFileul() => PontActivite(
         magasin,

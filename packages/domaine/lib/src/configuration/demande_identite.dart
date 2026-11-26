@@ -17,6 +17,7 @@
 library;
 
 import '../droits/matrice.dart';
+import '../mecef/demande_mecef.dart' show mecefCollectionDemandes;
 import '../validation/validation.dart' show valInstant;
 import 'cfa_regles.dart' show CfaFiche;
 import 'cfb_fiscal_date.dart';
@@ -28,7 +29,8 @@ const String idCollectionDemandes = 'demandesIdentite';
 const String idCollectionOptions = 'optionsImpression';
 
 /// Identité, demandes et options d'impression : un réglage de CLINIQUE. Jamais vers un téléphone (RG-13) : aucun écran du mobile ne les lit.
-const Set<String> collectionsIdentiteJamaisMobile = {'identiteLegale', idCollectionDemandes, idCollectionOptions};
+/// Le lot MECEF-CAISSE y ajoute les demandes de réglage MECeF d'un fileul (même nature : un réglage de clinique signé).
+const Set<String> collectionsIdentiteJamaisMobile = {'identiteLegale', idCollectionDemandes, idCollectionOptions, mecefCollectionDemandes};
 
 const String idEtatDeposee = 'deposee', idEtatAppliquee = 'appliquee', idEtatRefusee = 'refusee';
 

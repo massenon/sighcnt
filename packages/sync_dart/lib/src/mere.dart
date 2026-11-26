@@ -112,6 +112,9 @@ const familleDeBase = <String, String>{
   // Lot IDENT : la DEMANDE d'identité d'un fileul habilité (version datée de l'identité légale et/ou options d'impression, signée). Le fileul la dépose, la mère revérifie le droit de la fiche RBAC
   // sous le rôle de l'auteur, ajoute la version et complète du verdict sur la même fiche, champ à champ dans les deux sens. Jamais vers un téléphone (RG-13).
   'demandesIdentite': 'A',
+  // Lot MECEF-CAISSE : la DEMANDE de réglage MECeF (mode, imprimante) d'un fileul habilité, signée. Le fileul la dépose, la mère revérifie le geste réservé sous le rôle de l'auteur, pose le réglage
+  // (registre des paramètres, qui descend aux fileuls) et complète du verdict sur la même fiche. Jamais vers un téléphone (RG-13).
+  'demandesMecef': 'A',
   // Lot D5 : les METADONNÉES des fichiers numérisés voyagent par le journal comme toute fiche (le binaire voyage à part, par empreinte, `fichiers_mere.dart`). Le courrier et le
   // document du patient portent `fichier` ; le registre `fichiers` est une fiche par empreinte, AJOUT SEUL (famille B).
   'courriers': 'A', 'documentsPatient': 'A', 'fichiers': 'B',

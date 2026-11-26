@@ -30,6 +30,7 @@ d.RefusMecef? reglerImprimanteDuPoste(Magasin m,
     required String? liaison,
     required String dateEffet,
     required String? motif,
+    String? auteur,
     DateTime Function()? horloge}) {
   final h = horloge ?? m.horloge;
   final auj = d.parametreDateIso(h());
@@ -46,7 +47,7 @@ d.RefusMecef? reglerImprimanteDuPoste(Magasin m,
   if (refus != null) return refus;
   final avant = imprimanteDuPoste(m, DateTime.parse(dateEffet));
   final valeur = d.imprimanteValeurJson(modele: avant.modele, type: avant.type, largeurMm: avant.largeurMm, liaison: liaison!, nom: nom!.trim());
-  final service = serviceParametres(m, auteur: () => m.utilisateur, horloge: h);
+  final service = serviceParametres(m, auteur: () => auteur ?? m.utilisateur, horloge: h);
   try {
     final w = service.regler(d.mecefCleImprimante, valeur, dateEffet, motif: (motif ?? '').trim());
     if (!w.ok) return d.RefusMecef('IMPRIMANTE_REGLAGE_REFUSE', w.refus!.motif, w.refus!.geste);
@@ -66,14 +67,16 @@ d.RefusMecef? reglerModeMecefDuPoste(Magasin m,
     required bool fileul,
     required String libelleRole,
     required String rolesQuiLeDetiennent,
+    String? auteur,
+    String? motif,
     DateTime Function()? horloge}) {
   final h = horloge ?? m.horloge;
   final refus = d.mecefModeControler(mode: mode, aDroit: gesteAccorde, fileul: fileul, libelleRole: libelleRole, rolesQuiLeDetiennent: rolesQuiLeDetiennent);
   if (refus != null) return refus;
   final avant = modeMecefDuPoste(m, h());
-  final service = serviceParametres(m, auteur: () => m.utilisateur, horloge: h);
+  final service = serviceParametres(m, auteur: () => auteur ?? m.utilisateur, horloge: h);
   try {
-    final w = service.regler(d.mecefCleMode, mode, d.parametreDateIso(h()), motif: 'Réglé à « Configuration fiscale ».');
+    final w = service.regler(d.mecefCleMode, mode, d.parametreDateIso(h()), motif: motif ?? 'Réglé à « Configuration fiscale ».');
     if (!w.ok) return d.RefusMecef(w.refus!.code, w.refus!.motif, w.refus!.geste);
   } on EcritureRefusee catch (e) {
     return d.RefusMecef('FILEUL_LECTURE_SEULE', e.motif, 'Régler le mode sur le poste mère : ce poste le reçoit par le journal.');

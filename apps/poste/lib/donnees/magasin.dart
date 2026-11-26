@@ -433,6 +433,8 @@ class Magasin {
     'demandesValidation': 'CFG',
     // Lot IDENT : les demandes d'identité d'un fileul habilité et les options d'impression de la clinique (famille R, voyagent avec l'identité).
     'demandesIdentite': 'CFG',
+    // Lot MECEF-CAISSE : les demandes de réglage MECeF (mode, imprimante) d'un fileul habilité.
+    'demandesMecef': 'M8',
     'optionsImpression': 'CFG',
     'visitesHospi': 'M3',
     'appels': 'M2',

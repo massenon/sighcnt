@@ -52,6 +52,8 @@ const Set<String> collectionsActivite = {
   // Lot IDENT : les DEMANDES D'IDENTITÉ d'un fileul habilité (une version datée de l'identité légale et/ou des options d'impression, signées : auteur, rôle, date de SIGNATURE). Le fileul la dépose,
   // la MÈRE revérifie le droit de la fiche RBAC sous le rôle de l'auteur, ajoute la version et la propage par la configuration, puis écrit le verdict sur la même fiche. Jamais vers un téléphone (RG-13).
   'demandesIdentite',
+  // Lot MECEF-CAISSE : les demandes de réglage MECeF d'un fileul habilité (signées), que la mère applique sous le rôle de l'auteur. Jamais vers un téléphone (RG-13).
+  'demandesMecef',
   // Lot D5 (EF-SYNC-18) : les MÉTADONNÉES des fichiers numérisés. La fiche d'un courrier ou d'un document du patient porte `fichier` (empreinte, nom, nom normalisé, type, taille, pages) ;
   // le registre `fichiers` est une fiche par empreinte (AJOUT SEUL, identité commune : deux postes qui déposent le même fichier ne font qu'une fiche). Le BINAIRE ne passe jamais par
   // ici : il voyage à part, par morceaux avec reprise (`service_fichiers.dart`). Jamais vers un téléphone (RG-13).
