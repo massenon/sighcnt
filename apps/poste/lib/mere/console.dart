@@ -408,6 +408,9 @@ class _ConsoleMereState extends State<ConsoleMere> {
       ],
     );
     if (etiquette == null || etiquette.isEmpty) return;
+    // Reprise sighcbg R92 : le navigateur RACINE est pris AVANT l'attente. Un code de téléphone attend le relais ; si la console est reconstruite pendant ce temps,
+    // son contexte n'est plus monté alors que le code est déjà consommé : l'affichage ne doit jamais dépendre de lui.
+    final racine = Navigator.of(context, rootNavigator: true).context;
     try {
       final String code;
       String? cle;
@@ -418,9 +421,9 @@ class _ConsoleMereState extends State<ConsoleMere> {
       } else {
         code = await widget.client.codeAppareil(etiquette);
       }
-      if (!mounted) return;
+      if (!racine.mounted) return;
       await afficherModale<void>(
-        context,
+        racine,
         titre: 'Code d’appairage',
         taille: TailleModale.sm,
         corps: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -437,9 +440,9 @@ class _ConsoleMereState extends State<ConsoleMere> {
         ]),
         pied: (fermer) => [BoutonSigh(libelle: 'Fermer', onPressed: fermer)],
       );
-      await _actualiser();
+      if (mounted) await _actualiser();
     } catch (e) {
-      if (mounted) ToastsSigh.afficher(context, '$e', type: TypeToast.erreur);
+      if (racine.mounted) ToastsSigh.afficher(racine, '$e', type: TypeToast.erreur);
     }
   }
 

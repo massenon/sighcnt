@@ -281,12 +281,14 @@ class _EtatCodes extends RlsEtatEcran<EcranRlsCodes> {
             ]);
     if (v == null || !contexte.mounted) return;
     final etiquette = '${v['etiquette']}'.trim();
+    // Reprise sighcbg R92 : le navigateur RACINE est pris avant l'attente de l'émission (voir `mere/console.dart`).
+    final racine = Navigator.of(contexte, rootNavigator: true).context;
     try {
       if (client == null) throw MrbIndisponible('Aucune liaison avec le service de la mère sur ce poste.');
       final code = await client.codeAppareil(etiquette);
       _emis.insert(0, (etiquette: etiquette, quand: c.aujourdhui));
-      if (!contexte.mounted) return;
-      await afficherModale<void>(contexte,
+      if (!racine.mounted) return;
+      await afficherModale<void>(racine,
           titre: 'Code d’appairage émis',
           sousTitre: etiquette,
           taille: TailleModale.sm,
@@ -298,7 +300,7 @@ class _EtatCodes extends RlsEtatEcran<EcranRlsCodes> {
           ]),
           pied: (fermer) => [BoutonSigh(libelle: 'Fermer', onPressed: fermer)]);
     } catch (e) {
-      if (contexte.mounted) ToastsSigh.afficher(contexte, 'Code non émis : ${e is MrbIndisponible ? e.motif : mrbCause(e)}', type: TypeToast.erreur);
+      if (racine.mounted) ToastsSigh.afficher(racine, 'Code non émis : ${e is MrbIndisponible ? e.motif : mrbCause(e)}', type: TypeToast.erreur);
     }
     await actualiser();
   }
