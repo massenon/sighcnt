@@ -138,20 +138,37 @@ class KpiSigh extends StatelessWidget {
       );
 }
 
-/// `U.kpiGrid(specs, cols)` : grille gap 12, 4 colonnes en large (2 en dessous de 1024 px, 1 sous 640 px quand `serre`).
+/// `U.kpiGrid(specs, cols)` : grille gap 12, 4 colonnes en large (2 en dessous de 1024 px).
+/// Lot R99 : dans une rangée, toutes les cartes ont la MÊME hauteur (la plus haute de la rangée) ; une rangée déjà alignée ne change pas.
+/// `selonNombre` : colonnes de la console (autant que de cartes jusqu'à 4 dès 1024 px, 2 dès 640 px, 1 en dessous) ; `espace` : écart entre cartes.
 class KpiGrilleSigh extends StatelessWidget {
-  const KpiGrilleSigh({super.key, required this.kpis, this.colonnes});
-  final List<KpiSigh> kpis;
+  const KpiGrilleSigh({super.key, required this.kpis, this.colonnes, this.selonNombre = false, this.espace = 12});
+  final List<Widget> kpis;
   final int? colonnes;
+  final bool selonNombre;
+  final double espace;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (_, c) {
-        final n = colonnes ?? (c.maxWidth >= 1024 ? 4 : 2);
-        final l = (c.maxWidth - 12 * (n - 1)) / n;
-        return Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: [for (final k in kpis) SizedBox(width: l, child: k)]);
+        final n = colonnes ??
+            (selonNombre
+                ? (c.maxWidth >= 1024 ? kpis.length.clamp(1, 4) : (c.maxWidth >= 640 ? 2 : 1))
+                : (c.maxWidth >= 1024 ? 4 : 2));
+        final l = (c.maxWidth - espace * (n - 1)) / n - 0.01;
+        final rangees = <Widget>[];
+        for (var i = 0; i < kpis.length; i += n) {
+          final lot = kpis.skip(i).take(n).toList();
+          rangees.add(IntrinsicHeight(
+              child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            for (final (j, k) in lot.indexed) ...[
+              if (j > 0) SizedBox(width: espace),
+              SizedBox(width: l, child: k),
+            ],
+          ])));
+        }
+        return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          for (final (i, r) in rangees.indexed) ...[if (i > 0) SizedBox(height: espace), r],
+        ]);
       });
 }
 

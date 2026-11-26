@@ -130,11 +130,7 @@ abstract class EtatEcranMra<W extends EcranMra> extends State<W> {
 }
 
 /// Rangée de KPI : quatre colonnes dès 1024 px, deux dès 640, une en dessous.
-Widget grilleKpi(List<KpiSigh> kpis) => LayoutBuilder(builder: (_, c) {
-      final n = c.maxWidth >= 1024 ? kpis.length.clamp(1, 4) : (c.maxWidth >= 640 ? 2 : 1);
-      final l = (c.maxWidth - 16 * (n - 1)) / n;
-      return Wrap(spacing: 16, runSpacing: 16, children: [for (final k in kpis) SizedBox(width: l - 0.01, child: k)]);
-    });
+Widget grilleKpi(List<KpiSigh> kpis) => KpiGrilleSigh(kpis: kpis, selonNombre: true, espace: 16);
 
 /// Valeur de KPI à partir d'une lecture : le nombre, ou « non disponible » avec la raison en indice.
 KpiSigh kpiMra(String libelle, Object? valeur, {String? indice, TonSigh ton = TonSigh.navy, IconData? icone}) => KpiSigh(
