@@ -1,4 +1,4 @@
-/// M10 (B) — planning & gardes, statistiques de garde / de permanence / de présence, registre des présences, évaluations NS 131, sanctions, primes NS 132.
+/// M10 (B) — planning & gardes, statistiques de garde / de permanence / de présence, registre des présences, évaluations, sanctions, primes.
 /// Symboles préfixés `rhb` / `Rhb`. Source : `prototype_html/assets/js/modules/m10-rh.js` et `data.js` ; vecteurs : `test/vecteurs/rhb.json`
 /// (engendrés par `prototype_html/build/vecteurs-rh-b.js`, écrans montés dans Chrome).
 library;
@@ -78,7 +78,7 @@ const rhbReglesPlanning = <RhbRegle>[
       'Rotation « G » (garde 24 h), « S » (soirée de 18h à 8h) et « R » (repos).'),
   RhbRegle(['aide_soignant', 'entretien'], 'Incinération des déchets de l’hôpital', ['incineration'], null, 7,
       'NS n° 132/07/DM/DA/CNT/2026 — prime d’incinération',
-      'Incinération des déchets hospitaliers, poste hebdomadaire rémunéré 5 000 FCFA par mois au titre de la prime d’incinération (NS 132).',
+      'Incinération des déchets hospitaliers, poste hebdomadaire rémunéré 5 000 FCFA par mois au titre de la prime d’incinération.',
       honoraire: 5000, honorairePeriodicite: 'mensuelle'),
 ];
 

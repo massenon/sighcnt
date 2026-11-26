@@ -104,7 +104,7 @@
     return out;
   }
 
-  /* Fonctions = colonnes de la grille des primes NS 132 */
+  /* Fonctions = colonnes de la grille des primes */
   var FONCTIONS = [
     { id: 'aide_soignant', label: 'Aide-soignant(e)', categorie: 'Paramédical' },
     { id: 'caissiere', label: 'Caissière', categorie: 'Administratif' },
@@ -1326,7 +1326,7 @@
       honoraire: 5000, honoraireMode: 'fixe', honorairePeriodicite: 'mensuelle',
       source: 'NS n° 132/07/DM/DA/CNT/2026 — prime d’incinération',
       mention: 'Incinération des déchets hospitaliers, poste hebdomadaire rémunéré '
-        + '5 000 FCFA par mois au titre de la prime d’incinération (NS 132).',
+        + '5 000 FCFA par mois au titre de la prime d’incinération.',
     },
   ];
 
@@ -1771,7 +1771,7 @@
       id: 'CC' + C.pad(i + 1, 2), statut: 'actif', code: c.id,
       libelle: c.label, type: c.type, responsable: null,
       source: 'Axes analytiques arrêtés par la Direction le 06/09/2026 — '
-        + 'les six secteurs porteurs de recette (NS 145) plus la Direction, transverse.',
+        + 'les six secteurs porteurs de recette plus la Direction, transverse.',
     };
   });
 
@@ -2678,7 +2678,7 @@
     { domaine: 'Stock / Pharmacie', etats: ['Bon d’expression de besoins', 'Bon de commande', 'Bon de livraison', 'Bon de sortie de stock', 'État d’inventaire', 'État des produits périmés', 'État des alertes de stock', 'Étiquettes produits'] },
     { domaine: 'Facturation', etats: ['Facture normalisée MECeF', 'Facture pro-forma', 'Reçu de paiement', 'Avoir', 'État de caisse journalier', 'Historique des paiements'] },
     { domaine: 'Assurances', etats: ['Facture mensuelle par assureur', 'État des créances', 'Lettre de relance', 'État des prises en charge'] },
-    { domaine: 'RH', etats: ['Contrat de travail', 'Fiche employé', 'Fiche d’évaluation (NS 131)', 'Planning de garde/permanence', 'État des présences', 'État des congés', 'Notification de sanction'] },
+    { domaine: 'RH', etats: ['Contrat de travail', 'Fiche employé', 'Fiche d’évaluation', 'Planning de garde/permanence', 'État des présences', 'État des congés', 'Notification de sanction'] },
     { domaine: 'Paie', etats: ['Bulletin de paie', 'Fiche de solde mensuelle', 'Journal de paie', 'État des cotisations CNSS', 'État ITS', 'État VPS', 'État des primes'] },
     { domaine: 'Comptabilité', etats: ['Journaux comptables', 'Grand livre', 'Balance générale', 'Balance âgée', 'Tableau d’amortissement', 'État de rapprochement bancaire', 'Bilan', 'Compte de résultat', 'Tableau des flux de trésorerie'] },
     { domaine: 'Administration', etats: ['Registre des courriers', 'Compte rendu de réunion', 'Plan annuel de travail', 'Note de service'] },

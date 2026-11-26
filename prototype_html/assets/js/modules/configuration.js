@@ -176,7 +176,7 @@
   global.SIGH.screen('cfg-organisation', {
     title: 'Organisation & organigramme',
     description: 'Secteurs de la clinique, structure hiérarchique et rôles qui en découlent.',
-    regle: 'Deux référentiels administrables. Les <strong>secteurs (NS 145/08/DA/CNT/2026)</strong> donnent la maille '
+    regle: 'Deux référentiels administrables. Les <strong>secteurs</strong> donnent la maille '
       + 'réelle des habilitations et de l’évaluation des services. L’<strong>organigramme</strong> pilote la matrice RBAC : '
       + 'chaque poste porte un rôle qui détermine son périmètre d’accès. '
       + '<strong>RG-14</strong> — retirer un secteur ou un poste l’archive : rien n’est supprimé, tout se restaure.',
@@ -191,14 +191,14 @@
       var host = el('div.space-y-4');
 
       host.appendChild(U.kpiGrid([
-        { label: 'Secteurs de la clinique', value: C.num(colSecteurs().active().length), icon: 'layers', tone: 'navy', hint: 'NS 145 du 06/08/2026' },
+        { label: 'Secteurs de la clinique', value: C.num(colSecteurs().active().length), icon: 'layers', tone: 'navy', hint: 'note de service du 06/08/2026' },
         { label: 'Postes de l’organigramme', value: C.num(colPostes().active().length), icon: 'network', tone: 'info' },
         { label: 'Effectif porté', value: C.num(effectifTotal(arbreDepuisCollection())), icon: 'users-round', tone: 'success' },
         { label: 'Rôles RBAC', value: C.num(Object.keys(N.ROLES).length), icon: 'shield', tone: 'neutral' },
       ]));
 
       host.appendChild(U.tabs([
-        { id: 'secteurs', label: 'Secteurs (NS 145)', badge: colSecteurs().active().length, render: ongletSecteurs },
+        { id: 'secteurs', label: 'Secteurs', badge: colSecteurs().active().length, render: ongletSecteurs },
         { id: 'organigramme', label: 'Organigramme', badge: colPostes().active().length, render: ongletOrganigramme },
         { id: 'roles', label: 'Poste → rôle → accès', render: ongletRoles },
       ]));
@@ -2849,7 +2849,7 @@
       root.appendChild(U.tabs([
         { id: 'installation', label: 'Installation et données', render: ongletInstallation },
         { id: 'corbeille', label: 'Corbeille', badge: S.corbeille().length, render: ongletCorbeille },
-        { id: 'bareme', label: 'Barème NS 131', render: ongletBaremeNS131 },
+        { id: 'bareme', label: 'Barème d’évaluation', render: ongletBaremeNS131 },
         { id: 'reinitialisation', label: 'Jeux de test', render: ongletReinitialisation },
         { id: 'relais', label: 'Relais en ligne', render: ongletRelais },
       ]));
@@ -2921,7 +2921,7 @@
         return;
       }
       U.confirm({
-        title: 'Autoriser la modification du barème NS 131 ?',
+        title: 'Autoriser la modification du barème d’évaluation ?',
         message: 'Le barème fixe les <strong>retenues sur salaire</strong>. L’ouvrir rend ses critères et ses '
           + 'taux modifiables depuis l’écran « Évaluations ».<br><br>'
           + 'Chaque modification demandera sa <strong>portée</strong> — évaluations à venir seulement, ou '

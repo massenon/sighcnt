@@ -18,17 +18,17 @@
   "Achats & Fournisseurs"
  ],
  "regle": [
-  "Exprimez ici vos besoins de fournitures — papier, produits d’entretien, stylos, petit matériel. La DAF arbitre, puis l’achat et la distribution suivent : vous voyez l’avancement sans avoir à le demander."
+  "Exprimez ici vos besoins de fournitures — papier, produits d’entretien, stylos, petit matériel. La Direction arbitre, puis l’achat et la distribution suivent : vous voyez l’avancement sans avoir à le demander."
  ],
  "onglets": [
   "Mes demandes",
-  "Arbitrage & validation DAF",
+  "Arbitrage & validation Direction",
   "Besoins validés — achats & logistique",
   "Tous les bons"
  ],
  "kpis": [
   "Mes demandes",
-  "En attente d’arbitrage DAF",
+  "En attente d’arbitrage Direction",
   "Livrés",
   "Montant estimé cumulé"
  ],
@@ -39,7 +39,7 @@
  "tableaux": [],
  "commandes": [
   "Mes demandes0",
-  "Arbitrage & validation DAF9",
+  "Arbitrage & validation Direction9",
   "Besoins validés — achats & logistique7",
   "Tous les bons20",
   "Colonnes",

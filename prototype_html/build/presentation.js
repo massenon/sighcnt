@@ -533,7 +533,7 @@ const COMPLEMENTS = [
     comment: 'Demande d\'analyses d\'un patient externe saisie à l\'accueil (identité, ordonnance extérieure, deux examens cochés), enregistrée, puis « Imprimer le bulletin » dans la fenêtre « Demande enregistrée ».',
     note: null },
   { n: 3, site: 'assets/js/modules/m10-rh.js:2462', page: 'm10-evaluations',
-    comment: 'Écran des évaluations : « Imprimer la note » (note de service du barème NS 131), sans geste préalable.',
+    comment: 'Écran des évaluations : « Imprimer la note » (note de service du barème d’évaluation), sans geste préalable.',
     note: null },
   { n: 4, site: 'assets/js/modules/m12-comptabilite.js:2396', page: 'm12-cloture',
     comment: 'Sur le banc dédié : les brouillons sont validés par l\'écran des écritures, la pré-clôture est contrôlée, le comptable (KASSA, connexion réelle) démarre la clôture de 2026, la Direction administrative (TAKI, connexion réelle) la valide, puis « Procès-verbal » est imprimé.',

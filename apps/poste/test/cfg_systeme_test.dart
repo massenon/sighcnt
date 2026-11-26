@@ -14,7 +14,7 @@ import 'aide_polices.dart';
 import 'm14_aide.dart';
 
 /// cfg-systeme : les règles (corbeille, bilan d'un vidage, libellés de collection) sont rejouées sur les vecteurs de la maquette
-/// (packages/domaine/test/cfb_regles_test.dart) ; ici, l'ÉCRAN — la corbeille qui restaure (RG-14), la porte du barème NS 131 (motif, journal, réglage lu par
+/// (packages/domaine/test/cfb_regles_test.dart) ; ici, l'ÉCRAN — la corbeille qui restaure (RG-14), la porte du barème d’évaluation (motif, journal, réglage lu par
 /// l'écran des évaluations), la bascule des jeux de test (bouton ABSENT quand elle est fermée), le vidage qui garde l'essentiel, l'export, la régénération.
 void main() {
   setUpAll(chargerPolices);
@@ -29,7 +29,7 @@ void main() {
   casM14('ouverture : quatre onglets, quatre indicateurs CALCULÉS sur le magasin, persistance dite honnêtement (en mémoire)', (t) async {
     final m = magasinM14();
     await ouvrirM14(t, m, 'cfg-systeme');
-    for (final k in ['Installation et données', 'Corbeille', 'Barème NS 131', 'Jeux de test']) {
+    for (final k in ['Installation et données', 'Corbeille', 'Barème d’évaluation', 'Jeux de test']) {
       expect(find.text(k), findsWidgets, reason: k);
     }
     final noms = cfbNomsCollections();
@@ -128,7 +128,7 @@ void main() {
     expect(find.text('La corbeille est vide — aucune fiche archivée.'), findsOneWidget);
   });
 
-  casM14('barème NS 131 : fermé par défaut ; l’ouvrir exige un motif, écrit la porte aux réglages (lue par l’écran des évaluations), journalise ; la refermer aussi', (t) async {
+  casM14('barème d’évaluation : fermé par défaut ; l’ouvrir exige un motif, écrit la porte aux réglages (lue par l’écran des évaluations), journalise ; la refermer aussi', (t) async {
     final m = magasinM14();
     await ouvrirM14(t, m, 'cfg-systeme');
     await onglet(t, 'bareme');

@@ -41,7 +41,7 @@
     {
      "libelle": "Agents à évaluer",
      "valeur": "44",
-     "indice": "Barème NS 131"
+     "indice": "Barème d’évaluation"
     }
    ],
    "onglets": [],
@@ -151,7 +151,7 @@
    }
   ],
   "cartes": [
-   "Accès rapides Planning & gardes Garde 24h, permanence, repos Évaluations Barème NS 131 Primes Grille NS 132 Calcul de la paie CNSS, ITS, VPS",
+   "Accès rapides Planning & gardes Garde 24h, permanence, repos Évaluations Barème d’évaluation Primes Grille des primes Calcul de la paie CNSS, ITS, VPS",
    "Effectif par fonction Infirmier(ère) 8 Aide-soignant(e) 8 Médecin 4 Sage-femme 3 Dispensatrice 3 Accueil / Secrétaire médical 3 Agent de sécurité 3 Agent d’entretien 3 Comptable 2 TSL (Technicien Supérieur de Laboratoire) 2 Caissière 2 Direction 1 Gestionnaire de stock 1 Chauffeur coursier 1",
    "Répartition par service",
    "Masse salariale par service",
@@ -164,11 +164,11 @@
     "pages/m10-planning.php"
    ],
    [
-    "Évaluations Barème NS 131",
+    "Évaluations Barème d’évaluation",
     "pages/m10-evaluations.php"
    ],
    [
-    "Primes Grille NS 132",
+    "Primes Grille des primes",
     "pages/m10-primes.php"
    ],
    [
@@ -688,7 +688,7 @@
     {
      "libelle": "Indicateurs de performance",
      "valeur": "17",
-     "indice": "ils rendent l’évaluation NS 131 mesurable"
+     "indice": "ils rendent l’évaluation mesurable"
     }
    ],
    "onglets": [],
@@ -1479,7 +1479,7 @@
      {
       "libelle": "Indicateurs de performance",
       "valeur": "17",
-      "indice": "ils rendent l’évaluation NS 131 mesurable"
+      "indice": "ils rendent l’évaluation mesurable"
      }
     ],
     "onglets": [],
@@ -1918,7 +1918,7 @@
     {
      "libelle": "Indicateurs de performance",
      "valeur": "17",
-     "indice": "ils rendent l’évaluation NS 131 mesurable"
+     "indice": "ils rendent l’évaluation mesurable"
     }
    ],
    "toasts": [
@@ -2487,25 +2487,25 @@
    "Archiver"
   ],
   "tiroir": {
-   "entete": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assur",
+   "entete": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assur",
    "onglets": [
     "Informations",
     "Planning personnalisé",
     "Planning du mois",
-    "Primes (NS 132)",
+    "Primes",
     "Présences & congés",
     "Évaluations & sanctions",
     "Assurances"
    ],
    "parOnglet": {
     "Informations": {
-     "texte": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Matricule 1 Nom et prénoms BASSONGUI Chabi Séko Sexe Masculin Fonction Médecin Poste Directeur Médical Service Direction Catégorie / échelon E5-2 Date d’embauche 27/06/2018 Ancienneté 8 an(s) 4 mois Numéro CNSS 294011540 Téléphone 0741137731 Situation matrimoniale Célibataire Salaire de base 450 000 FCFA Imprimer Modifier Archiver",
+     "texte": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Matricule 1 Nom et prénoms BASSONGUI Chabi Séko Sexe Masculin Fonction Médecin Poste Directeur Médical Service Direction Catégorie / échelon E5-2 Date d’embauche 27/06/2018 Ancienneté 8 an(s) 4 mois Numéro CNSS 294011540 Téléphone 0741137731 Situation matrimoniale Célibataire Salaire de base 450 000 FCFA Imprimer Modifier Archiver",
      "kpis": [],
      "tableaux": [],
      "notes": []
     },
     "Planning personnalisé": {
-     "texte": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime. Imprimer Modifier Archiver",
+     "texte": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime. Imprimer Modifier Archiver",
      "kpis": [],
      "tableaux": [],
      "notes": [
@@ -2513,19 +2513,19 @@
      ]
     },
     "Planning du mois": {
-     "texte": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune vacation programmée ce mois-ci. Imprimer Modifier Archiver",
+     "texte": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune vacation programmée ce mois-ci. Imprimer Modifier Archiver",
      "kpis": [],
      "tableaux": [],
      "notes": []
     },
-    "Primes (NS 132)": {
-     "texte": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune prime prévue pour cette fonction par la note NS 132. Imprimer Modifier Archiver",
+    "Primes": {
+     "texte": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune prime prévue pour cette fonction par la grille des primes. Imprimer Modifier Archiver",
      "kpis": [],
      "tableaux": [],
      "notes": []
     },
     "Présences & congés": {
-     "texte": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:55 — 15/08/2026 present 07:48 — 14/08/2026 present 07:43 — 13/08/2026 absent — — 12/08/2026 present 07:55 — 11/08/2026 retard 08:28 — 10/08/2026 present 07:53 — 09/08/2026 present 07:52 — 08/08/2026 present 07:59 — 07/08/2026 absent — — 06/08/2026 present 07:52 — 05/08/2026 present 07:56 — 04/08/2026 present 07:59 — 03/08/2026 present 07:45 — 02/08/2026 present 07:42 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé de maternité 21/12/2026 24/12/2026 3 En attente Imprimer Modifier Archiver",
+     "texte": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:55 — 15/08/2026 present 07:48 — 14/08/2026 present 07:43 — 13/08/2026 absent — — 12/08/2026 present 07:55 — 11/08/2026 retard 08:28 — 10/08/2026 present 07:53 — 09/08/2026 present 07:52 — 08/08/2026 present 07:59 — 07/08/2026 absent — — 06/08/2026 present 07:52 — 05/08/2026 present 07:56 — 04/08/2026 present 07:59 — 03/08/2026 present 07:45 — 02/08/2026 present 07:42 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé de maternité 21/12/2026 24/12/2026 3 En attente Imprimer Modifier Archiver",
      "kpis": [],
      "tableaux": [
       {
@@ -2650,7 +2650,7 @@
      "notes": []
     },
     "Évaluations & sanctions": {
-     "texte": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances 1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème NS 131 ; elle se corrige en modifiant l’évaluation. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 10 % TAKI Alimatou Imprimer Modifier Archiver",
+     "texte": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances 1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème d’évaluation ; elle se corrige en modifiant l’évaluation. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 10 % TAKI Alimatou Imprimer Modifier Archiver",
      "kpis": [],
      "tableaux": [
       {
@@ -2671,11 +2671,11 @@
       }
      ],
      "notes": [
-      "1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème NS 131 ; elle se corrige en modifiant l’évaluation."
+      "1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème d’évaluation ; elle se corrige en modifiant l’évaluation."
      ]
     },
     "Assurances": {
-     "texte": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement Imprimer Modifier Archiver",
+     "texte": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement Imprimer Modifier Archiver",
      "kpis": [],
      "tableaux": [],
      "notes": [
@@ -2688,7 +2688,7 @@
     "Informations",
     "Planning personnalisé",
     "Planning du mois",
-    "Primes (NS 132)",
+    "Primes",
     "Présences & congés",
     "Évaluations & sanctions",
     "Assurances",
@@ -3102,20 +3102,20 @@
       "Informations",
       "Planning personnalisé",
       "Planning du mois",
-      "Primes (NS 132)",
+      "Primes",
       "Présences & congés",
       "Évaluations & sanctions",
       "Assurances"
      ],
      "parOnglet": {
       "Informations": {
-       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Matricule 1 Nom et prénoms BASSONGUI Chabi Séko Sexe Masculin Fonction Médecin Poste Directeur Médical Service Direction Catégorie / échelon E5-2 Date d’embauche 27/06/2018 Ancienneté 8 an(s) 4 mois Numéro CNSS 294011540 Téléphone 0741137731 Situation matrimoniale Célibataire Salaire de base 450 000 FCFA",
+       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Matricule 1 Nom et prénoms BASSONGUI Chabi Séko Sexe Masculin Fonction Médecin Poste Directeur Médical Service Direction Catégorie / échelon E5-2 Date d’embauche 27/06/2018 Ancienneté 8 an(s) 4 mois Numéro CNSS 294011540 Téléphone 0741137731 Situation matrimoniale Célibataire Salaire de base 450 000 FCFA",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -3123,19 +3123,19 @@
        ]
       },
       "Planning du mois": {
-       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune vacation programmée ce mois-ci.",
+       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune vacation programmée ce mois-ci.",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
-      "Primes (NS 132)": {
-       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune prime prévue pour cette fonction par la note NS 132.",
+      "Primes": {
+       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune prime prévue pour cette fonction par la grille des primes.",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Présences & congés": {
-       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:55 — 15/08/2026 present 07:48 — 14/08/2026 present 07:43 — 13/08/2026 absent — — 12/08/2026 present 07:55 — 11/08/2026 retard 08:28 — 10/08/2026 present 07:53 — 09/08/2026 present 07:52 — 08/08/2026 present 07:59 — 07/08/2026 absent — — 06/08/2026 present 07:52 — 05/08/2026 present 07:56 — 04/08/2026 present 07:59 — 03/08/2026 present 07:45 — 02/08/2026 present 07:42 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé de maternité 21/12/2026 24/12/2026 3 En attente",
+       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:55 — 15/08/2026 present 07:48 — 14/08/2026 present 07:43 — 13/08/2026 absent — — 12/08/2026 present 07:55 — 11/08/2026 retard 08:28 — 10/08/2026 present 07:53 — 09/08/2026 present 07:52 — 08/08/2026 present 07:59 — 07/08/2026 absent — — 06/08/2026 present 07:52 — 05/08/2026 present 07:56 — 04/08/2026 present 07:59 — 03/08/2026 present 07:45 — 02/08/2026 present 07:42 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé de maternité 21/12/2026 24/12/2026 3 En attente",
        "kpis": [],
        "tableaux": [
         {
@@ -3260,7 +3260,7 @@
        "notes": []
       },
       "Évaluations & sanctions": {
-       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances 1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème NS 131 ; elle se corrige en modifiant l’évaluation. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 10 % TAKI Alimatou",
+       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances 1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème d’évaluation ; elle se corrige en modifiant l’évaluation. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 10 % TAKI Alimatou",
        "kpis": [],
        "tableaux": [
         {
@@ -3281,11 +3281,11 @@
         }
        ],
        "notes": [
-        "1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème NS 131 ; elle se corrige en modifiant l’évaluation."
+        "1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème d’évaluation ; elle se corrige en modifiant l’évaluation."
        ]
       },
       "Assurances": {
-       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
+       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -3300,20 +3300,20 @@
       "Informations",
       "Planning personnalisé",
       "Planning du mois",
-      "Primes (NS 132)",
+      "Primes",
       "Présences & congés",
       "Évaluations & sanctions",
       "Assurances"
      ],
      "parOnglet": {
       "Informations": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Matricule 10 Nom et prénoms GARBA Yahouza Sexe Masculin Fonction Infirmier(ère) Poste Surveillant Service Soins infirmiers Catégorie / échelon E2-2 Date d’embauche 05/03/2018 Ancienneté 8 an(s) 7 mois Numéro CNSS 263385840 Téléphone 0569817515 Situation matrimoniale Célibataire Salaire de base 130 000 FCFA",
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Matricule 10 Nom et prénoms GARBA Yahouza Sexe Masculin Fonction Infirmier(ère) Poste Surveillant Service Soins infirmiers Catégorie / échelon E2-2 Date d’embauche 05/03/2018 Ancienneté 8 an(s) 7 mois Numéro CNSS 263385840 Téléphone 0569817515 Situation matrimoniale Célibataire Salaire de base 130 000 FCFA",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -3321,13 +3321,13 @@
        ]
       },
       "Planning du mois": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune vacation programmée ce mois-ci.",
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune vacation programmée ce mois-ci.",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
-      "Primes (NS 132)": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 800 0 0 Garde Par occurrence 1 500 0 0 Aide bloc Par occurrence 500 0 0 Prime de bloc fixe Forfait mensuel 10 000 1 10 000 Hydrotubation Par occurrence 1 300 0 0",
+      "Primes": {
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 800 0 0 Garde Par occurrence 1 500 0 0 Aide bloc Par occurrence 500 0 0 Prime de bloc fixe Forfait mensuel 10 000 1 10 000 Hydrotubation Par occurrence 1 300 0 0",
        "kpis": [],
        "tableaux": [
         {
@@ -3382,7 +3382,7 @@
        ]
       },
       "Présences & congés": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:43 — 15/08/2026 present 07:40 — 14/08/2026 present 07:46 — 13/08/2026 present 07:58 — 12/08/2026 present 07:56 — 11/08/2026 retard 08:38 — 10/08/2026 present 07:59 — 09/08/2026 present 07:42 — 08/08/2026 present 07:41 — 07/08/2026 present 07:59 — 06/08/2026 present 07:53 — 05/08/2026 present 07:54 — 04/08/2026 present 07:52 — 03/08/2026 absent — — 02/08/2026 present 07:45 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé annuel 13/12/2026 17/12/2026 4 En attente",
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:43 — 15/08/2026 present 07:40 — 14/08/2026 present 07:46 — 13/08/2026 present 07:58 — 12/08/2026 present 07:56 — 11/08/2026 retard 08:38 — 10/08/2026 present 07:59 — 09/08/2026 present 07:42 — 08/08/2026 present 07:41 — 07/08/2026 present 07:59 — 06/08/2026 present 07:53 — 05/08/2026 present 07:54 — 04/08/2026 present 07:52 — 03/08/2026 absent — — 02/08/2026 present 07:45 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé annuel 13/12/2026 17/12/2026 4 En attente",
        "kpis": [],
        "tableaux": [
         {
@@ -3507,7 +3507,7 @@
        "notes": []
       },
       "Évaluations & sanctions": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances 1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème NS 131 ; elle se corrige en modifiant l’évaluation. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 6 % TAKI Alimatou",
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances 1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème d’évaluation ; elle se corrige en modifiant l’évaluation. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 6 % TAKI Alimatou",
        "kpis": [],
        "tableaux": [
         {
@@ -3528,11 +3528,11 @@
         }
        ],
        "notes": [
-        "1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème NS 131 ; elle se corrige en modifiant l’évaluation."
+        "1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème d’évaluation ; elle se corrige en modifiant l’évaluation."
        ]
       },
       "Assurances": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -3547,20 +3547,20 @@
       "Informations",
       "Planning personnalisé",
       "Planning du mois",
-      "Primes (NS 132)",
+      "Primes",
       "Présences & congés",
       "Évaluations & sanctions",
       "Assurances"
      ],
      "parOnglet": {
       "Informations": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Matricule 18 Nom et prénoms BADO BANI A. B. Zoulehath Sexe Féminin Fonction Sage-femme Poste Sage-femme Service Maternité Catégorie / échelon E1-3 Date d’embauche 13/12/2024 Ancienneté 1 an(s) 10 mois Numéro CNSS 219375015 Téléphone 0391084490 Situation matrimoniale Veuf(ve) Salaire de base 105 000 FCFA",
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Matricule 18 Nom et prénoms BADO BANI A. B. Zoulehath Sexe Féminin Fonction Sage-femme Poste Sage-femme Service Maternité Catégorie / échelon E1-3 Date d’embauche 13/12/2024 Ancienneté 1 an(s) 10 mois Numéro CNSS 219375015 Téléphone 0391084490 Situation matrimoniale Veuf(ve) Salaire de base 105 000 FCFA",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -3568,13 +3568,13 @@
        ]
       },
       "Planning du mois": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune vacation programmée ce mois-ci.",
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune vacation programmée ce mois-ci.",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
-      "Primes (NS 132)": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 800 0 0 Garde Par occurrence 1 500 0 0 Aide bloc Par occurrence 500 0 0 Accouchement Par occurrence 1 000 0 0 Circoncision Par occurrence 1 000 0 0",
+      "Primes": {
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 800 0 0 Garde Par occurrence 1 500 0 0 Aide bloc Par occurrence 500 0 0 Accouchement Par occurrence 1 000 0 0 Circoncision Par occurrence 1 000 0 0",
        "kpis": [],
        "tableaux": [
         {
@@ -3629,7 +3629,7 @@
        ]
       },
       "Présences & congés": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:51 — 15/08/2026 present 07:45 — 14/08/2026 present 07:46 — 13/08/2026 present 07:56 — 12/08/2026 present 07:58 — 11/08/2026 present 07:49 — 10/08/2026 present 07:42 — 09/08/2026 present 07:44 — 08/08/2026 present 07:50 — 07/08/2026 present 07:43 — 06/08/2026 absent — — 05/08/2026 present 07:44 — 04/08/2026 present 07:59 — 03/08/2026 present 07:40 — 02/08/2026 present 07:57 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé annuel 08/08/2026 14/08/2026 6 refuse",
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:51 — 15/08/2026 present 07:45 — 14/08/2026 present 07:46 — 13/08/2026 present 07:56 — 12/08/2026 present 07:58 — 11/08/2026 present 07:49 — 10/08/2026 present 07:42 — 09/08/2026 present 07:44 — 08/08/2026 present 07:50 — 07/08/2026 present 07:43 — 06/08/2026 absent — — 05/08/2026 present 07:44 — 04/08/2026 present 07:59 — 03/08/2026 present 07:40 — 02/08/2026 present 07:57 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé annuel 08/08/2026 14/08/2026 6 refuse",
        "kpis": [],
        "tableaux": [
         {
@@ -3754,7 +3754,7 @@
        "notes": []
       },
       "Évaluations & sanctions": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances 1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème NS 131 ; elle se corrige en modifiant l’évaluation. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 20 % TAKI Alimatou",
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances 1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème d’évaluation ; elle se corrige en modifiant l’évaluation. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 20 % TAKI Alimatou",
        "kpis": [],
        "tableaux": [
         {
@@ -3775,11 +3775,11 @@
         }
        ],
        "notes": [
-        "1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème NS 131 ; elle se corrige en modifiant l’évaluation."
+        "1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème d’évaluation ; elle se corrige en modifiant l’évaluation."
        ]
       },
       "Assurances": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -3794,20 +3794,20 @@
       "Informations",
       "Planning personnalisé",
       "Planning du mois",
-      "Primes (NS 132)",
+      "Primes",
       "Présences & congés",
       "Évaluations & sanctions",
       "Assurances"
      ],
      "parOnglet": {
       "Informations": {
-       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Matricule 29 Nom et prénoms DIEYABIDI Aïssatou Sexe Féminin Fonction Caissière Poste Caissière-Dispensatrice Service Pharmacie Catégorie / échelon E3-3 Date d’embauche 08/01/2023 Ancienneté 3 an(s) 9 mois Numéro CNSS 284124258 Téléphone 0157639274 Situation matrimoniale Marié(e) Salaire de base 90 000 FCFA",
+       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Matricule 29 Nom et prénoms DIEYABIDI Aïssatou Sexe Féminin Fonction Caissière Poste Caissière-Dispensatrice Service Pharmacie Catégorie / échelon E3-3 Date d’embauche 08/01/2023 Ancienneté 3 an(s) 9 mois Numéro CNSS 284124258 Téléphone 0157639274 Situation matrimoniale Marié(e) Salaire de base 90 000 FCFA",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -3815,13 +3815,13 @@
        ]
       },
       "Planning du mois": {
-       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune vacation programmée ce mois-ci.",
+       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune vacation programmée ce mois-ci.",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
-      "Primes (NS 132)": {
-       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 600 0 0 Garde Par occurrence 900 0 0 Aide bloc Par occurrence 500 0 0 Caisse Forfait mensuel 10 000 1 10 000",
+      "Primes": {
+       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 600 0 0 Garde Par occurrence 900 0 0 Aide bloc Par occurrence 500 0 0 Caisse Forfait mensuel 10 000 1 10 000",
        "kpis": [],
        "tableaux": [
         {
@@ -3869,7 +3869,7 @@
        ]
       },
       "Présences & congés": {
-       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:51 — 15/08/2026 present 07:45 — 14/08/2026 present 07:59 — 13/08/2026 present 07:58 — 12/08/2026 present 07:46 — 11/08/2026 present 07:47 — 10/08/2026 present 07:41 — 09/08/2026 present 07:52 — 08/08/2026 present 07:46 — 07/08/2026 present 07:51 — 06/08/2026 retard 08:52 — 05/08/2026 present 07:49 — 04/08/2026 absent — — 03/08/2026 present 07:43 — 02/08/2026 present 07:59 — Congés Aucun congé enregistré.",
+       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:51 — 15/08/2026 present 07:45 — 14/08/2026 present 07:59 — 13/08/2026 present 07:58 — 12/08/2026 present 07:46 — 11/08/2026 present 07:47 — 10/08/2026 present 07:41 — 09/08/2026 present 07:52 — 08/08/2026 present 07:46 — 07/08/2026 present 07:51 — 06/08/2026 retard 08:52 — 05/08/2026 present 07:49 — 04/08/2026 absent — — 03/08/2026 present 07:43 — 02/08/2026 present 07:59 — Congés Aucun congé enregistré.",
        "kpis": [],
        "tableaux": [
         {
@@ -3976,13 +3976,13 @@
        "notes": []
       },
       "Évaluations & sanctions": {
-       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune évaluation NS 131 enregistrée.",
+       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune évaluation enregistrée.",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Assurances": {
-       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
+       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -3997,20 +3997,20 @@
       "Informations",
       "Planning personnalisé",
       "Planning du mois",
-      "Primes (NS 132)",
+      "Primes",
       "Présences & congés",
       "Évaluations & sanctions",
       "Assurances"
      ],
      "parOnglet": {
       "Informations": {
-       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Matricule 21 Nom et prénoms TEPA Séraphine Sexe Féminin Fonction Aide-soignant(e) Poste Aide-soignante — Chef de service Service Soins infirmiers Catégorie / échelon E4-1 Date d’embauche 09/05/2025 Ancienneté 1 an(s) 5 mois Numéro CNSS 241138831 Téléphone 0635348379 Situation matrimoniale Veuf(ve) Salaire de base 65 000 FCFA",
+       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Matricule 21 Nom et prénoms TEPA Séraphine Sexe Féminin Fonction Aide-soignant(e) Poste Aide-soignante — Chef de service Service Soins infirmiers Catégorie / échelon E4-1 Date d’embauche 09/05/2025 Ancienneté 1 an(s) 5 mois Numéro CNSS 241138831 Téléphone 0635348379 Situation matrimoniale Veuf(ve) Salaire de base 65 000 FCFA",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -4018,13 +4018,13 @@
        ]
       },
       "Planning du mois": {
-       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune vacation programmée ce mois-ci.",
+       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune vacation programmée ce mois-ci.",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
-      "Primes (NS 132)": {
-       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 600 0 0 Garde Par occurrence 900 0 0 Aide bloc Par occurrence 500 0 0 Prime de bloc fixe Forfait mensuel 10 000 1 10 000 Incinération Forfait mensuel 5 000 1 5 000",
+      "Primes": {
+       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 600 0 0 Garde Par occurrence 900 0 0 Aide bloc Par occurrence 500 0 0 Prime de bloc fixe Forfait mensuel 10 000 1 10 000 Incinération Forfait mensuel 5 000 1 5 000",
        "kpis": [],
        "tableaux": [
         {
@@ -4079,7 +4079,7 @@
        ]
       },
       "Présences & congés": {
-       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:49 — 15/08/2026 present 07:46 — 14/08/2026 present 07:40 — 13/08/2026 present 07:54 — 12/08/2026 present 07:42 — 11/08/2026 present 07:54 — 10/08/2026 present 07:47 — 09/08/2026 absent — — 08/08/2026 present 07:43 — 07/08/2026 present 07:50 — 06/08/2026 present 07:44 — 05/08/2026 present 07:48 — 04/08/2026 retard 08:27 — 03/08/2026 retard 08:35 — 02/08/2026 present 07:54 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé annuel 26/12/2026 03/01/2027 8 refuse",
+       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:49 — 15/08/2026 present 07:46 — 14/08/2026 present 07:40 — 13/08/2026 present 07:54 — 12/08/2026 present 07:42 — 11/08/2026 present 07:54 — 10/08/2026 present 07:47 — 09/08/2026 absent — — 08/08/2026 present 07:43 — 07/08/2026 present 07:50 — 06/08/2026 present 07:44 — 05/08/2026 present 07:48 — 04/08/2026 retard 08:27 — 03/08/2026 retard 08:35 — 02/08/2026 present 07:54 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé annuel 26/12/2026 03/01/2027 8 refuse",
        "kpis": [],
        "tableaux": [
         {
@@ -4204,7 +4204,7 @@
        "notes": []
       },
       "Évaluations & sanctions": {
-       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune retenue sur la période — évaluations conformes au barème NS 131. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 Aucune TAKI Alimatou",
+       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune retenue sur la période — évaluations conformes au barème d’évaluation. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 Aucune TAKI Alimatou",
        "kpis": [],
        "tableaux": [
         {
@@ -4225,11 +4225,11 @@
         }
        ],
        "notes": [
-        "Aucune retenue sur la période — évaluations conformes au barème NS 131."
+        "Aucune retenue sur la période — évaluations conformes au barème d’évaluation."
        ]
       },
       "Assurances": {
-       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
+       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -4244,20 +4244,20 @@
       "Informations",
       "Planning personnalisé",
       "Planning du mois",
-      "Primes (NS 132)",
+      "Primes",
       "Présences & congés",
       "Évaluations & sanctions",
       "Assurances"
      ],
      "parOnglet": {
       "Informations": {
-       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Matricule 44 Nom et prénoms TCHANE Nourou Sexe Masculin Fonction Chauffeur coursier Poste Chauffeur Coursier Service Direction Catégorie / échelon E4-3 Date d’embauche 07/07/2023 Ancienneté 3 an(s) 3 mois Numéro CNSS 284074041 Téléphone 0419950231 Situation matrimoniale Marié(e) Salaire de base 60 000 FCFA",
+       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Matricule 44 Nom et prénoms TCHANE Nourou Sexe Masculin Fonction Chauffeur coursier Poste Chauffeur Coursier Service Direction Catégorie / échelon E4-3 Date d’embauche 07/07/2023 Ancienneté 3 an(s) 3 mois Numéro CNSS 284074041 Téléphone 0419950231 Situation matrimoniale Marié(e) Salaire de base 60 000 FCFA",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -4265,19 +4265,19 @@
        ]
       },
       "Planning du mois": {
-       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune vacation programmée ce mois-ci.",
+       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune vacation programmée ce mois-ci.",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
-      "Primes (NS 132)": {
-       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune prime prévue pour cette fonction par la note NS 132.",
+      "Primes": {
+       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune prime prévue pour cette fonction par la grille des primes.",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Présences & congés": {
-       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:45 — 15/08/2026 present 07:45 — 14/08/2026 present 07:46 — 13/08/2026 retard 08:35 — 12/08/2026 present 07:53 — 11/08/2026 present 07:43 — 10/08/2026 retard 08:48 — 09/08/2026 present 07:42 — 08/08/2026 present 07:53 — 07/08/2026 present 07:59 — 06/08/2026 present 07:47 — 05/08/2026 present 07:48 — 04/08/2026 present 07:54 — 03/08/2026 present 07:40 — 02/08/2026 present 07:43 — Congés Aucun congé enregistré.",
+       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:45 — 15/08/2026 present 07:45 — 14/08/2026 present 07:46 — 13/08/2026 retard 08:35 — 12/08/2026 present 07:53 — 11/08/2026 present 07:43 — 10/08/2026 retard 08:48 — 09/08/2026 present 07:42 — 08/08/2026 present 07:53 — 07/08/2026 present 07:59 — 06/08/2026 present 07:47 — 05/08/2026 present 07:48 — 04/08/2026 present 07:54 — 03/08/2026 present 07:40 — 02/08/2026 present 07:43 — Congés Aucun congé enregistré.",
        "kpis": [],
        "tableaux": [
         {
@@ -4384,13 +4384,13 @@
        "notes": []
       },
       "Évaluations & sanctions": {
-       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune évaluation NS 131 enregistrée.",
+       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune évaluation enregistrée.",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Assurances": {
-       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
+       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -4408,7 +4408,7 @@
      "Informations",
      "Planning personnalisé",
      "Planning du mois",
-     "Primes (NS 132)",
+     "Primes",
      "Présences & congés",
      "Évaluations & sanctions",
      "Assurances"
@@ -4431,20 +4431,20 @@
       "Informations",
       "Planning personnalisé",
       "Planning du mois",
-      "Primes (NS 132)",
+      "Primes",
       "Présences & congés",
       "Évaluations & sanctions",
       "Assurances"
      ],
      "parOnglet": {
       "Informations": {
-       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Matricule 1 Nom et prénoms BASSONGUI Chabi Séko Sexe Masculin Fonction Médecin Poste Directeur Médical Service Direction Catégorie / échelon E5-2 Date d’embauche 27/06/2018 Ancienneté 8 an(s) 1 mois Numéro CNSS 294011540 Téléphone 0741137731 Situation matrimoniale Célibataire Salaire de base 450 000 FCFA",
+       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Matricule 1 Nom et prénoms BASSONGUI Chabi Séko Sexe Masculin Fonction Médecin Poste Directeur Médical Service Direction Catégorie / échelon E5-2 Date d’embauche 27/06/2018 Ancienneté 8 an(s) 1 mois Numéro CNSS 294011540 Téléphone 0741137731 Situation matrimoniale Célibataire Salaire de base 450 000 FCFA",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -4452,7 +4452,7 @@
        ]
       },
       "Planning du mois": {
-       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Gardes 15 Permanences 0 Exporter DATE VACATION STATUT samedi 1 août 2026 Repos 48h Validée dimanche 2 août 2026 Garde 24h Validée lundi 3 août 2026 Repos 48h Validée mardi 4 août 2026 Garde 24h Validée mercredi 5 août 2026 Repos 48h Validée jeudi 6 août 2026 Garde 24h Validée vendredi 7 août 2026 Repos 48h Validée samedi 8 août 2026 Garde 24h Validée dimanche 9 août 2026 Repos 48h Validée lundi 10 août 2026 Garde 24h Validée mardi 11 août 2026 Repos 48h Validée mercredi 12 août 2026 Garde 24h Validée jeudi 13 août 2026 Repos 48h Validée vendredi 14 août 2026 Garde 24h Validée samedi 15 août 2026 Repos 48h Validée dimanche 16 août 2026 Garde 24h Validée lundi 17 août 2026 Repos 48h Validée mardi 18 août 2026 Garde 24h Validée mercredi 19 août 2026 Repos 48h Validée jeudi 20 août 2026 Garde 24h Validée vendredi 21 août 2026 Repos 48h Validée samedi 22 août 2026 Garde 24h Validée dimanche 23 août 2026 Repos 48h Validée lundi 24 août 2026 Garde 24h Validée mardi 25 août 2026 Repos 48h Validée mercredi 26 août 2026 Garde 24h Validée jeudi 27 août 2026 Repos 48h Validée vendredi 28 août 2026 Garde 24h Validée samedi 29 août 2026 Repos 48h Validée dimanche 30 août 2026 Garde 24h Validée lundi 31 août 2026 Repos 48h Validée",
+       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Gardes 15 Permanences 0 Exporter DATE VACATION STATUT samedi 1 août 2026 Repos 48h Validée dimanche 2 août 2026 Garde 24h Validée lundi 3 août 2026 Repos 48h Validée mardi 4 août 2026 Garde 24h Validée mercredi 5 août 2026 Repos 48h Validée jeudi 6 août 2026 Garde 24h Validée vendredi 7 août 2026 Repos 48h Validée samedi 8 août 2026 Garde 24h Validée dimanche 9 août 2026 Repos 48h Validée lundi 10 août 2026 Garde 24h Validée mardi 11 août 2026 Repos 48h Validée mercredi 12 août 2026 Garde 24h Validée jeudi 13 août 2026 Repos 48h Validée vendredi 14 août 2026 Garde 24h Validée samedi 15 août 2026 Repos 48h Validée dimanche 16 août 2026 Garde 24h Validée lundi 17 août 2026 Repos 48h Validée mardi 18 août 2026 Garde 24h Validée mercredi 19 août 2026 Repos 48h Validée jeudi 20 août 2026 Garde 24h Validée vendredi 21 août 2026 Repos 48h Validée samedi 22 août 2026 Garde 24h Validée dimanche 23 août 2026 Repos 48h Validée lundi 24 août 2026 Garde 24h Validée mardi 25 août 2026 Repos 48h Validée mercredi 26 août 2026 Garde 24h Validée jeudi 27 août 2026 Repos 48h Validée vendredi 28 août 2026 Garde 24h Validée samedi 29 août 2026 Repos 48h Validée dimanche 30 août 2026 Garde 24h Validée lundi 31 août 2026 Repos 48h Validée",
        "kpis": [
         {
          "libelle": "Gardes",
@@ -4633,14 +4633,14 @@
        ],
        "notes": []
       },
-      "Primes (NS 132)": {
-       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune prime prévue pour cette fonction par la note NS 132.",
+      "Primes": {
+       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune prime prévue pour cette fonction par la grille des primes.",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Présences & congés": {
-       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:55 — 15/08/2026 present 07:48 — 14/08/2026 present 07:43 — 13/08/2026 absent — — 12/08/2026 present 07:55 — 11/08/2026 retard 08:28 — 10/08/2026 present 07:53 — 09/08/2026 present 07:52 — 08/08/2026 present 07:59 — 07/08/2026 absent — — 06/08/2026 present 07:52 — 05/08/2026 present 07:56 — 04/08/2026 present 07:59 — 03/08/2026 present 07:45 — 02/08/2026 present 07:42 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé de maternité 21/12/2026 24/12/2026 3 En attente",
+       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:55 — 15/08/2026 present 07:48 — 14/08/2026 present 07:43 — 13/08/2026 absent — — 12/08/2026 present 07:55 — 11/08/2026 retard 08:28 — 10/08/2026 present 07:53 — 09/08/2026 present 07:52 — 08/08/2026 present 07:59 — 07/08/2026 absent — — 06/08/2026 present 07:52 — 05/08/2026 present 07:56 — 04/08/2026 present 07:59 — 03/08/2026 present 07:45 — 02/08/2026 present 07:42 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé de maternité 21/12/2026 24/12/2026 3 En attente",
        "kpis": [],
        "tableaux": [
         {
@@ -4765,7 +4765,7 @@
        "notes": []
       },
       "Évaluations & sanctions": {
-       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances 1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème NS 131 ; elle se corrige en modifiant l’évaluation. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 10 % TAKI Alimatou",
+       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances 1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème d’évaluation ; elle se corrige en modifiant l’évaluation. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 10 % TAKI Alimatou",
        "kpis": [],
        "tableaux": [
         {
@@ -4786,11 +4786,11 @@
         }
        ],
        "notes": [
-        "1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème NS 131 ; elle se corrige en modifiant l’évaluation."
+        "1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème d’évaluation ; elle se corrige en modifiant l’évaluation."
        ]
       },
       "Assurances": {
-       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
+       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -4805,20 +4805,20 @@
       "Informations",
       "Planning personnalisé",
       "Planning du mois",
-      "Primes (NS 132)",
+      "Primes",
       "Présences & congés",
       "Évaluations & sanctions",
       "Assurances"
      ],
      "parOnglet": {
       "Informations": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Matricule 10 Nom et prénoms GARBA Yahouza Sexe Masculin Fonction Infirmier(ère) Poste Surveillant Service Soins infirmiers Catégorie / échelon E2-2 Date d’embauche 05/03/2018 Ancienneté 8 an(s) 5 mois Numéro CNSS 263385840 Téléphone 0569817515 Situation matrimoniale Célibataire Salaire de base 130 000 FCFA",
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Matricule 10 Nom et prénoms GARBA Yahouza Sexe Masculin Fonction Infirmier(ère) Poste Surveillant Service Soins infirmiers Catégorie / échelon E2-2 Date d’embauche 05/03/2018 Ancienneté 8 an(s) 5 mois Numéro CNSS 263385840 Téléphone 0569817515 Situation matrimoniale Célibataire Salaire de base 130 000 FCFA",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -4826,7 +4826,7 @@
        ]
       },
       "Planning du mois": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Gardes 0 Permanences 0 Exporter DATE VACATION STATUT samedi 1 août 2026 Garde soins Validée dimanche 2 août 2026 Garde hospitalisation Validée lundi 3 août 2026 Repos 48h Validée mardi 4 août 2026 Garde soins Validée mercredi 5 août 2026 Garde hospitalisation Validée jeudi 6 août 2026 Repos 48h Validée vendredi 7 août 2026 Garde soins Validée samedi 8 août 2026 Garde hospitalisation Validée dimanche 9 août 2026 Repos 48h Validée lundi 10 août 2026 Garde soins Validée mardi 11 août 2026 Garde hospitalisation Validée mercredi 12 août 2026 Repos 48h Validée jeudi 13 août 2026 Garde soins Validée vendredi 14 août 2026 Garde hospitalisation Validée samedi 15 août 2026 Repos 48h Validée dimanche 16 août 2026 Garde soins Validée lundi 17 août 2026 Garde hospitalisation Validée mardi 18 août 2026 Repos 48h Validée mercredi 19 août 2026 Garde soins Validée jeudi 20 août 2026 Garde hospitalisation Validée vendredi 21 août 2026 Repos 48h Validée samedi 22 août 2026 Garde soins Validée dimanche 23 août 2026 Garde hospitalisation Validée lundi 24 août 2026 Repos 48h Validée mardi 25 août 2026 Garde soins Validée mercredi 26 août 2026 Garde hospitalisation Validée jeudi 27 août 2026 Repos 48h Validée vendredi 28 août 2026 Garde soins Validée samedi 29 août 2026 Garde hospitalisation Validée dimanche 30 août 2026 Repos 48h Validée lundi 31 août 2026 Garde soins Validée",
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Gardes 0 Permanences 0 Exporter DATE VACATION STATUT samedi 1 août 2026 Garde soins Validée dimanche 2 août 2026 Garde hospitalisation Validée lundi 3 août 2026 Repos 48h Validée mardi 4 août 2026 Garde soins Validée mercredi 5 août 2026 Garde hospitalisation Validée jeudi 6 août 2026 Repos 48h Validée vendredi 7 août 2026 Garde soins Validée samedi 8 août 2026 Garde hospitalisation Validée dimanche 9 août 2026 Repos 48h Validée lundi 10 août 2026 Garde soins Validée mardi 11 août 2026 Garde hospitalisation Validée mercredi 12 août 2026 Repos 48h Validée jeudi 13 août 2026 Garde soins Validée vendredi 14 août 2026 Garde hospitalisation Validée samedi 15 août 2026 Repos 48h Validée dimanche 16 août 2026 Garde soins Validée lundi 17 août 2026 Garde hospitalisation Validée mardi 18 août 2026 Repos 48h Validée mercredi 19 août 2026 Garde soins Validée jeudi 20 août 2026 Garde hospitalisation Validée vendredi 21 août 2026 Repos 48h Validée samedi 22 août 2026 Garde soins Validée dimanche 23 août 2026 Garde hospitalisation Validée lundi 24 août 2026 Repos 48h Validée mardi 25 août 2026 Garde soins Validée mercredi 26 août 2026 Garde hospitalisation Validée jeudi 27 août 2026 Repos 48h Validée vendredi 28 août 2026 Garde soins Validée samedi 29 août 2026 Garde hospitalisation Validée dimanche 30 août 2026 Repos 48h Validée lundi 31 août 2026 Garde soins Validée",
        "kpis": [
         {
          "libelle": "Gardes",
@@ -5007,8 +5007,8 @@
        ],
        "notes": []
       },
-      "Primes (NS 132)": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 800 0 0 Garde Par occurrence 1 500 0 0 Aide bloc Par occurrence 500 0 0 Prime de bloc fixe Forfait mensuel 10 000 1 10 000 Hydrotubation Par occurrence 1 300 0 0",
+      "Primes": {
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 800 0 0 Garde Par occurrence 1 500 0 0 Aide bloc Par occurrence 500 0 0 Prime de bloc fixe Forfait mensuel 10 000 1 10 000 Hydrotubation Par occurrence 1 300 0 0",
        "kpis": [],
        "tableaux": [
         {
@@ -5063,7 +5063,7 @@
        ]
       },
       "Présences & congés": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:43 — 15/08/2026 present 07:40 — 14/08/2026 present 07:46 — 13/08/2026 present 07:58 — 12/08/2026 present 07:56 — 11/08/2026 retard 08:38 — 10/08/2026 present 07:59 — 09/08/2026 present 07:42 — 08/08/2026 present 07:41 — 07/08/2026 present 07:59 — 06/08/2026 present 07:53 — 05/08/2026 present 07:54 — 04/08/2026 present 07:52 — 03/08/2026 absent — — 02/08/2026 present 07:45 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé annuel 13/12/2026 17/12/2026 4 En attente",
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:43 — 15/08/2026 present 07:40 — 14/08/2026 present 07:46 — 13/08/2026 present 07:58 — 12/08/2026 present 07:56 — 11/08/2026 retard 08:38 — 10/08/2026 present 07:59 — 09/08/2026 present 07:42 — 08/08/2026 present 07:41 — 07/08/2026 present 07:59 — 06/08/2026 present 07:53 — 05/08/2026 present 07:54 — 04/08/2026 present 07:52 — 03/08/2026 absent — — 02/08/2026 present 07:45 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé annuel 13/12/2026 17/12/2026 4 En attente",
        "kpis": [],
        "tableaux": [
         {
@@ -5188,7 +5188,7 @@
        "notes": []
       },
       "Évaluations & sanctions": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances 1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème NS 131 ; elle se corrige en modifiant l’évaluation. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 6 % TAKI Alimatou",
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances 1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème d’évaluation ; elle se corrige en modifiant l’évaluation. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 6 % TAKI Alimatou",
        "kpis": [],
        "tableaux": [
         {
@@ -5209,11 +5209,11 @@
         }
        ],
        "notes": [
-        "1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème NS 131 ; elle se corrige en modifiant l’évaluation."
+        "1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème d’évaluation ; elle se corrige en modifiant l’évaluation."
        ]
       },
       "Assurances": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -5228,20 +5228,20 @@
       "Informations",
       "Planning personnalisé",
       "Planning du mois",
-      "Primes (NS 132)",
+      "Primes",
       "Présences & congés",
       "Évaluations & sanctions",
       "Assurances"
      ],
      "parOnglet": {
       "Informations": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Matricule 18 Nom et prénoms BADO BANI A. B. Zoulehath Sexe Féminin Fonction Sage-femme Poste Sage-femme Service Maternité Catégorie / échelon E1-3 Date d’embauche 13/12/2024 Ancienneté 1 an(s) 8 mois Numéro CNSS 219375015 Téléphone 0391084490 Situation matrimoniale Veuf(ve) Salaire de base 105 000 FCFA",
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Matricule 18 Nom et prénoms BADO BANI A. B. Zoulehath Sexe Féminin Fonction Sage-femme Poste Sage-femme Service Maternité Catégorie / échelon E1-3 Date d’embauche 13/12/2024 Ancienneté 1 an(s) 8 mois Numéro CNSS 219375015 Téléphone 0391084490 Situation matrimoniale Veuf(ve) Salaire de base 105 000 FCFA",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -5249,7 +5249,7 @@
        ]
       },
       "Planning du mois": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Gardes 15 Permanences 0 Exporter DATE VACATION STATUT samedi 1 août 2026 Repos 24h Validée dimanche 2 août 2026 Garde 24h Validée lundi 3 août 2026 Repos 24h Validée mardi 4 août 2026 Garde 24h Validée mercredi 5 août 2026 Repos 24h Validée jeudi 6 août 2026 Garde 24h Validée vendredi 7 août 2026 Repos 24h Validée samedi 8 août 2026 Garde 24h Validée dimanche 9 août 2026 Repos 24h Validée lundi 10 août 2026 Garde 24h Validée mardi 11 août 2026 Repos 24h Validée mercredi 12 août 2026 Garde 24h Validée jeudi 13 août 2026 Repos 24h Validée vendredi 14 août 2026 Garde 24h Validée samedi 15 août 2026 Repos 24h Validée dimanche 16 août 2026 Garde 24h Validée lundi 17 août 2026 Repos 24h Validée mardi 18 août 2026 Garde 24h Validée mercredi 19 août 2026 Repos 24h Validée jeudi 20 août 2026 Garde 24h Validée vendredi 21 août 2026 Repos 24h Validée samedi 22 août 2026 Garde 24h Validée dimanche 23 août 2026 Repos 24h Validée lundi 24 août 2026 Garde 24h Validée mardi 25 août 2026 Repos 24h Validée mercredi 26 août 2026 Garde 24h Validée jeudi 27 août 2026 Repos 24h Validée vendredi 28 août 2026 Garde 24h Validée samedi 29 août 2026 Repos 24h Validée dimanche 30 août 2026 Garde 24h Validée lundi 31 août 2026 Repos 24h Validée",
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Gardes 15 Permanences 0 Exporter DATE VACATION STATUT samedi 1 août 2026 Repos 24h Validée dimanche 2 août 2026 Garde 24h Validée lundi 3 août 2026 Repos 24h Validée mardi 4 août 2026 Garde 24h Validée mercredi 5 août 2026 Repos 24h Validée jeudi 6 août 2026 Garde 24h Validée vendredi 7 août 2026 Repos 24h Validée samedi 8 août 2026 Garde 24h Validée dimanche 9 août 2026 Repos 24h Validée lundi 10 août 2026 Garde 24h Validée mardi 11 août 2026 Repos 24h Validée mercredi 12 août 2026 Garde 24h Validée jeudi 13 août 2026 Repos 24h Validée vendredi 14 août 2026 Garde 24h Validée samedi 15 août 2026 Repos 24h Validée dimanche 16 août 2026 Garde 24h Validée lundi 17 août 2026 Repos 24h Validée mardi 18 août 2026 Garde 24h Validée mercredi 19 août 2026 Repos 24h Validée jeudi 20 août 2026 Garde 24h Validée vendredi 21 août 2026 Repos 24h Validée samedi 22 août 2026 Garde 24h Validée dimanche 23 août 2026 Repos 24h Validée lundi 24 août 2026 Garde 24h Validée mardi 25 août 2026 Repos 24h Validée mercredi 26 août 2026 Garde 24h Validée jeudi 27 août 2026 Repos 24h Validée vendredi 28 août 2026 Garde 24h Validée samedi 29 août 2026 Repos 24h Validée dimanche 30 août 2026 Garde 24h Validée lundi 31 août 2026 Repos 24h Validée",
        "kpis": [
         {
          "libelle": "Gardes",
@@ -5430,8 +5430,8 @@
        ],
        "notes": []
       },
-      "Primes (NS 132)": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 800 0 0 Garde Par occurrence 1 500 15 22 500 Aide bloc Par occurrence 500 0 0 Accouchement Par occurrence 1 000 0 0 Circoncision Par occurrence 1 000 0 0",
+      "Primes": {
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 800 0 0 Garde Par occurrence 1 500 15 22 500 Aide bloc Par occurrence 500 0 0 Accouchement Par occurrence 1 000 0 0 Circoncision Par occurrence 1 000 0 0",
        "kpis": [],
        "tableaux": [
         {
@@ -5486,7 +5486,7 @@
        ]
       },
       "Présences & congés": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:51 — 15/08/2026 present 07:45 — 14/08/2026 present 07:46 — 13/08/2026 present 07:56 — 12/08/2026 present 07:58 — 11/08/2026 present 07:49 — 10/08/2026 present 07:42 — 09/08/2026 present 07:44 — 08/08/2026 present 07:50 — 07/08/2026 present 07:43 — 06/08/2026 absent — — 05/08/2026 present 07:44 — 04/08/2026 present 07:59 — 03/08/2026 present 07:40 — 02/08/2026 present 07:57 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé annuel 08/08/2026 14/08/2026 6 refuse",
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:51 — 15/08/2026 present 07:45 — 14/08/2026 present 07:46 — 13/08/2026 present 07:56 — 12/08/2026 present 07:58 — 11/08/2026 present 07:49 — 10/08/2026 present 07:42 — 09/08/2026 present 07:44 — 08/08/2026 present 07:50 — 07/08/2026 present 07:43 — 06/08/2026 absent — — 05/08/2026 present 07:44 — 04/08/2026 present 07:59 — 03/08/2026 present 07:40 — 02/08/2026 present 07:57 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé annuel 08/08/2026 14/08/2026 6 refuse",
        "kpis": [],
        "tableaux": [
         {
@@ -5611,7 +5611,7 @@
        "notes": []
       },
       "Évaluations & sanctions": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances 1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème NS 131 ; elle se corrige en modifiant l’évaluation. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 20 % TAKI Alimatou",
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances 1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème d’évaluation ; elle se corrige en modifiant l’évaluation. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 20 % TAKI Alimatou",
        "kpis": [],
        "tableaux": [
         {
@@ -5632,11 +5632,11 @@
         }
        ],
        "notes": [
-        "1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème NS 131 ; elle se corrige en modifiant l’évaluation."
+        "1 évaluation(s) ayant entraîné une retenue. La retenue découle du barème d’évaluation ; elle se corrige en modifiant l’évaluation."
        ]
       },
       "Assurances": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -5651,20 +5651,20 @@
       "Informations",
       "Planning personnalisé",
       "Planning du mois",
-      "Primes (NS 132)",
+      "Primes",
       "Présences & congés",
       "Évaluations & sanctions",
       "Assurances"
      ],
      "parOnglet": {
       "Informations": {
-       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Matricule 29 Nom et prénoms DIEYABIDI Aïssatou Sexe Féminin Fonction Caissière Poste Caissière-Dispensatrice Service Pharmacie Catégorie / échelon E3-3 Date d’embauche 08/01/2023 Ancienneté 3 an(s) 7 mois Numéro CNSS 284124258 Téléphone 0157639274 Situation matrimoniale Marié(e) Salaire de base 90 000 FCFA",
+       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Matricule 29 Nom et prénoms DIEYABIDI Aïssatou Sexe Féminin Fonction Caissière Poste Caissière-Dispensatrice Service Pharmacie Catégorie / échelon E3-3 Date d’embauche 08/01/2023 Ancienneté 3 an(s) 7 mois Numéro CNSS 284124258 Téléphone 0157639274 Situation matrimoniale Marié(e) Salaire de base 90 000 FCFA",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -5672,7 +5672,7 @@
        ]
       },
       "Planning du mois": {
-       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Gardes 11 Permanences 8 Exporter DATE VACATION STATUT samedi 1 août 2026 Garde 24h Validée dimanche 2 août 2026 Repos 24h Validée lundi 3 août 2026 Repos 24h Validée mardi 4 août 2026 Garde 24h Validée mercredi 5 août 2026 Permanence Validée jeudi 6 août 2026 Repos 24h Validée vendredi 7 août 2026 Garde 24h Validée samedi 8 août 2026 Permanence Validée dimanche 9 août 2026 Repos 24h Validée lundi 10 août 2026 Garde 24h Validée mardi 11 août 2026 Permanence Validée mercredi 12 août 2026 Repos 24h Validée jeudi 13 août 2026 Garde 24h Validée vendredi 14 août 2026 Permanence Validée samedi 15 août 2026 Repos 24h Validée dimanche 16 août 2026 Garde 24h Validée lundi 17 août 2026 Permanence Validée mardi 18 août 2026 Repos 24h Validée mercredi 19 août 2026 Garde 24h Validée jeudi 20 août 2026 Permanence Validée vendredi 21 août 2026 Repos 24h Validée samedi 22 août 2026 Garde 24h Validée dimanche 23 août 2026 Repos 24h Validée lundi 24 août 2026 Repos 24h Validée mardi 25 août 2026 Garde 24h Validée mercredi 26 août 2026 Permanence Validée jeudi 27 août 2026 Repos 24h Validée vendredi 28 août 2026 Garde 24h Validée samedi 29 août 2026 Permanence Validée dimanche 30 août 2026 Repos 24h Validée lundi 31 août 2026 Garde 24h Validée",
+       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Gardes 11 Permanences 8 Exporter DATE VACATION STATUT samedi 1 août 2026 Garde 24h Validée dimanche 2 août 2026 Repos 24h Validée lundi 3 août 2026 Repos 24h Validée mardi 4 août 2026 Garde 24h Validée mercredi 5 août 2026 Permanence Validée jeudi 6 août 2026 Repos 24h Validée vendredi 7 août 2026 Garde 24h Validée samedi 8 août 2026 Permanence Validée dimanche 9 août 2026 Repos 24h Validée lundi 10 août 2026 Garde 24h Validée mardi 11 août 2026 Permanence Validée mercredi 12 août 2026 Repos 24h Validée jeudi 13 août 2026 Garde 24h Validée vendredi 14 août 2026 Permanence Validée samedi 15 août 2026 Repos 24h Validée dimanche 16 août 2026 Garde 24h Validée lundi 17 août 2026 Permanence Validée mardi 18 août 2026 Repos 24h Validée mercredi 19 août 2026 Garde 24h Validée jeudi 20 août 2026 Permanence Validée vendredi 21 août 2026 Repos 24h Validée samedi 22 août 2026 Garde 24h Validée dimanche 23 août 2026 Repos 24h Validée lundi 24 août 2026 Repos 24h Validée mardi 25 août 2026 Garde 24h Validée mercredi 26 août 2026 Permanence Validée jeudi 27 août 2026 Repos 24h Validée vendredi 28 août 2026 Garde 24h Validée samedi 29 août 2026 Permanence Validée dimanche 30 août 2026 Repos 24h Validée lundi 31 août 2026 Garde 24h Validée",
        "kpis": [
         {
          "libelle": "Gardes",
@@ -5853,8 +5853,8 @@
        ],
        "notes": []
       },
-      "Primes (NS 132)": {
-       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 600 8 4 800 Garde Par occurrence 900 11 9 900 Aide bloc Par occurrence 500 0 0 Caisse Forfait mensuel 10 000 1 10 000",
+      "Primes": {
+       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 600 8 4 800 Garde Par occurrence 900 11 9 900 Aide bloc Par occurrence 500 0 0 Caisse Forfait mensuel 10 000 1 10 000",
        "kpis": [],
        "tableaux": [
         {
@@ -5902,7 +5902,7 @@
        ]
       },
       "Présences & congés": {
-       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:51 — 15/08/2026 present 07:45 — 14/08/2026 present 07:59 — 13/08/2026 present 07:58 — 12/08/2026 present 07:46 — 11/08/2026 present 07:47 — 10/08/2026 present 07:41 — 09/08/2026 present 07:52 — 08/08/2026 present 07:46 — 07/08/2026 present 07:51 — 06/08/2026 retard 08:52 — 05/08/2026 present 07:49 — 04/08/2026 absent — — 03/08/2026 present 07:43 — 02/08/2026 present 07:59 — Congés Aucun congé enregistré.",
+       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:51 — 15/08/2026 present 07:45 — 14/08/2026 present 07:59 — 13/08/2026 present 07:58 — 12/08/2026 present 07:46 — 11/08/2026 present 07:47 — 10/08/2026 present 07:41 — 09/08/2026 present 07:52 — 08/08/2026 present 07:46 — 07/08/2026 present 07:51 — 06/08/2026 retard 08:52 — 05/08/2026 present 07:49 — 04/08/2026 absent — — 03/08/2026 present 07:43 — 02/08/2026 present 07:59 — Congés Aucun congé enregistré.",
        "kpis": [],
        "tableaux": [
         {
@@ -6009,13 +6009,13 @@
        "notes": []
       },
       "Évaluations & sanctions": {
-       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune évaluation NS 131 enregistrée.",
+       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune évaluation enregistrée.",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Assurances": {
-       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
+       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -6030,20 +6030,20 @@
       "Informations",
       "Planning personnalisé",
       "Planning du mois",
-      "Primes (NS 132)",
+      "Primes",
       "Présences & congés",
       "Évaluations & sanctions",
       "Assurances"
      ],
      "parOnglet": {
       "Informations": {
-       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Matricule 21 Nom et prénoms TEPA Séraphine Sexe Féminin Fonction Aide-soignant(e) Poste Aide-soignante — Chef de service Service Soins infirmiers Catégorie / échelon E4-1 Date d’embauche 09/05/2025 Ancienneté 1 an(s) 3 mois Numéro CNSS 241138831 Téléphone 0635348379 Situation matrimoniale Veuf(ve) Salaire de base 65 000 FCFA",
+       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Matricule 21 Nom et prénoms TEPA Séraphine Sexe Féminin Fonction Aide-soignant(e) Poste Aide-soignante — Chef de service Service Soins infirmiers Catégorie / échelon E4-1 Date d’embauche 09/05/2025 Ancienneté 1 an(s) 3 mois Numéro CNSS 241138831 Téléphone 0635348379 Situation matrimoniale Veuf(ve) Salaire de base 65 000 FCFA",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -6051,7 +6051,7 @@
        ]
       },
       "Planning du mois": {
-       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Gardes 11 Permanences 0 Exporter DATE VACATION STATUT samedi 1 août 2026 Garde 24h Validée dimanche 2 août 2026 Repos 48h Validée lundi 3 août 2026 Repos 48h Validée mardi 4 août 2026 Garde 24h Validée mercredi 5 août 2026 Repos 48h Validée jeudi 6 août 2026 Repos 48h Validée vendredi 7 août 2026 Garde 24h Validée samedi 8 août 2026 Repos 48h Validée dimanche 9 août 2026 Repos 48h Validée lundi 10 août 2026 Garde 24h Validée mardi 11 août 2026 Repos 48h Validée mercredi 12 août 2026 Repos 48h Validée jeudi 13 août 2026 Garde 24h Validée vendredi 14 août 2026 Repos 48h Validée samedi 15 août 2026 Repos 48h Validée dimanche 16 août 2026 Garde 24h Validée lundi 17 août 2026 Repos 48h Validée mardi 18 août 2026 Repos 48h Validée mercredi 19 août 2026 Garde 24h Validée jeudi 20 août 2026 Repos 48h Validée vendredi 21 août 2026 Repos 48h Validée samedi 22 août 2026 Garde 24h Validée dimanche 23 août 2026 Repos 48h Validée lundi 24 août 2026 Repos 48h Validée mardi 25 août 2026 Garde 24h Validée mercredi 26 août 2026 Repos 48h Validée jeudi 27 août 2026 Repos 48h Validée vendredi 28 août 2026 Garde 24h Validée samedi 29 août 2026 Repos 48h Validée dimanche 30 août 2026 Repos 48h Validée lundi 31 août 2026 Garde 24h Validée",
+       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Gardes 11 Permanences 0 Exporter DATE VACATION STATUT samedi 1 août 2026 Garde 24h Validée dimanche 2 août 2026 Repos 48h Validée lundi 3 août 2026 Repos 48h Validée mardi 4 août 2026 Garde 24h Validée mercredi 5 août 2026 Repos 48h Validée jeudi 6 août 2026 Repos 48h Validée vendredi 7 août 2026 Garde 24h Validée samedi 8 août 2026 Repos 48h Validée dimanche 9 août 2026 Repos 48h Validée lundi 10 août 2026 Garde 24h Validée mardi 11 août 2026 Repos 48h Validée mercredi 12 août 2026 Repos 48h Validée jeudi 13 août 2026 Garde 24h Validée vendredi 14 août 2026 Repos 48h Validée samedi 15 août 2026 Repos 48h Validée dimanche 16 août 2026 Garde 24h Validée lundi 17 août 2026 Repos 48h Validée mardi 18 août 2026 Repos 48h Validée mercredi 19 août 2026 Garde 24h Validée jeudi 20 août 2026 Repos 48h Validée vendredi 21 août 2026 Repos 48h Validée samedi 22 août 2026 Garde 24h Validée dimanche 23 août 2026 Repos 48h Validée lundi 24 août 2026 Repos 48h Validée mardi 25 août 2026 Garde 24h Validée mercredi 26 août 2026 Repos 48h Validée jeudi 27 août 2026 Repos 48h Validée vendredi 28 août 2026 Garde 24h Validée samedi 29 août 2026 Repos 48h Validée dimanche 30 août 2026 Repos 48h Validée lundi 31 août 2026 Garde 24h Validée",
        "kpis": [
         {
          "libelle": "Gardes",
@@ -6232,8 +6232,8 @@
        ],
        "notes": []
       },
-      "Primes (NS 132)": {
-       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 600 0 0 Garde Par occurrence 900 11 9 900 Aide bloc Par occurrence 500 0 0 Prime de bloc fixe Forfait mensuel 10 000 1 10 000 Incinération Forfait mensuel 5 000 1 5 000",
+      "Primes": {
+       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 600 0 0 Garde Par occurrence 900 11 9 900 Aide bloc Par occurrence 500 0 0 Prime de bloc fixe Forfait mensuel 10 000 1 10 000 Incinération Forfait mensuel 5 000 1 5 000",
        "kpis": [],
        "tableaux": [
         {
@@ -6288,7 +6288,7 @@
        ]
       },
       "Présences & congés": {
-       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:49 — 15/08/2026 present 07:46 — 14/08/2026 present 07:40 — 13/08/2026 present 07:54 — 12/08/2026 present 07:42 — 11/08/2026 present 07:54 — 10/08/2026 present 07:47 — 09/08/2026 absent — — 08/08/2026 present 07:43 — 07/08/2026 present 07:50 — 06/08/2026 present 07:44 — 05/08/2026 present 07:48 — 04/08/2026 retard 08:27 — 03/08/2026 retard 08:35 — 02/08/2026 present 07:54 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé annuel 26/12/2026 03/01/2027 8 refuse",
+       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:49 — 15/08/2026 present 07:46 — 14/08/2026 present 07:40 — 13/08/2026 present 07:54 — 12/08/2026 present 07:42 — 11/08/2026 present 07:54 — 10/08/2026 present 07:47 — 09/08/2026 absent — — 08/08/2026 present 07:43 — 07/08/2026 present 07:50 — 06/08/2026 present 07:44 — 05/08/2026 present 07:48 — 04/08/2026 retard 08:27 — 03/08/2026 retard 08:35 — 02/08/2026 present 07:54 — Congés Exporter TYPE DU AU JOURS ÉTAT Congé annuel 26/12/2026 03/01/2027 8 refuse",
        "kpis": [],
        "tableaux": [
         {
@@ -6413,7 +6413,7 @@
        "notes": []
       },
       "Évaluations & sanctions": {
-       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune retenue sur la période — évaluations conformes au barème NS 131. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 Aucune TAKI Alimatou",
+       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune retenue sur la période — évaluations conformes au barème d’évaluation. Exporter PÉRIODE NOTE RETENUE ÉVALUATEUR Septembre 2026 — / 20 Aucune TAKI Alimatou",
        "kpis": [],
        "tableaux": [
         {
@@ -6434,11 +6434,11 @@
         }
        ],
        "notes": [
-        "Aucune retenue sur la période — évaluations conformes au barème NS 131."
+        "Aucune retenue sur la période — évaluations conformes au barème d’évaluation."
        ]
       },
       "Assurances": {
-       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
+       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -6453,20 +6453,20 @@
       "Informations",
       "Planning personnalisé",
       "Planning du mois",
-      "Primes (NS 132)",
+      "Primes",
       "Présences & congés",
       "Évaluations & sanctions",
       "Assurances"
      ],
      "parOnglet": {
       "Informations": {
-       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Matricule 44 Nom et prénoms TCHANE Nourou Sexe Masculin Fonction Chauffeur coursier Poste Chauffeur Coursier Service Direction Catégorie / échelon E4-3 Date d’embauche 07/07/2023 Ancienneté 3 an(s) 1 mois Numéro CNSS 284074041 Téléphone 0419950231 Situation matrimoniale Marié(e) Salaire de base 60 000 FCFA",
+       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Matricule 44 Nom et prénoms TCHANE Nourou Sexe Masculin Fonction Chauffeur coursier Poste Chauffeur Coursier Service Direction Catégorie / échelon E4-3 Date d’embauche 07/07/2023 Ancienneté 3 an(s) 1 mois Numéro CNSS 284074041 Téléphone 0419950231 Situation matrimoniale Marié(e) Salaire de base 60 000 FCFA",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -6474,19 +6474,19 @@
        ]
       },
       "Planning du mois": {
-       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune vacation programmée ce mois-ci.",
+       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune vacation programmée ce mois-ci.",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
-      "Primes (NS 132)": {
-       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune prime prévue pour cette fonction par la note NS 132.",
+      "Primes": {
+       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune prime prévue pour cette fonction par la grille des primes.",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Présences & congés": {
-       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:45 — 15/08/2026 present 07:45 — 14/08/2026 present 07:46 — 13/08/2026 retard 08:35 — 12/08/2026 present 07:53 — 11/08/2026 present 07:43 — 10/08/2026 retard 08:48 — 09/08/2026 present 07:42 — 08/08/2026 present 07:53 — 07/08/2026 present 07:59 — 06/08/2026 present 07:47 — 05/08/2026 present 07:48 — 04/08/2026 present 07:54 — 03/08/2026 present 07:40 — 02/08/2026 present 07:43 — Congés Aucun congé enregistré.",
+       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Présences et absences Exporter DATE ÉTAT ARRIVÉE OBSERVATION 16/08/2026 present 07:45 — 15/08/2026 present 07:45 — 14/08/2026 present 07:46 — 13/08/2026 retard 08:35 — 12/08/2026 present 07:53 — 11/08/2026 present 07:43 — 10/08/2026 retard 08:48 — 09/08/2026 present 07:42 — 08/08/2026 present 07:53 — 07/08/2026 present 07:59 — 06/08/2026 present 07:47 — 05/08/2026 present 07:48 — 04/08/2026 present 07:54 — 03/08/2026 present 07:40 — 02/08/2026 present 07:43 — Congés Aucun congé enregistré.",
        "kpis": [],
        "tableaux": [
         {
@@ -6593,13 +6593,13 @@
        "notes": []
       },
       "Évaluations & sanctions": {
-       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Aucune évaluation NS 131 enregistrée.",
+       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Aucune évaluation enregistrée.",
        "kpis": [],
        "tableaux": [],
        "notes": []
       },
       "Assurances": {
-       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes (NS 132) Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
+       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Couvertures de l’agent — dossier RH. Elles ne figurent pas dans les recettes de la clinique. Colonnes Exporter Nouveau Aucune couverture enregistrée pour cet agent. Aucun enregistrement",
        "kpis": [],
        "tableaux": [],
        "notes": [
@@ -6617,7 +6617,7 @@
      "Informations",
      "Planning personnalisé",
      "Planning du mois",
-     "Primes (NS 132)",
+     "Primes",
      "Présences & congés",
      "Évaluations & sanctions",
      "Assurances"
@@ -6797,7 +6797,7 @@
     {
      "libelle": "Agents à évaluer",
      "valeur": "44",
-     "indice": "Barème NS 131"
+     "indice": "Barème d’évaluation"
     }
    ],
    "onglets": [],
@@ -6925,7 +6925,7 @@
    }
   ],
   "cartes": [
-   "Accès rapides Planning & gardes Garde 24h, permanence, repos Évaluations Barème NS 131 Primes Grille NS 132 Calcul de la paie CNSS, ITS, VPS",
+   "Accès rapides Planning & gardes Garde 24h, permanence, repos Évaluations Barème d’évaluation Primes Grille des primes Calcul de la paie CNSS, ITS, VPS",
    "Effectif par fonction Infirmier(ère) 8 Aide-soignant(e) 8 Médecin 4 Sage-femme 3 Dispensatrice 3 Accueil / Secrétaire médical 3 Agent de sécurité 3 Agent d’entretien 3 Comptable 2 TSL (Technicien Supérieur de Laboratoire) 2 Caissière 2 Direction 1 Gestionnaire de stock 1 Chauffeur coursier 1",
    "Répartition par service",
    "Masse salariale par service",
@@ -7460,7 +7460,7 @@
      "nom": "TAKI Alimatou"
     }
    ],
-   "texte": "Entre la CLINIQUE NASSIERA TOO SARL, représentée par sa Directrice Administrative, ci-après dénommée « l’Employeur », d’une part,Et TAKI Alimatou, matricule 2, ci-après dénommé(e) « l’Employé(e) », d’autre part,Il a été convenu ce qui suit :ArticleDispositionArticle 1 — ObjetEngagement au poste de Directrice de l’Administration et des Finances.Article 2 — NatureContrat à durée indéterminée.Article 3 — Prise d’effetLe présent contrat prend effet le 28/08/2017.Article 4 — Période d’essai3 mois, renouvelable une fois.Article 5 — RémunérationSalaire mensuel de base de 350 000 FCFA, auquel s’ajoutent les primes prévues par la note de service en vigueur (NS 132).Article 6 — ObligationsL’Employé(e) est soumis(e) au règlement intérieur et au barème d’évaluation en vigueur (NS 131).",
+   "texte": "Entre la CLINIQUE NASSIERA TOO SARL, représentée par sa Directrice Administrative, ci-après dénommée « l’Employeur », d’une part,Et TAKI Alimatou, matricule 2, ci-après dénommé(e) « l’Employé(e) », d’autre part,Il a été convenu ce qui suit :ArticleDispositionArticle 1 — ObjetEngagement au poste de Directrice de l’Administration et des Finances.Article 2 — NatureContrat à durée indéterminée.Article 3 — Prise d’effetLe présent contrat prend effet le 28/08/2017.Article 4 — Période d’essai3 mois, renouvelable une fois.Article 5 — RémunérationSalaire mensuel de base de 350 000 FCFA, auquel s’ajoutent les primes prévues par la note de service en vigueur.Article 6 — ObligationsL’Employé(e) est soumis(e) au règlement intérieur et au barème d’évaluation en vigueur.",
    "tableaux": [
     {
      "entetes": [
@@ -7486,11 +7486,11 @@
       ],
       [
        "Article 5 — Rémunération",
-       "Salaire mensuel de base de 350 000 FCFA, auquel s’ajoutent les primes prévues par la note de service en vigueur (NS 132)."
+       "Salaire mensuel de base de 350 000 FCFA, auquel s’ajoutent les primes prévues par la note de service en vigueur."
       ],
       [
        "Article 6 — Obligations",
-       "L’Employé(e) est soumis(e) au règlement intérieur et au barème d’évaluation en vigueur (NS 131)."
+       "L’Employé(e) est soumis(e) au règlement intérieur et au barème d’évaluation en vigueur."
       ]
      ],
      "pied": []
@@ -7537,7 +7537,7 @@
      "nom": "TAKI Alimatou"
     }
    ],
-   "texte": "Entre la CLINIQUE NASSIERA TOO SARL, représentée par sa Directrice Administrative, ci-après dénommée « l’Employeur », d’une part,Et BASSONGUI Chabi Séko, matricule 1, ci-après dénommé(e) « l’Employé(e) », d’autre part,Il a été convenu ce qui suit :ArticleDispositionArticle 1 — ObjetEngagement au poste de Directeur Médical.Article 2 — NatureContrat à durée déterminée, prenant fin le 27/06/2019.Article 3 — Prise d’effetLe présent contrat prend effet le 27/06/2018.Article 4 — Période d’essai6 mois, renouvelable une fois.Article 5 — RémunérationSalaire mensuel de base de 450 000 FCFA, auquel s’ajoutent les primes prévues par la note de service en vigueur (NS 132).Article 6 — ObligationsL’Employé(e) est soumis(e) au règlement intérieur et au barème d’évaluation en vigueur (NS 131).",
+   "texte": "Entre la CLINIQUE NASSIERA TOO SARL, représentée par sa Directrice Administrative, ci-après dénommée « l’Employeur », d’une part,Et BASSONGUI Chabi Séko, matricule 1, ci-après dénommé(e) « l’Employé(e) », d’autre part,Il a été convenu ce qui suit :ArticleDispositionArticle 1 — ObjetEngagement au poste de Directeur Médical.Article 2 — NatureContrat à durée déterminée, prenant fin le 27/06/2019.Article 3 — Prise d’effetLe présent contrat prend effet le 27/06/2018.Article 4 — Période d’essai6 mois, renouvelable une fois.Article 5 — RémunérationSalaire mensuel de base de 450 000 FCFA, auquel s’ajoutent les primes prévues par la note de service en vigueur.Article 6 — ObligationsL’Employé(e) est soumis(e) au règlement intérieur et au barème d’évaluation en vigueur.",
    "tableaux": [
     {
      "entetes": [
@@ -7563,11 +7563,11 @@
       ],
       [
        "Article 5 — Rémunération",
-       "Salaire mensuel de base de 450 000 FCFA, auquel s’ajoutent les primes prévues par la note de service en vigueur (NS 132)."
+       "Salaire mensuel de base de 450 000 FCFA, auquel s’ajoutent les primes prévues par la note de service en vigueur."
       ],
       [
        "Article 6 — Obligations",
-       "L’Employé(e) est soumis(e) au règlement intérieur et au barème d’évaluation en vigueur (NS 131)."
+       "L’Employé(e) est soumis(e) au règlement intérieur et au barème d’évaluation en vigueur."
       ]
      ],
      "pied": []

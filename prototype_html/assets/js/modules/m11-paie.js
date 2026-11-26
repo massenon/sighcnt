@@ -6,7 +6,7 @@
  * (16,4 %) et part ouvrière (3,6 %), génération du bulletin de paie, avances
  * sur salaire et rémunération distincte des prestataires externes.
  *
- * La chaîne appliquée est : planning validé → primes NS 132 → évaluation
+ * La chaîne appliquée est : planning validé → primes → évaluation
  * NS 131 (prélèvement) → cotisations → bulletin → écriture comptable.
  * ========================================================================== */
 (function (global) {
@@ -203,7 +203,7 @@
     var gardes = compter(employe.id, annee, mois, 'garde');
     var permanences = compter(employe.id, annee, mois, 'permanence');
 
-    /* Primes NS 132 — la grille est lue À LA DATE du bulletin, et non à la
+    /* Primes — la grille est lue À LA DATE du bulletin, et non à la
        date du jour : une prime relevée en août ne doit pas gonfler le bulletin
        de juillet. Les versions antérieures sont conservées à l'écran des
        primes, et c'est là que ce calcul va les rechercher. */
@@ -234,7 +234,7 @@
     var heuresSupNb = C.sum(heuresSupDetail, 'heures');
     var brut = salaireBase + primeAnciennete + totalPrimes + heuresSupMontant;
 
-    /* Sanction NS 131 issue de l'évaluation de la période */
+    /* Sanction issue de l'évaluation de la période */
     var evaluation = evaluations().filter(function (e) {
       return e.employeId === employe.id && e.periode === periode;
     })[0];
@@ -328,8 +328,8 @@
         return [
           { label: 'Masse salariale brute', value: montantPaie(calc, 'brut'), icon: 'banknote', tone: 'navy' },
           { label: 'Net à payer', value: montantPaie(calc, 'net'), icon: 'wallet', tone: 'success' },
-          { label: 'Total des primes', value: montantPaie(calc, 'totalPrimes'), icon: 'gift', tone: 'info', hint: 'Barème NS 132' },
-          { label: 'Sanctions (NS 131)', value: montantPaie(calc, 'sanction'), icon: 'trending-down', tone: 'danger' },
+          { label: 'Total des primes', value: montantPaie(calc, 'totalPrimes'), icon: 'gift', tone: 'info', hint: 'Barème des primes' },
+          { label: 'Sanctions', value: montantPaie(calc, 'sanction'), icon: 'trending-down', tone: 'danger' },
           { label: 'CNSS part ouvrière', value: montantPaie(calc, 'cnssOuvriere'), icon: 'shield', tone: 'warning', hint: PP.cnss.ouvriere + ' %' },
           { label: 'CNSS part patronale', value: montantPaie(calc, 'cnssPatronale'), icon: 'building-2', tone: 'warning', hint: PP.cnss.patronale + ' %' },
           { label: 'ITS retenu', value: montantPaie(calc, 'its'), icon: 'landmark', tone: 'info' },
@@ -347,7 +347,7 @@
               {
                 title: 'Décomposition de la masse salariale',
                 render: function () {
-                  return G.anneau(['Salaires de base', 'Primes NS 132', 'Prime d’ancienneté'], [
+                  return G.anneau(['Salaires de base', 'Primes', 'Prime d’ancienneté'], [
                     C.sum(calc, 'salaireBase'), C.sum(calc, 'totalPrimes'), C.sum(calc, 'primeAnciennete'),
                   ], { legend: 'bottom' });
                 },
@@ -415,7 +415,7 @@
   global.SIGH.screen('m11-calcul', {
     title: 'Calcul de la paie',
     description: 'Consolidation automatique : salaire de base, primes du planning, sanctions, cotisations et retenues.',
-    regle: 'La chaîne appliquée est : <strong>planning validé → primes NS 132 → évaluation NS 131 → cotisations → bulletin</strong>. '
+    regle: 'La chaîne appliquée est : <strong>planning validé → primes → évaluation → cotisations → bulletin</strong>. '
       + 'Aucun montant n’est saisi manuellement : tout découle des référentiels versionnés.',
     render: function (root) {
       var host = el('div.space-y-4');
@@ -556,7 +556,7 @@
               { label: 'Taux / base', align: 'right', key: 'b' },
               { label: 'Montant', align: 'right', key: 'm' },
             ], [
-              c.sanction ? { k: 'Sanction NS 131', b: c.pctSanction + ' %', m: C.money(c.sanction, false) } : null,
+              c.sanction ? { k: 'Sanction', b: c.pctSanction + ' %', m: C.money(c.sanction, false) } : null,
               { k: 'CNSS part ouvrière', b: PP.cnss.ouvriere + ' %', m: C.money(c.cnssOuvriere, false) },
               { k: 'ITS', b: 'Barème progressif', m: C.money(c.its, false) },
             ].filter(Boolean).concat(lignesOrtb(c).map(function (l) {
@@ -704,7 +704,7 @@
     gains.push({ rub: '', libelle: 'TOTAL BRUT', base: '', taux: '', montant: C.money(b.brut, false) });
 
     var retenues = [
-      b.sanction ? { rub: '', libelle: 'Sanction NS 131', base: C.money(b.brut, false), taux: b.pctSanction + ' %', montant: C.money(b.sanction, false) } : null,
+      b.sanction ? { rub: '', libelle: 'Sanction', base: C.money(b.brut, false), taux: b.pctSanction + ' %', montant: C.money(b.sanction, false) } : null,
       { rub: '', libelle: 'CNSS part ouvrière', base: C.money(b.brut - b.sanction, false), taux: PP.cnss.ouvriere + ' %', montant: C.money(b.cnssOuvriere, false) },
       { rub: '', libelle: 'Impôt sur les traitements et salaires (ITS)', base: '', taux: 'Barème', montant: C.money(b.its, false) },
     ].filter(Boolean).concat(lignesOrtb(b).map(function (l) {
@@ -846,14 +846,14 @@
           ], [
             { k: 'Salaire de base', m: C.money(b.salaireBase, false) },
             { k: 'Prime d’ancienneté', m: C.money(b.primeAnciennete || 0, false) },
-            { k: 'Primes NS 132', m: C.money(b.totalPrimes || 0, false) },
+            { k: 'Primes', m: C.money(b.totalPrimes || 0, false) },
             b.heuresSupMontant ? { k: 'Heures supplémentaires', m: C.money(b.heuresSupMontant, false) } : null,
             { k: 'TOTAL BRUT', m: C.money(b.brut, false) },
           ].filter(Boolean))),
           U.card('Retenues', K.miniTable([
             { label: 'Rubrique', key: 'k' }, { label: 'Montant', align: 'right', key: 'm' },
           ], [
-            b.sanction ? { k: 'Sanction NS 131 (' + b.pctSanction + ' %)', m: C.money(b.sanction, false) } : null,
+            b.sanction ? { k: 'Sanction (' + b.pctSanction + ' %)', m: C.money(b.sanction, false) } : null,
             { k: 'CNSS part ouvrière', m: C.money(b.cnssOuvriere, false) },
             { k: 'ITS', m: C.money(b.its, false) },
           ].filter(Boolean).concat(lignesOrtb(b).map(function (l) {

@@ -439,7 +439,7 @@ const NOMS_JEU = fs.readdirSync(JEU).filter((f) => f.endsWith('.json') && f !== 
         // la restauration est annulable ? (on remet la fiche en archive pour la suite)
         S.collection(premiere.collection).archive(premiere.refId);
       }
-      // Barème NS 131
+      // Barème d’évaluation
       tabDe('Barème').click(); await H.dormir(200);
       out.bareme = { avant: { texte: H.norm(root.innerText), ouverte: SIGH.baremeModifiable(), boutons: H.boutons(root) } };
       H.bouton(root, 'Autoriser la modification').click(); await H.dormir(300);

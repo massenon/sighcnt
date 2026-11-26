@@ -854,7 +854,7 @@
       {
        "label": "Gardes",
        "valeur": "0",
-       "indice": "multiplicateur des primes NS 132"
+       "indice": "multiplicateur des primes"
       },
       {
        "label": "Agents concernés",
@@ -991,7 +991,7 @@
       {
        "label": "Retards",
        "valeur": "0",
-       "indice": "Critère NS 131"
+       "indice": "Critère d’évaluation"
       },
       {
        "label": "Absences",
@@ -1285,7 +1285,7 @@
      ]
     ]
    },
-   "notes": "Le barème est consultable. Pour le modifier, ouvrir la porte depuis « Paramètres système », onglet Barème NS 131. Un barème de sanctions ne se retouche pas au détour d’un écran d’évaluation. Barème d’évaluation — NS 131/07/DM/DA/CNT/2026 Colonnes Exporter Paramètres système N° CRITÈRE BONNE MOYENNE FAIBLE À MAUVAISE EN VIGUEUR DEPUIS ACTIONS 01 Ponctualité et assiduité Retard · Sortie non autorisée · Absence au poste · Assemblée de bavardage · Dormir aux heures de travail · Usage de portable 0 % 6 % 10 % 13/07/2026 02 Exécution des tâches Tâches non exécutées · Tâches mal exécutées 0 % 10 % 15 % 13/07/2026 03 Attitude envers les patients Parler mal au malade · Dispute avec malade · Insulter ",
+   "notes": "Le barème est consultable. Pour le modifier, ouvrir la porte depuis « Paramètres système », onglet Barème d’évaluation. Un barème de sanctions ne se retouche pas au détour d’un écran d’évaluation. Barème d’évaluation — NS 131/07/DM/DA/CNT/2026 Colonnes Exporter Paramètres système N° CRITÈRE BONNE MOYENNE FAIBLE À MAUVAISE EN VIGUEUR DEPUIS ACTIONS 01 Ponctualité et assiduité Retard · Sortie non autorisée · Absence au poste · Assemblée de bavardage · Dormir aux heures de travail · Usage de portable 0 % 6 % 10 % 13/07/2026 02 Exécution des tâches Tâches non exécutées · Tâches mal exécutées 0 % 10 % 15 % 13/07/2026 03 Attitude envers les patients Parler mal au malade · Dispute avec malade · Insulter ",
    "boutonsBareme": [
     "Colonnes affichées",
     "Exporter",
@@ -1891,7 +1891,7 @@
    ],
    "cartes": [
     "Sanctions par direction et service",
-    "Critères sanctionnés (NS 131)",
+    "Critères sanctionnés",
     "Montant retenu par critère"
    ],
    "table": {
@@ -2065,7 +2065,7 @@
      ]
     ]
    },
-   "notes": " par direction et service Critères sanctionnés (NS 131) Montant retenu par critère Les quatre axes du barème NS 131/07/DM/DA/CNT/2026 — ponctualité et assiduité, exécution des tâches, attitude envers les patients, respect de la hiérarchie — ne pèsent pas du même poids. Ce croisement montre lequel appelle une action de la Direction, plutôt que de traiter les sanctions une à une."
+   "notes": " par direction et service Critères sanctionnés Montant retenu par critère Les quatre axes du barème NS 131/07/DM/DA/CNT/2026 — ponctualité et assiduité, exécution des tâches, attitude envers les patients, respect de la hiérarchie — ne pèsent pas du même poids. Ce croisement montre lequel appelle une action de la Direction, plutôt que de traiter les sanctions une à une."
   },
   "primes": {
    "kpis": [
@@ -6694,7 +6694,7 @@
       {
        "label": "Gardes",
        "valeur": "298",
-       "indice": "multiplicateur des primes NS 132"
+       "indice": "multiplicateur des primes"
       },
       {
        "label": "Agents concernés",
@@ -6950,7 +6950,7 @@
       {
        "label": "Gardes",
        "valeur": "101",
-       "indice": "multiplicateur des primes NS 132"
+       "indice": "multiplicateur des primes"
       },
       {
        "label": "Agents concernés",
@@ -7205,7 +7205,7 @@
       {
        "label": "Gardes",
        "valeur": "298",
-       "indice": "multiplicateur des primes NS 132"
+       "indice": "multiplicateur des primes"
       },
       {
        "label": "Agents concernés",
@@ -7461,7 +7461,7 @@
       {
        "label": "Gardes",
        "valeur": "298",
-       "indice": "multiplicateur des primes NS 132"
+       "indice": "multiplicateur des primes"
       },
       {
        "label": "Agents concernés",
@@ -7717,7 +7717,7 @@
       {
        "label": "Gardes",
        "valeur": "298",
-       "indice": "multiplicateur des primes NS 132"
+       "indice": "multiplicateur des primes"
       },
       {
        "label": "Agents concernés",
@@ -7975,7 +7975,7 @@
       {
        "label": "Gardes",
        "valeur": "440",
-       "indice": "multiplicateur des primes NS 132"
+       "indice": "multiplicateur des primes"
       },
       {
        "label": "Agents concernés",
@@ -8233,7 +8233,7 @@
       {
        "label": "Gardes",
        "valeur": "28",
-       "indice": "multiplicateur des primes NS 132"
+       "indice": "multiplicateur des primes"
       },
       {
        "label": "Agents concernés",
@@ -8321,7 +8321,7 @@
       {
        "label": "Gardes",
        "valeur": "62",
-       "indice": "multiplicateur des primes NS 132"
+       "indice": "multiplicateur des primes"
       },
       {
        "label": "Agents concernés",
@@ -8463,7 +8463,7 @@
       {
        "label": "Gardes",
        "valeur": "0",
-       "indice": "multiplicateur des primes NS 132"
+       "indice": "multiplicateur des primes"
       },
       {
        "label": "Agents concernés",
@@ -8614,7 +8614,7 @@
       {
        "label": "Gardes",
        "valeur": "109",
-       "indice": "multiplicateur des primes NS 132"
+       "indice": "multiplicateur des primes"
       },
       {
        "label": "Agents concernés",
@@ -8765,7 +8765,7 @@
       {
        "label": "Gardes",
        "valeur": "218",
-       "indice": "multiplicateur des primes NS 132"
+       "indice": "multiplicateur des primes"
       },
       {
        "label": "Agents concernés",
@@ -8917,7 +8917,7 @@
       {
        "label": "Gardes",
        "valeur": "0",
-       "indice": "multiplicateur des primes NS 132"
+       "indice": "multiplicateur des primes"
       },
       {
        "label": "Agents concernés",
@@ -8975,7 +8975,7 @@
       {
        "label": "Gardes",
        "valeur": "0",
-       "indice": "multiplicateur des primes NS 132"
+       "indice": "multiplicateur des primes"
       },
       {
        "label": "Agents concernés",
@@ -9033,7 +9033,7 @@
       {
        "label": "Gardes",
        "valeur": "0",
-       "indice": "multiplicateur des primes NS 132"
+       "indice": "multiplicateur des primes"
       },
       {
        "label": "Agents concernés",
@@ -9091,7 +9091,7 @@
       {
        "label": "Gardes",
        "valeur": "580",
-       "indice": "multiplicateur des primes NS 132"
+       "indice": "multiplicateur des primes"
       },
       {
        "label": "Agents concernés",
@@ -9340,7 +9340,7 @@
       "16/08/2026"
      ]
     ],
-    "contenu": "AgentFonctionServiceGardesPermanencesSoiréesTotalHeuresGARBA YahouzaInfirmier(ère)Soins infirmiers210021356 hIDRISSOU ANIKI Baba-ToundéInfirmier(ère)Soins infirmiers210021369 hBAGRI ElvyreInfirmier(ère)Soins infirmiers210021356 hPARAISO AbdoulInfirmier(ère)Soins infirmiers210021369 hDOSSOU MoussaInfirmier(ère)Soins infirmiers210021356 hOROU YO AlimatouInfirmier(ère)Soins infirmiers210021369 hOURTCHA TereyamaAgent de sécuritéDirection1101021404 hSOULE EdmondAgent de sécuritéDirection1001121394 hISSA RabiatouAgent d’entretienDirection011021210 hBAKO ChantalAgent d’entretienDirection010021210 hNKOUÉ JeanInfirmier(ère)Soins infirmiers200020345 hOURTCHA BertineInfirmier(ère)Soins infirmiers200020345 hSAMBIENI MargueriteCaissièreAccueil1010020340 hAHOHOU ChantalAccueil / Secrétaire médicalAccueil1010020340 hYARO OrouAgent de sécuritéDirection1001020380 hOROU YO BertineAgent d’entretienDirection010020200 hDIEYABIDI AïssatouCaissièrePharmacie118019344 hOROU YO EdmondAccueil / Secrétaire médicalAccueil118019344 hSANNI BibataAccueil / Secrétaire médicalAccueil108018320 hYENI M’PO FlorentMédecinMédecine générale160016384 hAHOHOU RodrigueMédecinImagerie / Échographie160016384 hBOUKARI NadègeSage-femmeMaternité160016384 hBASSONGUI Chabi SékoMédecinDirection150015360 hTAKI OrouMédecinMédecine générale150015360 hBADO BANI A. B. ZoulehathSage-femmeMaternité150015360 hADAM ColetteSage-femmeMaternité150015360 hTEPA SéraphineAide-soignant(e)Soins infirmiers110011264 hTAKI BibataAide-soignant(e)Soins infirmiers110011264 hOURTCHA MargueriteAide-soignant(e)Soins infirmiers110011264 hDAOUDA ZoukanériAide-soignant(e)Soins infirmiers100010240 hYENI RachidaAide-soignant(e)Soins infirmiers100010240 hWOROU SalamatouAide-soignant(e)Soins infirmiers100010240 hDAOUDA JustineAide-soignant(e)Soins infirmiers100010240 hGBEDJI ZoukanériAide-soignant(e)Soins infirmiers100010240 hTOTAL440753157710 934 hComptage des vacations travaillées : gardes, permanences, soirées, entretien général et incinération. Les repos et congés en sont exclus. Ce décompte est celui qui multiplie les primes de garde et de permanence de la note de service NS n° 132/07/DM/DA/CNT/2026.",
+    "contenu": "AgentFonctionServiceGardesPermanencesSoiréesTotalHeuresGARBA YahouzaInfirmier(ère)Soins infirmiers210021356 hIDRISSOU ANIKI Baba-ToundéInfirmier(ère)Soins infirmiers210021369 hBAGRI ElvyreInfirmier(ère)Soins infirmiers210021356 hPARAISO AbdoulInfirmier(ère)Soins infirmiers210021369 hDOSSOU MoussaInfirmier(ère)Soins infirmiers210021356 hOROU YO AlimatouInfirmier(ère)Soins infirmiers210021369 hOURTCHA TereyamaAgent de sécuritéDirection1101021404 hSOULE EdmondAgent de sécuritéDirection1001121394 hISSA RabiatouAgent d’entretienDirection011021210 hBAKO ChantalAgent d’entretienDirection010021210 hNKOUÉ JeanInfirmier(ère)Soins infirmiers200020345 hOURTCHA BertineInfirmier(ère)Soins infirmiers200020345 hSAMBIENI MargueriteCaissièreAccueil1010020340 hAHOHOU ChantalAccueil / Secrétaire médicalAccueil1010020340 hYARO OrouAgent de sécuritéDirection1001020380 hOROU YO BertineAgent d’entretienDirection010020200 hDIEYABIDI AïssatouCaissièrePharmacie118019344 hOROU YO EdmondAccueil / Secrétaire médicalAccueil118019344 hSANNI BibataAccueil / Secrétaire médicalAccueil108018320 hYENI M’PO FlorentMédecinMédecine générale160016384 hAHOHOU RodrigueMédecinImagerie / Échographie160016384 hBOUKARI NadègeSage-femmeMaternité160016384 hBASSONGUI Chabi SékoMédecinDirection150015360 hTAKI OrouMédecinMédecine générale150015360 hBADO BANI A. B. ZoulehathSage-femmeMaternité150015360 hADAM ColetteSage-femmeMaternité150015360 hTEPA SéraphineAide-soignant(e)Soins infirmiers110011264 hTAKI BibataAide-soignant(e)Soins infirmiers110011264 hOURTCHA MargueriteAide-soignant(e)Soins infirmiers110011264 hDAOUDA ZoukanériAide-soignant(e)Soins infirmiers100010240 hYENI RachidaAide-soignant(e)Soins infirmiers100010240 hWOROU SalamatouAide-soignant(e)Soins infirmiers100010240 hDAOUDA JustineAide-soignant(e)Soins infirmiers100010240 hGBEDJI ZoukanériAide-soignant(e)Soins infirmiers100010240 hTOTAL440753157710 934 hComptage des vacations travaillées : gardes, permanences, soirées, entretien général et incinération. Les repos et congés en sont exclus. Ce décompte est celui qui multiplie les primes de garde et de permanence de la grille des primes.",
     "tables": [
      {
       "entetes": [
@@ -11713,7 +11713,7 @@
       {
        "label": "Retards",
        "valeur": "93",
-       "indice": "Critère NS 131"
+       "indice": "Critère d’évaluation"
       },
       {
        "label": "Absences",
@@ -12021,7 +12021,7 @@
       {
        "label": "Retards",
        "valeur": "54",
-       "indice": "Critère NS 131"
+       "indice": "Critère d’évaluation"
       },
       {
        "label": "Absences",
@@ -12329,7 +12329,7 @@
       {
        "label": "Retards",
        "valeur": "22",
-       "indice": "Critère NS 131"
+       "indice": "Critère d’évaluation"
       },
       {
        "label": "Absences",
@@ -12638,7 +12638,7 @@
       {
        "label": "Retards",
        "valeur": "39",
-       "indice": "Critère NS 131"
+       "indice": "Critère d’évaluation"
       },
       {
        "label": "Absences",
@@ -12947,7 +12947,7 @@
       {
        "label": "Retards",
        "valeur": "0",
-       "indice": "Critère NS 131"
+       "indice": "Critère d’évaluation"
       },
       {
        "label": "Absences",
@@ -13255,7 +13255,7 @@
       {
        "label": "Retards",
        "valeur": "0",
-       "indice": "Critère NS 131"
+       "indice": "Critère d’évaluation"
       },
       {
        "label": "Absences",
@@ -13913,7 +13913,7 @@
         {
          "label": "Retards",
          "valeur": "54",
-         "indice": "Critère NS 131"
+         "indice": "Critère d’évaluation"
         },
         {
          "label": "Absences",
@@ -14210,7 +14210,7 @@
         {
          "label": "Retards",
          "valeur": "1",
-         "indice": "Critère NS 131"
+         "indice": "Critère d’évaluation"
         },
         {
          "label": "Absences",
@@ -14471,7 +14471,7 @@
         {
          "label": "Retards",
          "valeur": "54",
-         "indice": "Critère NS 131"
+         "indice": "Critère d’évaluation"
         },
         {
          "label": "Absences",
@@ -14768,7 +14768,7 @@
         {
          "label": "Retards",
          "valeur": "3",
-         "indice": "Critère NS 131"
+         "indice": "Critère d’évaluation"
         },
         {
          "label": "Absences",
@@ -15066,7 +15066,7 @@
         {
          "label": "Retards",
          "valeur": "40",
-         "indice": "Critère NS 131"
+         "indice": "Critère d’évaluation"
         },
         {
          "label": "Absences",
@@ -15364,7 +15364,7 @@
         {
          "label": "Retards",
          "valeur": "0",
-         "indice": "Critère NS 131"
+         "indice": "Critère d’évaluation"
         },
         {
          "label": "Absences",
@@ -15661,7 +15661,7 @@
         {
          "label": "Retards",
          "valeur": "54",
-         "indice": "Critère NS 131"
+         "indice": "Critère d’évaluation"
         },
         {
          "label": "Absences",
@@ -15958,7 +15958,7 @@
         {
          "label": "Retards",
          "valeur": "54",
-         "indice": "Critère NS 131"
+         "indice": "Critère d’évaluation"
         },
         {
          "label": "Absences",
@@ -16255,7 +16255,7 @@
         {
          "label": "Retards",
          "valeur": "0",
-         "indice": "Critère NS 131"
+         "indice": "Critère d’évaluation"
         },
         {
          "label": "Absences",
@@ -16336,7 +16336,7 @@
         {
          "label": "Retards",
          "valeur": "54",
-         "indice": "Critère NS 131"
+         "indice": "Critère d’évaluation"
         },
         {
          "label": "Absences",
@@ -16633,7 +16633,7 @@
         {
          "label": "Retards",
          "valeur": "4",
-         "indice": "Critère NS 131"
+         "indice": "Critère d’évaluation"
         },
         {
          "label": "Absences",
@@ -16930,7 +16930,7 @@
         {
          "label": "Retards",
          "valeur": "1",
-         "indice": "Critère NS 131"
+         "indice": "Critère d’évaluation"
         },
         {
          "label": "Absences",
@@ -17253,7 +17253,7 @@
       {
        "label": "Retards",
        "valeur": "0",
-       "indice": "Critère NS 131"
+       "indice": "Critère d’évaluation"
       },
       {
        "label": "Absences",
@@ -17764,7 +17764,7 @@
      ]
     ]
    },
-   "notes": "Le barème est consultable. Pour le modifier, ouvrir la porte depuis « Paramètres système », onglet Barème NS 131. Un barème de sanctions ne se retouche pas au détour d’un écran d’évaluation. Barème d’évaluation — NS 131/07/DM/DA/CNT/2026 Colonnes Exporter Paramètres système N° CRITÈRE BONNE MOYENNE FAIBLE À MAUVAISE EN VIGUEUR DEPUIS ACTIONS 01 Ponctualité et assiduité Retard · Sortie non autorisée · Absence au poste · Assemblée de bavardage · Dormir aux heures de travail · Usage de portable 0 % 6 % 10 % 13/07/2026 02 Exécution des tâches Tâches non exécutées · Tâches mal exécutées 0 % 10 % 15 % 13/07/2026 03 Attitude envers les patients Parler mal au malade · Dispute avec malade · Insulter ",
+   "notes": "Le barème est consultable. Pour le modifier, ouvrir la porte depuis « Paramètres système », onglet Barème d’évaluation. Un barème de sanctions ne se retouche pas au détour d’un écran d’évaluation. Barème d’évaluation — NS 131/07/DM/DA/CNT/2026 Colonnes Exporter Paramètres système N° CRITÈRE BONNE MOYENNE FAIBLE À MAUVAISE EN VIGUEUR DEPUIS ACTIONS 01 Ponctualité et assiduité Retard · Sortie non autorisée · Absence au poste · Assemblée de bavardage · Dormir aux heures de travail · Usage de portable 0 % 6 % 10 % 13/07/2026 02 Exécution des tâches Tâches non exécutées · Tâches mal exécutées 0 % 10 % 15 % 13/07/2026 03 Attitude envers les patients Parler mal au malade · Dispute avec malade · Insulter ",
    "boutonsBareme": [
     "Colonnes affichées",
     "Exporter",
@@ -19084,7 +19084,7 @@
    ],
    "cartes": [
     "Sanctions par direction et service",
-    "Critères sanctionnés (NS 131)",
+    "Critères sanctionnés",
     "Montant retenu par critère"
    ],
    "table": {
@@ -19258,7 +19258,7 @@
      ]
     ]
    },
-   "notes": " par direction et service Critères sanctionnés (NS 131) Montant retenu par critère Les quatre axes du barème NS 131/07/DM/DA/CNT/2026 — ponctualité et assiduité, exécution des tâches, attitude envers les patients, respect de la hiérarchie — ne pèsent pas du même poids. Ce croisement montre lequel appelle une action de la Direction, plutôt que de traiter les sanctions une à une.",
+   "notes": " par direction et service Critères sanctionnés Montant retenu par critère Les quatre axes du barème NS 131/07/DM/DA/CNT/2026 — ponctualité et assiduité, exécution des tâches, attitude envers les patients, respect de la hiérarchie — ne pèsent pas du même poids. Ce croisement montre lequel appelle une action de la Direction, plutôt que de traiter les sanctions une à une.",
    "notification": {
     "titre": "Notification de sanction",
     "sousTitre": "EV-2026-0001 — Septembre 2026",
@@ -23552,7 +23552,7 @@
      "Tout désélectionner",
      "Imprimer la fiche"
     ],
-    "note": "Le barème est consultable. Pour le modifier, ouvrir la porte depuis « Paramètres système », onglet Barème NS 131. Un barème de sanctions ne se retouche pas au détour d’un écran d’évaluation.",
+    "note": "Le barème est consultable. Pour le modifier, ouvrir la porte depuis « Paramètres système », onglet Barème d’évaluation. Un barème de sanctions ne se retouche pas au détour d’un écran d’évaluation.",
     "porte": false
    },
    "ouvert": {
@@ -23735,7 +23735,7 @@
       "id": "LOGmsvr77st",
       "dateHeure": "2026-08-16T12:00:53.309Z",
       "utilisateur": "BASSONGUI Chabi Séko",
-      "action": "Modification du barème NS 131",
+      "action": "Modification du barème d’évaluation",
       "module": "M10",
       "entite": "Barème",
       "reference": "ponctualite",
@@ -23870,7 +23870,7 @@
       "id": "LOGmsvr78m2",
       "dateHeure": "2026-08-16T12:00:54.362Z",
       "utilisateur": "BASSONGUI Chabi Séko",
-      "action": "Modification du barème NS 131",
+      "action": "Modification du barème d’évaluation",
       "module": "M10",
       "entite": "Barème",
       "reference": "execution",

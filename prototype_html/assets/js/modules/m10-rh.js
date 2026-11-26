@@ -83,7 +83,7 @@
           { label: 'De garde aujourd’hui', value: C.num(auj.filter(function (x) { return x.type === 'garde'; }).length), icon: 'moon', tone: 'danger' },
           { label: 'En permanence', value: C.num(auj.filter(function (x) { return x.type === 'permanence'; }).length), icon: 'sun', tone: 'warning' },
           { label: 'En repos', value: C.num(auj.filter(function (x) { return x.type.indexOf('repos') === 0; }).length), icon: 'bed', tone: 'info' },
-          { label: 'Agents à évaluer', value: C.num(p.length), icon: 'clipboard-check', tone: 'navy', hint: 'Barème NS 131' },
+          { label: 'Agents à évaluer', value: C.num(p.length), icon: 'clipboard-check', tone: 'navy', hint: 'Barème d’évaluation' },
         ];
       },
       sections: [
@@ -155,8 +155,8 @@
           render: function () {
             return K.shortcuts([
               { id: 'm10-planning', icon: 'calendar-days', label: 'Planning & gardes', detail: 'Garde 24h, permanence, repos' },
-              { id: 'm10-evaluations', icon: 'clipboard-check', label: 'Évaluations', detail: 'Barème NS 131' },
-              { id: 'm10-primes', icon: 'gift', label: 'Primes', detail: 'Grille NS 132' },
+              { id: 'm10-evaluations', icon: 'clipboard-check', label: 'Évaluations', detail: 'Barème d’évaluation' },
+              { id: 'm10-primes', icon: 'gift', label: 'Primes', detail: 'Grille des primes' },
               { id: 'm11-calcul', icon: 'calculator', label: 'Calcul de la paie', detail: 'CNSS, ITS, VPS' },
             ]);
           },
@@ -373,7 +373,7 @@
         },
       },
       {
-        id: 'primes', label: 'Primes (NS 132)',
+        id: 'primes', label: 'Primes',
         render: function () {
           var lignes = D.NS132.primesALaDate().map(function (pr) {
             var montant = D.NS132.montantAgent(pr.id, e, C.iso(AUJ));
@@ -381,7 +381,7 @@
             var nb = pr.mode === 'fixe' ? 1 : (pr.id === 'garde' ? gardes : (pr.id === 'permanence' ? permanences : 0));
             return { prime: pr.label, mode: pr.mode === 'fixe' ? 'Forfait mensuel' : 'Par occurrence', montant: montant, nb: nb, total: montant * nb };
           }).filter(Boolean);
-          if (!lignes.length) return U.empty('Aucune prime prévue pour cette fonction par la note NS 132.', { icon: 'gift' });
+          if (!lignes.length) return U.empty('Aucune prime prévue pour cette fonction par la grille des primes.', { icon: 'gift' });
           return el('div.space-y-3', null, [
             K.note('Grille issue de la note de service <strong>' + D.NS132.reference + '</strong>, en vigueur depuis le ' + C.dateFR(D.NS132.dateEffet) + '.', { tone: 'info' }),
             K.miniTable([
@@ -425,14 +425,14 @@
         id: 'evaluations', label: 'Évaluations & sanctions',
         render: function () {
           var evs = S.collection('evaluations').active().filter(function (x) { return x.employeId === e.id; });
-          if (!evs.length) return U.empty('Aucune évaluation NS 131 enregistrée.', { icon: 'clipboard-check' });
+          if (!evs.length) return U.empty('Aucune évaluation enregistrée.', { icon: 'clipboard-check' });
           var sanctions = evs.filter(function (x) { return (x.prelevementPct || 0) > 0; });
           return el('div.space-y-3', null, [
             sanctions.length
               ? K.note('<strong>' + sanctions.length + ' évaluation(s) ayant entraîné une retenue.</strong> '
-                + 'La retenue découle du barème NS 131 ; elle se corrige en modifiant l’évaluation.',
+                + 'La retenue découle du barème d’évaluation ; elle se corrige en modifiant l’évaluation.',
               { tone: 'warning', icon: 'triangle-alert' })
-              : K.note('Aucune retenue sur la période — évaluations conformes au barème NS 131.', { tone: 'success', icon: 'check-circle-2' }),
+              : K.note('Aucune retenue sur la période — évaluations conformes au barème d’évaluation.', { tone: 'success', icon: 'check-circle-2' }),
             K.miniTable([
               { label: 'Période', render: function (x) { return x.periode || C.dateFR(x.date); } },
               { label: 'Note', align: 'right', render: function (x) { return (x.note != null ? x.note : '—') + ' / 20'; } },
@@ -823,8 +823,8 @@
                 { k: 'Article 2 — Nature', v: 'Contrat à durée ' + (c.nature === 'CDI' ? 'indéterminée' : 'déterminée') + (c.dateFin ? ', prenant fin le ' + C.dateFR(c.dateFin) : '') + '.' },
                 { k: 'Article 3 — Prise d’effet', v: 'Le présent contrat prend effet le ' + C.dateFR(c.dateDebut) + '.' },
                 { k: 'Article 4 — Période d’essai', v: (c.essai || '3 mois') + ', renouvelable une fois.' },
-                { k: 'Article 5 — Rémunération', v: 'Salaire mensuel de base de ' + C.money(c.salaire) + ', auquel s’ajoutent les primes prévues par la note de service en vigueur (NS 132).' },
-                { k: 'Article 6 — Obligations', v: 'L’Employé(e) est soumis(e) au règlement intérieur et au barème d’évaluation en vigueur (NS 131).' },
+                { k: 'Article 5 — Rémunération', v: 'Salaire mensuel de base de ' + C.money(c.salaire) + ', auquel s’ajoutent les primes prévues par la note de service en vigueur.' },
+                { k: 'Article 6 — Obligations', v: 'L’Employé(e) est soumis(e) au règlement intérieur et au barème d’évaluation en vigueur.' },
               ]),
             ]),
             signatures: [{ role: 'L’Employé(e)', nom: c.employe, mention: 'Lu et approuvé' },
@@ -1809,7 +1809,7 @@
    * --------------------------------------------------------------------------
    * La question posée par la Direction : « combien de gardes cet agent a-t-il
    * effectuées, entre telle et telle date ? » — au mois, à la semaine, au
-   * trimestre, au semestre. C'est aussi la base de contrôle des primes NS 132,
+   * trimestre, au semestre. C'est aussi la base de contrôle des primes,
    * dont le nombre de gardes est le multiplicateur.
    *
    * Les repos et les congés sont exclus des comptages : ce sont des vacations
@@ -1835,7 +1835,7 @@
     regle: 'Le comptage porte sur les <strong>vacations travaillées</strong> — gardes, permanences, soirées, '
       + 'entretien et incinération. Les <strong>repos et congés en sont exclus</strong> : ils figurent au planning '
       + 'mais ne constituent pas du travail effectué, et les compter inverserait le classement. '
-      + 'Ces nombres sont ceux qui multiplient les primes de la <strong>NS 132</strong>.',
+      + 'Ces nombres sont ceux qui multiplient les primes de la <strong>grille des primes</strong>.',
     render: function (root) {
       var col = S.collection('planning', { module: 'M10', entite: 'Planning' });
       var vue = el('div.space-y-4');
@@ -1958,7 +1958,7 @@
           { label: 'Vacations travaillées', value: C.num(rows.length), icon: 'calendar-check', tone: 'navy',
             hint: jours ? 'sur ' + C.num(jours) + ' jour(s)' : null },
           { label: 'Gardes', value: C.num(rows.filter(function (v) { return v.type.indexOf('garde') === 0; }).length),
-            icon: 'moon', tone: 'danger', hint: 'multiplicateur des primes NS 132' },
+            icon: 'moon', tone: 'danger', hint: 'multiplicateur des primes' },
           { label: 'Agents concernés', value: C.num(agents.length), icon: 'users', tone: 'info' },
           {
             label: 'Moyenne par agent',
@@ -2066,7 +2066,7 @@
             el('p.mt-3.text-\[10px\].italic', {
               text: 'Comptage des vacations travaillées : gardes, permanences, soirées, entretien général et '
                 + 'incinération. Les repos et congés en sont exclus. Ce décompte est celui qui multiplie les '
-                + 'primes de garde et de permanence de la note de service NS n° 132/07/DM/DA/CNT/2026.',
+                + 'primes de garde et de permanence de la grille des primes.',
             }),
           ]),
           signatures: [{ role: 'Le Surveillant Général', nom: 'GARBA Yahouza' },
@@ -2266,12 +2266,12 @@
         blocKpi.appendChild(U.kpiGrid([
           { label: 'Pointages comptés', value: C.num(mois.length), icon: 'clipboard-check', tone: 'navy', hint: 'validés seulement' },
           { label: 'Présences', value: C.num(mois.filter(function (r) { return r.etat === 'present'; }).length), icon: 'check-circle-2', tone: 'success' },
-          { label: 'Retards', value: C.num(mois.filter(function (r) { return r.etat === 'retard'; }).length), icon: 'clock-alert', tone: 'warning', hint: 'Critère NS 131' },
+          { label: 'Retards', value: C.num(mois.filter(function (r) { return r.etat === 'retard'; }).length), icon: 'clock-alert', tone: 'warning', hint: 'Critère d’évaluation' },
           { label: 'Absences', value: C.num(mois.filter(function (r) { return r.etat === 'absent'; }).length), icon: 'user-x', tone: 'danger' },
           { label: 'À valider', value: C.num(tous.filter(function (r) { var e = PRH().etatValidation('presences', r); return e === 'a_valider' || e === 'valide_surveillant'; }).length), icon: 'hourglass', tone: 'warning', hint: 'visibles, ne comptent pas' },
         ]));
         blocKpi.appendChild(K.note('Les retards et absences <strong>validés</strong> et non justifiés alimentent le critère '
-          + '<strong>« Ponctualité et assiduité »</strong> du barème NS 131, avec incidence directe sur la fiche '
+          + '<strong>« Ponctualité et assiduité »</strong> du barème d’évaluation, avec incidence directe sur la fiche '
           + 'd’évaluation et le solde du mois. Un pointage à valider est visible mais ne compte pas.', { tone: 'info' }));
         U.icons(blocKpi);
       }
@@ -2695,7 +2695,7 @@
           + 'Chaque changement demandera sa portée — évaluations à venir seulement, ou évaluations déjà '
           + 'prononcées comprises. Penser à refermer la porte après usage.'
         : 'Le barème est <strong>consultable</strong>. Pour le modifier, ouvrir la porte depuis '
-          + '« Paramètres système », onglet <em>Barème NS 131</em>. Un barème de sanctions ne se retouche '
+          + '« Paramètres système », onglet <em>Barème d’évaluation</em>. Un barème de sanctions ne se retouche '
           + 'pas au détour d’un écran d’évaluation.',
       { tone: ouvert ? 'warning' : 'info', icon: ouvert ? 'unlock' : 'lock' }));
 
@@ -2929,7 +2929,7 @@
                 version: (critere.version || 1) + 1,
                 portee: choix.portee, modifieLe: C.iso(AUJ), modifiePar: S.currentUser(),
               }));
-              S.log('Modification du barème NS 131', 'M10', 'Barème', critere.critereId,
+              S.log('Modification du barème d’évaluation', 'M10', 'Barème', critere.critereId,
                 { sanctions: critere.sanctions }, { sanctions: valeurs.sanctions, portee: choix.portee });
               m.close(); dessiner(); if (rafraichir) rafraichir();
               U.toast('Barème modifié.', {
@@ -2972,7 +2972,7 @@
   }
 
   global.SIGH.screen('m10-evaluations', {
-    title: 'Évaluations mensuelles (NS 131)',
+    title: 'Évaluations mensuelles',
     description: 'Évaluation du rendement selon les quatre critères de la note de service, avec calcul automatique du prélèvement sur salaire brut.',
     regle: 'Barème de la note <strong>' + D.NS131.reference + '</strong>, en vigueur depuis le ' + C.dateFR(D.NS131.dateEffet)
       + '. Le prélèvement total s’applique au <strong>salaire brut</strong> de l’agent.',
@@ -3331,7 +3331,7 @@
    * ======================================================================== */
   global.SIGH.screen('m10-sanctions', {
     title: 'Sanctions',
-    regle: 'Écran <strong>calculé</strong> : une sanction découle d’une évaluation NS 131 dont la retenue est '
+    regle: 'Écran <strong>calculé</strong> : une sanction découle d’une évaluation dont la retenue est '
       + 'supérieure à zéro. Elle ne se saisit pas ici — pour la corriger, modifier l’évaluation d’origine, '
       + 'ce qui recalcule la retenue et laisse trace du motif (RG-12).',
     description: 'Sanctions issues des évaluations mensuelles et sanctions disciplinaires, avec incidence sur le salaire.',
@@ -3412,7 +3412,7 @@
 
         /* Un critère est « sanctionné » quand son résultat entraîne une retenue.
            C'est le croisement qui intéresse la Direction : sur quel axe du
-           barème NS 131 la clinique perd-elle le plus de points ? */
+           barème d’évaluation la clinique perd-elle le plus de points ? */
         var parCritere = criteresBaremeALaDate(C.iso(AUJ)).map(function (c) {
           var touchees = evals.filter(function (e) {
             var r = (e.criteres || {})[c.id];
@@ -3433,7 +3433,7 @@
             G.barres(Object.keys(parService),
               [{ label: 'Sanctions', data: Object.keys(parService).map(function (k) { return parService[k].length; }), color: G.TONES.rouge }],
               { horizontal: true, height: 260 })),
-          U.card('Critères sanctionnés (NS 131)',
+          U.card('Critères sanctionnés',
             G.barres(parCritere.map(function (c) { return c.label; }),
               [{ label: 'Agents concernés', data: parCritere.map(function (c) { return c.n; }), color: G.TONES.orange }],
               { horizontal: true, height: 260 })),
@@ -3471,7 +3471,7 @@
    * PRIMES — moteur NS 132
    * ======================================================================== */
   global.SIGH.screen('m10-primes', {
-    title: 'Primes diverses (NS 132)',
+    title: 'Primes diverses',
     description: 'Grille des primes par fonction et calcul des primes acquises à partir du planning validé.',
     regle: 'Grille de la note <strong>' + D.NS132.reference + '</strong>, en vigueur depuis le ' + C.dateFR(D.NS132.dateEffet)
       + '. <strong>RG-11</strong> — les primes de garde et de permanence sont calculées automatiquement à partir du planning validé.',
@@ -3497,7 +3497,7 @@
 
       function rendreGrille() {
       C.clear(blocGrille);
-      /* Grille NS 132 reproduite fidèlement */
+      /* Grille des primes reproduite fidèlement */
       var grilleWrap = el('div.overflow-x-auto');
       var t = el('table.tbl');
       var thead = el('thead'), htr = el('tr');
@@ -5891,7 +5891,7 @@
    *
    * LES INDICATEURS SONT LE POINT IMPORTANT. « 95 % des retards constatés et
    * notifiés », « 100 % des statistiques transmises à bonne date » : ce sont
-   * eux qui rendent l'évaluation NS 131 mesurable au lieu d'être une
+   * eux qui rendent l'évaluation mesurable au lieu d'être une
    * appréciation. Une fiche de poste sans indicateur ne sert qu'à classer.
    *
    * Les deux fiches documentées sont amorcées telles quelles ; les autres
@@ -5907,7 +5907,7 @@
     description: 'Identification, missions, indicateurs de performance, relations fonctionnelles et compétences requises.',
     regle: 'Le gabarit est celui des <strong>deux descriptions de poste</strong> remises par la clinique. '
       + 'Les <strong>indicateurs chiffrés</strong> en sont le cœur : ce sont eux qui rendent l’évaluation '
-      + 'NS 131 mesurable. Les postes sans document reçoivent une fiche <strong>vide et marquée</strong> — '
+      + 'mesurable. Les postes sans document reçoivent une fiche <strong>vide et marquée</strong> — '
       + 'les inventer donnerait à la clinique des missions qu’elle n’a jamais écrites.',
     render: function (root) {
       var vue = el('div.space-y-4');
@@ -6118,7 +6118,7 @@
             return n + (r.missions || []).length;
           }, 0)), icon: 'target', tone: 'info' },
           { label: 'Indicateurs de performance', value: C.num(indicateurs), icon: 'gauge', tone: 'success',
-            hint: 'ils rendent l’évaluation NS 131 mesurable' },
+            hint: 'ils rendent l’évaluation mesurable' },
         ]));
 
         if (!rows.length) {
@@ -6293,7 +6293,7 @@
     title: 'Statistiques des permanences',
     description: 'Nombre de permanences assurées par agent, par service et par fonction, sur la période choisie.',
     regle: 'La <strong>permanence</strong> (08h–18h) n’est pas la <strong>garde</strong> (24h) : deux '
-      + 'fatigues, deux rémunérations, deux lignes de la <strong>NS 132</strong>. Les compter ensemble '
+      + 'fatigues, deux rémunérations, deux lignes de la <strong>grille des primes</strong>. Les compter ensemble '
       + 'effacerait la distinction que la note de service a établie — c’est pourquoi cet écran existe à '
       + 'côté des statistiques de garde. <strong>Repos et congés restent exclus</strong> : ils figurent '
       + 'au planning mais ne sont pas du travail effectué.',

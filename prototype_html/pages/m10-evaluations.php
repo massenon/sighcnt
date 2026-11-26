@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ressources humaines — Système Intégré de Gestion Hospitalière de la Clinique NASSIERA TOO SARL.">
-  <title>Évaluations (NS 131) — SIGH Clinique NASSIERA TOO</title>
+  <title>Évaluations — SIGH Clinique NASSIERA TOO</title>
   <link rel="icon" href="../assets/img/logo.jpeg">
   <link rel="stylesheet" href="../assets/css/tailwind.css">
 </head>

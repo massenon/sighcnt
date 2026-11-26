@@ -13,7 +13,7 @@ const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
 /** Les deux notes de service (D.NS131, D.NS132) et les fonctions du barème de primes, ENGENDRÉES en Dart : jamais recopiées à la main. */
 function ecrireDartNotes(n) {
   const q = (v) => (typeof v === 'string' ? "'" + v.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\$/g, '\\$') + "'" : String(v));
-  let d = '// ENGENDRÉ par prototype_html/build/vecteurs-administration.js — NE PAS ÉDITER. Notes de service NS 131 et NS 132 (D.NS131, D.NS132 de la maquette),\n'
+  let d = '// ENGENDRÉ par prototype_html/build/vecteurs-administration.js — NE PAS ÉDITER. Notes de service évaluation et primes (D.NS131, D.NS132 de la maquette),\n'
     + '// telles que `m13-notes-service` les affiche.\n\n'
     + '/// NS 131 : critères d’évaluation et sanctions (en %) aux niveaux « moyenne » et « faible à mauvaise ».\n'
     + 'class AdmCritereEvaluation {\n  const AdmCritereEvaluation(this.numero, this.id, this.libelle, this.moyenne, this.faible);\n  final String numero;\n  final String id;\n  final String libelle;\n  final num moyenne;\n  final num faible;\n}\n\n'

@@ -1,5 +1,5 @@
 // Rejoue les vecteurs de M10 (B) engendrés par la maquette (prototype_html/build/vecteurs-rh-b.js) : planning, statistiques de garde / de permanence /
-// de présence, registre des présences, évaluations NS 131, sanctions, primes NS 132 — écrans PILOTÉS dans Chrome sur le jeu du poste.
+// de présence, registre des présences, évaluations, sanctions, primes — écrans PILOTÉS dans Chrome sur le jeu du poste.
 import 'dart:convert';
 import 'dart:io';
 

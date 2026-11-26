@@ -10,14 +10,14 @@ import '../../kit/kit.dart';
 import '../../shell/contexte_ecran.dart';
 import 'rhb_commun.dart';
 
-/// `m10-evaluations` — « Évaluations mensuelles (NS 131) » : l'évaluation du rendement selon les QUATRE critères de la note de service, avec le prélèvement
+/// `m10-evaluations` — « Évaluations mensuelles » : l'évaluation du rendement selon les QUATRE critères de la note de service, avec le prélèvement
 /// calculé sur le salaire BRUT. Le barème est administrable, mais DERRIÈRE une porte : fermée par défaut, elle s'ouvre depuis « Paramètres système » ; fermée,
 /// la modification est ABSENTE (jamais grisée). Une modification demande sa portée : une évaluation déjà prononcée garde le barème sous lequel elle l'a été.
 class EcranEvaluations extends StatelessWidget with EcranMaquette {
   const EcranEvaluations({super.key});
 
   @override
-  String? get titre => 'Évaluations mensuelles (NS 131)';
+  String? get titre => 'Évaluations mensuelles';
 
   @override
   String get description =>
@@ -434,7 +434,7 @@ class BlocBareme extends StatelessWidget {
       NoteSigh(
           ouvert
               ? 'Modification autorisée. La porte a été ouverte depuis « Paramètres système ». Chaque changement demandera sa portée — évaluations à venir seulement, ou évaluations déjà prononcées comprises. Penser à refermer la porte après usage.'
-              : 'Le barème est consultable. Pour le modifier, ouvrir la porte depuis « Paramètres système », onglet Barème NS 131. Un barème de sanctions ne se retouche pas au détour d’un écran d’évaluation.',
+              : 'Le barème est consultable. Pour le modifier, ouvrir la porte depuis « Paramètres système », onglet Barème d’évaluation. Un barème de sanctions ne se retouche pas au détour d’un écran d’évaluation.',
           ton: ouvert ? TonSigh.attention : TonSigh.info,
           icone: ouvert ? LucideIcons.lockOpen : LucideIcons.lock),
       const SizedBox(height: 12),
@@ -658,7 +658,7 @@ class BlocBareme extends StatelessWidget {
             'modifieLe': iso(c.aujourdhui),
             'modifiePar': acteur(c).nom,
           });
-          c.magasin.journaliser('Modification du barème NS 131', 'M10', 'Barème', '${critere['critereId']}', {'sanctions': avant}, {'sanctions': apres, 'portee': portee});
+          c.magasin.journaliser('Modification du barème d’évaluation', 'M10', 'Barème', '${critere['critereId']}', {'sanctions': avant}, {'sanctions': apres, 'portee': portee});
           ToastsSigh.afficher(ctx, 'Barème modifié.',
               type: portee == 'tout' ? TypeToast.attention : TypeToast.succes,
               duree: const Duration(seconds: 8),

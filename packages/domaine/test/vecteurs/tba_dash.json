@@ -3697,7 +3697,7 @@
    "role": "rh",
    "nom": null,
    "titre": "Tableau de bord — Ressources humaines",
-   "description": "Effectif, plannings, présences, évaluations NS 131, primes NS 132 et masse salariale.",
+   "description": "Effectif, plannings, présences, évaluations, primes et masse salariale.",
    "blocs": [
     {
      "genre": "bloc",
@@ -3728,12 +3728,12 @@
          "ecran": "m10-planning"
         },
         {
-         "libelle": "Évaluations NS 131",
+         "libelle": "Évaluations",
          "detail": "4 critères, barème de sanction",
          "ecran": "m10-evaluations"
         },
         {
-         "libelle": "Primes NS 132",
+         "libelle": "Primes",
          "detail": "Grille par fonction",
          "ecran": "m10-primes"
         },
@@ -3744,7 +3744,7 @@
         }
        ],
        "sousCartes": [],
-       "texte": "Accès rapides Planning & gardes Garde 24h, permanence Évaluations NS 131 4 critères, barème de sanction Primes NS 132 Grille par fonction Calcul de la paie CNSS, ITS, VPS"
+       "texte": "Accès rapides Planning & gardes Garde 24h, permanence Évaluations 4 critères, barème de sanction Primes Grille par fonction Calcul de la paie CNSS, ITS, VPS"
       }
      ]
     },
@@ -3769,7 +3769,7 @@
       {
        "label": "Évaluations du mois",
        "valeur": "44",
-       "indice": "Barème NS 131"
+       "indice": "Barème d’évaluation"
       }
      ]
     },
@@ -4600,7 +4600,7 @@
       {
        "label": "Notes de service actives",
        "valeur": "2",
-       "indice": "NS 131 et NS 132"
+       "indice": "évaluation et primes"
       },
       {
        "label": "Documents à valider",

@@ -40,7 +40,7 @@
     'Facture mensuelle par assureur': 'm9-factures-assureur', 'État des créances': 'm9-creances',
     'Lettre de relance': 'm9-relances', 'État des prises en charge': 'm9-prises-en-charge',
     'Contrat de travail': 'm10-contrats', 'Fiche employé': 'm10-personnel',
-    'Fiche d’évaluation (NS 131)': 'm10-evaluations', 'Planning de garde/permanence': 'm10-planning',
+    'Fiche d’évaluation': 'm10-evaluations', 'Planning de garde/permanence': 'm10-planning',
     'État des présences': 'm10-presences', 'État des congés': 'm10-conges',
     'Notification de sanction': 'm10-sanctions',
     'Bulletin de paie': 'm11-bulletins', 'Fiche de solde mensuelle': 'm10-evaluations',

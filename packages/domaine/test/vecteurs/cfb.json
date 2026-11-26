@@ -816,7 +816,7 @@
    },
    "baremeNS131": {
     "module": "M10",
-    "entite": "Barème d’évaluation NS 131"
+    "entite": "Barème d’évaluation"
    },
    "besoins": {
     "module": "M7",
@@ -1032,7 +1032,7 @@
    },
    "grillePrimes": {
     "module": "M10",
-    "entite": "Grille des primes NS 132"
+    "entite": "Grille des primes"
    },
    "grossesses": {
     "module": "M4",
@@ -7966,7 +7966,7 @@
   "onglets": [
    "Installation et données",
    "Corbeille2",
-   "Barème NS 131",
+   "Barème d’évaluation",
    "Jeux de test",
    "Relais en ligne"
   ],
@@ -8200,7 +8200,7 @@
    "boutons": [
     "Installation et données",
     "Corbeille2",
-    "Barème NS 131",
+    "Barème d’évaluation",
     "Jeux de test",
     "Relais en ligne",
     "Colonnes",
@@ -9210,18 +9210,18 @@
   },
   "bareme": {
    "avant": {
-    "texte": "Installation et données Corbeille2 Barème NS 131 Jeux de test Relais en ligne Le barème d’évaluation NS 131/07/DM/DA/CNT/2026 fixe les retenues appliquées au salaire brut. Sa modification est fermée par défaut. L’ouvrir ici rend le barème modifiable à l’écran « Évaluations » — et l’ouverture est journalisée. Chaque modification demandera ensuite sa portée : évaluations à venir seulement, ou évaluations déjà prononcées comprises. Modification du barème État Fermée Référence NS 131/07/DM/DA/CNT/2026 En vigueur depuis 13/07/2026 Critères au barème 4 Versions antérieures 0 Autoriser la modification",
+    "texte": "Installation et données Corbeille2 Barème d’évaluation Jeux de test Relais en ligne Le barème d’évaluation NS 131/07/DM/DA/CNT/2026 fixe les retenues appliquées au salaire brut. Sa modification est fermée par défaut. L’ouvrir ici rend le barème modifiable à l’écran « Évaluations » — et l’ouverture est journalisée. Chaque modification demandera ensuite sa portée : évaluations à venir seulement, ou évaluations déjà prononcées comprises. Modification du barème État Fermée Référence NS 131/07/DM/DA/CNT/2026 En vigueur depuis 13/07/2026 Critères au barème 4 Versions antérieures 0 Autoriser la modification",
     "ouverte": false,
     "boutons": [
      "Installation et données",
      "Corbeille2",
-     "Barème NS 131",
+     "Barème d’évaluation",
      "Jeux de test",
      "Relais en ligne",
      "Autoriser la modification"
     ]
    },
-   "confirmation": "Autoriser la modification du barème NS 131 ? Le barème fixe les retenues sur salaire. L’ouvrir rend ses critères et ses taux modifiables depuis l’écran « Évaluations ». Chaque modification demandera sa portée — évaluations à venir seulement, ou évaluations déjà prononcées comprises. Refermer la porte après usage évite qu’elle reste ouverte des mois durant. Motif (consigné dans le journal d’audit) Annuler Autoriser la modification",
+   "confirmation": "Autoriser la modification du barème d’évaluation ? Le barème fixe les retenues sur salaire. L’ouvrir rend ses critères et ses taux modifiables depuis l’écran « Évaluations ». Chaque modification demandera sa portée — évaluations à venir seulement, ou évaluations déjà prononcées comprises. Refermer la porte après usage évite qu’elle reste ouverte des mois durant. Motif (consigné dans le journal d’audit) Annuler Autoriser la modification",
    "ouvert": {
     "ouverte": true,
     "toasts": [
@@ -9241,11 +9241,11 @@
      "poste": "POSTE-LOCAL",
      "succes": true
     },
-    "texte": "Installation et données Corbeille2 Barème NS 131 Jeux de test Relais en ligne Le barème d’évaluation NS 131/07/DM/DA/CNT/2026 fixe les retenues appliquées au salaire brut. Sa modification est fermée par défaut. L’ouvrir ici rend le barème modifiable à l’écran « Évaluations » — et l’ouverture est journalisée. Chaque modification demandera ensuite sa portée : évaluations à venir seulement, ou évaluations déjà prononcées comprises. Modification du barème État Ouverte Référence NS 131/07/DM/DA/CNT/2026 En vigueur depuis 13/07/2026 Critères au barème 4 Versions antérieures 0 Refermer la modification",
+    "texte": "Installation et données Corbeille2 Barème d’évaluation Jeux de test Relais en ligne Le barème d’évaluation NS 131/07/DM/DA/CNT/2026 fixe les retenues appliquées au salaire brut. Sa modification est fermée par défaut. L’ouvrir ici rend le barème modifiable à l’écran « Évaluations » — et l’ouverture est journalisée. Chaque modification demandera ensuite sa portée : évaluations à venir seulement, ou évaluations déjà prononcées comprises. Modification du barème État Ouverte Référence NS 131/07/DM/DA/CNT/2026 En vigueur depuis 13/07/2026 Critères au barème 4 Versions antérieures 0 Refermer la modification",
     "boutons": [
      "Installation et données",
      "Corbeille2",
-     "Barème NS 131",
+     "Barème d’évaluation",
      "Jeux de test",
      "Relais en ligne",
      "Refermer la modification"
@@ -9270,7 +9270,7 @@
      "poste": "POSTE-LOCAL",
      "succes": true
     },
-    "texte": "Installation et données Corbeille2 Barème NS 131 Jeux de test Relais en ligne Le barème d’évaluation NS 131/07/DM/DA/CNT/2026 fixe les retenues appliquées au salaire brut. Sa modification est fermée par défaut. L’ouvrir ici rend le barème modifiable à l’écran « Évaluations » — et l’ouverture est journalisée. Chaque modification demandera ensuite sa portée : évaluations à venir seulement, ou évaluations déjà prononcées comprises. Modification du barème État Fermée Référence NS 131/07/DM/DA/CNT/2026 En vigueur depuis 13/07/2026 Critères au barème 4 Versions antérieures 0 Autoriser la modification"
+    "texte": "Installation et données Corbeille2 Barème d’évaluation Jeux de test Relais en ligne Le barème d’évaluation NS 131/07/DM/DA/CNT/2026 fixe les retenues appliquées au salaire brut. Sa modification est fermée par défaut. L’ouvrir ici rend le barème modifiable à l’écran « Évaluations » — et l’ouverture est journalisée. Chaque modification demandera ensuite sa portée : évaluations à venir seulement, ou évaluations déjà prononcées comprises. Modification du barème État Fermée Référence NS 131/07/DM/DA/CNT/2026 En vigueur depuis 13/07/2026 Critères au barème 4 Versions antérieures 0 Autoriser la modification"
    }
   },
   "reinit": {
@@ -9305,11 +9305,11 @@
     "boutons": [
      "Installation et données",
      "Corbeille2",
-     "Barème NS 131",
+     "Barème d’évaluation",
      "Jeux de test",
      "Relais en ligne"
     ],
-    "texte": "Installation et données Corbeille2 Barème NS 131 Jeux de test Relais en ligne Réinitialisation Verrouillée Aucun effacement possible Tables d’activité 104 9 523 enregistrements Tables de paramétrage préservées 43 Tarifs, secteurs, conventions, comptes Autorisation Autoriser la réinitialisation des jeux de test sur ce poste À laisser fermé sur un poste en service. Le déverrouillage et le verrouillage sont journalisés. Ce qui serait effacé, ce qui serait conservé EFFACÉ — DONNÉES D’ACTIVITÉ patients (210) lots (346) consultations (282) admissions (91) soins (354) releves (270) factures (409) mouvements (678) ecritures (502) planning (1394) ordonnances (132) avoirs (0) pvReceptions (6) taches (451) depenses (190) pieces (90) prescriptions (158) administrations (125) crOperatoires (26) checklistsBloc (52) echeancesFiscales (63) crMaternite (65) resultatsImagerie (156) fichesReference (30) CONSERVÉ — PARAMÉTRAGE ET RÉFÉRENTIELS actes (73) analyses (48) produits (184) assureurs (13) fournisseurs (6) comptes (112) banques (4) naturesFacture (14) centresCouts (9) secteurs (14) postes (16) personnel (44) soignants (15) ressources (0) souscripteurs (9) garanties (0) certificats (0) typesPiece (14) catalogueTarifs (147) objectifsPilotage (8) valorisationsSage (34) ambulances (5) materiel (18) utilisateurs (48) rbac (22) modulesActifs (2) regimesTravail (8) grillePrimes (11) historiquePrimes (0) baremeNS131 (4) historiqueBareme (0) examensLabo (70) unitesLabo (23) variablesLabo (163) plagesReactif (0) examensImagerie (24) variablesImagerie (280) pathologies (55) modelesBadge (1) modelesMessage (6) enquetes (1) emplacements (24) audit (400) L’administrateur, les réglages et les référentiels administrés par la clinique ne sont jamais effacés. La réinitialisation ne retire que les données engendrées pour la démonstration — patients, consultations, factures, mouvements. Réinitialisation Réinitialisation verrouillée — activer l’autorisation ci-dessus pour la rendre possible."
+    "texte": "Installation et données Corbeille2 Barème d’évaluation Jeux de test Relais en ligne Réinitialisation Verrouillée Aucun effacement possible Tables d’activité 104 9 523 enregistrements Tables de paramétrage préservées 43 Tarifs, secteurs, conventions, comptes Autorisation Autoriser la réinitialisation des jeux de test sur ce poste À laisser fermé sur un poste en service. Le déverrouillage et le verrouillage sont journalisés. Ce qui serait effacé, ce qui serait conservé EFFACÉ — DONNÉES D’ACTIVITÉ patients (210) lots (346) consultations (282) admissions (91) soins (354) releves (270) factures (409) mouvements (678) ecritures (502) planning (1394) ordonnances (132) avoirs (0) pvReceptions (6) taches (451) depenses (190) pieces (90) prescriptions (158) administrations (125) crOperatoires (26) checklistsBloc (52) echeancesFiscales (63) crMaternite (65) resultatsImagerie (156) fichesReference (30) CONSERVÉ — PARAMÉTRAGE ET RÉFÉRENTIELS actes (73) analyses (48) produits (184) assureurs (13) fournisseurs (6) comptes (112) banques (4) naturesFacture (14) centresCouts (9) secteurs (14) postes (16) personnel (44) soignants (15) ressources (0) souscripteurs (9) garanties (0) certificats (0) typesPiece (14) catalogueTarifs (147) objectifsPilotage (8) valorisationsSage (34) ambulances (5) materiel (18) utilisateurs (48) rbac (22) modulesActifs (2) regimesTravail (8) grillePrimes (11) historiquePrimes (0) baremeNS131 (4) historiqueBareme (0) examensLabo (70) unitesLabo (23) variablesLabo (163) plagesReactif (0) examensImagerie (24) variablesImagerie (280) pathologies (55) modelesBadge (1) modelesMessage (6) enquetes (1) emplacements (24) audit (400) L’administrateur, les réglages et les référentiels administrés par la clinique ne sont jamais effacés. La réinitialisation ne retire que les données engendrées pour la démonstration — patients, consultations, factures, mouvements. Réinitialisation Réinitialisation verrouillée — activer l’autorisation ci-dessus pour la rendre possible."
    },
    "autoriserConfirmation": "Autoriser la réinitialisation des jeux de test ? Une fois autorisée, la réinitialisation devient possible depuis ce poste. Sur un poste en production, la laisser fermée est la seule position raisonnable : elle protège les données réelles de l’établissement. Annuler Autoriser",
    "autorisee": {
@@ -9334,7 +9334,7 @@
     "boutons": [
      "Installation et données",
      "Corbeille2",
-     "Barème NS 131",
+     "Barème d’évaluation",
      "Jeux de test",
      "Relais en ligne",
      "Vider les jeux de test",

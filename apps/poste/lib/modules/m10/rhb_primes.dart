@@ -10,13 +10,13 @@ import '../../kit/kit.dart';
 import '../../shell/contexte_ecran.dart';
 import 'rhb_commun.dart';
 
-/// `m10-primes` — « Primes diverses (NS 132) » : la grille des primes par fonction et les primes ACQUISES du mois, calculées depuis le planning validé (RG-11).
+/// `m10-primes` — « Primes diverses » : la grille des primes par fonction et les primes ACQUISES du mois, calculées depuis le planning validé (RG-11).
 /// La grille est DATÉE : une prime relevée le 20 août ne change pas la prime de juillet, déjà calculée et souvent payée. Chaque modification demande sa portée.
 class EcranPrimes extends StatelessWidget with EcranMaquette {
   const EcranPrimes({super.key});
 
   @override
-  String? get titre => 'Primes diverses (NS 132)';
+  String? get titre => 'Primes diverses';
 
   @override
   String get description => 'Grille des primes par fonction et calcul des primes acquises à partir du planning validé.';

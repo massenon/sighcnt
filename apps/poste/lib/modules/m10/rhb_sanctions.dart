@@ -10,7 +10,7 @@ import '../../kit/kit.dart';
 import '../../shell/contexte_ecran.dart';
 import 'rhb_commun.dart';
 
-/// `m10-sanctions` — « Sanctions » : écran CALCULÉ. Une sanction découle d'une évaluation NS 131 dont la retenue est supérieure à zéro ; elle ne se saisit pas
+/// `m10-sanctions` — « Sanctions » : écran CALCULÉ. Une sanction découle d'une évaluation dont la retenue est supérieure à zéro ; elle ne se saisit pas
 /// ici (la corriger = modifier l'évaluation d'origine, ce qui recalcule la retenue). Aucune commande d'écriture : l'écran n'en a pas.
 class EcranSanctions extends StatelessWidget with EcranMaquette {
   const EcranSanctions({super.key});
@@ -20,7 +20,7 @@ class EcranSanctions extends StatelessWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'Écran calculé : une sanction découle d’une évaluation NS 131 dont la retenue est supérieure à zéro. Elle ne se saisit pas ici — pour la corriger, modifier l’évaluation d’origine, ce qui recalcule la retenue et laisse trace du motif (RG-12).';
+      'Écran calculé : une sanction découle d’une évaluation dont la retenue est supérieure à zéro. Elle ne se saisit pas ici — pour la corriger, modifier l’évaluation d’origine, ce qui recalcule la retenue et laisse trace du motif (RG-12).';
 
   @override
   Widget build(BuildContext context) => RhbEcoute(collections: const ['evaluations', 'personnel', 'baremeNS131', 'historiqueBareme'], construire: _corps);
@@ -111,7 +111,7 @@ class EcranSanctions extends StatelessWidget with EcranMaquette {
                   etiquettes: parService.keys.toList(),
                   series: [SerieGraphique('Sanctions', [for (final l in parService.values) l.length], couleur: rhbTonRouge)])),
           CarteSigh(
-              titre: 'Critères sanctionnés (NS 131)',
+              titre: 'Critères sanctionnés',
               child: GraphiqueBarres(
                   horizontal: true,
                   hauteur: 260,

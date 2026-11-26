@@ -66,7 +66,7 @@ void main() {
       }
       expect(paiRedevances.fold<num>(0, (a, r) => a + r.montant), paiCumulMaximum, reason: 'Radio 1 000 + Télé 3 000 = 4 000 sur l’exercice');
     });
-    test('les primes NS 132 et les fonctions', () {
+    test('les primes et les fonctions', () {
       final primes = liste(v['ns132']);
       expect(primes.length, paiPrimesNs132.length);
       for (var i = 0; i < primes.length; i++) {

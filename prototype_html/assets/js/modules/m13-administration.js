@@ -812,7 +812,7 @@
   global.SIGH.screen('m13-notes-service', {
     title: 'Notes de service',
     description: 'Notes de service en vigueur, versions et dates d’effet — sources des règles métier du système.',
-    regle: 'Les notes de service ne sont pas de simples documents archivés : elles constituent les <strong>règles métier versionnées</strong> qui pilotent les moteurs d’évaluation (NS 131) et de primes (NS 132).',
+    regle: 'Les notes de service ne sont pas de simples documents archivés : elles constituent les <strong>règles métier versionnées</strong> qui pilotent les moteurs d’évaluation et de primes.',
     render: function (root) {
       var host = el('div.space-y-4');
       var notes = [D.NS131, D.NS132];

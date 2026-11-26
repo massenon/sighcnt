@@ -23,7 +23,7 @@ class EcranOrganisation extends StatelessWidget with EcranMaquette {
   String get description => 'Secteurs de la clinique, structure hiérarchique et rôles qui en découlent.';
   @override
   String get regle =>
-      'Deux référentiels administrables. Les secteurs (NS 145/08/DA/CNT/2026) donnent la maille réelle des habilitations et de l’évaluation des services. L’organigramme pilote la matrice RBAC : chaque poste porte un rôle qui détermine son périmètre d’accès. RG-14 — retirer un secteur ou un poste l’archive : rien n’est supprimé, tout se restaure.';
+      'Deux référentiels administrables. Les secteurs donnent la maille réelle des habilitations et de l’évaluation des services. L’organigramme pilote la matrice RBAC : chaque poste porte un rôle qui détermine son périmètre d’accès. RG-14 — retirer un secteur ou un poste l’archive : rien n’est supprimé, tout se restaure.';
 
   @override
   List<Widget> actionsEntete(BuildContext context) {
@@ -49,7 +49,7 @@ class EcranOrganisation extends StatelessWidget with EcranMaquette {
                 secteurs: secteurs.actives.length, postes: postes.actives.length, effectif: cfaEffectifTotal(cfaArbre(postes.actives)), roles: nbRoles)),
             const SizedBox(height: 16),
             OngletsSigh(onglets: [
-              OngletDef(id: 'secteurs', libelle: 'Secteurs (NS 145)', compte: secteurs.actives.length, construire: (_) => const _OngletSecteurs()),
+              OngletDef(id: 'secteurs', libelle: 'Secteurs', compte: secteurs.actives.length, construire: (_) => const _OngletSecteurs()),
               OngletDef(id: 'organigramme', libelle: 'Organigramme', compte: postes.actives.length, construire: (_) => const _OngletOrganigramme()),
               OngletDef(id: 'roles', libelle: 'Poste → rôle → accès', construire: (_) => const _OngletRoles()),
             ]),
@@ -63,7 +63,7 @@ List<OptionChamp> _optionsRoles(Magasin m) => [for (final r in rolesDe(m)) Optio
 Widget _badgeRole(Magasin m, Object? role) => BadgeSigh(libelleRole(m, role), ton: TonSigh.navy);
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------
-// Onglet « Secteurs (NS 145) »
+// Onglet « Secteurs »
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 
 class _OngletSecteurs extends StatelessWidget {

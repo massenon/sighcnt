@@ -95,7 +95,7 @@ void main() {
     });
   });
 
-  group('fiche employé : planning du mois, primes NS 132', () {
+  group('fiche employé : planning du mois, primes', () {
     for (final id in ['EMP01', 'EMP10', 'EMP18', 'EMP29', 'EMP21', 'EMP44']) {
       test('$id : gardes, permanences et lignes de primes identiques à la maquette (20/08/2026)', () {
         final agent = actives('personnel').firstWhere((x) => x['id'] == id);
@@ -111,10 +111,10 @@ void main() {
           expect((obj((plan['tableaux'] as List).first)['lignes'] as List).length, vac.length);
         }
         final primes = rhaPrimesAgent(actives('grillePrimes'), agent['fonction'], gardes, perm);
-        final t = obj(onglets)['Primes (NS 132)'];
+        final t = obj(onglets)['Primes'];
         final tab = obj(t)['tableaux'] as List;
         if (primes.isEmpty) {
-          expect(obj(t)['texte'], contains('Aucune prime prévue pour cette fonction par la note NS 132.'));
+          expect(obj(t)['texte'], contains('Aucune prime prévue pour cette fonction par la grille des primes.'));
           expect(tab, isEmpty);
         } else {
           final lignes = (obj(tab.first)['lignes'] as List).cast<List>();

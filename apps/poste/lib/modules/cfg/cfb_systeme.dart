@@ -162,7 +162,7 @@ List<CfbLigneCorbeille> cfbCorbeille(Magasin m) {
 }
 
 /// `cfg-systeme` — « Paramètres système » : l'installation et le contenu des données, la CORBEILLE (RG-14 : rien n'est jamais supprimé, tout ce qui a été
-/// archivé dans n'importe quel module se retrouve et se restaure ici), la porte du barème NS 131 et les jeux de test.
+/// archivé dans n'importe quel module se retrouve et se restaure ici), la porte du barème d’évaluation et les jeux de test.
 class EcranSysteme extends StatefulWidget with EcranMaquette {
   const EcranSysteme({super.key, this.estMere = false});
   final bool estMere;
@@ -210,7 +210,7 @@ class _EtatSysteme extends State<EcranSysteme> {
         builder: (ctx, _) => OngletsSigh(onglets: [
               OngletDef(id: 'installation', libelle: 'Installation et données', construire: (_) => _Installation(c: c, estMere: widget.estMere, rafraichir: () => setState(() {}))),
               OngletDef(id: 'corbeille', libelle: 'Corbeille', compte: cfbCorbeille(c.magasin).length, construire: (_) => _Corbeille(c: c)),
-              OngletDef(id: 'bareme', libelle: 'Barème NS 131', construire: (_) => _Bareme(c: c)),
+              OngletDef(id: 'bareme', libelle: 'Barème d’évaluation', construire: (_) => _Bareme(c: c)),
               OngletDef(id: 'reinitialisation', libelle: 'Jeux de test', construire: (_) => _JeuxDeTest(c: c, rafraichir: () => setState(() {}))),
               OngletDef(id: 'relais', libelle: 'Relais en ligne', construire: (_) => _Relais(c: c, estMere: widget.estMere)),
               OngletDef(id: 'parametres', libelle: 'Paramètres', construire: (_) => PanneauParametres(c: c, estMere: widget.estMere)),
@@ -504,7 +504,7 @@ class _CarteAffichage extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------
-// Onglet « Barème NS 131 » — LA PORTE du barème
+// Onglet « Barème d’évaluation » — LA PORTE du barème
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 
 class _Bareme extends StatelessWidget {
@@ -519,7 +519,7 @@ class _Bareme extends StatelessWidget {
       return;
     }
     final motif = await confirmerAvecMotif(ctx,
-        titre: 'Autoriser la modification du barème NS 131 ?',
+        titre: 'Autoriser la modification du barème d’évaluation ?',
         message:
             'Le barème fixe les retenues sur salaire. L’ouvrir rend ses critères et ses taux modifiables depuis l’écran « Évaluations ».\n\nChaque modification demandera sa portée — évaluations à venir seulement, ou évaluations déjà prononcées comprises. Refermer la porte après usage évite qu’elle reste ouverte des mois durant.',
         libelleOk: 'Autoriser la modification',

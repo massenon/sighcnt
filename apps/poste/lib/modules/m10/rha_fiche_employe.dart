@@ -12,7 +12,7 @@ import 'plan_indiv.dart';
 import 'rhb_planning.dart' show rhbVacationCompte;
 import 'rha_commun.dart';
 
-/// `ficheEmploye(e)` de la maquette : le bandeau de l'agent puis SIX onglets — informations, planning du mois, primes NS 132, présences & congés,
+/// `ficheEmploye(e)` de la maquette : le bandeau de l'agent puis SIX onglets — informations, planning du mois, primes, présences & congés,
 /// évaluations & sanctions, assurances du personnel. Servie par le tiroir de `m10-personnel` ET par la page `m10-employe-profil`.
 /// Le contexte de l'écran est passé explicitement : le tiroir et les modales vivent AU-DESSUS de la coque.
 class FicheEmploye extends StatelessWidget {
@@ -59,7 +59,7 @@ class FicheEmploye extends StatelessWidget {
         OngletDef(id: 'infos', libelle: 'Informations', construire: (_) => _infos(e, auj)),
         OngletDef(id: 'planning-perso', libelle: 'Planning personnalisé', construire: (_) => planOngletPlanningPerso(ctx, c, e)),
         OngletDef(id: 'planning', libelle: 'Planning du mois', construire: (_) => _planning(vac, gardes, permanences)),
-        OngletDef(id: 'primes', libelle: 'Primes (NS 132)', construire: (_) => _primes(e, gardes, permanences)),
+        OngletDef(id: 'primes', libelle: 'Primes', construire: (_) => _primes(e, gardes, permanences)),
         OngletDef(id: 'presences', libelle: 'Présences & congés', construire: (_) => _presences(e)),
         OngletDef(id: 'evaluations', libelle: 'Évaluations & sanctions', construire: (_) => _evaluations(e)),
         OngletDef(id: 'assurances', libelle: 'Assurances', construire: (_) => _assurances(e)),
@@ -118,7 +118,7 @@ class FicheEmploye extends StatelessWidget {
         designations: c.magasin.collection('beneficiairesPrimes').actives,
         agentId: e['id'],
         date: iso(c.aujourdhui));
-    if (lignes.isEmpty) return const Padding(padding: EdgeInsets.only(top: 16), child: VideSigh('Aucune prime prévue pour cette fonction par la note NS 132.', icone: LucideIcons.gift));
+    if (lignes.isEmpty) return const Padding(padding: EdgeInsets.only(top: 16), child: VideSigh('Aucune prime prévue pour cette fonction par la grille des primes.', icone: LucideIcons.gift));
     return Padding(
         padding: const EdgeInsets.only(top: 16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -173,15 +173,15 @@ class FicheEmploye extends StatelessWidget {
 
   Widget _evaluations(Fiche e) {
     final evs = [for (final x in c.magasin.collection('evaluations').actives) if (x['employeId'] == e['id']) x];
-    if (evs.isEmpty) return const Padding(padding: EdgeInsets.only(top: 16), child: VideSigh('Aucune évaluation NS 131 enregistrée.', icone: LucideIcons.clipboardCheck));
+    if (evs.isEmpty) return const Padding(padding: EdgeInsets.only(top: 16), child: VideSigh('Aucune évaluation enregistrée.', icone: LucideIcons.clipboardCheck));
     final sanctions = evs.where((x) => rhaNum(x['prelevementPct']) > 0).length;
     return Padding(
         padding: const EdgeInsets.only(top: 16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           sanctions > 0
-              ? NoteSigh('$sanctions évaluation(s) ayant entraîné une retenue. La retenue découle du barème NS 131 ; elle se corrige en modifiant l’évaluation.',
+              ? NoteSigh('$sanctions évaluation(s) ayant entraîné une retenue. La retenue découle du barème d’évaluation ; elle se corrige en modifiant l’évaluation.',
                   ton: TonSigh.attention, icone: LucideIcons.triangleAlert)
-              : const NoteSigh('Aucune retenue sur la période — évaluations conformes au barème NS 131.', ton: TonSigh.succes, icone: LucideIcons.circleCheck),
+              : const NoteSigh('Aucune retenue sur la période — évaluations conformes au barème d’évaluation.', ton: TonSigh.succes, icone: LucideIcons.circleCheck),
           const SizedBox(height: 12),
           MiniTableauSigh(colonnes: [
             ColonneMini('Période', (x) => rhaVrai(x['periode']) ? '${x['periode']}' : rhaDateFR(x['date'])),

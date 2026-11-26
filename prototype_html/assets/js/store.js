@@ -2245,7 +2245,7 @@
 
       modelesMessage: [],
       rappels: [],
-      /* Grille des primes NS 132 — lue par M10 (primes acquises) ET par M11
+      /* Grille des primes — lue par M10 (primes acquises) ET par M11
          (bulletin de paie), donc amorcée ici. Chaque prime porte sa date
          d’effet : c’est elle qui permet de ne pas réécrire le passé. */
       grillePrimes: D.NS132.primes.map(function (x, i) {
@@ -3186,7 +3186,7 @@
         });
         return out;
       })(),
-      /* Barème d'évaluation NS 131 — lu par les évaluations ET par la paie
+      /* Barème d'évaluation — lu par les évaluations ET par la paie
          (la retenue en découle), donc amorcé ici. Chaque critère porte sa
          date d'effet : c'est elle qui permet de ne pas réécrire une
          évaluation déjà prononcée. */
@@ -4623,13 +4623,13 @@
     propositionsPlanning: 'M10|Propositions de planning des agents',
     modulesActifs: 'CFG|Activité des modules', notifications: 'M14|Notifications',
     emplacements: 'M6|Emplacements de rangement',
-    baremeNS131: 'M10|Barème d’évaluation NS 131', historiqueBareme: 'M10|Versions antérieures du barème',
+    baremeNS131: 'M10|Barème d’évaluation', historiqueBareme: 'M10|Versions antérieures du barème',
     rbac2: 'M14|Surcharges RBAC',
     pathologies: 'M2|Référentiel des pathologies',
     examensLabo: 'M5|Catalogue des examens', unitesLabo: 'M5|Unités de mesure',
     variablesLabo: 'M5|Variables et valeurs de référence',
     evenements: 'M10|Événements du personnel', participations: 'M10|Participations aux événements',
-    grillePrimes: 'M10|Grille des primes NS 132', historiquePrimes: 'M10|Versions antérieures de la grille des primes', beneficiairesPrimes: 'M10|Bénéficiaires des primes fixes',
+    grillePrimes: 'M10|Grille des primes', historiquePrimes: 'M10|Versions antérieures de la grille des primes', beneficiairesPrimes: 'M10|Bénéficiaires des primes fixes',
     rbac: 'M14|Rôles et permissions', tentativesConnexion: 'M14|Tentatives de connexion refusées',
     sessionsUtilisateur: 'M14|Sessions de poste', politiqueSecurite: 'M14|Politique de sécurité des comptes',
     courriers: 'M13|Courriers', reunions: 'M13|Réunions', messagesSms: 'M13|Journal des envois SMS', fileSms: 'M13|File des SMS à reprendre',
@@ -4716,7 +4716,7 @@
    * configuration.js serait invisible partout ailleurs — c'est exactement ce
    * qui est arrivé à celle du barème.
    *
-   * Autorisation de modifier le barème NS 131 : condition posée par la
+   * Autorisation de modifier le barème d’évaluation : condition posée par la
    * Direction — « on doit autoriser le CRUD depuis paramètres de setting ».
    * Un barème de sanctions ne se retouche pas au détour d'un écran
    * d'évaluation. Fermée, la modification est ABSENTE et non grisée.

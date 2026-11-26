@@ -177,7 +177,7 @@ void main() {
       expect({for (final k in ha.keys) k: h[k]}, ha);
       expect(find.text('Applicable à compter du 16/08/2026 ; l’historique est préservé.'), findsOneWidget);
       expect(find.text('Versions antérieures du barème'), findsOneWidget);
-      expect(m.collection('audit').toutes.first['action'], 'Modification du barème NS 131');
+      expect(m.collection('audit').toutes.first['action'], 'Modification du barème d’évaluation');
     });
 
     casM14('modifier un critère « y compris les évaluations prononcées » : rétroactif, AUCUNE version antérieure, et le message le dit', (t) async {
@@ -261,7 +261,7 @@ void main() {
       }
       expect(find.text('Registre des sanctions'), findsOneWidget);
       expect(find.textContaining('Les sanctions sont exclusivement issues du barème NS 131/07/DM/DA/CNT/2026.'), findsOneWidget);
-      for (final titre in ['Sanctions par direction et service', 'Critères sanctionnés (NS 131)', 'Montant retenu par critère']) {
+      for (final titre in ['Sanctions par direction et service', 'Critères sanctionnés', 'Montant retenu par critère']) {
         expect(find.text(titre), findsOneWidget, reason: titre);
       }
       expect(find.text('Évolution des retenues'), findsNothing, reason: 'une seule période : pas de courbe');

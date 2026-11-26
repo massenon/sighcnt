@@ -35,8 +35,8 @@ class EcranDashboardRh extends StatelessWidget with EcranMaquette {
                 padding: const EdgeInsets.all(20),
                 child: RaccourcisSigh(aller: c.aller, items: const [
                   RaccourciDef(id: 'm10-planning', icone: LucideIcons.calendarDays, libelle: 'Planning & gardes', detail: 'Garde 24h, permanence, repos'),
-                  RaccourciDef(id: 'm10-evaluations', icone: LucideIcons.clipboardCheck, libelle: 'Évaluations', detail: 'Barème NS 131'),
-                  RaccourciDef(id: 'm10-primes', icone: LucideIcons.gift, libelle: 'Primes', detail: 'Grille NS 132'),
+                  RaccourciDef(id: 'm10-evaluations', icone: LucideIcons.clipboardCheck, libelle: 'Évaluations', detail: 'Barème d’évaluation'),
+                  RaccourciDef(id: 'm10-primes', icone: LucideIcons.gift, libelle: 'Primes', detail: 'Grille des primes'),
                   RaccourciDef(id: 'm11-calcul', icone: LucideIcons.calculator, libelle: 'Calcul de la paie', detail: 'CNSS, ITS, VPS'),
                 ]),
               ),

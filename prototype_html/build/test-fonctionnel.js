@@ -1991,7 +1991,7 @@ async function viderMessages(page) {
     /* Évaluation NS 131 : bouton de modification dans la fiche */
     await ouvrir('m10-evaluations.html');
     const evaluation = await page.evaluate(async () => {
-      /* Le barème NS 131 est affiché au-dessus : on vise la première ligne
+      /* Le barème d’évaluation est affiché au-dessus : on vise la première ligne
          réellement cliquable, celle du tableau des évaluations. */
       const ligne = [...document.querySelectorAll('#page-content tbody tr')]
         .find((tr) => tr.classList.contains('cursor-pointer'));
@@ -4851,14 +4851,14 @@ async function viderMessages(page) {
   });
 
   /* =========================================================================
-   * 32. LES AJOUTS — emplacements, pertes, barème NS 131, participations
+   * 32. LES AJOUTS — emplacements, pertes, barème d’évaluation, participations
    * -------------------------------------------------------------------------
    * Ce que ce scénario garde fermé : une perte qui rendrait le stock négatif,
    * un barème modifiable sans autorisation, et une participation engendrée
    * pour un seul agent au lieu de tout le personnel.
    * ======================================================================= */
   await etape(async () => {
-    scenario('Ajouts — emplacements, pertes, barème NS 131 et participations');
+    scenario('Ajouts — emplacements, pertes, barème d’évaluation et participations');
 
     await page.evaluate(() => window.SIGH.store.setSession({
       role: 'admin', nom: 'BASSONGUI Chabi Séko', fonction: 'direction', secteur: 'ADM',
@@ -4914,7 +4914,7 @@ async function viderMessages(page) {
       perte.stockApres === perte.stockAvant - 3,
       perte.stockAvant + ' → ' + perte.stockApres);
 
-    /* --- Le barème NS 131 : fermé par défaut ------------------------------ */
+    /* --- Le barème d’évaluation : fermé par défaut ------------------------------ */
     await ouvrir('m10-evaluations.html');
     const bareme = await page.evaluate(() => {
       const S = window.SIGH.store;
@@ -12726,7 +12726,7 @@ async function viderMessages(page) {
       apres.effectif === avant.effectif && apres.avecSalaire === 0 && apres.avecCnss === 0, JSON.stringify(apres));
     verifier('Plus de fiche de poste, de bulletin, d’heure supplémentaire, d’avance ni de prêt',
       apres.fiches === 0 && apres.bulletins === 0 && apres.heuresSup === 0 && apres.avances === 0 && apres.prets === 0, JSON.stringify(apres));
-    verifier('Le référentiel essentiel de la paie survit : paramètres, grille des primes, régimes, barème NS 131, soignants',
+    verifier('Le référentiel essentiel de la paie survit : paramètres, grille des primes, régimes, barème d’évaluation, soignants',
       apres.param && apres.grille > 0 && apres.regimes > 0 && apres.bareme > 0 && apres.soignants > 0, JSON.stringify(apres));
 
     /* --- Chaque écran cité par la Direction affiche un état vide propre ------------------------------------------ */
@@ -12736,7 +12736,7 @@ async function viderMessages(page) {
     const tdb = await lire('m11-dashboard');
     verifier('Tableau de bord Paie : « Non calculable », aucun montant, avertissement nommé',
       /Masse salariale brute Non calculable/.test(tdb) && /Net à payer Non calculable/.test(tdb) && /Aucun salaire de base/.test(tdb)
-        && !/[1-9][\d  ]*\s*FCFA/.test(tdb.replace(/Barème NS 132/, '')), tdb.slice(0, 500));
+        && !/[1-9][\d  ]*\s*FCFA/.test(tdb.replace(/Barème des primes/, '')), tdb.slice(0, 500));
 
     const calc = await lire('m11-calcul');
     verifier('Calcul de la paie : zéro agent, masses « Non calculable », aucune ligne de calcul',
@@ -17095,7 +17095,7 @@ async function viderMessages(page) {
       const f = document.querySelector('.print-sheet');
       return { feuille: !!f, texte: f ? f.textContent.replace(/\s+/g, ' ').slice(0, 2500) : '' };
     });
-    verifier('Note de service : « Imprimer la note » ouvre l’aperçu (titre et barème NS 131), sans ReferenceError',
+    verifier('Note de service : « Imprimer la note » ouvre l’aperçu (titre et barème d’évaluation), sans ReferenceError',
       !note.erreur && note.feuille && /Note de service/.test(note.texte) && /NS 131/.test(note.texte) && refs().length === 0, JSON.stringify(note) + ' | ' + refs().join(' | '));
 
     /* --- 3. le titre de la fenêtre d'encaissement ----------------------------------------------------------------------------------------- */

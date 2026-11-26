@@ -105,8 +105,8 @@ void main() {
       }
       await cliquer(t, find.text('Planning du mois').last);
       expect(find.text('Aucune vacation programmée ce mois-ci.'), findsOneWidget);
-      await cliquer(t, find.text('Primes (NS 132)').last);
-      expect(find.text('Aucune prime prévue pour cette fonction par la note NS 132.'), findsOneWidget);
+      await cliquer(t, find.text('Primes').last);
+      expect(find.text('Aucune prime prévue pour cette fonction par la grille des primes.'), findsOneWidget);
       await cliquer(t, find.text('Présences & congés').last);
       final pc = obj(obj(obj(p['tiroir'])['parOnglet'])['Présences & congés']);
       for (final tab in (pc['tableaux'] as List)) {
@@ -738,7 +738,7 @@ void main() {
     });
 
     for (final id in ['EMP18', 'EMP10', 'EMP44']) {
-      testWidgets('$id au 20/08/2026 : planning du mois (gardes, permanences), primes NS 132 et évaluations de la maquette', (t) async {
+      testWidgets('$id au 20/08/2026 : planning du mois (gardes, permanences), primes et évaluations de la maquette', (t) async {
         await ouvrir(t, complet(), 'm10-employe-profil', horloge: aout);
         await choisir(t, id);
         final onglets = obj(obj(obj(pr['aout'])['agents'])[id])['parOnglet'];
@@ -752,10 +752,10 @@ void main() {
             cellulesAffichees(t, l, raison: 'planning');
           }
         }
-        await cliquer(t, find.text('Primes (NS 132)').last);
-        final primes = obj(obj(onglets)['Primes (NS 132)']);
+        await cliquer(t, find.text('Primes').last);
+        final primes = obj(obj(onglets)['Primes']);
         if ((primes['tableaux'] as List).isEmpty) {
-          expect(find.text('Aucune prime prévue pour cette fonction par la note NS 132.'), findsOneWidget);
+          expect(find.text('Aucune prime prévue pour cette fonction par la grille des primes.'), findsOneWidget);
         } else {
           for (final l in (obj((primes['tableaux'] as List).first)['lignes'] as List).cast<List>()) {
             cellulesAffichees(t, l, raison: 'primes');
@@ -765,7 +765,7 @@ void main() {
         await cliquer(t, find.text('Évaluations & sanctions').last);
         final ev = obj(obj(onglets)['Évaluations & sanctions']);
         if ((ev['tableaux'] as List).isEmpty) {
-          expect(find.text('Aucune évaluation NS 131 enregistrée.'), findsOneWidget);
+          expect(find.text('Aucune évaluation enregistrée.'), findsOneWidget);
         } else {
           for (final l in (obj((ev['tableaux'] as List).first)['lignes'] as List).cast<List>()) {
             cellulesAffichees(t, l, raison: 'évaluations');

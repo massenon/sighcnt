@@ -155,7 +155,7 @@ Widget rhbAgentCellule(String nom, String detail) => Column(crossAxisAlignment: 
       Text(detail, overflow: TextOverflow.ellipsis, style: rhbPetit),
     ]);
 
-/// LA QUESTION QUI COMPTE — la portée d'une modification (régime de travail, grille des primes, barème NS 131). Une règle de référence qui change alors que des
+/// LA QUESTION QUI COMPTE — la portée d'une modification (régime de travail, grille des primes, barème d’évaluation). Une règle de référence qui change alors que des
 /// pièces ont été émises sous l'ancienne se VERSIONNE par date, elle ne s'écrase pas : la Direction tranche, à chaque modification, entre « à venir seulement »
 /// (le choix prudent, présélectionné) et « rétroactif ». Le contexte [ctx] est celui de l'ÉCRAN (la modale vit au-dessus de la coque).
 Future<void> rhbDemanderPortee(BuildContext ctx,
@@ -221,7 +221,7 @@ Future<void> rhbDemanderPortee(BuildContext ctx,
           ]);
 }
 
-/// La porte du barème NS 131 (`SIGH.baremeModifiable`) : une bascule d'exploitation, FERMÉE par défaut. Elle s'ouvre depuis « Paramètres système » (module CFG),
+/// La porte du barème d’évaluation (`SIGH.baremeModifiable`) : une bascule d'exploitation, FERMÉE par défaut. Elle s'ouvre depuis « Paramètres système » (module CFG),
 /// jamais depuis l'écran des évaluations. Le poste la range dans la collection `reglages` (une fiche par clé) en attendant que CFG soit porté.
 bool rhbPorteBaremeOuverte(ContexteEcran c) =>
     c.magasin.collection('reglages').actives.any((f) => f['id'] == 'baremeModifiable' && f['valeur'] == true);

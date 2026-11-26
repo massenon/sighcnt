@@ -209,7 +209,7 @@ class EcranNotesService extends StatelessWidget with EcranMaquette {
   String get description => 'Notes de service en vigueur, versions et dates d’effet — sources des règles métier du système.';
   @override
   String get regle =>
-      'Les notes de service ne sont pas de simples documents archivés : elles constituent les règles métier versionnées qui pilotent les moteurs d’évaluation (NS 131) et de primes (NS 132).';
+      'Les notes de service ne sont pas de simples documents archivés : elles constituent les règles métier versionnées qui pilotent les moteurs d’évaluation et de primes.';
 
   Widget _note(BuildContext context, AdmNoteService n, {required String moteur, required Widget table}) {
     final c = ContexteEcran.of(context);

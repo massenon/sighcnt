@@ -254,7 +254,7 @@ const List<String> paiMois = [
 ];
 String paiMoisCap(int mois) => paiMois[mois][0].toUpperCase() + paiMois[mois].substring(1);
 
-/// « Octobre 2026 » : le libellé de période des évaluations NS 131, des bulletins et des déclarations d'heures.
+/// « Octobre 2026 » : le libellé de période des évaluations, des bulletins et des déclarations d'heures.
 String paiPeriodeLibelle(int annee, int mois) => '${paiMoisCap(mois)} $annee';
 
 // --- aides ---------------------------------------------------------------------------------------------------------------------------------
@@ -384,7 +384,7 @@ Map<String, Object?> paiOrtbVersFiche(PaiOrtb d) {
     };
 }
 
-// --- la grille des primes NS 132, lue À LA DATE ---------------------------------------------------------------------------------------------
+// --- la grille des primes, lue À LA DATE ---------------------------------------------------------------------------------------------
 /// `D.NS132.montantOrigine(primeId, fonctionId)` : le barème d'origine de la note, indépendant du magasin.
 num paiMontantOrigine(String primeId, String fonction) {
   final p = paiPrimesNs132.where((x) => x.id == primeId).firstOrNull;
@@ -437,7 +437,7 @@ String paiReferenceSuivante(String prefixe, int largeur, Iterable<PaiFiche> fich
 }
 
 // --- le moteur de calcul de la paie ----------------------------------------------------------------------------------------------------------
-/// Ce que le moteur lit au magasin : planning validé, évaluations NS 131, avances, participations imputées sur salaire, grille des primes et son historique,
+/// Ce que le moteur lit au magasin : planning validé, évaluations, avances, participations imputées sur salaire, grille des primes et son historique,
 /// heures supplémentaires (seules les VALIDÉES de la période entrent au brut, E691) et prêts (une échéance au seul mois de son échéance, E689).
 class PaiEntrees {
   const PaiEntrees(
@@ -532,7 +532,7 @@ int _compter(List<PaiFiche> planning, String employeId, int annee, int mois, Str
 
 /// `calculer(employe, annee, mois)` — UN SEUL point d'entrée : toutes les vues consomment ce calcul.
 ///
-/// La chaîne : planning validé → primes NS 132 (grille lue À LA DATE du bulletin, le 28 du mois) → prime d'ancienneté (2 % du salaire de base par
+/// La chaîne : planning validé → primes (grille lue À LA DATE du bulletin, le 28 du mois) → prime d'ancienneté (2 % du salaire de base par
 /// année, à partir de 2 ans) → sanction NS 131 de la période (pourcentage du BRUT) → cotisations (CNSS, VPS, ITS sur le brut après sanction moins
 /// la part ouvrière) → ORTB (sur le brut AVANT sanction, une ligne par catégorie, au seul mois de prélèvement) → avances en cours → participations
 /// imputées sur CE mois seulement. La sanction n'entre PAS dans les retenues : elle diminue le brut.

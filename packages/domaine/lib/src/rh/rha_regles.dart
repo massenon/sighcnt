@@ -201,7 +201,7 @@ List<RhaKpi> rhaKpisDashboard(List<RhaFiche> personnel, List<RhaFiche> planningD
     RhaKpi('De garde aujourd’hui', nombre(de((x) => x['type'] == 'garde')), ton: 'danger'),
     RhaKpi('En permanence', nombre(de((x) => x['type'] == 'permanence')), ton: 'warning'),
     RhaKpi('En repos', nombre(de((x) => '${x['type']}'.startsWith('repos'))), ton: 'info'),
-    RhaKpi('Agents à évaluer', nombre(personnel.length), indice: 'Barème NS 131', ton: 'navy'),
+    RhaKpi('Agents à évaluer', nombre(personnel.length), indice: 'Barème d’évaluation', ton: 'navy'),
   ];
 }
 
@@ -274,7 +274,7 @@ String rhaAncienneteLongue(Object? embauche, DateTime auj) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------
-// Fiche employé : planning du mois, primes NS 132, évaluations
+// Fiche employé : planning du mois, primes, évaluations
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 
 /// `vacations(employeId, annee, mois)` : le planning de l'agent sur un mois civil, trié par date (`mois` de 1 à 12, la date lue comme `new Date(p.date)`).
@@ -318,7 +318,7 @@ class RhaLignePrime {
   final num total;
 }
 
-/// L'onglet « Primes (NS 132) » : une ligne par prime prévue pour la fonction ; forfait mensuel × 1, garde et permanence × leur nombre du mois, les
+/// L'onglet « Primes » : une ligne par prime prévue pour la fonction ; forfait mensuel × 1, garde et permanence × leur nombre du mois, les
 /// autres × 0 (elles se comptent à l'acte, au bulletin).
 ///
 /// Les primes sont celles du barème d'origine PLUS les primes créées à l'écran (E651), une prime retirée n'étant plus lue après sa date de fin, et un
@@ -412,9 +412,9 @@ List<(String, String)> rhaArticlesContrat(RhaFiche c) => [
       ('Article 4 — Période d’essai', '${rhaVrai(c['essai']) ? c['essai'] : '3 mois'}, renouvelable une fois.'),
       (
         'Article 5 — Rémunération',
-        'Salaire mensuel de base de ${money(c['salaire'])}, auquel s’ajoutent les primes prévues par la note de service en vigueur (NS 132).'
+        'Salaire mensuel de base de ${money(c['salaire'])}, auquel s’ajoutent les primes prévues par la note de service en vigueur.'
       ),
-      ('Article 6 — Obligations', 'L’Employé(e) est soumis(e) au règlement intérieur et au barème d’évaluation en vigueur (NS 131).'),
+      ('Article 6 — Obligations', 'L’Employé(e) est soumis(e) au règlement intérieur et au barème d’évaluation en vigueur.'),
     ];
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -615,7 +615,7 @@ List<RhaKpi> rhaKpisFichesPoste(List<RhaFiche> rows) {
     RhaKpi('Postes recensés', nombre(rows.length), ton: 'navy'),
     RhaKpi('Fiches rédigées', nombre(redigees), indice: '${nombre(rows.length - redigees)} à rédiger', ton: redigees == rows.length ? 'success' : 'warning'),
     RhaKpi('Missions décrites', nombre(rows.fold<int>(0, (a, r) => a + rhaMissionsDeFiche(r).length)), ton: 'info'),
-    RhaKpi('Indicateurs de performance', nombre(rows.fold<int>(0, (a, r) => a + rhaNbIndicateurs(r))), indice: 'ils rendent l’évaluation NS 131 mesurable', ton: 'success'),
+    RhaKpi('Indicateurs de performance', nombre(rows.fold<int>(0, (a, r) => a + rhaNbIndicateurs(r))), indice: 'ils rendent l’évaluation mesurable', ton: 'success'),
   ];
 }
 

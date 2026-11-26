@@ -646,7 +646,7 @@ TbaRh tbaRh({required Iterable<FicheTba> personnel, required Iterable<FicheTba> 
       TbaKpi('Effectif total', nombre(p.length), indice: 'Organigramme : 44 agents', ton: 'navy', icone: 'users-round'),
       TbaKpi('Masse salariale (base)', moneyOu(sommeOuNul(p.map((x) => x['salaireBase'])), 'Non renseignée'), ton: 'info', icone: 'banknote'),
       TbaKpi('Agents de garde aujourd’hui', nombre(gardes), ton: 'warning', icone: 'moon'),
-      TbaKpi('Évaluations du mois', nombre(p.length), indice: 'Barème NS 131', ton: 'success', icone: 'clipboard-check'),
+      TbaKpi('Évaluations du mois', nombre(p.length), indice: 'Barème d’évaluation', ton: 'success', icone: 'clipboard-check'),
     ],
     parFonction: [
       for (final e in trierPar([for (final e in g.entries) (rhaFonctionLabel(e.key), e.value.length)], (e) => e.$2, descendant: true)) e
@@ -746,7 +746,7 @@ TbaAgentAdmin tbaAgentAdmin({
     kpis: [
       TbaKpi('Courriers du mois', nombre(cour.length), indice: '$arrivees arrivée(s), ${cour.length - arrivees} départ(s)', ton: 'navy', icone: 'mail'),
       TbaKpi('Réunions planifiées', nombre(aVenir), ton: 'info', icone: 'users'),
-      TbaKpi('Notes de service actives', nombre(2), indice: 'NS 131 et NS 132', ton: 'success', icone: 'file-text'),
+      TbaKpi('Notes de service actives', nombre(2), indice: 'évaluation et primes', ton: 'success', icone: 'file-text'),
       TbaKpi('Documents à valider', nombre(aValider), ton: 'warning', icone: 'file-clock'),
     ],
     notes: [admNs131, admNs132],

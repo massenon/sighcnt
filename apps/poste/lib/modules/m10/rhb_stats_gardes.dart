@@ -15,7 +15,7 @@ const _vert = Color(0xFF22A170);
 
 /// `m10-stats-gardes` — « Statistiques de garde » : combien de gardes (et de vacations travaillées) chaque agent a effectuées, sur la plage choisie.
 /// Les repos et les congés sont EXCLUS : les compter ferait apparaître les agents les plus reposés comme les plus chargés. Ces nombres multiplient
-/// les primes de la NS 132.
+/// les primes de la grille des primes.
 class EcranStatsGardes extends StatefulWidget with EcranMaquette {
   const EcranStatsGardes({super.key});
 
@@ -25,7 +25,7 @@ class EcranStatsGardes extends StatefulWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'Le comptage porte sur les vacations travaillées — gardes, permanences, soirées, entretien et incinération. Les repos et congés en sont exclus : ils figurent au planning mais ne constituent pas du travail effectué, et les compter inverserait le classement. Ces nombres sont ceux qui multiplient les primes de la NS 132.';
+      'Le comptage porte sur les vacations travaillées — gardes, permanences, soirées, entretien et incinération. Les repos et congés en sont exclus : ils figurent au planning mais ne constituent pas du travail effectué, et les compter inverserait le classement. Ces nombres sont ceux qui multiplient les primes de la grille des primes.';
 
   @override
   State<EcranStatsGardes> createState() => _EtatStatsGardes();
@@ -145,7 +145,7 @@ class _EtatStatsGardes extends State<EcranStatsGardes> {
             ],
             blocs: const [
               BlocTexte(
-                  'Comptage des vacations travaillées : gardes, permanences, soirées, entretien général et incinération. Les repos et congés en sont exclus. Ce décompte est celui qui multiplie les primes de garde et de permanence de la note de service NS n° 132/07/DM/DA/CNT/2026.',
+                  'Comptage des vacations travaillées : gardes, permanences, soirées, entretien général et incinération. Les repos et congés en sont exclus. Ce décompte est celui qui multiplie les primes de garde et de permanence de la grille des primes.',
                   italique: true)
             ],
             signatures: [rhbSignSurveillant, rhbSignDaf]));
@@ -169,7 +169,7 @@ class _EtatStatsGardes extends State<EcranStatsGardes> {
       ]),
       KpiGrilleSigh(kpis: [
         KpiSigh(libelle: 'Vacations travaillées', valeur: nombre(rows.length), icone: LucideIcons.calendarCheck, ton: TonSigh.navy, indice: jours > 0 ? 'sur ${nombre(jours)} jour(s)' : null),
-        KpiSigh(libelle: 'Gardes', valeur: nombre(nGardes), icone: LucideIcons.moon, ton: TonSigh.danger, indice: 'multiplicateur des primes NS 132'),
+        KpiSigh(libelle: 'Gardes', valeur: nombre(nGardes), icone: LucideIcons.moon, ton: TonSigh.danger, indice: 'multiplicateur des primes'),
         KpiSigh(libelle: 'Agents concernés', valeur: nombre(agents.length), icone: LucideIcons.users, ton: TonSigh.info),
         KpiSigh(
             libelle: 'Moyenne par agent',

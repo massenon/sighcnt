@@ -18,7 +18,7 @@
   "Configuration Clinique"
  ],
  "regle": [
-  "liste des obligations à valider (première configuration) : vérifier chaque mention, corriger ce qui doit l’être, puis Valider. La validation appartient à la Direction, à la DAF ou à l’administrateur système.",
+  "liste des obligations à valider (première configuration) : vérifier chaque mention, corriger ce qui doit l’être, puis Valider. La validation appartient à la Direction ou à l’administrateur système.",
   "ITS, AIB, VPS, CNSS se paient chaque mois, pour le mois d’exercice précédent, au jour porté par chaque obligation. Une déclaration précède le paiement. Si le jour tombe un samedi ou un dimanche, le jour ouvrable qui suit immédiatement fait foi.",
   "Assiettes arrêtées par le CDCT §10.10 (lecture seule)CNSS : part patronale 16.4 %, part ouvrière 3.6 %. VPS : 4 % du salaire brut. ITS : barème progressif par tranches. AIB : acompte assis sur les bénéfices. Ces taux ne se modifient pas ici : ils sont arrêtés par le cahier des charges ; les rendre datés est un chantier nommé."
  ],

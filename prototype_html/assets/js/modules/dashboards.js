@@ -1610,7 +1610,7 @@
    * ======================================================================== */
   global.SIGH.screen('dash-rh', {
     title: 'Tableau de bord — Ressources humaines',
-    description: 'Effectif, plannings, présences, évaluations NS 131, primes NS 132 et masse salariale.',
+    description: 'Effectif, plannings, présences, évaluations, primes et masse salariale.',
     render: K.dash({
       /* Fondement : le compte RH est FERMÉ depuis le 24/08/2026 et les ressources
        * humaines sont rattachées à la DAF. Recréable. */
@@ -1630,7 +1630,7 @@
           { label: 'Effectif total', value: C.num(p.length), icon: 'users-round', tone: 'navy', hint: 'Organigramme : 44 agents' },
           { label: 'Masse salariale (base)', value: C.moneyOu(C.sumOuNul(p, 'salaireBase'), 'Non renseignée'), icon: 'banknote', tone: 'info' },
           { label: 'Agents de garde aujourd’hui', value: C.num(col('planning').active().filter(function (x) { return x.date === C.iso(AUJ) && x.type === 'garde'; }).length), icon: 'moon', tone: 'warning' },
-          { label: 'Évaluations du mois', value: C.num(p.length), icon: 'clipboard-check', tone: 'success', hint: 'Barème NS 131' },
+          { label: 'Évaluations du mois', value: C.num(p.length), icon: 'clipboard-check', tone: 'success', hint: 'Barème d’évaluation' },
         ];
       },
       sections: [
@@ -1679,8 +1679,8 @@
           render: function () {
             return K.shortcuts([
               { id: 'm10-planning', icon: 'calendar-days', label: 'Planning & gardes', detail: 'Garde 24h, permanence' },
-              { id: 'm10-evaluations', icon: 'clipboard-check', label: 'Évaluations NS 131', detail: '4 critères, barème de sanction' },
-              { id: 'm10-primes', icon: 'gift', label: 'Primes NS 132', detail: 'Grille par fonction' },
+              { id: 'm10-evaluations', icon: 'clipboard-check', label: 'Évaluations', detail: '4 critères, barème de sanction' },
+              { id: 'm10-primes', icon: 'gift', label: 'Primes', detail: 'Grille par fonction' },
               { id: 'm11-calcul', icon: 'calculator', label: 'Calcul de la paie', detail: 'CNSS, ITS, VPS' },
             ]);
           },
@@ -2278,7 +2278,7 @@
           { label: 'Courriers du mois', value: C.num(cour.length), icon: 'mail', tone: 'navy',
             hint: arrivees + ' arrivée(s), ' + (cour.length - arrivees) + ' départ(s)' },
           { label: 'Réunions planifiées', value: C.num(aVenir.length), icon: 'users', tone: 'info' },
-          { label: 'Notes de service actives', value: C.num(notes.length), icon: 'file-text', tone: 'success', hint: 'NS 131 et NS 132' },
+          { label: 'Notes de service actives', value: C.num(notes.length), icon: 'file-text', tone: 'success', hint: 'évaluation et primes' },
           { label: 'Documents à valider', value: C.num(aValider.length), icon: 'file-clock', tone: 'warning' },
         ];
       },
