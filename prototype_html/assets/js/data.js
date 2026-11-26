@@ -2510,7 +2510,7 @@
     { id: 'creance_agee', axe: 'tresorerie', label: 'Ancienneté maximale d’une créance assureur',
       unite: 'jours', cible: 60, alerte: 90, sens: 'bas', aValider: true,
       source: 'BFR_TABLEAU.txt — « facture d’assurance impayée > 60 jours »',
-      aide: 'Au-delà, la compagnie est relancée et le DAF alerté.' },
+      aide: 'Au-delà, la compagnie est relancée et la Direction alertée.' },
     { id: 'bfr_jours', axe: 'tresorerie', label: 'BFR exprimé en jours de chiffre d’affaires',
       unite: 'jours', cible: 60, alerte: 90, sens: 'bas', aValider: true,
       source: 'Proposition — aucun document ne fixe de cible de BFR',

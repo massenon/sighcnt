@@ -2295,7 +2295,7 @@
    }
   },
   {
-   "nom": "pointage validé par le surveillant, DAF attendue",
+   "nom": "pointage validé par le surveillant, Direction attendue",
    "collection": "presences",
    "rec": {
     "validationEtat": "valide_surveillant"

@@ -174,7 +174,7 @@ class _EtatFeuille extends State<EcranInventaireFeuille> {
             _etape('Comptage physique', '${nombre(_cible.length)} article(s) au périmètre « ${_entete.perimetre} »', 'Étape 2', JetonsShell.navy700),
             _etape('Validation', 'L’inventaire est enregistré et les écarts régularisés', 'Étape 3', JetonsShell.info600),
             _etape('Mouvements de régularisation', 'Un mouvement par écart, justificatif = n° d’inventaire (M6)', 'Étape 4', JetonsShell.warning600),
-            _etape('État d’inventaire', 'Pièce signée magasinier, pharmacien et DAF', 'Étape 5', JetonsShell.slate600, dernier: true),
+            _etape('État d’inventaire', 'Pièce signée magasinier, pharmacien et Direction', 'Étape 5', JetonsShell.slate600, dernier: true),
           ])),
       const SizedBox(height: 16),
       CarteSigh(

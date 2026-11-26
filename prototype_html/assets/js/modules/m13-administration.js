@@ -2390,7 +2390,7 @@
     description: 'Tout ce qui attend une validation, class\u00e9 par poste et par responsable \u2014 avec le chemin vers le geste.',
     regle: 'Cet \u00e9cran <strong>oriente</strong>, il ne valide jamais en masse : la validation est un '
       + '<strong>geste humain, port\u00e9 \u00e0 son poste</strong>, le biologiste au laboratoire, '
-      + 'le comptable au journal, la DA sur le bon, la Direction \u00e0 l\u2019\u00e9cran du r\u00e9f\u00e9rentiel. '
+      + 'le comptable au journal, la Direction sur le bon, la Direction \u00e0 l\u2019\u00e9cran du r\u00e9f\u00e9rentiel. '
       + 'Les comptes de la liste des r\u00e9f\u00e9rentiels sont <strong>relus dans le magasin \u00e0 chaque '
       + 'affichage</strong> ; chaque profil n\u2019y voit que les familles de son ressort, et la Direction '
       + 'ne signe jamais \u00e0 la place d\u2019un professionnel nomm\u00e9.',
@@ -2488,7 +2488,7 @@
       if (etatIdentite.etat !== 'valide') {
         configurationFiscale.push({ libelle: 'Identit\u00e9 l\u00e9gale \u00e0 valider (premi\u00e8re configuration)',
           attente: attenteConfiguration(etatIdentite), ecran: 'cfg-fiscalite', configuration: 'identite',
-          motif: 'IFU, RCCM, forme, autorisation, adresse fiscale, devise et r\u00e9gime de TVA s\u2019impriment sur toutes les pi\u00e8ces : la Direction, la DAF ou l\u2019administrateur les v\u00e9rifie et valide \u00e0 l\u2019\u00e9cran Param\u00e8tres fiscaux.' });
+          motif: 'IFU, RCCM, forme, autorisation, adresse fiscale, devise et r\u00e9gime de TVA s\u2019impriment sur toutes les pi\u00e8ces : la Direction ou l\u2019administrateur les v\u00e9rifie et valide \u00e0 l\u2019\u00e9cran Param\u00e8tres fiscaux.' });
       }
       if (etatObligations.etat !== 'valide') {
         configurationFiscale.push({ libelle: 'Obligations fiscales \u00e0 valider',

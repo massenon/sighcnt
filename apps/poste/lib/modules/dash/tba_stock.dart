@@ -36,7 +36,7 @@ class EcranDashStock extends StatelessWidget with EcranMaquette {
           rapides: [
             tbaAccesRapides(c, const [
               ('m7-besoins', 'clipboard-list', 'Bons d’expression de besoins', 'Quantité demandée / accordée'),
-              ('m7-commandes', 'truck', 'Bons de commande', 'Validation DA requise (RG-04)'),
+              ('m7-commandes', 'truck', 'Bons de commande', 'Validation Direction requise (RG-04)'),
               ('m6-inventaire', 'clipboard-check', 'Inventaire', 'Écarts physique / théorique'),
               ('m6-pertes', 'trash-2', 'Pertes et casses', 'Valorisation comptable'),
             ]),

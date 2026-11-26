@@ -228,7 +228,7 @@
         if (!r.length && !pe.length) return null;
         var wrap = el('div.grid.gap-2.sm\\:grid-cols-2');
         if (r.length) {
-          wrap.appendChild(K.note('<strong>' + r.length + ' produit(s)</strong> sous le seuil d’alerte — établir un bon de commande (validation DA requise, RG-04).', { tone: 'danger', icon: 'trending-down' }));
+          wrap.appendChild(K.note('<strong>' + r.length + ' produit(s)</strong> sous le seuil d’alerte — établir un bon de commande (validation Direction requise, RG-04).', { tone: 'danger', icon: 'trending-down' }));
         }
         if (pe.length) {
           wrap.appendChild(K.note('<strong>' + pe.length + ' lot(s) périmé(s)</strong> — retour aux fournisseurs habilités (CAME, SoBAPS) et valorisation de la perte.', { tone: 'danger', icon: 'alert-octagon' }));
@@ -1690,7 +1690,7 @@
           ],
           /* Décision du 02/09/2026 : le bon de commande NE S'ÉTABLIT PLUS
              depuis les alertes — la commande suit son circuit M7 (bon
-             d'expression de besoins → validation DA RG-04 → bon de
+             d'expression de besoins → validation Direction RG-04 → bon de
              commande), et un raccourci qui l'imprimait ici court-circuitait
              ce circuit. L'alerte SIGNALE, le circuit COMMANDE. */
           actions: [K.btn('Ouvrir les bons de besoins (M7)', {
@@ -2040,7 +2040,7 @@
         { title: 'Comptage physique', detail: C.num(cible.length) + ' article(s) au périmètre « ' + entete.perimetre + ' »', date: 'Étape 2', tone: 'navy' },
         { title: 'Validation', detail: 'L’inventaire est enregistré et les écarts régularisés', date: 'Étape 3', tone: 'info' },
         { title: 'Mouvements de régularisation', detail: 'Un mouvement par écart, justificatif = n° d’inventaire (M6)', date: 'Étape 4', tone: 'warning' },
-        { title: 'État d’inventaire', detail: 'Pièce signée magasinier, pharmacien et DAF', date: 'Étape 5', tone: 'neutral' },
+        { title: 'État d’inventaire', detail: 'Pièce signée magasinier, pharmacien et Direction', date: 'Étape 5', tone: 'neutral' },
       ])));
 
       var resume = el('div.space-y-3');

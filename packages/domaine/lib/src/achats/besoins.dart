@@ -10,7 +10,7 @@
 ///   · E70 ✅ la référence venait d'un compteur de page : elle se lit désormais sur les bons existants ;
 ///   · E71 ✅ un bon saisi par un agent qui ne pilote pas le circuit était enregistré SANS étape (aucune vue ne le montrait) : il part SOUMIS ;
 ///   · E74 ✅ modifier un bon déjà validé écrasait le validateur ; E75 ✅ modifier un bon le RENUMÉROTAIT ;
-///   · E73 porté fidèlement : qui pilote le circuit peut poser l'étape « Validation DA » ou « Quantité accordée » à la saisie, et la DAF est alors portée
+///   · E73 porté fidèlement : qui pilote le circuit peut poser l'étape « Validation Direction » ou « Quantité accordée » à la saisie, et la DAF est alors portée
 ///     validatrice sans avoir arbitré ;
 ///   · E77 porté fidèlement : « DAF » = 'TAKI Alimatou', écrit en dur (validateur, signatures) quel que soit l'agent connecté.
 library;
@@ -38,12 +38,12 @@ class EtatBesoin {
   final String ton;
 }
 
-/// Le chemin : brouillon → soumis → contrôle stock → validation DA → accordé → préparation → livré → clôturé.
+/// Le chemin : brouillon → soumis → contrôle stock → validation Direction → accordé → préparation → livré → clôturé.
 const etapesBesoin = [
   EtatBesoin('brouillon', 'Brouillon', 'neutral'),
   EtatBesoin('soumis', 'Soumis', 'info'),
   EtatBesoin('controle_stock', 'Contrôle stock', 'info'),
-  EtatBesoin('validation_da', 'Validation DA', 'warning'),
+  EtatBesoin('validation_da', 'Validation Direction', 'warning'),
   EtatBesoin('accorde', 'Quantité accordée', 'navy'),
   EtatBesoin('prepare', 'Préparation', 'navy'),
   EtatBesoin('livre', 'Livré', 'success'),
@@ -99,7 +99,7 @@ const rolesAchat = {
 bool estAchat(String role) => rolesAchat.contains(role);
 
 /// Le formulaire s'adapte à qui l'ouvre : seul celui qui tient le circuit (droit d'écrire ET poste d'achat) choisit l'étape. Un agent qui exprime un
-/// besoin ne se place pas lui-même en « validation DA ».
+/// besoin ne se place pas lui-même en « validation Direction ».
 bool pilotageCircuit({required String role, required bool droitEditer}) =>
     droitEditer && estAchat(role);
 
@@ -116,7 +116,7 @@ typedef _Bon = Map<String, Object?>;
 List<_Bon> bonsMiens(Iterable<_Bon> actifs, String moi) =>
     [for (final b in actifs) if (b['demandeur'] == moi) b];
 
-/// À arbitrer : soumis, au contrôle du stock, ou en validation DA.
+/// À arbitrer : soumis, au contrôle du stock, ou en validation Direction.
 List<_Bon> bonsAArbitrer(Iterable<_Bon> actifs) => [
       for (final b in actifs)
         if (const ['soumis', 'controle_stock', 'validation_da']

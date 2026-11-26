@@ -24,7 +24,7 @@
     { id: 'brouillon', label: 'Brouillon', tone: 'neutral' },
     { id: 'soumis', label: 'Soumis', tone: 'info' },
     { id: 'controle_stock', label: 'Contrôle stock', tone: 'info' },
-    { id: 'validation_da', label: 'Validation DA', tone: 'warning' },
+    { id: 'validation_da', label: 'Validation Direction', tone: 'warning' },
     { id: 'accorde', label: 'Quantité accordée', tone: 'navy' },
     { id: 'prepare', label: 'Préparation', tone: 'navy' },
     { id: 'livre', label: 'Livré', tone: 'success' },
@@ -33,7 +33,7 @@
   /* ==========================================================================
    * DEUX ISSUES QUI NE SONT PAS DES ÉTAPES (NEINSTRUCTION2, 24/09/2026)
    * --------------------------------------------------------------------------
-   * La DAF arbitre : elle VALIDE, elle REJETTE, ou elle DEMANDE UN COMPLÉMENT.
+   * La Direction arbitre : elle VALIDE, elle REJETTE, ou elle DEMANDE UN COMPLÉMENT.
    * Les deux dernières ne sont pas des étapes du circuit — elles en sortent —
    * et les ranger dans la file linéaire ferait croire qu'un bon rejeté avance.
    * Elles vivent donc à part, et le ruban du circuit n'affiche que le chemin.
@@ -100,11 +100,11 @@
     description: 'Demandes internes des services : désignation, date, secteur demandeur, quantité voulue et quantité accordée.',
     regle: '<strong>Tout agent exprime un besoin</strong> — papier, produits d’entretien, fournitures, '
       + 'petit matériel : l’écran est ouvert à tous les postes, chacun sur SA vue. '
-      + 'La <strong>DAF arbitre</strong> (valider, rejeter avec motif, demander un complément) ; sa '
+      + 'La <strong>Direction arbitre</strong> (valider, rejeter avec motif, demander un complément) ; sa '
       + 'validation <strong>informe le comptable et le gestionnaire de stock</strong>, qui transforment '
       + 'le besoin en commande puis en distribution. Le bon distingue la <strong>quantité demandée</strong> '
       + 'de la <strong>quantité accordée</strong>, et le circuit reste : brouillon → soumis → contrôle '
-      + 'stock → validation DA → accordé → préparation → livraison → clôture. '
+      + 'stock → validation Direction → accordé → préparation → livraison → clôture. '
       + 'Un bon <strong>rejeté n’est pas archivé</strong> : le service doit pouvoir en lire le motif.',
     render: function (root) {
       amorcer();
@@ -154,7 +154,7 @@
       host.appendChild(U.kpiGrid([
         { label: 'Mes demandes', value: C.num(miennes().length), icon: 'user-round-pen', tone: 'navy',
           hint: C.num(col.active().length) + ' bon(s) au registre' },
-        { label: 'En attente d’arbitrage DAF', value: C.num(aArbitrer().length), icon: 'hourglass', tone: 'warning' },
+        { label: 'En attente d’arbitrage Direction', value: C.num(aArbitrer().length), icon: 'hourglass', tone: 'warning' },
         { label: 'Livrés', value: C.num(col.active().filter(function (b) { return ['livre', 'cloture'].indexOf(b.etape) !== -1; }).length), icon: 'check-circle-2', tone: 'success' },
         { label: 'Montant estimé cumulé', value: C.money(C.sum(col.active(), 'montantEstime')), icon: 'wallet', tone: 'info' },
       ]));
@@ -181,13 +181,13 @@
           render: function () {
             return el('div.space-y-4', null, [
               K.note('Exprimez ici vos besoins de fournitures — papier, produits d’entretien, '
-                + 'stylos, petit matériel. La <strong>DAF arbitre</strong>, puis l’achat et la '
+                + 'stylos, petit matériel. La <strong>Direction arbitre</strong>, puis l’achat et la '
                 + 'distribution suivent : vous voyez l’avancement sans avoir à le demander.',
               { tone: 'info', icon: 'clipboard-pen' }),
               tableauBesoins('Mes demandes', miennes, 'miennes'),
             ]);
           } },
-        estArbitre ? { id: 'arbitrage', label: 'Arbitrage & validation DAF', badge: aArbitrer().length,
+        estArbitre ? { id: 'arbitrage', label: 'Arbitrage & validation Direction', badge: aArbitrer().length,
           render: function () {
             return el('div.space-y-4', null, [
               K.note('<strong>Valider</strong> accorde le besoin et informe le comptable et le '
@@ -200,7 +200,7 @@
         estAchat ? { id: 'achats', label: 'Besoins validés — achats & logistique', badge: pourAchat().length,
           render: function () {
             return el('div.space-y-4', null, [
-              K.note('Ces besoins sont <strong>accordés par la DAF</strong>. Ils deviennent un bon de '
+              K.note('Ces besoins sont <strong>accordés par la Direction</strong>. Ils deviennent un bon de '
                 + 'commande fournisseur (RG-04) ou une distribution directe si l’article est déjà au '
                 + 'magasin.', { tone: 'success', icon: 'package-check' }),
               tableauBesoins('Besoins accordés', pourAchat, 'achats'),
@@ -317,7 +317,7 @@
             label: quoi === 'valider' ? 'Observation (facultative)' : 'Motif — obligatoire',
             type: 'textarea', rows: 3, required: quoi !== 'valider', col: 'full',
             help: quoi === 'valider'
-              ? 'Ce que la DAF souhaite porter à la connaissance de l’achat.'
+              ? 'Ce que la Direction souhaite porter à la connaissance de l’achat.'
               : 'Le service doit pouvoir lire POURQUOI : sans motif, la même demande revient à l’identique.',
           },
         ], {});
@@ -525,7 +525,7 @@
               options: ETAPES_BESOIN.map(function (e) { return { value: e.id, label: e.label }; }) }
             : null,
           { name: 'motif', label: 'Motif de la demande', type: 'textarea', rows: 2, col: 'full',
-            help: 'À quoi cela va servir : c’est ce que la DAF lit pour arbitrer.' },
+            help: 'À quoi cela va servir : c’est ce que la Direction lit pour arbitrer.' },
         ].filter(Boolean), record || {
           date: C.iso(AUJ),
           /* Un bon exprimé par un service part SOUMIS : laissé en brouillon,
@@ -1887,7 +1887,7 @@
   global.SIGH.screen('m7-pv-reception-consommables', ecranPV('consommables',
     'PV de réception — consommables',
     'Procès-verbaux de réception des consommables : quantités, écarts, réserves et signatures.',
-    'Le PV <strong>constate</strong> la réception et se signe à trois — magasinier, DAF, représentant du '
+    'Le PV <strong>constate</strong> la réception et se signe à trois — magasinier, Direction, représentant du '
       + 'fournisseur. Une conclusion « avec réserves » ou « non conforme » <strong>exige ses réserves '
       + 'écrites</strong> : une réserve muette ne protège personne.'));
 

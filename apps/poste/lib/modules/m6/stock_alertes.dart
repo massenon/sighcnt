@@ -65,7 +65,7 @@ class EcranAlertesStock extends StatelessWidget with EcranMaquette {
         const ColonneTableau(cle: 'fournisseur', libelle: 'Fournisseur'),
         colEtat(),
       ],
-      // L'alerte SIGNALE, le circuit COMMANDE : bon d'expression de besoins → validation DA (RG-04) → bon de commande.
+      // L'alerte SIGNALE, le circuit COMMANDE : bon d'expression de besoins → validation Direction (RG-04) → bon de commande.
       actions: [
         BoutonSigh(
             libelle: 'Ouvrir les bons de besoins (M7)',

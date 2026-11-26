@@ -3335,7 +3335,7 @@ async function viderMessages(page) {
   await etape(async () => {
     scenario('RH, fiscalité, certificats et exploitation');
 
-    /* Ordres de mission — validation DA */
+    /* Ordres de mission — validation Direction */
     await ouvrir('m10-missions.html');
     const mission = await page.evaluate(() => {
       const S = window.SIGH.store;
@@ -9132,7 +9132,7 @@ async function viderMessages(page) {
       return {
         compte: besoins.length,
         distincts,
-        circuit: /brouillon/.test(document.body.textContent) && /validation DA/i.test(document.body.textContent),
+        circuit: /brouillon/.test(document.body.textContent) && /validation Direction/i.test(document.body.textContent),
       };
     });
     verifier('M7 : la quantité ACCORDÉE se distingue de la demandée, le circuit est affiché',

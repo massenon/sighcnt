@@ -189,14 +189,14 @@ class _EtatReinit extends MrbEtatEcran<EcranReinitialisation, MrbEtat> {
                   variante: VarianteBouton.attention,
                   onPressed: () => _ouvrir(context, true))
             else ...[
-              const NoteSigh('Pour réinitialiser, saisir le nom de la clinique ET le nom d’un second profil (DAF ou Direction) qui confirme.'),
+              const NoteSigh('Pour réinitialiser, saisir le nom de la clinique ET le nom d’un second profil (Direction) qui confirme.'),
               const SizedBox(height: 12),
               Wrap(spacing: 16, runSpacing: 12, children: [
                 SizedBox(
                     width: 320,
                     child: _champ('Tapez le nom de la clinique pour confirmer${s == null ? '' : ' (${s.nomClinique})'}', _confirmation,
                         const Key('mrb:confirmation'))),
-                SizedBox(width: 320, child: _champ('Second profil confirmant (DAF ou Direction)', _second, const Key('mrb:second-profil'))),
+                SizedBox(width: 320, child: _champ('Second profil confirmant (Direction)', _second, const Key('mrb:second-profil'))),
               ]),
               const SizedBox(height: 12),
               Wrap(spacing: 8, runSpacing: 8, children: [

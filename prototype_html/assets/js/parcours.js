@@ -5487,7 +5487,7 @@
     var role = roleCourant();
     if (!aGeste(GESTE_VALIDER_CONFIGURATION, role)) {
       return refusCfg('VALIDATION_RESERVEE', 'Valider la configuration fiscale est un droit réservé de la fiche du rôle (« ' + GESTE_VALIDER_CONFIGURATION + ' ») : « ' + libelleRole(role) + ' » ne l’a pas.',
-        'Demander à un rôle qui détient ce droit (la Direction, la DAF ou l’administrateur d’origine) de valider depuis son poste.', { droit: GESTE_VALIDER_CONFIGURATION });
+        'Demander à un rôle qui détient ce droit (la Direction ou l’administrateur d’origine) de valider depuis son poste.', { droit: GESTE_VALIDER_CONFIGURATION });
     }
     return null;
   }
@@ -5738,8 +5738,8 @@
     var r = controleEcritureCfg(); if (r) return r;
     var app = global.SIGH.app;
     if (app && typeof app.droits === 'function' && !app.droits('CFG').annuler) {
-      return refusCfg('RETRAIT_RESERVE', 'Le retrait d’une obligation appartient à la DAF ou à l’administrateur système. Profil : ' + libelleRole(roleCourant()) + '.',
-        'Demander à la DAF de retirer l’obligation.');
+      return refusCfg('RETRAIT_RESERVE', 'Le retrait d’une obligation appartient à la Direction ou à l’administrateur système. Profil : ' + libelleRole(roleCourant()) + '.',
+        'Demander à la Direction de retirer l’obligation.');
     }
     var fiche = obligationActive(o);
     if (!fiche) return refusCfg('OBLIGATION_INCONNUE', 'Aucune obligation en vigueur ne porte cette référence.', 'Choisir une obligation du tableau.');

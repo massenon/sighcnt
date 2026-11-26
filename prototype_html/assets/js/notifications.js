@@ -307,7 +307,7 @@
     {
       code: 'a_valider_besoins', categorie: 'metier', domaine: 'À valider',
       /* Les bons d'expression de besoins qui attendent l'arbitrage de la DAF
-         (étapes « soumis » et « validation DA »). La source LIT l'étape que le
+         (étapes « soumis » et « validation Direction »). La source LIT l'étape que le
          module a posée ; elle ne revalide rien. */
       lire: function () {
         return S.collection('besoins').active()
@@ -317,7 +317,7 @@
               cle: 'besoin:' + b.id,
               priorite: 'important',
               titre: 'Bon de besoins à valider' + (b.reference ? ' : ' + b.reference : ''),
-              detail: (b.service || 'Service') + (b.motif ? ' : ' + b.motif : '') + '. La validation est un geste de la DAF.',
+              detail: (b.service || 'Service') + (b.motif ? ' : ' + b.motif : '') + '. La validation est un geste de la Direction.',
               lien: 'm7-besoins',
               /* ceux qui arbitrent : geste réservé `arbitrer_besoins` de la fiche RBAC (lot CLO-3), jamais une liste écrite ici */
               postes: global.SIGH.nav && global.SIGH.nav.rolesAvecGeste ? global.SIGH.nav.rolesAvecGeste('arbitrer_besoins') : null,

@@ -239,7 +239,7 @@ class EcranDirection extends StatelessWidget with EcranMaquette {
           _acces(c, const [
             RaccourciDef(id: 'm12-etats-financiers', icone: LucideIcons.bookOpenCheck, libelle: 'États financiers', detail: 'Bilan, compte de résultat'),
             RaccourciDef(id: 'm11-validation', icone: LucideIcons.badgeCheck, libelle: 'Validation de la paie', detail: 'Soumise par les RH'),
-            RaccourciDef(id: 'm7-commandes', icone: LucideIcons.truck, libelle: 'Commandes à valider', detail: 'RG-04 — validation DA'),
+            RaccourciDef(id: 'm7-commandes', icone: LucideIcons.truck, libelle: 'Commandes à valider', detail: 'RG-04 — validation Direction'),
             RaccourciDef(id: 'm14-audit', icone: LucideIcons.scrollText, libelle: 'Journal d’audit', detail: 'Traçabilité des actions'),
           ]),
           pilKpis(v.kpis.take(8).toList(), const [

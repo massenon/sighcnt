@@ -2092,7 +2092,7 @@
     return a == null ? 0 : Math.max(0, a - d);
   }
   var ETATS_VALIDATION_RH = {
-    a_valider: ['À valider', 'warning'], valide_surveillant: ['Validé par le surveillant, DAF attendue', 'info'], valide: ['Validé', 'success'], refuse: ['Refusé', 'danger'],
+    a_valider: ['À valider', 'warning'], valide_surveillant: ['Validé par le surveillant, Direction attendue', 'info'], valide: ['Validé', 'success'], refuse: ['Refusé', 'danger'],
   };
   function badgeValidation(nom, r) {
     var x = ETATS_VALIDATION_RH[PRH().etatValidation(nom, r)] || ['—', 'neutral'];
@@ -2528,7 +2528,7 @@
               var x = m[c.statutConge] || ['—', 'neutral'];
               var etat = PRH().etatValidation('conges', c);
               return el('div', null, [U.badge(x[0], x[1]),
-                etat === 'valide_surveillant' ? el('p.text-xs.text-info-700', { text: 'Surveillant : validé, DAF attendue' }) : null,
+                etat === 'valide_surveillant' ? el('p.text-xs.text-info-700', { text: 'Surveillant : validé, Direction attendue' }) : null,
                 c.motifRefus ? el('p.text-xs.text-danger-700', { text: 'Motif : ' + c.motifRefus }) : null].filter(Boolean));
             },
           },
@@ -5759,7 +5759,7 @@
                     el('p.text-xs.text-success-700', { text: m.valideePar }),
                     el('p.text-\\[10px\\].text-slate-400', { text: m.valideeLe ? C.dateFR(m.valideeLe) : '' }),
                   ]) : (etat === 'refuse' ? el('p.text-xs.text-danger-700', { text: 'Refusé : ' + (m.motifRefus || '') })
-                    : el('span.text-xs.text-warning-600', { text: etat === 'valide_surveillant' ? 'validé par le surveillant, DAF attendue' : 'non validé' })),
+                    : el('span.text-xs.text-warning-600', { text: etat === 'valide_surveillant' ? 'validé par le surveillant, Direction attendue' : 'non validé' })),
                   avis ? el('p.text-xs.text-slate-500', { text: 'Avis ' + (avis.avis === 'favorable' ? 'favorable' : 'défavorable') + ' de ' + avis.chef }) : el('p.text-xs.text-slate-400', { text: 'Avis du chef de service : à consigner' }),
                 ]);
               },
@@ -7300,7 +7300,7 @@
       + 'l’établissement, si bien qu’une autre clinique n’a rien à retoucher. L’en-tête officiel ne '
       + 's’y applique <strong>pas</strong> tel quel — un badge n’est pas un état administratif : logo, '
       + 'dénomination et devise, mais ni IFU ni RCCM, qui sont des mentions fiscales. Les mentions du '
-      + 'verso engagent la clinique envers le porteur : un modèle n’est arrêté que par la Direction, la DAF ou l’administrateur.',
+      + 'verso engagent la clinique envers le porteur : un modèle n’est arrêté que par la Direction ou l’administrateur.',
     render: function (root) {
       amorcerBadges();
       return K.crud({

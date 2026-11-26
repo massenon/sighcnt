@@ -163,7 +163,7 @@ const { ouvrirMaquette, ecrire } = require('./extraire');
       const cEtat = [
         { nom: 'pointage sans état : validé (avant le circuit)', coll: 'presences', rec: {} },
         { nom: 'pointage à valider', coll: 'presences', rec: { validationEtat: 'a_valider' } },
-        { nom: 'pointage validé par le surveillant, DAF attendue', coll: 'presences', rec: { validationEtat: 'valide_surveillant' } },
+        { nom: 'pointage validé par le surveillant, Direction attendue', coll: 'presences', rec: { validationEtat: 'valide_surveillant' } },
         { nom: 'pointage refusé', coll: 'presences', rec: { validationEtat: 'refuse' } },
         { nom: 'congé en attente, sans état : à valider', coll: 'conges', rec: { statutConge: 'en_attente' } },
         { nom: 'congé accordé, sans état : validé', coll: 'conges', rec: { statutConge: 'valide' } },

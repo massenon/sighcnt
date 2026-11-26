@@ -287,7 +287,7 @@
       C.clear(hote);
       if (!ouverte) { hote.appendChild(note('La fenêtre de réinitialisation est <strong>fermée</strong>.', 'neutral', 'lock')); hote.appendChild(bouton('Ouvrir la fenêtre (30 min)', 'unlock', function () { ouverte = true; peindre(); }, 'primary')); return; }
       hote.appendChild(note('Fenêtre ouverte — elle se refermera seule dans 30 minutes.', 'warning', 'triangle-alert'));
-      var confirmation = el('input.input', { type: 'text', placeholder: 'Taper RÉINITIALISER' }), second = el('input.input', { type: 'text', placeholder: 'Identifiant du second profil (DAF / Direction)' });
+      var confirmation = el('input.input', { type: 'text', placeholder: 'Taper RÉINITIALISER' }), second = el('input.input', { type: 'text', placeholder: 'Identifiant du second profil (Direction)' });
       hote.appendChild(el('div', { class: 'grid gap-3 sm:grid-cols-2' }, confirmation, second));
       hote.appendChild(barre(bouton('Réinitialiser', 'trash-2', function () {
         if (confirmation.value !== 'RÉINITIALISER' || !second.value.trim()) { U.toast('Confirmation et second profil obligatoires.', { type: 'error' }); return; }

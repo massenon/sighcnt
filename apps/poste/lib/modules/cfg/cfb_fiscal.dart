@@ -46,7 +46,7 @@ class EcranFiscalite extends StatefulWidget with EcranMaquette {
   String get description => 'Identité fiscale de l’établissement (vérifiée et validée), numérotation des documents et calendrier des obligations.';
   @override
   String get regle =>
-      'L’identité légale se vérifie et se valide à la première configuration, puis se modifie par versions datées : une pièce émise garde l’en-tête de sa date. La validation appartient à la Direction, à la DAF ou à l’administrateur système ; elle est journalisée (RG-12) et ne modifie aucune valeur.';
+      'L’identité légale se vérifie et se valide à la première configuration, puis se modifie par versions datées : une pièce émise garde l’en-tête de sa date. La validation appartient à la Direction ou à l’administrateur système ; elle est journalisée (RG-12) et ne modifie aucune valeur.';
 
   @override
   State<EcranFiscalite> createState() => _EtatFiscalite();

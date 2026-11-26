@@ -58,7 +58,7 @@ void main() {
     final bons = liste(vues['bons']);
     const libelles = {
       'miennes': 'Mes demandes',
-      'arbitrage': 'Arbitrage & validation DAF',
+      'arbitrage': 'Arbitrage & validation Direction',
       'achats': 'Besoins validés — achats & logistique',
       'tous': 'Tous les bons',
     };

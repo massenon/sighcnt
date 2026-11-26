@@ -58,7 +58,7 @@ CfbRefus? cfbControleValidation({required String? role, bool fileul = false, Str
     final lib = libelleRole != null ? libelleRole(role) : (role ?? 'aucun');
     return CfbRefus('VALIDATION_RESERVEE',
         'Valider la configuration fiscale est un droit réservé de la fiche du rôle (« $cfbGesteValidation ») : « $lib » ne l’a pas.',
-        'Demander à un rôle qui détient ce droit (la Direction, la DAF ou l’administrateur d’origine) de valider depuis son poste.');
+        'Demander à un rôle qui détient ce droit (la Direction ou l’administrateur d’origine) de valider depuis son poste.');
   }
   return null;
 }
@@ -527,7 +527,7 @@ String cfbTexteEtat(CfbEtatConfiguration e, String objet, String Function(String
       return 'Modifié le ${e.modifieLe == null ? '?' : dateHeureFr(e.modifieLe!)} par ${e.modifiePar ?? '?'} depuis la validation du ${dateHeureFr('${a['valideLe']}')} par ${a['validePar']}.';
     default:
       return '$objet à valider (première configuration) : vérifier chaque mention, corriger ce qui doit l’être, puis Valider. '
-          'La validation appartient à la Direction, à la DAF ou à l’administrateur système.';
+          'La validation appartient à la Direction ou à l’administrateur système.';
   }
 }
 
@@ -896,7 +896,7 @@ CfbEcritureObligation cfbRetirerObligation(Iterable<CfaFiche> obligations,
   if (f != null) return CfbEcritureObligation.refusee(f);
   if (!droitAnnuler) {
     return CfbEcritureObligation.refusee(CfbRefus('RETRAIT_RESERVE',
-        'Le retrait d’une obligation appartient à la DAF ou à l’administrateur système. Profil : ${libelleRole ?? 'aucun'}.', 'Demander à la DAF de retirer l’obligation.'));
+        'Le retrait d’une obligation appartient à la Direction ou à l’administrateur système. Profil : ${libelleRole ?? 'aucun'}.', 'Demander à la Direction de retirer l’obligation.'));
   }
   final fiche = _obligationActive(obligations, id: id, code: code);
   if (fiche == null) return const CfbEcritureObligation.refusee(_obligationInconnue);

@@ -299,7 +299,7 @@ void main() {
         'NASSIERA TOO');
     await t.enterText(
         find.widgetWithText(
-            TextField, 'Second profil confirmant (DAF ou Direction)'),
+            TextField, 'Second profil confirmant (Direction)'),
         'DAF');
     await t.tap(find.widgetWithText(FilledButton, 'Réinitialiser'));
     await t.pumpAndSettle();
@@ -317,7 +317,7 @@ void main() {
     final f = await monter(t);
     f.refus = {
       'code': 'second_profil_requis',
-      'motif': 'Un second profil (DAF ou Direction) doit confirmer.'
+      'motif': 'Un second profil (Direction) doit confirmer.'
     };
     await t.tap(find.text('Maintenance'));
     await t.pumpAndSettle();
@@ -326,7 +326,7 @@ void main() {
     expect(find.textContaining('second_profil_requis'), findsOneWidget);
     expect(
         find.textContaining(
-            'Un second profil (DAF ou Direction) doit confirmer.'),
+            'Un second profil (Direction) doit confirmer.'),
         findsOneWidget);
   });
 

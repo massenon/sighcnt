@@ -197,7 +197,7 @@ void main() {
               'perime')
           .length;
       expect((d()['notes']! as List), [
-        '$nb produit(s) sous le seuil d’alerte — établir un bon de commande (validation DA requise, RG-04).',
+        '$nb produit(s) sous le seuil d’alerte — établir un bon de commande (validation Direction requise, RG-04).',
         '$pe lot(s) périmé(s) — retour aux fournisseurs habilités (CAME, SoBAPS) et valorisation de la perte.',
       ]);
     });

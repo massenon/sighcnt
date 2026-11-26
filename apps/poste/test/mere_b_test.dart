@@ -621,7 +621,7 @@ void main() {
       await t.enterText(find.byKey(const Key('mrb:confirmation')), 'NASSIERA TOO');
       await t.tap(bouton('Réinitialiser'));
       await pomper(t);
-      expect(find.textContaining('Un second profil (DAF ou Direction) doit confirmer'), findsOneWidget);
+      expect(find.textContaining('Un second profil (Direction) doit confirmer'), findsOneWidget);
       await t.pump(const Duration(seconds: 10));
 
       await t.enterText(find.byKey(const Key('mrb:second-profil')), 'mme taki');

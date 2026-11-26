@@ -42,7 +42,7 @@
       tone = 'warning'; icone = 'alert-triangle';
     } else {
       texte = '<strong>' + libelle + ' à valider</strong> (première configuration) : vérifier chaque mention, corriger ce qui doit l’être, '
-        + 'puis <strong>Valider</strong>. La validation appartient à la Direction, à la DAF ou à l’administrateur système.';
+        + 'puis <strong>Valider</strong>. La validation appartient à la Direction ou à l’administrateur système.';
       tone = 'warning'; icone = 'clipboard-check';
     }
     if (CF().posteFileul()) texte += ' <strong>Configuration tenue par la mère : lecture seule</strong> sur ce poste.';
@@ -68,7 +68,7 @@
       onclick: function () {
         U.confirm({
           title: 'Valider ' + libelle,
-          message: 'La validation atteste que chaque mention a été vérifiée par la Direction, la DAF ou l’administrateur. '
+          message: 'La validation atteste que chaque mention a été vérifiée par la Direction ou l’administrateur. '
             + 'Elle est <strong>journalisée</strong> (RG-12) et ne modifie aucune valeur. Toute modification ultérieure créera une '
             + '<strong>version datée</strong> et remettra la configuration à l’état « à revalider ».',
           confirmLabel: 'Valider',
@@ -612,7 +612,7 @@
           var r = CF().nouvelleVersionIdentite(champs, { dateEffet: dateEffet, motif: motif, origine: ecran });
           if (!r.ok) return r;
           U.toast('Version ' + r.version + ' de l’identité légale créée.', { type: 'success',
-            detail: (r.enForceAujourdhui ? 'En force dès aujourd’hui.' : 'Prend effet le ' + C.dateFR(dateEffet) + '.') + ' À revalider par la Direction, la DAF ou l’administrateur.' });
+            detail: (r.enForceAujourdhui ? 'En force dès aujourd’hui.' : 'Prend effet le ' + C.dateFR(dateEffet) + '.') + ' À revalider par la Direction ou l’administrateur.' });
           if (apres) apres();
           return r;
         },
@@ -622,7 +622,7 @@
     var r = CF().enregistrerIdentite(champs, { origine: ecran });
     if (!r.ok) { U.toast(r.motif, { type: 'error', detail: r.geste }); return; }
     U.toast('Identité enregistrée (version ' + r.version + ').', { type: 'success',
-      detail: 'Tous les états édités reprennent ces mentions. À valider par la Direction, la DAF ou l’administrateur (écran Paramètres fiscaux).' });
+      detail: 'Tous les états édités reprennent ces mentions. À valider par la Direction ou l’administrateur (écran Paramètres fiscaux).' });
     if (apres) apres();
   }
 
@@ -1967,7 +1967,7 @@
     title: 'Paramètres fiscaux (IFU / RCCM)',
     description: 'Identité fiscale de l’établissement (vérifiée et validée), numérotation des documents et calendrier des obligations.',
     regle: 'L’identité légale se <strong>vérifie et se valide</strong> à la première configuration, puis se modifie par <strong>versions datées</strong> : '
-      + 'une pièce émise garde l’en-tête de sa date. La validation appartient à la Direction, à la DAF ou à l’administrateur système ; '
+      + 'une pièce émise garde l’en-tête de sa date. La validation appartient à la Direction ou à l’administrateur système ; '
       + 'elle est journalisée (RG-12) et ne modifie aucune valeur.',
     render: function (root) {
       peindre();
@@ -5686,7 +5686,7 @@
         if (droit.lectureSeule) host.appendChild(K.bandeauLectureSeule(droit));
         if (aValider.length) {
           var bandeau = K.note('<strong>Proposition à valider.</strong> ' + C.num(aValider.length) + ' version(s) du barème ne sont pas encore arrêtées : la source de chaque taux est écrite sur sa fiche, '
-            + 'et aucun texte réglementaire n’est au dépôt. La validation appartient à la Direction, à la DAF, au comptable ou à l’administrateur système.', { tone: 'warning', icon: 'clipboard-check' });
+            + 'et aucun texte réglementaire n’est au dépôt. La validation appartient à la Direction, au comptable ou à l’administrateur système.', { tone: 'warning', icon: 'clipboard-check' });
           bandeau.setAttribute('data-bareme-bandeau', 'a-valider');
           host.appendChild(bandeau);
         }

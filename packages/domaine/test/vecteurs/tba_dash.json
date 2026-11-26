@@ -2097,7 +2097,7 @@
         },
         {
          "libelle": "Bons de commande",
-         "detail": "Validation DA requise (RG-04)",
+         "detail": "Validation Direction requise (RG-04)",
          "ecran": "m7-commandes"
         },
         {
@@ -2112,7 +2112,7 @@
         }
        ],
        "sousCartes": [],
-       "texte": "Accès rapides Bons d’expression de besoins Quantité demandée / accordée Bons de commande Validation DA requise (RG-04) Inventaire Écarts physique / théorique Pertes et casses Valorisation comptable"
+       "texte": "Accès rapides Bons d’expression de besoins Quantité demandée / accordée Bons de commande Validation Direction requise (RG-04) Inventaire Écarts physique / théorique Pertes et casses Valorisation comptable"
       }
      ]
     },

@@ -271,7 +271,7 @@ final List<_Source> _sources = [
                 'besoin:${b['id']}',
                 'important',
                 'Bon de besoins à valider${_v(b['reference']) ? ' : ${b['reference']}' : ''}',
-                '${_ou(b['service'], 'Service')}${_v(b['motif']) ? ' : ${b['motif']}' : ''}. La validation est un geste de la DAF.',
+                '${_ou(b['service'], 'Service')}${_v(b['motif']) ? ' : ${b['motif']}' : ''}. La validation est un geste de la Direction.',
                 'm7-besoins',
                 gesRoles('arbitrer_besoins', const ['da', 'direction', 'admin'])),
       ]),
@@ -364,7 +364,7 @@ final List<_Source> _sources = [
         for (final c in m.collection('conflitsPair').actives)
           _Ligne('pair:${c['collection']}:${c['fiche']}:${c['champ']}', 'important',
               'Conflit à trancher : ${_ou(c['libelle'], '${c['collection']} / ${c['champ']}')}',
-              'Valeurs en présence : ${_ou(c['valeurs'], '')}. Le conflit reste marqué tant que la Direction ou la DAF ne tranche pas.',
+              'Valeurs en présence : ${_ou(c['valeurs'], '')}. Le conflit reste marqué tant que la Direction ne tranche pas.',
               _v(c['ecran']) ? '${c['ecran']}' : 'pair-trancher', const ['direction', 'da', 'admin']),
       ]),
   _Source('poste', 'metier', 'Poste', (m, auj) => [
