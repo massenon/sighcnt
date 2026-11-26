@@ -101,6 +101,8 @@ class MoteurFileul {
   }
 
   SourceSyncPeriodique source(
-          {Duration intervalle = const Duration(seconds: 2)}) =>
-      SourceSyncPeriodique(lire: instantane, intervalle: intervalle);
+          {Duration intervalle = const Duration(seconds: 2),
+          bool Function()? fileulAppaire}) =>
+      SourceSyncPeriodique(
+          lire: instantane, intervalle: intervalle, fileulAppaire: fileulAppaire);
 }

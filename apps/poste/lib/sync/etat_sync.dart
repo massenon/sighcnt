@@ -4,7 +4,16 @@ import 'package:flutter/material.dart';
 import '../core/theme.dart';
 
 /// Ce que l'agent doit pouvoir lire à tout instant (spec §5.8, EF-SYNC-14) : jamais un voyant muet.
-enum NiveauSync { synchronise, enCours, enRetard, horsLigne, suspendu }
+enum NiveauSync {
+  synchronise,
+  enCours,
+  enRetard,
+  horsLigne,
+  suspendu,
+
+  /// Fileul appairé qui n'a encore aucun échange réussi daté : neutre, jamais un faux vert.
+  attentePremierEchange
+}
 
 class EtatSync {
   const EtatSync(
@@ -35,6 +44,8 @@ class EtatSync {
         return 'Hors ligne';
       case NiveauSync.suspendu:
         return 'Poste suspendu';
+      case NiveauSync.attentePremierEchange:
+        return 'En attente du premier échange';
     }
   }
 }
@@ -55,6 +66,7 @@ class PastilleSync extends StatelessWidget {
         NiveauSync.enRetard => (ThemeSigh.attention, ThemeSigh.attentionFond),
         NiveauSync.horsLigne => (ThemeSigh.attention, ThemeSigh.attentionFond),
         NiveauSync.suspendu => (ThemeSigh.danger, ThemeSigh.dangerFond),
+        NiveauSync.attentePremierEchange => (ThemeSigh.navy, ThemeSigh.navyDoux),
       };
 
   String _duree(Duration d) {

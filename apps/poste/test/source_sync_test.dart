@@ -3,6 +3,7 @@ import 'package:sigh_poste/sync/etat_sync.dart';
 import 'package:sigh_poste/sync/source_sync.dart';
 
 void main() {
+  mainPremierEchange();
   test(
       'lecture de l\'état : suspendu > hors ligne > en cours > synchronisé, jamais un voyant muet',
       () {
@@ -64,5 +65,40 @@ void main() {
     await s.actualiser();
     expect(s.value.niveau, NiveauSync.horsLigne);
     s.dispose();
+  });
+}
+
+void mainPremierEchange() {
+  test(
+      'R97 : un fileul appairé sans aucun échange réussi daté ne dit jamais « Synchronisé »',
+      () {
+    final e = lireEtat(const InstantaneSync(), fileulAppaire: true);
+    expect(e.niveau, NiveauSync.attentePremierEchange);
+    expect(e.libelle, 'En attente du premier échange');
+    // Les opérations en attente restent comptées, le niveau reste neutre.
+    expect(
+        lireEtat(const InstantaneSync(enAttente: 2), fileulAppaire: true)
+            .enAttente,
+        2);
+    // Un échange réussi daté lève l'attente.
+    expect(
+        lireEtat(const InstantaneSync(dernierEchangeMs: 1790000000000),
+                fileulAppaire: true)
+            .niveau,
+        NiveauSync.synchronise);
+    // La mère et le poste autonome ne changent pas.
+    expect(lireEtat(const InstantaneSync()).niveau, NiveauSync.synchronise);
+    // Hors ligne et suspendu gardent leur priorité.
+    expect(lireEtat(const InstantaneSync(horsLigne: true), fileulAppaire: true).niveau,
+        NiveauSync.horsLigne);
+    expect(lireEtat(const InstantaneSync(suspendu: true), fileulAppaire: true).niveau,
+        NiveauSync.suspendu);
+  });
+
+  test('R97 : GET /etat porte l\'instant du dernier échange, absent se lit absent',
+      () {
+    expect(InstantaneSync.depuisEtat({'derniere_synchro_ms': null}).dernierEchangeMs,
+        isNull);
+    expect(InstantaneSync.depuisEtat({'derniere_synchro_ms': 5}).dernierEchangeMs, 5);
   });
 }

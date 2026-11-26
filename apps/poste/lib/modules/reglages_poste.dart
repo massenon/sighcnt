@@ -105,6 +105,7 @@ class _ReglagesPosteState extends State<ReglagesPoste> {
           DescListeSigh([
             ('Liaison', e == null ? 'Non mesurée' : e.libelle),
             if (e?.depuis != null && e!.niveau != NiveauSync.synchronise) ('Depuis', _quand(e.depuis!)),
+            if (e?.niveau == NiveauSync.attentePremierEchange) ('Détail', 'Aucun échange réussi depuis l’appairage'),
             ('Opérations en attente d’envoi', e == null ? 'Non mesurées' : '${e.enAttente}'),
             ('Refus à traiter', e == null ? 'Non mesurés' : '${e.aTraiter}'),
           ]),

@@ -512,7 +512,8 @@ Future<void> main() async {
           ? null
           : (context) => ouvrirModaleTrancher(context, magasin: magasin, moteur: moteurPair!, role: session?.role ?? roleDev),
       fenetre: fenetre,
-      etatSync: moteur.source()));
+      etatSync: moteur.source(
+          fileulAppaire: () => params.rejoint && params.mode != ModePoste.mere)));
 }
 
 class SighPoste extends StatelessWidget {

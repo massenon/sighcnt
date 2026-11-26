@@ -13,13 +13,17 @@ class InstantaneSync {
       this.enAttente = 0,
       this.aTraiter = 0,
       this.tentatives = 0,
-      this.derniereErreur});
+      this.derniereErreur,
+      this.dernierEchangeMs});
   final bool horsLigne;
   final bool suspendu;
   final int enAttente;
   final int aTraiter;
   final int tentatives;
   final String? derniereErreur;
+
+  /// Instant (ms) du dernier tour réussi avec la mère, `null` : aucun échange réussi daté.
+  final int? dernierEchangeMs;
 
   factory InstantaneSync.depuisEtat(Map<String, Object?> j) => InstantaneSync(
         horsLigne: j['hors_ligne'] == true,
@@ -28,14 +32,16 @@ class InstantaneSync {
         aTraiter: ((j['a_traiter'] ?? const []) as List).length,
         tentatives: ((j['tentatives'] ?? 0) as num).toInt(),
         derniereErreur: j['derniere_erreur'] as String?,
+        dernierEchangeMs: (j['derniere_synchro_ms'] as num?)?.toInt(),
       );
 }
 
 typedef LireInstantane = Future<InstantaneSync> Function();
 
-/// Règle de lecture, dans l'ordre : suspendu > hors ligne > en retard (des opérations attendent) > synchronisé.
+/// Règle de lecture, dans l'ordre : suspendu > hors ligne > premier échange attendu (fileul appairé, aucun échange réussi daté) > en retard (des opérations attendent) > synchronisé.
 /// Une panne du moteur lui-même se lit « hors ligne » : jamais un voyant resté vert faute de réponse.
-EtatSync lireEtat(InstantaneSync i, {DateTime? depuis}) {
+EtatSync lireEtat(InstantaneSync i,
+    {DateTime? depuis, bool fileulAppaire = false}) {
   if (i.suspendu) {
     return EtatSync(
         niveau: NiveauSync.suspendu,
@@ -46,6 +52,13 @@ EtatSync lireEtat(InstantaneSync i, {DateTime? depuis}) {
   if (i.horsLigne) {
     return EtatSync(
         niveau: NiveauSync.horsLigne,
+        enAttente: i.enAttente,
+        aTraiter: i.aTraiter,
+        depuis: depuis);
+  }
+  if (fileulAppaire && i.dernierEchangeMs == null) {
+    return EtatSync(
+        niveau: NiveauSync.attentePremierEchange,
         enAttente: i.enAttente,
         aTraiter: i.aTraiter,
         depuis: depuis);
@@ -66,7 +79,8 @@ class SourceSyncPeriodique extends ValueNotifier<EtatSync> {
   SourceSyncPeriodique(
       {required this.lire,
       this.intervalle = const Duration(seconds: 2),
-      DateTime Function()? maintenant})
+      DateTime Function()? maintenant,
+      this.fileulAppaire})
       : _maintenant = maintenant ?? DateTime.now,
         super(const EtatSync(niveau: NiveauSync.horsLigne)) {
     _minuterie = Timer.periodic(intervalle, (_) => actualiser());
@@ -74,6 +88,9 @@ class SourceSyncPeriodique extends ValueNotifier<EtatSync> {
   }
 
   final LireInstantane lire;
+
+  /// Vrai pour un poste fileul appairé à une mère (la mère et le poste autonome n'ont pas de premier échange à attendre).
+  final bool Function()? fileulAppaire;
   final Duration intervalle;
   final DateTime Function() _maintenant;
   Timer? _minuterie;
@@ -87,7 +104,7 @@ class SourceSyncPeriodique extends ValueNotifier<EtatSync> {
       i = const InstantaneSync(horsLigne: true);
     }
     if (_fini) return;
-    var e = lireEtat(i);
+    var e = lireEtat(i, fileulAppaire: fileulAppaire?.call() ?? false);
     final depuis = e.niveau == value.niveau && value.depuis != null
         ? value.depuis
         : (e.niveau == NiveauSync.synchronise ? null : _maintenant());

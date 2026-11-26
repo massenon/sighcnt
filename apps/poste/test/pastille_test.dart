@@ -31,6 +31,11 @@ void main() {
     expect(find.text('En retard · depuis 40 s · 1 en attente · 2 à traiter'),
         findsOneWidget);
 
+    source.value = const EtatSync(niveau: NiveauSync.attentePremierEchange);
+    await t.pump();
+    expect(find.text('En attente du premier échange'), findsOneWidget);
+    expect(find.text('Synchronisé'), findsNothing);
+
     source.value = const EtatSync(niveau: NiveauSync.suspendu);
     await t.pump();
     expect(find.text('Poste suspendu'), findsOneWidget);

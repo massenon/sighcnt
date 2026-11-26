@@ -441,6 +441,7 @@ class Fileul {
         return (200, {
           'hors_ligne': etat.horsLigne, 'tentatives': etat.tentatives, 'suspendu': etat.suspendu, 'cycles': etat.cycles,
           'derniere_erreur': etat.derniereErreur, 'exports': etat.exports,
+          'derniere_synchro_ms': derniereSynchro?.millisecondsSinceEpoch,
           'uuid': uuid, 'epoch': base.metaInt('epoch'), 'curseur': base.metaInt('curseur'),
           'en_attente': base.select("SELECT COUNT(*) AS n FROM file WHERE etat='en_attente'").first['n'],
           'a_traiter': base.select("SELECT resultat FROM file WHERE etat='refusee'").map((r) => jsonDecode(r['resultat'] as String)).toList(),
