@@ -249,9 +249,13 @@
     /* Lot MECEF-M (16/11/2026) : le mode de facturation normalisée (boîtier ou e-MECeF) et l'imprimante de caisse se règlent par deux gestes RÉSERVÉS de la fiche RBAC, qui remplacent la
        liste de rôles écrite dans le moteur et l'écran. D'origine l'administrateur et la Directrice Administrative (Direction, 09/11/2026 pour le mode ; l'imprimante suit, PROPOSITION À VALIDER). */
     { id: 'regler_mode_mecef', libelle: 'Régler le mode de facturation normalisée (boîtier physique ou e-MECeF)', module: 'M8', ecran: 'mecef-config',
-      rolesDefaut: ['admin', 'da'] },
+      rolesDefaut: ['admin', 'da', 'caissier'] },
     { id: 'regler_imprimante_caisse', libelle: 'Régler l’imprimante de caisse (modèle, liaison, nom)', module: 'M8', ecran: 'mecef-config',
-      rolesDefaut: ['admin', 'da'] },
+      rolesDefaut: ['admin', 'da', 'caissier'] },
+    /* Lot MECEF-CAISSE (26/11/2026, demande de la Direction) : la caisse règle le mode et l'imprimante ET TESTE le boîtier depuis son poste ; le test est un geste réservé distinct
+       (jamais confondu avec le réglage). D'origine : caissier, Directrice Administrative, administrateur. Le test n'écrit rien et ne fabrique aucun numéro fiscal. */
+    { id: 'tester_boitier', libelle: 'Tester la liaison avec le boîtier de facturation normalisée (sans rien émettre)', module: 'M8', ecran: 'mecef-config',
+      rolesDefaut: ['admin', 'da', 'caissier'] },
     /* Lot TIERS (Direction, 16/11/2026, section AQ point 36) : la FACTURE À UN TIERS PAYEUR (entreprise, assureur, convention qui prend un patient en charge) est une vente normalisée DISTINCTE de la
        facture du patient. DEUX gestes réservés de la fiche RBAC, jamais une liste de rôles dans le moteur ni l'écran : ÉMETTRE (tenir la fiche du tiers, proposer et émettre la facture, enregistrer un règlement
        reçu) et CORRIGER (avoir, lettrage). D'ORIGINE, PROPOSITION À VALIDER : émettre au caissier, à la Directrice Administrative, au comptable et à l'administrateur ; corriger au comptable, à la

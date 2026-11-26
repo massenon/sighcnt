@@ -201,7 +201,7 @@ test('lot VAL : chaque validation, écriture ou arbitrage qui était une LISTE D
     valider_famille_repartition_charges: ['comptable', 'direction', 'da', 'admin'], valider_famille_modeles_badge: ['direction', 'da', 'admin'], valider_famille_jeux_import: ['direction', 'da', 'admin'],
     valider_famille_modeles_messages: ['direction', 'da', 'admin'], valider_famille_bareme_aib: ['direction', 'da', 'admin', 'comptable'], valider_famille_bareme_its: ['direction', 'da', 'admin'],
     voir_toutes_les_familles_validation: ['direction', 'da', 'admin'], valider_configuration_fiscale: ['direction', 'da', 'admin'], ecrire_bareme_aib: ['comptable', 'admin', 'da'],
-    retransmettre_mecef: ['caissier', 'da', 'admin'], retransmettre_mecef_sans_limite: ['da', 'admin'], regler_mode_mecef: ['admin', 'da'], trancher_pair: ['da', 'direction', 'admin'],
+    retransmettre_mecef: ['caissier', 'da', 'admin'], retransmettre_mecef_sans_limite: ['da', 'admin'], trancher_pair: ['da', 'direction', 'admin'],
     valider_pair: ['da', 'admin'], valider_etape_surveillant: ['surveillant', 'admin'], valider_etape_daf: ['da', 'admin'], arbitrer_besoins: ['da', 'direction', 'admin'], dater_prix_passe: ['da', 'direction'],
   };
   for (const [id, liste] of Object.entries(hier)) {
@@ -214,4 +214,17 @@ test('lot VAL : chaque validation, écriture ou arbitrage qui était une LISTE D
     assert.deepEqual(detenus, [...liste].sort(), id + ' : détenteurs de la matrice engendrée');
     for (const r of rbac.roles.filter((x) => x.archive)) assert.equal(rbac.gestes.parRole[r.id][id], 0, id + ' / ' + r.id);
   }
+});
+
+test('lot MECEF-CAISSE (26/11/2026) : la caisse règle le mode et l\'imprimante ET teste le boîtier, trois gestes réservés distincts, défaut admin, da, caissier', () => {
+  const attendu = ['admin', 'caissier', 'da'];
+  for (const id of ['regler_mode_mecef', 'regler_imprimante_caisse', 'tester_boitier']) {
+    const g = rbac.gestes.jeux.find((x) => x.id === id);
+    assert.ok(g, id + ' déclaré');
+    assert.deepEqual([...g.rolesDefaut].sort(), attendu, id + ' : rôles par défaut');
+    const detenus = Object.keys(rbac.gestes.parRole).filter((r) => rbac.gestes.parRole[r][id] === 1).sort();
+    assert.deepEqual(detenus, attendu, id + ' : détenteurs de la matrice engendrée');
+  }
+  const ids = ['regler_mode_mecef', 'regler_imprimante_caisse', 'tester_boitier'];
+  assert.equal(new Set(ids).size, 3, 'trois gestes distincts : tester n\'est pas régler');
 });

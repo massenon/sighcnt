@@ -7926,6 +7926,19 @@
     return l.length ? l.join(', ') : 'aucun rôle ne le détient';
   }
   function modeMecef() { var m = S.reglage('mecefMode', 'boitier'); return MODES_MECEF.indexOf(m) >= 0 ? m : 'boitier'; }
+  var GESTE_TESTER_BOITIER = 'tester_boitier';
+  /* Lot MECEF-CAISSE : TESTER le boîtier est un geste réservé distinct du réglage. Le test n'écrit RIEN, n'émet aucun numéro et ne dit « relié » que si un adaptateur réel l'est
+     (aucun document remis ne décrit le boîtier : en production le résultat est donc « non configuré », nommé ; l'appareil de démonstration le dit « non fiscal »). */
+  function testerBoitierMecef() {
+    if (!peutGeste(GESTE_TESTER_BOITIER)) {
+      return refusMecef('TEST_BOITIER_RESERVE', 'Tester le boîtier est un droit réservé de la fiche du rôle (« ' + GESTE_TESTER_BOITIER + ' ») : « ' + libelleRole(roleCourant()) + ' » ne l’a pas.',
+        'Demander le test à un rôle qui détient le droit « Tester la liaison avec le boîtier » (' + nomsRolesGeste(GESTE_TESTER_BOITIER) + ').');
+    }
+    var ad = adaptateurMecef();
+    if (!ad.configure) return { ok: true, relie: false, demonstration: false, mode: ad.mode, code: ad.code, motif: ad.motif, geste: ad.geste || null };
+    return { ok: true, relie: false, demonstration: true, mode: ad.mode, code: 'APPAREIL_DE_DEMONSTRATION',
+      motif: 'Appareil de démonstration : aucune connexion réelle, aucun numéro émis n’est fiscal.', geste: null };
+  }
   var GESTE_RETRANSMETTRE_MECEF = 'retransmettre_mecef', GESTE_RETRANSMETTRE_SANS_LIMITE = 'retransmettre_mecef_sans_limite';
   function definirModeMecef(m) {
     if (MODES_MECEF.indexOf(m) < 0) return refusMecef('MODE_INCONNU', 'Le mode « ' + m + ' » n’existe pas.', 'Choisir boîtier physique ou e-MECeF.');
@@ -8215,7 +8228,7 @@
     etat: etatMecef, fiche: etatMecefFiche,
     montants: mecefMontants, validerAcheteur: validerAcheteurMecef, aibTauxDefaut: aibTauxDefaut, tauxPropose: tauxAibProposes, traceAibAcheteur: traceAibAcheteur,
     mode: modeMecef, definirMode: definirModeMecef, adaptateur: adaptateurMecef, CODE_NON_CONFIGURE: CODE_NON_CONFIGURE,
-    GESTE_MODE: GESTE_MODE_MECEF, GESTE_IMPRIMANTE: GESTE_IMPRIMANTE_CAISSE, peutGeste: peutGeste, nomsRolesGeste: nomsRolesGeste,
+    GESTE_MODE: GESTE_MODE_MECEF, GESTE_IMPRIMANTE: GESTE_IMPRIMANTE_CAISSE, GESTE_TESTER: GESTE_TESTER_BOITIER, testerBoitier: testerBoitierMecef, peutGeste: peutGeste, nomsRolesGeste: nomsRolesGeste,
     imprimante: { aLaDate: imprimanteALaDate, definir: definirImprimante, versions: versionsImprimante, semee: IMPRIMANTE_SEMEE, liaisons: LIAISONS_IMPRIMANTE },
     etatCaisse: etatCaisse,
     MODES_PROPOSES: ['boitier', 'emecef'],

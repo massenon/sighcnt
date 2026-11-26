@@ -905,13 +905,14 @@
           + 'L’identité légale se règle à « Identité & papier à en-tête ».', { tone: 'info', icon: 'info' }),
         f,
         el('div.mt-4.flex.flex-wrap.gap-2', null, [
-          K.btn('Tester la connexion au dispositif', {
+          /* Lot MECEF-CAISSE : commande d'écriture ABSENTE sans le geste réservé `tester_boitier` ; le moteur refuse aussi. Le test n'annonce jamais une connexion qu'aucun appareil n'a établie. */
+          !PR.mecef.peutGeste(PR.mecef.GESTE_TESTER) ? null : K.btn('Tester le boîtier', {
             icon: 'plug-zap',
+            attrs: { 'data-tester-boitier': '' },
             onclick: function () {
-              /* Lot L3 : le test n'annonce plus une connexion qu'aucun appareil n'a établie (ni délai de réponse inventé). */
-              var ad = PR.mecef.adaptateur();
-              if (!ad.configure) { U.toast(ad.code + ' : ' + ad.motif, { type: 'warning', detail: ad.geste, duration: 9000 }); return; }
-              U.toast('Appareil de démonstration : aucune connexion réelle.', { type: 'info', detail: 'Le modèle, l’interface et le protocole du boîtier ne figurent dans aucun document remis. Aucun numéro émis ici n’est fiscal.', duration: 9000 });
+              var r = PR.mecef.testerBoitier();
+              if (!r.ok) { U.toast(r.code + ' : ' + r.motif, { type: 'error', detail: r.geste, duration: 9000 }); return; }
+              U.toast(r.code + ' : ' + r.motif, { type: r.demonstration ? 'info' : 'warning', detail: r.geste || 'Le modèle, l’interface et le protocole du boîtier ne figurent dans aucun document remis.', duration: 9000 });
             },
           }),
         ]),
