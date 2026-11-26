@@ -282,8 +282,10 @@ class ConfigMere {
   final String admin;
   final int codeTtl;
   final int jetonTtl;
-  final String relais;
-  final String secretRelais;
+  /// Le relais de la clinique et le secret de la mère. NON finals : la mère démarrée par l'activation reçoit ceux saisis à l'écran (reprise sighcbg R91),
+  /// un redémarrage les relit de sa base.
+  String relais;
+  String secretRelais;
   final bool restaurer;
   final String cleBase64;
 
@@ -320,7 +322,9 @@ class Mere {
   /// Lot SAT (ADR-0009) : la satisfaction en ligne (publie la clé publique et les liens anonymes, relève, ouvre, juge, écrit), désactivée par défaut.
   late final SatisfactionMere satisfaction;
 
-  static Future<Mere> creer(ConfigMere cfg) async {
+  /// [relaisActive] et [secretActive] : l'adresse et le secret saisis à l'activation (reprise sighcbg R91). Ils sont gardés dans la base de la mère (chiffrée au repos),
+  /// car un redémarrage ne les retrouve nulle part ailleurs : sans eux la mère démarrerait avec `relais: ''` et le pont resterait inactif.
+  static Future<Mere> creer(ConfigMere cfg, {String relaisActive = '', String secretActive = ''}) async {
     final base = await Depot.ouvrir(cfg.dbChemin, cfg.cleStockage);
     await base.initialiser(_ddl);
     // Migration (E1600) : une base d'avant la fonction authentifiée reçoit les colonnes ; un appareil déjà appairé garde `fonction` à NULL et la mère
@@ -333,6 +337,18 @@ class Mere {
     if (await base.meta('epoch') == null) await base.poserMeta('epoch', 1);
     if (await base.meta('next_patient') == null) await base.poserMeta('next_patient', 1000);
     if (await base.meta('reinit_ouverte') == null) await base.poserMeta('reinit_ouverte', 0);
+    if (relaisActive.isNotEmpty) {
+      await base.poserMeta('relais_adresse', relaisActive);
+      await base.poserMeta('relais_secret', secretActive);
+      cfg.relais = relaisActive;
+      cfg.secretRelais = secretActive;
+    } else if (cfg.relais.isEmpty) {
+      final adresse = await base.meta('relais_adresse') ?? '';
+      if (adresse.isNotEmpty) {
+        cfg.relais = adresse;
+        cfg.secretRelais = await base.meta('relais_secret') ?? cfg.secretRelais;
+      }
+    }
     final m = Mere._(cfg, base);
     m.sms = SmsMere(
         base: base,

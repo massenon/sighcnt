@@ -74,7 +74,9 @@ class RelaisMereHttp implements RelaisMere {
 /// Le service de la mère tel que l'application le pilote (HTTP de synchronisation, base, planificateur).
 abstract class ServiceMere {
   bool get enMarche;
-  Future<void> demarrer();
+
+  /// [relais] et [secretRelais] : ceux saisis à l'activation (reprise sighcbg R91) ; vides au redémarrage d'une mère déjà activée, qui les relit de sa base.
+  Future<void> demarrer({String relais = '', String secretRelais = ''});
   Future<void> arreter();
 }
 
@@ -88,9 +90,9 @@ class ServiceMereLocal implements ServiceMere {
   bool get enMarche => _mere != null;
 
   @override
-  Future<void> demarrer() async {
+  Future<void> demarrer({String relais = '', String secretRelais = ''}) async {
     if (_mere != null) return;
-    final m = await Mere.creer(config);
+    final m = await Mere.creer(config, relaisActive: relais, secretActive: secretRelais);
     await m.demarrer();
     _mere = m;
   }
@@ -173,7 +175,7 @@ class ActivationMere {
     await r.activer(
         uuid: p.uuidPoste, etiquette: etiquette, remplacer: remplacer);
     try {
-      await service.demarrer();
+      await service.demarrer(relais: relais.trim(), secretRelais: secretMere.trim());
     } catch (e) {
       try {
         await r.desactiver(p.uuidPoste);

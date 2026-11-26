@@ -31,7 +31,7 @@ class FauxService implements ServiceMere {
   @override
   bool get enMarche => marche;
   @override
-  Future<void> demarrer() async {
+  Future<void> demarrer({String relais = '', String secretRelais = ''}) async {
     if (echec != null) throw echec!;
     marche = true;
   }
