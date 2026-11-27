@@ -176,6 +176,34 @@ void main() {
     });
   });
 
+  group('Grand Stock : le statut d’un lot importé suit le PRÉAVIS de péremption en base (jamais 90 écrit dans le code)', () {
+    /// Le statut écrit du lot « L2 » du fichier gs-valide, dont la péremption est ramenée à 40 jours du jour de l'import (2026-11-01).
+    String statutDeL2({int? preavis}) {
+      final port = MagasinMemoire(magasinInitial);
+      if (preavis != null) {
+        port.toutes(parCollectionParametres).add({'id': 'PRM-T', 'statut': 'actif', 'cle': pcCleDelaiPeremption, 'valeur': preavis, 'dateEffet': '2026-01-01', 'creeLe': '2026-01-01'});
+      }
+      final c = liste(V['cas']).firstWhere((x) => x['id'] == 'gs-valide');
+      final jeu = jeuImportParId('${c['jeu']}')!;
+      final lignes = [
+        for (final l in (c['lignes'] as List)) [for (final x in (l as List)) x]
+      ];
+      for (final l in lignes.skip(1)) {
+        if (l[5] == 'L2') l[6] = '2026-12-11';
+      }
+      final a = analyserLignes(jeu, lignes, 'gs-valide.xlsx', port);
+      final r = appliquer(jeu, a, port);
+      expect(r.ok, isTrue, reason: '${r.motif}');
+      return '${port.toutes('lots').firstWhere((l) => l['numeroLot'] == 'L2')['statut']}';
+    }
+
+    test('le préavis semé classe en alerte un lot à 40 jours ; un préavis de 30 jours le laisse actif', () {
+      expect(statutDeL2(), 'alerte');
+      expect(statutDeL2(preavis: 30), 'actif');
+      expect(statutDeL2(preavis: 60), 'alerte');
+    });
+  });
+
   group('lots : application, annulation, atomicité', () {
     final port = MagasinMemoire(magasinInitial);
     final lots = <String, Map<String, Object?>>{};

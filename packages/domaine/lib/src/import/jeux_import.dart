@@ -190,6 +190,8 @@ final JeuImport jeuGrandStock = JeuImport(
   },
   ecrire: (lignes, ecrireFiche, lot, ctx, port, declarer) {
     final jour = port.jour;
+    // Le préavis de péremption est un paramètre de clinique daté, lu au jour de l'import (jamais 90 écrit ici).
+    final preavis = pcDelaiPeremption(port.toutes(parCollectionParametres), jour);
     final groupes = <String, List<_V>>{};
     final ordre = <String>[];
     for (final l in lignes) {
@@ -240,7 +242,7 @@ final JeuImport jeuGrandStock = JeuImport(
             'datePeremption': x['peremption'],
             'quantiteRestante': x['quantite'],
             'emplacement': x['emplacement'] ?? p['emplacement'] ?? '',
-            'statut': jours < 0 ? 'perime' : (jours < 90 ? 'alerte' : 'actif'),
+            'statut': jours < 0 ? 'perime' : (jours < preavis ? 'alerte' : 'actif'),
           });
         }
         final ref = _referenceMouvement(mouvs);
