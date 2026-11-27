@@ -25,7 +25,7 @@ const { ouvrirMaquette, ecrire } = require('./extraire');
       /* 1. les gestes réservés : qui les détient d'origine */
       const gestes = {};
       ['regler_mode_mecef', 'regler_imprimante_caisse'].forEach((g) => { gestes[g] = { rolesDefaut: propre(N.geste(g).rolesDefaut), roles: N.rolesAvecGeste(g).slice().sort() }; });
-      const modeRefus = enRole('caissier', () => refus(M.definirMode('emecef')));
+      const modeRefus = enRole('medecin', () => refus(M.definirMode('emecef')));
       const modeInconnu = refus(M.definirMode('inconnu'));
       const modeOk = M.definirMode('emecef'); const modeApres = M.mode(); M.definirMode('boitier');
 
@@ -33,7 +33,7 @@ const { ouvrirMaquette, ecrire } = require('./extraire');
       const defaut = propre(M.imprimante.aLaDate('2026-10-30'));
       const refusI = {};
       const ok0 = { liaison: 'usb', nom: 'Caisse 1', dateEffet: '2026-11-15', motif: 'Branchement vérifié à l’arrière' };
-      refusI.reserve = enRole('caissier', () => refus(M.imprimante.definir(ok0)));
+      refusI.reserve = enRole('medecin', () => refus(M.imprimante.definir(ok0)));
       S.setReglage('posteFileul', true); refusI.fileul = refus(M.imprimante.definir(ok0)); S.setReglage('posteFileul', false);
       refusI.motif = refus(M.imprimante.definir(Object.assign({}, ok0, { motif: ' ' })));
       refusI.datePassee = refus(M.imprimante.definir(Object.assign({}, ok0, { dateEffet: '2026-10-01' })));

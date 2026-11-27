@@ -4,20 +4,24 @@
   "regler_mode_mecef": {
    "rolesDefaut": [
     "admin",
-    "da"
+    "da",
+    "caissier"
    ],
    "roles": [
     "admin",
+    "caissier",
     "da"
    ]
   },
   "regler_imprimante_caisse": {
    "rolesDefaut": [
     "admin",
-    "da"
+    "da",
+    "caissier"
    ],
    "roles": [
     "admin",
+    "caissier",
     "da"
    ]
   }
@@ -26,8 +30,8 @@
   "refus": {
    "ok": false,
    "code": "MODE_RESERVE",
-   "motif": "Régler le mode de facturation normalisée est un droit réservé de la fiche du rôle (« regler_mode_mecef ») : « Caissier — Dispensaire (Pharmacie) » ne l’a pas.",
-   "geste": "Demander le changement à un rôle qui détient le droit « Régler le mode de facturation normalisée » (Administrateur système, Directrice de l’Administration et des Finances (DAF))."
+   "motif": "Régler le mode de facturation normalisée est un droit réservé de la fiche du rôle (« regler_mode_mecef ») : « Médecin » ne l’a pas.",
+   "geste": "Demander le changement à un rôle qui détient le droit « Régler le mode de facturation normalisée » (Administrateur système, Directrice de l’Administration et des Finances (DAF), Caissier — Dispensaire (Pharmacie))."
   },
   "inconnu": {
    "ok": false,
@@ -60,8 +64,8 @@
    "reserve": {
     "ok": false,
     "code": "IMPRIMANTE_RESERVE",
-    "motif": "Régler l’imprimante de caisse est un droit réservé de la fiche du rôle : « Caissier — Dispensaire (Pharmacie) » ne l’a pas.",
-    "geste": "Demander le réglage à un rôle qui détient le droit « Régler l’imprimante de caisse » (Administrateur système, Directrice de l’Administration et des Finances (DAF))."
+    "motif": "Régler l’imprimante de caisse est un droit réservé de la fiche du rôle : « Médecin » ne l’a pas.",
+    "geste": "Demander le réglage à un rôle qui détient le droit « Régler l’imprimante de caisse » (Administrateur système, Directrice de l’Administration et des Finances (DAF), Caissier — Dispensaire (Pharmacie))."
    },
    "fileul": {
     "ok": false,

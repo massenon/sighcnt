@@ -63,8 +63,8 @@ void main() {
             aujourdhui: '2026-10-30',
             nom: nom ?? '${ok0['nom']}',
             liaison: liaison ?? '${ok0['liaison']}',
-            libelleRole: 'Caissier — Dispensaire (Pharmacie)',
-            rolesQuiLeDetiennent: 'Administrateur système, Directrice de l’Administration et des Finances (DAF)',
+            libelleRole: 'Médecin',
+            rolesQuiLeDetiennent: 'Administrateur système, Directrice de l’Administration et des Finances (DAF), Caissier — Dispensaire (Pharmacie)',
           );
       void egal(RefusMecef? r, Map<String, Object?> attendu) {
         expect(r, isNotNull);
