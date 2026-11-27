@@ -83,13 +83,17 @@ void main() {
 
     test('calendrier fiscal, taux de paie et redevances ORTB (ceux du moteur de paie)', () {
       final cal = liste(c['calendrierFiscal']);
-      expect(cfbCalendrierFiscal.length, cal.length);
-      for (var i = 0; i < cal.length; i++) {
+      // La maquette porte 20 obligations ; la 20e (versement CNSS, « à confirmer ») est portée séparément (lot FISC-2) et posée par le poste : elle se compare à part.
+      expect(cfbCalendrierFiscal.length + 1, cal.length);
+      for (var i = 0; i < cfbCalendrierFiscal.length; i++) {
         final e = cfbCalendrierFiscal[i];
         expect([e.code, e.libelle, e.periodicite, e.jour, e.mois, e.part, e.declaration, e.note],
             [cal[i]['code'], cal[i]['libelle'], cal[i]['periodicite'], cal[i]['jour'], cal[i]['mois'], cal[i]['part'], cal[i]['declaration'], cal[i]['note']],
             reason: '${cal[i]['code']}');
       }
+      expect(cal.last['code'], cfbObligationCnssVersement.code);
+      expect([cal.last['libelle'], cal.last['jour'], cal.last['note'], cal.last['aConfirmer']],
+          [cfbObligationCnssVersement.libelle, cfbObligationCnssVersement.jour, cfbObligationCnssVersement.note, cfbObligationCnssVersement.aConfirmer]);
       expect(cfbCcibTotal, obj(obj(c['montantsFiscaux'])['ccib'])['total']);
       final pp = obj(c['paramPaie']);
       expect(paiCnssPatronale, obj(pp['cnss'])['patronale']);
@@ -196,7 +200,7 @@ void main() {
         final l = cfbEcheances(auj);
         kpis(cfbKpisFiscalite(l), j['kpis']);
         final note = cfbNoteProches(l, jjmmaaaa);
-        final attNote = (j['notes'] as List).cast<String>().where((n) => n.contains('échéance(s) dans les trente jours'));
+        final attNote = (j['notes'] as List).cast<String>().where((n) => n.contains('échéance(s) dans les 30 jours'));
         if (note == null) {
           expect(attNote, isEmpty);
         } else {
@@ -221,9 +225,10 @@ void main() {
       expect(cfbJourOuvrable(DateTime(2027, 1, 10)), DateTime(2027, 1, 11)); // dimanche
       expect(cfbJourOuvrable(DateTime(2026, 11, 10)), DateTime(2026, 11, 10)); // mardi
     });
-    test('le jour même, l’échéance du matin est déjà passée : elle bascule au mois suivant', () {
+    test('le jour même, l’échéance reste à venir (comparaison au jour, maquette du 27/11/2026) ; le lendemain elle bascule au mois suivant', () {
       final its = cfbCalendrierFiscal.first;
-      expect(cfbProchaineEcheance(its, DateTime(2026, 11, 10, 10)).echeance, DateTime(2026, 12, 10));
+      expect(cfbProchaineEcheance(its, DateTime(2026, 11, 10, 10)).echeance, DateTime(2026, 11, 10));
+      expect(cfbProchaineEcheance(its, DateTime(2026, 11, 11, 10)).echeance, DateTime(2026, 12, 10));
       expect(cfbProchaineEcheance(its, DateTime(2026, 11, 9, 10)).echeance, DateTime(2026, 11, 10));
     });
   });

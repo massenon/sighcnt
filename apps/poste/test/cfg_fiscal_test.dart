@@ -19,7 +19,7 @@ void main() {
       expect(find.text(k), findsWidgets, reason: k);
     }
     expect(find.textContaining('300 000'), findsWidgets);
-    expect(find.textContaining('4 échéance(s) dans les trente jours : ITS le 10/11/2026 · AIB le 10/11/2026 · VPS le 10/11/2026 · CNSS le 10/11/2026.'), findsOneWidget);
+    expect(find.textContaining('4 échéance(s) dans les 30 jours : ITS le 10/11/2026 · AIB le 10/11/2026 · VPS le 10/11/2026 · CNSS le 10/11/2026.'), findsOneWidget);
     expect(find.text('11 j'), findsNWidgets(4));
     expect(find.text('reportée : jour ouvrable'), findsNWidgets(2), reason: 'PATENTE-DECL (31/01/2027, un dimanche) et CCIB-DECL (28/02/2027, un dimanche)');
     expect(find.text('01/02/2027'), findsOneWidget);
@@ -34,9 +34,9 @@ void main() {
     expect(find.text('10/10/2026'), findsNothing);
   });
 
-  casM14('le 10 novembre à 10 h, l’échéance du matin est déjà passée : elle bascule au 10 décembre', (t) async {
+  casM14('le 11 novembre, l’échéance du 10 est passée : elle bascule au 10 décembre (comparaison au jour)', (t) async {
     final m = magasinM14();
-    await ouvrirM14(t, m, 'cfg-fiscalite', horloge: DateTime(2026, 11, 10, 10));
+    await ouvrirM14(t, m, 'cfg-fiscalite', horloge: DateTime(2026, 11, 11, 10));
     expect(find.text('10/12/2026'), findsWidgets);
     expect(find.text('10/11/2026'), findsNothing);
   });

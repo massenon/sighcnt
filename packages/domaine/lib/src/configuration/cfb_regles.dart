@@ -145,24 +145,26 @@ class CfbEcheance {
   String get code => obligation.code;
 }
 
-/// `prochaineEcheance(e)` : le mois courant (puis le suivant) pour une obligation mensuelle, l'année courante (puis la suivante) pour une annuelle ;
-/// reportée au jour ouvrable suivant. La comparaison à AUJ se fait à l'HEURE près : le jour même, l'échéance du matin est passée.
+/// `jourDuMois(annee, mois, jour)` du socle (`C.jourDuMois`) : le jour demandé tombe au DERNIER JOUR RÉEL du mois s'il le dépasse (31 en février donne le 28
+/// ou le 29), jamais avant le jour déclaré. [mois] de 0 à 11, éventuellement hors bornes (le mois suivant).
+DateTime cfbJourDuMois(int annee, int mois, int jour) {
+  final dernier = DateTime(annee, mois + 2, 0).day;
+  final j = jour < 1 ? 1 : jour;
+  return DateTime(annee, mois + 1, j > dernier ? dernier : j);
+}
+
+/// `prochaineEcheance(e)` : la première échéance, à partir d'aujourd'hui, dont la date REPORTÉE (jour ouvrable suivant) n'est pas passée. La comparaison se
+/// fait au JOUR (`C.iso`), jamais à l'heure : l'échéance du jour même reste « à venir », un samedi reporté au lundi reste « à venir » le dimanche.
 CfbEcheance cfbProchaineEcheance(CfbObligation e, DateTime auj) {
-  final an = auj.year;
   final mensuelle = e.periodicite == 'mensuelle';
-  DateTime d;
-  if (mensuelle) {
-    final m = auj.month - 1;
-    d = DateTime(an, m + 1, e.jour);
-    if (d.isBefore(auj)) d = DateTime(an, m + 2, e.jour);
-  } else {
-    d = DateTime(an, e.mois! + 1, e.jour);
-    if (d.isBefore(auj)) d = DateTime(an + 1, e.mois! + 1, e.jour);
+  for (var k = 0; k < 14; k++) {
+    final theorique = mensuelle ? cfbJourDuMois(auj.year, auj.month - 1 + k, e.jour) : cfbJourDuMois(auj.year + k, e.mois!, e.jour);
+    final ouvrable = cfbJourOuvrable(theorique);
+    if (cfbIso(ouvrable).compareTo(cfbIso(auj)) >= 0) {
+      return CfbEcheance(e, ouvrable, arrondiJs(ouvrable.difference(auj).inMilliseconds / 86400000).toInt(), cfbIso(ouvrable) != cfbIso(theorique));
+    }
   }
-  final ouvrable = cfbJourOuvrable(d);
-  final nominal = DateTime(ouvrable.year, mensuelle ? ouvrable.month : e.mois! + 1, e.jour);
-  final reporte = cfbIso(ouvrable) != cfbIso(nominal);
-  return CfbEcheance(e, ouvrable, arrondiJs(ouvrable.difference(auj).inMilliseconds / 86400000).toInt(), reporte);
+  throw StateError('Aucune échéance trouvée pour ${e.code}');
 }
 
 /// Les échéances du calendrier à une date, dans l'ordre du calendrier (le tableau les trie par délai). [obligations] : les obligations EN VIGUEUR
@@ -178,15 +180,15 @@ List<CfaKpi> cfbKpisFiscalite(List<CfbEcheance> l) {
     CfaKpi('Échéances suivies', nombre(l.length), 'landmark', 'navy'),
     CfaKpi('Mensuelles', nombre(l.where((e) => e.obligation.periodicite == 'mensuelle').length), 'calendar-days', 'info', 'ITS, AIB, VPS, CNSS'),
     CfaKpi('Dans les 30 jours', nombre(proches.length), 'alarm-clock', proches.isNotEmpty ? 'warning' : 'success'),
-    CfaKpi('CCIB annuelle', money(cfbCcibTotal), 'coins', 'neutral', 'Deux tranches de 150 000 F'),
+    CfaKpi('CCIB annuelle', money(cfbCcibTotal), 'coins', 'neutral', '2 tranches de 150 000 F'),
   ];
 }
 
-/// La note orange « N échéance(s) dans les trente jours : … » ; `null` s'il n'y en a aucune.
+/// La note orange « N échéance(s) dans les 30 jours : … » ; `null` s'il n'y en a aucune.
 String? cfbNoteProches(List<CfbEcheance> l, String Function(DateTime) dateFr) {
   final proches = cfbEcheancesProches(l);
   if (proches.isEmpty) return null;
-  return '${proches.length} échéance(s) dans les trente jours : ${proches.take(4).map((e) => '${e.code} le ${dateFr(e.echeance)}').join(' · ')}'
+  return '${proches.length} échéance(s) dans les 30 jours : ${proches.take(4).map((e) => '${e.code} le ${dateFr(e.echeance)}').join(' · ')}'
       '${proches.length > 4 ? ' …' : ''}. Une déclaration précède généralement le paiement.';
 }
 
@@ -204,7 +206,7 @@ List<CfaKpi> cfbKpisComptabilite({Iterable<CfbObligation> obligations = cfbCalen
   return [
     CfaKpi('Obligations en vigueur', nombre(l.length), 'book-open-check', 'navy'),
     CfaKpi('Mensuelles', nombre(l.where((e) => e.periodicite == 'mensuelle').length), 'calendar-days', 'info', 'ITS, AIB, VPS, CNSS'),
-    CfaKpi('Annuelles', nombre(l.where((e) => e.periodicite == 'annuelle').length), 'calendar-range', 'neutral', 'IS, patente, CCIB, TVM, ORTB'),
+    CfaKpi('Annuelles', nombre(l.where((e) => e.periodicite == 'annuelle').length), 'calendar-range', 'neutral', 'IS, ETATS, PATENTE, CCIB, TVM, ORTB'),
     CfaKpi('Réglées en tranches', nombre(l.where((e) => e.part != null && e.part! < 100).length), 'divide', 'warning'),
   ];
 }
