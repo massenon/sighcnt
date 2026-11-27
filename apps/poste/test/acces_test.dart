@@ -51,6 +51,7 @@ Magasin poste({List<M> utilisateurs = const [], List<M> rbac = const [], List<M>
       'jetonsEnquete': jetons,
       'enquetes': enquetes,
       'reponsesEnquetes': const <M>[],
+      'politiqueSecurite': const <M>[],
     }, 'POSTE');
 
 Future<void> monter(WidgetTester t, Magasin m,
@@ -269,16 +270,17 @@ void main() {
       await fin(t);
     });
 
-    cas('A5 : la connexion ne dit plus « non vérifié » ; elle annonce le verrou et la journalisation', (t) async {
+    cas('A5 : la connexion ne dit plus « non vérifié » ; elle annonce la journalisation et la ressaisie immédiate (verrou levé)', (t) async {
       await monter(t, poste(), session: SessionPoste(exigeConnexion: true, horloge: () => auj));
       expect(find.byKey(const Key('acces:simulation')), findsNothing);
       expect(find.textContaining('ne vérifie pas encore le mot de passe'), findsNothing);
       expect(find.byKey(const Key('acces:securite')), findsOneWidget);
-      expect(find.textContaining('verrouillé 15 minutes'), findsOneWidget);
+      expect(find.textContaining('se ressaisit aussitôt'), findsOneWidget);
+      expect(find.textContaining('verrouillé 15 minutes'), findsNothing);
       await fin(t);
     });
 
-    cas('trois soumissions vides : les trois messages de la maquette, le troisième annonce le verrouillage', (t) async {
+    cas('trois soumissions vides : les messages de la maquette, sans verrou promis', (t) async {
       await monter(t, poste(), session: SessionPoste(exigeConnexion: true, horloge: () => auj));
       for (final e in fl(obj(v['connexion'])['essaisVides'])) {
         await bouton(t, 'Se connecter');
@@ -345,8 +347,30 @@ void main() {
       await fin(t);
     });
 
-    cas('trois échecs : le compte se VERROUILLE (message nommé), même le bon mot de passe est refusé, chaque tentative est écrite', (t) async {
+    cas('LEVÉE DU VERROU (27/11/2026) : dix mots de passe faux, aucun verrou, le bon mot de passe ouvre aussitôt, chaque tentative est écrite', (t) async {
       final m = poste();
+      final s = SessionPoste(exigeConnexion: true, horloge: () => auj);
+      final compte = jeu('utilisateurs').firstWhere((u) => u['identifiant'] == 'a.kassa');
+      await mdp(t, m, '${compte['id']}', secret);
+      await monter(t, m, session: s);
+      for (var i = 0; i < 10; i++) {
+        await saisir(t, 'acces:identifiant', 'a.kassa');
+        await saisir(t, 'acces:motdepasse', 'faux$i');
+        await bouton(t, 'Se connecter');
+        await calculer(t);
+      }
+      expect(find.textContaining('Compte verrouillé'), findsNothing);
+      expect(m.collection('tentativesConnexion').toutes.where((x) => x['motif'] == 'Mot de passe erroné'), hasLength(10));
+      await saisir(t, 'acces:motdepasse', secret);
+      await bouton(t, 'Se connecter');
+      await calculer(t);
+      expect(s.etat, EtatSession.connectee, reason: 'aucune attente après des essais ratés');
+      await fin(t);
+    });
+
+    cas('trois échecs avec un seuil remis par la Direction : le compte se VERROUILLE (message nommé), même le bon mot de passe est refusé, chaque tentative est écrite', (t) async {
+      final m = poste();
+      m.collection('politiqueSecurite').ajouterSansJournal({'id': 'POL-001', 'statut': 'actif', ...secPolitiqueDefaut, 'echecsMax': 3, 'blocageMin': 15, '_creePar': 'Test'});
       final s = SessionPoste(exigeConnexion: true, horloge: () => auj);
       final compte = jeu('utilisateurs').firstWhere((u) => u['identifiant'] == 'a.kassa');
       await mdp(t, m, '${compte['id']}', secret);

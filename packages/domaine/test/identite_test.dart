@@ -195,22 +195,49 @@ void main() {
       expect(AccParametresHachage.depuisFiche(const {}), AccParametresHachage.production);
     });
 
+    test('LEVÉE DU VERROU (27/11/2026) : par défaut aucun verrou, le compteur ne monte pas, un verrou déjà posé est ignoré', () {
+      expect(accEchecsAvantVerrou, 0);
+      var f = fiche();
+      for (var i = 0; i < 10; i++) {
+        final r = accApresEchec(f, auj);
+        expect(r.verrouille, isFalse);
+        expect(r.patch.containsKey('echecs'), isFalse, reason: 'le compteur ne monte plus');
+        expect(r.patch.containsKey('verrouJusqua'), isFalse);
+        f = {...f, ...r.patch};
+      }
+      final pose = {...f, 'verrouJusqua': auj.add(const Duration(minutes: 5)).toIso8601String()};
+      expect(accVerrouJusqua(pose, auj), isNull, reason: 'un verrou déjà posé est ignoré');
+      expect(accVerrouJusqua(pose, auj, echecsMax: 3), isNotNull, reason: 'la Direction qui remet un seuil le retrouve');
+    });
+
+    test('un seuil remis par la Direction (3) et une durée (20 minutes) posent le verrou comme avant', () {
+      var f = fiche();
+      for (var i = 1; i <= 2; i++) {
+        final r = accApresEchec(f, auj, echecsMax: 3, duree: const Duration(minutes: 20));
+        expect(r.verrouille, isFalse);
+        f = {...f, ...r.patch};
+      }
+      final r3 = accApresEchec(f, auj, echecsMax: 3, duree: const Duration(minutes: 20));
+      expect(r3.verrouille, isTrue);
+      expect(accVerrouJusqua({...f, ...r3.patch}, auj, echecsMax: 3), auj.add(const Duration(minutes: 20)));
+    });
+
     test('deux échecs comptent, le troisième pose le verrou pour quinze minutes et remet le compteur à zéro', () {
       var f = fiche();
       for (var i = 1; i <= 2; i++) {
-        final r = accApresEchec(f, auj);
+        final r = accApresEchec(f, auj, echecsMax: 3);
         expect(r.verrouille, isFalse);
         expect(r.patch['echecs'], i);
         f = {...f, ...r.patch};
       }
-      final r3 = accApresEchec(f, auj);
+      final r3 = accApresEchec(f, auj, echecsMax: 3);
       expect(r3.verrouille, isTrue);
       expect(r3.patch['echecs'], 0);
       f = {...f, ...r3.patch};
-      final fin = accVerrouJusqua(f, auj)!;
+      final fin = accVerrouJusqua(f, auj, echecsMax: 3)!;
       expect(fin, auj.add(const Duration(minutes: 15)));
-      expect(accVerrouJusqua(f, auj.add(const Duration(minutes: 14))), isNotNull);
-      expect(accVerrouJusqua(f, auj.add(const Duration(minutes: 15))), isNull, reason: 'le verrou tombe à l\'heure dite');
+      expect(accVerrouJusqua(f, auj.add(const Duration(minutes: 14)), echecsMax: 3), isNotNull);
+      expect(accVerrouJusqua(f, auj.add(const Duration(minutes: 15)), echecsMax: 3), isNull, reason: 'le verrou tombe à l\'heure dite');
     });
 
     test('un succès remet le compteur et le verrou à zéro', () {

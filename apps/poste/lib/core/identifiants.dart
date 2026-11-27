@@ -37,6 +37,13 @@ class ServiceIdentifiants {
 
   CollectionMagasin get _col => _magasin.collection('identifiants');
 
+  /// La politique de sécurité en vigueur (paramètres de clinique en base, défaut semé : règle 6). Levée du verrou du 27/11/2026 : `echecsMax` vaut 0 par
+  /// défaut, c'est-à-dire AUCUN verrou ; la Direction en remet un par une nouvelle version datée.
+  Map<String, int> get politique => secPolitique(_magasin.collection('politiqueSecurite').actives.firstOrNull);
+
+  /// Le verrou du compte à [maintenant], ou `null` : ignoré quand la politique n'en prévoit aucun.
+  DateTime? verrouDe(Map<String, Object?> f, DateTime maintenant) => accVerrouJusqua(f, maintenant, echecsMax: politique['echecsMax']!);
+
   /// Le compte possède-t-il un mot de passe défini ?
   bool possede(String utilisateurId) => _col.parId(utilisateurId) != null;
 
@@ -150,21 +157,25 @@ class ServiceIdentifiants {
       _ecrireTentative(id, AccDecision(AccIssue.refuse, compte: decision.compte, message: d.message, motif: d.motif), maintenant, poste);
       return ResultatConnexion(decision: d, motifJournal: accMotifSansIdentifiant);
     }
-    final fin = accVerrouJusqua(f, maintenant);
+    final pol = politique;
+    final fin = accVerrouJusqua(f, maintenant, echecsMax: pol['echecsMax']!);
     if (fin != null) {
-      final d = AccDecision(AccIssue.refuse, compte: decision.compte, message: accMessageVerrou(fin), motif: accMotifCompteVerrouille);
+      final d = AccDecision(AccIssue.refuse, compte: decision.compte, message: accMessageVerrou(fin, echecsMax: pol['echecsMax']!), motif: accMotifCompteVerrouille);
       _ecrireTentative(id, d, maintenant, poste);
       return ResultatConnexion(decision: d, verrouJusqua: fin, motifJournal: accMotifCompteVerrouille);
     }
     final bon = await _correspond(f, motDePasse);
     if (!bon) {
-      final r = accApresEchec(f, maintenant);
+      final r = accApresEchec(f, maintenant, echecsMax: pol['echecsMax']!, duree: Duration(minutes: pol['blocageMin']!));
       _col.mettreAJour(cle, r.patch);
-      _magasin.collection('utilisateurs').mettreAJour(cle, {'echecs': ((compte['echecs'] is num ? compte['echecs'] as num : 0).toInt()) + 1});
+      // Aucun verrou (seuil à 0) : le compteur du compte ne monte pas non plus.
+      if (pol['echecsMax']! > 0) {
+        _magasin.collection('utilisateurs').mettreAJour(cle, {'echecs': ((compte['echecs'] is num ? compte['echecs'] as num : 0).toInt()) + 1});
+      }
       final DateTime? fin2 = r.verrouille ? DateTime.parse('${r.patch['verrouJusqua']}') : null;
       final d = AccDecision(AccIssue.refuse,
           compte: decision.compte,
-          message: fin2 != null ? accMessageVerrou(fin2) : accMessageRefus,
+          message: fin2 != null ? accMessageVerrou(fin2, echecsMax: pol['echecsMax']!) : accMessageRefus,
           motif: fin2 != null ? accMotifVerrouPose : accMotifMotDePasseErrone);
       _ecrireTentative(id, d, maintenant, poste);
       return ResultatConnexion(decision: d, verrouJusqua: fin2, motifJournal: d.motif);

@@ -126,9 +126,10 @@ String accGenererMotDePasseProvisoire(math.Random alea, {int longueur = 16}) {
 // Verrou après échecs, renouvellement
 // ------------------------------------------------------------------------------------------------------------------------------------------------
 
-/// Échecs consécutifs après lesquels le compte se verrouille : le chiffre que la maquette AFFICHE (« verrouillage à 3 essais », E883 ; `accTentativesMax`
-/// de l'écran de connexion).
-const int accEchecsAvantVerrou = 3;
+/// Échecs consécutifs après lesquels le compte se verrouille. LEVÉ le 27/11/2026 (Direction) : 0 = AUCUN verrou, un mot de passe mal saisi se ressaisit
+/// aussitôt, le compteur ne monte plus et un verrou déjà posé est ignoré. C'est le DÉFAUT semé du paramètre `echecsMax` de la politique de sécurité (règle 6) :
+/// la Direction remet un verrou en réglant un seuil (et `blocageMin`) par une nouvelle version datée. Chaque tentative reste journalisée (RG-12).
+const int accEchecsAvantVerrou = 0;
 
 /// Durée du verrou du compte : quinze minutes (CDCT §12.2, A5). L'administrateur le lève plus tôt en définissant un nouveau mot de passe.
 const Duration accDureeVerrouCompte = Duration(minutes: 15);
@@ -138,7 +139,10 @@ typedef FicheIdentifiant = Map<String, Object?>;
 DateTime? _date(Object? v) => v == null ? null : DateTime.tryParse('$v');
 
 /// Le compte est-il verrouillé à [maintenant] ? Rend l'heure de fin du verrou, ou `null`.
-DateTime? accVerrouJusqua(FicheIdentifiant f, DateTime maintenant) {
+///
+/// [echecsMax] est le seuil de la politique en vigueur : à 0 (aucun verrou), un verrou déjà posé est IGNORÉ.
+DateTime? accVerrouJusqua(FicheIdentifiant f, DateTime maintenant, {int echecsMax = accEchecsAvantVerrou}) {
+  if (echecsMax <= 0) return null;
   final fin = _date(f['verrouJusqua']);
   if (fin == null) return null;
   return fin.isAfter(maintenant) ? fin : null;
@@ -146,11 +150,15 @@ DateTime? accVerrouJusqua(FicheIdentifiant f, DateTime maintenant) {
 
 /// Le patch d'une fiche après un ÉCHEC : le compteur monte ; au seuil, le verrou se pose pour [accDureeVerrouCompte] et le compteur repart de zéro
 /// (un verrou levé donne droit à un nouvel essai complet, il ne laisse pas l'agent à un échec de la prochaine lourdeur).
-({Map<String, Object?> patch, bool verrouille}) accApresEchec(FicheIdentifiant f, DateTime maintenant) {
+///
+/// [echecsMax] à 0 (aucun verrou) : le compteur ne monte pas, rien ne se pose, seule la date du dernier échec s'écrit. [duree] est la durée de la politique.
+({Map<String, Object?> patch, bool verrouille}) accApresEchec(FicheIdentifiant f, DateTime maintenant,
+    {int echecsMax = accEchecsAvantVerrou, Duration duree = accDureeVerrouCompte}) {
+  if (echecsMax <= 0) return (patch: {'dernierEchecLe': maintenant.toIso8601String()}, verrouille: false);
   final n = (_entier(f['echecs']) ?? 0) + 1;
-  if (n >= accEchecsAvantVerrou) {
+  if (n >= echecsMax) {
     return (
-      patch: {'echecs': 0, 'verrouJusqua': maintenant.add(accDureeVerrouCompte).toIso8601String(), 'dernierEchecLe': maintenant.toIso8601String()},
+      patch: {'echecs': 0, 'verrouJusqua': maintenant.add(duree).toIso8601String(), 'dernierEchecLe': maintenant.toIso8601String()},
       verrouille: true
     );
   }
@@ -203,7 +211,7 @@ const String accMotifCompteVerrouille = 'Compte verrouillé après échecs rép�
 const String accMotifVerrouPose = 'Verrou posé après échecs répétés';
 const String accMotifSansIdentifiant = 'Aucun mot de passe défini pour ce compte';
 
-String accMessageVerrou(DateTime fin) {
+String accMessageVerrou(DateTime fin, {int echecsMax = 3}) {
   String d(int n) => n.toString().padLeft(2, '0');
-  return 'Compte verrouillé après $accEchecsAvantVerrou tentatives infructueuses. Réessayer à ${d(fin.hour)}:${d(fin.minute)}, ou demander à l’administrateur de définir un nouveau mot de passe.';
+  return 'Compte verrouillé après $echecsMax tentatives infructueuses. Réessayer à ${d(fin.hour)}:${d(fin.minute)}, ou demander à l’administrateur de définir un nouveau mot de passe.';
 }

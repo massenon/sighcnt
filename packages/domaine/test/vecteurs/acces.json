@@ -24,15 +24,15 @@
   ],
   "essaisVides": [
    {
-    "texte": "Identifiant et mot de passe obligatoires (tentative 1 sur 3).",
+    "texte": "Identifiant et mot de passe obligatoires.",
     "visible": true
    },
    {
-    "texte": "Identifiant et mot de passe obligatoires (tentative 2 sur 3).",
+    "texte": "Identifiant et mot de passe obligatoires.",
     "visible": true
    },
    {
-    "texte": "Trois tentatives infructueuses. Conformément à la politique de sécurité, le compte serait verrouillé et l’événement journalisé.",
+    "texte": "Identifiant et mot de passe obligatoires.",
     "visible": true
    }
   ],

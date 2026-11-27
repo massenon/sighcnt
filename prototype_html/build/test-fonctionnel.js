@@ -12990,8 +12990,8 @@ async function viderMessages(page) {
       /Sécurité des utilisateurs/.test(secInit.titre || '') && secInit.kp.length === 6 && secInit.onglets.join('|') === 'Politique|Comptes|Tentatives de connexion|Sessions', JSON.stringify(secInit.kp) + secInit.onglets.join('|'));
     verifier('La politique affiche huit lignes avec leur source, dont « proposition à valider » pour l’historique',
       secInit.lignes.length === 8 && secInit.lignes.some((l) => /Historique des mots de passe interdits/.test(l) && /Proposition à valider/.test(l)) && secInit.lignes.some((l) => /Inactivité avant verrouillage/.test(l) && /CDCT §12\.2/.test(l)), secInit.lignes.join(' ; ').slice(0, 300));
-    verifier('Valeurs de référence : 8 caractères, 90 jours, 3 échecs, 15 minutes de verrou, 15 minutes d’inactivité',
-      secInit.politique.longueurMin === 8 && secInit.politique.expirationJours === 90 && secInit.politique.echecsMax === 3 && secInit.politique.blocageMin === 15 && secInit.politique.inactiviteMin === 15, JSON.stringify(secInit.politique));
+    verifier('Valeurs de référence : 8 caractères, 90 jours, 0 échec (aucun verrou, levé le 27/11/2026), 15 minutes de verrou si la Direction en remet un, 15 minutes d’inactivité',
+      secInit.politique.longueurMin === 8 && secInit.politique.expirationJours === 90 && secInit.politique.echecsMax === 0 && secInit.politique.blocageMin === 15 && secInit.politique.inactiviteMin === 15, JSON.stringify(secInit.politique));
 
     const pol = await page.evaluate(async () => {
       const X = window.SIGH.securiteUtilisateurs, S = window.SIGH.store;
@@ -14652,25 +14652,23 @@ async function viderMessages(page) {
       /* ---- 6 : verrou ---- */
       const l = await ouvrirCompte('v83.l', 'comptable', 'Sonde 83 L');
       verifier('Compte jeté v83.l prêt', !!l.jeton, JSON.stringify([l.creation && l.creation.statut]));
+      /* Levée du 27/11/2026 (Direction) : plus de verrou après échecs. Un mot de passe mal saisi se ressaisit aussitôt ; chaque tentative reste écrite (RG-12). */
+      const avantEchecs = (lireCol('tentativesConnexion') || []).length;
       const cinq = [];
       for (let i = 0; i < 5; i++) cinq.push((await connexion('v83.l', 'Echec-numero-' + i)).statut);
-      const verrou = await connexion('v83.l', MDP_NEUF);
-      verifier('5 échecs (401) puis 423 COMPTE_VERROUILLE, MÊME avec le bon mot de passe', cinq.every((s) => s === 401) && nommer(verrou, 423, 'COMPTE_VERROUILLE') && !verrou.o.jeton, JSON.stringify([cinq, verrou.statut, verrou.o.code]));
+      const apres = await connexion('v83.l', MDP_NEUF);
+      verifier('5 échecs (401) puis le BON mot de passe passe aussitôt : 200 avec jeton, aucun 423 (verrou levé)', cinq.every((s) => s === 401) && apres.statut === 200 && !!apres.o.jeton, JSON.stringify([cinq, apres.statut, apres.o.code]));
+      await pause(600);
+      verifier('Chaque tentative refusée reste journalisée (RG-12)', (lireCol('tentativesConnexion') || []).filter((t) => t.identifiant === 'v83.l').length >= 5 && (lireCol('tentativesConnexion') || []).length >= avantEchecs + 5, String((lireCol('tentativesConnexion') || []).length - avantEchecs));
       const cinqF = [];
-      for (let i = 0; i < 5; i++) cinqF.push((await connexion('v83.fantome', 'Echec-fantome-' + i)).statut);
-      const verrouF = await connexion('v83.fantome', 'Echec-fantome-5');
-      verifier('Un identifiant INCONNU se verrouille de la même façon (423 COMPTE_VERROUILLE : le verrou ne révèle aucun compte)', cinqF.every((s) => s === 401) && nommer(verrouF, 423, 'COMPTE_VERROUILLE'), JSON.stringify([cinqF, verrouF.statut, verrouF.o.code]));
+      for (let i = 0; i < 6; i++) cinqF.push((await connexion('v83.fantome', 'Echec-fantome-' + i)).statut);
+      verifier('Un identifiant INCONNU reste à 401 IDENTIFIANTS_REFUSES, sans jamais passer à 423', cinqF.every((s) => s === 401), JSON.stringify(cinqF));
       const devParCompta = await auth({ action: 'deverrouiller', identifiant: 'v83.l' }, compta);
-      const toujours = await connexion('v83.l', MDP_NEUF);
-      verifier('deverrouiller par un comptable : 403 DROIT_INSUFFISANT, le verrou reste', nommer(devParCompta, 403, 'DROIT_INSUFFISANT') && nommer(toujours, 423, 'COMPTE_VERROUILLE'), JSON.stringify([devParCompta.statut, devParCompta.o.code, toujours.statut, toujours.o.code]));
+      verifier('deverrouiller par un comptable : 403 DROIT_INSUFFISANT (le droit reste gardé)', nommer(devParCompta, 403, 'DROIT_INSUFFISANT'), JSON.stringify([devParCompta.statut, devParCompta.o.code]));
       const devSans = await auth({ action: 'deverrouiller', identifiant: 'v83.l' });
       verifier('deverrouiller sans session : 401', devSans.statut === 401, String(devSans.statut));
       const devParAdmin = await auth({ action: 'deverrouiller', identifiant: 'v83.l' }, adm);
-      const devFantome = await auth({ action: 'deverrouiller', identifiant: 'v83.fantome' }, da);
-      const leve = await connexion('v83.l', MDP_NEUF);
-      const leveF = await connexion('v83.fantome', 'Echec-fantome-6');
-      verifier('deverrouiller par l\'administrateur (et par la da) lève le verrou : 200 avec jeton, et l\'inconnu retombe sur 401 IDENTIFIANTS_REFUSES',
-        devParAdmin.statut === 200 && devFantome.statut === 200 && leve.statut === 200 && !!leve.o.jeton && nommer(leveF, 401, 'IDENTIFIANTS_REFUSES'), JSON.stringify([devParAdmin.statut, devFantome.statut, leve.statut, leveF.statut, leveF.o.code]));
+      verifier('deverrouiller par l’administrateur reste accepté (200) et ne change rien : la connexion passe', devParAdmin.statut === 200 && (await connexion('v83.l', MDP_NEUF)).statut === 200, String(devParAdmin.statut));
     } finally {
       /* ---- Restauration : ce que le scénario a posé disparaît, ce qu'il a modifié revient ---- */
       await page.evaluate(() => {

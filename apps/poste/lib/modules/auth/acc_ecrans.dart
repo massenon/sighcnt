@@ -21,10 +21,10 @@ import 'acc_session.dart';
 /// Règles dans `packages/domaine/lib/src/acces/` ; vecteurs : `prototype_html/build/vecteurs-acces.js`.
 ///
 /// A5 : le poste AUTHENTIFIE. Le mot de passe est comparé au haché Argon2id de la collection `identifiants` (`ServiceIdentifiants`), un compte se verrouille
-/// après trois échecs, chaque tentative est écrite dans `tentativesConnexion` (RG-12), la politique de mot de passe est appliquée. Ce que le poste ne fait
+/// seulement si la politique le prévoit (levé le 27/11/2026 : aucun verrou par défaut), chaque tentative est écrite dans `tentativesConnexion` (RG-12), la politique de mot de passe est appliquée. Ce que le poste ne fait
 /// pas encore, et que l'écran du double facteur dit : le second facteur (aucun secret partagé à comparer).
 const String noteConnexion =
-    'Après $accEchecsAvantVerrou tentatives infructueuses, le compte est verrouillé 15 minutes. Toute tentative, réussie ou refusée, est journalisée (RG-12).';
+    'Un mot de passe mal saisi se ressaisit aussitôt. Toute tentative, réussie ou refusée, est journalisée (RG-12).';
 
 /// La note de sécurité de la connexion : une information, non un avertissement de simulation.
 Widget _noteSecurite(String texte) => KeyedSubtree(key: const Key('acces:securite'), child: NoteSigh(texte, icone: LucideIcons.shieldCheck));

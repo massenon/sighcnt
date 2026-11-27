@@ -198,9 +198,7 @@
         if (!idField.value.trim() || !pwField.value) {
           tentatives++;
           erreur.className = 'flex items-start gap-2 rounded-lg border border-danger-200 bg-danger-50 px-3 py-2';
-          erreurTexte.textContent = tentatives >= 3
-            ? 'Trois tentatives infructueuses. Conformément à la politique de sécurité, le compte serait verrouillé et l’événement journalisé.'
-            : 'Identifiant et mot de passe obligatoires (tentative ' + tentatives + ' sur 3).';
+          erreurTexte.textContent = 'Identifiant et mot de passe obligatoires.';
           return;
         }
         /* ====================================================================

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sigh_domaine/sigh_domaine.dart';
 
+import '../../core/identifiants.dart';
 import '../../core/jetons_shell.dart';
 import '../../donnees/magasin.dart';
 import '../../kit/kit.dart';
@@ -62,7 +63,7 @@ class _EtatSecurite extends State<EcranSecuriteUtilisateurs> {
 
   bool _verrouEnCours(ContexteEcran c, String id) {
     final f = c.magasin.collection('identifiants').parId(id);
-    return f != null && accVerrouJusqua(f, c.aujourdhui) != null;
+    return f != null && ServiceIdentifiants.de(c.magasin).verrouDe(f, c.aujourdhui) != null;
   }
 
   /// La vue du compte pour le calcul : le poste tient le haché, sa date de définition et l'obligation de changer dans `identifiants`.

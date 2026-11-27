@@ -2455,7 +2455,7 @@
          par l'administrateur, haché côté serveur). */
       principal.appendChild(U.card('Sécurité du compte', el('div', null, [
         K.note('Le changement du mot de passe personnel et l’authentification à deux facteurs ne sont <strong>pas disponibles dans la maquette</strong> : rien ne serait enregistré. L’administrateur définit ou réinitialise le mot de passe depuis « Utilisateurs ».', { tone: 'warning' }),
-        el('div.mt-3', null, K.note('Politique en vigueur : 8 caractères minimum, majuscules, minuscules, chiffre et caractère spécial, renouvellement tous les 90 jours, verrouillage après trois tentatives infructueuses.', { tone: 'info' })),
+        el('div.mt-3', null, K.note('Politique en vigueur : 8 caractères minimum, majuscules, minuscules, chiffre et caractère spécial, renouvellement tous les 90 jours, aucun verrouillage après tentatives infructueuses (réglable par la Direction).', { tone: 'info' })),
       ])));
 
       host.appendChild(principal);

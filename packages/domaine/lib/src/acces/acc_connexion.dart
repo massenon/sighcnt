@@ -12,14 +12,9 @@ import 'acc_agent.dart';
 /// [accEvaluer] ne vérifie pas le mot de passe : c'est le service d'identifiants du poste qui le fait. Une constante plutôt qu'un commentaire.
 const bool accMotDePasseVerifie = false;
 
-/// Nombre de tentatives après lequel la maquette annonce que le compte serait verrouillé.
-const int accTentativesMax = 3;
-
-/// Message de la maquette quand l'un des deux champs est vide, selon le rang de la tentative (compteur commun aux refus de saisie et aux refus du
-/// serveur : `tentatives++` aux deux endroits).
-String accMessageSaisieVide(int tentative) => tentative >= accTentativesMax
-    ? 'Trois tentatives infructueuses. Conformément à la politique de sécurité, le compte serait verrouillé et l’événement journalisé.'
-    : 'Identifiant et mot de passe obligatoires (tentative $tentative sur $accTentativesMax).';
+/// Message de la maquette quand l'un des deux champs est vide. Levée du verrou (27/11/2026, Direction) : plus de compteur annoncé ni de verrou promis, la
+/// saisie se reprend aussitôt. Le rang de la tentative reste en paramètre (compteur commun aux refus de saisie et aux refus du serveur).
+String accMessageSaisieVide(int tentative) => 'Identifiant et mot de passe obligatoires.';
 
 /// Un refus du serveur ne dit PAS lequel des deux est faux : « identifiant inconnu » et « mot de passe erroné » distingués, c'est un annuaire offert à
 /// qui essaie.

@@ -177,7 +177,7 @@ const secPolitiqueDefaut = <String, int>{
   'longueurMin': 8,
   'expirationJours': 90,
   'historique': 5,
-  'echecsMax': 3,
+  'echecsMax': 0,
   'blocageMin': 15,
   'inactiviteMin': 15,
 };
@@ -196,15 +196,15 @@ class SecParametrePolitique {
 /// Les six paramètres modifiables, avec leur SOURCE et ce que l'application en fait. La profondeur de l'historique est une PROPOSITION À VALIDER.
 const secParametresPolitique = [
   SecParametrePolitique('longueurMin', 'Longueur minimale du mot de passe', 'caractères', 8, 64, 'Politique affichée par l’écran de réinitialisation (écart E1107)',
-      'Affichée, non appliquée : la création de compte exige 8 caractères'),
+      'Appliquée : 8 caractères minimum à la création et au changement (serveur)'),
   SecParametrePolitique('expirationJours', 'Durée de validité du mot de passe', 'jours', 0, 365, 'Renouvellement à 90 jours affiché par la maquette (écart E1107)',
       'Calculée par cet écran (mots de passe à renouveler)'),
   SecParametrePolitique('historique', 'Historique des mots de passe interdits', 'derniers', 0, 24, 'Proposition à valider : aucun document ne fixe cette profondeur',
       'Non appliquée par la maquette'),
-  SecParametrePolitique('echecsMax', 'Échecs de connexion avant blocage', 'échecs', 1, 10, 'CDCT §12.2 (verrouillage après échecs successifs) ; trois échecs retenus au poste (A5)',
-      'Appliquée par le poste ; la maquette bloque à la main et refuse la connexion d’un compte bloqué'),
+  SecParametrePolitique('echecsMax', 'Échecs de connexion avant blocage', 'échecs', 0, 10, 'CDCT §12.2 (verrouillage après échecs successifs) ; levé par la Direction le 27/11/2026 (0 = aucun verrou)',
+      'Levée du 27/11/2026 (Direction) : 0 = aucun verrou, un mot de passe mal saisi se ressaisit aussitôt, chaque tentative reste journalisée. La Direction peut remettre un seuil par une nouvelle version datée. Serveur de la maquette : aucun verrou'),
   SecParametrePolitique('blocageMin', 'Durée du verrou après échecs', 'minutes', 1, 1440, 'Quinze minutes retenues au poste (A5)',
-      'Appliquée par le poste, non par le serveur de la maquette'),
+      'Sans effet tant que le seuil est à 0 (aucun verrou) ; sert quand la Direction remet un seuil par une nouvelle version datée'),
   SecParametrePolitique('inactiviteMin', 'Inactivité avant verrouillage de l’écran', 'minutes', 1, 120, 'CDCT §12.2 (déconnexion automatique sur poste partagé : 15 minutes)',
       'Appliquée : verrou de session de ce poste'),
 ];
@@ -232,7 +232,7 @@ Map<String, int> secPolitique(FicheSec? fiche) => {for (final e in secPolitiqueD
 
 /// Un compte est bloqué quand l'administrateur l'a bloqué, quand ses échecs ont atteint le seuil, ou (au poste) quand le verrou après échecs est en cours.
 bool secEstBloque(FicheSec u, Map<String, int> politique, {bool verrouEnCours = false}) =>
-    secVrai(u['bloque']) || _entier(u['echecs'], 0) >= politique['echecsMax']! || verrouEnCours;
+    secVrai(u['bloque']) || (politique['echecsMax']! > 0 && _entier(u['echecs'], 0) >= politique['echecsMax']!) || verrouEnCours;
 
 /// Jours restants avant l'expiration du mot de passe ; `null` si la date de définition n'est pas relevée ou si le mot de passe n'expire pas.
 int? secJoursAvantExpiration(FicheSec u, Map<String, int> politique, DateTime aujourdhui) {

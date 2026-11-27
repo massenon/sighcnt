@@ -32,6 +32,9 @@ const secret = 'Clinique#Natitingou26';
 
 Magasin magasin() => Magasin.depuisDossier([...Magasin.collectionsDuJeu]);
 
+/// La Direction a remis un verrou : seuil de 3 échecs, 15 minutes (nouvelle version de la politique de sécurité).
+void poserSeuil(Magasin m) => m.collection('politiqueSecurite').ajouterSansJournal({'id': 'POL-001', 'statut': 'actif', ...secPolitiqueDefaut, 'echecsMax': 3, 'blocageMin': 15, '_creePar': 'Test'});
+
 /// L'agent du compte `identifiant` du jeu, construit comme à la connexion.
 Agent agentDe(Magasin m, String identifiant) {
   final u = m.collection('utilisateurs').toutes.firstWhere((x) => x['identifiant'] == identifiant);
@@ -269,6 +272,7 @@ void main() {
 
     test('vérification : le bon mot de passe passe, un mauvais non ; un mauvais compte les échecs sur la fiche du compte ET celle des identifiants', () async {
       final m = magasin();
+      poserSeuil(m);
       final s = ServiceIdentifiants.de(m);
       await s.definir('USR003', secret, par: 'test', doitChanger: false, maintenant: auj);
       Future<ResultatConnexion> essai(String mdp, DateTime t0) =>
@@ -283,8 +287,33 @@ void main() {
       expect(m.collection('utilisateurs').parId('USR003')!['echecs'], 0);
     });
 
+    test('LEVÉE DU VERROU (27/11/2026) : sans réglage, dix mots de passe faux ne verrouillent rien, le bon passe aussitôt, chaque tentative est journalisée', () async {
+      final m = magasin();
+      final s = ServiceIdentifiants.de(m);
+      await s.definir('USR003', secret, par: 'test', doitChanger: false, maintenant: auj);
+      for (var i = 0; i < 10; i++) {
+        final r = await s.verifier(identifiant: 'a.kassa', motDePasse: 'mauvais$i', rolesArchives: const {}, libelleRole: (r) => r, maintenant: auj);
+        expect(r.accepte, isFalse);
+        expect(r.verrouJusqua, isNull);
+      }
+      expect(m.collection('utilisateurs').parId('USR003')!['echecs'] ?? 0, 0, reason: 'le compteur ne monte pas');
+      final ok = await s.verifier(identifiant: 'a.kassa', motDePasse: secret, rolesArchives: const {}, libelleRole: (r) => r, maintenant: auj);
+      expect(ok.accepte, isTrue, reason: 'aucune attente');
+      expect(m.collection('tentativesConnexion').toutes.where((x) => x['motif'] == 'Mot de passe erroné'), hasLength(10), reason: 'RG-12');
+    });
+
+    test('un verrou DÉJÀ POSÉ avant la levée est ignoré (le comptable n\'attend plus)', () async {
+      final m = magasin();
+      final s = ServiceIdentifiants.de(m);
+      await s.definir('USR003', secret, par: 'test', doitChanger: false, maintenant: auj);
+      m.collection('identifiants').mettreAJour('USR003', {'verrouJusqua': auj.add(const Duration(minutes: 10)).toIso8601String()});
+      final ok = await s.verifier(identifiant: 'a.kassa', motDePasse: secret, rolesArchives: const {}, libelleRole: (r) => r, maintenant: auj);
+      expect(ok.accepte, isTrue);
+    });
+
     test('le verrou tombe à l\'heure dite : quinze minutes plus tard, le bon mot de passe passe de nouveau', () async {
       final m = magasin();
+      poserSeuil(m);
       final s = ServiceIdentifiants.de(m);
       await s.definir('USR003', secret, par: 'test', doitChanger: false, maintenant: auj);
       Future<ResultatConnexion> essai(String mdp, DateTime t0) =>
@@ -301,14 +330,15 @@ void main() {
 
     test('un nouveau mot de passe défini par l\'administrateur LÈVE le verrou', () async {
       final m = magasin();
+      poserSeuil(m);
       final s = ServiceIdentifiants.de(m);
       await s.definir('USR003', secret, par: 'test', doitChanger: false, maintenant: auj);
       for (var i = 0; i < 3; i++) {
         await s.verifier(identifiant: 'a.kassa', motDePasse: 'x$i', rolesArchives: const {}, libelleRole: (r) => r, maintenant: auj);
       }
-      expect(accVerrouJusqua(s.fiche('USR003')!, auj), isNotNull);
+      expect(accVerrouJusqua(s.fiche('USR003')!, auj, echecsMax: 3), isNotNull);
       await s.definir('USR003', 'Nouveau#Natitingou28', par: 'Administrateur', doitChanger: true, maintenant: auj);
-      expect(accVerrouJusqua(s.fiche('USR003')!, auj), isNull);
+      expect(accVerrouJusqua(s.fiche('USR003')!, auj, echecsMax: 3), isNull);
       final r = await s.verifier(identifiant: 'a.kassa', motDePasse: 'Nouveau#Natitingou28', rolesArchives: const {}, libelleRole: (r) => r, maintenant: auj);
       expect(r.accepte, isTrue);
       expect(r.doitChanger, isTrue, reason: 'mot de passe défini par l\'administrateur : changement obligatoire');

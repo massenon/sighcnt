@@ -1,5 +1,5 @@
 {
- "jour": "2026-11-03",
+ "jour": "2026-10-30",
  "comptes": [
   {
    "id": "USR000",
@@ -257,7 +257,7 @@
   }
  ],
  "ouverture": {
-  "jour": "2026-11-03",
+  "jour": "2026-10-30",
   "kpis": [
    [
     "Sessions ouvertes",
@@ -282,6 +282,7 @@
   ],
   "tableau": {
    "entetes": [
+    "",
     "Identifiant",
     "Utilisateur",
     "Rôle",
@@ -295,6 +296,7 @@
    ],
    "lignes": [
     [
+     "",
      "o.taki",
      "TAKI Orou",
      "Médecin",
@@ -307,6 +309,7 @@
      "Clôturer"
     ],
     [
+     "",
      "r.ahohou",
      "AHOHOU Rodrigue",
      "Technicien d’échographie",
@@ -319,6 +322,20 @@
      "Clôturer"
     ],
     [
+     "",
+     "c.bassongui",
+     "BASSONGUI Chabi Séko",
+     "Administrateur système",
+     "127.0.0.1",
+     "—",
+     "12h00",
+     "—",
+     "Active",
+     "—",
+     "Clôturer"
+    ],
+    [
+     "",
      "a.kassa",
      "KASSA Augustin",
      "Comptable",
@@ -331,6 +348,7 @@
      "Clôturer"
     ],
     [
+     "",
      "g.kinnou",
      "KINNOU A. Ganiou",
      "Biologiste médical",
@@ -343,18 +361,7 @@
      "Clôturer"
     ],
     [
-     "c.bassongui",
-     "BASSONGUI Chabi Séko",
-     "Administrateur système",
-     "127.0.0.1",
-     "—",
-     "10h13",
-     "—",
-     "Active",
-     "—",
-     "Clôturer"
-    ],
-    [
+     "",
      "b.idrissou",
      "IDRISSOU ANIKI Baba-Toundé",
      "Infirmier / Sage-femme",
@@ -367,6 +374,7 @@
      "Clôturer"
     ],
     [
+     "",
      "f.yeni",
      "YENI M’PO Florent",
      "Médecin",
@@ -379,6 +387,7 @@
      "Clôturer"
     ],
     [
+     "",
      "admin.systeme",
      "Administrateur système",
      "Administrateur système",
@@ -391,6 +400,7 @@
      "Clôturer"
     ],
     [
+     "",
      "h.gbedji",
      "GBEDJI Hervé",
      "Assistant de Direction",
@@ -403,6 +413,7 @@
      "Clôturer"
     ],
     [
+     "",
      "y.garba",
      "GARBA Yahouza",
      "Surveillant",
@@ -415,6 +426,7 @@
      "Clôturer"
     ],
     [
+     "",
      "y.agossou",
      "AGOSSOU Yahouza",
      "Biologiste médical",
@@ -427,6 +439,7 @@
      "Clôturer"
     ],
     [
+     "",
      "a.taki",
      "TAKI Alimatou",
      "Directrice de l’Administration et des Finances (DAF)",
@@ -439,6 +452,7 @@
      "Clôturer"
     ],
     [
+     "",
      "s.bassongui",
      "BASSONGUI Chabi Séko",
      "Directeur Médical",
@@ -460,7 +474,7 @@
    "source": "poste",
    "adresseIp": null
   },
-  "sessionId": "SESxmw0j5ponlixj0"
+  "sessionId": "SESxmvuv1tgl9trmy"
  },
  "geste": {
   "boutonOffert": true,
@@ -519,6 +533,7 @@
    ]
   ],
   "ligneApres": [
+   "",
    "s.bassongui",
    "BASSONGUI Chabi Séko",
    "Directeur Médical",
@@ -527,7 +542,7 @@
    "07h05",
    "8 min",
    "Clôturée",
-   "03/11/2026 à 10h13par BASSONGUI Chabi Séko",
+   "30/10/2026 à 12h00par BASSONGUI Chabi Séko",
    ""
   ],
   "boutonApres": false,
@@ -627,14 +642,14 @@
    "resultat": {
     "ok": false,
     "code": "DEJA_CLOTUREE",
-    "motif": "Cette session est déjà clôturée (le 03/11/2026 à 10h13, par BASSONGUI Chabi Séko). Une session clôturée ne se rouvre pas.",
+    "motif": "Cette session est déjà clôturée (le 30/10/2026 à 12h00, par BASSONGUI Chabi Séko). Une session clôturée ne se rouvre pas.",
     "geste": "L’agent ouvre une nouvelle session en se reconnectant."
    },
    "patch": null
   },
   {
    "nom": "sa propre session sans confirmation",
-   "id": "SESxmw0j5ponlixj0",
+   "id": "SESxmvuv1tgl9trmy",
    "opts": {},
    "role": "admin",
    "avantEtat": "active",
@@ -648,7 +663,7 @@
   },
   {
    "nom": "sa propre session, confirmée",
-   "id": "SESxmw0j5ponlixj0",
+   "id": "SESxmvuv1tgl9trmy",
    "opts": {
     "confirmePropre": true
    },
@@ -726,6 +741,7 @@
   ],
   "politique": {
    "entetes": [
+    "",
     "Paramètre",
     "Valeur",
     "Source",
@@ -733,52 +749,60 @@
    ],
    "lignes": [
     [
+     "",
      "Longueur minimale du mot de passe",
      "8 caractères",
      "Politique affichée par l’écran de réinitialisation (écart E1107)",
-     "Affichée, non appliquée : la création de compte exige 8 caractères"
+     "Appliquée : 8 caractères minimum à la création et au changement (serveur)"
     ],
     [
+     "",
      "Durée de validité du mot de passe",
      "90 jours",
      "Renouvellement à 90 jours affiché par la maquette (écart E1107)",
      "Calculée par cet écran (mots de passe à renouveler)"
     ],
     [
+     "",
      "Historique des mots de passe interdits",
      "5 derniers",
      "Proposition à valider : aucun document ne fixe cette profondeur",
      "Non appliquée par la maquette"
     ],
     [
+     "",
      "Échecs de connexion avant blocage",
-     "3 échecs",
-     "CDCT §12.2 (verrouillage après échecs successifs) ; trois échecs retenus au poste (A5)",
-     "Appliquée par le poste ; la maquette bloque à la main et refuse la connexion d’un compte bloqué"
+     "0 échecs",
+     "CDCT §12.2 (verrouillage après échecs successifs) ; levé par la Direction le 27/11/2026 (0 = aucun verrou)",
+     "Levée du 27/11/2026 (Direction) : 0 = aucun verrou, un mot de passe mal saisi se ressaisit aussitôt, chaque tentative reste journalisée. La Direction peut remettre un seuil par une nouvelle version datée. Serveur de la maquette : aucun verrou"
     ],
     [
+     "",
      "Durée du verrou après échecs",
      "15 minutes",
      "Quinze minutes retenues au poste (A5)",
-     "Appliquée par le poste, non par le serveur de la maquette"
+     "Sans effet tant que le seuil est à 0 (aucun verrou) ; sert quand la Direction remet un seuil par une nouvelle version datée"
     ],
     [
+     "",
      "Inactivité avant verrouillage de l’écran",
      "15 minutes",
      "CDCT §12.2 (déconnexion automatique sur poste partagé : 15 minutes)",
      "Appliquée : verrou de session de ce poste"
     ],
     [
+     "",
      "Composition du mot de passe",
      "Majuscule, minuscule, chiffre et caractère spécial",
      "Politique affichée par l’écran de réinitialisation (écart E1107)",
      "Affichée, non appliquée par la maquette"
     ],
     [
+     "",
      "Double facteur obligatoire pour les rôles",
      "Directeur Médical, Directrice de l’Administration et des Finances (DAF), Direction / Gérance, Administrateur système",
      "CDCT §12.2 nomme l’Administrateur et la Direction ; la création de compte l’impose aussi à la DAF et au Directeur Médical",
-     "Appliquée à la création d’un compte (m14-utilisateurs)"
+     "Marqué à la création d’un compte ; la connexion le transmet mais le serveur de la maquette ne vérifie pas encore de second facteur"
     ]
    ]
   },
@@ -790,7 +814,7 @@
     "min": 8,
     "max": 64,
     "source": "Politique affichée par l’écran de réinitialisation (écart E1107)",
-    "application": "Affichée, non appliquée : la création de compte exige 8 caractères"
+    "application": "Appliquée : 8 caractères minimum à la création et au changement (serveur)"
    },
    {
     "cle": "expirationJours",
@@ -814,10 +838,10 @@
     "cle": "echecsMax",
     "libelle": "Échecs de connexion avant blocage",
     "unite": "échecs",
-    "min": 1,
+    "min": 0,
     "max": 10,
-    "source": "CDCT §12.2 (verrouillage après échecs successifs) ; trois échecs retenus au poste (A5)",
-    "application": "Appliquée par le poste ; la maquette bloque à la main et refuse la connexion d’un compte bloqué"
+    "source": "CDCT §12.2 (verrouillage après échecs successifs) ; levé par la Direction le 27/11/2026 (0 = aucun verrou)",
+    "application": "Levée du 27/11/2026 (Direction) : 0 = aucun verrou, un mot de passe mal saisi se ressaisit aussitôt, chaque tentative reste journalisée. La Direction peut remettre un seuil par une nouvelle version datée. Serveur de la maquette : aucun verrou"
    },
    {
     "cle": "blocageMin",
@@ -826,7 +850,7 @@
     "min": 1,
     "max": 1440,
     "source": "Quinze minutes retenues au poste (A5)",
-    "application": "Appliquée par le poste, non par le serveur de la maquette"
+    "application": "Sans effet tant que le seuil est à 0 (aucun verrou) ; sert quand la Direction remet un seuil par une nouvelle version datée"
    },
    {
     "cle": "inactiviteMin",
@@ -842,13 +866,13 @@
    "longueurMin": 8,
    "expirationJours": 90,
    "historique": 5,
-   "echecsMax": 3,
+   "echecsMax": 0,
    "blocageMin": 15,
    "inactiviteMin": 15,
    "id": "POL-001",
    "statut": "actif",
    "_creePar": "Système",
-   "_creeLe": "2026-11-03"
+   "_creeLe": "2026-10-30"
   },
   "rolesDoubleFacteur": [
    "dm",
@@ -988,20 +1012,18 @@
     "motDePasseDefiniLe": null
    },
    "resultat": {
-    "ok": true,
-    "code": null,
-    "motif": null,
-    "geste": null
+    "ok": false,
+    "code": "NON_BLOQUE",
+    "motif": "Ce compte n’est pas bloqué.",
+    "geste": "Aucun déblocage à faire."
    },
-   "diff": {
-    "echecs": 0
-   }
+   "diff": {}
   },
   {
    "nom": "imposer la réinitialisation",
    "avant": {
     "bloque": false,
-    "echecs": 0,
+    "echecs": 3,
     "doitChanger": false,
     "motDePasseDefiniLe": null
    },
@@ -1021,7 +1043,7 @@
    "nom": "imposer la réinitialisation deux fois",
    "avant": {
     "bloque": false,
-    "echecs": 0,
+    "echecs": 3,
     "doitChanger": true,
     "motDePasseDefiniLe": null
    },
@@ -1050,13 +1072,13 @@
     "longueurMin": 8,
     "expirationJours": 90,
     "historique": 5,
-    "echecsMax": 3,
+    "echecsMax": 0,
     "blocageMin": 15,
     "inactiviteMin": 15,
     "id": "POL-001",
     "statut": "actif",
     "_creePar": "Système",
-    "_creeLe": "2026-11-03"
+    "_creeLe": "2026-10-30"
    }
   },
   {
@@ -1074,13 +1096,13 @@
     "longueurMin": 8,
     "expirationJours": 90,
     "historique": 5,
-    "echecsMax": 3,
+    "echecsMax": 0,
     "blocageMin": 15,
     "inactiviteMin": 15,
     "id": "POL-001",
     "statut": "actif",
     "_creePar": "Système",
-    "_creeLe": "2026-11-03"
+    "_creeLe": "2026-10-30"
    }
   },
   {
@@ -1098,13 +1120,13 @@
     "longueurMin": 8,
     "expirationJours": 90,
     "historique": 5,
-    "echecsMax": 3,
+    "echecsMax": 0,
     "blocageMin": 15,
     "inactiviteMin": 15,
     "id": "POL-001",
     "statut": "actif",
     "_creePar": "Système",
-    "_creeLe": "2026-11-03"
+    "_creeLe": "2026-10-30"
    }
   },
   {
@@ -1122,16 +1144,16 @@
     "longueurMin": 8,
     "expirationJours": 0,
     "historique": 5,
-    "echecsMax": 3,
+    "echecsMax": 0,
     "blocageMin": 15,
     "inactiviteMin": 15,
     "id": "POL-001",
     "statut": "actif",
     "_creePar": "Système",
-    "_creeLe": "2026-11-03",
-    "modifieeLe": "2026-11-03T10:13:46.545Z",
+    "_creeLe": "2026-10-30",
+    "modifieeLe": "2026-10-30T11:00:04.889Z",
     "_modifiePar": "BASSONGUI Chabi Séko",
-    "_modifieLe": "2026-11-03T10:13:46.545Z"
+    "_modifieLe": "2026-10-30T11:00:04.889Z"
    }
   },
   {
@@ -1149,16 +1171,16 @@
     "longueurMin": 8,
     "expirationJours": 90,
     "historique": 24,
-    "echecsMax": 3,
+    "echecsMax": 0,
     "blocageMin": 15,
     "inactiviteMin": 15,
     "id": "POL-001",
     "statut": "actif",
     "_creePar": "Système",
-    "_creeLe": "2026-11-03",
-    "modifieeLe": "2026-11-03T10:13:46.545Z",
+    "_creeLe": "2026-10-30",
+    "modifieeLe": "2026-10-30T11:00:04.889Z",
     "_modifiePar": "BASSONGUI Chabi Séko",
-    "_modifieLe": "2026-11-03T10:13:46.545Z"
+    "_modifieLe": "2026-10-30T11:00:04.890Z"
    }
   },
   {
@@ -1167,25 +1189,25 @@
     "echecsMax": 0
    },
    "resultat": {
-    "ok": false,
-    "code": "VALEUR_HORS_BORNES",
-    "motif": "Échecs de connexion avant blocage : une valeur entière entre 1 et 10 est attendue.",
-    "geste": "Corriger la valeur de « Échecs de connexion avant blocage »."
+    "ok": true,
+    "code": null,
+    "motif": null,
+    "geste": null
    },
    "politique": {
     "longueurMin": 8,
     "expirationJours": 90,
-    "historique": 24,
-    "echecsMax": 3,
+    "historique": 5,
+    "echecsMax": 0,
     "blocageMin": 15,
     "inactiviteMin": 15,
     "id": "POL-001",
     "statut": "actif",
     "_creePar": "Système",
-    "_creeLe": "2026-11-03",
-    "modifieeLe": "2026-11-03T10:13:46.545Z",
+    "_creeLe": "2026-10-30",
+    "modifieeLe": "2026-10-30T11:00:04.890Z",
     "_modifiePar": "BASSONGUI Chabi Séko",
-    "_modifieLe": "2026-11-03T10:13:46.545Z"
+    "_modifieLe": "2026-10-30T11:00:04.890Z"
    }
   },
   {
@@ -1209,10 +1231,10 @@
     "id": "POL-001",
     "statut": "actif",
     "_creePar": "Système",
-    "_creeLe": "2026-11-03",
-    "modifieeLe": "2026-11-03T10:13:46.545Z",
+    "_creeLe": "2026-10-30",
+    "modifieeLe": "2026-10-30T11:00:04.890Z",
     "_modifiePar": "BASSONGUI Chabi Séko",
-    "_modifieLe": "2026-11-03T10:13:46.545Z"
+    "_modifieLe": "2026-10-30T11:00:04.890Z"
    }
   },
   {
@@ -1236,10 +1258,10 @@
     "id": "POL-001",
     "statut": "actif",
     "_creePar": "Système",
-    "_creeLe": "2026-11-03",
-    "modifieeLe": "2026-11-03T10:13:46.545Z",
+    "_creeLe": "2026-10-30",
+    "modifieeLe": "2026-10-30T11:00:04.890Z",
     "_modifiePar": "BASSONGUI Chabi Séko",
-    "_modifieLe": "2026-11-03T10:13:46.545Z"
+    "_modifieLe": "2026-10-30T11:00:04.890Z"
    }
   },
   {
@@ -1257,16 +1279,16 @@
     "longueurMin": 8,
     "expirationJours": 90,
     "historique": 5,
-    "echecsMax": 3,
+    "echecsMax": 0,
     "blocageMin": 15,
     "inactiviteMin": 120,
     "id": "POL-001",
     "statut": "actif",
     "_creePar": "Système",
-    "_creeLe": "2026-11-03",
-    "modifieeLe": "2026-11-03T10:13:46.545Z",
+    "_creeLe": "2026-10-30",
+    "modifieeLe": "2026-10-30T11:00:04.890Z",
     "_modifiePar": "BASSONGUI Chabi Séko",
-    "_modifieLe": "2026-11-03T10:13:46.545Z"
+    "_modifieLe": "2026-10-30T11:00:04.890Z"
    }
   },
   {
@@ -1284,16 +1306,16 @@
     "longueurMin": 8,
     "expirationJours": 90,
     "historique": 5,
-    "echecsMax": 3,
+    "echecsMax": 0,
     "blocageMin": 15,
     "inactiviteMin": 120,
     "id": "POL-001",
     "statut": "actif",
     "_creePar": "Système",
-    "_creeLe": "2026-11-03",
-    "modifieeLe": "2026-11-03T10:13:46.545Z",
+    "_creeLe": "2026-10-30",
+    "modifieeLe": "2026-10-30T11:00:04.890Z",
     "_modifiePar": "BASSONGUI Chabi Séko",
-    "_modifieLe": "2026-11-03T10:13:46.545Z"
+    "_modifieLe": "2026-10-30T11:00:04.890Z"
    }
   }
  ],
@@ -1354,12 +1376,12 @@
   {
    "echecs": 3,
    "bloque": false,
-   "attendu": true
+   "attendu": false
   },
   {
    "echecs": 7,
    "bloque": false,
-   "attendu": true
+   "attendu": false
   },
   {
    "echecs": 0,
@@ -1396,6 +1418,7 @@
   ],
   "tableau": {
    "entetes": [
+    "",
     "Identifiant",
     "Utilisateur",
     "Rôle",

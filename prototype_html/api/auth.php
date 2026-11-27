@@ -164,7 +164,7 @@ if ($action === 'connexion') {
        identifiant, connu ou non (sans cela, le verrou révélerait les comptes
        qui existent). Une tentative faite pendant le verrou ne le prolonge pas :
        il se lève par le temps, ou par l'administrateur (`deverrouiller`). */
-    if (sigh_nb_echecs($pdo, $identifiant) >= SIGH_ECHECS_MAX) {
+    if (SIGH_ECHECS_MAX > 0 && sigh_nb_echecs($pdo, $identifiant) >= SIGH_ECHECS_MAX) {
         sigh_tentative($pdo, $identifiant, null, 'Compte verrouillé : ' . SIGH_ECHECS_MAX . ' échecs en ' . SIGH_ECHECS_FENETRE . ' minutes');
         sigh_repondre([
             'erreur' => 'compte verrouillé', 'code' => 'COMPTE_VERROUILLE',
@@ -279,7 +279,7 @@ if ($action === 'changer_mot_de_passe') {
         }
         $pendant = $jc;
     }
-    if (sigh_nb_echecs($pdo, $identifiant) >= SIGH_ECHECS_MAX) {
+    if (SIGH_ECHECS_MAX > 0 && sigh_nb_echecs($pdo, $identifiant) >= SIGH_ECHECS_MAX) {
         sigh_repondre(['erreur' => 'compte verrouillé', 'code' => 'COMPTE_VERROUILLE',
             'detail' => 'Trop d’échecs sur ce compte. Réessayer dans ' . SIGH_ECHECS_FENETRE . ' minutes.'], 423);
     }

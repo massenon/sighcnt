@@ -1673,7 +1673,7 @@
    * plus. Droits : administrateur seul.
    * ======================================================================== */
   var POLITIQUE_DEFAUT = {
-    longueurMin: 8, expirationJours: 90, historique: 5, echecsMax: 3, blocageMin: 15, inactiviteMin: 15,
+    longueurMin: 8, expirationJours: 90, historique: 5, echecsMax: 0, blocageMin: 15, inactiviteMin: 15,
   };
   var PARAMETRES_POLITIQUE = [
     { cle: 'longueurMin', libelle: 'Longueur minimale du mot de passe', unite: 'caractères', min: 8, max: 64,
@@ -1685,12 +1685,12 @@
     { cle: 'historique', libelle: 'Historique des mots de passe interdits', unite: 'derniers', min: 0, max: 24,
       source: 'Proposition à valider : aucun document ne fixe cette profondeur',
       application: 'Non appliquée par la maquette' },
-    { cle: 'echecsMax', libelle: 'Échecs de connexion avant blocage', unite: 'échecs', min: 1, max: 10,
-      source: 'CDCT §12.2 (verrouillage après échecs successifs) ; trois échecs retenus au poste (A5)',
-      application: 'Serveur de la maquette : verrou après 5 échecs en 15 minutes (valeur fixe, non liée à ce paramètre), compte bloqué refusé' },
+    { cle: 'echecsMax', libelle: 'Échecs de connexion avant blocage', unite: 'échecs', min: 0, max: 10,
+      source: 'CDCT §12.2 (verrouillage après échecs successifs) ; levé par la Direction le 27/11/2026 (0 = aucun verrou)',
+      application: 'Levée du 27/11/2026 (Direction) : 0 = aucun verrou, un mot de passe mal saisi se ressaisit aussitôt, chaque tentative reste journalisée. La Direction peut remettre un seuil par une nouvelle version datée. Serveur de la maquette : aucun verrou' },
     { cle: 'blocageMin', libelle: 'Durée du verrou après échecs', unite: 'minutes', min: 1, max: 1440,
       source: 'Quinze minutes retenues au poste (A5)',
-      application: 'Serveur de la maquette : 15 minutes fixes, levées par le temps ou par « Débloquer »' },
+      application: 'Sans effet tant que le seuil est à 0 (aucun verrou) ; sert quand la Direction remet un seuil par une nouvelle version datée' },
     { cle: 'inactiviteMin', libelle: 'Inactivité avant verrouillage de l’écran', unite: 'minutes', min: 1, max: 120,
       source: 'CDCT §12.2 (déconnexion automatique sur poste partagé : 15 minutes)',
       application: 'Appliquée : verrou de session de ce poste' },
@@ -1730,7 +1730,7 @@
 
   function refusSecurite(code, motif, geste) { return { ok: false, code: code, motif: motif, geste: geste }; }
   function compteDe(id) { return S.collection('utilisateurs').get(id); }
-  function estBloque(u, pol) { return !!u.bloque || (u.echecs || 0) >= (pol || politique()).echecsMax; }
+  function estBloque(u, pol) { var max = (pol || politique()).echecsMax; return !!u.bloque || (max > 0 && (u.echecs || 0) >= max); }
   function jourDe(x) { var d = new Date(x); return isNaN(d.getTime()) ? null : d; }
   /** Jours restants avant expiration du mot de passe ; null si la date de définition n'est pas relevée ou s'il n'expire pas. */
   function joursAvantExpiration(u, pol) {

@@ -91,7 +91,7 @@ void afficherModaleMotDePasse(BuildContext ctx, ContexteEcran c, Fiche compte) {
 String etatIdentifiant(Magasin m, String utilisateurId, DateTime maintenant) {
   final f = ServiceIdentifiants.de(m).fiche(utilisateurId);
   if (f == null) return 'Non défini : le compte ne peut pas ouvrir de session';
-  final fin = accVerrouJusqua(f, maintenant);
+  final fin = ServiceIdentifiants.de(m).verrouDe(f, maintenant);
   if (fin != null) return 'Verrouillé jusqu’à ${fin.hour.toString().padLeft(2, '0')}:${fin.minute.toString().padLeft(2, '0')}';
   final defini = '${f['definiLe'] ?? ''}'.split('T').first;
   final suite = accChangementObligatoire(f, maintenant) ? ' (changement obligatoire à la prochaine connexion)' : '';

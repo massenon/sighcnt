@@ -13,8 +13,8 @@
 
 require_once __DIR__ . '/_commun.php';
 
-/** Échecs tolérés avant verrou, et durée de la fenêtre (CDCT §12.2). */
-const SIGH_ECHECS_MAX      = 5;
+/** Échecs tolérés avant verrou, et durée de la fenêtre (CDCT §12.2). Levée du 27/11/2026 (Direction) : 0 = AUCUN verrou, un mot de passe mal saisi se ressaisit aussitôt ; chaque tentative reste journalisée (RG-12). */
+const SIGH_ECHECS_MAX      = 0;
 const SIGH_ECHECS_FENETRE  = 15; /* minutes */
 const SIGH_CHANGEMENT_TTL  = 15; /* minutes de validité du jeton de changement */
 const SIGH_MDP_MIN         = 8;
