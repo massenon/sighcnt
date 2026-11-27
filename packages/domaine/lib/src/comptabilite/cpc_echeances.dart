@@ -40,7 +40,7 @@ int cpcJoursAvant(DateTime auj, Object? echeance) {
 
 /// `calculerEtat(e)` : jamais stocké, toujours recalculé. Les seuils sont des PARAMÈTRES du calendrier fiscal, lus À LA DATE ([delaiAPayer], [delaiDeclaration] :
 /// `cfbDelaisFiscauxALaDate`, lot FISC-2) ; leur défaut est la semence (10 et 30 jours).
-String cpcCalculerEtat(CpaFiche e, DateTime auj, {int delaiAPayer = 10, int delaiDeclaration = 30}) {
+String cpcCalculerEtat(CpaFiche e, DateTime auj, {required int delaiAPayer, required int delaiDeclaration}) {
   if (e['paye'] == true) return 'payee';
   final j = cpcJoursAvant(auj, e['echeance']);
   if (j < 0) return 'en_retard';
@@ -51,7 +51,7 @@ String cpcCalculerEtat(CpaFiche e, DateTime auj, {int delaiAPayer = 10, int dela
 }
 
 /// Les lignes du tableau : la fiche, son état calculé et son délai.
-List<CpaFiche> cpcLignesEcheances(Iterable<CpaFiche> actives, DateTime auj, {int delaiAPayer = 10, int delaiDeclaration = 30}) => [
+List<CpaFiche> cpcLignesEcheances(Iterable<CpaFiche> actives, DateTime auj, {required int delaiAPayer, required int delaiDeclaration}) => [
       for (final e in actives)
         {...e, 'etat': cpcCalculerEtat(e, auj, delaiAPayer: delaiAPayer, delaiDeclaration: delaiDeclaration), 'jours': cpcJoursAvant(auj, e['echeance'])}
     ];

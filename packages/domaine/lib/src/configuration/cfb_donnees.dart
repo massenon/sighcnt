@@ -123,7 +123,6 @@ const cfbCalendrierFiscal = <CfbObligation>[
   CfbObligation('ORTB-RADIO', 'Redevance ORTB / Radio', 'annuelle', 30, 2, 100, null, 'Prélevée sur TOUS les salariés sans exception ; le montant et le mois de prélèvement sont les paramètres ORTB.', 'Précisions du comptable — réunion du 19/08/2026'),
   CfbObligation('ORTB-TELE', 'Redevance ORTB / Télé', 'annuelle', 30, 5, 100, null, 'Prélevée en SUS de la radio au-delà du seuil de salaire brut ; le seuil, le montant et le mois sont les paramètres ORTB.', 'Précisions du comptable — réunion du 19/08/2026'),
 ];
-const cfbCcibTotal = 300000;
 
 /// Numérotation des documents (écran) : type, préfixe, format, séquence. Lot MIL : l'année affichée est celle de [annee] (l'exercice du jour) ; un numéro
 /// prend celle de la date de SA pièce (`referenceAnnuelle`).

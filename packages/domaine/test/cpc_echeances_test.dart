@@ -23,7 +23,9 @@ void main() {
   final b = carte(v['baseline']);
   final auj = DateTime(2026, 10, 30, 10);
   final brut = jeu('echeancesFiscales');
-  final lignes = cpcLignesEcheances(brut, auj);
+  // Les délais viennent de la semence du paramètre (`DELAIS-ALERTE`), jamais d'un nombre écrit ici.
+  final delais = cfbDelaisFiscauxALaDate(cfbSemenceParametresFiscaux(), auj);
+  final lignes = cpcLignesEcheances(brut, auj, delaiAPayer: delais.delaiAPayer, delaiDeclaration: delais.delaiDeclaration);
 
   group('échéances : l\'état est CALCULÉ, jamais stocké', () {
     test('les quatre indicateurs de l\'ouverture', () {
@@ -95,7 +97,7 @@ void main() {
 
     test('trois situations : tout payé, rien de payé, tout à venir', () {
       final cas = carte(e['cas']);
-      List<F> sous(F Function(F) t) => cpcLignesEcheances([for (final x in brut) t({...x})], auj);
+      List<F> sous(F Function(F) t) => cpcLignesEcheances([for (final x in brut) t({...x})], auj, delaiAPayer: delais.delaiAPayer, delaiDeclaration: delais.delaiDeclaration);
       final toutPaye = cpcBarreEcheances(sous((x) => x..['paye'] = true));
       expect(toutPaye.single.ton, 'success');
       expect(nt((carte(cas['toutPaye'])['notes'] as List).first), contains(nt(toutPaye.single.detail)));

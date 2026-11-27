@@ -111,8 +111,9 @@ void main() {
     test('sans fiche, la semence répond ; le seuil « à payer » du suivi suit le paramètre à la date', () {
       expect(cfbDelaisFiscauxALaDate(const [], '2026-10-30').delaiAPayer, 10);
       final e = {'echeance': '2026-11-20', 'paye': false, 'declaration': null};
-      expect(cpcCalculerEtat(e, DateTime(2026, 11, 8)), 'a_venir');
-      expect(cpcCalculerEtat(e, DateTime(2026, 11, 8), delaiAPayer: 15), 'a_payer', reason: 'un délai plus long classe l’échéance plus tôt');
+      final d = cfbDelaisFiscauxALaDate(const [], '2026-11-08');
+      expect(cpcCalculerEtat(e, DateTime(2026, 11, 8), delaiAPayer: d.delaiAPayer, delaiDeclaration: d.delaiDeclaration), 'a_venir');
+      expect(cpcCalculerEtat(e, DateTime(2026, 11, 8), delaiAPayer: d.delaiAPayer + 5, delaiDeclaration: d.delaiDeclaration), 'a_payer', reason: 'un délai plus long classe l’échéance plus tôt');
     });
   });
 

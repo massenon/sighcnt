@@ -94,7 +94,7 @@ void main() {
       expect(cal.last['code'], cfbObligationCnssVersement.code);
       expect([cal.last['libelle'], cal.last['jour'], cal.last['note'], cal.last['aConfirmer']],
           [cfbObligationCnssVersement.libelle, cfbObligationCnssVersement.jour, cfbObligationCnssVersement.note, cfbObligationCnssVersement.aConfirmer]);
-      expect(cfbCcibTotal, obj(obj(c['montantsFiscaux'])['ccib'])['total']);
+      expect(cfbMontantCcibALaDate(cfbSemenceParametresFiscaux(), DateTime(2026, 10, 30)).total, obj(obj(c['montantsFiscaux'])['ccib'])['total']);
       final pp = obj(c['paramPaie']);
       expect(paiCnssPatronale, obj(pp['cnss'])['patronale']);
       expect(paiCnssOuvriere, obj(pp['cnss'])['ouvriere']);
@@ -198,8 +198,9 @@ void main() {
       test('échéances au ${jour[2]}/${jour[1] + 1}/${jour[0]}', () {
         final auj = DateTime(jour[0], jour[1] + 1, jour[2], 10);
         final l = cfbEcheances(auj);
-        kpis(cfbKpisFiscalite(l), j['kpis']);
-        final note = cfbNoteProches(l, jjmmaaaa);
+        final dl = cfbDelaisFiscauxALaDate(cfbSemenceParametresFiscaux(), auj), cc = cfbMontantCcibALaDate(cfbSemenceParametresFiscaux(), auj);
+        kpis(cfbKpisFiscalite(l, delaiDeclaration: dl.delaiDeclaration, ccibTotal: cc.total, tranches: cc.tranches), j['kpis']);
+        final note = cfbNoteProches(l, jjmmaaaa, delai: dl.delaiDeclaration);
         final attNote = (j['notes'] as List).cast<String>().where((n) => n.contains('échéance(s) dans les 30 jours'));
         if (note == null) {
           expect(attNote, isEmpty);
@@ -242,8 +243,9 @@ void main() {
       expect(s(k[3].valeur), s(money(400000)));
       expect(k[3].indice, '4 tranches de 100 000 F');
       expect(cfbNoteProches(l, jjmmaaaa, delai: 10)!, contains('dans les 10 jours'));
-      // Le défaut (semence) reste celui de l'origine : 30 jours, 300 000 F en deux tranches.
-      expect(cfbKpisFiscalite(l)[2].libelle, 'Dans les 30 jours');
+      // Sans version en base, la SEMENCE répond (la valeur d'origine du paramètre, pas un défaut du code).
+      final sem = cfbDelaisFiscauxALaDate(const [], auj);
+      expect(cfbKpisFiscalite(l, delaiDeclaration: sem.delaiDeclaration, ccibTotal: cfbMontantCcibALaDate(const [], auj).total, tranches: cfbMontantCcibALaDate(const [], auj).tranches)[2].libelle, 'Dans les ${sem.delaiDeclaration} jours');
     });
 
     test('le jour même, l’échéance reste à venir (comparaison au jour, maquette du 27/11/2026) ; le lendemain elle bascule au mois suivant', () {

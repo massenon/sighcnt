@@ -44,11 +44,14 @@ void main() {
     }
   });
 
+  // Les délais viennent de la semence du paramètre `DELAIS-ALERTE`, jamais d'un nombre écrit dans le test.
+  final delaisFisc = cfbDelaisFiscauxALaDate(const [], aujourdhui);
+
   group('m12-echeances', () {
     casM14('quatre indicateurs CALCULÉS, la barre de notification NOMME les retards, l\'alerte part 800 ms après l\'ouverture', (t) async {
       final m = magasinComplet();
       await ouvrirM14(t, m, 'm12-echeances');
-      final lignes = cpcLignesEcheances(m.collection('echeancesFiscales').actives, aujourdhui);
+      final lignes = cpcLignesEcheances(m.collection('echeancesFiscales').actives, aujourdhui, delaiAPayer: delaisFisc.delaiAPayer, delaiDeclaration: delaisFisc.delaiDeclaration);
       final retard = lignes.where((l) => l['etat'] == 'en_retard').length;
       expect(retard, 13);
       for (final k in ['En retard', 'À payer sous 10 jours', 'Déclarations attendues', 'Réglées sur l’exercice']) {
@@ -82,7 +85,7 @@ void main() {
       final m = magasinComplet();
       await ouvrirM14(t, m, 'm12-echeances');
       await filtrer(t, 'État', 'en_retard');
-      final premier = m.collection('echeancesFiscales').actives.firstWhere((e) => cpcCalculerEtat(e, aujourdhui) == 'en_retard');
+      final premier = m.collection('echeancesFiscales').actives.firstWhere((e) => cpcCalculerEtat(e, aujourdhui, delaiAPayer: delaisFisc.delaiAPayer, delaiDeclaration: delaisFisc.delaiDeclaration) == 'en_retard');
       await toucherM14(t, find.byTooltip('Valider le paiement effectué').first);
       expect(find.text('Valider le paiement — ${premier['code']}'), findsOneWidget);
       expect(find.textContaining('Échéance dépassée de 81 jour(s)'), findsOneWidget);

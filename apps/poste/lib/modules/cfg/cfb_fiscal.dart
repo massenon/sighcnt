@@ -249,8 +249,8 @@ class _EtatFiscalite extends State<EcranFiscalite> {
                           style: TextStyle(
                               fontSize: 14,
                               height: 20 / 14,
-                              fontWeight: j <= 10 ? FontWeight.w600 : FontWeight.w400,
-                              color: j <= 10 ? JetonsShell.danger600 : (j <= 30 ? JetonsShell.warning600 : JetonsShell.slate600)));
+                              fontWeight: j <= delais.delaiAPayer ? FontWeight.w600 : FontWeight.w400,
+                              color: j <= delais.delaiAPayer ? JetonsShell.danger600 : (j <= delais.delaiDeclaration ? JetonsShell.warning600 : JetonsShell.slate600)));
                     }),
                 ColonneTableau(cle: 'note', libelle: 'Règle appliquée', rendu: (_, e) => Text('${e['note']}', style: const TextStyle(fontSize: 12, height: 16 / 12, color: JetonsShell.slate500))),
               ],
