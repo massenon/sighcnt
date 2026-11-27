@@ -152,7 +152,10 @@ class _EtatFiscalite extends State<EcranFiscalite> {
           final enVigueur = cf.obligationsALaDate();
           final mensuelles = [for (final o in enVigueur) if (o['periodicite'] == 'mensuelle') o];
           final echeances = cfbEcheances(c.aujourdhui, obligations: _calendrier(enVigueur));
-          final note = cfbNoteProches(echeances, dateFR);
+          final paramsFiscaux = c.magasin.collection('parametresFiscaux').actives;
+          final delais = cfbDelaisFiscauxALaDate(paramsFiscaux, c.aujourdhui);
+          final ccib = cfbMontantCcibALaDate(paramsFiscaux, c.aujourdhui);
+          final note = cfbNoteProches(echeances, dateFR, delai: delais.delaiDeclaration);
           final lignes = [
             for (final e in echeances)
               {
@@ -208,7 +211,7 @@ class _EtatFiscalite extends State<EcranFiscalite> {
                   ColonneMini('Écran producteur', (x) => 'Éditer',
                       rendu: (x) => BoutonSigh(libelle: 'Éditer', variante: VarianteBouton.secondaire, taille: TailleBouton.sm, onPressed: () => c.aller('${x['ecran']}'))),
                 ], lignes: declaratives)),
-            cfaKpis(cfbKpisFiscalite(echeances)),
+            cfaKpis(cfbKpisFiscalite(echeances, delaiDeclaration: delais.delaiDeclaration, ccibTotal: ccib.total, tranches: ccib.tranches)),
             if (note != null) cfbNote(note, ton: 'warning', icone: LucideIcons.alarmClock),
             TableauSigh(
               titre: 'Calendrier fiscal et social',
@@ -672,7 +675,8 @@ class _EtatComptabilite extends State<EcranComptabilite> {
           final (noteOrtb, agentOrtb) = cfbTextesOrtb(p);
           final fileul = cf.fileul;
           final valider = cfbBoutonValider(context, cf, identite: false, libelle: 'les obligations');
-          final ccibTranche = cfbCcibTotal ~/ 2;
+          final ccib = cfbMontantCcibALaDate(c.magasin.collection('parametresFiscaux').actives, c.aujourdhui);
+          final ccibTranche = ccib.tranche;
           return cfaPile([
             cfbBandeauEtat(cf, identite: false, libelle: 'liste des obligations'),
             Wrap(spacing: 8, runSpacing: 8, children: [
@@ -777,7 +781,7 @@ class _EtatComptabilite extends State<EcranComptabilite> {
                 child: LayoutBuilder(builder: (ctx, k) {
                   final blocs = [
                     _bloc(context, c, cf, 'Patente', 'Une fois par an, avec possibilité de régler en deux tranches.', famille('PATENTE')),
-                    _bloc(context, c, cf, 'CCIB', '${money(cfbCcibTotal)} par an, en deux tranches égales de ${money(ccibTranche)} (montant à confirmer par le cabinet comptable).', famille('CCIB')),
+                    _bloc(context, c, cf, 'CCIB', '${money(ccib.total)} par an, en ${ccib.tranches == 2 ? 'deux' : '${ccib.tranches}'} tranches égales de ${money(ccibTranche)} (montant à confirmer par le cabinet comptable).', famille('CCIB')),
                     _bloc(context, c, cf, 'TVM', 'Taxe sur véhicules à moteur. Une fois par an, en une seule fois.', famille('TVM')),
                   ];
                   if (k.maxWidth < 768) return cfaPile(blocs, espace: 12);

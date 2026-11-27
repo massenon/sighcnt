@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sigh_domaine/sigh_domaine.dart' show money;
 import 'package:sigh_poste/kit/kit.dart';
 
 import 'aide_polices.dart';
@@ -24,6 +25,18 @@ void main() {
     expect(find.text('reportée : jour ouvrable'), findsNWidgets(2), reason: 'PATENTE-DECL (31/01/2027, un dimanche) et CCIB-DECL (28/02/2027, un dimanche)');
     expect(find.text('01/02/2027'), findsOneWidget);
     expect(find.text('01/03/2027'), findsOneWidget);
+  });
+
+  casM14('les délais d’alerte et la CCIB sont lus en BASE à la date du poste : une version à effet change l’écran (10 jours, 400 000 F en 4 tranches)', (t) async {
+    final m = magasinM14();
+    m.collection('parametresFiscaux').inserer({'statut': 'actif', 'type': 'parametre', 'code': 'DELAIS-ALERTE', 'libelle': 'Délais d’alerte du calendrier fiscal', 'delaiAPayer': 5, 'delaiDeclaration': 10, 'dateEffet': '2026-10-01', 'source': 'test'});
+    m.collection('parametresFiscaux').inserer({'statut': 'actif', 'type': 'parametre', 'code': 'CCIB-MONTANT', 'libelle': 'Montant annuel de la CCIB', 'montantTotal': 400000, 'tranches': 4, 'dateEffet': '2026-10-01', 'source': 'test'});
+    await ouvrirM14(t, m, 'cfg-fiscalite');
+    expect(find.text('Dans les 10 jours'), findsOneWidget);
+    expect(find.text('Dans les 30 jours'), findsNothing);
+    expect(find.textContaining(money(400000)), findsWidgets);
+    expect(find.text('4 tranches de 100 000 F'), findsOneWidget);
+    expect(find.textContaining('échéance(s) dans les'), findsNothing, reason: 'le 10/11 est à 11 jours : hors du délai de 10 jours, plus de note (avec 30 jours il y en avait une)');
   });
 
   casM14('le 1er octobre, l’échéance du 10 (un samedi) est REPORTÉE au lundi 12, jamais avancée', (t) async {

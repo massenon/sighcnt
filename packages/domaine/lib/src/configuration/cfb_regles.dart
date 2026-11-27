@@ -171,24 +171,25 @@ CfbEcheance cfbProchaineEcheance(CfbObligation e, DateTime auj) {
 /// lues au magasin (`cfbObligationsALaDate` puis `cfbObligationDepuisFiche`) ; par défaut la semence `D.CALENDRIER_FISCAL`.
 List<CfbEcheance> cfbEcheances(DateTime auj, {Iterable<CfbObligation> obligations = cfbCalendrierFiscal}) => [for (final e in obligations) cfbProchaineEcheance(e, auj)];
 
-/// Celles qui tombent dans les trente jours.
-List<CfbEcheance> cfbEcheancesProches(List<CfbEcheance> l) => [for (final e in l) if (e.jours >= 0 && e.jours <= 30) e];
+/// Celles qui tombent dans le délai de déclaration en vigueur ([delai] : paramètre `DELAIS-ALERTE`, semé à 30 jours, jamais une constante de l'écran).
+List<CfbEcheance> cfbEcheancesProches(List<CfbEcheance> l, {int delai = 30}) => [for (final e in l) if (e.jours >= 0 && e.jours <= delai) e];
 
-List<CfaKpi> cfbKpisFiscalite(List<CfbEcheance> l) {
-  final proches = cfbEcheancesProches(l);
+/// [delaiDeclaration], [ccibTotal] et [tranches] sont les paramètres datés en vigueur (`DELAIS-ALERTE`, `CCIB-MONTANT`) ; à défaut, la semence.
+List<CfaKpi> cfbKpisFiscalite(List<CfbEcheance> l, {int delaiDeclaration = 30, num ccibTotal = cfbCcibTotal, int tranches = 2}) {
+  final proches = cfbEcheancesProches(l, delai: delaiDeclaration);
   return [
     CfaKpi('Échéances suivies', nombre(l.length), 'landmark', 'navy'),
     CfaKpi('Mensuelles', nombre(l.where((e) => e.obligation.periodicite == 'mensuelle').length), 'calendar-days', 'info', 'ITS, AIB, VPS, CNSS'),
-    CfaKpi('Dans les 30 jours', nombre(proches.length), 'alarm-clock', proches.isNotEmpty ? 'warning' : 'success'),
-    CfaKpi('CCIB annuelle', money(cfbCcibTotal), 'coins', 'neutral', '2 tranches de 150 000 F'),
+    CfaKpi('Dans les $delaiDeclaration jours', nombre(proches.length), 'alarm-clock', proches.isNotEmpty ? 'warning' : 'success'),
+    CfaKpi('CCIB annuelle', money(ccibTotal), 'coins', 'neutral', '$tranches tranches de ${money((ccibTotal / tranches).round(), avecDevise: false).replaceAll(RegExp(r'[  ]'), ' ')} F'),
   ];
 }
 
-/// La note orange « N échéance(s) dans les 30 jours : … » ; `null` s'il n'y en a aucune.
-String? cfbNoteProches(List<CfbEcheance> l, String Function(DateTime) dateFr) {
-  final proches = cfbEcheancesProches(l);
+/// La note orange « N échéance(s) dans les $delai jours : … » ; `null` s'il n'y en a aucune.
+String? cfbNoteProches(List<CfbEcheance> l, String Function(DateTime) dateFr, {int delai = 30}) {
+  final proches = cfbEcheancesProches(l, delai: delai);
   if (proches.isEmpty) return null;
-  return '${proches.length} échéance(s) dans les 30 jours : ${proches.take(4).map((e) => '${e.code} le ${dateFr(e.echeance)}').join(' · ')}'
+  return '${proches.length} échéance(s) dans les $delai jours : ${proches.take(4).map((e) => '${e.code} le ${dateFr(e.echeance)}').join(' · ')}'
       '${proches.length > 4 ? ' …' : ''}. Une déclaration précède généralement le paiement.';
 }
 

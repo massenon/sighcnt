@@ -225,6 +225,27 @@ void main() {
       expect(cfbJourOuvrable(DateTime(2027, 1, 10)), DateTime(2027, 1, 11)); // dimanche
       expect(cfbJourOuvrable(DateTime(2026, 11, 10)), DateTime(2026, 11, 10)); // mardi
     });
+    test('les délais d’alerte et la CCIB sont des PARAMÈTRES datés : une version à effet remplace la semence, l’ancienne reste lisible', () {
+      final graines = cfbSemenceParametresFiscaux();
+      final delais = {...graines.first, 'id': 'PFI-9', 'delaiDeclaration': 10, 'dateEffet': '2026-11-01'};
+      final ccib = {...graines[1], 'id': 'PFI-10', 'montantTotal': 400000, 'tranches': 4, 'dateEffet': '2026-11-01'};
+      final fiches = [...graines, delais, ccib];
+      final auj = DateTime(2026, 11, 9, 10);
+      final p = cfbDelaisFiscauxALaDate(fiches, auj);
+      final c = cfbMontantCcibALaDate(fiches, auj);
+      expect([p.delaiDeclaration, c.total, c.tranches], [10, 400000, 4]);
+      final avant = cfbDelaisFiscauxALaDate(fiches, DateTime(2026, 10, 30));
+      expect(avant.delaiDeclaration, 30, reason: 'avant sa date d’effet, la version d’origine reste en vigueur');
+      final l = cfbEcheances(auj);
+      final k = cfbKpisFiscalite(l, delaiDeclaration: p.delaiDeclaration, ccibTotal: c.total, tranches: c.tranches);
+      expect(k[2].libelle, 'Dans les 10 jours');
+      expect(s(k[3].valeur), s(money(400000)));
+      expect(k[3].indice, '4 tranches de 100 000 F');
+      expect(cfbNoteProches(l, jjmmaaaa, delai: 10)!, contains('dans les 10 jours'));
+      // Le défaut (semence) reste celui de l'origine : 30 jours, 300 000 F en deux tranches.
+      expect(cfbKpisFiscalite(l)[2].libelle, 'Dans les 30 jours');
+    });
+
     test('le jour même, l’échéance reste à venir (comparaison au jour, maquette du 27/11/2026) ; le lendemain elle bascule au mois suivant', () {
       final its = cfbCalendrierFiscal.first;
       expect(cfbProchaineEcheance(its, DateTime(2026, 11, 10, 10)).echeance, DateTime(2026, 11, 10));
@@ -238,13 +259,13 @@ void main() {
     test('indicateurs', () => kpis(cfbKpisComptabilite(), obj(cp['lecture'])['kpis']));
     test('assiettes, redevances ORTB et acomptes = ceux de la carte', () {
       final t = (cp['cartesTexte'] as List).cast<String>();
-      expect(t[0], contains(cfbTexteAssiettes()));
+      expect(s(t[1]), contains(s(cfbTexteAssiettes())));
       final (note, agent) = cfbTextesOrtb();
-      expect(s(t[3]), contains(s(note)));
-      expect(s(t[3]), contains(s(agent)));
+      expect(s(t[5]), contains(s(note)));
+      expect(s(t[5]), contains(s(agent)));
       final acomptes = cfbAcomptesIs();
       expect(acomptes.length, 4);
-      final tab = liste(obj(cp['lecture'])['tableaux'])[1]['lignes'] as List;
+      final tab = liste(obj(cp['lecture'])['tableaux'])[3]['lignes'] as List;
       for (var i = 0; i < 4; i++) {
         expect([tab[i][0], tab[i][1], tab[i][2]], [acomptes[i].libelle, cfbEcheanceAcompte(acomptes[i]), '${acomptes[i].part} % de l’impôt de l’exercice précédent']);
       }
