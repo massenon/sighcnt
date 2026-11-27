@@ -10,7 +10,9 @@ import 'mob_regles.dart' show RefusMobile;
 import 'mob_suite_donnees.dart';
 
 const mobPinLongueur = 4;
-const mobPinEssaisMax = 3;
+/// Levée du 27/11/2026 (Direction) : AUCUN blocage après des codes faux, un code mal saisi se ressaisit aussitôt. 0 = pas de seuil ; un seuil remis (> 0)
+/// rétablit le blocage de [mobPinBlocage] (paramètre `essaisMax` de [MobPin]).
+const mobPinEssaisMax = 0;
 
 /// « réessayez dans 30 s » : le message de la page annonce 30 secondes, mais la page ne les compte jamais (le blocage dure jusqu'au rechargement, qui
 /// remet les essais à zéro sans rien retenir). Le téléphone les COMPTE, et retient les essais (E1656).
@@ -89,7 +91,12 @@ class MobPinEtat {
       deverrouille: deverrouille ?? this.deverrouille);
 }
 
-String mobPinMessageIncorrect(int essais) => '${_pin['incorrect']}'.replaceFirst('#', '$essais');
+/// Sans seuil, le message est celui de la page levée : « Code incorrect. » ; avec un seuil remis, « Code incorrect (n/max). ».
+String mobPinMessageIncorrect(int essais, {int essaisMax = mobPinEssaisMax}) =>
+    essaisMax > 0 ? 'Code incorrect ($essais/$essaisMax).' : '${_pin['incorrect']}';
+
+/// Le texte du blocage, gardé pour un seuil remis par la Direction.
+const mobPinMessageBloque = 'Trop d’essais — réessayez dans 30 s.';
 Map<String, Object?> get _pin => (mobSuiteDonnees['pin'] as Map).cast<String, Object?>();
 
 /// Les touches du pavé dans l'ordre de la page : chiffres, un vide, « 0 », effacer. Le vide est une chaîne vide.
@@ -108,8 +115,9 @@ String get mobPinDemonstration => '${_pin['demo']}';
 ///  - le message reste affiché tant qu'un autre échec ne le remplace pas (la page ne l'efface pas à la frappe).
 /// Écart porté et signalé (E1656) : le blocage est RETENU par le coffre et LEVÉ au bout de 30 s ; la page ne le levait jamais.
 class MobPin {
-  MobPin(this.coffre, {DateTime Function()? horloge}) : _horloge = horloge ?? DateTime.now;
+  MobPin(this.coffre, {DateTime Function()? horloge, this.essaisMax = mobPinEssaisMax}) : _horloge = horloge ?? DateTime.now;
   final CoffrePin coffre;
+  final int essaisMax;
   final DateTime Function() _horloge;
   MobPinEtat _etat = const MobPinEtat();
 
@@ -118,13 +126,15 @@ class MobPin {
   /// Relit les essais retenus (à l'ouverture de l'écran) : un redémarrage ne rend pas les essais.
   Future<MobPinEtat> charger() async {
     final c = await coffre.compteur();
-    _etat = MobPinEtat(essais: c.essais, bloqueJusquaMs: c.bloqueJusquaMs, message: _messagePourReprise(c));
+    // Sans seuil, un blocage retenu avant la levée est ignoré (le téléphone ne reste jamais bloqué).
+    _etat = essaisMax > 0 ? MobPinEtat(essais: c.essais, bloqueJusquaMs: c.bloqueJusquaMs, message: _messagePourReprise(c)) : const MobPinEtat();
+    if (essaisMax <= 0 && (c.essais > 0 || c.bloqueJusquaMs != null)) await coffre.poserCompteur(const MobPinCompteur());
     return _lever();
   }
 
   String _messagePourReprise(MobPinCompteur c) => c.bloqueJusquaMs != null && _horloge().millisecondsSinceEpoch < c.bloqueJusquaMs!
-      ? '${_pin['bloque']}'
-      : (c.essais > 0 ? mobPinMessageIncorrect(c.essais) : '');
+      ? mobPinMessageBloque
+      : (c.essais > 0 ? mobPinMessageIncorrect(c.essais, essaisMax: essaisMax) : '');
 
   /// Le blocage échu est levé : trois nouveaux essais, message effacé.
   Future<MobPinEtat> _lever() async {
@@ -156,10 +166,14 @@ class MobPin {
       await coffre.poserCompteur(const MobPinCompteur());
       return _etat;
     }
+    if (essaisMax <= 0) {
+      _etat = _etat._avec(saisie: '', message: mobPinMessageIncorrect(0));
+      return _etat;
+    }
     final essais = _etat.essais + 1;
-    final bloque = essais >= mobPinEssaisMax;
+    final bloque = essais >= essaisMax;
     final fin = bloque ? _horloge().add(mobPinBlocage).millisecondsSinceEpoch : null;
-    _etat = _etat._avec(saisie: '', essais: essais, message: bloque ? '${_pin['bloque']}' : mobPinMessageIncorrect(essais), bloque: fin);
+    _etat = _etat._avec(saisie: '', essais: essais, message: bloque ? mobPinMessageBloque : mobPinMessageIncorrect(essais, essaisMax: essaisMax), bloque: fin);
     await coffre.poserCompteur(MobPinCompteur(essais: essais, bloqueJusquaMs: fin));
     return _etat;
   }

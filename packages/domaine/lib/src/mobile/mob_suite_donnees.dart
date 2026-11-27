@@ -495,8 +495,8 @@ const Map<String, Object?> mobSuiteDonnees = {
       '0',
       '⌫',
     ],
-    'incorrect': 'Code incorrect (#/3).',
-    'bloque': 'Trop d’essais — réessayez dans 30 s.',
+    'incorrect': 'Code incorrect.',
+    'apresDouzeEchecs': 'Code incorrect.',
   },
   'toasts': {
     'enLigne': 'Enregistré — envoi en cours.',

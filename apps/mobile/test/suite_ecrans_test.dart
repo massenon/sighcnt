@@ -322,7 +322,7 @@ void main() {
   });
 
   group('code PIN', () {
-    testWidgets('l\'application démarre VERROUILLÉE ; un mauvais code compte les essais, trois essais bloquent, le bon code ouvre', (t) async {
+    testWidgets('l\'application démarre VERROUILLÉE ; un mauvais code se ressaisit aussitôt (aucun blocage), le bon code ouvre', (t) async {
       final coffre = CoffrePinMemoire('1234');
       var maintenant = DateTime(2026, 10, 31, 10);
       await ouvrir(t, coffre: coffre, horloge: () => maintenant);
@@ -348,17 +348,13 @@ void main() {
       await t.pump();
       expect(find.byKey(const Key('point-plein-0')), findsNothing);
       await frappe('0000');
-      expect(find.text('Code incorrect (1/3).'), findsOneWidget);
+      expect(find.text('Code incorrect.'), findsOneWidget);
       await frappe('0000');
-      expect(find.text('Code incorrect (2/3).'), findsOneWidget);
       await frappe('0000');
-      expect(find.text('Trop d’essais — réessayez dans 30 s.'), findsOneWidget);
-      await frappe('1234');
-      expect(find.text('Ma tournée'), findsNothing, reason: 'bloqué, même le bon code est ignoré');
-      maintenant = maintenant.add(const Duration(seconds: 31));
-      await t.pump(const Duration(seconds: 31));
-      await t.pump();
-      expect(find.text('Trop d’essais — réessayez dans 30 s.'), findsNothing);
+      await frappe('0000');
+      expect(find.text('Code incorrect.'), findsOneWidget);
+      expect(find.textContaining('réessayez dans'), findsNothing, reason: 'levée du 27/11/2026 : aucun blocage après des codes faux');
+      expect(maintenant, DateTime(2026, 10, 31, 10));
       await frappe('1234');
       await t.pumpAndSettle();
       expect(find.text('Ma tournée'), findsOneWidget);

@@ -309,31 +309,51 @@ void main() {
       }
     });
 
-    test('E1656 : la page ne levait jamais le blocage (le rechargement remettait trois essais) ; le téléphone retient les essais et lève au bout de 30 s', () async {
-      expect(pin['apresBlocage'], 'Trop d’essais — réessayez dans 30 s.');
-      expect(pin['apresRechargement'], '', reason: 'rechargée, la page redonnait trois essais sans rien retenir');
+    test('levée du 27/11/2026 : douze codes faux ne bloquent rien, la ressaisie est immédiate, le message est « Code incorrect. »', () async {
+      expect(pin['apresBlocage'], 'Code incorrect.');
+      expect(mobPinEssaisMax, 0);
+      final coffre = CoffrePinMemoire('1234');
+      final p = MobPin(coffre, horloge: () => maintenant);
+      for (final k in '000000000000'.split('')) {
+        await p.touche(k);
+      }
+      expect(p.etat.bloque(maintenant), isFalse);
+      expect(p.etat.message, 'Code incorrect.');
+      expect((await coffre.compteur()).essais, 0, reason: 'sans seuil, rien n’est compté ni retenu');
+      for (final k in '1234'.split('')) {
+        await p.touche(k);
+      }
+      expect(p.etat.deverrouille, isTrue);
+    });
+
+    test('un blocage retenu avant la levée est ignoré au redémarrage et effacé du coffre', () async {
+      final coffre = CoffrePinMemoire('1234');
+      await coffre.poserCompteur(MobPinCompteur(essais: 3, bloqueJusquaMs: maintenant.add(const Duration(minutes: 5)).millisecondsSinceEpoch));
+      final p = MobPin(coffre, horloge: () => maintenant);
+      await p.charger();
+      expect(p.etat.bloque(maintenant), isFalse);
+      expect((await coffre.compteur()).bloqueJusquaMs, isNull);
+    });
+
+    test('E1656 conservé : un seuil remis par la Direction (3) rétablit le blocage de 30 s, retenu et levé à l’échéance', () async {
       var t = maintenant;
       final coffre = CoffrePinMemoire('1234');
-      var p = MobPin(coffre, horloge: () => t);
+      var p = MobPin(coffre, horloge: () => t, essaisMax: 3);
       for (final k in '000000000000'.split('')) {
         await p.touche(k);
       }
       expect(p.etat.essais, 3);
       expect(p.etat.bloque(t), isTrue);
       expect(p.etat.secondesRestantes(t), 30);
-      // Un redémarrage ne rend pas les essais.
-      p = MobPin(coffre, horloge: () => t);
+      expect(p.etat.message, mobPinMessageBloque);
+      p = MobPin(coffre, horloge: () => t, essaisMax: 3);
       await p.charger();
       expect(p.etat.bloque(t), isTrue);
-      expect(p.etat.message, 'Trop d’essais — réessayez dans 30 s.');
       for (final k in '1234'.split('')) {
         await p.touche(k);
       }
       expect(p.etat.deverrouille, isFalse, reason: 'bloqué, même le bon code est ignoré');
-      t = t.add(const Duration(seconds: 29));
-      await p.touche('1');
-      expect(p.etat.saisie, '');
-      t = t.add(const Duration(seconds: 1));
+      t = t.add(const Duration(seconds: 30));
       for (final k in '1234'.split('')) {
         await p.touche(k);
       }

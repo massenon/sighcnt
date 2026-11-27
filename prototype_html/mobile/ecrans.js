@@ -58,16 +58,16 @@
       + '<div id="msg" style="text-align:center;color:var(--err-700);min-height:20px;margin-bottom:8px"></div>'
       + '<div class="pin">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map(function (k) { return k === '' ? '<span></span>' : '<button data-k="' + k + '">' + k + '</button>'; }).join('') + '</div>',
       apres: function () {
-        var saisie = '', essais = 0;
+        var saisie = '', essais = 0, ESSAIS_MAX = 0; /* 0 = aucun blocage (Direction, 27/11/2026) : un code mal saisi se ressaisit aussitôt */
         function pts() { Array.prototype.forEach.call(document.querySelectorAll('#pts span'), function (s, i) { s.classList.toggle('plein', i < saisie.length); }); }
         Array.prototype.forEach.call(document.querySelectorAll('.pin button'), function (b) {
           b.onclick = function () {
-            if (essais >= 3) return;
+            if (ESSAIS_MAX > 0 && essais >= ESSAIS_MAX) return;
             if (b.dataset.k === '⌫') saisie = saisie.slice(0, -1); else if (saisie.length < 4) saisie += b.dataset.k; pts();
             if (saisie.length === 4) {
               if (saisie === '1234') { global.location.href = S.lien(M.PROFILS[ctx.profil].accueil); return; }
               essais++; saisie = ''; pts();
-              document.getElementById('msg').textContent = essais >= 3 ? 'Trop d’essais — réessayez dans 30 s.' : 'Code incorrect (' + essais + '/3).';
+              document.getElementById('msg').textContent = ESSAIS_MAX > 0 && essais >= ESSAIS_MAX ? 'Trop d’essais — réessayez dans 30 s.' : (ESSAIS_MAX > 0 ? 'Code incorrect (' + essais + '/' + ESSAIS_MAX + ').' : 'Code incorrect.');
             }
           };
         });

@@ -249,7 +249,7 @@ function litteralDart(x, indent) {
     await page.waitForTimeout(300);
     pin.accueilParProfil[profil] = page.url().replace(/\?.*/, '').split('/').pop().replace(/\.php$/, '');
   }
-  // Le verrou ne se rouvre pas de lui-même : il faut recharger la page pour retrouver trois essais (rien ne retient les 30 s annoncées).
+  // Levée du 27/11/2026 : douze mauvais codes de suite ne bloquent plus rien, le message reste « Code incorrect. ».
   await ouvrir('verrou', 'soignant');
   for (const k of ['0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0']) await page.click(`.pin button[data-k="${k}"]`);
   await page.waitForTimeout(31000 > 0 ? 200 : 0);
@@ -278,7 +278,7 @@ function litteralDart(x, indent) {
     fermes: Object.fromEntries(Object.entries(fermes).map(([k, v]) => [k, v.note])),
     lot: { titre: fiches.lot.titre, cartes: fiches.lot.cartes, kpis: fiches.lot.kpis.map((k) => k[0]), notes: fiches.lot.notes.map((n) => n.texte) },
     reglages: { titre: fiches['parametres-soignant'].titre, confirmation: reglages.confirmation.message, items: fiches['parametres-soignant'].items.map((i) => [i.titre, i.detail, i.fin]), bouton: fiches['parametres-soignant'].boutons[0] },
-    pin: { titre: fiches.verrou.titre, invite: pin.invite, demo: pin.demo, pave: pin.pave, incorrect: pin.sequences[1].pas[3].msg.replace('(1/', '(#/'), bloque: pin.apresBlocage },
+    pin: { titre: fiches.verrou.titre, invite: pin.invite, demo: pin.demo, pave: pin.pave, incorrect: pin.sequences[1].pas[3].msg, apresDouzeEchecs: pin.apresBlocage },
     toasts: { enLigne: cpn.cas.find((c) => c.op).toasts.slice(-1)[0], horsLigne: orientation.horsLigne.toasts[0] },
     profils: sortie.profils, ecransProfils: sortie.ecransProfils,
     appareils: Object.fromEntries(Object.entries(reglages.profils).map(([k, f]) => [k, f.textes.find((t) => t.indexOf('Appareil') === 0)])),

@@ -94,21 +94,15 @@ void main() {
       await t.pumpWidget(const SizedBox());
     });
 
-    testWidgets('trois mauvais codes bloquent 30 s, le bon code est alors ignoré, puis le bon code ouvre', (t) async {
+    testWidgets('des mauvais codes ne bloquent rien : le bon code ouvre aussitôt (levée du 27/11/2026)', (t) async {
       final s = await stockageAvecCode('1234');
-      var maintenant = DateTime(2026, 11, 1, 9);
+      final maintenant = DateTime(2026, 11, 1, 9);
       await demarrer(t, s, moteurAppaire(), horloge: () => maintenant);
       await frappe(t, '0000');
-      expect(find.text('Code incorrect (1/3).'), findsOneWidget);
+      expect(find.text('Code incorrect.'), findsOneWidget);
       await frappe(t, '0000');
       await frappe(t, '0000');
-      expect(find.textContaining('réessayez dans 30 s'), findsOneWidget);
-      await frappe(t, '1234');
-      expect(accueilVisible(), isFalse, reason: 'bloqué, même le bon code est ignoré');
-      maintenant = maintenant.add(const Duration(seconds: 31));
-      await t.pump(const Duration(seconds: 31));
-      await t.pump();
-      expect(find.textContaining('réessayez dans 30 s'), findsNothing);
+      expect(find.textContaining('réessayez dans'), findsNothing);
       await frappe(t, '1234');
       await t.pumpAndSettle();
       expect(accueilVisible(), isTrue);
@@ -116,7 +110,7 @@ void main() {
       await t.pumpWidget(const SizedBox());
     });
 
-    testWidgets('le blocage survit au redémarrage : relancer l\'application ne rend pas les essais', (t) async {
+    testWidgets('un blocage posé avant la levée ne survit pas au redémarrage : le bon code ouvre', (t) async {
       final s = await stockageAvecCode('1234');
       final maintenant = DateTime(2026, 11, 1, 9);
       await demarrer(t, s, moteurAppaire(), horloge: () => maintenant);
@@ -125,9 +119,10 @@ void main() {
       await frappe(t, '0000');
       await t.pumpWidget(const SizedBox());
       await demarrer(t, s, moteurAppaire(), horloge: () => maintenant);
-      expect(find.textContaining('réessayez dans 30 s'), findsOneWidget);
+      expect(find.textContaining('réessayez dans'), findsNothing);
       await frappe(t, '1234');
-      expect(accueilVisible(), isFalse);
+      await t.pumpAndSettle();
+      expect(accueilVisible(), isTrue);
       await t.pumpWidget(const SizedBox());
     });
   });
