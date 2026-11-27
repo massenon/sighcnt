@@ -140,14 +140,17 @@ void main() {
     });
   });
 
+  /// Un tableau de l'écran se cherche par son PREMIER EN-TÊTE, jamais par son rang (la maquette en ajoute en tête : doctrine, règle 11).
+  List<List> lignesDuTableau(Map<String, Object?> lecture, String premierEntete) =>
+      (liste(lecture['tableaux']).singleWhere((t) => s((t['entetes'] as List).first).toUpperCase() == s(premierEntete).toUpperCase())['lignes'] as List).cast<List>();
+
   group('cfg-regles', () {
     final r = obj(v['regles']);
     final produits = actives('produits');
     test('indicateurs de la matrice', () => kpis(cfbKpisRegles(), obj(r['lecture'])['kpis']));
     test('« Groupes et familles » : une ligne par famille, rangée par groupe, avec quantités et valeurs du jeu', () {
-      final t = liste(obj(r['lecture'])['tableaux']).first;
       final lignes = cfbParFamille(produits);
-      final att = (t['lignes'] as List).cast<List>();
+      final att = lignesDuTableau(obj(r['lecture']), 'GROUPE');
       expect(lignes.length, att.length);
       for (var i = 0; i < att.length; i++) {
         expect([lignes[i].groupe, lignes[i].famille, s(nombre(lignes[i].articles)), s(nombre(lignes[i].quantite)), s(money(lignes[i].valeur, avecDevise: false))],
@@ -157,7 +160,8 @@ void main() {
     test('effet mesuré : écart, nombre d’articles divergents, les deux phrases', () {
       final e = cfbEffetValorisation(produits);
       final (p1, p2) = cfbTextesEffet(e, produits.length);
-      final carte = (r['cartesTexte'] as List)[0] as String;
+      final cartes = (r['cartesTexte'] as List).cast<String>();
+      final carte = cartes.singleWhere((x) => s(x).contains(s('Écart entre les deux méthodes')), orElse: () => '');
       expect(s(carte), contains(s(p1)));
       expect(s(carte), contains(s(p2)));
       expect(e.divergents, 49);
@@ -178,13 +182,12 @@ void main() {
       expect(cfbTonStatutSource('À importer'), 'warning');
     });
     test('matrice et règles de gestion = lignes affichées', () {
-      final t = liste(obj(r['lecture'])['tableaux']);
-      final rg = (t[2]['lignes'] as List).cast<List>();
+      final rg = lignesDuTableau(obj(r['lecture']), 'CODE');
       expect(rg.length, cfbReglesGestion.length);
       for (var i = 0; i < rg.length; i++) {
         expect([rg[i][0], rg[i][1], rg[i][2]], [cfbReglesGestion[i].code, cfbReglesGestion[i].regle, cfbReglesGestion[i].module]);
       }
-      final ver = (t[3]['lignes'] as List).cast<List>();
+      final ver = lignesDuTableau(obj(r['lecture']), 'RÉFÉRENCE');
       expect(ver[0][0], cfbNs131.reference);
       expect(ver[1][0], cfbNs132.reference);
       expect([cfbMoteurPilote(cfbNs131), cfbMoteurPilote(cfbNs132)], [ver[0][5], ver[1][5]]);
@@ -404,33 +407,20 @@ void main() {
     ].where((n) => !techniques.contains(n)).toList();
     // Le vecteur date du moment où le jeu comptait ses collections d'alors : les collections ajoutées depuis (support, appels…) ne font pas partie du bilan mesuré.
     final connues = {for (final x in (sy['collections'] as List).cast<List>()) x[0] as String};
-    // De même, les fiches ajoutées au jeu APRÈS le vecteur, nommées : le lot TARIF-FIX (section AJ) a posé CERT-CA « Certificat d'aptitude » au
-    // catalogue. Le bilan se compare au jeu d'alors ; chaque ajout nommé doit être au jeu courant, une fois, actif.
-    const ajoutsDepuisLeVecteur = {'catalogueTarifs': {'CERT-CA'}};
-    final fiches = {
-      for (final n in noms.where(connues.contains))
-        n: [for (final f in jeu(n)) if (!(ajoutsDepuisLeVecteur[n] ?? const <String>{}).contains(f['code'])) f]
-    };
-    test('les ajouts au jeu postérieurs au vecteur sont présents, une fois, actifs', () {
-      for (final e in ajoutsDepuisLeVecteur.entries) {
-        for (final code in e.value) {
-          final l = [for (final f in jeu(e.key)) if (f['code'] == code) f];
-          expect([l.length, l.isEmpty ? null : l.first['statut']], [1, 'actif'], reason: '${e.key} $code');
-        }
-      }
-    });
+    // Le vecteur est régénéré avec le jeu : plus d'ajout postérieur à exclure (CERT-CA y figure depuis la régénération du 27/11/2026).
+    final fiches = {for (final n in noms.where(connues.contains)) n: jeu(n)};
     test('contenu du jeu : collections, enregistrements, actifs, archivés', () {
       final stats = [for (final n in fiches.keys) cfbStatCollection(n, fiches[n]!)];
       final att = {for (final x in (sy['collections'] as List).cast<List>()) x[0] as String: x};
       expect(stats.length, att.length);
       // Le vecteur a créé deux centres de coûts avant de mesurer : +2 sur cette seule collection.
-      expect(stats.fold<int>(0, (a, x) => a + x.total) + 2, 11452);
+      expect(stats.fold<int>(0, (a, x) => a + x.total) + 2, att.values.fold<int>(0, (a, x) => a + (x[1] as int)), reason: 'le total du jeu = la somme des collections mesurées sur la maquette');
       for (final x in stats) {
         final plus = x.nom == 'centresCouts' ? 2 : 0;
         expect([x.total + plus, x.actifs + plus, x.archives], [att[x.nom]![1], att[x.nom]![2], att[x.nom]![3]], reason: x.nom);
       }
     });
-    test('bilan d’un vidage : 104 tables d’activité, 9 523 fiches ; 43 tables de paramétrage préservées (les fiches de poste ne le sont plus)', () {
+    test('bilan d’un vidage : tables d’activité, fiches et tables de paramétrage préservées = celles du vecteur (les fiches de poste ne le sont plus)', () {
       final conservees = {...cfbEssentielles, ...techniques};
       final plan = cfbPlanVidage({for (final n in fiches.keys) n: fiches[n]!.length}, conservees);
       final vd = obj(obj(sy['reinit'])['vider']);
@@ -438,7 +428,7 @@ void main() {
       expect(plan.enregistrements, vd['attenduLignes']);
       expect(plan.collections.toSet(), (vd['videes'] as List).cast<String>().toSet().difference(techniques));
       expect(cfbToastVidage(plan), ((vd['toasts'] as List).first as List).first);
-      expect(fiches.length - plan.tables, 43);
+      expect(fiches.length - plan.tables, (sy['collections'] as List).length - (vd['attenduTables'] as int), reason: 'les tables de paramétrage préservées = collections mesurées moins tables vidées (le vecteur)');
       expect(plan.collections, contains('fichesPoste'), reason: 'retour de la Direction du 01/11/2026 : les fiches de poste de démonstration partent');
       expect(cfbEssentielles, isNot(contains('fichesPoste')));
     });
