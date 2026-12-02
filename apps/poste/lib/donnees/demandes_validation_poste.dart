@@ -1,5 +1,6 @@
 import 'package:sigh_domaine/sigh_domaine.dart';
 
+import 'execution_service_poste.dart';
 import 'magasin.dart';
 
 /// LA DÉCISION DE VALIDATION D'UN FILEUL AU POSTE (lot CONT, exigence de la Direction du 14/11/2026) : la colle entre les règles pures de
@@ -111,6 +112,11 @@ class DemandesValidationPoste {
     var n = 0;
     final col = m.collection(valCollectionDemandes);
     for (final d in valDemandesEnAttente(col.toutes)) {
+      // « Fait » et « Administrer » déposés depuis le téléphone d'un soignant (parité CBG) : la mère les applique par les gestes existants (`ExecutionServicePoste`), avec sa matrice en force.
+      if (mobGenresService.contains(d['genre'])) {
+        n += _appliquerServiceMobile(d);
+        continue;
+      }
       if (d['famille'] == valFamilleCommandeStock) {
         n += _appliquerCommande(d);
         continue;
@@ -127,6 +133,25 @@ class DemandesValidationPoste {
       n++;
     }
     return n;
+  }
+
+  /// Applique un dépôt « Mon service » (`service_soin_fait`, `service_administrer`) : le verdict (appliqué, sans effet, refus nommé) est écrit sur la MÊME demande et revient au téléphone.
+  int _appliquerServiceMobile(Fiche d) {
+    final mat = matrice;
+    final gestes = DroitsGestes(fiches: m.collection('rbac').actives, estArchive: mat?.estArchive, ecranActif: mat?.ecranActif);
+    final maintenant = _horloge();
+    final issue = ExecutionServicePoste.appliquer(m, d, gestes: gestes, maintenant: maintenant);
+    m.collection(valCollectionDemandes).mettreAJour(d['id'], {
+      'etat': issue.etat,
+      'traiteLe': maintenant.toUtc().toIso8601String(),
+      'traitePar': 'Mère',
+      'signeLe': d['demandeInstant'] ?? d['demandeLe'],
+      if (issue.etat == valDepotAppliquee) 'appliqueLe': maintenant.toUtc().toIso8601String(),
+      if (issue.code != null) 'resultatCode': issue.code,
+      if (issue.motif != null) 'resultatMotif': issue.motif,
+      if (issue.geste != null) 'resultatGeste': issue.geste,
+    }, journaliser: false);
+    return 1;
   }
 
   /// Écrit ce qu'un verdict de validation commande (marquage, ou fiche VRF de création) puis UNE ligne de journal (RG-12). `null` : écrit ; sinon le refus nommé de l'écriture.

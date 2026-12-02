@@ -1,10 +1,11 @@
 // Rejoue les vecteurs de M12 (B) tirés des écrans réels de la maquette (prototype_html/build/vecteurs-comptabilite-b.js) : le compte de résultat
-// (feuillet 7/51), le tableau des flux de trésorerie (feuillet 8/51) et le seuil de rentabilité. Le jeu est celui du poste (apps/poste/assets/donnees/jeu).
+// (feuillet 7/51), le tableau des flux de trésorerie (feuillet 8/51) et le seuil de rentabilité. Le jeu est celui du poste (apps/poste/test/fixtures/jeu_demo).
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:sigh_domaine/sigh_domaine.dart';
 import 'package:test/test.dart';
+import 'aide_documents_fiscaux.dart';
 
 typedef F = Map<String, Object?>;
 
@@ -15,9 +16,10 @@ Map<String, Object?> carte(Object? v) => (v as Map).cast<String, Object?>();
 String nt(Object? s) => '$s'.replaceAll(RegExp(r'[\s  ]+'), ' ').trim();
 String mof(Object? v) => nt(money(v));
 
-List<F> jeu(String nom) => liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/$nom.json').readAsStringSync()));
+List<F> jeu(String nom) => liste(jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/$nom.json').readAsStringSync()));
 
 void main() {
+  brancherDocumentsFiscauxDeTest();
   final f = File('test/vecteurs/comptabilite_b.json');
   if (!f.existsSync()) fail('vecteurs absents : lancer `node prototype_html/build/vecteurs-comptabilite-b.js`');
   final v = carte(jsonDecode(f.readAsStringSync()));

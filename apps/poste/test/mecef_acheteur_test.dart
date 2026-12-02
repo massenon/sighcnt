@@ -76,7 +76,7 @@ void main() {
   setUp(() => ImpressionPoste.enregistrer = (pdf, nom) async => '/faux/$nom.pdf');
   tearDown(ToastsSigh.viderPourTests);
 
-  cas('plus de bloc « Facture normalisée » à l\'émission : ni IFU de l\'acheteur, ni nom, ni taux d\'AIB (Direction, 16/11/2026, lot FISC-2)', (t) async {
+  cas('plus de bloc « Facture normalisée » à l\'émission : ni IFU de l\'acheteur, ni nom, ni taux d\'AIB (Direction, 16/11/2026)', (t) async {
     await ouvrir(t, magasin());
     expect(find.text('FACTURE NORMALISÉE'), findsNothing);
     expect(find.text('IFU de l’acheteur'), findsNothing);
@@ -85,7 +85,7 @@ void main() {
     expect(find.textContaining('Toute vente est normalisée'), findsNothing);
   });
 
-  cas('vente soldée : aucun acheteur ni AIB dans la pièce (la facture d\'un patient ne porte aucun AIB), la vente reste EN ATTENTE de certification et ne reçoit AUCUN numéro (lot L3)', (t) async {
+  cas('vente soldée : aucun acheteur ni AIB dans la pièce (la facture d\'un patient ne porte aucun AIB), la vente reste EN ATTENTE de certification et ne reçoit AUCUN numéro', (t) async {
     final m = magasin();
     final numeros0 = numerosPris(m).length;
     await ouvrir(t, m);

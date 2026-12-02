@@ -42,13 +42,21 @@ const Set<String> collectionsTiersSynchronisees = {'tiersPayeurs', 'facturesTier
 /// Un versement enregistré ne se réécrit jamais ; la MÈRE refuse au rejeu un versement qui ferait dépasser le dû de la part du patient (`refusRejeuVersement`, deux fileuls qui encaissent la même pièce
 /// hors ligne). Les modalités de versement (`modalitesVersement`) sont de la CONFIGURATION de la mère : elles voyagent par le canal de configuration, jamais vers un téléphone.
 /// LOT PAIE-V2 : le POINTAGE MOBILE MONEY (rapprochement par la référence, versionné et signé) voyage de même (famille A, identité par le contenu : pièce, opérateur, référence, version), jamais vers un téléphone.
-const Set<String> collectionsVersementsSynchronisees = {'versementsCaisse', 'pointagesMobileMoney'};
+/// LOT SESS-CAISSE (PRD EX-24) : la SESSION DE CAISSE et son journal voyagent aussi (famille A, identité par le contenu : agent, guichet, ouverture ; jamais le numéro affiché `SC-AAAA-nnnn`,
+/// attribué par chaque poste), jamais vers un téléphone (RG-13 : espèces, remboursements et crédits des patients). Les COUPURES du franc sont de la configuration de la mère.
+const Set<String> collectionsVersementsSynchronisees = {'versementsCaisse', 'pointagesMobileMoney', 'sessionsCaisse', 'mouvementsCaisse', 'bonsRetour'};
 const Set<String> collectionsVersementsConfiguration = {'modalitesVersement'};
-const Set<String> collectionsGestionSynchronisees = {'budgets', 'immobilisations', 'couverturesAssurance', 'planAnnuel', 'adoptionsPlan', 'planningsPersonnalises', ...collectionsTiersSynchronisees, ...collectionsVersementsSynchronisees};
+/// LOT SESS-CAISSE : les COUPURES du franc (référentiel de la caisse par sessions) sont de la configuration de la mère, jamais vers un téléphone.
+const Set<String> collectionsSessionsConfiguration = {'coupuresCaisse'};
+/// PARITÉ SIGH-CBG (29/11/2026) : les VERSIONS DE MODÈLES DE RAPPORTS (`modelesRapports`, une fiche immuable par version, identité : la lignée et le numéro de version) et les FICHES D'AIDE de
+/// l'assistant (`fichesAide`, identité : type, titre, auteur et fiche remplacée) voyagent aussi (famille A, identité par le contenu, jamais vers un téléphone : texte de la clinique). La VALIDATION
+/// d'une fiche ne s'écrit qu'à la mère (`refusEcritureFicheAide`), une version de modèle ne se réécrit jamais.
+const Set<String> collectionsRedactionSynchronisees = {'modelesRapports', 'fichesAide'};
+const Set<String> collectionsGestionSynchronisees = {'budgets', 'immobilisations', 'couverturesAssurance', 'planAnnuel', 'adoptionsPlan', 'planningsPersonnalises', ...collectionsTiersSynchronisees, ...collectionsVersementsSynchronisees, ...collectionsRedactionSynchronisees};
 
 /// Elles ne vont JAMAIS vers un téléphone (RG-13) : la comptabilité et l'assurance d'un patient ne sont lues par aucun écran du mobile ; un téléphone perdu n'emporte ni budget, ni
 /// patrimoine, ni police d'assurance.
-const Set<String> collectionsGestionJamaisMobile = {...collectionsGestionSynchronisees, 'referentielsPlan', 'reglagesPlan', ...collectionsVersementsConfiguration};
+const Set<String> collectionsGestionJamaisMobile = {...collectionsGestionSynchronisees, 'referentielsPlan', 'reglagesPlan', ...collectionsVersementsConfiguration, ...collectionsSessionsConfiguration};
 
 /// Le code du refus d'un lot de tournée qui nomme l'une d'elles.
 const String codeGestionInterditeAuMobile = 'gestion_interdite_au_mobile';
@@ -107,6 +115,21 @@ String? identiteSyncGestion(String collection, Map<String, Object?> f, {String? 
     case 'pointagesMobileMoney':
       if ('${f['referenceTransaction'] ?? ''}'.isEmpty || '${f['operateur'] ?? ''}'.isEmpty || '${f['version'] ?? ''}'.isEmpty) return null;
       return 'PMM-${_empreinte([f['factureNumero'], f['operateur'], f['referenceTransaction'], f['version']])}';
+    case 'sessionsCaisse':
+      if ('${f['utilisateur'] ?? ''}'.isEmpty || '${f['ouvreLe'] ?? ''}'.isEmpty) return null;
+      return 'SES-${_empreinte([f['utilisateur'], f['poste'], f['ouvreLe']])}';
+    case 'mouvementsCaisse':
+      if ('${f['sens'] ?? ''}'.isEmpty || '${f['dateHeure'] ?? ''}'.isEmpty || '${f['montant'] ?? ''}'.isEmpty) return null;
+      return 'MVC-${_empreinte([f['utilisateur'], f['sens'], f['dateHeure'], f['montant'], f['bonId'], f['sessionId']])}';
+    case 'bonsRetour':
+      if ('${f['propositionLe'] ?? ''}'.isEmpty || '${f['montant'] ?? ''}'.isEmpty) return null;
+      return 'BRT-${_empreinte([f['avoirReference'] ?? f['tropPercuNumero'], f['factureNumero'], f['versementId'], f['montant'], f['propositionPar'], f['propositionLe']])}';
+    case 'modelesRapports':
+      if ('${f['code'] ?? ''}'.isEmpty || '${f['version'] ?? ''}'.isEmpty) return null;
+      return 'MRP-${_empreinte([f['code'], f['version']])}';
+    case 'fichesAide':
+      if ('${f['titre'] ?? ''}'.trim().isEmpty || '${f['auteurId'] ?? ''}'.isEmpty) return null;
+      return 'FAI-${_empreinte([f['type'], f['titre'], f['auteurId'], f['remplace']])}';
     case 'couverturesAssurance':
       final p = (patientSync == null || patientSync.isEmpty) ? '${f['patientId'] ?? ''}' : patientSync;
       if (p.isEmpty) return null;

@@ -99,7 +99,9 @@ void main() {
         expect(e, attendu, reason: '$nom : 150 importées, 2 x 10 sorties, chacune UNE fois, jamais les 300 d\'un double import');
       }
       expect([for (final x in c.mm.collection('mouvements').actives) if (x['type'] == 'sortie') x], hasLength(2));
-      expect(f2.demande(id2)!['resultatAdoptee'], true);
+      // La mère traite dans l'ordre de dépôt : deux demandes de la même milliseconde peuvent passer dans l'un ou l'autre ordre. L'invariant est donc : UNE confirmée, l'AUTRE adoptée.
+      final adoptees = [for (final d in [f1.demande(id1)!, f2.demande(id2)!]) if (d['resultatAdoptee'] == true) d];
+      expect(adoptees, hasLength(1), reason: 'F1 ${f1.demande(id1)!['etat']} adoptee ${f1.demande(id1)!['resultatAdoptee']} ; F2 ${f2.demande(id2)!['etat']} adoptee ${f2.demande(id2)!['resultatAdoptee']}');
     } finally {
       await c.arreter();
     }

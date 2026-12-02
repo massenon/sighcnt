@@ -9,6 +9,8 @@ import 'package:sigh_poste/core/donnees_navigation.dart';
 import 'package:sigh_poste/donnees/magasin.dart';
 import 'package:sigh_poste/main.dart';
 
+import 'aide_texte_riche.dart';
+
 /// Outillage commun des tests de l'hospitalisation (M3) : le même jeu d'essai que la maquette (`packages/domaine/test/vecteurs/hospitalisation.json`,
 /// engendré par `prototype_html/build/vecteurs-hospitalisation.js`) est monté dans Flutter.
 final donnees = DonneesNavigation.depuisDossier();
@@ -48,6 +50,7 @@ Future<void> toucher(WidgetTester t, Finder f) async {
 }
 
 Future<void> saisir(WidgetTester t, String champ, String valeur) async {
+  if (await poserSiRiche(t, champ, valeur)) return; // champ passé à l'éditeur riche (audit du 25/11/2026) : la valeur se pose au contrôleur
   await t.enterText(find.descendant(of: find.byKey(Key('kit:champ:$champ')), matching: find.byType(TextField)), valeur);
   await t.pump();
 }

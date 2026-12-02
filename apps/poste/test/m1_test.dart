@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sigh_domaine/sigh_domaine.dart' show tarMigrer;
 import 'package:sigh_poste/core/config_poste.dart';
 import 'package:sigh_poste/core/donnees_navigation.dart';
+import 'package:sigh_poste/core/service_parametres.dart';
 import 'package:sigh_poste/donnees/magasin.dart';
 import 'package:sigh_poste/impression/apercu.dart';
 import 'package:sigh_poste/impression/feuilles.dart';
@@ -41,7 +42,7 @@ Map<String, Object?> vecteurs(String nom) =>
     (jsonDecode(File('../../packages/domaine/test/vecteurs/$nom.json').readAsStringSync()) as Map).cast<String, Object?>();
 
 List<Map<String, Object?>> jsonListe(String nom) =>
-    (jsonDecode(File('assets/donnees/jeu/$nom.json').readAsStringSync()) as List).map((e) => (e as Map).cast<String, Object?>()).toList();
+    (jsonDecode(File('test/fixtures/jeu_demo/$nom.json').readAsStringSync()) as List).map((e) => (e as Map).cast<String, Object?>()).toList();
 
 Magasin jeuComplet() => Magasin.depuisDossier(Magasin.collectionsDuJeu);
 
@@ -115,7 +116,7 @@ Fiche p(String id, String code, [Fiche extra = const {}]) => {
     };
 
 Magasin petit(Map<String, List<Fiche>> jeux) => Magasin(jeux, 'POSTE', {
-      ...(jsonDecode(File('assets/donnees/jeu/referentiels.json').readAsStringSync()) as Map).cast<String, Object?>()
+      ...(jsonDecode(File('test/fixtures/jeu_demo/referentiels.json').readAsStringSync()) as Map).cast<String, Object?>()
     });
 
 void main() {
@@ -182,25 +183,36 @@ void main() {
       expect(cree['ageReferenceLe'], '2026-10-30');
       expect(cree['statut'], 'actif');
       expect(cree['dateCreation'], '2026-10-30');
-      expect(cree['consentementSms'], true, reason: 'consentant par défaut (retirable)');
-      expect(m.collection('audit').toutes, isNotEmpty, reason: 'RG-12 : la création est journalisée');
+      expect(cree.containsKey('consentementSms'), isFalse, reason: 'E5201 : « non renseigné » par défaut, jamais présumé consentant');
+      expect(m.collection('audit').toutes, isNotEmpty, reason: 'La création est journalisée');
     });
 
-    cas('consentement SMS (lot SMS-R) : coché par défaut, daté et signé ; décoché à la demande du patient, il est enregistré à faux', (t) async {
+    cas('le consentement aux SMS : trois états : non renseigné par défaut, jamais présumé ; renseigné, il est daté et signé', (t) async {
       final m = petit({'patients': [p('1', 'CNT/1109/26')], 'audit': []});
       await ouvrir(t, m, 'm1-patient-nouveau');
-      expect(find.text('Accepte de recevoir des SMS de la clinique'), findsOneWidget);
-      await saisir(t, 'nom', 'Bio');
-      await saisir(t, 'prenom', 'Zakari');
+      expect(find.text('Consentement aux SMS'), findsWidgets);
+      await saisir(t, 'nom', 'Sans');
+      await saisir(t, 'prenom', 'Reponse');
       await choisir(t, 'naissanceConnue', 'Inconnue — indiquer l’âge déclaré');
-      await saisir(t, 'age', '41');
-      await saisir(t, 'telephone', '97000001');
-      await toucher(t, find.text('Accepte de recevoir des SMS de la clinique'));
+      await saisir(t, 'age', '30');
+      await saisir(t, 'telephone', '97000002');
       await toucher(t, find.text('Ouvrir le dossier').last);
-      final cree = m.collection('patients').toutes.firstWhere((f) => f['nom'] == 'Bio');
-      expect(cree['consentementSms'], false);
-      expect('${cree['consentementSmsLe']}', startsWith('2026-10-30'));
-      expect('${cree['consentementSmsPar']}', isNotEmpty);
+      final sans = m.collection('patients').toutes.firstWhere((x) => x['nom'] == 'Sans');
+      expect(sans.containsKey('consentementSms'), isFalse, reason: 'jamais présumé consentant');
+      expect(sans.containsKey('consentementSmsLe'), isFalse);
+      await ouvrir(t, m, 'm1-patient-nouveau');
+      await saisir(t, 'nom', 'Avec');
+      await saisir(t, 'prenom', 'Reponse');
+      await choisir(t, 'naissanceConnue', 'Inconnue — indiquer l’âge déclaré');
+      await saisir(t, 'age', '31');
+      await saisir(t, 'telephone', '97000003');
+      await choisir(t, 'consentementSms', 'Refuse de recevoir des SMS');
+      await toucher(t, find.text('Ouvrir le dossier').last);
+      final avec = m.collection('patients').toutes.firstWhere((x) => x['nom'] == 'Avec');
+      expect(avec['consentementSms'], isFalse, reason: 'un refus est une réponse : daté et signé');
+      expect('${avec['consentementSmsLe']}', startsWith('2026-10-30'));
+      expect('${avec['consentementSmsPar']}', isNotEmpty);
+      expect(m.collection('audit').toutes, isNotEmpty);
     });
 
     cas('un champ obligatoire vide : rien n\'est écrit', (t) async {
@@ -295,7 +307,7 @@ void main() {
       expect(kpi(t, 'Sans antécédent notable'), (k[3] as List)[1]);
     });
 
-    cas('modifier un patient à deux antécédents n\'en efface aucun (E304)', (t) async {
+    cas('modifier un patient à deux antécédents n\'en efface aucun', (t) async {
       final jeu = [for (final x in (d['jeu'] as List)) (x as Map).cast<String, Object?>()];
       final m = petit({'patients': jeu, 'audit': []});
       await ouvrir(t, m, 'm1-antecedents');
@@ -374,7 +386,7 @@ void main() {
       expect(find.text('Attendue'), findsWidgets);
     });
 
-    cas('contre-références : les pourcentages sont des POURCENTAGES (E306)', (t) async {
+    cas('contre-références : les pourcentages sont des POURCENTAGES', (t) async {
       await ouvrir(
           t,
           petit({
@@ -393,7 +405,7 @@ void main() {
     final d = vecteurs('pat_pieces');
     Magasin jeuPieces() {
       final posees = [for (final x in (d['jeu'] as List)) (x as Map).cast<String, Object?>()];
-      final cat = (jsonDecode(File('assets/donnees/jeu/catalogueTarifs.json').readAsStringSync()) as List)
+      final cat = (jsonDecode(File('test/fixtures/jeu_demo/catalogueTarifs.json').readAsStringSync()) as List)
           .map((e) => (e as Map).cast<String, Object?>())
           .toList();
       return petit({
@@ -408,6 +420,8 @@ void main() {
           {'id': 'F2', 'statut': 'actif', 'numero': 'FC-2026-00002', 'lignes': [{'statutPaiement': 'du'}], 'reliquat': 7000, 'partPatient': 7000},
         ],
         'catalogueTarifs': cat,
+        // Parité CBG (29/11/2026) : les types de pièce viennent de la collection, jamais d'une liste du code ; le jeu livré les porte.
+        'typesPiece': jsonListe('typesPiece'),
         // Le prix d'une pièce se lit au RÉFÉRENTIEL de prix (lot T6) : le jeu livré le porte.
         'tarifs': jsonListe('tarifs'),
         'versionsTarif': jsonListe('versionsTarif'),
@@ -465,7 +479,7 @@ void main() {
   // =========================================================================================================================================
   group('m1-externe', () {
     final d = vecteurs('pat_externe');
-    cas('le registre dit la cause du verrou : caisse, ou échantillon non parvenu (E309)', (t) async {
+    cas('le registre dit la cause du verrou : caisse, ou échantillon non parvenu', (t) async {
       Map<String, Object?> dem(Fiche o) => {
             'statut': 'actif', 'patientId': 'E1', 'patientCode': 'CNT/901/26', 'patient': 'EXT1 Un', 'analyse': 'NFS',
             'dateHeure': '2026-08-01T10:00:00.000Z', 'prescripteur': 'Dr Ext', 'origineDemande': 'externe', 'factureId': 'F1', ...o
@@ -555,7 +569,7 @@ void main() {
       expect(find.text('dans le magasin, migration en attente'), findsOneWidget);
     });
 
-    cas('retirer un document : motif obligatoire, archivé (RG-14), annulable', (t) async {
+    cas('retirer un document : motif obligatoire, archivé, annulable', (t) async {
       final jeu = [for (final x in (d['jeu'] as List)) (x as Map).cast<String, Object?>()];
       final m = petit({'patients': [p('K1', 'CNT/1/26')], 'documentsPatient': jeu, 'audit': []});
       await ouvrir(t, m, 'm1-documents');
@@ -566,10 +580,52 @@ void main() {
       expect(m.collection('documentsPatient').archivees.where((x) => x['id'] != 'DOC4'), isEmpty);
     });
 
-    cas('la numérisation édite son état d\'avancement', (t) async {
-      await ouvrir(t, petit({}), 'm1-numerisation');
-      expect(find.text('Lot 3 — Maternité et suivis prénataux'), findsOneWidget);
-      expect(find.textContaining('860 / 980 (88 %)'), findsOneWidget);
+    // LE PLAN DE NUMÉRISATION EST CALCULÉ (parité SIGH-CBG, lot « valeurs en dur », famille B) : plus aucun chiffre de démonstration. Trois patients, un fichier déposé, une consultation récente.
+    Magasin planNumerisation() => petit({
+          'patients': [p('K1', 'CNT/1/26'), p('K2', 'CNT/2/26'), p('K3', 'CNT/3/26')],
+          'documentsPatient': [
+            {'id': 'D1', 'statut': 'actif', 'patientId': 'K1', 'fichier': {'sha256': 'a' * 64, 'deposeLe': '2026-10-10T09:00:00'}},
+            {'id': 'D2', 'statut': 'actif', 'patientId': 'K3'},
+          ],
+          'consultations': [
+            {'id': 'C1', 'statut': 'actif', 'patientId': 'K2', 'date': '2026-09-15'}
+          ],
+        });
+    String chiffres(String s) => s.replaceAll(RegExp(r'[^0-9]'), '');
+
+    cas('la numérisation CALCULE ses chiffres depuis les dossiers : numérisés, actifs, lots, et dit ce qu\'elle ne sait pas calculer', (t) async {
+      await ouvrir(t, planNumerisation(), 'm1-numerisation');
+      expect(chiffres(kpi(t, 'Dossiers numérisés')), '1', reason: 'K1 porte un fichier déposé ; K3 n\'a qu\'une fiche sans fichier');
+      expect(chiffres(kpi(t, 'Dossiers actifs prioritaires')), '1', reason: 'K2, consultation de septembre 2026');
+      expect(chiffres(kpi(t, 'Reste à traiter (prioritaires)')), '1');
+      expect(chiffres(kpi(t, 'Dossiers papier recensés')), '18000', reason: 'le fonds est déclaré : valeur d\'attente du réglage');
+      expect(find.text('Lot 2 : Patients suivis (chroniques)'), findsOneWidget);
+      expect(find.text('non calculable'), findsOneWidget, reason: 'aucun champ ne marque une affection chronique : le lot se dit non calculable, il n\'affiche pas de zéro');
+      expect(find.textContaining('Aucun champ de la fiche patient ne marque une affection chronique'), findsOneWidget);
+      expect(find.textContaining('0 / 1 (0 %)'), findsWidgets);
+      expect(find.textContaining('860 / 980'), findsNothing, reason: 'l\'ancien chiffre statique a disparu');
+    });
+
+    cas('un changement de RÉGLAGE change le plan : le fonds déclaré et la fenêtre des dossiers actifs', (t) async {
+      final m = planNumerisation();
+      final s = serviceParametres(m, auteur: () => 'Poste mère', horloge: () => aujourdhui);
+      s.semerDefauts();
+      expect(s.regler('numerisation.fondsPapierDossiers', 25000, '2026-10-01', motif: 'Recensement des archives').ok, isTrue);
+      expect(s.regler('numerisation.fenetreDossiersActifsMois', 1, '2026-10-01', motif: 'Fenêtre courte').ok, isTrue);
+      await ouvrir(t, m, 'm1-numerisation');
+      expect(chiffres(kpi(t, 'Dossiers papier recensés')), '25000');
+      expect(chiffres(kpi(t, 'Dossiers actifs prioritaires')), '0', reason: 'avec un mois de fenêtre, la consultation du 15 septembre n\'est plus récente');
+      expect(indice(t, 'Dossiers actifs prioritaires'), contains('1 derniers mois'));
+    });
+
+    cas('un fonds déclaré inférieur au répertoire est dit, et le répertoire est retenu', (t) async {
+      final m = planNumerisation();
+      final s = serviceParametres(m, auteur: () => 'Poste mère', horloge: () => aujourdhui);
+      s.semerDefauts();
+      s.regler('numerisation.fondsPapierDossiers', 2, '2026-10-01', motif: 'Fonds sous-estimé');
+      await ouvrir(t, m, 'm1-numerisation');
+      expect(chiffres(kpi(t, 'Dossiers papier recensés')), '3');
+      expect(indice(t, 'Dossiers papier recensés'), allOf(contains('inférieur au répertoire'), contains('2')));
     });
 
     cas('une page-renvoi renvoie vers son écran', (t) async {

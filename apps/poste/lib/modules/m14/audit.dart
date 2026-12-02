@@ -23,7 +23,7 @@ class EcranAudit extends StatelessWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'RG-12 — toute action de création, modification, validation ou suppression est journalisée avec l’identité de l’utilisateur, la date, l’heure et l’entité concernée. Aucune action anonyme n’est permise.';
+      'Toute action de création, modification, validation ou suppression est journalisée avec l’identité de l’utilisateur, la date, l’heure et l’entité concernée. Aucune action anonyme n’est permise.';
 
   @override
   Widget build(BuildContext context) => const _VueAudit();
@@ -167,7 +167,7 @@ class _VueAuditState extends State<_VueAudit> {
           ],
           signatures: const [
             Signature('L’Administrateur système'),
-            Signature('La Direction', nom: 'BASSONGUI Chabi Séko'),
+            Signature('La Direction', qualite: PaiQualite.directeurMedical),
           ],
         ));
   }

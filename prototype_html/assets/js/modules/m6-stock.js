@@ -63,7 +63,7 @@
     var f = U.form([
       { name: 'prixRevient', label: 'Prix de revient unitaire (FCFA)', type: 'number', min: 0,
         required: true, col: 'full',
-        help: 'RG-02 — les médicaments se facturent au prix d’achat, sans marge.' },
+        help: 'Les médicaments se facturent au prix d’achat, sans marge.' },
       { name: 'source', label: 'Origine de la valeur', required: true, col: 'full',
         help: 'Facture fournisseur, bon de commande, relevé de prix… Sans origine, la valeur '
           + 'ne se vérifie pas.' },
@@ -137,7 +137,7 @@
     champs.push({ name: 'motif', label: 'Motif du changement', type: 'textarea', required: true, col: 'full' });
     var f = U.form(champs, {});
     var info = K.note('Prix d’achat en vigueur aujourd’hui : <strong>' + (px.absent ? 'non renseigné (à valoriser)' : C.money(px.achat, false)) + '</strong>'
-      + (px.absent ? '' : ' (version ' + px.version + ')') + '. ' + (med ? 'RG-02 : le prix de vente d’un médicament est son prix d’achat, il suit sans marge. ' : '')
+      + (px.absent ? '' : ' (version ' + px.version + ')') + '. ' + (med ? 'Le prix de vente d’un médicament est son prix d’achat, il suit sans marge. ' : '')
       + 'Une proposition <strong>ne change rien</strong> tant qu’un rôle qui détient le droit « Décider un changement de prix » (' + PR.libellesDecidentPrix() + ') n’a pas répondu Oui ; les pièces déjà émises gardent leur prix.', { tone: 'info' });
     var etats = K.note('<strong>Deux états, visibles :</strong> « Enregistrer » dépose une <strong>proposition</strong> (à valider : rien ne change) ; '
       + (peutValider ? '« Valider » la met <strong>en vigueur</strong> à sa date d’effet, en un geste tracé avec votre rôle.' : '« Valider » est réservé aux rôles qui détiennent le droit « Décider un changement de prix » (' + PR.libellesDecidentPrix() + ') : leur décision suit votre proposition.'), { tone: 'info', icon: 'git-compare' });
@@ -228,7 +228,7 @@
         if (!r.length && !pe.length) return null;
         var wrap = el('div.grid.gap-2.sm\\:grid-cols-2');
         if (r.length) {
-          wrap.appendChild(K.note('<strong>' + r.length + ' produit(s)</strong> sous le seuil d’alerte — établir un bon de commande (validation Direction requise, RG-04).', { tone: 'danger', icon: 'trending-down' }));
+          wrap.appendChild(K.note('<strong>' + r.length + ' produit(s)</strong> sous le seuil d’alerte — établir un bon de commande (validation Direction requise).', { tone: 'danger', icon: 'trending-down' }));
         }
         if (pe.length) {
           wrap.appendChild(K.note('<strong>' + pe.length + ' lot(s) périmé(s)</strong> — retour aux fournisseurs habilités (CAME, SoBAPS) et valorisation de la perte.', { tone: 'danger', icon: 'alert-octagon' }));
@@ -363,7 +363,7 @@
             ['Prix d’achat', C.money(p.prixAchat)],
             ['Prix de vente', el('span', null, [
               document.createTextNode(C.money(p.prixVente)),
-              p.categorie === 'medicament' ? el('span.ml-2.badge.badge-info', { text: 'Sans marge (RG-02)' }) : null,
+              p.categorie === 'medicament' ? el('span.ml-2.badge.badge-info', { text: 'Sans marge' }) : null,
             ])],
             ['CUMP', C.money(p.cump)],
             ['Stock gros', C.num(p.stockGros) + ' ' + p.unite],
@@ -474,9 +474,9 @@
         /* Lot T5 : le prix d'achat est VERSIONNÉ (version 1 à la création, puis « Changer le prix d'achat » : date d'effet, motif, Oui ou Non). À la modification il se LIT ici, il ne s'écrase plus. */
         edition
           ? { name: 'prixAchat', label: 'Prix d’achat en vigueur (FCFA)', type: 'money', readonly: true, help: 'Se change par « Changer le prix d’achat » (date d’effet, motif, Oui ou Non) : les pièces déjà émises gardent leur prix.' }
-          : { name: 'prixAchat', label: 'Prix d’achat (FCFA)', type: 'money', required: true, min: 0, help: 'Obligatoire, strictement positif (lot T5b). RG-02 : sert également de prix de vente pour les médicaments. Un article sans prix d’achat ne se crée pas ici : si son stock existe déjà, « Importation Grand Stock » le crée « à valoriser ».' },
+          : { name: 'prixAchat', label: 'Prix d’achat (FCFA)', type: 'money', required: true, min: 0, help: 'Obligatoire, strictement positif (lot T5b). Sert également de prix de vente pour les médicaments. Un article sans prix d’achat ne se crée pas ici : si son stock existe déjà, « Importation Grand Stock » le crée « à valoriser ».' },
         edition
-          ? { name: 'prixVente', label: 'Prix de vente en vigueur (FCFA)', type: 'money', readonly: true, help: 'Dérivé : égal au prix d’achat pour un médicament (RG-02).' }
+          ? { name: 'prixVente', label: 'Prix de vente en vigueur (FCFA)', type: 'money', readonly: true, help: 'Dérivé : égal au prix d’achat pour un médicament.' }
           : { name: 'prixVente', label: 'Prix de vente (FCFA)', type: 'money', min: 0, help: 'Hors médicament seulement. Vide : égal au prix d’achat.' },
         { name: 'cump', label: 'CUMP (FCFA)', type: 'money', min: 0, help: 'Calculé automatiquement à chaque entrée en stock.' },
         { type: 'section', label: 'Stock et rangement' },
@@ -508,12 +508,12 @@
         return v;
       },
       beforeSave: function (v, record) {
-        if (Number(v.stockGros) < 0 || Number(v.stockDetail) < 0) return 'RG-03 — le stock ne peut pas devenir négatif.';
+        if (Number(v.stockGros) < 0 || Number(v.stockDetail) < 0) return 'Le stock ne peut pas devenir négatif.';
         /* LE PRIX D'ACHAT EST OBLIGATOIRE À LA CRÉATION (lot T5b, Direction, 12/11/2026) : absent, tiret ou nul, la création est REFUSÉE en nommant l'article (code, motif, geste). */
         if (!record && !(Number(v.prixAchat) > 0)) { var rp = PR.refusPrixAchatAbsent(v.code, v.designation); return rp.code + ' : ' + rp.motif + '. ' + rp.geste; }
         /* RG-02 À L'ÉCRITURE (corrige E846) : un prix de vente libre pour un médicament est REFUSÉ en le nommant, plus aligné en silence. */
         if (!record && v.categorie === 'medicament' && v.prixVente != null && v.prixAchat != null && Number(v.prixVente) !== Number(v.prixAchat)) {
-          return 'RG-02 : un médicament se facture au prix d’achat, sans marge : son prix de vente (' + C.num(Number(v.prixVente)) + ') ne peut pas différer de son prix d’achat (' + C.num(Number(v.prixAchat)) + '). Laisser le prix de vente vide.';
+          return 'Un médicament se facture au prix d’achat, sans marge : son prix de vente (' + C.num(Number(v.prixVente)) + ') ne peut pas différer de son prix d’achat (' + C.num(Number(v.prixAchat)) + '). Laisser le prix de vente vide.';
         }
         return null;
       },
@@ -682,7 +682,7 @@
               { key: 'produit', label: 'Produit' },
               { key: 'typeLabel', label: 'Nature', render: function (m) { return m.typeLabel || m.type; } },
               { key: 'quantite', label: 'Quantité', align: 'right' },
-              { key: 'justificatif', label: 'Justificatif (RG-03)' },
+              { key: 'justificatif', label: 'Justificatif' },
             ],
           }));
         }
@@ -705,13 +705,13 @@
   ecranStock('m6-stock-gros', 'Stock gros (magasin central)',
     'Situation du magasin central : réceptions fournisseurs et approvisionnement de la pharmacie de détail.',
     'stockGros',
-    'Le magasin central reçoit les livraisons fournisseurs. Les sorties s’effectuent par <strong>transfert vers le stock de détail</strong>, chaque transfert étant tracé (RG-03).',
+    'Le magasin central reçoit les livraisons fournisseurs. Les sorties s’effectuent par <strong>transfert vers le stock de détail</strong>, chaque transfert étant tracé.',
     'grand-stock');
 
   ecranStock('m6-stock-detail', 'Stock détail (pharmacie d’urgence)',
     'Situation de la pharmacie d’urgence : dispensation aux patients et aux services de soins.',
     'stockDetail',
-    'La pharmacie de détail dispense aux patients et aux services. Toute sortie est rattachée à une facture ou à un bon de service (RG-03).',
+    'La pharmacie de détail dispense aux patients et aux services. Toute sortie est rattachée à une facture ou à un bon de service.',
     'stock-detail-initial');
 
   /* ==========================================================================
@@ -963,7 +963,7 @@
           var reste = disponibleRestant(pid, -1);
           /* RG-03, ligne par ligne, en NOMMANT l'article. */
           if (qte > reste) {
-            U.toast('RG-03 — « ' + pr.designation + ' » : ' + C.num(reste) + ' ' + pr.unite
+            U.toast('« ' + pr.designation + ' » : ' + C.num(reste) + ' ' + pr.unite
               + ' encore disponible(s) au magasin' + (reste < pr.stockGros
                 ? ' (déjà ' + C.num(pr.stockGros - reste) + ' sur ce bon)' : '') + '.',
             { type: 'error' });
@@ -1013,7 +1013,7 @@
                   if (!v2) return;
                   var reste = disponibleRestant(l.produitId, k);
                   if (v2.quantite > reste) {
-                    U.toast('RG-03 — « ' + l.produit + ' » : ' + C.num(reste) + ' ' + l.unite
+                    U.toast('« ' + l.produit + ' » : ' + C.num(reste) + ' ' + l.unite
                       + ' disponible(s) seulement.', { type: 'error' });
                     return;
                   }
@@ -1193,7 +1193,7 @@
           message: 'Le bon <strong>' + C.escapeHtml(t.reference) + '</strong> a déjà déplacé le stock : '
             + 'deux mouvements symétriques ont été écrits, le magasin débité et la pharmacie créditée. '
             + 'Le corriger ici laisserait les deux stocks faux sans qu’aucun mouvement ne le dise '
-            + '(RG-03).<br><br>Pour corriger : <strong>archiver ce bon</strong>, puis en émettre un '
+            + '.<br><br>Pour corriger : <strong>archiver ce bon</strong>, puis en émettre un '
             + 'nouveau avec les bonnes quantités.',
           confirmLabel: 'Archiver ce bon', danger: true,
         }).then(function (rep) {
@@ -1399,7 +1399,7 @@
             return U.badge(t ? t.label.split(' (')[0] : m.stockType, 'neutral');
           },
         },
-        { key: 'justificatif', label: 'Justificatif (RG-03)' },
+        { key: 'justificatif', label: 'Justificatif' },
         { key: 'utilisateur', label: 'Opérateur' },
       ],
       fields: function () {
@@ -1412,7 +1412,7 @@
           { name: 'quantite', label: 'Quantité', type: 'number', min: 1, required: true },
           { name: 'date', label: 'Date', type: 'date', required: true },
           { name: 'stockType', label: 'Stock concerné', type: 'select', required: true, options: D.TYPES_STOCK.map(function (t) { return { value: t.id, label: t.label }; }) },
-          { name: 'justificatif', label: 'Justificatif', required: true, col: 'full', help: 'RG-03 — obligatoire pour toute sortie de stock.' },
+          { name: 'justificatif', label: 'Justificatif', required: true, col: 'full', help: 'Obligatoire pour toute sortie de stock.' },
         ];
       },
       onCreate: function () { return { date: C.iso(AUJ), type: 'entree', stockType: 'gros' }; },
@@ -1432,7 +1432,7 @@
         if (p && t && t.sens < 0) {
           var dispo = v.stockType === 'gros' ? p.stockGros : p.stockDetail;
           if (Number(v.quantite) > dispo) {
-            return 'RG-03 — sortie de ' + v.quantite + ' impossible : stock disponible de ' + dispo + ' seulement.';
+            return 'Sortie de ' + v.quantite + ' impossible : stock disponible de ' + dispo + ' seulement.';
           }
         }
         return null;
@@ -1668,7 +1668,7 @@
       ]));
 
       host.appendChild(K.note('Le seuil d’alerte est paramétrable par article dans le référentiel produits. Le délai de préavis de péremption est de <strong>'
-        + seuilPeremption() + ' jours</strong> : un paramètre de clinique daté, réglé à l’écran « Règles métier versionnées » (RG-05).', { tone: 'info' }));
+        + seuilPeremption() + ' jours</strong> : un paramètre de clinique daté, réglé à l’écran « Règles métier versionnées ».', { tone: 'info' }));
 
       root.appendChild(host);
       return null;
@@ -1829,7 +1829,7 @@
          divergera au premier correctif. */
 
       /* LA RÉGULARISATION D'UNE FEUILLE IMPORTÉE EST UN GESTE HUMAIN : l'import crée la feuille et ne touche à aucun stock. Ici, la même fabrique que la feuille de saisie
-         (un mouvement par écart sur le magasin compté, RG-03), en mode STRICT : si le stock a bougé depuis le comptage, la régularisation est refusée en nommant l'article. */
+         (un mouvement par écart sur le magasin compté), en mode STRICT : si le stock a bougé depuis le comptage, la régularisation est refusée en nommant l'article. */
       function regulariser(i) {
         U.confirm({
           title: 'Régulariser ce comptage ?',
@@ -1972,7 +1972,7 @@
       corps.appendChild(K.note('Saisir le <strong>stock physique compté</strong> pour chaque article. '
         + 'Les écarts avec le stock théorique du <strong>' + magasinLabel + '</strong> sont calculés en '
         + 'direct et valorisés au CUMP. Une case laissée vide est un article <strong>non compté</strong> : il est enregistré comme tel, '
-        + 'son stock reste inchangé (RG-03), et la validation reste possible.', { tone: 'info', icon: 'clipboard-list' }));
+        + 'son stock reste inchangé, et la validation reste possible.', { tone: 'info', icon: 'clipboard-list' }));
       corps.appendChild(recherche);
 
       var t = el('table.tbl');
@@ -2101,7 +2101,7 @@
           nbArticles: vals.length, nbComptes: comptes.length, nbNonComptes: nc, nbEcarts: ecarts.length,
           valeurEcart: C.sum(ecarts, 'valeur'),
           /* Lot INVENT-NC : une ligne NON COMPTÉE porte `nonCompte: true` et ni physique, ni écart, ni valeur (les champs nuls ne s'écrivent pas) : elle ne
-             vaut jamais « compté, écart zéro » et la régularisation ne la touche pas (RG-03). */
+             vaut jamais « compté, écart zéro » et la régularisation ne la touche pas. */
           lignes: vals.map(function (x) {
             if (x.nonCompte) {
               return { produitId: x.produit.id, code: x.produit.code, designation: x.produit.designation, unite: x.produit.unite, theorique: x.theorique, nonCompte: true, cump: x.produit.cump };
@@ -2143,7 +2143,7 @@
             ['Écarts régularisés', C.num(enr.nbEcarts)],
             ['Valeur des écarts', C.money(enr.valeurEcart || 0)],
           ]),
-          K.note('Les mouvements de régularisation sont écrits (RG-03). Tant que le message est '
+          K.note('Les mouvements de régularisation sont écrits. Tant que le message est '
             + 'affiché, <strong>« Annuler » revient sur l’opération entière</strong> — stocks et '
             + 'mouvements compris.', { tone: 'info', icon: 'undo-2' }),
           el('div.flex.flex-wrap.gap-2', null, [
@@ -2217,7 +2217,7 @@
           { name: 'date', label: 'Date du constat', type: 'date', required: true },
           {
             name: 'justificatif', label: 'Justificatif', type: 'text', required: true, col: 'full',
-            hint: 'RG-03 — toute sortie porte son justificatif : n° de constat, procès-verbal, lot périmé.',
+            hint: 'Toute sortie porte son justificatif : n° de constat, procès-verbal, lot périmé.',
           },
           { name: 'constatePar', label: 'Constaté par', type: 'text', required: true },
           { name: 'observation', label: 'Circonstances', type: 'textarea', rows: 2, col: 'full' },
@@ -2252,7 +2252,7 @@
                   U.toast('Perte supérieure au stock.', {
                     type: 'error',
                     detail: prod.designation + ' — ' + C.num(dispo) + ' en stock (' + (v.magasin === 'gros' ? 'magasin central' : 'pharmacie') + '), ' + C.num(q) + ' déclaré(s). '
-                      + 'RG-03 : le stock ne peut pas devenir négatif.',
+                      + 'Le stock ne peut pas devenir négatif.',
                   });
                   return;
                 }
@@ -2337,7 +2337,7 @@
             value: valeur, text: function (m) { return C.money(valeur(m), false); },
             render: function (m) { return el('span.font-semibold.text-danger-600', { text: C.money(valeur(m), false) }); },
           },
-          { key: 'justificatif', label: 'Justificatif (RG-03)' },
+          { key: 'justificatif', label: 'Justificatif' },
           { key: 'utilisateur', label: 'Constaté par' },
         ],
         actions: [
@@ -2381,7 +2381,7 @@
     description: 'Délivrance des médicaments aux patients : décompte du stock de détail et rattachement à la facturation.',
     regle: '<strong>Aucune dispensation manuelle</strong> (décision du 02/09/2026) : toute délivrance '
       + 'naît d’une <strong>ordonnance du médecin</strong>, passée en <strong>caisse</strong> — le '
-      + 'justificatif de sortie est le numéro d’ordonnance (RG-03). Cet écran est le REGISTRE des '
+      + 'justificatif de sortie est le numéro d’ordonnance. Cet écran est le REGISTRE des '
       + 'délivrances faites ; le geste se fait sur la file de la pharmacie, débloquée par '
       + 'l’encaissement. <strong>RG-02</strong> — prix d’achat sans marge ; <strong>RG-05</strong> — FEFO.',
     render: function (root) {
@@ -2426,8 +2426,8 @@
             ? K.note('<strong>RG-03</strong> — le stock ne peut pas devenir négatif. '
               + 'La délivrance est refusée tant qu’une ligne n’est pas couverte : approvisionner la pharmacie '
               + 'par un transfert depuis le magasin, puis revenir ici.', { tone: 'danger', icon: 'alert-triangle' })
-            : K.note('La sortie portera le numéro d’ordonnance comme justificatif (RG-03) et sera valorisée '
-              + 'au prix d’achat (RG-02).', { tone: 'info' }),
+            : K.note('La sortie portera le numéro d’ordonnance comme justificatif et sera valorisée '
+              + 'au prix d’achat.', { tone: 'info' }),
         ]);
 
         var m = U.modal({
@@ -2468,7 +2468,7 @@
         emptyMessage: 'Aucune dispensation enregistrée.',
         /* Décision du 02/09/2026 : AUCUNE dispensation manuelle — la
            délivrance naît d'une ORDONNANCE du médecin, passée en CAISSE
-           (RG-03 : le justificatif est le numéro d'ordonnance). Le seul
+           (le justificatif est le numéro d'ordonnance). Le seul
            chemin est la file des délivrances, débloquée par l'encaissement.
            La commande de création directe est RETIRÉE, pas grisée. */
         actions: [K.btn('File des délivrances (ordonnances encaissées)', {
@@ -2551,7 +2551,7 @@
             if (!p || q <= 0) { U.toast('Sélectionner un produit et une quantité.', { type: 'error' }); return; }
             var dejaPris = C.sum(panier.filter(function (l) { return l.produitId === p.id; }), 'quantite');
             if (q + dejaPris > p.stockDetail) {
-              U.toast('RG-03 — stock insuffisant en pharmacie (' + p.stockDetail + ' ' + p.unite + ' disponibles).', { type: 'error' });
+              U.toast('Stock insuffisant en pharmacie (' + p.stockDetail + ' ' + p.unite + ' disponibles).', { type: 'error' });
               return;
             }
             var pxVente = PR.prixProduitALaDate(p, new Date().toISOString());
@@ -2859,8 +2859,8 @@
    * REPRISE SAGE 100 — traçabilité du stock initial
    * ======================================================================== */
   /* LE STOCK REPRIS : TRAÇABILITÉ ET VALORISATION (E2158, corrigé le 06/11/2026). Deux lots du 01/11 avaient enregistré le MÊME
-     identifiant d'écran `m6-import-grand-stock` : celui-ci (la reprise renommée « Importation Grand Stock », E1956) et le jeu
-     d'import du module IMP (E2000). Le dernier script chargé effaçait l'autre : la valorisation du stock repris n'était plus
+     identifiant d'écran `m6-import-grand-stock` : celui-ci (la reprise renommée « Importation Grand Stock ») et le jeu
+     d'import du module IMP. Le dernier script chargé effaçait l'autre : la valorisation du stock repris n'était plus
      atteignable nulle part, et le scénario qui l'éprouvait tombait sur un onglet absent. Le rendu est désormais une FONCTION,
      exposée au module IMP qui la pose SOUS le téléversement : un seul écran, deux faces (l'import écrit le Grand Stock, la
      reprise le suit et le valorise). L'enregistrement d'écran plus bas reste le repli d'une page où `import.js` ne serait pas chargé. */
@@ -3125,7 +3125,7 @@
             ]));
             wrap.appendChild(K.note('Le catalogue « Tarifs des médicaments et accessoires » recense les articles <strong>vendables</strong> ; '
               + 'l’inventaire initial recense les articles <strong>détenus</strong>. Le rapprochement ci-dessous permet d’attribuer un prix à chaque '
-              + 'désignation du catalogue à partir du CMUP relevé (RG-02 — vente au prix d’achat), et de repérer les articles du catalogue absents du stock.',
+              + 'désignation du catalogue à partir du CMUP relevé (vente au prix d’achat), et de repérer les articles du catalogue absents du stock.',
               { tone: 'info' }));
             wrap.appendChild(U.dataTable({
               rows: lignes, exportName: 'rapprochement-tarifs', pageSize: 25,
@@ -3262,7 +3262,7 @@
             { label: 'Bloquées faute de règlement', value: C.num(bloquees.length), icon: 'lock',
               tone: bloquees.length ? 'warning' : 'success' },
             { label: 'Non couvertes par le stock', value: C.num(decouvertes.length), icon: 'triangle-alert',
-              tone: decouvertes.length ? 'danger' : 'success', hint: 'RG-03 : refus nommé' },
+              tone: decouvertes.length ? 'danger' : 'success', hint: 'Refus nommé' },
           ]));
 
           vue.appendChild(K.note(note, { tone: 'info', icon: 'route' }));
@@ -3374,7 +3374,7 @@
     'Produits administrés sur place : injectables, perfusions et solutés remis à la salle de soins.',
     'Le produit <strong>ne quitte pas la clinique</strong> : il est délivré à la salle de soins, qui '
       + 'l’administre. Il n’y a pas de vente au comptoir — la sortie de stock est justifiée par une '
-      + '<strong>prescription</strong>, pas par un ticket. RG-03 s’applique : le refus nomme l’article.',
+      + '<strong>prescription</strong>, pas par un ticket. Le stock ne devient jamais négatif : le refus nomme l’article.',
     'Cette pharmacie sert les <strong>soins d’urgence administrés sur place</strong>. Les produits partent '
       + 'vers la <strong>salle de soins</strong>, jamais vers le patient directement — c’est le personnel '
       + 'soignant qui les administre, et la traçabilité de l’administration relève de la prescription de soins.');
@@ -3383,7 +3383,7 @@
     'Pharmacie externe — voie orale',
     'Traitements par voie orale que le patient emporte : délivrance au comptoir sur ordonnance réglée.',
     'Le patient <strong>emporte</strong> son traitement. La délivrance suppose une ordonnance '
-      + '<strong>réglée</strong> — c’est la même règle qu’au laboratoire et en salle de soins. RG-03 : toute '
+      + '<strong>réglée</strong> — c’est la même règle qu’au laboratoire et en salle de soins. Toute '
       + 'sortie porte son justificatif, et le stock ne devient jamais négatif.',
     'Cette pharmacie sert les <strong>traitements par voie orale</strong> que le patient emporte. La '
       + 'distinction avec la pharmacie interne n’est pas administrative : les deux circuits n’ont ni le même '
@@ -3639,7 +3639,7 @@
       /* 6. PAR PATIENT — ce qui a été VENDU à chaque patient sélectionné, secteur par
             secteur : quelles analyses, quels articles, quelles consultations, quels examens
             d'imagerie médicale. C'est la désignation FACTURÉE (libellé de catalogue), jamais
-            ce qui a été trouvé : un état de ventes ne porte aucune donnée médicale (RG-13).
+            ce qui a été trouvé : un état de ventes ne porte aucune donnée médicale.
             Le rattachement au secteur passe par la fabrique unique du référentiel
             (`D.groupePrestation`, déjà posée sur chaque ligne) — jamais une seconde règle. */
       function resteLigne(l) { return Math.max(0, l.partPatient - (l.regle ? l.montantRegle : 0)); }

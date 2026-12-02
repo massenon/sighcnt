@@ -30,7 +30,19 @@ final matriceImport = MatriceDroits.depuisJson((jsonDecode(File('assets/donnees/
 PortMagasin portVecteurs(Magasin m) => PortMagasin(m,
     aujourdhui: () => DateTime(2026, 11, 1), nomAgent: 'ADMIN TEST', profil: ProfilImport(role: 'admin', libelleRole: 'Administrateur', matrice: matriceImport));
 
+/// La maquette porte une liasse déposée (exercices 2025 et 2024, clos d'office) : c'est ce qui rend l'exercice 2025 « clos » dans ses vecteurs. Le domaine lit la liasse EN BASE
+/// (`DocumentsFiscaux`, vide tant qu'aucune n'est importée) : le test branche la même, sans quoi le même classeur est accepté au lieu d'être refusé (EXERCICE_CLOS).
+void brancherLiasseDesVecteurs() {
+  final fiche = docFiscalFiche(genre: docFiscalLiasse, exercice: 2025, dateDepot: '2026-03-31', source: 'Liasse de la maquette (vecteurs)', auteur: 'Test', importeLe: '2026-11-17', contenu: {
+    'DEPOT': {'exerciceN': 2025, 'exerciceN1': 2024}
+  });
+  DocumentsFiscaux.brancher(() => [fiche]);
+}
+
 void main() {
+  setUp(brancherLiasseDesVecteurs);
+  tearDown(DocumentsFiscaux.debrancher);
+
   group('lecture des classeurs écrits par la maquette', () {
     for (final c in (vecteurs['cas'] as List).cast<Map>()) {
       test('${c['id']} : mêmes lignes, même verdict que la maquette', () {
@@ -78,8 +90,15 @@ void main() {
         final port = portVecteurs(magasinVecteurs());
         final poste = lireClasseur(classeurModele(j, port));
         expect(poste.map((f) => f.nom), ['Données', 'Instructions', 'Listes']);
-        List<String> sansQueue(Iterable<Object?> l) {
-          final t = [for (final x in l) _t(x)];
+        // Le modèle de la maquette (classeur engendré) porte encore les codes de règle (RG-NN) dans ses instructions ; le poste ne les affiche plus (Direction, 30/11/2026) : on les retire du côté maquette.
+        String sansCodes(String x) => x
+            .replaceFirstMapped(RegExp(r'^RG-\d+ [:—] (\p{L})', unicode: true), (m) => m[1]!.toUpperCase())
+            .replaceAll(RegExp(r'\s*\(RG-\d+(?:\s*[,/]\s*RG-\d+)*\)'), '')
+            .replaceAll(RegExp(r',\s*RG-\d+(?=\))'), '')
+            .replaceAll(RegExp(r'\(RG-\d+ : '), '(')
+            .replaceAll(RegExp(r'\s*[—-]\s*RG-\d+(?=[,.;])'), '');
+        List<String> sansQueue(Iterable<Object?> l, {bool maquetteSide = false}) {
+          final t = [for (final x in l) maquetteSide ? sansCodes(_t(x)) : _t(x)];
           while (t.isNotEmpty && t.last.isEmpty) {
             t.removeLast();
           }
@@ -87,7 +106,7 @@ void main() {
         }
 
         for (var i = 0; i < 3; i++) {
-          expect([for (final l in poste[i].lignes) sansQueue(l)], [for (final l in maquette[i].lignes) sansQueue(l)], reason: 'feuille ${poste[i].nom}');
+          expect([for (final l in poste[i].lignes) sansQueue(l)], [for (final l in maquette[i].lignes) sansQueue(l, maquetteSide: true)], reason: 'feuille ${poste[i].nom}');
         }
       });
     }

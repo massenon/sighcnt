@@ -1,17 +1,18 @@
 // Rejoue les vecteurs du MOTEUR D'EXERCICE de M12 (m12-cloture, m12-ouverture) tirés de `SIGH.exercice` et des écrans réels de la maquette
-// (prototype_html/build/vecteurs-m12-exercice.js). Le jeu est celui du poste (apps/poste/assets/donnees/jeu), l'horloge celle du 30/10/2026 10 h.
+// (prototype_html/build/vecteurs-m12-exercice.js). Le jeu est celui du poste (apps/poste/test/fixtures/jeu_demo), l'horloge celle du 30/10/2026 10 h.
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:sigh_domaine/sigh_domaine.dart';
 import 'package:test/test.dart';
+import 'aide_documents_fiscaux.dart';
 
 typedef F = Map<String, Object?>;
 
 List<F> liste(Object? v) => ((v ?? const []) as List).map((x) => (x as Map).cast<String, Object?>()).toList();
 F carte(Object? v) => (v as Map).cast<String, Object?>();
 String nt(Object? s) => '$s'.replaceAll(RegExp(r'[\s  ]+'), ' ').trim();
-List<F> jeu(String nom) => liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/$nom.json').readAsStringSync()));
+List<F> jeu(String nom) => liste(jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/$nom.json').readAsStringSync()));
 
 /// Les libellés des rôles de la matrice engendrée (`packages/rbac/data/rbac.json`) : ce que le refus cite.
 Map<String, String> libellesRoles() => {
@@ -26,6 +27,7 @@ String _v(Object? x) => x is num && x == x.truncate() ? '${x.toInt()}' : '${x ??
 String cle(F e) => [for (final k in ['numero', 'date', 'journal', 'compte', 'compteLibelle', 'debit', 'credit', 'libelle', 'statut', 'origine', 'origineCloture', 'pieceOrigine']) _v(e[k])].join('|');
 
 void main() {
+  brancherDocumentsFiscauxDeTest();
   final f = File('test/vecteurs/exercice.json');
   if (!f.existsSync()) fail('vecteurs absents : lancer `node prototype_html/build/vecteurs-m12-exercice.js`');
   final v = carte(jsonDecode(f.readAsStringSync()));
@@ -67,7 +69,7 @@ void main() {
       expect([for (final x in cpcListeExercices(exo)) x['annee']], [for (final x in att) x['annee']]);
       expect(cpcListeExercices([for (final x in exo) {...x, if (x['annee'] == 2025) 'statut': 'archive'}]).map((x) => x['annee']), [2026, 2024]);
     });
-    test('l\'état de chaque année est celui de la maquette ; une fiche archivée ne ferme rien (RG-14)', () {
+    test('l\'état de chaque année est celui de la maquette ; une fiche archivée ne ferme rien', () {
       final e = carte(v['etats']);
       for (final k in e.keys) {
         expect(cpcEtatExercice(exo, int.parse(k)), e[k], reason: k);
@@ -113,7 +115,7 @@ void main() {
     test('brouillons validés : plus aucun blocage', () {
       verifie('valide2026', valides(actives(ecr)), 2026);
     });
-    test('une ligne validée sans contrepartie : journal ET pièce déséquilibrés (RG-10)', () {
+    test('une ligne validée sans contrepartie : journal ET pièce déséquilibrés', () {
       final l = [
         {'id': 'X-DESEQ', 'numero': 'ODX', 'date': '2026-05-05', 'journal': 'OD', 'compte': '661100', 'debit': 5000, 'credit': 0, 'statut': 'validee'},
         ...valides(actives(ecr))
@@ -229,7 +231,7 @@ void main() {
       expect(circuit.rouvrir, ['comptable', 'admin']);
       expect(circuit.moisOuvertureSuivant, 12);
     });
-    test('le circuit est un réglage de BRANCHE, de la famille réservée « exercice » : il voyage aux fileuls par le journal, JAMAIS à un téléphone (RG-13)', () {
+    test('le circuit est un réglage de BRANCHE, de la famille réservée « exercice » : il voyage aux fileuls par le journal, JAMAIS à un téléphone', () {
       for (final cle in cpcLibellesReglage.keys) {
         final d = definitionDeParametre(cle)!;
         expect([d.famille, d.branche, d.mobile, d.libelle], ['exercice', true, false, cpcLibellesReglage[cle]], reason: cle);
@@ -625,7 +627,7 @@ void main() {
       expect(cpcReferenceArchive(2030, 2), 'ARC-2030-02');
     });
 
-    test('le choix d\'exercice : défaut = celui qui contient la date du jour (lot CLO-3), sinon l\'ouvert le plus récent ; voisins absents aux bornes ; dates relatives depuis le dernier jour de l\'exercice consulté', () {
+    test('le choix d\'exercice : défaut = celui qui contient la date du jour, sinon l\'ouvert le plus récent ; voisins absents aux bornes ; dates relatives depuis le dernier jour de l\'exercice consulté', () {
       final exos = [
         {'annee': 2025, 'etat': 'clos', 'statut': 'actif', 'source': 'liasse'},
         {'annee': 2026, 'etat': 'ouvert', 'statut': 'actif'},
@@ -667,7 +669,7 @@ void main() {
       expect(nt(money(s.totalCrediteurs)), nt(carte(liste(carte(o['initial'])['kpis'])[2])['valeur']));
       expect(nt(money(s.resultat)), nt(carte(liste(carte(o['initial'])['kpis'])[3])['valeur']));
     });
-    test('le report écrit une pièce en BROUILLON, au journal AN, avec le résultat au compte 131000 (bénéfice) ou 139000 (perte), un seul compte de résultat (E813)', () {
+    test('le report écrit une pièce en BROUILLON, au journal AN, avec le résultat au compte 131000 (bénéfice) ou 139000 (perte), un seul compte de résultat', () {
       final s = cpcSoldesDeCloture(actif, 2026);
       final r = cpcReporterANouveaux(s, 2026, dejaEcrits: 0);
       expect(r.ok, true);
@@ -679,7 +681,7 @@ void main() {
       expect(cpcCompteResultat(-1), '139000');
       expect(cpcCompteResultat(0), '131000');
     });
-    test('REFUSÉ s\'il ne s\'équilibre pas (RG-10), REFUSÉ une seconde fois (double report) — avec les mots de l\'écran', () {
+    test('REFUSÉ s\'il ne s\'équilibre pas, REFUSÉ une seconde fois (double report) — avec les mots de l\'écran', () {
       final deseq = [
         {'id': 'X-DESEQ', 'numero': 'ODX', 'date': '2026-05-05', 'journal': 'OD', 'compte': '571000', 'compteLibelle': 'Caisse', 'debit': 5000, 'credit': 0, 'statut': 'validee'},
         ...actif

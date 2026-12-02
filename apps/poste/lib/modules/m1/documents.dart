@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sigh_domaine/sigh_domaine.dart';
 
 import '../../core/jetons_shell.dart';
+import '../../core/service_parametres.dart' show seuilClinique;
 import '../../donnees/fichiers_poste.dart';
 import '../../donnees/magasin.dart';
 import '../../donnees/ocr_poste.dart';
@@ -16,6 +17,9 @@ import '../m5/res_commun.dart' show profilLabo;
 import 'commun_m1.dart';
 
 String _t(Object? v, [String vide = '—']) => patVrai(v) ? '$v' : vide;
+
+/// Le profil lit-il un document de ce TYPE ? Décidé par les catégories sensibles du type et la fiche RBAC du rôle (`FichiersPoste.peutLireType`), jamais par un nom de rôle.
+bool _peutLireType(ContexteEcran c, Object? type) => FichiersPoste.de(c.magasin)?.peutLireType(c.role, type) ?? docPeutLire(AccesSensible.de(c).peut, type);
 
 /// `m1-documents` : la bibliothèque documentaire du patient. Un document se DÉPOSE (PDF, PNG, JPEG ; WEBP admis ici) et reste rattaché au dossier ; le fichier est rangé sur le disque du poste,
 /// hors du magasin, sous son empreinte SHA-256 (lot D5 : sélecteur de fichier injectable, visionneuse, téléchargement sous le nom normalisé, zones RG-13). RG-14 : retirer un document l'archive,
@@ -36,8 +40,8 @@ class EcranDocuments extends StatelessWidget with EcranMaquette {
   @override
   String get regle =>
       'Un document se dépose depuis cet écran (PDF, PNG ou JPEG ; WEBP admis ici) et reste rattaché au dossier du patient. Le fichier est rangé hors du magasin, sous son empreinte SHA-256 : la fiche en garde le nom, la taille et l’empreinte. '
-      'Zones (RG-13) : l’accueil dépose la pièce d’identité et la carte d’assurance, les pièces médicales ne se lisent que par les profils cliniques. '
-      'RG-14 : retirer un document l’archive, retirer sa pièce la garde au journal ; tout reste restaurable.';
+      'Zones : l’accueil dépose la pièce d’identité et la carte d’assurance, les pièces médicales ne se lisent que par les profils cliniques. '
+      'Retirer un document l’archive, retirer sa pièce la garde au journal ; tout reste restaurable.';
 
   @override
   List<Widget> actionsEntete(BuildContext context) {
@@ -75,7 +79,8 @@ class EcranDocuments extends StatelessWidget with EcranMaquette {
             libelle: 'Type de document',
             type: TypeChamp.select,
             requis: true,
-            options: [for (final t in patTypesDocument) if (docPeutVoir(t, c.role).autorise) OptionChamp(t)]),
+            options: [for (final t in patTypesDocumentOrdonnes(patTypesDocument)) if (_peutLireType(c, t)) OptionChamp(t)]),
+        ChampDef(nom: 'titre', libelle: 'Titre du document', requisSi: (v) => patTitreDocumentRequis(v['type'])),
         const ChampDef(nom: 'date', libelle: 'Date du document', type: TypeChamp.date, requis: true),
         const ChampDef(
             nom: 'etat',
@@ -134,6 +139,12 @@ class EcranDocuments extends StatelessWidget with EcranMaquette {
                     final v = ctl.valider();
                     if (v == null) {
                       ToastsSigh.afficher(ctx, 'Le formulaire comporte des erreurs.', type: TypeToast.erreur);
+                      return;
+                    }
+                    final refusTitre = patRefusTitreDocument(v['type'], v['titre']);
+                    if (refusTitre != null) {
+                      ctl.refuser('titre', '${refusTitre.code} : ${refusTitre.motif} ${refusTitre.geste}');
+                      ToastsSigh.afficher(ctx, 'Titre du document requis.', type: TypeToast.attention, detail: '${refusTitre.motif} ${refusTitre.geste}');
                       return;
                     }
                     if (choix == null) {
@@ -223,6 +234,7 @@ class EcranDocuments extends StatelessWidget with EcranMaquette {
         ('Référence', enMono('${r['reference']}')),
         ('Dossier', '${r['code'] ?? ''} : ${r['patient']}'),
         ('Type', '${r['type']}'),
+        if (patVrai(r['titre'])) ('Titre', '${r['titre']}'),
         ('Date du document', dateFrM1(r['date'])),
         ('Statut', statutBadge(r['etat'])),
         ('Déposé par', '${r['depose'] ?? ''}'),
@@ -250,7 +262,7 @@ class EcranDocuments extends StatelessWidget with EcranMaquette {
         builder: (context, _) {
           // ZONES (RG-13) : les pièces que le profil ne lit pas ne sont ni montrées, ni comptées ; l'écran le DIT (une restriction muette ferait croire à une donnée manquante).
           final toutes = col.actives;
-          final rows = [for (final r in toutes) if (docPeutVoir('${r['type']}', c.role).autorise) r];
+          final rows = [for (final r in toutes) if (_peutLireType(c, r['type'])) r];
           final cachees = toutes.length - rows.length;
           final k = patKpisDocuments(rows);
           final scans = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -259,7 +271,7 @@ class EcranDocuments extends StatelessWidget with EcranMaquette {
               Padding(
                   padding: const EdgeInsets.only(bottom: 16),
                   child: NoteSigh(
-                      'Votre profil ne voit que les pièces administratives (pièce d’identité, carte d’assurance) : $cachees pièce${cachees > 1 ? 's médicales ne sont' : ' médicale n’est'} pas affichée${cachees > 1 ? 's' : ''} (RG-13). Les profils cliniques les lisent.',
+                      'Votre profil ne voit que les pièces administratives (pièce d’identité, carte d’assurance) : $cachees pièce${cachees > 1 ? 's médicales ne sont' : ' médicale n’est'} pas affichée${cachees > 1 ? 's' : ''}. Les profils cliniques les lisent.',
                       icone: LucideIcons.lock)),
             KpiGrilleSigh(kpis: [
               KpiSigh(libelle: 'Documents numérisés', valeur: nombre(k.total), icone: LucideIcons.files),
@@ -375,8 +387,9 @@ class EcranDocuments extends StatelessWidget with EcranMaquette {
   }
 }
 
-/// `m1-numerisation` — le plan de reprise des dossiers papier (CDCT §24). Les chiffres sont ceux du rapport de cadrage (environ 18 000 dossiers
-/// recensés) : des valeurs de la maquette, non des mesures du magasin.
+/// `m1-numerisation`, le plan de reprise des dossiers papier (CDCT §24). CALCULÉ depuis les dossiers réels (`docPlanNumerisation`) : numérisés = patients portant un fichier déposé,
+/// prioritaires = patients actifs dans la fenêtre réglée, lots = liste de référence ordonnée, cadence = fichiers déposés par mois. Seul le FONDS papier est déclaré (réglage daté) :
+/// le papier ne se compte pas dans le logiciel. Ce qui ne se calcule pas s'affiche « non calculable », jamais un chiffre de démonstration.
 class EcranNumerisation extends StatelessWidget with EcranMaquette {
   const EcranNumerisation({super.key});
 
@@ -390,32 +403,52 @@ class EcranNumerisation extends StatelessWidget with EcranMaquette {
   String get regle =>
       'Le périmètre exclut la migration rétroactive intégrale : seuls les dossiers actifs sont numérisés en priorité, les dossiers inactifs restant numérisables à la demande.';
 
-  static const _total = 18000;
-  static const _traites = 4230;
-  static const _lots = <(String, int, int)>[
-    ('Lot 1 — Hospitalisations en cours', 320, 320),
-    ('Lot 2 — Patients suivis (chroniques)', 1450, 1450),
-    ('Lot 3 — Maternité et suivis prénataux', 980, 860),
-    ('Lot 4 — Patients assurés', 2300, 1600),
-    ('Lot 5 — Consultations 2025-2026', 1150, 0),
-    ('Lot 6 — Fonds inactif (à la demande)', 11800, 0),
-  ];
+  static const _collections = ['patients', 'documentsPatient', 'consultations', 'admissions', 'demandesAnalyses', 'grossesses'];
+
+  /// Le plan à la date de l'écran, relu des collections ACTIVES et des réglages en vigueur (fonds papier, fenêtre des dossiers actifs, lots).
+  static PlanNumerisation plan(ContexteEcran c) {
+    List<Fiche> actives(String nom) => c.magasin.collection(nom).actives;
+    return docPlanNumerisation(
+        patients: actives('patients'),
+        documents: actives('documentsPatient'),
+        consultations: actives('consultations'),
+        admissions: actives('admissions'),
+        analyses: actives('demandesAnalyses'),
+        grossesses: actives('grossesses'),
+        aujourdhui: c.aujourdhui,
+        fondsDeclare: seuilClinique(c.magasin, cleFondsPapier, c.aujourdhui),
+        fenetreMois: seuilClinique(c.magasin, cleFenetreDossiersActifs, c.aujourdhui),
+        lots: ListesReference.entrees('listes.m1.lotsNumerisation'));
+  }
+
+  static String _pc(int? fait, int? total) => fait == null || total == null || total == 0 ? 'non calculable' : pourcent(fait / total * 100);
 
   @override
   Widget build(BuildContext context) {
     final c = ContexteEcran.of(context);
-    final mois = parMois(const [], 'x', ref: c.aujourdhui);
+    return ListenableBuilder(
+        listenable: Listenable.merge([for (final n in _collections) c.magasin.collection(n)]),
+        builder: (context, _) => _corps(context, c, plan(c)));
+  }
+
+  Widget _corps(BuildContext context, ContexteEcran c, PlanNumerisation p) {
+    final fenetre = seuilClinique(c.magasin, cleFenetreDossiersActifs, c.aujourdhui);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       KpiGrilleSigh(kpis: [
-        KpiSigh(libelle: 'Dossiers papier recensés', valeur: nombre(_total), icone: LucideIcons.archive, ton: TonSigh.neutre),
+        KpiSigh(
+            libelle: 'Dossiers papier recensés',
+            valeur: nombre(p.fonds),
+            icone: LucideIcons.archive,
+            ton: TonSigh.neutre,
+            indice: p.fondsInferieurAuRepertoire ? 'Fonds déclaré : ${nombre(p.fondsDeclare)}, inférieur au répertoire (${nombre(p.repertoire)}), le répertoire est retenu' : 'Fonds déclaré (réglage « numerisation.fondsPapierDossiers »)'),
         KpiSigh(
             libelle: 'Dossiers numérisés',
-            valeur: nombre(_traites),
+            valeur: nombre(p.numerises),
             icone: LucideIcons.scanLine,
             ton: TonSigh.succes,
-            indice: '${pourcent(_traites / _total * 100)} du fonds'),
-        KpiSigh(libelle: 'Dossiers actifs prioritaires', valeur: nombre(6200), icone: LucideIcons.star, indice: 'Vus au cours des 24 derniers mois'),
-        KpiSigh(libelle: 'Reste à traiter (prioritaires)', valeur: nombre(6200 - _traites), icone: LucideIcons.clock, ton: TonSigh.attention),
+            indice: p.fonds == 0 ? 'non calculable : fonds nul' : '${pourcent(p.numerises / p.fonds * 100)} du fonds'),
+        KpiSigh(libelle: 'Dossiers actifs prioritaires', valeur: nombre(p.prioritaires), icone: LucideIcons.star, indice: 'Vus au cours des $fenetre derniers mois'),
+        KpiSigh(libelle: 'Reste à traiter (prioritaires)', valeur: nombre(p.prioritairesRestants), icone: LucideIcons.clock, ton: TonSigh.attention),
       ]),
       const SizedBox(height: 16),
       CarteSigh(
@@ -427,65 +460,68 @@ class EcranNumerisation extends StatelessWidget with EcranMaquette {
                 taille: TailleBouton.sm,
                 onPressed: () => imprimerM1(context,
                     titre: 'État d’avancement de la numérisation',
-                    sousTitre: 'Reprise des dossiers patients — CDCT §24',
+                    sousTitre: 'Reprise des dossiers patients',
                     cartouche: [
-                      ('Fonds total', '${nombre(_total)} dossiers'),
-                      ('Numérisés', nombre(_traites)),
-                      ('Avancement', pourcent(_traites / _total * 100)),
+                      ('Fonds total', '${nombre(p.fonds)} dossiers'),
+                      ('Numérisés', nombre(p.numerises)),
+                      ('Avancement', p.fonds == 0 ? 'non calculable' : pourcent(p.numerises / p.fonds * 100)),
                       ('Date d’édition', dateFR(c.aujourdhui)),
                     ],
                     blocs: [
                       BlocTableau(TableauEtat(colonnes: [
                         ColonneEtat(libelle: 'Lot de reprise', valeur: (l) => l['lot']),
-                        ColonneEtat(libelle: 'Total', valeur: (l) => l['total'], droite: true, somme: (l) => l['total'] as num),
-                        ColonneEtat(libelle: 'Numérisés', valeur: (l) => l['fait'], droite: true, somme: (l) => l['fait'] as num),
-                        ColonneEtat(libelle: 'Avancement', valeur: (l) => '${((l['fait'] as int) / (l['total'] as int) * 100).round()} %', droite: true),
+                        ColonneEtat(libelle: 'Total', valeur: (l) => l['total'] ?? 'non calculable', droite: true, somme: (l) => (l['total'] as num?) ?? 0),
+                        ColonneEtat(libelle: 'Numérisés', valeur: (l) => l['fait'] ?? 'non calculable', droite: true, somme: (l) => (l['fait'] as num?) ?? 0),
+                        ColonneEtat(libelle: 'Avancement', valeur: (l) => _pc(l['fait'] as int?, l['total'] as int?), droite: true),
                       ], lignes: [
-                        for (final l in _lots) {'lot': l.$1, 'total': l.$2, 'fait': l.$3}
+                        for (final l in p.lots) {'lot': l.libelle, 'total': l.total, 'fait': l.fait}
                       ])),
                     ],
-                    signatures: const [Signature('Le Secrétaire Médical'), Signature('La Directrice Administrative', nom: 'TAKI Alimatou')]))
+                    signatures: const [Signature('Le Secrétaire Médical'), Signature('La Direction', qualite: PaiQualite.daf)]))
           ],
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            for (final l in _lots)
+            for (final l in p.lots)
               Padding(
                   padding: const EdgeInsets.only(bottom: 16),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(children: [
-                      Expanded(child: Text(l.$1, style: styleM1(p: FontWeight.w500))),
-                      Text('${nombre(l.$3)} / ${nombre(l.$2)} (${(l.$3 / l.$2 * 100).round()} %)', style: styleM1(t: 12, c: JetonsShell.slate500)),
+                      Expanded(child: Text(l.libelle, style: styleM1(p: FontWeight.w500))),
+                      Text(l.calculable ? '${nombre(l.fait!)} / ${nombre(l.total!)} (${l.total == 0 ? 0 : (l.fait! / l.total! * 100).round()} %)' : 'non calculable',
+                          style: styleM1(t: 12, c: JetonsShell.slate500)),
                     ]),
                     const SizedBox(height: 6),
-                    ClipRRect(
-                        borderRadius: BorderRadius.circular(99),
-                        child: LinearProgressIndicator(
-                            value: (l.$3 / l.$2).clamp(0.01, 1.0).toDouble(),
-                            minHeight: 8,
-                            backgroundColor: JetonsShell.slate100,
-                            valueColor: AlwaysStoppedAnimation(l.$3 == l.$2
-                                ? JetonsShell.success500
-                                : (l.$3 > 0 ? JetonsShell.navy500 : JetonsShell.slate300)))),
+                    if (!l.calculable)
+                      Text(l.raison ?? '', style: styleM1(t: 12, c: JetonsShell.slate500))
+                    else
+                      ClipRRect(
+                          borderRadius: BorderRadius.circular(99),
+                          child: LinearProgressIndicator(
+                              value: l.total == 0 ? 0.01 : (l.fait! / l.total!).clamp(0.01, 1.0).toDouble(),
+                              minHeight: 8,
+                              backgroundColor: JetonsShell.slate100,
+                              valueColor: AlwaysStoppedAnimation(l.total! > 0 && l.fait == l.total
+                                  ? JetonsShell.success500
+                                  : (l.fait! > 0 ? JetonsShell.navy500 : JetonsShell.slate300)))),
                   ])),
           ])),
       const SizedBox(height: 16),
       LayoutBuilder(builder: (_, w) {
         final barres = CarteSigh(
             titre: 'Cadence de numérisation (12 derniers mois)',
-            child: GraphiqueBarres(etiquettes: mois.etiquettes, series: const [
-              SerieGraphique('Dossiers numérisés', [0, 0, 120, 310, 480, 520, 610, 430, 380, 520, 460, 400])
-            ]));
+            child: GraphiqueBarres(etiquettes: p.cadenceEtiquettes, series: [SerieGraphique('Fichiers déposés', p.cadence)]));
         final anneau = CarteSigh(
             titre: 'Répartition du fonds',
             child: GraphiqueAnneau(
                 etiquettes: const ['Numérisés', 'Prioritaires restants', 'Fonds inactif'],
-                valeurs: [_traites, 6200 - _traites, _total - 6200]));
+                valeurs: [p.numerises, p.prioritairesRestants, p.fondsInactif]));
         return w.maxWidth >= 1024
             ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: barres), const SizedBox(width: 16), Expanded(child: anneau)])
             : Column(children: [barres, const SizedBox(height: 16), anneau]);
       }),
       const SizedBox(height: 12),
-      const Text('Source : Rapport de cadrage — environ 18 000 dossiers patients recensés.',
-          style: TextStyle(color: JetonsShell.slate400, fontSize: 12, height: 16 / 12)),
+      Text(
+          'Numérisé = patient portant au moins un fichier déposé ; actif = consultation, admission ou analyse dans les $fenetre derniers mois. Seul le fonds papier (${nombre(p.fondsDeclare)} dossiers) est une valeur déclarée : à corriger dans les paramètres après chaque recensement.',
+          style: const TextStyle(color: JetonsShell.slate400, fontSize: 12, height: 16 / 12)),
     ]);
   }
 }
@@ -586,10 +622,10 @@ class _VuePiecesEtat extends State<_VuePieces> {
   @override
   Widget build(BuildContext context) {
     final c = widget.c;
-    if (!docPeutVoir('Compte rendu médical', c.role).autorise) {
+    if (!_peutLireType(c, 'Compte rendu médical')) {
       return const Column(key: Key('pieces:zone-refusee'), crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         NoteSigh(
-            'Les pièces produites par le logiciel (ordonnances, résultats, comptes rendus, imagerie) sont des pièces médicales : votre profil ne les lit pas (RG-13). Elles se lisent depuis le dossier par les profils cliniques.',
+            'Les pièces produites par le logiciel (ordonnances, résultats, comptes rendus, imagerie) sont des pièces médicales : votre profil ne les lit pas. Elles se lisent depuis le dossier par les profils cliniques.',
             ton: TonSigh.attention,
             icone: LucideIcons.lock),
       ]);

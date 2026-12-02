@@ -140,7 +140,7 @@ void main() {
           for (final par in r.ecrituresParVersement) {
             final d = par.fold<double>(0, (n, x) => n + (x['debit']! as double));
             final c = par.fold<double>(0, (n, x) => n + (x['credit']! as double));
-            expect(d, c, reason: 'RG-10 : chaque versement a son écriture équilibrée');
+            expect(d, c, reason: 'Chaque versement a son écriture équilibrée');
           }
           expect(r.versements.length, (s['versements']! as List).length);
           for (var i = 0; i < r.versements.length; i++) {
@@ -199,7 +199,7 @@ void main() {
   });
 
   group('la synchronisation : famille A, identité par le contenu, jamais vers un téléphone', () {
-    test('versementsCaisse voyage (gestion synchronisée) et ne va JAMAIS vers un téléphone (RG-13) ; les modalités sont de la configuration de la mère, jamais vers un téléphone', () {
+    test('versementsCaisse voyage (gestion synchronisée) et ne va JAMAIS vers un téléphone ; les modalités sont de la configuration de la mère, jamais vers un téléphone', () {
       expect(collectionsGestionSynchronisees, contains('versementsCaisse'));
       expect(collectionsGestionJamaisMobile, contains('versementsCaisse'));
       expect(collectionsGestionJamaisMobile, contains('modalitesVersement'));

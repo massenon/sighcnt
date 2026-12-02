@@ -3,8 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:sigh_domaine/sigh_domaine.dart';
+import 'package:sigh_sync/sigh_sync.dart' show versionProtocole;
 import 'package:sigh_poste/core/config_poste.dart';
 import 'package:sigh_poste/core/donnees_navigation.dart';
+import 'package:sigh_poste/core/service_parametres.dart';
 import 'package:sigh_poste/donnees/magasin.dart';
 import 'package:sigh_poste/kit/kit.dart';
 import 'package:sigh_poste/main.dart';
@@ -121,17 +123,32 @@ class Faux extends MrbSource {
   }
 
   @override
-  Future<MrbResultatReinit> reinitialiser({required String confirmation, required String second}) async {
-    appels.add('reinit $confirmation|$second');
+  Future<MrbResultatReinit> reinitialiser({required String confirmation, required String second, String motif = '', bool supprimer = false}) async {
+    appels.add('reinit $confirmation|$second|$motif|${supprimer ? 'supprimer' : 'archiver'}');
     etatV = unEtat(reinit: false);
-    journalV = [MrbLigneJournal(quand: maintenant.millisecondsSinceEpoch, niveau: 'alerte', source: 'administration', message: 'Réinitialisation des données (sauvegarde préalable : /srv/avant-reinit.db)'), ...journalV];
-    return MrbResultatReinit(sauvegarde: reponseReinit ?? '/srv/avant-reinit.db', epoch: 4);
+    journalV = [
+      MrbLigneJournal(
+          quand: maintenant.millisecondsSinceEpoch,
+          niveau: 'alerte',
+          source: 'administration',
+          message: supprimer ? 'Réinitialisation des données : SUPPRESSION PHYSIQUE (sauvegarde préalable : /srv/avant-reinit.db)' : 'Archivage du jeu de démonstration (motif : $motif ; sauvegarde préalable : /srv/avant-reinit.db)'),
+      ...journalV
+    ];
+    return MrbResultatReinit(
+        sauvegarde: reponseReinit ?? '/srv/avant-reinit.db',
+        epoch: 4,
+        mode: supprimer ? mrbModeSupprimer : mrbModeArchiver,
+        archivees: supprimer ? const {} : const {'patients': 5, 'ecritures': 7},
+        brouillons: supprimer ? const {} : const {'ecritures': 3});
   }
 
+  /// La durée de validité QUE LA MÈRE ANNONCE avec le code d'un mobile ; `null` : elle n'annonce rien.
+  int? validiteCodeSecondes = 2700;
+
   @override
-  Future<MrbCodeMobile> codeMobile(String etiquette, {required String profil, String? fonction}) async {
+  Future<MrbCodeMobile> codeMobile(String etiquette, {required String profil, String? fonction, String? service}) async {
     appels.add('codeMobile $etiquette $profil ${fonction ?? ''}'.trim());
-    return MrbCodeMobile(code: 'MOBI9999', payloadQr: mrbPayloadQrMobile(code: 'MOBI9999', cleBase64: cleBase64));
+    return MrbCodeMobile(code: 'MOBI9999', payloadQr: mrbPayloadQrMobile(code: 'MOBI9999', cleBase64: cleBase64), validiteSecondes: validiteCodeSecondes);
   }
 
   @override
@@ -197,7 +214,7 @@ Future<Magasin> monterSeul(WidgetTester t, Widget ecran, Faux faux, {Droit droit
                   role: 'admin',
                   droit: droit,
                   magasin: m,
-                  utilisateur: 'Mme TAKI',
+                  utilisateur: 'Mme TACHEDI',
                   aller: (_) {},
                   horloge: horloge ?? () => maintenant,
                   child: ecran)))));
@@ -428,7 +445,7 @@ void main() {
       expect(kpi(t, 'Empreinte (SHA-256, 8 premiers)'), 'non disponible');
     });
 
-    testWidgets('l’attestation exige détenteur, scellé et contrôleur (refus nommé), puis s’enregistre au journal du poste (RG-12)', (t) async {
+    testWidgets('l’attestation exige détenteur, scellé et contrôleur (refus nommé), puis s’enregistre au journal du poste', (t) async {
       final m = await ouvrir(t, 'mere-cle-clinique', Faux());
       await t.tap(bouton('Enregistrer l’attestation'));
       await pomper(t);
@@ -436,19 +453,19 @@ void main() {
       expect(m.collection(mrbCollectionAttestations).toutes, isEmpty);
       await t.pump(const Duration(seconds: 10));
 
-      await t.enterText(find.byKey(const Key('mrb:detenteur')), 'Mme TAKI Alimatou');
+      await t.enterText(find.byKey(const Key('mrb:detenteur')), 'Mme TACHEDI Arialu');
       await t.enterText(find.byKey(const Key('mrb:scelle')), 'SC-0042');
-      await t.enterText(find.byKey(const Key('mrb:controle-par')), 'Dr BASSONGUI');
+      await t.enterText(find.byKey(const Key('mrb:controle-par')), 'Dr BICHIASI');
       await t.tap(bouton('Enregistrer l’attestation'));
       await pomper(t);
       final att = m.collection(mrbCollectionAttestations).toutes.single;
-      expect(att['detenteur'], 'Mme TAKI Alimatou');
+      expect(att['detenteur'], 'Mme TACHEDI Arialu');
       expect(att['scelle'], 'SC-0042');
       expect(att['date'], '2026-10-31');
       expect(kpi(t, 'Copie papier'), 'Attestée le 31/10/2026');
       expect(find.textContaining('Détenteur de la copie papier non désigné'), findsNothing);
       expect(m.collection('audit').toutes.any((a) => a['action'] == 'Création' && a['entite'] == mrbCollectionAttestations), isTrue,
-          reason: 'RG-12 : l’attestation est journalisée avec son auteur');
+          reason: 'L’attestation est journalisée avec son auteur');
       await t.pump(const Duration(seconds: 10));
     });
 
@@ -466,6 +483,23 @@ void main() {
       expect(find.text('MOBI9999'), findsOneWidget);
       expect(toutLeTexte(t), isNot(contains(cleBase64)), reason: 'la clé ne s’affiche jamais en clair');
       expect(toutLeTexte(t), isNot(contains('sigh-mobile:')));
+      expect(t.widget<Text>(find.byKey(const Key('mrb:validite-code'))).data, startsWith('À usage unique, valable 45 minutes.'), reason: 'durée annoncée par la mère (2700 s), jamais écrite par l’écran');
+      expect(toutLeTexte(t), isNot(contains('15 minutes')));
+    });
+
+    testWidgets('le QR d’appairage mobile : si la mère n’annonce aucune durée, l’écran le dit au lieu d’en supposer une', (t) async {
+      final f = Faux()
+        ..empreinte = 'ab12cd34' * 8
+        ..validiteCodeSecondes = null;
+      await ouvrir(t, 'mere-cle-clinique', f);
+      await t.tap(bouton('Afficher le QR d’appairage mobile'));
+      await pomper(t);
+      await t.enterText(find.byType(TextField).last, 'Dr Yeni');
+      await t.tap(bouton('Générer le QR'));
+      await pomper(t);
+      final dit = t.widget<Text>(find.byKey(const Key('mrb:validite-code'))).data!;
+      expect(dit, contains('n’est pas communiquée par la mère'));
+      expect(dit, isNot(contains('minutes')));
     });
 
     testWidgets('imprimer la copie papier et faire tourner la clé : refus NOMMÉS tant que le service ne les propose pas', (t) async {
@@ -582,52 +616,69 @@ void main() {
       await pomper(t);
     }
 
-    testWidgets('fenêtre fermée : seule la commande d’ouverture existe, la réinitialisation est ABSENTE', (t) async {
+    testWidgets('fenêtre fermée : seule la commande d’ouverture existe, l’archivage est ABSENT', (t) async {
       await ouvrir(t, 'mere-reinit', Faux());
       expect(find.text('La fenêtre de réinitialisation est fermée.'), findsOneWidget);
       expect(bouton('Ouvrir la fenêtre (30 min)'), findsOneWidget);
-      expect(bouton('Réinitialiser'), findsNothing);
+      expect(bouton('Archiver le jeu de démonstration'), findsNothing);
       expect(find.byKey(const Key('mrb:confirmation')), findsNothing);
       expect(find.text('Ce qui est conservé'), findsOneWidget);
       expect(find.text('• tarifs'), findsOneWidget, reason: 'les essentiels du MOTEUR sont nommés');
-      expect(find.text('• Patients et consultations'), findsOneWidget, reason: 'ce qui est vidé aussi');
+      expect(find.text('• Patients et consultations'), findsOneWidget, reason: 'ce qui est archivé aussi');
+      expect(find.textContaining('Archivé (par défaut)'), findsOneWidget);
+    });
+
+    testWidgets('la durée de la fenêtre est le RÉGLAGE en vigueur (mere.fenetreReinitMinutes) : 45 minutes réglées, le libellé et le message le disent', (t) async {
+      final m = Magasin();
+      serviceParametres(m, auteur: () => 'Test', horloge: () => maintenant)
+        ..semerDefauts()
+        ..regler(mrbCleFenetreReinit, 45, '2026-01-01', motif: 'essai');
+      await ouvrir(t, 'mere-reinit', Faux(), magasin: m);
+      expect(bouton('Ouvrir la fenêtre (45 min)'), findsOneWidget);
+      expect(bouton('Ouvrir la fenêtre (30 min)'), findsNothing);
     });
 
     testWidgets('sans le droit d’annuler : aucune commande, ni ouverture ni réinitialisation (absentes, pas grisées)', (t) async {
       await monterSeul(t, const EcranReinitialisation(), Faux(), droit: ecritureSansAnnulation);
       expect(bouton('Ouvrir la fenêtre (30 min)'), findsNothing);
-      expect(bouton('Réinitialiser'), findsNothing);
+      expect(bouton('Archiver le jeu de démonstration'), findsNothing);
       await monterSeul(t, const EcranReinitialisation(), Faux()..etatV = unEtat(reinit: true), droit: ecritureSansAnnulation);
-      expect(bouton('Réinitialiser'), findsNothing, reason: 'même fenêtre ouverte par un autre : pas de droit, pas de commande');
+      expect(bouton('Archiver le jeu de démonstration'), findsNothing, reason: 'même fenêtre ouverte par un autre : pas de droit, pas de commande');
       expect(find.byKey(const Key('mrb:confirmation')), findsNothing);
     });
 
     testWidgets('chaque garde refuse en se nommant et AUCUN appel de réinitialisation ne part', (t) async {
       final f = Faux()..etatV = unEtat(reinit: true);
       await monterSeul(t, const EcranReinitialisation(), f);
-      expect(bouton('Réinitialiser'), findsOneWidget);
+      expect(bouton('Archiver le jeu de démonstration'), findsOneWidget);
 
-      await t.tap(bouton('Réinitialiser'));
+      await t.tap(bouton('Archiver le jeu de démonstration'));
       await pomper(t);
       expect(find.textContaining('Saisir le nom de la clinique'), findsOneWidget);
       await t.pump(const Duration(seconds: 10));
 
       await t.enterText(find.byKey(const Key('mrb:confirmation')), 'nassiera too');
-      await t.tap(bouton('Réinitialiser'));
+      await t.tap(bouton('Archiver le jeu de démonstration'));
       await pomper(t);
       expect(find.textContaining('Saisir le nom de la clinique'), findsOneWidget, reason: 'le nom se saisit à l’identique');
       await t.pump(const Duration(seconds: 10));
 
-      await t.enterText(find.byKey(const Key('mrb:confirmation')), 'NASSIERA TOO');
-      await t.tap(bouton('Réinitialiser'));
+      await t.enterText(find.byKey(const Key('mrb:confirmation')), IdentiteClinique.confirmationReinit);
+      await t.tap(bouton('Archiver le jeu de démonstration'));
       await pomper(t);
       expect(find.textContaining('Un second profil (Direction) doit confirmer'), findsOneWidget);
       await t.pump(const Duration(seconds: 10));
 
-      await t.enterText(find.byKey(const Key('mrb:second-profil')), 'mme taki');
-      await t.tap(bouton('Réinitialiser'));
+      await t.enterText(find.byKey(const Key('mrb:second-profil')), 'mme tachedi');
+      await t.tap(bouton('Archiver le jeu de démonstration'));
       await pomper(t);
-      expect(find.textContaining('une autre personne'), findsOneWidget, reason: 'l’auteur (Mme TAKI) ne peut pas être son propre second profil');
+      expect(find.textContaining('une autre personne'), findsOneWidget, reason: 'l’auteur (Mme TACHEDI) ne peut pas être son propre second profil');
+      await t.pump(const Duration(seconds: 10));
+
+      await t.enterText(find.byKey(const Key('mrb:second-profil')), 'Dr YORO');
+      await t.tap(bouton('Archiver le jeu de démonstration'));
+      await pomper(t);
+      expect(find.textContaining('Un motif est obligatoire pour archiver'), findsOneWidget, reason: 'sans motif, l’archivage est refusé en le nommant');
       await t.pump(const Duration(seconds: 10));
 
       expect(f.appels.where((a) => a.startsWith('reinit')), isEmpty);
@@ -637,24 +688,48 @@ void main() {
       final f = Faux();
       final m = await ouvrir(t, 'mere-reinit', f);
       await ouvrirLaFenetre(t);
-      await t.enterText(find.byKey(const Key('mrb:confirmation')), 'NASSIERA TOO');
-      await t.enterText(find.byKey(const Key('mrb:second-profil')), 'Mme TAKI Alimatou');
-      await t.tap(bouton('Réinitialiser'));
+      await t.enterText(find.byKey(const Key('mrb:confirmation')), IdentiteClinique.confirmationReinit);
+      await t.enterText(find.byKey(const Key('mrb:second-profil')), 'Mme TACHEDI Arialu');
+      await t.enterText(find.byKey(const Key('mrb:motif')), 'Mise en production');
+      await t.tap(bouton('Archiver le jeu de démonstration'));
       await pomper(t);
       expect(find.text('Dernière confirmation'), findsOneWidget);
       expect(f.appels.where((a) => a.startsWith('reinit')), isEmpty, reason: 'rien ne part avant la dernière confirmation');
-      await t.tap(bouton('Réinitialiser').last);
+      await t.tap(bouton('Archiver le jeu de démonstration').last);
       await pomper(t);
       await pomper(t);
-      expect(f.appels, contains('reinit NASSIERA TOO|Mme TAKI Alimatou'));
+      expect(f.appels, contains('reinit ${IdentiteClinique.confirmationReinit}|Mme TACHEDI Arialu|Mise en production|archiver'));
       expect(find.textContaining('Sauvegarde préalable : /srv/avant-reinit.db'), findsWidgets);
       expect(find.textContaining('Le geste est inscrit au journal technique de la mère'), findsOneWidget);
-      expect(find.textContaining('Nouvelle époque : 4'), findsOneWidget);
-      final trace = m.collection('audit').toutes.firstWhere((a) => a['action'] == 'Réinitialisation de production');
+      expect(find.textContaining('Époque : 4'), findsOneWidget);
+      expect(find.textContaining('Jeu de démonstration archivé : 12 fiches dans 2 collection(s), dont 3 brouillon(s)'), findsWidgets);
+      expect(find.textContaining('ecritures : 7 (dont 3 brouillon(s))'), findsOneWidget, reason: 'le bilan dit combien par collection et combien de brouillons');
+      final trace = m.collection('audit').toutes.firstWhere((a) => a['action'] == 'Archivage du jeu de démonstration (mère)');
       expect(trace['succes'], isTrue);
-      expect((trace['apres'] as Map)['secondProfil'], 'Mme TAKI Alimatou');
+      expect((trace['apres'] as Map)['secondProfil'], 'Mme TACHEDI Arialu');
       expect((trace['apres'] as Map)['sauvegardePrealable'], '/srv/avant-reinit.db');
-      expect(bouton('Réinitialiser'), findsNothing, reason: 'la fenêtre se referme avec le geste');
+      expect([(trace['apres'] as Map)['motif'], (trace['apres'] as Map)['fiches'], (trace['apres'] as Map)['brouillons']], ['Mise en production', 12, 3]);
+      expect(bouton('Archiver le jeu de démonstration'), findsNothing, reason: 'la fenêtre se referme avec le geste');
+      await t.pump(const Duration(seconds: 10));
+    });
+
+    testWidgets('la SUPPRESSION PHYSIQUE a sa porte : bouton distinct, confirmation qui dit qu’elle contredit RG-14, mode « supprimer » transmis', (t) async {
+      final f = Faux();
+      final m = await ouvrir(t, 'mere-reinit', f);
+      await ouvrirLaFenetre(t);
+      await t.enterText(find.byKey(const Key('mrb:confirmation')), IdentiteClinique.confirmationReinit);
+      await t.enterText(find.byKey(const Key('mrb:second-profil')), 'Mme TACHEDI Arialu');
+      await t.tap(find.byKey(const Key('mrb:suppression-physique')));
+      await pomper(t);
+      expect(find.text('Suppression physique : dernière confirmation'), findsOneWidget);
+      expect(find.textContaining('rien ne se récupère ensuite'), findsWidgets);
+      expect(f.appels.where((a) => a.startsWith('reinit')), isEmpty, reason: 'rien ne part avant la confirmation nommée');
+      await t.tap(bouton('Supprimer physiquement'));
+      await pomper(t);
+      await pomper(t);
+      expect(f.appels, contains('reinit ${IdentiteClinique.confirmationReinit}|Mme TACHEDI Arialu||supprimer'));
+      expect(find.textContaining('Activité supprimée physiquement'), findsWidgets);
+      expect(m.collection('audit').toutes.any((a) => a['action'] == 'Réinitialisation de production (suppression physique)'), isTrue);
       await t.pump(const Duration(seconds: 10));
     });
 
@@ -662,11 +737,12 @@ void main() {
       final f = _FauxSansTrace();
       await ouvrir(t, 'mere-reinit', f);
       await ouvrirLaFenetre(t);
-      await t.enterText(find.byKey(const Key('mrb:confirmation')), 'NASSIERA TOO');
-      await t.enterText(find.byKey(const Key('mrb:second-profil')), 'Mme TAKI Alimatou');
-      await t.tap(bouton('Réinitialiser'));
+      await t.enterText(find.byKey(const Key('mrb:confirmation')), IdentiteClinique.confirmationReinit);
+      await t.enterText(find.byKey(const Key('mrb:second-profil')), 'Mme TACHEDI Arialu');
+      await t.enterText(find.byKey(const Key('mrb:motif')), 'Mise en production');
+      await t.tap(bouton('Archiver le jeu de démonstration'));
       await pomper(t);
-      await t.tap(bouton('Réinitialiser').last);
+      await t.tap(bouton('Archiver le jeu de démonstration').last);
       await pomper(t);
       await pomper(t);
       expect(f.appels.where((a) => a.startsWith('reinit')), hasLength(1));
@@ -679,14 +755,15 @@ void main() {
       final f = _FauxRefus();
       await ouvrir(t, 'mere-reinit', f);
       await ouvrirLaFenetre(t);
-      await t.enterText(find.byKey(const Key('mrb:confirmation')), 'NASSIERA TOO');
-      await t.enterText(find.byKey(const Key('mrb:second-profil')), 'Mme TAKI Alimatou');
-      await t.tap(bouton('Réinitialiser'));
+      await t.enterText(find.byKey(const Key('mrb:confirmation')), IdentiteClinique.confirmationReinit);
+      await t.enterText(find.byKey(const Key('mrb:second-profil')), 'Mme TACHEDI Arialu');
+      await t.enterText(find.byKey(const Key('mrb:motif')), 'Mise en production');
+      await t.tap(bouton('Archiver le jeu de démonstration'));
       await pomper(t);
-      await t.tap(bouton('Réinitialiser').last);
+      await t.tap(bouton('Archiver le jeu de démonstration').last);
       await pomper(t);
       expect(find.textContaining('reinit_fermee'), findsOneWidget);
-      expect(find.textContaining('Activité réinitialisée'), findsNothing);
+      expect(find.textContaining('Jeu de démonstration archivé'), findsNothing);
       await t.pump(const Duration(seconds: 10));
     });
 
@@ -770,7 +847,7 @@ void main() {
   });
 
   group('indicateurs publiés', () {
-    testWidgets('l’aperçu porte EXACTEMENT les trois champs du moteur, avec leurs valeurs lues', (t) async {
+    testWidgets('l’aperçu porte EXACTEMENT les quatre champs du moteur (dont la version du protocole), avec leurs valeurs lues', (t) async {
       final f = Faux()
         ..patients = 18042
         ..etatV = unEtat(seqMax: 500, repSeq: 480);
@@ -779,8 +856,9 @@ void main() {
       expect(apercu, contains('"patients_actifs": 18042'));
       expect(apercu, contains('"seq_max": 500'));
       expect(apercu, contains('"retard_replication": 20'));
+      expect(apercu, contains('"protocole": $versionProtocole'), reason: 'la version du protocole vient du moteur (U 9)');
       expect(RegExp(r'"(\w+)":').allMatches(apercu).map((m) => m.group(1)).toList()..remove('indicateurs'), mrbChampsPublies);
-      expect(kpi(t, 'Champs publiés'), '3');
+      expect(kpi(t, 'Champs publiés'), '4');
       expect(kpi(t, 'Données de santé'), 'Aucune');
       expect(kpi(t, 'Fréquence'), 'non disponible');
     });
@@ -805,7 +883,7 @@ void main() {
       await ouvrir(t, 'mere-indicateurs', f);
       expect(kpi(t, 'Données de santé'), 'non disponible');
       final apercu = t.widget<SelectableText>(find.byKey(const Key('mrb:apercu-indicateurs'))).data!;
-      expect('non disponible'.allMatches(apercu).length, 3);
+      expect('non disponible'.allMatches(apercu).length, 4);
     });
   });
 
@@ -831,7 +909,7 @@ void main() {
               case '/admin/code-mobile':
                 return http.Response('{"code":"MOBI9999","cle":"$cleBase64"}', 200);
               case '/admin/reinitialiser':
-                return http.Response('{"sauvegarde":"/s/avant.db","epoch":4}', 200);
+                return http.Response('{"mode":"archiver","sauvegarde":"/s/avant.db","epoch":4,"archivees":{"patients":2},"brouillons":{}}', 200);
               default:
                 return http.Response('{"code":"route_inconnue","motif":"Route inconnue."}', 404);
             }
@@ -850,19 +928,24 @@ void main() {
       final mobile = await s.codeMobile('Dr Yeni', profil: 'soignant', fonction: 'medecin');
       expect(mobile.code, 'MOBI9999');
       expect(mobile.payloadQr, contains(cleBase64));
-      final r = await s.reinitialiser(confirmation: 'NASSIERA TOO', second: 'X');
-      expect((r.sauvegarde, r.epoch), ('/s/avant.db', 4));
-      // Ce que le service n'expose pas : non disponible, sans appel réseau.
+      final r = await s.reinitialiser(confirmation: IdentiteClinique.confirmationReinit, second: 'X', motif: 'Mise en production');
+      expect((r.sauvegarde, r.epoch, r.mode, r.totalArchivees), ('/s/avant.db', 4, 'archiver', 2));
+      expect(r.archivees, {'patients': 2});
+      // Essais de parcours du 25/11/2026 : l'empreinte de la clé et le dernier battement se DEMANDENT au service ; un service d'une version antérieure (route
+      // inconnue, 404) les laisse « non disponible ». « Tester la liaison » est branché (`POST /admin/synchro/envoyer`) : le refus du service remonte nommé.
       appels.clear();
       expect(await s.empreinteCle(), isNull);
+      expect(await s.dernierBattement(), isNull);
+      expect(appels, ['GET /admin/cle/empreinte', 'GET /admin/synchro/liaison']);
+      await expectLater(s.testerLiaison(), throwsA(isA<ErreurMere>().having((e) => e.code, 'code', 'route_inconnue')));
+      // Ce que le service n'expose pas : non disponible, sans appel réseau.
+      appels.clear();
       expect(await s.sauvegardes(), isNull);
       expect(await s.echanges(), isNull);
-      expect(await s.dernierBattement(), isNull);
       expect(await s.cleCreeeLe(), isNull);
       await expectLater(s.tournerCle(), throwsA(isA<MrbIndisponible>()));
       await expectLater(s.imprimerCopiePapier(), throwsA(isA<MrbIndisponible>()));
       await expectLater(s.verifierDerniereSauvegarde(), throwsA(isA<MrbIndisponible>()));
-      await expectLater(s.testerLiaison(), throwsA(isA<MrbIndisponible>()));
       await expectLater(s.tournerSecretMere(), throwsA(isA<MrbIndisponible>()));
       expect(appels, isEmpty);
     });
@@ -887,15 +970,15 @@ void main() {
 /// Un service qui refuse la réinitialisation (fenêtre refermée entre-temps) : l'écran doit nommer la cause.
 class _FauxRefus extends Faux {
   @override
-  Future<MrbResultatReinit> reinitialiser({required String confirmation, required String second}) =>
+  Future<MrbResultatReinit> reinitialiser({required String confirmation, required String second, String motif = '', bool supprimer = false}) =>
       throw ErreurMere(403, 'reinit_fermee', 'La réinitialisation est fermée : l’administrateur doit ouvrir la fenêtre.');
 }
 
 /// Un service dont le journal ne garde aucune trace de la réinitialisation.
 class _FauxSansTrace extends Faux {
   @override
-  Future<MrbResultatReinit> reinitialiser({required String confirmation, required String second}) async {
-    appels.add('reinit $confirmation|$second');
+  Future<MrbResultatReinit> reinitialiser({required String confirmation, required String second, String motif = '', bool supprimer = false}) async {
+    appels.add('reinit $confirmation|$second|$motif|${supprimer ? 'supprimer' : 'archiver'}');
     etatV = unEtat(reinit: false);
     return const MrbResultatReinit(sauvegarde: '/srv/avant-reinit.db', epoch: 4);
   }

@@ -2,9 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sigh_domaine/sigh_domaine.dart';
 import 'package:sigh_poste/donnees/magasin.dart';
 import 'package:sigh_poste/impression/apercu.dart';
 import 'package:sigh_poste/kit/kit.dart';
+import 'package:sigh_poste/modules/m3/hos_temperature.dart';
 
 import 'aide_polices.dart';
 import 'hos_aide.dart';
@@ -17,6 +19,8 @@ Map<String, Object?> tmp() => carte(vecteurs['temperature']);
 Magasin magasinEssai({bool admissions = true}) => Magasin({
       'admissions': admissions ? [for (final x in liste(tmp()['admissions'])) {...x}] : const [],
       'releves': [for (final x in liste(tmp()['releves'])) {...x}],
+      // Le dossier du premier patient (identité de la fiche d'en-tête du modèle papier : prénoms, âge, sexe), tel que le répertoire de la maquette le tenait.
+      'patients': [{'id': 'PAT0001', 'statut': 'actif', 'code': 'CNT/1/25', 'nom': 'TCHANE', 'prenom': 'Bertine', 'sexe': 'F', 'dateNaissance': '1989-07-01'}],
       'audit': const [],
     }, 'POSTE');
 
@@ -31,7 +35,8 @@ void main() {
     for (final c in (e['cartes'] as List).cast<String>()) {
       expect(affiche(t, c), isTrue, reason: c);
     }
-    final lignes = ((e['tableaux'] as List).single as Map)['lignes'] as List;
+    // Le vecteur de la maquette porte en tête la colonne des cases de sélection (lot EXP, vide) : le tableau du poste la porte à part, hors de ses colonnes de données.
+    final lignes = [for (final l in ((e['tableaux'] as List).single as Map)['lignes'] as List) (l as List).sublist(1)];
     final tab = t.widget<TableauSigh>(find.byType(TableauSigh));
     expect(tab.lignes.length, lignes.length);
     expect(tab.lignes.any((r) => r['id'] == 'REL7'), isFalse, reason: 'le relevé archivé n\'est pas à la feuille');
@@ -39,7 +44,7 @@ void main() {
       final l = lignes[i] as List;
       final r = tab.lignes[i];
       expect(sansEspaces('${r['date']} ${r['heure']}'), isNot(''));
-      expect(r['tension'], l[3], reason: 'rang $i');
+      expect(hosTensionAffichee(r), l[3], reason: 'rang $i');
       expect(r['heure'], l[1], reason: 'rang $i');
       expect(r['saisiPar'], l[10]);
     }
@@ -111,7 +116,8 @@ void main() {
     expect(col.toutes.length, avant);
     await t.pump(const Duration(seconds: 10));
     await saisir(t, 'temperature', '99');
-    await saisir(t, 'tension', '12/8');
+    await saisir(t, 'tensionSys', '12');
+    await saisir(t, 'tensionDia', '8');
     await saisir(t, 'fc', '80');
     await saisir(t, 'spo2', '97');
     await toucher(t, find.widgetWithText(BoutonSigh, 'Enregistrer'));
@@ -129,7 +135,8 @@ void main() {
     final col = m.collection('releves');
     await toucher(t, find.widgetWithText(BoutonSigh, 'Nouveau relevé'));
     await saisir(t, 'temperature', '37.8');
-    await saisir(t, 'tension', '12/8');
+    await saisir(t, 'tensionSys', '12');
+    await saisir(t, 'tensionDia', '8');
     await saisir(t, 'fc', '80');
     await saisir(t, 'spo2', '97');
     await saisir(t, 'fr', '20');
@@ -138,22 +145,22 @@ void main() {
     await toucher(t, find.widgetWithText(BoutonSigh, 'Enregistrer'));
     final f = col.actives.first;
     final att = carte(carte(carte(tmp()['saisie'])['cree'])['fiche']);
-    for (final k in ['statut', 'date', 'heure', 'temperature', 'tension', 'fc', 'spo2', 'fr', 'diurese', 'poids', 'taille', 'traitement', 'admissionId']) {
+    for (final k in ['statut', 'date', 'heure', 'temperature', 'tensionSys', 'tensionDia', 'fc', 'spo2', 'fr', 'diurese', 'poids', 'taille', 'traitement', 'admissionId']) {
       expect(f[k], att[k], reason: k);
     }
-    expect('${f['saisiPar']}', isNotEmpty, reason: 'RG-12 : le relevé porte l\'agent connecté');
+    expect('${f['saisiPar']}', isNotEmpty, reason: 'Le relevé porte l\'agent connecté');
     expect(find.text('Relevé enregistré.'), findsOneWidget);
     final apres = carte(tmp()['apresCreation']);
-    final ligne1 = (((apres['tableaux'] as List).single as Map)['lignes'] as List).first as List;
+    final ligne1 = (((apres['tableaux'] as List).single as Map)['lignes'] as List).first.sublist(1) as List; // sans la colonne des cases de sélection (lot EXP)
     expect(sansEspaces(ligneDe(t, ligne1[0] as String).join('|')), contains(sansEspaces(ligne1[9])));
     final courbe = t.widgetList<GraphiqueLigne>(find.byType(GraphiqueLigne)).first;
     final args = ((apres['graphiques'] as List).first as Map)['args'] as List;
     expect(courbe.series.single.donnees, (liste(args[1]).single['data'] as List).cast<num>());
     await toucher(t, find.text('Annuler'));
-    expect(col.parId(f['id'])!['statut'], 'archive', reason: 'RG-14 : l\'annulation archive');
+    expect(col.parId(f['id'])!['statut'], 'archive', reason: 'L\'annulation archive');
   });
 
-  cas('archivage d\'un relevé : annulable, le relevé quitte la feuille (RG-14), la ligne revient à l\'annulation', (t) async {
+  cas('archivage d\'un relevé : annulable, le relevé quitte la feuille, la ligne revient à l\'annulation', (t) async {
     final m = magasinEssai();
     await ouvrir(t, m, 'm3-feuille-temperature');
     final col = m.collection('releves');
@@ -166,7 +173,7 @@ void main() {
     expect(col.parId('REL6')!['statut'], isNot('archive'));
   });
 
-  cas('droits : la réception LIT la feuille mais n\'a ni « Nouveau relevé », ni « Saisir le premier relevé », ni archivage (RG-13, E371)', (t) async {
+  cas('droits : la réception LIT la feuille mais n\'a ni « Nouveau relevé », ni « Saisir le premier relevé », ni archivage', (t) async {
     await ouvrir(t, magasinEssai(), 'm3-feuille-temperature', role: 'reception');
     expect(affiche(t, 'Courbe de température (°C)'), isTrue, reason: 'l\'écran s\'ouvre à ce profil');
     expect(find.widgetWithText(BoutonSigh, 'Nouveau relevé'), findsNothing);
@@ -198,5 +205,35 @@ void main() {
     final fiche = (jsonDecode(File('../../docs/architecture/ecrans/m3-feuille-temperature.json').readAsStringSync()) as Map).cast<String, Object?>();
     final p = comparerContenu('m3-feuille-temperature', fiche, textesVisibles(t));
     expect(p.manquants, isEmpty, reason: 'taux ${p.taux}');
+  });
+
+  cas('feuille imprimée au MODÈLE PAPIER de la clinique : en-tête du patient, grille M / Mi / S et cinq échelles, infirmier(ère) de la date, puis le détail', (t) async {
+    await ouvrir(t, magasinEssai(), 'm3-feuille-temperature');
+    await toucher(t, find.widgetWithText(BoutonSigh, 'Imprimer la feuille'));
+    final e = carte(tmp()['etat']);
+    // Les rubriques et valeurs de l'en-tête sont celles que la maquette a imprimées (vecteur), dans le même ordre.
+    for (final c in (e['cartouche'] as List)) {
+      expect(affiche(t, '${(c as List)[0]}'), isTrue, reason: 'rubrique ${c[0]}');
+      if ('${c[1]}'.isNotEmpty) expect(affiche(t, '${c[1]}'), isTrue, reason: '${c[0]} = ${c[1]}');
+    }
+    // La grille : les libellés de rangée et les cases du vecteur de la maquette.
+    final grille = ((e['tableaux'] as List).first as Map)['lignes'] as List;
+    for (final l in grille) {
+      expect(affiche(t, '${(l as List)[0]}'), isTrue, reason: 'rangée ${l[0]}');
+    }
+    for (final v in ['POULS', 'DIUR (mL)', 'NOM DE L’INFIRMIER(ÈRE)', 'Détail des relevés']) {
+      expect(affiche(t, v), isTrue, reason: v);
+    }
+  });
+
+  test('un relevé saisi porte la colonne de la feuille papier et l’infirmier(ère) seulement quand ils sont saisis ; la tension reste en deux nombres', () {
+    final avec = EcranFeuilleTemperature.construireReleve(
+        {'date': '2026-08-16', 'heure': '09:00', 'temperature': '38,2', 'tensionSys': '13', 'tensionDia': '8', 'fc': '90', 'moment': 'soir', 'infirmier': ' TAKI Alimatou '}, 'ADM1', 'AGENT');
+    expect(avec['moment'], 'soir');
+    expect(avec['infirmier'], 'TAKI Alimatou');
+    expect([avec['tensionSys'], avec['tensionDia'], avec['temperature']], [13, 8, 38.2]);
+    final sans = EcranFeuilleTemperature.construireReleve({'date': '2026-08-16', 'heure': '09:00', 'temperature': '38', 'moment': '', 'infirmier': ''}, 'ADM1', 'AGENT');
+    expect(sans.containsKey('moment'), isFalse, reason: "vide : l'heure désigne la colonne");
+    expect(sans.containsKey('infirmier'), isFalse);
   });
 }

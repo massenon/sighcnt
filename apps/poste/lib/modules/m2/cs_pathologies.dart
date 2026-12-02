@@ -170,8 +170,8 @@ class _Corps extends StatelessWidget {
                 italique: true),
           ],
           signatures: const [
-            Signature('Le Directeur Médical', nom: 'BASSONGUI Chabi Séko'),
-            Signature('La Directrice Administrative', nom: 'TAKI Alimatou'),
+            Signature('Le Directeur Médical', qualite: PaiQualite.directeurMedical),
+            Signature('La Direction', qualite: PaiQualite.daf),
           ],
         ));
   }

@@ -161,6 +161,9 @@ const _mois = [
   'novembre',
   'décembre',
 ];
+/// Le nom français d'un mois (1 à 12), en minuscules ; vide hors de cet intervalle.
+String nomDuMois(int mois) => mois >= 1 && mois <= 12 ? _mois[mois - 1] : '';
+
 const _jours = [
   'dimanche',
   'lundi',

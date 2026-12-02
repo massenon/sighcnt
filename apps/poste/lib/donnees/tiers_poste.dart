@@ -3,6 +3,7 @@ import 'package:sigh_domaine/sigh_domaine.dart';
 import 'aib_poste.dart';
 import 'magasin.dart';
 import 'mecef_poste.dart';
+import 'parametres_aib.dart';
 
 /// LA FACTURE À UN TIERS PAYEUR AU POSTE (lot TIERS, Direction, 16/11/2026, section AQ point 36) : la colle entre les fonctions pures de
 /// `packages/domaine/lib/src/comptabilite/tiers_payeurs.dart` (rejouées sur les vecteurs de l'écran réel de la maquette) et le magasin du poste. Les règles
@@ -49,7 +50,7 @@ class TiersPoste {
 
   Map<String, Object?> creerTiers(Map<String, Object?> o) {
     if (!peutEmettre) return _refusDroit(tiersGesteEmettre, 'Tenir la fiche d’un tiers payeur', 'TIERS_RESERVE');
-    final l = tiersLireChamps(o);
+    final l = tiersLireChamps(o, longueurIfu: parametresAib(m, _horloge()).longueurIfu);
     if (l['ok'] != true) return l;
     final dateEffet = '${o['dateEffet'] ?? ''}'.isEmpty ? aujourdhui : '${o['dateEffet']}'.substring(0, 10);
     final clos = cfbControleDateEffet(dateEffet, exercices: m.collection('exercices').toutes, aujourdhui: _horloge());
@@ -93,7 +94,7 @@ class TiersPoste {
     if (dateEffet.compareTo('${der['dateEffet']}') <= 0) {
       return aibRefus('TIERS_DATE_ANTERIEURE', 'La date d’effet (${aibDateFr(dateEffet)}) n’est pas postérieure à celle de la version en cours (${aibDateFr('${der['dateEffet']}')}) : une version ne se réécrit pas.', 'Choisir une date d’effet postérieure.');
     }
-    final l = tiersLireChamps({...der, ...o});
+    final l = tiersLireChamps({...der, ...o}, longueurIfu: parametresAib(m, _horloge()).longueurIfu);
     if (l['ok'] != true) return l;
     final champs = (l['champs'] as Map).cast<String, Object?>();
     if (champs['ifu'] != null) {
@@ -198,7 +199,7 @@ class TiersPoste {
     if (versions(code).isEmpty) return aibRefus('TIERS_INCONNU', 'Le tiers payeur « $code » n’existe pas.', 'Choisir un tiers payeur de la liste, ou le créer.');
     final t = aLaDate(code, date);
     if (t == null) return aibRefus('TIERS_SANS_VERSION', 'Le tiers payeur $code n’a pas de version en vigueur au ${aibDateFr(date)}.', 'Choisir une date postérieure à sa première version, ou poser une version.');
-    final ach = tiersValiderAcheteur(ifu: t['ifu'], nom: t['nom']);
+    final ach = tiersValiderAcheteur(ifu: t['ifu'], nom: t['nom'], longueurIfu: parametresAib(m, _horloge()).longueurIfu);
     if (ach['ok'] != true) return ach;
     final demandees = (o['lignes'] as List? ?? const []).map((x) => (x as Map).cast<String, Object?>()).toList();
     if (demandees.isEmpty) return aibRefus('FACTURE_TIERS_SANS_LIGNE', 'Une facture à un tiers payeur se rattache à au moins une prestation du patient.', 'Choisir une ou plusieurs lignes de la facture du patient.');
@@ -294,7 +295,7 @@ class TiersPoste {
   /// ÉMETTRE : droit, décision de l'AIB, acheteur revérifié, lignes encore facturables, exercice ouvert, numéro `FT-AAAA-nnnn`, puis certification (le poste n'invente aucun numéro).
   Map<String, Object?> emettre(Object? id) {
     final f = colFactures.parId(id);
-    final ctrl = tiersControleEmission(droit: peutEmettre, libelleRole: libelleRole, facture: f ?? const {'statut': 'brouillon'});
+    final ctrl = tiersControleEmission(droit: peutEmettre, libelleRole: libelleRole, facture: f ?? const {'statut': 'brouillon'}, longueurIfu: parametresAib(m, _horloge()).longueurIfu);
     if (!peutEmettre) return ctrl!;
     if (f == null || f['statut'] == 'archive') return aibRefus('FACTURE_TIERS_INTROUVABLE', 'La facture à un tiers payeur « $id » n’existe pas.', 'Choisir une pièce de la liste.');
     if (ctrl != null) return ctrl;
@@ -333,7 +334,7 @@ class TiersPoste {
       // Aucun adaptateur réel (lot M3) : la pièce RESTE en attente de certification sous le refus nommé, aucun numéro n'est fabriqué.
       final ad = adaptateurDuPoste(m, _horloge());
       if (ad.configure) {
-        patch.addAll({'codeRetour': 'MECEF_EMISSION_ASYNCHRONE', 'motifRefusMecef': 'L’adaptateur est configuré : l’émission est asynchrone (lot M3).'});
+        patch.addAll({'codeRetour': 'MECEF_EMISSION_ASYNCHRONE', 'motifRefusMecef': 'L’adaptateur est configuré : l’émission est asynchrone.'});
       } else {
         patch.addAll(champsEnAttenteCertification(ad.refus!, ad.mode));
       }

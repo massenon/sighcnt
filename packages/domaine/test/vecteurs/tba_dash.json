@@ -229,7 +229,7 @@
            "ecran": null,
            "poste": null,
            "ferme": true,
-           "detail": "RG-06 — pas de sortie sans solde apuré."
+           "detail": "Pas de sortie sans solde apuré."
           }
          ],
          "action": {
@@ -546,7 +546,7 @@
         },
         {
          "libelle": "Sortie d’hospitalisation",
-         "detail": "RG-06 / RG-07 — signatures",
+         "detail": "Signatures",
          "ecran": "m3-sorties"
         },
         {
@@ -699,7 +699,7 @@
            "ecran": "m3-sorties",
            "poste": null,
            "ferme": false,
-           "detail": "RG-07 — trois signatures, dont le constat du gardien."
+           "detail": "Trois signatures, dont le constat du gardien."
           },
           {
            "rang": "3",
@@ -1133,10 +1133,10 @@
     {
      "genre": "bloc",
      "premierRegard": {
-      "texte": "À REGARDER EN PREMIER Le compte Pharmacie a été fermé — la pharmacie est tenue par la caisse. Décision de la Direction du 24/08/2026 : le stock de détail et la pharmacie d’urgence sont rattachés au compte Caissier. Rien n’a été supprimé — les mouvements signés par ce rôle restent attribuables (RG-14).",
+      "texte": "À REGARDER EN PREMIER Le compte Pharmacie a été fermé — la pharmacie est tenue par la caisse. Décision de la Direction : le stock de détail et la pharmacie d’urgence sont rattachés au compte Caissier. Rien n’a été supprimé — les mouvements signés par ce rôle restent attribuables.",
       "ligne": "Le compte Pharmacie a été fermé — la pharmacie est tenue par la caisse.",
       "valeur": null,
-      "note": "Décision de la Direction du 24/08/2026 : le stock de détail et la pharmacie d’urgence sont rattachés au compte Caissier. Rien n’a été supprimé — les mouvements signés par ce rôle restent attribuables (RG-14).",
+      "note": "Décision de la Direction : le stock de détail et la pharmacie d’urgence sont rattachés au compte Caissier. Rien n’a été supprimé — les mouvements signés par ce rôle restent attribuables.",
       "lien": null,
       "ton": "flex flex-wrap items-center gap-4 rounded-xl border px-5 py-4 border-emerald-200 bg-emerald-50"
      }
@@ -1200,7 +1200,7 @@
       {
        "label": "Lots à péremption proche",
        "valeur": "37",
-       "indice": "FEFO — RG-05"
+       "indice": "Ordre FEFO"
       }
      ]
     },
@@ -2097,7 +2097,7 @@
         },
         {
          "libelle": "Bons de commande",
-         "detail": "Validation Direction requise (RG-04)",
+         "detail": "Validation Direction requise",
          "ecran": "m7-commandes"
         },
         {
@@ -2112,7 +2112,7 @@
         }
        ],
        "sousCartes": [],
-       "texte": "Accès rapides Bons d’expression de besoins Quantité demandée / accordée Bons de commande Validation Direction requise (RG-04) Inventaire Écarts physique / théorique Pertes et casses Valorisation comptable"
+       "texte": "Accès rapides Bons d’expression de besoins Quantité demandée / accordée Bons de commande Validation Direction requise Inventaire Écarts physique / théorique Pertes et casses Valorisation comptable"
       }
      ]
     },
@@ -3344,7 +3344,7 @@
            "ecran": "m12-ecritures",
            "poste": null,
            "ferme": false,
-           "detail": "RG-10 — débit = crédit."
+           "detail": "Débit = crédit."
           },
           {
            "rang": "3",
@@ -3462,7 +3462,7 @@
        "indice": null
       },
       {
-       "label": "Équilibre (RG-10)",
+       "label": "Équilibre",
        "valeur": "Équilibré",
        "indice": "Débit = Crédit"
       }
@@ -3702,10 +3702,10 @@
     {
      "genre": "bloc",
      "premierRegard": {
-      "texte": "À REGARDER EN PREMIER Le compte RH a été fermé — les ressources humaines relèvent de la DAF. Décision de la Direction du 24/08/2026. Le rôle est archivé, non supprimé : la Direction pourra le recréer depuis la matrice des droits sans retoucher le logiciel.",
+      "texte": "À REGARDER EN PREMIER Le compte RH a été fermé — les ressources humaines relèvent de la DAF. Décision de la Direction. Le rôle est archivé, non supprimé : la Direction pourra le recréer depuis la matrice des droits sans retoucher le logiciel.",
       "ligne": "Le compte RH a été fermé — les ressources humaines relèvent de la DAF.",
       "valeur": null,
-      "note": "Décision de la Direction du 24/08/2026. Le rôle est archivé, non supprimé : la Direction pourra le recréer depuis la matrice des droits sans retoucher le logiciel.",
+      "note": "Décision de la Direction. Le rôle est archivé, non supprimé : la Direction pourra le recréer depuis la matrice des droits sans retoucher le logiciel.",
       "lien": null,
       "ton": "flex flex-wrap items-center gap-4 rounded-xl border px-5 py-4 border-emerald-200 bg-emerald-50"
      }
@@ -3954,10 +3954,10 @@
     {
      "genre": "bloc",
      "premierRegard": {
-      "texte": "À REGARDER EN PREMIER 14 patient(s) — attendent d’être appelés L’ordre d’arrivée gouverne, sauf urgence. Vérifiez la validité de la carte d’assurance à l’enregistrement : c’est elle qui décide de la facturation (RG-09). File d’attente",
+      "texte": "À REGARDER EN PREMIER 14 patient(s) — attendent d’être appelés L’ordre d’arrivée gouverne, sauf urgence. Vérifiez la validité de la carte d’assurance à l’enregistrement : c’est elle qui décide de la facturation. File d’attente",
       "ligne": "14 patient(s) — attendent d’être appelés",
       "valeur": "14",
-      "note": "L’ordre d’arrivée gouverne, sauf urgence. Vérifiez la validité de la carte d’assurance à l’enregistrement : c’est elle qui décide de la facturation (RG-09).",
+      "note": "L’ordre d’arrivée gouverne, sauf urgence. Vérifiez la validité de la carte d’assurance à l’enregistrement : c’est elle qui décide de la facturation.",
       "lien": {
        "libelle": "File d’attente",
        "ecran": "m2-file-attente"
@@ -4034,7 +4034,7 @@
            "ecran": "m1-patients",
            "poste": null,
            "ferme": false,
-           "detail": "Code CNT/[n°]/[année] attribué automatiquement — RG-01, non modifiable ensuite."
+           "detail": "Code CNT/[n°]/[année] attribué automatiquement, non modifiable ensuite."
           },
           {
            "rang": "2",
@@ -4252,7 +4252,7 @@
            "ecran": null,
            "poste": null,
            "ferme": true,
-           "detail": "RG-06 — aucune sortie tant qu’un reliquat subsiste."
+           "detail": "Aucune sortie tant qu’un reliquat subsiste."
           },
           {
            "rang": "2",
@@ -4260,7 +4260,7 @@
            "ecran": "m3-sorties",
            "poste": null,
            "ferme": false,
-           "detail": "RG-07 — signature du patient, de l’infirmier et constat du gardien."
+           "detail": "Signature du patient, de l’infirmier et constat du gardien."
           },
           {
            "rang": "3",
@@ -4291,7 +4291,7 @@
            "ecran": "m3-sortie-avis-medical",
            "poste": null,
            "ferme": false,
-           "detail": "RG-08 — le motif est obligatoire, l’avis du Procureur consigné le cas échéant."
+           "detail": "Le motif est obligatoire, l’avis du Procureur consigné le cas échéant."
           },
           {
            "rang": "2",
@@ -4438,7 +4438,7 @@
        ],
        "raccourcis": null,
        "sousCartes": [],
-       "texte": "Ce que vous faites ici — les parcours de l’accueil Nouveau patient Le patient n’a jamais été reçu à la clinique. 1 Créer le dossier patient Code CNT/[n°]/[année] attribué automatiquement — RG-01, non modifiable ensuite. 2 Relever les constantes Température, TA, pouls, SpO₂, poids, taille. Elles alimentent la feuille de surveillance. 3 Inscrire à la file d’attente 4 Le soignant ouvre le dossier de consultationConsultation Ouvrir un dossier Rendez-vous de consultation Le patient appelle ou se présente pour une date à venir. 1 Prendre le rendez-vous Généraliste et sage-femme sept jours sur sept ; chirurgien-gynécologue les lundi et jeudi. 2 Vérifier ou créer le dossier 3 Le jour venu : constantes puis file d’attente 4 Le soignant reçoitConsultation 5 RèglementCaisse Prendre le rendez-vous Rendez-vous de contrôle Le patient revient après un traitement ou un examen. 1 Programmer le contrôle Le motif « contrôle » distingue la venue d’une première consultation. 2 Vérifier que les résultats sont rendus— fermé à votre profil Un contrôle sans son résultat fait revenir le patient pour rien. 3 Relever les constantes à l’arrivée 4 Le soignant reçoitConsultation Programmer le contrôle Patient référé par un autre centre Le patient arrive avec sa fiche de référence. 1 Enregistrer la fiche de référence entrante La pièce d’origine est conservée et numérisée : elle porte ce que le centre a déjà fait. 2 Créer le dossier local Sans effacer la pièce d’origine ni sa couverture d’assurance. 3 Numériser la fiche reçue 4 Relever les constantes 5 Le soignant reçoitConsultation 6 Renvoyer la contre-référence au centre d’origine Elle dit ce qu’il est advenu du patient — c’est ce que le centre attend. Enregistrer la référence File d’attente et écran d’appel L’ordre d’arrivée gouverne, sauf urgence. 1 Inscrire et appeler les patients Le rang est calculé : priorité d’abord, heure d’arrivée ensuite. Il ne se saisit pas. 2 Afficher l’écran d’appel en salle d’attente Numéros seuls — jamais le nom ni le motif du patient. Gérer la file Sortie d’hospitalisation Le séjour est terminé, le patient rentre chez lui. 1 Vérifier que le solde est apuré— fermé à votre profil RG-06 — aucune sortie tant qu’un reliquat subsiste. 2 Établir la fiche de sortie RG-07 — signature du patient, de l’infirmier et constat du gardien. 3 Remettre le traitement de sortiePharmacie 4 Programmer le contrôle Sortie contre avis médical Le patient part malgré l’avis du médecin. 1 Recueillir la décharge de responsabilité RG-08 — le motif est obligatoire, l’avis du Procureur consigné le cas échéant. 2 Faire signer le patient ou son accompagnant 3 Régulariser le solde— fermé à votre profil La sortie contre avis n’efface pas la dette. Enregistrer la sortie Registre des appels Appels entrants et sortants du standard. 1 Consigner l’appel Objet, interlocuteur, suite donnée. 2 Prendre le rendez-vous si l’appel le demande 3 Appeler l’ambulance si l’appel est une urgence Ouvrir le registre Visites aux hospitalisés Les proches se présentent pour un patient hospitalisé. 1 Vérifier les heures de visite et enregistrer 2 Orienter vers la chambre Enregistrer une visite Annuaire des ambulances Une évacuation est nécessaire. 1 Appeler un moyen disponible Les disponibles remontent en tête ; le numéro est cliquable. 2 Établir la fiche de référence sortante Elle part avec le patient et porte ses constantes et ses traitements reçus. 3 Consigner l’interventionAmbulance— fermé à votre profil Consulter l’annuaire Certificats et attestations Le patient réclame un certificat. 1 Délivrer la pièce Numérotée par sigle et par année. Les certificats ne sont couverts que par SOS. 2 EncaisserCaisse Délivrer une pièce"
+       "texte": "Ce que vous faites ici — les parcours de l’accueil Nouveau patient Le patient n’a jamais été reçu à la clinique. 1 Créer le dossier patient Code CNT/[n°]/[année] attribué automatiquement, non modifiable ensuite. 2 Relever les constantes Température, TA, pouls, SpO₂, poids, taille. Elles alimentent la feuille de surveillance. 3 Inscrire à la file d’attente 4 Le soignant ouvre le dossier de consultationConsultation Ouvrir un dossier Rendez-vous de consultation Le patient appelle ou se présente pour une date à venir. 1 Prendre le rendez-vous Généraliste et sage-femme sept jours sur sept ; chirurgien-gynécologue les lundi et jeudi. 2 Vérifier ou créer le dossier 3 Le jour venu : constantes puis file d’attente 4 Le soignant reçoitConsultation 5 RèglementCaisse Prendre le rendez-vous Rendez-vous de contrôle Le patient revient après un traitement ou un examen. 1 Programmer le contrôle Le motif « contrôle » distingue la venue d’une première consultation. 2 Vérifier que les résultats sont rendus— fermé à votre profil Un contrôle sans son résultat fait revenir le patient pour rien. 3 Relever les constantes à l’arrivée 4 Le soignant reçoitConsultation Programmer le contrôle Patient référé par un autre centre Le patient arrive avec sa fiche de référence. 1 Enregistrer la fiche de référence entrante La pièce d’origine est conservée et numérisée : elle porte ce que le centre a déjà fait. 2 Créer le dossier local Sans effacer la pièce d’origine ni sa couverture d’assurance. 3 Numériser la fiche reçue 4 Relever les constantes 5 Le soignant reçoitConsultation 6 Renvoyer la contre-référence au centre d’origine Elle dit ce qu’il est advenu du patient — c’est ce que le centre attend. Enregistrer la référence File d’attente et écran d’appel L’ordre d’arrivée gouverne, sauf urgence. 1 Inscrire et appeler les patients Le rang est calculé : priorité d’abord, heure d’arrivée ensuite. Il ne se saisit pas. 2 Afficher l’écran d’appel en salle d’attente Numéros seuls — jamais le nom ni le motif du patient. Gérer la file Sortie d’hospitalisation Le séjour est terminé, le patient rentre chez lui. 1 Vérifier que le solde est apuré— fermé à votre profil RG-06 — aucune sortie tant qu’un reliquat subsiste. 2 Établir la fiche de sortie RG-07 — signature du patient, de l’infirmier et constat du gardien. 3 Remettre le traitement de sortiePharmacie 4 Programmer le contrôle Sortie contre avis médical Le patient part malgré l’avis du médecin. 1 Recueillir la décharge de responsabilité RG-08 — le motif est obligatoire, l’avis du Procureur consigné le cas échéant. 2 Faire signer le patient ou son accompagnant 3 Régulariser le solde— fermé à votre profil La sortie contre avis n’efface pas la dette. Enregistrer la sortie Registre des appels Appels entrants et sortants du standard. 1 Consigner l’appel Objet, interlocuteur, suite donnée. 2 Prendre le rendez-vous si l’appel le demande 3 Appeler l’ambulance si l’appel est une urgence Ouvrir le registre Visites aux hospitalisés Les proches se présentent pour un patient hospitalisé. 1 Vérifier les heures de visite et enregistrer 2 Orienter vers la chambre Enregistrer une visite Annuaire des ambulances Une évacuation est nécessaire. 1 Appeler un moyen disponible Les disponibles remontent en tête ; le numéro est cliquable. 2 Établir la fiche de référence sortante Elle part avec le patient et porte ses constantes et ses traitements reçus. 3 Consigner l’interventionAmbulance— fermé à votre profil Consulter l’annuaire Certificats et attestations Le patient réclame un certificat. 1 Délivrer la pièce Numérotée par sigle et par année. Les certificats ne sont couverts que par SOS. 2 EncaisserCaisse Délivrer une pièce"
       }
      ]
     },
@@ -4952,7 +4952,7 @@
            "ecran": null,
            "poste": null,
            "ferme": true,
-           "detail": "RG-06 — pas de sortie sans solde apuré."
+           "detail": "Pas de sortie sans solde apuré."
           }
          ],
          "action": {

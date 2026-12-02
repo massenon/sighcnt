@@ -43,7 +43,7 @@ void main() {
     expect(find.text('CRM-T002'), findsNothing, reason: 'la pièce d\'un autre patient n\'est jamais listée');
     expect(find.byKey(const Key('pieces:ouvrir-CRM-T001')), findsOneWidget, reason: 'le médecin ouvre l\'écran des comptes rendus de maternité');
     expect(find.text('Les pièces produites par le logiciel ne sont jamais copiées ici : ce sont des renvois vers l’écran qui les tient, relus à chaque affichage.'), findsOneWidget);
-    expect(m.collection('audit').toutes.any((a) => a['action'] == 'Consultation du dossier documentaire du patient'), isTrue, reason: 'journalisé (RG-12)');
+    expect(m.collection('audit').toutes.any((a) => a['action'] == 'Consultation du dossier documentaire du patient'), isTrue, reason: 'journalisé');
     // Jamais copiées : aucune fiche de document n'a été créée par la consultation.
     expect(m.collection('documentsPatient').toutes.any((d) => d['reference'] == 'CRM-T001'), isFalse);
   });

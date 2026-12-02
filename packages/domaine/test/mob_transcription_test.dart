@@ -136,7 +136,7 @@ void main() {
     expect(r2.ordonnance['urgent'], isTrue);
   });
 
-  test('la fonction authentifiée (E1600) : affectation du code et fonction de la pièce, refus nommés', () {
+  test('la fonction authentifiée : affectation du code et fonction de la pièce, refus nommés', () {
     expect(mobRefusAffectation('soignant', 'medecin'), isNull);
     expect(mobRefusAffectation('reception', ''), isNull);
     expect(mobRefusAffectation('', 'medecin')!.code, 'profil_requis');

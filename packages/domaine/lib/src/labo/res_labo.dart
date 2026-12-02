@@ -3,6 +3,8 @@ library;
 
 export 'res_etats.dart';
 export 'res_habilitations.dart';
+export 'res_seuils.dart';
+export 'res_anteriorites.dart';
 export 'res_verrous.dart';
 export 'res_plages.dart';
 export 'res_reglement.dart';

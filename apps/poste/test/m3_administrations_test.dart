@@ -14,7 +14,7 @@ import 'parite/extracteur.dart';
 /// `m3-administrations` : l'écran rejoue les vecteurs de la maquette (`hospitalisation.json`, groupe `administrations`, tiré de l'écran réel piloté dans
 /// Chrome). Le RANG du passage décide du secteur : ce poste ne voit jamais la première administration d'un traitement hospitalier.
 final v = dico(lireVecteurs('hospitalisation.json')['administrations']);
-final soignants = liste(jsonDecode(File('assets/donnees/jeu/soignants.json').readAsStringSync()));
+final soignants = liste(jsonDecode(File('test/fixtures/jeu_demo/soignants.json').readAsStringSync()));
 
 Magasin magasin() => Magasin({
       'prescriptions': [for (final x in liste(v['prescriptions'])) {...x}],
@@ -35,7 +35,8 @@ void main() {
       final w = t.widget<KpiSigh>(find.byWidgetPredicate((w) => w is KpiSigh && w.libelle == k['libelle']));
       expect(sans(w.valeur), sans(k['valeur']), reason: '${k['libelle']}');
     }
-    final lignes = (dico((ecran['tableaux'] as List).single)['lignes'] as List).cast<List>();
+    
+    final lignes = [for (final l in (dico((ecran['tableaux'] as List).single)['lignes'] as List)) (l as List).sublist(1)];
     final tab = t.widget<TableauSigh>(find.byType(TableauSigh));
     expect(tab.lignes.length, lignes.length);
     for (var i = 0; i < lignes.length; i++) {
@@ -67,7 +68,7 @@ void main() {
     await ouvrir(t, magasin(), 'm3-administrations');
     await toucher(t, find.textContaining('Historique'));
     final hist = dico((dico(v['historique'])['tableaux'] as List).single);
-    final lignes = (hist['lignes'] as List).cast<List>();
+    final lignes = [for (final l in (hist['lignes'] as List)) (l as List).sublist(1)];
     expect(lignes.length, 1);
     expect(find.text('${lignes.first[0]}'), findsOneWidget);
     expect(find.text('${lignes.first[3]}'), findsOneWidget);
@@ -99,7 +100,7 @@ void main() {
     for (final k in ['reference', 'prescriptionId', 'prescriptionRef', 'ligneIndex', 'libelle', 'patientId', 'patientCode', 'patient', 'rang', 'total', 'secteur', 'motifSecteur', 'executantId', 'executant', 'observation', 'modalite', 'statut']) {
       expect(f[k], att[k], reason: k);
     }
-    expect(f['reference'], 'ADM-00006', reason: 'série lue sur le registre (E363), archivées comprises');
+    expect(f['reference'], 'ADM-00006', reason: 'série lue sur le registre, archivées comprises');
     expect(f['dateHeure'], att['dateHeure']);
     expect(m.collection('prescriptions').parId('PRS1')!['statut'], 'en_cours', reason: 'la perfusion n\'a pas eu son premier passage');
     expect(find.text('Administration n° 2 enregistrée.'), findsOneWidget);
@@ -128,7 +129,7 @@ void main() {
     expect(find.widgetWithText(BoutonSigh, 'Administrer'), findsNothing, reason: 'rien n\'est plus dû à ce poste');
   });
 
-  cas('administrations : jeu vide — quatre KPI à zéro et le message du tableau (E368)', (t) async {
+  cas('administrations : jeu vide — quatre KPI à zéro et le message du tableau', (t) async {
     final m = Magasin({'prescriptions': const [], 'administrations': const [], 'soignants': soignants, 'audit': const []}, 'POSTE');
     await ouvrir(t, m, 'm3-administrations');
     final vide = dico(v['vide']);

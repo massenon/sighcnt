@@ -64,7 +64,7 @@ void main() {
     expect(tel.controller!.text, '01 95 44 51 51 / 01 66 43 28 20');
   });
 
-  casM14('« Enregistrer » journalise la modification (RG-12) et le dit ; un nom vide est REFUSÉ, rien n’est journalisé', (t) async {
+  casM14('« Enregistrer » journalise la modification et le dit ; un nom vide est REFUSÉ, rien n’est journalisé', (t) async {
     final m = magasinM14();
     await ouvrirM14(t, m, 'cfg-branding');
     final avant = m.collection('audit').toutes.length;
@@ -77,7 +77,7 @@ void main() {
     await toucherM14(t, find.widgetWithText(BoutonSigh, 'Enregistrer'));
     expect(find.textContaining('Identité enregistrée'), findsOneWidget);
     final nouvelles = m.collection('audit').toutes.take(m.collection('audit').toutes.length - avant).where((e) => e['entite'] == 'identiteLegale').toList();
-    expect(nouvelles.length, 1, reason: 'une seule ligne de journal pour l’identité (RG-12) ; les réglages d’impression semés à l’ouverture sont à part');
+    expect(nouvelles.length, 1, reason: 'une seule ligne de journal pour l’identité ; les réglages d’impression semés à l’ouverture sont à part');
     final j = nouvelles.first;
     expect([j['action'], j['module'], j['entite']], ['Modification', 'CFG', 'identiteLegale']);
     expect(j['utilisateur'], isNotEmpty);
@@ -92,7 +92,7 @@ void main() {
     expect(find.textContaining('TAKI Alimatou'), findsWidgets);
   });
 
-  casM14('dépôt d’une ressource : le fichier est CONSERVÉ dans le poste, la ligne passe à « Déposé » ; remplacer archive l’ancien ; retirer archive (RG-14)', (t) async {
+  casM14('dépôt d’une ressource : le fichier est CONSERVÉ dans le poste, la ligne passe à « Déposé » ; remplacer archive l’ancien ; retirer archive', (t) async {
     final m = magasinM14();
     final dossier = Directory.systemTemp.createTempSync('cfa_res');
     addTearDown(() => dossier.deleteSync(recursive: true));

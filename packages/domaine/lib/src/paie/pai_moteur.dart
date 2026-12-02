@@ -12,6 +12,8 @@ import '../format/js.dart';
 import '../comptabilite/cpa_referentiels.dart' show cpaCompteLibelle, cpaJournalLibelle;
 import '../referentiels/regles.dart' show joursEntre;
 import '../referentiels/versions_datees.dart' show isoJour, versionEnVigueur;
+import '../numerotation/numerotation_compat.dart';
+import '../numerotation/numerotation.dart' show numeroSuivant;
 
 typedef PaiFiche = Map<String, Object?>;
 
@@ -176,30 +178,25 @@ Map<String, Object?>? paiFicheOrtbALaDate(Iterable<PaiFiche> obligations, Iterab
   return versionEnVigueur(courante, historique.where(estParametres), dateIso);
 }
 
-/// Une prime de la note NS 132/07/DM/DA/CNT/2026 : `fixe` = forfait mensuel, `occurrence` = selon le nombre de gardes / permanences.
+/// Une prime de la grille (NS 132/07/DM/DA/CNT/2026 au jeu livré) : `fixe` = forfait mensuel, `occurrence` = selon le nombre de gardes / permanences. Les MONTANTS ne
+/// sont pas ici : ils vivent en base (`grillePrimes`, `historiquePrimes`) et se lisent par [paiMontantPrime] (règle de paramétrage du 09/11/2026).
 class PaiPrime {
-  const PaiPrime(this.id, this.libelle, this.mode, this.montants);
+  const PaiPrime(this.id, this.libelle, this.mode);
   final String id, libelle, mode;
-  final Map<String, num> montants;
 }
 
-/// `D.NS132.primes` : le barème d'origine de la note (repli quand la grille n'est pas au magasin ; l'ORDRE des primes est celui du bulletin).
-const List<PaiPrime> paiPrimesNs132 = [
-  PaiPrime('permanence', 'Permanence', 'occurrence',
-      {'aide_soignant': 600, 'caissiere': 600, 'accueil': 700, 'infirmier': 800, 'sage_femme': 800, 'tsl': 800}),
-  PaiPrime('garde', 'Garde', 'occurrence',
-      {'aide_soignant': 900, 'caissiere': 900, 'accueil': 900, 'infirmier': 1500, 'sage_femme': 1500, 'tsl': 1500}),
-  PaiPrime('aide_bloc', 'Aide bloc', 'occurrence',
-      {'aide_soignant': 500, 'caissiere': 500, 'accueil': 500, 'infirmier': 500, 'sage_femme': 500}),
-  PaiPrime('bloc_fixe', 'Prime de bloc fixe', 'fixe', {'aide_soignant': 10000, 'infirmier': 10000}),
-  PaiPrime('hydrotubation', 'Hydrotubation', 'occurrence', {'infirmier': 1300}),
-  PaiPrime('accouchement', 'Accouchement', 'occurrence', {'sage_femme': 1000}),
-  PaiPrime('caisse', 'Caisse', 'fixe', {'caissiere': 10000}),
-  PaiPrime('urgence', 'Urgence', 'occurrence', {'tsl': 2500}),
-  PaiPrime('incineration', 'Incinération', 'fixe', {'aide_soignant': 5000}),
-  PaiPrime('accueil', 'Accueil', 'fixe', {'accueil': 7000}),
-  PaiPrime('circoncision', 'Circoncision', 'occurrence', {'sage_femme': 1000}),
-];
+/// Les primes que la base porte (grille courante PUIS primes retirées ou sorties de l'historique), dans l'ordre de la base, qui est celui du bulletin. Aucune liste de primes
+/// ni aucun montant n'est écrit dans le code : une prime créée à l'écran « Primes » entre au bulletin, une prime retirée reste lue jusqu'à sa date de fin.
+List<PaiPrime> paiPrimesDeLaBase(List<PaiFiche> grille, List<PaiFiche> historique) {
+  final out = <PaiPrime>[];
+  final vus = <String>{};
+  for (final x in [...grille.where(_actif), ...historique.where(_actif)]) {
+    final id = '${x['primeId'] ?? ''}';
+    if (id.isEmpty || !vus.add(id)) continue;
+    out.add(PaiPrime(id, '${x['label'] ?? id}', '${x['mode'] ?? 'occurrence'}'));
+  }
+  return out;
+}
 
 /// `D.FONCTIONS` (id → libellé) : les colonnes de la grille des primes et les fonctions du personnel.
 const Map<String, String> paiFonctions = {
@@ -385,13 +382,6 @@ Map<String, Object?> paiOrtbVersFiche(PaiOrtb d) {
 }
 
 // --- la grille des primes, lue À LA DATE ---------------------------------------------------------------------------------------------
-/// `D.NS132.montantOrigine(primeId, fonctionId)` : le barème d'origine de la note, indépendant du magasin.
-num paiMontantOrigine(String primeId, String fonction) {
-  final p = paiPrimesNs132.where((x) => x.id == primeId).firstOrNull;
-  final m = p?.montants[fonction];
-  return (m == null || m == 0) ? 0 : m;
-}
-
 num _montantDe(Object? montants, String fonction) {
   if (montants is! Map) return 0;
   final v = montants[fonction];
@@ -400,10 +390,19 @@ num _montantDe(Object? montants, String fonction) {
 
 /// `D.NS132.montant(primeId, fonctionId, date)` : la grille vit au magasin (`grillePrimes`), chaque prime porte sa date d'effet ; pour une date
 /// ANTÉRIEURE on remonte `historiquePrimes` jusqu'à la version en vigueur ce jour-là. Une prime relevée en octobre ne gonfle pas le bulletin de
-/// juillet, déjà calculé et souvent payé. Sans fiche courante pour cette prime, c'est le barème d'origine qui répond.
+/// juillet, déjà calculé et souvent payé. Sans fiche courante (prime retirée), la version sortante qui couvrait la date répond ; sinon la PREMIÈRE version que la base porte (0 si aucune) : aucun montant n'est écrit dans le code ni deviné.
 num paiMontantPrime(String primeId, String fonction, String? date, List<PaiFiche> grille, List<PaiFiche> historique) {
   final courant = grille.where(_actif).where((x) => x['primeId'] == primeId).firstOrNull;
-  if (courant == null) return paiMontantOrigine(primeId, fonction);
+  if (courant == null) {
+    if (!_vrai(date)) return _montantPremiereVersion(grille, historique, primeId, fonction);
+    final sortantes = historique.where(_actif).where((x) => x['primeId'] == primeId).where((v) {
+      final debut = !_vrai(v['dateEffet']) || date!.compareTo('${v['dateEffet']}') >= 0;
+      final fin = !_vrai(v['dateFin']) || date!.compareTo('${v['dateFin']}') <= 0;
+      return debut && fin;
+    }).toList()
+      ..sort((a, b) => '${b['dateEffet']}'.compareTo('${a['dateEffet']}'));
+    return sortantes.isEmpty ? _montantPremiereVersion(grille, historique, primeId, fonction) : _montantDe(sortantes.first['montants'], fonction);
+  }
   if (!_vrai(date) || !_vrai(courant['dateEffet']) || date!.compareTo('${courant['dateEffet']}') >= 0) {
     return _montantDe(courant['montants'], fonction);
   }
@@ -418,12 +417,21 @@ num paiMontantPrime(String primeId, String fonction, String? date, List<PaiFiche
       return c != 0 ? c : a.$1.compareTo(b.$1);
     });
   if (tries.isNotEmpty) return _montantDe(tries.first.$2['montants'], fonction);
-  return paiMontantOrigine(primeId, fonction);
+  return _montantPremiereVersion(grille, historique, primeId, fonction);
+}
+
+/// Le montant de la PREMIÈRE version datée que la base porte pour [primeId] (grille courante ou historique) : le repli d'une date antérieure à toute version, lu en base, jamais du code.
+num _montantPremiereVersion(List<PaiFiche> grille, List<PaiFiche> historique, String primeId, String fonction) {
+  final versions = [for (final x in [...grille, ...historique].where(_actif)) if (x['primeId'] == primeId) x]
+    ..sort((a, b) => '${a['dateEffet'] ?? ''}'.compareTo('${b['dateEffet'] ?? ''}'));
+  return versions.isEmpty ? 0 : _montantDe(versions.first['montants'], fonction);
 }
 
 /// `C.referenceSuivante(prefixe, largeur, fiches)` : le plus grand rang déjà écrit pour ce préfixe — fiches archivées COMPRISES —, plus un. La série suit
 /// le registre, jamais un compteur de page (E680 : `C.nextRef` redonnait « HS-0001 » à la première déclaration, déjà portée par une fiche du jeu).
 String paiReferenceSuivante(String prefixe, int largeur, Iterable<PaiFiche> fiches) {
+  final auto = numeroParTete(prefixe, largeur, fiches);
+  if (auto != null) return auto;
   var max = 0;
   for (final f in fiches) {
     final r = '${f['reference'] ?? ''}';
@@ -544,7 +552,7 @@ PaiCalcul paiCalculer(PaiFiche employe, int annee, int mois, PaiEntrees e, DateT
 
   final dateBulletin = '${annee.toString().padLeft(4, '0')}-${_p2(mois + 1)}-28';
   final lignesPrimes = <PaiLignePrime>[];
-  for (final pr in paiPrimesNs132) {
+  for (final pr in paiPrimesDeLaBase(e.grille, e.historique)) {
     final montant = paiMontantPrime(pr.id, fonction, dateBulletin, e.grille, e.historique);
     if (montant == 0) continue;
     final nb = pr.mode == 'fixe' ? 1 : (pr.id == 'garde' ? gardes : (pr.id == 'permanence' ? permanences : 0));
@@ -790,16 +798,7 @@ List<PaiLigneEcriture> paiLignesEcriturePaie(Iterable<PaiFiche> lot) {
 
 /// Le prochain numéro de pièce `SAL-AAAA-NNNNN` : le plus grand numéro de l'année sur TOUTES les écritures (archivées comprises) plus un.
 String paiNumeroPiecePaie(String date, Iterable<PaiFiche> ecritures) {
-  final prefixe = 'SAL-${date.substring(0, 4)}-';
-  var max = 0;
-  for (final e in ecritures) {
-    final nu = e['numero'];
-    if (nu is String && nu.startsWith(prefixe)) {
-      final n = int.tryParse(RegExp(r'^\d+').firstMatch(nu.substring(prefixe.length))?.group(0) ?? '') ?? 0;
-      if (n > max) max = n;
-    }
-  }
-  return '$prefixe${(max + 1).toString().padLeft(5, '0')}';
+  return numeroSuivant('paie.pieces', date: date, existants: ecritures);
 }
 
 /// La pièce de paie d'un lot : [fiches] à insérer dans `ecritures` (statut brouillon), ou [refus] nommé (rien n'est à écrire).
@@ -830,7 +829,7 @@ PaiPiece paiPieceDePaie(String periode, Iterable<PaiFiche> lot,
     return PaiPiece(
         debit: debit,
         credit: credit,
-        refus: 'L’écriture de paie de $periode n’est pas équilibrée (RG-10) : débit ${montantTexte(debit)}, crédit ${montantTexte(credit)}, '
+        refus: 'L’écriture de paie de $periode n’est pas équilibrée : débit ${montantTexte(debit)}, crédit ${montantTexte(credit)}, '
             'écart ${montantTexte(ecart)}. Vérifier les bulletins du lot avant de valider.');
   }
   final numero = paiNumeroPiecePaie(date, ecritures);
@@ -864,7 +863,7 @@ String _nomNormalise(Object? n) => '${n ?? ''}'.replaceAll(RegExp(r'\s+'), ' ').
 /// IDENTIFIANTS (deux agents de même nom ne sont pas la même personne, et une même personne sous deux libellés l'est) ; sinon, sur le nom, comme avant.
 String? paiControleSeparation(Iterable<PaiFiche> lot, String validateur, {String? validateurId}) {
   final v = _nomNormalise(validateur);
-  if (v.isEmpty) return 'Validation refusée : l’agent connecté n’est pas identifié (RG-12).';
+  if (v.isEmpty) return 'Validation refusée : l’agent connecté n’est pas identifié.';
   bool memePersonne(PaiFiche b) {
     final gid = b['genereeParId'];
     if (gid != null && validateurId != null) return gid == validateurId;
@@ -1099,4 +1098,63 @@ List<int> paiEvolutionMasse(num base, [int n = 12]) {
   }
 
   return [for (var i = 0; i < n; i++) arrondiJs(base * (0.93 + rnd() * 0.14)).toInt()];
+}
+
+// --- les signataires de la paie, lus au personnel ------------------------------------------------------------------------------------------
+/// Qui signe une pièce de paie : la qualité se reconnaît au POSTE du dossier du personnel (et à la fonction), jamais à un nom écrit dans le code. Un
+/// établissement qui change de comptable n'a rien à reprogrammer.
+enum PaiQualite { comptable, daf, direction, surveillant, directeurMedical, gestionnaireStock, pharmacien, laborantin }
+
+String _min(Object? v) => '${v ?? ''}'.toLowerCase();
+
+/// Le nom complet de l'agent qui porte la qualité [q], `null` si personne ne la porte (la pièce imprime alors une ligne de signature sans nom).
+///
+/// * comptable : fonction « comptable » dont le poste dit « comptable » (l'assistant de direction, rangé dans la même fonction, ne signe pas) ;
+/// * DAF : le poste « administrati(f/on) » de la direction ;
+/// * direction : le poste de directeur général, puis de directeur médical, puis tout poste de direction qui n'est ni administratif ni assistant ;
+/// * surveillant : le poste « surveillant » ;
+/// * directeur médical : le poste de directeur médical, et lui seul (la direction générale ne signe pas à sa place) ;
+/// * gestionnaire de stock : le poste de gestionnaire (ou de magasinier) de stock ;
+/// * pharmacien : le poste « pharmac… » ou de dispensation (la Caissière-Dispensatrice tient la pharmacie) ;
+/// * laborantin : le poste « laborantin », « biologiste » ou de laboratoire.
+String? paiSignataire(Iterable<PaiFiche> personnel, PaiQualite q) {
+  final f = _ficheSignataire(personnel, q);
+  if (f == null) return null;
+  final nom = '${f['nomComplet'] ?? [f['nom'], f['prenom']].where((x) => x != null && '$x'.isNotEmpty).join(' ')}'.trim();
+  return nom.isEmpty ? null : nom;
+}
+
+/// L'INTITULÉ du poste qui porte la qualité [q], lu à l'ORGANIGRAMME ([postes], collection `postes`) par la même lecture que [paiSignataire] (jamais un intitulé écrit dans le code) ;
+/// `null` quand l'organigramme n'a aucun poste de cette qualité : l'appelant garde alors son libellé.
+String? paiIntituleSignataire(Iterable<PaiFiche> postes, PaiQualite q) {
+  final f = _ficheSignataire(postes, q);
+  final t = '${f?['poste'] ?? ''}'.trim();
+  return t.isEmpty ? null : t;
+}
+
+PaiFiche? _ficheSignataire(Iterable<PaiFiche> personnel, PaiQualite q) {
+  final actifs = personnel.where(_actif).where((p) => '${p['statut'] ?? 'actif'}' != 'inactif').toList();
+  bool poste(PaiFiche p, String m) => _min(p['poste']).contains(m);
+  PaiFiche? premier(bool Function(PaiFiche) t) => actifs.where(t).firstOrNull;
+  final PaiFiche? f = switch (q) {
+    PaiQualite.comptable => premier((p) => _min(p['fonction']) == 'comptable' && poste(p, 'comptable') && !poste(p, 'assistant')) ??
+        premier((p) => poste(p, 'comptable') && !poste(p, 'assistant') && !poste(p, 'aide')),
+    PaiQualite.daf => premier((p) => poste(p, 'direct') && poste(p, 'administrati')),
+    PaiQualite.direction => premier((p) => poste(p, 'direct') && poste(p, 'génér')) ??
+        premier((p) => poste(p, 'direct') && poste(p, 'médical')) ??
+        premier((p) => poste(p, 'direct') && !poste(p, 'administrati') && !poste(p, 'assistant')),
+    PaiQualite.surveillant => premier((p) => poste(p, 'surveillant')),
+    PaiQualite.directeurMedical => premier((p) => poste(p, 'direct') && poste(p, 'médical')),
+    PaiQualite.gestionnaireStock => premier((p) => poste(p, 'stock') && (poste(p, 'gestionn') || poste(p, 'magasin'))),
+    PaiQualite.pharmacien => premier((p) => poste(p, 'pharmac') || poste(p, 'dispensat')),
+    PaiQualite.laborantin => premier((p) => poste(p, 'laborantin') || poste(p, 'biolog') || poste(p, 'laboratoire')),
+  };
+  return f;
+}
+
+/// Le signataire écrit pour une note ou une pièce : « NOM Prénom, Qualité » quand le dossier du personnel désigne un titulaire, sinon la qualité seule
+/// ([role]) — jamais un nom écrit dans le code.
+String paiSignataireLibelle(Iterable<PaiFiche> personnel, PaiQualite q, String role) {
+  final nom = paiSignataire(personnel, q);
+  return nom == null ? role : '$nom, $role';
 }

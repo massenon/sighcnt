@@ -80,7 +80,7 @@ void main() {
       memes(resume(analyser(port, 'ga-valide')), G['rejeu'], 'rejeu');
     });
 
-    test('annulation REFUSÉE sous une facture émise (GARANTIE_UTILISEE), puis sous une version plus récente (VERSION_POSTERIEURE) ; ensuite les deux s\'annulent, la dernière d\'abord, par archivage (RG-14)', () {
+    test('annulation REFUSÉE sous une facture émise (GARANTIE_UTILISEE), puis sous une version plus récente (VERSION_POSTERIEURE) ; ensuite les deux s\'annulent, la dernière d\'abord, par archivage', () {
       final port = MagasinMemoire(initial);
       final G = (A['garanties'] as Map).cast<String, Object?>();
       final g1 = poser(port, 'ga-valide');

@@ -73,7 +73,7 @@ void main() {
       await c.converger(() => true, 'rejeu', apres: 4);
       expect(versions(c.mm).length, avant, reason: 'un rejeu n\'écrit pas deux fois');
       final mobile = await collectionsRecuesParUnMobile(c.port);
-      expect(mobile.where((o) => o.collection == demandesImportCollection || o.collection == 'propositionsTarif'), isEmpty, reason: 'ni les demandes, ni leurs lignes, ni leur verdict vers un téléphone (RG-13)');
+      expect(mobile.where((o) => o.collection == demandesImportCollection || o.collection == 'propositionsTarif'), isEmpty, reason: 'ni les demandes, ni leurs lignes, ni leur verdict vers un téléphone');
     } finally {
       await c.arreter();
     }
@@ -99,6 +99,13 @@ void main() {
         expect({for (final g in f.m.collection('garanties').actives) if (g['libelle'] == 'Consultation généraliste') g['id']}, {for (final g in serie) g['id']}, reason: '${f.nom} : mêmes identifiants que la mère');
       }
       // COMPTABILITÉ : aucune demande, et la garde d'exercice clos tient aussi chez le fileul.
+      // La liasse déposée (exercice 2025 clos d'office) est une donnée de la base, plus du code : le test branche celle des vecteurs, sans quoi 2025 se lit ouvert.
+      DocumentsFiscaux.brancher(() => [
+            docFiscalFiche(genre: docFiscalLiasse, exercice: 2025, dateDepot: '2026-03-31', source: 'Liasse de la maquette (vecteurs)', auteur: 'Test', importeLe: '2026-11-17', contenu: {
+              'DEPOT': {'exerciceN': 2025, 'exerciceN1': 2024}
+            })
+          ]);
+      addTearDown(DocumentsFiscaux.debrancher);
       final avantDemandes = f1.m.collection(demandesImportCollection).toutes.length;
       final b = analyserLignes(jeuBudgets, lignesDuCas('bu-valide'), 'bu.xlsx', PortMagasin(f1.m, aujourdhui: () => jour, nomAgent: 'COMPTABLE UN', profil: profil('comptable')));
       expect(b.accepte, isTrue);

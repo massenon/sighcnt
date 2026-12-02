@@ -231,12 +231,16 @@ int docZoneDe(String? type) {
   final zone = docZoneDe(type);
   if (zone < 2) return (autorise: true, zone: zone, motif: 'Pièce administrative (zone 1) : lisible de tout profil qui ouvre l’écran');
   if (docRolesZone2.contains(role)) return (autorise: true, zone: zone, motif: 'Profil clinique : les pièces médicales (zone 2) lui sont ouvertes');
-  return (autorise: false, zone: zone, motif: 'Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)');
+  return (autorise: false, zone: zone, motif: 'Pièce médicale (zone 2) : seuls les profils cliniques la lisent');
 }
 
 /// Le droit d'un profil sur une famille de fichiers, pour un geste (`voir`, `editer`, `annuler`) : le droit de l'ÉCRAN de la famille ([droitEcran], lu de la matrice
 /// `rbac.json`), plus la ZONE du type au dossier patient. Rend `null` si permis, sinon le refus nommé (mêmes codes et mêmes textes que `api/fichiers.php`).
-RefusFichier? fichierRefusDroit({required String role, required String famille, required String geste, required String? type, required Droit droitEcran}) {
+///
+/// [peutLire] (parité CBG, 29/11/2026) : qui lit un type de document du patient, décidé par les catégories sensibles du type et la fiche RBAC (`docPeutLire`), jamais par une liste de rôles.
+/// Absent (le serveur de la maquette, un test nu) : la règle de zone du jeu de la maquette (`docRolesZone2`).
+RefusFichier? fichierRefusDroit(
+    {required String role, required String famille, required String geste, required String? type, required Droit droitEcran, bool Function(String role, String? type)? peutLire}) {
   final permis = geste == 'editer' ? droitEcran.editer : (geste == 'annuler' ? droitEcran.annuler : droitEcran.voir);
   if (!permis) {
     final ecran = fichierEcranDeFamille(famille);
@@ -245,8 +249,9 @@ RefusFichier? fichierRefusDroit({required String role, required String famille, 
   }
   if (famille == 'patient') {
     final zone = docZoneDe(type);
-    if (zone >= 2 && !docRolesZone2.contains(role)) {
-      return RefusFichier('ZONE_REFUSEE', 'le profil « $role » ne lit ni ne dépose les pièces médicales du dossier patient (RG-13)',
+    final lisible = peutLire != null ? peutLire(role, type) : (zone < 2 || docRolesZone2.contains(role));
+    if (!lisible) {
+      return RefusFichier('ZONE_REFUSEE', 'le profil « $role » ne lit ni ne dépose les pièces médicales du dossier patient',
           'Seuls les profils cliniques traitent ce type de pièce ; l’accueil dépose la pièce d’identité et la carte d’assurance.');
     }
   }
@@ -450,6 +455,6 @@ String fichierLibelleEtatPoste(EtatFichierPoste e, {String? sha}) {
     case EtatFichierPoste.altere:
       return 'Le fichier rangé sur ce poste n’a plus son empreinte (${docAbrege(sha)}) : il n’est pas servi. Il sera redemandé à la mère.';
     case EtatFichierPoste.zoneRefusee:
-      return 'Pièce non affichée à votre profil : les pièces médicales du dossier ne se lisent que par les profils cliniques (RG-13).';
+      return 'Pièce non affichée à votre profil : les pièces médicales du dossier ne se lisent que par les profils cliniques.';
   }
 }

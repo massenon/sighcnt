@@ -23,6 +23,9 @@ const modesPaiement = [
   ('mixte', 'Plusieurs modes de règlement', 'layers'),
 ];
 
+/// Les natures de facture proposées aux filtres et à la saisie : le réglage `listes.m8.naturesFacture` (une seule liste pour la caisse, les reliquats et le registre MECeF).
+List<String> get naturesFactureListe => ListesReference.valeurs('listes.m8.naturesFacture');
+
 String modeLabel(Object? id) =>
     modesPaiement.where((x) => x.$1 == id).map((x) => x.$2).firstOrNull ??
     '${id ?? ''}';
@@ -57,9 +60,13 @@ PieceA4 pieceFacture(Fiche f,
     required String utilisateur,
     required DateTime edite,
     required String reference,
+    int reservationJours = 0,
     IdentiteImprimee identite = IdentiteImprimee.semence}) {
   final i = identite;
-  final lignes = lignesDe(f);
+  // Pro-forma (modèle SoBAPS) : colonne N° (rang de la ligne) ; la facture normalisée garde ses colonnes.
+  final lignes = proforma
+      ? [for (final (k, l) in lignesDe(f).indexed) {...l, 'rangPf': k + 1}]
+      : lignesDe(f);
   final avecAssurance =
       lignes.any((l) => n(l['partAssureur']) > 0) || f['assureur'] != null;
   num montantLigne(Fiche l) => l['montant'] != null
@@ -70,9 +77,11 @@ PieceA4 pieceFacture(Fiche f,
       : n(l['quantite']) *
           (l['prixNet'] != null ? n(l['prixNet']) : n(l['prixUnitaire']));
   final colonnes = [
+    if (proforma) ColonneEtat(libelle: 'N°', valeur: (l) => l['rangPf']),
     ColonneEtat(
         libelle: 'Référence',
-        valeur: (l) => l['produitId'] ?? l['nature'] ?? '—'),
+        // Le code de la prestation tarifée ou du produit quand la ligne le porte (modèle de facture) ; une pièce d'avant garde l'ancien repli.
+        valeur: (l) => l['reference'] ?? l['produitId'] ?? l['nature'] ?? '—'),
     ColonneEtat(libelle: 'Désignation', valeur: (l) => l['designation']),
     ColonneEtat(
         libelle: 'Qté',
@@ -135,6 +144,9 @@ PieceA4 pieceFacture(Fiche f,
       ('Facture n°', '${f['numero']}'),
       ('Date', dateDe(f['date'])),
       ('Patient', '${f['patient'] ?? ''}'),
+      // Modèle de facture : « Réf. client » (code patient) et « Vendeur » (le caissier de la session, enregistré sur la pièce ; « Facturier » sur la pro-forma).
+      if ('${f['patientCode'] ?? ''}'.isNotEmpty) ('Réf. client', '${f['patientCode']}'),
+      if ('${f['vendeur'] ?? ''}'.isNotEmpty) (proforma ? 'Facturier' : 'Vendeur', '${f['vendeur']}'),
       (
         'Dossier',
         f['operationDissociee'] == true
@@ -153,6 +165,14 @@ PieceA4 pieceFacture(Fiche f,
     ],
     identite: i,
     blocs: [
+      // Encadré NUMERO / DATE de la pro-forma (modèle).
+      if (proforma)
+        BlocTableau(TableauEtat(colonnes: [
+          ColonneEtat(libelle: 'Numéro', valeur: (r) => r['n']),
+          ColonneEtat(libelle: 'Date', valeur: (r) => r['d']),
+        ], lignes: [
+          {'n': '${f['numero']}', 'd': dateDe(f['date'])}
+        ])),
       if (f['libelleVolet'] != null)
         BlocTexte(
             '${f['libelleVolet']}${jumelle != null ? ' — pièce jumelle : ${jumelle['numero']}' : ''}',
@@ -170,6 +190,7 @@ PieceA4 pieceFacture(Fiche f,
       if (!proforma && f['numeroMecef'] != null)
         BlocTexte(
             'Identifiant fiscal MECeF : ${f['numeroMecef']} — IFU : ${i.ifu} — RCCM : ${i.rccm} — Statut de transmission : ${f['statutMecef'] == 'valide' ? 'validée par l’administration fiscale' : (etatMecefDe(f)?.libelle ?? f['statutMecef'])}'),
+      if (proforma && mentionReservationProforma(reservationJours) != null) BlocTexte(mentionReservationProforma(reservationJours)!),
       BlocTexte(i.formulePolitesse, gras: true),
     ],
     // Pas de signature patient sur une pièce de caisse : c'est la caisse qui atteste l'encaissement.
@@ -197,6 +218,7 @@ PieceA4 pieceRecu(Fiche f,
   const categories = {
     'analyse': 'Analyse',
     'medicament': 'Médicament',
+    'consommable': 'Consommable',
     'acte': 'Acte',
     'consultation': 'Consultation',
     'hospitalisation': 'Hospitalisation'
@@ -257,6 +279,8 @@ PieceA4 pieceRecu(Fiche f,
     ],
     identite: i,
     blocs: [
+      // Modèle du reçu de règlement : formule d'accueil au-dessus du détail.
+      const BlocTexte('Nous avons bien reçu votre règlement et nous vous en remercions. Veuillez prendre note des échéances auxquelles il se rapporte :'),
       if (versementsPiece.isNotEmpty)
         BlocTableau(
             TableauEtat(colonnes: [
@@ -296,13 +320,14 @@ PieceA4 pieceRecu(Fiche f,
       ])),
       BlocTexte(
           '${i.formuleArrete} : ${montantEnLettres(f['montantPaye'] ?? 0)}.'),
-      const BlocTexte(
-          'Reçu délivré par la caisse de la CLINIQUE NASSIERA TOO SARL. À conserver et à présenter au laboratoire et à la pharmacie.',
+      BlocTexte(
+          'Reçu délivré par la caisse de ${i.nom}. À conserver et à présenter au laboratoire et à la pharmacie.',
           italique: true),
+      const BlocTexte('Recevez, cher client, nos sincères salutations.'),
     ],
     // La signature du patient n'a pas lieu d'être : un encaissement est attesté par celui qui encaisse, pas par celui qui paie.
     signatures: [
-      Signature('Le Caissier', nom: utilisateur, mention: 'Signature et cachet')
+      Signature('Visa du caissier', nom: utilisateur, mention: 'Signature et cachet')
     ],
   );
 }

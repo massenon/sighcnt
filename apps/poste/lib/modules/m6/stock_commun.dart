@@ -20,10 +20,7 @@ const typographieMono = TextStyle(
     height: 16 / 12,
     fontWeight: FontWeight.w600);
 
-/// Les noms qui signent les états de stock dans la maquette (`m6-stock.js`), repris tels quels.
-const gestionnaireStock = 'MAMAN Zoukanéri';
-const directriceAdministrativeStock = 'TAKI Alimatou';
-const pharmacien = 'DIEYABIDI Aïssatou';
+/// Les signataires des états de stock se lisent au dossier du personnel par leur qualité (`Signature.qualite`), jamais dans le code.
 
 num qte(Object? v) => nombreOuZero(v);
 String mnt(Object? v) => money(v, avecDevise: false);
@@ -35,7 +32,20 @@ String dateFiche(Object? v) {
 /// Libellé du badge d'un état du stock (`U.statut`) : rupture, critique, normal.
 String libelleEtat(String etat) => statutsMetier[etat]?.$1 ?? etat;
 
-Widget badgeEtat(String etat) => statutBadge(etat);
+/// L'icône qui accompagne TOUJOURS un état d'alerte du stock : rupture, seuil et péremption portent icône + libellé, jamais la couleur seule (parité CBG).
+IconData? iconeEtatStock(String etat) => switch (etat) {
+      'rupture' => LucideIcons.circleX,
+      'critique' => LucideIcons.trendingDown,
+      'perime' => LucideIcons.calendarX,
+      'alerte' => LucideIcons.clock,
+      'normal' => LucideIcons.circleCheck,
+      _ => null,
+    };
+
+Widget badgeEtat(String etat) {
+  final s = statutsMetier[etat];
+  return s == null ? statutBadge(etat) : BadgeSigh(s.$1, ton: s.$2, icone: iconeEtatStock(etat));
+}
 
 /// Cellule de quantité : rouge à zéro, orange sous le seuil (`colStock`). Sans seuil fixé, seul zéro est signalé.
 Widget cellule(String texte,
@@ -157,13 +167,15 @@ TonSigh tonDeBadge(String badge) => switch (badge) {
       _ => TonSigh.neutre,
     };
 
-Widget badgeEcheance(int? jours, String texte, {required int preavis}) {
-  final teinte = teinteEcheance(jours, preavis: preavis);
+Widget badgeEcheance(int? jours, String texte, {required int preavis, int? urgent}) {
+  final teinte = teinteEcheance(jours, preavis: preavis, urgent: urgent);
   if (teinte == 'neutre') {
     return cellule(texte, couleur: JetonsShell.slate600, droite: true);
   }
+  // Icône + libellé, jamais la couleur seule.
   return BadgeSigh(texte,
-      ton: teinte == 'danger' ? TonSigh.danger : TonSigh.attention);
+      ton: teinte == 'danger' ? TonSigh.danger : TonSigh.attention,
+      icone: teinte == 'danger' ? LucideIcons.calendarX : LucideIcons.clock);
 }
 
 /// Bandeau des articles dont le seuil n'a pas été fixé : sans seuil, aucune alerte n'est possible (hors rupture), et un seuil absent n'est PAS un
@@ -258,7 +270,7 @@ Future<void> imprimerFicheArticle(BuildContext ctx, Fiche p) {
                   titre: 'Lots en stock (classement FEFO)'),
           ],
           signatures: const [
-            Signature('Le Gestionnaire de Stock', nom: gestionnaireStock)
+            Signature('Le Gestionnaire de Stock', qualite: PaiQualite.gestionnaireStock)
           ]));
 }
 
@@ -311,7 +323,7 @@ Widget detailProduit(BuildContext ctx, Fiche p) {
                             couleur: JetonsShell.slate800,
                             poids: FontWeight.w500),
                         if (p['categorie'] == 'medicament')
-                          const BadgeSigh('Sans marge (RG-02)',
+                          const BadgeSigh('Sans marge',
                               ton: TonSigh.info),
                       ])
                 ),
@@ -328,6 +340,7 @@ Widget detailProduit(BuildContext ctx, Fiche p) {
                       : 'Non fixé — signalé à part'
                 ),
                 ('Emplacement', '${p['emplacement'] ?? ''}'),
+                ('Allergènes concernés', patListe(p['allergenes']).isEmpty ? '' : patTexteListe(p['allergenes'])),
                 ('Fournisseur habituel', '${p['fournisseur'] ?? ''}'),
               ])),
       OngletDef(
@@ -354,7 +367,10 @@ Widget detailProduit(BuildContext ctx, Fiche p) {
                             ? TonSigh.danger
                             : (j != null && j <= preavis
                                 ? TonSigh.attention
-                                : TonSigh.succes));
+                                : TonSigh.succes),
+                        icone: j != null && j < 0
+                            ? LucideIcons.calendarX
+                            : (j != null && j <= preavis ? LucideIcons.clock : LucideIcons.circleCheck));
                   }),
                   ColonneMini(
                       'Emplacement', (l) => '${l['emplacement'] ?? ''}'),

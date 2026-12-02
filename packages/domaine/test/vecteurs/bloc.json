@@ -3432,7 +3432,7 @@
     {
      "libelle": "Tarif du pansement",
      "valeur": "9 000 FCFA",
-     "indice": "Grille (colonnes inversées, 26/08) : 9 000 non assuré · 6 000 assuré, appliqué par la carte valide à la date (RG-09)"
+     "indice": "Grille (colonnes inversées, 26/08) : 9 000 non assuré · 6 000 assuré, appliqué par la carte valide à la date"
     }
    ],
    "cartes": [
@@ -3805,7 +3805,7 @@
     {
      "libelle": "Tarif du pansement",
      "valeur": "9 000 FCFA",
-     "indice": "Grille (colonnes inversées, 26/08) : 9 000 non assuré · 6 000 assuré, appliqué par la carte valide à la date (RG-09)"
+     "indice": "Grille (colonnes inversées, 26/08) : 9 000 non assuré · 6 000 assuré, appliqué par la carte valide à la date"
     }
    ],
    "tableaux": [
@@ -3879,7 +3879,7 @@
     {
      "libelle": "Tarif du pansement",
      "valeur": "9 000 FCFA",
-     "indice": "Grille (colonnes inversées, 26/08) : 9 000 non assuré · 6 000 assuré, appliqué par la carte valide à la date (RG-09)"
+     "indice": "Grille (colonnes inversées, 26/08) : 9 000 non assuré · 6 000 assuré, appliqué par la carte valide à la date"
     }
    ],
    "tableaux": [
@@ -4211,7 +4211,7 @@
     {
      "libelle": "Bloquées par le solde",
      "valeur": "1",
-     "indice": "RG-06"
+     "indice": "Solde apuré"
     },
     {
      "libelle": "Sorties réalisées",
@@ -4230,7 +4230,7 @@
       "ENTRÉE",
       "SÉJOUR",
       "DIAGNOSTIC",
-      "SOLDE (RG-06)",
+      "SOLDE",
       "ACTIONS"
      ],
      "lignes": [
@@ -4278,7 +4278,7 @@
   },
   "fiche": {
    "tiroir": {
-    "texte": "Sortie d’hospitalisation TCHANE Bertine — lit A1 LIT1 Patient TCHANE Bertine Dossier CNT/1/25 Lit A1 LIT1 Entrée 06/08/2026 Durée du séjour 10 jour(s) Diagnostic Diagnostic 1 RG-06 — vérification financière non satisfaite. Solde restant dû : 20 000 FCFA. La sortie exige soit l’encaissement du solde à la caisse, soit une dérogation motivée de la Direction, qui sera tracée dans le journal d’audit. Date de sortie * État à la sortie * Guéri Amélioré Stationnaire Transféré Sortie contre avis médical Consignes de sortie et suivi SIGNATURES ET CONSTAT (RG-07) Signature du patient recueillie Signature de l’infirmier traitant Constat du gardien effectué Dérogation de la Direction (si solde non apuré) Éditer le bon de sortie Finaliser la sortie",
+    "texte": "Sortie d’hospitalisation TCHANE Bertine — lit A1 LIT1 Patient TCHANE Bertine Dossier CNT/1/25 Lit A1 LIT1 Entrée 06/08/2026 Durée du séjour 10 jour(s) Diagnostic Diagnostic 1 Vérification financière non satisfaite. Solde restant dû : 20 000 FCFA. La sortie exige soit l’encaissement du solde à la caisse, soit une dérogation motivée de la Direction, qui sera tracée dans le journal d’audit. Date de sortie * État à la sortie * Guéri Amélioré Stationnaire Transféré Sortie contre avis médical Consignes de sortie et suivi SIGNATURES ET CONSTAT Signature du patient recueillie Signature de l’infirmier traitant Constat du gardien effectué Dérogation de la Direction (si solde non apuré) Éditer le bon de sortie Finaliser la sortie",
     "boutons": [
      "Fermer",
      "Éditer le bon de sortie",
@@ -4330,7 +4330,7 @@
    "sansSignatures": {
     "toasts": [
      [
-      "RG-07 — les trois signatures sont obligatoires.",
+      "Les trois signatures sont obligatoires.",
       "Patient, infirmier traitant et constat du gardien."
      ]
     ]
@@ -4338,7 +4338,7 @@
    "deuxSignatures": {
     "toasts": [
      [
-      "RG-07 — les trois signatures sont obligatoires.",
+      "Les trois signatures sont obligatoires.",
       "Patient, infirmier traitant et constat du gardien."
      ]
     ]
@@ -4346,7 +4346,7 @@
    "soldeSansDerogation": {
     "toasts": [
      [
-      "RG-06 — solde non apuré : une dérogation motivée est requise.",
+      "Solde non apuré : une dérogation motivée est requise.",
       "Encaisser le solde à la caisse ou saisir la dérogation de la Direction."
      ]
     ],
@@ -4368,7 +4368,7 @@
    "derogationBlanche": {
     "toasts": [
      [
-      "RG-06 — solde non apuré : une dérogation motivée est requise.",
+      "Solde non apuré : une dérogation motivée est requise.",
       "Encaisser le solde à la caisse ou saisir la dérogation de la Direction."
      ]
     ]
@@ -4418,7 +4418,7 @@
      "mention": "Constat de sortie"
     }
    ],
-   "texte": "RubriqueInformationDiagnostic d’entréeDiagnostic 1État à la sortieAmélioréConsignes de sortieRepos 7 joursVérification financière (RG-06)Solde restant dû : 20 000 FCFADérogation Direction Conformément à la règle RG-07, la présente sortie requiert la signature du patient, celle de l’infirmier traitant et le constat du gardien.",
+   "texte": "RubriqueInformationDiagnostic d’entréeDiagnostic 1État à la sortieAmélioréConsignes de sortieRepos 7 joursVérification financièreSolde restant dû : 20 000 FCFADérogation Direction La présente sortie requiert la signature du patient, celle de l’infirmier traitant et le constat du gardien.",
    "tableaux": [
     {
      "entetes": [
@@ -4439,7 +4439,7 @@
        "Repos 7 jours"
       ],
       [
-       "Vérification financière (RG-06)",
+       "Vérification financière",
        "Solde restant dû : 20 000 FCFA"
       ],
       [
@@ -4491,7 +4491,7 @@
     {
      "libelle": "Bloquées par le solde",
      "valeur": "0",
-     "indice": "RG-06"
+     "indice": "Solde apuré"
     },
     {
      "libelle": "Sorties réalisées",
@@ -4507,7 +4507,7 @@
       "ENTRÉE",
       "SÉJOUR",
       "DIAGNOSTIC",
-      "SOLDE (RG-06)",
+      "SOLDE",
       "ACTIONS"
      ],
      "lignes": [
@@ -4534,7 +4534,7 @@
    ]
   },
   "apure": {
-   "tiroir": "Sortie d’hospitalisation BAKO Boukari — lit C1 LIT1 Patient BAKO Boukari Dossier CNT/2/26 Lit C1 LIT1 Entrée 14/08/2026 Durée du séjour 2 jour(s) Diagnostic Diagnostic 2 RG-06 — Vérification financière satisfaite : le solde du patient est apuré. Date de sortie * État à la sortie * Guéri Amélioré Stationnaire Transféré Sortie contre avis médical Consignes de sortie et suivi SIGNATURES ET CONSTAT (RG-07) Signature du patient recueillie Signature de l’infirmier traitant Constat du gardien effectué Dérogation de la Direction (si solde non apuré) Éditer le bon de sortie Finaliser la sortie",
+   "tiroir": "Sortie d’hospitalisation BAKO Boukari — lit C1 LIT1 Patient BAKO Boukari Dossier CNT/2/26 Lit C1 LIT1 Entrée 14/08/2026 Durée du séjour 2 jour(s) Diagnostic Diagnostic 2 Vérification financière satisfaite : le solde du patient est apuré. Date de sortie * État à la sortie * Guéri Amélioré Stationnaire Transféré Sortie contre avis médical Consignes de sortie et suivi SIGNATURES ET CONSTAT Signature du patient recueillie Signature de l’infirmier traitant Constat du gardien effectué Dérogation de la Direction (si solde non apuré) Éditer le bon de sortie Finaliser la sortie",
    "sortie": {
     "toasts": [
      [
@@ -4575,7 +4575,7 @@
      {
       "libelle": "Bloquées par le solde",
       "valeur": "0",
-      "indice": "RG-06"
+      "indice": "Solde apuré"
      },
      {
       "libelle": "Sorties réalisées",
@@ -4619,7 +4619,7 @@
      {
       "libelle": "Bloquées par le solde",
       "valeur": "0",
-      "indice": "RG-06"
+      "indice": "Solde apuré"
      },
      {
       "libelle": "Sorties réalisées",
@@ -4881,7 +4881,7 @@
     "Décharge signée par le patient",
     "Dossier clôturé"
    ],
-   "titre": "Sortie contre avis médical RG-08 — motif obligatoire, avis du Procureur si la situation l’exige. Patient hospitalisé * A1 LIT1 — TCHANE Bertine (CNT/1/25) C1 LI",
+   "titre": "Sortie contre avis médical Motif obligatoire, avis du Procureur si la situation l’exige. Patient hospitalisé * A1 LIT1 — TCHANE Bertine (CNT/1/25) C1 LI",
    "defauts": {
     "admissionId": "ADM1",
     "dateSortie": "2026-08-16",
@@ -5174,7 +5174,7 @@
    }
   },
   "modification": {
-   "titre": "Modifier la procédure RG-08 — motif obligatoire, avis du Procureur si la situation l’exige. Patient hospitalisé * B2 LIT1 — TAKI Ganiou (CNT",
+   "titre": "Modifier la procédure Motif obligatoire, avis du Procureur si la situation l’exige. Patient hospitalisé * B2 LIT1 — TAKI Ganiou (CNT",
    "valeurs": {
     "admissionId": "ADMY",
     "dateSortie": "2026-08-12",

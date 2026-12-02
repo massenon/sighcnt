@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/jetons_shell.dart';
+import 'importer.dart';
 import 'ton.dart';
 
 /// `.card` : rayon 12, bordure slate-200, ombre `card`.
@@ -97,6 +98,8 @@ class KpiSigh extends StatelessWidget {
                   children: [
                     Text(libelle,
                         key: const Key('kit:kpi-libelle'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                             color: JetonsShell.slate500,
                             fontSize: 12,
@@ -116,6 +119,10 @@ class KpiSigh extends StatelessWidget {
                       Padding(
                           padding: const EdgeInsets.only(top: 4),
                           child: Text(indice!,
+                              key: const Key('kit:kpi-indice'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              softWrap: false,
                               style: const TextStyle(
                                   color: JetonsShell.slate400,
                                   fontSize: 12,
@@ -136,6 +143,20 @@ class KpiSigh extends StatelessWidget {
           ]),
         ),
       );
+}
+
+/// LE RYTHME D'ESPACEMENT DU KIT (échelle Tailwind de la maquette, pas de 4 px) : `gap-2` 8, `gap-3` 12, `space-y-4` 16, `p-5` 20, `space-y-6` 24.
+/// Entre deux blocs empilés d'un écran (bandeau d'état, rangée de compteurs, carte, tableau), l'écart vertical est UN de ces jetons : jamais 0 (blocs collés),
+/// jamais une valeur hors échelle. `kpi_rangees_test.dart` le mesure sur les écrans à rangée de compteurs.
+abstract final class EspaceSigh {
+  static const double s2 = 8;
+  static const double s3 = 12;
+  static const double s4 = 16;
+  static const double s5 = 20;
+  static const double s6 = 24;
+
+  /// Les écarts admis entre deux blocs empilés.
+  static const List<double> rythme = [s2, s3, s4, s5, s6];
 }
 
 /// `U.kpiGrid(specs, cols)` : grille gap 12, 4 colonnes en large (2 en dessous de 1024 px).
@@ -170,6 +191,109 @@ class KpiGrilleSigh extends StatelessWidget {
           for (final (i, r) in rangees.indexed) ...[if (i > 0) SizedBox(height: espace), r],
         ]);
       });
+}
+
+/// LE SEUL COMPOSANT DE GRILLE DE CARTES : [colonnes] colonnes d'égale largeur, espace 12, et TOUTES les cartes d'une même rangée à la hauteur de la plus haute
+/// (jamais une carte plus courte que sa voisine). Les enfants doivent remplir leur hauteur (une carte est un `Container`/`Material` sans hauteur propre).
+/// Utilisé par la grille de compteurs ([KpiGrilleSigh]) et par les pages de cartes d'accès ([CarteAccesSigh]).
+class RangeesEgalesSigh extends StatelessWidget {
+  const RangeesEgalesSigh({super.key, required this.enfants, required this.colonnes, this.espace = 12});
+  final List<Widget> enfants;
+  final int colonnes;
+  final double espace;
+
+  @override
+  Widget build(BuildContext context) {
+    final n = colonnes < 1 ? 1 : colonnes;
+    final rangees = <Widget>[];
+    for (var i = 0; i < enfants.length; i += n) {
+      if (rangees.isNotEmpty) rangees.add(SizedBox(height: espace));
+      rangees.add(IntrinsicHeight(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        for (var j = 0; j < n; j++) ...[
+          if (j > 0) SizedBox(width: espace),
+          Expanded(child: i + j < enfants.length ? enfants[i + j] : const SizedBox.shrink()),
+        ],
+      ])));
+    }
+    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: rangees);
+  }
+}
+
+/// LA CARTE D'ACCÈS (hubs, pages de cartes, accueil du module d'import, modules de l'aide) : pastille d'icône 40×40 à gauche, titre (2 lignes au plus),
+/// description (2 lignes au plus), pied facultatif (1 ligne), flèche à droite. Tout texte plus long est coupé par « … » : rien ne sort de la carte.
+/// Placée dans une [RangeesEgalesSigh], elle prend la hauteur de la rangée.
+class CarteAccesSigh extends StatelessWidget {
+  const CarteAccesSigh({
+    super.key,
+    required this.titre,
+    required this.description,
+    required this.icone,
+    required this.surClic,
+    this.cleCarte,
+    this.badge,
+    this.pied,
+  });
+  final String titre;
+  final String description;
+  final IconData icone;
+  final VoidCallback surClic;
+  final Key? cleCarte;
+  final Widget? badge;
+  final String? pied;
+
+  @override
+  Widget build(BuildContext context) => Material(
+        color: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: JetonsShell.slate200)),
+        elevation: 0,
+        child: InkWell(
+          key: cleCarte,
+          borderRadius: BorderRadius.circular(12),
+          onTap: surClic,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(color: JetonsShell.navy50, borderRadius: BorderRadius.circular(8)),
+                child: Icon(icone, size: 20, color: JetonsShell.navy700),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Flexible(
+                        child: Text(titre,
+                            key: const Key('kit:carte-acces-titre'),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 14, height: 20 / 14, fontWeight: FontWeight.w600, color: JetonsShell.slate900))),
+                    if (badge != null) ...[const SizedBox(width: 8), badge!],
+                  ]),
+                  const SizedBox(height: 4),
+                  Text(description,
+                      key: const Key('kit:carte-acces-description'),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 12, height: 1.625, color: JetonsShell.slate500)),
+                  if (pied != null) ...[
+                    const SizedBox(height: 4),
+                    Text(pied!,
+                        key: const Key('kit:carte-acces-pied'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: JetonsShell.slate400, fontSize: 11, height: 16 / 11)),
+                  ],
+                ]),
+              ),
+              const SizedBox(width: 12),
+              const Icon(LucideIcons.arrowRight, size: 16, color: JetonsShell.slate300),
+            ]),
+          ),
+        ),
+      );
 }
 
 /// `K.note` : encadré ton-50 / bordure ton-200, icône ton-600, texte 12/16 ton-900 ; px 12 py 8, rayon 8.
@@ -207,14 +331,19 @@ class NoteSigh extends StatelessWidget {
 /// `U.empty` : icône 48 dans un disque slate-100, message 14/20 en 500, indice 12/16 ; py 56, px 24, espace 12.
 class VideSigh extends StatelessWidget {
   const VideSigh(this.message,
-      {super.key, this.indice, this.icone = LucideIcons.inbox, this.action});
+      {super.key, this.indice, this.icone = LucideIcons.inbox, this.action, this.proposerImport = false});
   final String message;
   final String? indice;
   final IconData icone;
   final Widget? action;
 
+  /// Vrai : sans action propre, propose « Importer » si l'écran déclare un jeu d'import (tableau vide d'un module qui importe ses données).
+  final bool proposerImport;
+
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) {
+    final act = action ?? (proposerImport ? actionImporterTableauVide(context) : null);
+    return Padding(
         key: const Key('kit:vide'),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 56),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -244,7 +373,8 @@ class VideSigh extends StatelessWidget {
                         fontSize: 12,
                         height: 16 / 12))),
           ],
-          if (action != null) ...[const SizedBox(height: 12), action!],
+          if (act != null) ...[const SizedBox(height: 12), act],
         ]),
       );
+  }
 }

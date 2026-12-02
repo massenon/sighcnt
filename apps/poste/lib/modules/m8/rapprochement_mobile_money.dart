@@ -74,6 +74,10 @@ class _EtatRapprochement extends State<EcranRapprochementMobileMoney> {
             for (final x in rows) <String, Object?>{'id': x.versement['id'], ...x.versement, '_etat': x.etat}
           ];
           return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            // Coller le relevé de l'opérateur (parité CBG) : écriture réservée, commande ABSENTE sans le geste ; le moteur refuse aussi.
+            if (peut)
+              Align(alignment: Alignment.centerRight, child: BoutonSigh(key: const Key('rapprochement:coller'), libelle: 'Coller le relevé de l’opérateur', icone: LucideIcons.clipboardPaste, variante: VarianteBouton.secondaire, onPressed: () => _coller(context, c))),
+            if (peut) const SizedBox(height: 12),
             CarteSigh(titre: 'Sélection', child: FormulaireSigh(controleur: f)),
             const SizedBox(height: 16),
             KpiGrilleSigh(kpis: [
@@ -137,6 +141,39 @@ class _EtatRapprochement extends State<EcranRapprochementMobileMoney> {
       for (final r in d.versionsModalitesVersement(fiches, 'operateur'))
         if (vus.add('${r['code']}')) {...?d.modaliteVersementALaDate(fiches, 'operateur', r['code'], jour)}
     ];
+  }
+
+  void _coller(BuildContext ctx, ContexteEcran c) {
+    final form = ControleurFormulaire(const [
+      ChampDef(nom: 'releve', libelle: 'Relevé de l’opérateur (une ligne par transaction : référence ; montant ; date facultative)', type: TypeChamp.textarea, lignes: 8, col: ColChamp.plein, requis: true),
+    ]);
+    afficherModale<void>(ctx,
+        titre: 'Coller le relevé de l’opérateur',
+        sousTitre: 'Les lignes qui égalent un versement par leur référence sont rapprochées ; les autres sont refusées en le disant.',
+        corps: FormulaireSigh(controleur: form),
+        pied: (fermer) => [
+              BoutonSigh(libelle: 'Annuler', variante: VarianteBouton.secondaire, onPressed: fermer),
+              BoutonSigh(
+                  key: const Key('rapprochement:importer'),
+                  libelle: 'Rapprocher le relevé',
+                  icone: LucideIcons.checkCheck,
+                  onPressed: () {
+                    final x = form.valider();
+                    if (x == null) return;
+                    final List<({d.IssueReleve issue, Fiche? pointage})> res;
+                    try {
+                      res = importerReleveMobileMoneyPoste(c.magasin, peut: c.donnees?.matrice.droitGeste(c.role, d.gesteRapprocherMobileMoney) ?? false, role: c.role, texte: '${x['releve']}');
+                    } on RefusRapprochement catch (e) {
+                      ToastsSigh.afficher(ctx, '${e.code} : ${e.motif}', type: TypeToast.erreur, detail: e.geste, duree: const Duration(seconds: 9));
+                      return;
+                    }
+                    fermer();
+                    final faits = res.where((r) => r.pointage != null).length;
+                    final refus = [for (final r in res) if (r.issue.refus != null) '${r.issue.refus!.code} : ${r.issue.refus!.motif}'];
+                    ToastsSigh.afficher(ctx, '$faits ligne(s) rapprochée(s), ${refus.length} refusée(s).',
+                        type: refus.isEmpty ? TypeToast.succes : TypeToast.attention, detail: refus.isEmpty ? null : refus.take(3).join(' | '), duree: const Duration(seconds: 12));
+                  }),
+            ]);
   }
 
   void _pointer(BuildContext ctx, ContexteEcran c, Fiche v) {

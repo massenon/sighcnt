@@ -151,7 +151,7 @@ void main() {
       await t.pump(const Duration(seconds: 10));
     });
 
-    testWidgets('un rôle sans le geste ne voit pas l\'écran dans la navigation (RG-13)', (t) async {
+    testWidgets('un rôle sans le geste ne voit pas l\'écran dans la navigation', (t) async {
       expect(a.donnees.matrice.peutVoir('surveillant', 'm10-fiche-equipe'), isTrue);
       for (final r in ['infirmier', 'medecin', 'reception', 'caissier']) {
         expect(a.donnees.matrice.peutVoir(r, 'm10-fiche-equipe'), isFalse, reason: r);

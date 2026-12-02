@@ -5,10 +5,12 @@
 /// La prise en charge elle-même (RG-09, `repartir`) est celle de `caisse/prise_en_charge.dart` : on ne la duplique pas.
 library;
 
+import '../parametres/listes_reference.dart' show ListesReference;
 import '../format/format_fr.dart';
 import '../format/js.dart';
 import '../referentiels/regles.dart' show joursEntre;
 import '../parametres/parametres_clinique.dart' show TranchesCreances, pcTrancheCreance;
+import '../numerotation/numerotation.dart' show numeroSuivant;
 
 typedef AssFiche = Map<String, Object?>;
 
@@ -109,7 +111,7 @@ AssKpisDashboard assKpisDashboard(
 }
 
 // --- compagnies ----------------------------------------------------------------------------------------------------------------
-const assConventions = ['Signée', 'En cours de renouvellement', 'Suspendue'];
+List<String> get assConventions => ListesReference.valeurs('listes.m9.etatsConvention');
 
 String assConvention(AssFiche a) =>
     _vrai(a['convention']) ? '${a['convention']}' : 'Signée';
@@ -196,7 +198,7 @@ AssChangement assChangerCouverture(AssFiche? patient,
   }
   if (!_vrai(v['motif'])) {
     return const AssChangement.refus(
-        'Le motif du changement est obligatoire (RG-12) — c’est lui qu’on relit quand une compagnie conteste une prise en charge.');
+        'Le motif du changement est obligatoire — c’est lui qu’on relit quand une compagnie conteste une prise en charge.');
   }
   final dateEffet = '${v['dateEffet']}';
   final hist = [...historique]..sort((a, b) =>
@@ -695,13 +697,8 @@ List<AssLigneCreance> assBalanceAgee({
 }
 
 // --- relances ----------------------------------------------------------------------------------------------------------------
-const assNiveauxRelance = ['1re relance', '2e relance', 'Mise en demeure'];
-const assCanauxRelance = [
-  'Courrier remis en main propre',
-  'Courrier électronique',
-  'Courrier recommandé',
-  'Appel téléphonique',
-];
+List<String> get assNiveauxRelance => ListesReference.valeurs('listes.m9.niveauxRelance');
+List<String> get assCanauxRelance => ListesReference.valeurs('listes.m9.canauxRelance');
 const assSuitesRelance = [
   ('en_attente', 'En attente'),
   ('regularisee', 'Régularisée'),
@@ -968,16 +965,7 @@ ReglementMere assReglerMere(
         'La référence du virement ou du chèque est obligatoire.');
   }
 
-  final prefixe = 'BQ-${jour.substring(0, 4)}-';
-  var max = 0;
-  for (final e in ecritures) {
-    final n = e['numero'];
-    if (n is String && n.startsWith(prefixe)) {
-      final k = int.tryParse(n.substring(prefixe.length)) ?? 0;
-      if (k > max) max = k;
-    }
-  }
-  final numero = '$prefixe${(max + 1).toString().padLeft(5, '0')}';
+  final numero = numeroSuivant('assurances.reglements', date: jour, existants: ecritures);
   final base = <String, Object?>{
     'numero': numero,
     'date': jour,

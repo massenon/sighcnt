@@ -4,6 +4,8 @@ import '../../core/config_poste.dart';
 import 'hos_admissions.dart';
 import 'bloc_cpa.dart';
 import 'bloc_cro.dart';
+import 'bloc_dossier.dart';
+import 'bloc_programmation.dart';
 import 'bloc_cra.dart';
 import 'bloc_checklist.dart';
 import 'bloc_demande_examen.dart';
@@ -19,6 +21,7 @@ import 'surv_transfusion.dart';
 import 'surv_visites.dart';
 import 'hos_observation.dart';
 import 'hos_plan_lits.dart';
+import 'hos_poste_soins.dart';
 import 'hos_soins.dart';
 import 'hos_temperature.dart';
 
@@ -43,6 +46,9 @@ final Map<String, ConstruireEcran> ecransM3 = {
   'm3-bloc-cro': (c, cfg) => const EcranCro(),
   'm3-cr-anesthesie': (c, cfg) => const EcranCra(),
   'm3-bloc-checklist': (c, cfg) => const EcranChecklistBloc(),
+  'm3-bloc-programmation': (c, cfg) => const EcranBlocProgrammation(),
+  'm3-bloc-dossier': (c, cfg) => const EcranBlocDossier(),
+  'm3-poste-soins': (c, cfg) => const EcranPosteSoins(),
   'm3-demande-examen': (c, cfg) => const EcranDemandeExamen(),
   'm3-bons-pansements': (c, cfg) => const EcranBonsPansements(),
   'm3-sorties': (c, cfg) => const EcranSorties(),

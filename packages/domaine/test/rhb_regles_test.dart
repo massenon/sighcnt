@@ -10,7 +10,7 @@ import 'aide_vecteurs.dart';
 
 typedef F = Map<String, Object?>;
 
-const jeu = '../../apps/poste/assets/donnees/jeu';
+const jeu = '../../apps/poste/test/fixtures/jeu_demo';
 List<F> dossier(String nom) => liste(jsonDecode(File('$jeu/$nom.json').readAsStringSync()));
 List<F> actives(List<F> l) => [for (final f in l) if (f['statut'] != 'archive') f];
 
@@ -32,6 +32,29 @@ void main() {
   final auj16 = DateTime(2026, 8, 16, 12);
   final auj30 = DateTime(2026, 10, 30, 10);
 
+  // LA GARDE : aucun pourcentage de sanction ni aucun montant de prime n'est écrit dans le code (règle de paramétrage du 09/11/2026). Le barème et la grille vivent en base, le jeu livré les sème.
+  group('rien de chiffré en dur (NS 131 et NS 132)', () {
+    String source(String chemin) => File(chemin).readAsStringSync();
+    test('le domaine ne porte ni barème de sanctions ni grille de primes', () {
+      final rhb = source('lib/src/rh/rhb_regles.dart'), pai = source('lib/src/paie/pai_moteur.dart'), rha = source('lib/src/rh/rha_regles.dart');
+      expect(RegExp(r"RhbCritere\('\d").hasMatch(rhb), isFalse, reason: 'un critère construit avec ses pourcentages');
+      expect(RegExp(r'\brhbCriteres\b').hasMatch(rhb), isFalse);
+      expect(RegExp(r'rhbPrimesOrigine|RhbPrimeOrigine|rhbMontantOrigine').hasMatch(rhb), isFalse);
+      expect(RegExp(r"PaiPrime\('").hasMatch(pai), isFalse, reason: 'une prime construite avec ses montants');
+      expect(RegExp(r'paiPrimesNs132|paiMontantOrigine').hasMatch(pai), isFalse);
+      expect(rha.contains('admPrimesNs132'), isFalse);
+    });
+    test('les écrans du poste lisent le barème et la grille en base', () {
+      final ev = source('../../apps/poste/lib/modules/m10/rhb_evaluations.dart'), pr = source('../../apps/poste/lib/modules/m10/rhb_primes.dart');
+      final vues = source('../../apps/poste/lib/modules/m13/adm_vues.dart');
+      expect(RegExp(r"'(moyenne|faible)':\s*'?\d+'?\s*[,}]").hasMatch(ev), isFalse, reason: 'un pourcentage par défaut écrit dans le formulaire du barème');
+      expect(RegExp(r'moins \d+ %').hasMatch(ev), isFalse);
+      expect(ev.contains('rhbCriteres)'), isFalse);
+      expect(pr.contains('rhbPrimesOrigine'), isFalse);
+      expect(RegExp(r'admCriteresNs131|admPrimesNs132').hasMatch(vues), isFalse);
+    });
+  });
+
   group('référentiels', () {
     test('douze types de vacation, les repos et congés ne comptent pas comme du travail', () {
       expect(rhbTypesPlanning.length, 12);
@@ -46,13 +69,13 @@ void main() {
       expect(p.length, 81);
       for (final x in p) {
         final l = x['x'] as List;
-        expect(rhbPrelevement({'ponctualite': l[0], 'execution': l[1], 'attitude': l[2], 'hierarchie': l[3]}), l[4], reason: '$l');
+        expect(rhbPrelevementALaDate({'ponctualite': l[0], 'execution': l[1], 'attitude': l[2], 'hierarchie': l[3]}, baremeJeu, [], '2026-10-30'), l[4], reason: '$l');
       }
     });
 
     test('un niveau absent ne retient rien', () {
-      expect(rhbPrelevement({}), 0);
-      expect(rhbPrelevement({'ponctualite': 'inconnu'}), 0);
+      expect(rhbPrelevementALaDate({}, baremeJeu, [], '2026-10-30'), 0);
+      expect(rhbPrelevementALaDate({'ponctualite': 'inconnu'}, baremeJeu, [], '2026-10-30'), 0);
     });
   });
 
@@ -285,16 +308,16 @@ void main() {
       expect('$moy %', norm(k[3]['valeur']));
     });
 
-    test('chaque évaluation du jeu porte le prélèvement que le barème d\'origine calcule', () {
+    test('chaque évaluation du jeu porte le prélèvement que le barème EN BASE calcule', () {
       for (final x in evaluations) {
-        expect(rhbPrelevement(f(x['criteres'])), x['prelevementPct'], reason: '${x['reference']}');
+        expect(rhbPrelevementALaDate(f(x['criteres']), baremeJeu, [], rhbDateBaremeDe(x)), x['prelevementPct'], reason: '${x['reference']}');
         expect(rhbMontantPrelevement(x['salaireBrut'], x['prelevementPct']), x['prelevementMontant'], reason: '${x['reference']}');
       }
     });
 
     test('la nouvelle évaluation : 27 % de 350 000 = 94 500 ; le formulaire reprend la même règle', () {
       final n = f(f(e['creation'])['nouvelle']);
-      expect(rhbPrelevement(f(n['criteres'])), 27);
+      expect(rhbPrelevementALaDate(f(n['criteres']), baremeJeu, [], '2026-07-13'), 27);
       expect(rhbMontantPrelevement(350000, 27), 94500);
       expect(norm(e['apercuModifie']), contains('Prélèvement total 27 %'));
       expect(norm(e['apercuModifie']), contains('Montant prélevé ${norm(money(94500))}'));
@@ -337,7 +360,7 @@ void main() {
       });
     }
 
-    test('la prime d\'ancienneté : 2 % du salaire par année, à partir de deux ans, hors du brut (écart E652)', () {
+    test('la prime d\'ancienneté : 2 % du salaire par année, à partir de deux ans, hors du brut', () {
       final s0 = rhbSolde(salaireBrut: 100000, prelevementPct: 10, gardes: 0, permanences: 0, montantGarde: 0, montantPermanence: 0, montantAccueil: 0, ans: 1);
       final s3 = rhbSolde(salaireBrut: 100000, prelevementPct: 10, gardes: 0, permanences: 0, montantGarde: 0, montantPermanence: 0, montantAccueil: 0, ans: 3);
       expect(s0.primeAnciennete, 0);
@@ -359,6 +382,12 @@ void main() {
       const niveaux = <String, Object?>{'ponctualite': 'moyenne', 'execution': 'faible', 'attitude': 'bonne', 'hierarchie': 'bonne'};
       for (final m in liste(f(b['bareme'])['moteur'])) {
         final date = m['date'] as String? ?? '2026-08-16';
+        if (m['date'] == '2026-07-12') {
+          // Avant la date d'effet de la note : la maquette répondait par le barème écrit dans son code ; le poste ne lit QUE la base, aucun critère n'est en vigueur (écart voulu).
+          expect(rhbPrelevementALaDate(niveaux, bar, hist, date), 0);
+          expect(rhbCriteresALaDate(bar, hist, date), isEmpty);
+          continue;
+        }
         expect(rhbPrelevementALaDate(niveaux, bar, hist, date), m['prelevement'], reason: '${m['date']}');
         expect([for (final c in rhbCriteresALaDate(bar, hist, date)) [c.num, c.id, c.moyenne, c.faible]], m['criteres'], reason: '${m['date']}');
       }
@@ -374,11 +403,22 @@ void main() {
       expect((f(b['bareme'])['optionsCritere'] as List).map(norm), ['Bonne (aucune sanction)', 'Moyenne (− 7 %)', 'Faible à mauvaise (− 12 %)']);
     });
 
-    test('sans fiche au magasin, ou pour une évaluation sans date de barème : la note d\'origine', () {
-      expect(rhbCriteresALaDate([], [], '2026-08-16').map((c) => c.id), rhbCriteres.map((c) => c.id));
+    test('sans fiche au magasin : AUCUN critère et aucun prélèvement (jamais un barème écrit dans le code) ; sans date de barème : la date d\'effet de la note', () {
+      expect(rhbCriteresALaDate([], [], '2026-08-16'), isEmpty);
+      expect(rhbPrelevementALaDate({'ponctualite': 'faible', 'execution': 'faible'}, [], [], '2026-08-16'), 0);
       expect(rhbDateBaremeDe({}), rhbNs131DateEffet);
       expect(rhbDateBaremeDe({'dateBareme': '2026-09-01'}), '2026-09-01');
-      expect(rhbPrelevementALaDate({'ponctualite': 'moyenne', 'execution': 'faible'}, baremeJeu, [], '2026-08-16'), rhbPrelevement({'ponctualite': 'moyenne', 'execution': 'faible'}));
+    });
+
+    test('LE BARÈME DU JEU EST CELUI DE LA NOTE NS 131 : 6/10, 10/15, 6/10, 6/10, lus en base', () {
+      final cr = rhbCriteresALaDate(baremeJeu, [], '2026-07-13');
+      expect([for (final k in cr) (k.num, k.id, k.sanction('bonne'), k.sanction('moyenne'), k.sanction('faible'))],
+          [('01', 'ponctualite', 0, 6, 10), ('02', 'execution', 0, 10, 15), ('03', 'attitude', 0, 6, 10), ('04', 'hierarchie', 0, 6, 10)]);
+      // Avant la date d'effet de la note : aucun critère n'est en vigueur.
+      expect(rhbCriteresALaDate(baremeJeu, [], '2026-07-12'), isEmpty);
+      // Un pourcentage modifié en base est celui qui s'applique : rien n'est lu du code.
+      final modifie = [for (final x in baremeJeu) {...x, 'sanctions': {'bonne': 0, 'moyenne': 77, 'faible': 88}}];
+      expect(rhbPrelevementALaDate({'ponctualite': 'moyenne', 'execution': 'faible'}, modifie, [], '2026-10-30'), 77 + 88);
     });
 
     test('le prélèvement s\'applique au brut recomposé : base + primes de garde, de permanence et d\'accueil', () {
@@ -436,8 +476,16 @@ void main() {
         final fiche = f(c['fiche']);
         g = [for (final x in g) x['id'] == fiche['id'] ? fiche : x];
         h = [...liste(c['historique']), ...h.where((x) => !liste(c['historique']).any((y) => y['id'] == x['id']))];
-        for (final x in (c['echantillons'] as List).cast<List>()) {
-          expect(rhbMontantPrime(g, h, '${x[0]}', '${x[1]}', x[2] as String?), x[3], reason: '${c['lib']} → $x');
+        final echantillons = (c['echantillons'] as List).cast<List>();
+        for (final x in echantillons) {
+          var attendu = x[3];
+          // Avant la PREMIÈRE version datée que la base porte, la maquette répondait par le barème écrit dans son code ; le poste répond par cette première version (écart voulu : aucun montant dans le code).
+          final avantTout = x[2] != null && (x[2] as String).compareTo('2026-07-13') < 0;
+          if (avantTout) {
+            final dEffet = [for (final y in echantillons) if (y[0] == x[0] && y[1] == x[1] && y[2] == '2026-07-13') y[3]];
+            if (dEffet.isNotEmpty && h.where((v) => v['primeId'] == x[0]).isEmpty) attendu = dEffet.first;
+          }
+          expect(rhbMontantPrime(g, h, '${x[0]}', '${x[1]}', x[2] as String?), attendu, reason: '${c['lib']} → $x');
         }
       }
     });
@@ -473,7 +521,6 @@ void main() {
       expect(rhbMontantPrime([...grille, fiche], historique, 'prime-de-nuit', 'sage_femme'), 1300);
       expect(rhbMontantPrime([...grille, fiche], historique, 'prime-de-nuit', 'tsl'), 0);
       expect((c['echantillons'] as List), [1200, 1300, 0]);
-      expect(rhbPrimesOrigine.any((x) => x.id == 'prime-de-nuit'), isFalse);
       final def = rhbPrimesALaDate([...grille, fiche], historique).firstWhere((x) => x.id == 'prime-de-nuit');
       expect(def.mode, 'occurrence');
     });
@@ -509,8 +556,8 @@ void main() {
       expect(rhbMontantPrime(sansCaisse, h, 'caisse', 'caissiere', '2026-08-16'), 0);
       expect(rhbMontantPrime(sansCaisse, h, 'caisse', 'caissiere'), 0);
       expect(rhbMontantPrime(sansCaisse, h, 'caisse', 'infirmier'), 0);
-      // Une prime inconnue du magasin sans aucune trace : le barème d'origine reste le repli.
-      expect(rhbMontantPrime(sansCaisse, historique, 'caisse', 'caissiere'), 10000);
+      // Une prime que la base ne porte pas (ni grille, ni trace) : 0, aucun barème d'origine écrit dans le code.
+      expect(rhbMontantPrime(sansCaisse, [for (final x in historique) if (x['primeId'] != 'caisse') x], 'caisse', 'caissiere'), 0);
     });
 
     // E654 levé : un forfait se désigne par une liste datée d'agents.
@@ -659,5 +706,15 @@ void main() {
       final lignes = (f(pl['registre'])['lignes'] as List).cast<List>();
       expect(lignes.first.length, greaterThan(6));
     });
+  });
+
+  test('primes : toute fonction de la clinique peut porter une prime, y compris une fonction créée après coup (26/11/2026)', () {
+    FonctionsClinique.brancher(() => [{'code': 'technicien_biomedical', 'libelle': 'Technicien biomédical', 'statut': 'actif'}]);
+    addTearDown(FonctionsClinique.debrancher);
+    final f = rhbFonctionsDePrime(const []);
+    expect(f, contains('technicien_biomedical'));
+    expect(f, containsAll(rhbColonnesPrimes), reason: 'les fonctions de départ restent offertes');
+    final grille = [{'montants': {'technicien_biomedical': 5000, 'infirmier': 0}}];
+    expect(rhbColonnesDeGrille(grille), ['technicien_biomedical'], reason: 'la grille ne montre que les fonctions qui portent un montant');
   });
 }

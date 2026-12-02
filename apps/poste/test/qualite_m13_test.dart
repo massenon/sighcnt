@@ -247,7 +247,7 @@ void main() {
       expect(rep['Q_RECO'], 'Plutôt oui');
       expect(rep['Q_NEUF'], 'Oui');
       expect(rep['Q_LIBRE'], 'Mieux indiquer la salle');
-      expect(r['saisiPar'], isNotEmpty, reason: 'RG-12 : aucune action anonyme');
+      expect(r['saisiPar'], isNotEmpty, reason: 'Aucune action anonyme');
       expect(find.text('Réponse recueillie.'), findsOneWidget);
     });
 
@@ -289,7 +289,7 @@ void main() {
       expect(q['options'], ['Accueil', 'Caisse', 'Labo']);
       expect(q['type'], 'choix');
       expect(find.text('Modèle créé.'), findsOneWidget);
-      expect(kpi(t, 'Modèles en attente de validation'), '0', reason: 'créé par un validateur : il naît validé (lot L1)');
+      expect(kpi(t, 'Modèles en attente de validation'), '0', reason: 'créé par un validateur : il naît validé');
     });
 
     cas('Partager : un jeton de 24 caractères, jamais l’identifiant, avec son QR ; Révoquer ferme la porte sans rien effacer', (t) async {

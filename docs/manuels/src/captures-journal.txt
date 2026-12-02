@@ -1,0 +1,571 @@
+00:00 +0: loading C:/Projects/sighcnt/apps/poste/test/capture_manuel_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: capture manuel : ins-01-accueil
+00:06 +1: capture manuel : ins-02-premier-compte
+00:09 +2: capture manuel : ins-03-premier-compte-rempli
+00:13 +3: capture manuel : ins-04-code-secours
+00:16 +4: capture manuel : ins-05-rejoindre
+00:18 +5: capture manuel : ins-06-connexion
+00:20 +6: capture manuel : hub-m2
+01:09 +7: capture manuel : m2-agenda
+01:59 +8: capture manuel : m2-rendezvous
+02:39 +9: capture manuel : m2-file-attente
+03:17 +10: capture manuel : m2-file-cabinet
+03:51 +11: capture manuel : m2-agenda-medecin
+04:31 +12: capture manuel : m2-affichage
+05:11 +13: capture manuel : m2-domicile
+05:52 +14: capture manuel : m2-registre-appels
+06:30 +15: capture manuel : m2-consultations
+07:08 +16: capture manuel : hub-m1
+08:00 +17: capture manuel : m1-patients
+08:46 +18: capture manuel : m1-patient-profil
+09:46 +19: capture manuel : m1-externe
+10:49 +20: capture manuel : m1-antecedents
+11:47 +21: capture manuel : m1-pieces
+12:46 +22: capture manuel : m1-constantes
+13:45 +23: capture manuel : m1-reference
+14:53 +24: capture manuel : m1-contre-reference
+16:02 +25: capture manuel : m1-documents
+17:03 +26: capture manuel : m1-numerisation
+18:03 +27: capture manuel : m2-dossiers-consultation
+19:10 +28: capture manuel : m2-consultation-fiche
+20:18 +29: capture manuel : m2-pathologies
+21:20 +30: capture manuel : m2-ordonnances
+22:06 +31: capture manuel : m2-prescriptions
+22:47 +32: capture manuel : m2-salle-soins
+23:29 +33: capture manuel : m2-dashboard-imagerie
+24:10 +34: capture manuel : m2-imagerie-demandes
+24:48 +35: capture manuel : m2-imagerie
+25:30 +36: capture manuel : m2-imagerie-radiographie
+26:10 +37: capture manuel : m2-imagerie-mammographie
+26:51 +38: capture manuel : m2-imagerie-scanner
+27:33 +39: capture manuel : m2-imagerie-irm
+28:13 +40: capture manuel : m2-echographie-galerie
+28:54 +41: capture manuel : hub-m3
+30:20 +42: capture manuel : m3-admissions
+32:07 +43: capture manuel : m3-observation
+32:59 +44: capture manuel : m3-plan-lits
+33:45 +45: capture manuel : m3-chambres
+34:32 +46: capture manuel : m3-feuille-temperature
+35:18 +47: capture manuel : m3-soins
+36:27 +48: capture manuel : m3-administrations
+38:18 +49: capture manuel : m3-cpa
+39:55 +50: capture manuel : m3-bloc-cro
+41:28 +51: capture manuel : m3-cr-anesthesie
+43:14 +52: capture manuel : m3-bloc-checklist
+44:26 +53: capture manuel : m3-demande-examen
+45:08 +54: capture manuel : m3-bons-pansements
+46:10 +55: capture manuel : m3-surveillance
+47:46 +56: capture manuel : m3-transfusion
+49:11 +57: capture manuel : m3-glasgow
+50:36 +58: capture manuel : m3-rapport
+52:03 +59: capture manuel : m3-visites-patients
+52:53 +60: capture manuel : m3-sorties
+54:08 +61: capture manuel : m3-sortie-avis-medical
+55:11 +62: capture manuel : hub-m4
+56:11 +63: capture manuel : m4-dossier-obstetrical
+57:23 +64: capture manuel : m4-maternite
+58:33 +65: capture manuel : m4-cpn
+60:18 +66: capture manuel : m4-partogramme
+62:23 +67: capture manuel : m4-accouchements
+64:04 +68: capture manuel : m4-dossier-bebe
+65:14 +69: capture manuel : m4-cpon
+66:06 +70: capture manuel : m4-planification
+66:59 +71: capture manuel : m4-sonu
+67:47 +72: capture manuel : m4-ptme
+68:38 +73: capture manuel : m4-soins-curatifs
+69:29 +74: capture manuel : m4-comptes-rendus
+70:10 +75: capture manuel : m4-naissances
+70:50 +76: capture manuel : m4-deces
+71:32 +77: capture manuel : hub-m5
+73:05 +78: capture manuel : m5-demandes
+74:36 +79: capture manuel : m5-demandes-maternite
+75:57 +80: capture manuel : m5-demandes-hospitalisation
+77:27 +81: capture manuel : m5-resultats
+78:48 +82: capture manuel : m5-resultats-comparatif
+80:59 +83: capture manuel : m5-impression-resultats
+82:48 +84: capture manuel : m5-catalogue
+83:36 +85: capture manuel : m5-unites
+84:17 +86: capture manuel : m5-valeurs-reference
+85:00 +87: capture manuel : m5-prelevement
+85:50 +88: capture manuel : m5-stats
+87:00 +89: capture manuel : m5-reactifs
+88:06 +90: capture manuel : m5-reactifs-stats
+89:11 +91: capture manuel : m5-banque-sang
+90:13 +92: capture manuel : m5-donneurs
+91:16 +93: capture manuel : hub-m6
+92:16 +94: capture manuel : m6-pharmacie-interne
+93:20 +95: capture manuel : m6-pharmacie-externe
+94:18 +96: capture manuel : m6-dashboard
+95:18 +97: capture manuel : m6-produits
+96:19 +98: capture manuel : m6-stock-gros
+97:18 +99: capture manuel : m6-stock-detail
+98:17 +100: capture manuel : m6-transferts
+99:15 +101: capture manuel : m6-mouvements
+100:14 +102: capture manuel : m6-lots
+101:13 +103: capture manuel : m6-alertes
+102:11 +104: capture manuel : m6-inventaire
+103:08 +105: capture manuel : m6-pertes
+104:06 +106: capture manuel : m6-dispensation
+105:05 +107: capture manuel : m6-etiquetage
+106:04 +108: capture manuel : m6-point-ventes
+107:01 +109: capture manuel : m6-point-stock
+108:09 +110: capture manuel : m6-import-grand-stock
+109:05 +111: capture manuel : hub-m7
+109:26 +112: capture manuel : m7-besoins
+109:41 +113: capture manuel : m7-commandes
+110:08 +114: capture manuel : m7-livraisons
+110:40 +115: capture manuel : m7-receptions
+111:12 +116: capture manuel : m7-ecarts
+111:44 +117: capture manuel : m7-pv-reception-consommables
+112:17 +118: capture manuel : m7-pv-reception-reactifs
+112:49 +119: capture manuel : m7-fournisseurs
+113:23 +120: capture manuel : m7-factures-fournisseurs
+113:55 +121: capture manuel : hub-m8
+114:29 +122: capture manuel : m8-dashboard
+115:02 +123: capture manuel : m8-facturation
+115:37 +124: capture manuel : m8-factures
+116:12 +125: capture manuel : m8-proforma
+116:57 +126: capture manuel : m8-paiements
+117:43 +127: capture manuel : m8-reliquats
+118:33 +128: capture manuel : m8-remboursements
+119:22 +129: capture manuel : m8-facture-avoir
+120:14 +130: capture manuel : m8-factures-tiers
+120:56 +131: capture manuel : m8-caisse
+121:41 +132: capture manuel : m8-operations
+122:25 +133: capture manuel : m8-recettes
+123:06 +134: capture manuel : m8-modalites-versement
+123:51 +135: capture manuel : m8-rapprochement-mobile-money
+124:43 +136: capture manuel : hub-m9
+125:50 +137: capture manuel : m9-dashboard
+126:47 +138: capture manuel : m9-compagnies
+127:36 +139: capture manuel : m9-assures
+128:44 +140: capture manuel : m9-conventions
+130:13 +141: capture manuel : m9-prises-en-charge
+131:44 +142: capture manuel : m9-factures-assureur
+132:36 +143: capture manuel : m9-facture-mere
+133:24 +144: capture manuel : m9-historique
+134:10 +145: capture manuel : m9-creances
+134:51 +146: capture manuel : m9-relances
+135:32 +147: capture manuel : hub-mecef
+136:10 +148: capture manuel : mecef-dashboard
+136:49 +149: capture manuel : mecef-factures
+137:32 +150: capture manuel : mecef-transmission
+138:41 +151: capture manuel : mecef-avoirs
+139:29 +152: capture manuel : mecef-journal
+140:10 +153: capture manuel : mecef-boitier
+140:48 +154: capture manuel : mecef-config
+141:15 +155: capture manuel : hub-m12
+141:44 +156: capture manuel : m12-dashboard
+142:14 +157: capture manuel : m12-plan-comptable
+142:43 +158: capture manuel : m12-journaux
+143:08 +159: capture manuel : m12-ecritures
+143:45 +160: capture manuel : m12-depenses
+144:23 +161: capture manuel : m12-grand-livre
+145:03 +162: capture manuel : m12-balance
+145:46 +163: capture manuel : m12-analytique
+146:29 +164: capture manuel : m12-budgets
+147:14 +165: capture manuel : m12-immobilisations
+147:49 +166: capture manuel : m12-banques
+148:25 +167: capture manuel : m12-compte-resultat
+149:00 +168: capture manuel : m12-flux-tresorerie
+149:39 +169: capture manuel : m12-seuil-rentabilite
+150:12 +170: capture manuel : m12-etats-financiers
+150:47 +171: capture manuel : m12-baseline-2025
+151:21 +172: capture manuel : m12-echeances
+152:03 +173: capture manuel : m12-calendrier-fiscal
+152:41 +174: capture manuel : m12-cloture
+153:16 +175: capture manuel : m12-ouverture
+153:52 +176: capture manuel : hub-m10
+154:38 +177: capture manuel : m10-fiches-poste
+155:23 +178: capture manuel : m10-dashboard
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: empty
+  Actual: [
+            'Chabi Séko',
+            'BASSONGUI',
+            'Séko',
+            'BASSONGUI',
+            'BASSONGUI',
+            'Séko',
+            'Séko',
+            'Séko',
+            'BASSONGUI',
+            'Séko',
+            'Séko',
+            'BASSONGUI',
+            'BASSONGUI',
+            'Séko',
+            'BASSONGUI',
+            'Chabi Séko',
+            'BASSONGUI'
+          ]
+m10-dashboard : nom(s) réel(s) à l’écran : Chabi Séko, BASSONGUI, Séko, BASSONGUI, BASSONGUI, Séko,
+Séko, Séko, BASSONGUI, Séko, Séko, BASSONGUI, BASSONGUI, Séko, BASSONGUI, Chabi Séko, BASSONGUI
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Projects/sighcnt/apps/poste/test/capture_manuel_test.dart:246:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Projects/sighcnt/apps/poste/test/capture_manuel_test.dart line 246
+The test description was:
+  capture manuel : m10-dashboard
+════════════════════════════════════════════════════════════════════════════════════════════════════
+156:00 +178 -1: capture manuel : m10-dashboard [E]
+  Test failed. See exception logs above.
+  The test description was: capture manuel : m10-dashboard
+  
+156:00 +178 -1: capture manuel : m10-personnel
+156:37 +179 -1: capture manuel : m10-employe-profil
+157:25 +180 -1: capture manuel : m10-fiche-equipe
+158:06 +181 -1: capture manuel : m10-contrats
+159:04 +182 -1: capture manuel : m10-badges
+159:41 +183 -1: capture manuel : m10-badges-verification
+160:15 +184 -1: capture manuel : m10-badges-modeles
+160:50 +185 -1: capture manuel : m10-badges-impression
+161:26 +186 -1: capture manuel : m10-planning
+162:01 +187 -1: capture manuel : m10-propositions-planning
+162:34 +188 -1: capture manuel : m10-mes
+163:07 +189 -1: capture manuel : m10-stats-gardes
+163:48 +190 -1: capture manuel : m10-stats-permanences
+164:22 +191 -1: capture manuel : m10-stats-presence
+164:53 +192 -1: capture manuel : m10-presences
+165:25 +193 -1: capture manuel : m10-conges
+166:00 +194 -1: capture manuel : m10-missions
+166:36 +195 -1: capture manuel : m10-evaluations
+167:01 +196 -1: capture manuel : m10-sanctions
+167:32 +197 -1: capture manuel : m10-primes
+168:07 +198 -1: capture manuel : m10-evenements
+168:56 +199 -1: capture manuel : m10-participations
+170:01 +200 -1: capture manuel : m10-assurance-personnel
+170:53 +201 -1: capture manuel : m10-prestataires
+171:38 +202 -1: capture manuel : m10-securite-entretien
+172:27 +203 -1: capture manuel : hub-m11
+173:06 +204 -1: capture manuel : m11-prets-etudes
+173:41 +205 -1: capture manuel : m11-dashboard
+174:18 +206 -1: capture manuel : m11-calcul
+174:56 +207 -1: capture manuel : m11-bulletins
+175:36 +208 -1: capture manuel : m11-cotisations
+176:13 +209 -1: capture manuel : m11-heures-sup
+176:55 +210 -1: capture manuel : m11-avances
+177:33 +211 -1: capture manuel : m11-ortb
+178:07 +212 -1: capture manuel : m11-validation
+178:41 +213 -1: capture manuel : hub-m13
+179:15 +214 -1: capture manuel : m13-courriers
+179:51 +215 -1: capture manuel : m13-reunions
+180:37 +216 -1: capture manuel : m13-evenements
+181:17 +217 -1: capture manuel : m13-plan-annuel
+181:55 +218 -1: capture manuel : m13-notes-service
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: empty
+  Actual: [
+            'Chabi Séko',
+            'BASSONGUI',
+            'Séko',
+            'BASSONGUI',
+            'BASSONGUI',
+            'Séko',
+            'Séko',
+            'Séko',
+            'BASSONGUI',
+            'Séko',
+            'Séko',
+            'BASSONGUI',
+            'BASSONGUI',
+            'Séko',
+            'BASSONGUI',
+            'Chabi Séko',
+            'BASSONGUI'
+          ]
+m13-notes-service : nom(s) réel(s) à l’écran : Chabi Séko, BASSONGUI, Séko, BASSONGUI, BASSONGUI,
+Séko, Séko, Séko, BASSONGUI, Séko, Séko, BASSONGUI, BASSONGUI, Séko, BASSONGUI, Chabi Séko,
+BASSONGUI
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Projects/sighcnt/apps/poste/test/capture_manuel_test.dart:246:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Projects/sighcnt/apps/poste/test/capture_manuel_test.dart line 246
+The test description was:
+  capture manuel : m13-notes-service
+════════════════════════════════════════════════════════════════════════════════════════════════════
+182:31 +218 -2: capture manuel : m13-notes-service [E]
+  Test failed. See exception logs above.
+  The test description was: capture manuel : m13-notes-service
+  
+182:31 +218 -2: capture manuel : m13-ambulance
+183:05 +219 -2: capture manuel : m13-repertoire-ambulances
+183:40 +220 -2: capture manuel : m13-sms-journal
+184:19 +221 -2: capture manuel : m13-maintenance
+185:02 +222 -2: capture manuel : adm-validations
+185:45 +223 -2: capture manuel : adm-enquetes
+186:26 +224 -2: capture manuel : adm-satisfaction
+186:53 +225 -2: capture manuel : hub-ged
+187:15 +226 -2: capture manuel : ged-bibliotheque
+187:33 +227 -2: capture manuel : ged-workflow
+187:52 +228 -2: capture manuel : ged-archives
+188:12 +229 -2: capture manuel : hub-rap
+188:44 +230 -2: capture manuel : rapports-bibliotheque
+189:24 +231 -2: capture manuel : rapports-direction
+189:59 +232 -2: capture manuel : rapports-generateur
+190:35 +233 -2: capture manuel : rapports-historique
+191:11 +234 -2: capture manuel : hub-m14
+191:48 +235 -2: capture manuel : m14-utilisateurs
+192:27 +236 -2: capture manuel : m14-securite-utilisateurs
+193:04 +237 -2: capture manuel : m14-roles
+193:46 +238 -2: capture manuel : m14-soignants
+194:26 +239 -2: capture manuel : m14-sessions
+195:04 +240 -2: capture manuel : m14-audit
+195:42 +241 -2: capture manuel : m14-sauvegardes
+196:18 +242 -2: capture manuel : m14-mise-a-jour
+196:52 +243 -2: capture manuel : m14-taches
+197:31 +244 -2: capture manuel : hub-cfg
+198:11 +245 -2: capture manuel : cfg-organisation
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: empty
+  Actual: [
+            'BASSONGUI',
+            'Alimatou',
+            'TAKI',
+            'TAKI',
+            'Alimatou',
+            'TAKI',
+            'Alimatou',
+            'TAKI',
+            'Alimatou',
+            'TAKI',
+            'TAKI',
+            'BASSONGUI',
+            'BASSONGUI',
+            'TAKI',
+            'BASSONGUI',
+            'Alimatou',
+            'BASSONGUI',
+            'TAKI',
+            'BASSONGUI',
+            'TAKI',
+            'BASSONGUI',
+            'BASSONGUI',
+            'Alimatou',
+            'TAKI',
+            'TAKI'
+          ]
+cfg-organisation : nom(s) réel(s) à l’écran : BASSONGUI, Alimatou, TAKI, TAKI, Alimatou, TAKI,
+Alimatou, TAKI, Alimatou, TAKI, TAKI, BASSONGUI, BASSONGUI, TAKI, BASSONGUI, Alimatou, BASSONGUI,
+TAKI, BASSONGUI, TAKI, BASSONGUI, BASSONGUI, Alimatou, TAKI, TAKI
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Projects/sighcnt/apps/poste/test/capture_manuel_test.dart:246:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Projects/sighcnt/apps/poste/test/capture_manuel_test.dart line 246
+The test description was:
+  capture manuel : cfg-organisation
+════════════════════════════════════════════════════════════════════════════════════════════════════
+198:52 +245 -3: capture manuel : cfg-organisation [E]
+  Test failed. See exception logs above.
+  The test description was: capture manuel : cfg-organisation
+  
+198:52 +245 -3: capture manuel : cfg-branding
+199:26 +246 -3: capture manuel : cfg-tarifs
+200:01 +247 -3: capture manuel : cfg-imagerie-catalogue
+200:34 +248 -3: capture manuel : cfg-entetes
+201:07 +249 -3: capture manuel : cfg-types-piece
+201:40 +250 -3: capture manuel : cfg-rappels
+202:19 +251 -3: capture manuel : cfg-certificats
+202:54 +252 -3: capture manuel : cfg-natures-facture
+203:27 +253 -3: capture manuel : cfg-centres-couts
+204:02 +254 -3: capture manuel : cfg-regles
+204:35 +255 -3: capture manuel : cfg-fiscalite
+205:11 +256 -3: capture manuel : cfg-comptabilite
+205:48 +257 -3: capture manuel : cfg-bareme-aib
+206:43 +258 -3: capture manuel : cfg-notifications
+207:27 +259 -3: capture manuel : cfg-compte
+208:02 +260 -3: capture manuel : cfg-modules
+208:36 +261 -3: capture manuel : cfg-systeme
+208:57 +262 -3: capture manuel : cfg-poste
+209:26 +263 -3: capture manuel : cfg-pair
+209:58 +264 -3: capture manuel : cfg-smtp
+210:32 +265 -3: capture manuel : cfg-sms
+211:05 +266 -3: capture manuel : hub-imp
+211:38 +267 -3: capture manuel : imp-accueil
+212:11 +268 -3: capture manuel : imp-patients
+212:56 +269 -3: capture manuel : imp-personnel
+213:45 +270 -3: capture manuel : imp-actes
+214:22 +271 -3: capture manuel : imp-tarifs-produits
+215:04 +272 -3: capture manuel : imp-analyses
+215:41 +273 -3: capture manuel : imp-fournisseurs
+216:14 +274 -3: capture manuel : imp-assureurs
+216:45 +275 -3: capture manuel : imp-souscripteurs
+217:19 +276 -3: capture manuel : imp-plan-comptable
+218:25 +277 -3: capture manuel : imp-soldes-ouverture
+219:05 +278 -3: capture manuel : imp-produits-referentiel
+219:42 +279 -3: capture manuel : imp-emplacements
+220:23 +280 -3: capture manuel : imp-stock-detail-initial
+221:04 +281 -3: capture manuel : imp-transfert-lignes
+221:52 +282 -3: capture manuel : imp-inventaire-comptage
+223:24 +283 -3: capture manuel : imp-natures-facture
+224:05 +284 -3: capture manuel : imp-centres-couts
+224:35 +285 -3: capture manuel : imp-catalogue-imagerie
+225:21 +286 -3: capture manuel : imp-unites-labo
+226:23 +287 -3: capture manuel : imp-prestataires
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: empty
+  Actual: ['SANNI', 'Idrissou', 'Idrissou', 'SANNI', 'SANNI', 'SANNI']
+imp-prestataires : nom(s) réel(s) à l’écran : SANNI, Idrissou, Idrissou, SANNI, SANNI, SANNI
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Projects/sighcnt/apps/poste/test/capture_manuel_test.dart:246:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Projects/sighcnt/apps/poste/test/capture_manuel_test.dart line 246
+The test description was:
+  capture manuel : imp-prestataires
+════════════════════════════════════════════════════════════════════════════════════════════════════
+227:33 +287 -4: capture manuel : imp-prestataires [E]
+  Test failed. See exception logs above.
+  The test description was: capture manuel : imp-prestataires
+  
+227:33 +287 -4: capture manuel : imp-garanties
+228:25 +288 -4: capture manuel : imp-couvertures-assurance
+229:18 +289 -4: capture manuel : imp-immobilisations
+230:05 +290 -4: capture manuel : imp-budgets
+230:56 +291 -4: capture manuel : imp-courriers
+231:37 +292 -4: capture manuel : hub-mere
+232:17 +293 -4: capture manuel : mere-supervision
+232:51 +294 -4: capture manuel : mere-appareils
+233:25 +295 -4: capture manuel : mere-demandes-acces
+233:59 +296 -4: capture manuel : mere-conflits
+234:32 +297 -4: capture manuel : mere-a-traiter
+235:06 +298 -4: capture manuel : mere-journal-operations
+235:41 +299 -4: capture manuel : mere-plages-baux
+236:15 +300 -4: capture manuel : mere-lots-tournee
+236:52 +301 -4: capture manuel : mere-journal-technique
+237:27 +302 -4: capture manuel : mere-sauvegardes
+238:03 +303 -4: capture manuel : mere-cle-clinique
+238:39 +304 -4: capture manuel : mere-integrite
+239:18 +305 -4: capture manuel : mere-reinit
+240:03 +306 -4: capture manuel : mere-relais
+240:54 +307 -4: capture manuel : mere-indicateurs
+241:29 +308 -4: capture manuel : mere-service
+242:02 +309 -4: capture manuel : mere-base
+242:34 +310 -4: capture manuel : mere-reseau
+243:08 +311 -4: capture manuel : mere-planificateur
+243:51 +312 -4: capture manuel : mere-notifications
+244:54 +313 -4: capture manuel : mere-mise-en-service
+245:29 +314 -4: capture manuel : mere-mises-a-jour
+246:18 +315 -4: capture manuel : mere-import
+248:57 +316 -4: capture manuel : hub-rls
+253:19 +317 -4: capture manuel : rls-tableau
+254:39 +318 -4: capture manuel : rls-appareils
+255:37 +319 -4: capture manuel : rls-boites
+256:21 +320 -4: capture manuel : rls-codes
+256:56 +321 -4: capture manuel : rls-indicateurs
+257:27 +322 -4: capture manuel : rls-alertes
+258:11 +323 -4: capture manuel : rls-journal
+259:01 +324 -4: capture manuel : rls-superadmin
+259:41 +325 -4: capture manuel : rls-parametres
+260:34 +326 -4: capture manuel : rls-hebergement
+262:22 +327 -4: capture manuel : rls-sauvegarde
+263:32 +328 -4: capture manuel : rls-opacite
+264:18 +329 -4: capture manuel : hub-pil
+265:12 +330 -4: capture manuel : dash-direction
+266:07 +331 -4: capture manuel : dash-da
+266:55 +332 -4: capture manuel : dash-croise
+267:35 +333 -4: capture manuel : dash-admin
+268:29 +334 -4: capture manuel : m4-stats-maternite
+269:20 +335 -4: capture manuel : m2-stats-echographie
+270:02 +336 -4: capture manuel : m5-stats-examens
+270:58 +337 -4: capture manuel : m2-stats-consultations
+271:35 +338 -4: capture manuel : m3-stats-bloc
+272:18 +339 -4: capture manuel : m3-stats-hospitalisations
+272:54 +340 -4: capture manuel : m10-cout-agent
+273:38 +341 -4: capture manuel : m12-rentabilite-groupes
+275:33 +342 -4: capture manuel : m12-tableau-decisionnel
+276:19 +343 -4: capture manuel : m12-bfr
+277:13 +344 -4: capture manuel : m12-cout-activite
+278:03 +345 -4: capture manuel : hub-dash
+278:51 +346 -4: capture manuel : dash-medecin
+279:44 +347 -4: capture manuel : dash-infirmier
+281:27 +348 -4: capture manuel : dash-pharmacien
+283:05 +349 -4: capture manuel : dash-laborantin
+284:54 +350 -4: capture manuel : dash-stock
+285:37 +351 -4: capture manuel : dash-caissier
+286:26 +352 -4: capture manuel : dash-comptable
+287:13 +353 -4: capture manuel : dash-rh
+287:58 +354 -4: capture manuel : dash-receptionniste
+288:58 +355 -4: capture manuel : dash-admin-agent
+289:49 +356 -4: capture manuel : dash-ambulancier
+290:26 +357 -4: capture manuel : dash-aide-soignant
+290:57 +358 -4: capture manuel : dash-echographiste
+291:24 +359 -4: capture manuel : dash-surveillant
+292:10 +360 -4: capture manuel : dash-assistant-comptable
+292:35 +361 -4: capture manuel : dash-chirurgien
+293:09 +362 -4: capture manuel : dash-anesthesiste
+293:59 +363 -4: capture manuel : dash-aide-comptable
+294:35 +364 -4: capture manuel : dash-maternite
+295:08 +365 -4: capture manuel : dash-patient
+295:28 +366 -4: capture manuel : index
+295:51 +367 -4: capture manuel : auth-forgot
+296:23 +368 -4: capture manuel : auth-reset
+296:58 +369 -4: capture manuel : auth-2fa
+297:35 +370 -4: capture manuel : auth-lock
+297:59 +371 -4: capture manuel : error-404
+298:18 +372 -4: capture manuel : error-403
+298:39 +373 -4: capture manuel : plan-du-site
+298:56 +374 -4: capture manuel : aide-apropos
+299:17 +375 -4: capture manuel : parametres-hub
+300:09 +376 -4: capture manuel : contact-editeur
+300:44 +377 -4: capture manuel : m1-dossier-medical
+301:18 +378 -4: capture manuel : m1-dossier-etendu
+301:52 +379 -4: capture manuel : m2-dossier-consultation-nouveau
+302:27 +380 -4: capture manuel : m2-ordonnance-nouvelle
+303:21 +381 -4: capture manuel : m2-imagerie-cr
+303:50 +382 -4: capture manuel : m6-inventaire-feuille
+304:12 +383 -4: capture manuel : m1-patient-nouveau
+304:32 +384 -4: capture manuel : m4-dossier-obstetrical-nouveau
+305:14 +385 -4: capture manuel : m2-visites
+306:08 +386 -4: capture manuel : cfg-catalogue
+306:54 +387 -4: capture manuel : m1-certificats-externes
+307:23 +388 -4: capture manuel : enquete-publique
+307:46 +389 -4: (tearDownAll)
+307:46 +389 -4: Some tests failed.
+
+Failing tests:
+  C:/Projects/sighcnt/apps/poste/test/capture_manuel_test.dart: capture manuel : cfg-organisation
+  C:/Projects/sighcnt/apps/poste/test/capture_manuel_test.dart: capture manuel : imp-prestataires
+  C:/Projects/sighcnt/apps/poste/test/capture_manuel_test.dart: capture manuel : m10-dashboard
+  C:/Projects/sighcnt/apps/poste/test/capture_manuel_test.dart: capture manuel : m13-notes-service
+FINI

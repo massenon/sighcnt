@@ -5,6 +5,7 @@ import '../../core/config_poste.dart';
 import 'acc_ecrans.dart';
 import 'ins_ecrans.dart';
 import 'acc_support.dart';
+import 'ast_ecran.dart';
 
 typedef ConstruireEcran = Widget Function(BuildContext contexte, ConfigPoste config);
 
@@ -26,6 +27,7 @@ final Map<String, ConstruireEcran> ecransAUTH = {
   'error-403': (c, cfg) => page403,
   'plan-du-site': (c, cfg) => const EcranPlanDuSite(),
   'aide-apropos': (c, cfg) => const EcranAide(),
+  'sup-assistant': (c, cfg) => const EcranAssistant(),
   'parametres-hub': (c, cfg) => EcranParametresHub(estMere: cfg.estMere),
   'contact-editeur': (c, cfg) => const EcranContactEditeur(),
 };

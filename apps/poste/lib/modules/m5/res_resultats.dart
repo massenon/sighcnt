@@ -323,6 +323,18 @@ class _EtatResultats extends State<EcranResultats> {
               texte: (r) => '${r['conclusion'] ?? '—'}',
               rendu: (_, r) => badgeConclusion(r['conclusion'])),
           const ColonneTableau(cle: 'valideTechniquePar', libelle: 'Validation technique'),
+          // Lot A2 : la variation brutale SIGNALE (seuils validés seulement), elle ne retient jamais la validation.
+          ColonneTableau(
+              cle: 'variationBrutale',
+              libelle: 'Variation brutale',
+              valeur: (r) => alertesDe(r, jeuLaboDe(c, p.session)).length,
+              texte: (r) => '${alertesDe(r, jeuLaboDe(c, p.session)).length}',
+              rendu: (_, r) {
+                final n = alertesDe(r, jeuLaboDe(c, p.session)).length;
+                return n == 0
+                    ? Text('—', style: styleLabo(12, couleur: JetonsShell.slate300))
+                    : BadgeSigh('${nombre(n)} variable(s) signalée(s)', key: Key('res:alerte-validation:${r['reference']}'), ton: TonSigh.attention);
+              }),
         ],
         lignes: lignes,
         taillePage: 12,
@@ -331,7 +343,11 @@ class _EtatResultats extends State<EcranResultats> {
         alClicLigne: (r) => afficherTiroir<void>(ctx,
             titre: '${r['analyse']}',
             sousTitre: '${r['patient']} — ${r['reference']}',
-            corps: detailDemande(r),
+            corps: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              if (_noteAlertes(evaluationsDe(r, jeuLaboDe(c, p.session)))
+                  case final n?) ...[n, const SizedBox(height: 12)],
+              detailDemande(r),
+            ]),
             pied: (_) => [
                   BoutonSigh(
                       libelle: 'Relire et corriger',
@@ -375,6 +391,25 @@ class _EtatResultats extends State<EcranResultats> {
   }
 
   static bool _vrai2(Object? v) => v != null && v != false && v != '' && v != 0;
+
+  /// La note d'alerte de variation brutale d'une mesure (`null` : rien à signaler). Elle SIGNALE : relire avant de signer, jamais un blocage.
+  /// [ev] : les évaluations d'une mesure (`evaluationsDe`) — l'alerte levée ET la variation non évaluée faute de délai, que l'on ne confond pas avec « pas d'alerte ».
+  static Widget? _noteAlertes(List<AlerteDeMesure> ev) {
+    final al = [for (final x in ev) if (x.alerte.alerte) x];
+    final non = [for (final x in ev) if (x.alerte.nonEvalue == 'delai') x];
+    if (al.isEmpty && non.isEmpty) return null;
+    final blocs = <String>[
+      if (al.isNotEmpty)
+        'Variation brutale signalée sur ${nombre(al.length)} variable(s) par rapport à la mesure précédente rendue. Ce signalement n’empêche pas la validation : il demande une relecture avant de signer.\n${[
+          for (final x in al) '${x.variable['libelle']} : ${texteVariation(x.variation, x.suffixe)}. ${texteAlerte(x.alerte, x.suffixe)}.'
+        ].join('\n')}',
+      if (non.isNotEmpty)
+        'Variation non évaluée sur ${nombre(non.length)} variable(s) : « non évalué » ne veut pas dire « pas d’alerte ».\n${[
+          for (final x in non) '${x.variable['libelle']} : ${texteNonEvalue(x.alerte)}.'
+        ].join('\n')}',
+    ];
+    return NoteSigh(blocs.join('\n'), key: const Key('res:validation:note-alertes'), ton: al.isNotEmpty ? TonSigh.attention : TonSigh.info, icone: LucideIcons.activity);
+  }
 
   // --- 3. Rendus au prescripteur --------------------------------------------------------------------------------------
 
@@ -444,10 +479,14 @@ class _EtatResultats extends State<EcranResultats> {
             key: Key('res:compte-rendu:${r['reference']}'),
             icone: LucideIcons.fileText,
             libelle: 'Compte rendu complet du patient',
-            onPressed: () => imprimerCompteRendu(ctx, r['patientId'], [
+            onPressed: () => imprimerCompteRendu(
+                ctx,
+                r['patientId'],
+                [
                   for (final d in c.magasin.collection('demandesAnalyses').actives)
                     if (d['patientId'] == r['patientId']) d
-                ])),
+                ],
+                profil: p0(c))),
         BoutonIcone(
             key: Key('res:imprimer:${r['reference']}'),
             icone: LucideIcons.printer,
@@ -486,10 +525,19 @@ class _EtatResultats extends State<EcranResultats> {
       ToastsSigh.afficher(ctx, cont.motif ?? '', type: TypeToast.erreur);
       return;
     }
+    final evals = evaluationsDe(r, jeuLaboDe(c, p.session));
+    final alertes = [for (final x in evals) if (x.alerte.alerte) x];
+    final nonEvalues = [for (final x in evals) if (x.alerte.nonEvalue == 'delai') x];
+    final avertissement = (alertes.isEmpty
+            ? ''
+            : 'Variation brutale signalée (seuils validés) : ${[for (final x in alertes) '${x.variable['libelle']} ${texteVariation(x.variation, x.suffixe)}'].join(' ; ')}. Ce signalement n’empêche pas la validation : relire avant de signer.\n\n') +
+        (nonEvalues.isEmpty
+            ? ''
+            : 'Variation non évaluée (« non évalué » ne veut pas dire « pas d’alerte ») : ${[for (final x in nonEvalues) '${x.variable['libelle']} (${texteNonEvalue(x.alerte).replaceFirst('Variation non évaluée : ', '')})'].join(' ; ')}. Cela n’empêche pas la validation.\n\n');
     confirmerSigh(ctx,
             titre: interim ? 'Valider par intérim ?' : 'Validation biologique',
             message:
-                'Le résultat de ${r['analyse']} pour ${r['patient']} deviendra visible du prescripteur et fera foi.\n\n${interim ? 'Vous portez cette validation en l’absence du biologiste médical : votre qualité d’intérimaire sera portée sur le compte rendu.\n\n' : ''}Au-delà, une correction donnera une version rectificative et le prescripteur sera averti que ce qu’il a lu a changé. Avez-vous relu l’ensemble des valeurs ?',
+                'Le résultat de ${r['analyse']} pour ${r['patient']} deviendra visible du prescripteur et fera foi.\n\n$avertissement${interim ? 'Vous portez cette validation en l’absence du biologiste médical : votre qualité d’intérimaire sera portée sur le compte rendu.\n\n' : ''}Au-delà, une correction donnera une version rectificative et le prescripteur sera averti que ce qu’il a lu a changé. Avez-vous relu l’ensemble des valeurs ?',
             libelleOk: interim ? 'Valider par intérim' : 'Valider biologiquement')
         .then((ok) {
       if (!ok || !ctx.mounted) return;
@@ -520,7 +568,7 @@ class _EtatResultats extends State<EcranResultats> {
   // --- La rectification ---------------------------------------------------------------------------------------------
 
   void _demanderRectification(BuildContext ctx, ContexteEcran c, Fiche r,
-      Map<String, Object?> valeurs, String commentaire) {
+      Map<String, Object?> valeurs, String commentaire, [Map<String, Object?> riches = const {}]) {
     final motif = ControleurFormulaire([
       const ChampDef(
           nom: 'motif',
@@ -593,6 +641,8 @@ class _EtatResultats extends State<EcranResultats> {
                     return;
                   }
                   _ecrire(c, r, g);
+                  // La mise en forme des textes rédigés suit la version rectificative (le texte brut, lui, est dans les valeurs que la rectification écrit).
+                  if (riches.values.any((x) => x != null)) c.magasin.collection('demandesAnalyses').mettreAJour(r['id'], riches, journaliser: false);
                   c.magasin.journaliser('Rectification de résultat', 'M5', 'ResultatAnalyse',
                       '${r['reference']}', {'version': version, 'valeurs': r['valeurs']},
                       {'version': version + 1, 'motif': v['motif']});
@@ -633,14 +683,14 @@ class _EtatResultats extends State<EcranResultats> {
             ecran: ctx,
             demande: r,
             variables: variables,
-            surEnregistrer: (valeurs, resume, anormales, general, valideur, valider) =>
-                _enregistrer(ctx, c, r, valeurs, resume, anormales, general, valideur, valider),
-            surRectifier: (valeurs, general) =>
-                _demanderRectification(ctx, c, r, valeurs, general)));
+            surEnregistrer: (valeurs, resume, anormales, general, valideur, valider, riches) =>
+                _enregistrer(ctx, c, r, valeurs, resume, anormales, general, valideur, valider, riches),
+            surRectifier: (valeurs, general, riches) =>
+                _demanderRectification(ctx, c, r, valeurs, general, riches)));
   }
 
   void _enregistrer(BuildContext ctx, ContexteEcran c, Fiche r, Map<String, Object?> valeurs,
-      String resume, int anormales, String general, String valideur, bool valider) {
+      String resume, int anormales, String general, String valideur, bool valider, [Map<String, Object?> riches = const {}]) {
     final maintenant = c.aujourdhui.toUtc().toIso8601String();
     final undo = c.magasin.collection('demandesAnalyses').mettreAJour(r['id'], {
       'valeurs': valeurs,
@@ -649,6 +699,7 @@ class _EtatResultats extends State<EcranResultats> {
       'conclusion': anormales > 0 ? 'Anormal' : 'Normal',
       'anormales': anormales,
       'commentaireGeneral': general.isEmpty ? null : general,
+      ...riches,
       'laborantin': valideur,
       // PREMIER VERROU SEULEMENT. La validation biologique est un second geste, porté depuis l'onglet dédié après relecture.
       'etatAnalyse': valider ? 'valide_technique' : 'saisi',
@@ -673,7 +724,7 @@ class _EtatResultats extends State<EcranResultats> {
 }
 
 typedef _SurEnregistrer = void Function(Map<String, Object?> valeurs, String resume,
-    int anormales, String general, String valideur, bool valider);
+    int anormales, String general, String valideur, bool valider, Map<String, Object?> riches);
 
 /// Le corps de la modale de saisie : une ligne par variable (champ qui convient au type, unité, références du LOT en service à la date de la
 /// demande, écart calculé À LA SAISIE), le commentaire général du compte rendu et le validateur.
@@ -692,7 +743,7 @@ class _ModaleSaisie extends StatefulWidget {
   final Fiche demande;
   final List<Fiche> variables;
   final _SurEnregistrer surEnregistrer;
-  final void Function(Map<String, Object?> valeurs, String general) surRectifier;
+  final void Function(Map<String, Object?> valeurs, String general, Map<String, Object?> riches) surRectifier;
 
   @override
   State<_ModaleSaisie> createState() => _EtatModaleSaisie();
@@ -704,6 +755,13 @@ class _EtatModaleSaisie extends State<_ModaleSaisie> {
   };
   final Map<String, TextEditingController> _libres = {};
   final TextEditingController _general = TextEditingController();
+
+  /// LA MISE EN FORME DES TEXTES RÉDIGÉS (décision de la Direction du 25/11/2026 : résultats « texte » et commentaire du laboratoire à l'éditeur riche). Le texte brut reste où il était
+  /// (`valeurs[code]`, `commentaireGeneral` : bornes, résumé, impression, exports inchangés) ; le document Delta est rangé à côté (`valeursRiche[code]`, `commentaireGeneralRiche`).
+  late final Map<String, String> _riches = {
+    for (final e in ((widget.demande['valeursRiche'] as Map?) ?? const {}).entries) '${e.key}': '${e.value}',
+  };
+  String _generalRiche = '';
   String _motif = '';
   late String _valideur;
   late final List<String> _valideurs = [
@@ -791,14 +849,16 @@ class _EtatModaleSaisie extends State<_ModaleSaisie> {
           onChanged: (t) => setState(() => _saisies[code] = t));
     }
     if (type == 'texte') {
-      return TextField(
+      // Un résultat RÉDIGÉ : l'éditeur riche (25/11/2026). Un ancien résultat en texte brut s'ouvre converti sans perte ; le texte brut reste la valeur du résultat.
+      return EditeurTexteRiche(
           key: Key('res:champ:$code'),
-          controller: ctl,
-          minLines: 2,
-          maxLines: 2,
-          style: styleSaisie,
-          decoration: deco(),
-          onChanged: (t) => setState(() => _saisies[code] = t));
+          valeur: _riches[code] ?? deltaDeValeur(_saisies[code]),
+          hauteur: 120,
+          onChanged: (d) => setState(() {
+                _riches[code] = d;
+                _saisies[code] = texteRicheVide(d) ? '' : texteRicheEnTexte(d);
+                ctl.text = '${_saisies[code]}';
+              }));
     }
     return TextField(
         key: Key('res:champ:$code'),
@@ -848,12 +908,24 @@ class _EtatModaleSaisie extends State<_ModaleSaisie> {
     // Une RECTIFICATION si le résultat était déjà validé biologiquement — jamais un écrasement.
     if (estRendu(_r['etatAnalyse'])) {
       Navigator.of(context).pop();
-      widget.surRectifier({..._saisies}, _general.text);
+      widget.surRectifier({..._saisies}, _general.text, _champsRiches);
       return;
     }
     Navigator.of(context).pop();
     widget.surEnregistrer(
-        {..._saisies}, resume, anormales.length, _general.text, _valideur, valider);
+        {..._saisies}, resume, anormales.length, _general.text, _valideur, valider, _champsRiches);
+  }
+
+  /// Les champs de mise en forme à écrire à côté du texte brut (vides : `null`, rien n'est gardé d'un texte effacé).
+  Map<String, Object?> get _champsRiches {
+    final valeurs = {
+      for (final e in _riches.entries)
+        if (!texteRicheVide(e.value) && widget.variables.any((v) => '${v['code']}' == e.key && v['type'] == 'texte')) e.key: e.value
+    };
+    return {
+      'valeursRiche': valeurs.isEmpty ? null : valeurs,
+      'commentaireGeneralRiche': texteRicheVide(_generalRiche) || _general.text.trim().isEmpty ? null : _generalRiche,
+    };
   }
 
   Widget _cellule(Widget w, {bool droite = false}) => Padding(
@@ -982,17 +1054,22 @@ class _EtatModaleSaisie extends State<_ModaleSaisie> {
                 ],
                 surChange: (x) => setState(() {
                       _motif = x;
-                      if (_motif.isNotEmpty) _general.text = _motif;
+                      if (_motif.isNotEmpty) {
+                        _general.text = _motif;
+                        _generalRiche = texteRicheDepuisTexte(_motif);
+                      }
                     })),
             const SizedBox(height: 8),
-            TextField(
+            // Le commentaire du laboratoire est un texte rédigé : l'éditeur riche (25/11/2026), texte brut gardé sous `commentaireGeneral`.
+            EditeurTexteRiche(
                 key: const Key('res:general'),
-                controller: _general,
-                minLines: 2,
-                maxLines: 2,
-                style: styleSaisie,
-                decoration: decorationChamp(
-                    indicatif: 'Commentaire libre sur l’échantillon ou le compte rendu')),
+                valeur: _generalRiche,
+                hauteur: 120,
+                indicatif: 'Commentaire libre sur l’échantillon ou le compte rendu',
+                onChanged: (d) => setState(() {
+                      _generalRiche = d;
+                      _general.text = texteRicheVide(d) ? '' : texteRicheEnTexte(d);
+                    })),
           ])),
       const SizedBox(height: 12),
       const LibelleChamp('Validé par'),

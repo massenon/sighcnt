@@ -8,6 +8,7 @@ import '../../donnees/magasin.dart';
 import '../../kit/kit.dart';
 import '../../shell/contexte_ecran.dart';
 import 'commun_m1.dart';
+import 'elements_medicaux.dart' show enrichirElementsMedicaux;
 import 'fiche.dart';
 import 'fiche_impression.dart';
 
@@ -24,7 +25,7 @@ List<ChampDef> champsPatient(ContexteEcran c, Fiche? r) {
     return d != null && d.isAfter(c.aujourdhui);
   }
 
-  return [
+  final tous = <ChampDef>[
     const ChampDef.section('Identification'),
     const ChampDef(nom: 'nom', libelle: 'Nom', requis: true),
     const ChampDef(nom: 'prenom', libelle: 'Prénom(s)', requis: true),
@@ -65,60 +66,82 @@ List<ChampDef> champsPatient(ContexteEcran c, Fiche? r) {
         options: [for (final g in patGroupesSanguins) OptionChamp(g)]),
     const ChampDef.section('Coordonnées'),
     const ChampDef(nom: 'telephone', libelle: 'Téléphone', type: TypeChamp.tel, requis: true),
-    ChampDef(nom: 'quartier', libelle: 'Quartier', type: TypeChamp.select, options: [for (final q in quartiers) OptionChamp(q)]),
+    // Le quartier est une SAISIE LIBRE : un patient peut venir d'ailleurs, aucune liste n'est imposée et rien ne bloque l'ouverture du dossier. Les quartiers déjà connus au répertoire
+    // ne sont que des SUGGESTIONS sous le champ.
+    ChampDef(nom: 'quartier', libelle: 'Quartier', indicatif: 'Quartier ou localité (saisie libre)', suggestions: quartiers),
     const ChampDef(nom: 'adresse', libelle: 'Adresse', col: ColChamp.plein),
     const ChampDef(nom: 'personneAPrevenir', libelle: 'Personne à prévenir', col: ColChamp.plein),
-    const ChampDef(
+    // E5201 : trois états (vide = non renseigné, jamais présumé consentant). Une modification qui n'y touche pas le laisse intact.
+    ChampDef(
         nom: 'consentementSms',
-        libelle: 'Accepte de recevoir des SMS de la clinique',
-        type: TypeChamp.case_,
+        libelle: 'Consentement aux SMS',
+        type: TypeChamp.select,
         col: ColChamp.plein,
-        aide: 'Rappels de rendez-vous et vœux. Aucune donnée de santé ne part par SMS. Décocher dès que le patient refuse : aucun message ne lui sera plus envoyé, et les envois déjà planifiés sont retirés.'),
+        recherche: false,
+        options: [for (final e in smsLibellesChoixConsentement.entries) OptionChamp(e.key, e.value)],
+        aide: 'Rappels de rendez-vous et vœux. Aucune donnée de santé ne part par SMS. Laisser vide tant que le patient n’a pas été interrogé : sans réponse, aucun SMS ne lui est envoyé. Refuser retire les envois déjà planifiés. Le changement est daté, signé et journalisé.'),
     const ChampDef.section('Éléments médicaux'),
     ChampDef(
         nom: 'antecedents',
         libelle: 'Antécédents',
         type: TypeChamp.multiselect,
         col: ColChamp.plein,
-        options: [for (final a in patAntecedents) if (a != 'Aucun antécédent notable') OptionChamp(a)],
-        aide: 'Repris automatiquement sur toute prescription et à la dispensation en pharmacie. Laisser vide si aucun antécédent notable.'),
+        options: [for (final a in patAntecedents) if (a != patAucunAntecedent) OptionChamp(a)],
+        saisieLibre: true,
+        aide: 'Repris automatiquement sur toute prescription et à la dispensation en pharmacie. Choisir dans la liste ou saisir un antécédent absent de la liste (il y sera ajouté). Laisser vide si aucun antécédent notable.'),
     const ChampDef(nom: 'antecedentsAutres', libelle: 'Autres antécédents (texte libre)', col: ColChamp.plein),
     ChampDef(
         nom: 'allergies',
         libelle: 'Allergies connues',
         type: TypeChamp.multiselect,
         col: ColChamp.plein,
-        options: [for (final a in patAllergies) if (a != 'Aucune allergie connue') OptionChamp(a)],
-        aide: 'Toute allergie déclarée bloque la délivrance du produit correspondant (M6). Laisser vide si aucune allergie connue.'),
+        options: [for (final a in patAllergies) if (a != patAucuneAllergie) OptionChamp(a)],
+        saisieLibre: true,
+        aide: 'Choisir dans la liste ou saisir une allergie absente de la liste (elle y sera ajoutée pour les saisies suivantes). Laisser vide si aucune allergie connue.'),
     const ChampDef(nom: 'traitementEnCours', libelle: 'Traitement en cours', col: ColChamp.plein),
     const ChampDef.section('Couverture assurance (M9)'),
     ChampDef(
         nom: 'assureur',
         libelle: 'Compagnie d’assurance',
         type: TypeChamp.select,
-        options: [for (final a in patAssureurs) OptionChamp(a.$1, a.$2)]),
+        options: [for (final a in c.magasin.collection('assureurs').actives) OptionChamp('${a['code']}', '${a['nom']}')]),
     const ChampDef(nom: 'numeroPolice', libelle: 'Numéro de police'),
     const ChampDef(nom: 'tauxPriseEnCharge', libelle: 'Taux de prise en charge (%)', type: TypeChamp.nombre),
     const ChampDef(
         nom: 'carteExpiration',
         libelle: 'Expiration de la carte',
         type: TypeChamp.date,
-        aide: 'RG-09 — au-delà de cette date, la facturation est intégrale au patient.'),
+        aide: 'Au-delà de cette date, la facturation est intégrale au patient.'),
+  ];
+  // On ne saisit ni ne modifie ce qu'on n'a pas le droit de lire : un champ dont la catégorie est refusée au profil ne figure pas au formulaire (le papier de la
+  // modale ne doit pas montrer ce que la fiche masque). Une section dont tous les champs ont disparu disparaît aussi.
+  final acces = AccesSensible.de(c);
+  final garde = [
+    for (final d in tous)
+      if (d.type == TypeChamp.section || acces.peutLireChamp(d.nom)) d
+  ];
+  return [
+    for (var i = 0; i < garde.length; i++)
+      if (garde[i].type != TypeChamp.section || (i + 1 < garde.length && garde[i + 1].type != TypeChamp.section)) garde[i]
   ];
 }
 
-/// La transformation d'un dossier à l'enregistrement (celle du domaine) PLUS le consentement SMS tracé : activé par défaut, retirable, date et auteur du changement (RG-12, lot SMS-R).
-Fiche patTransformerPatientSms(ContexteEcran c, Map<String, Object?> saisie, Fiche? existante) =>
-    smsTracerConsentement(patTransformerPatient(saisie, existante, c.aujourdhui), existante, defautActif: true, maintenant: c.aujourdhui, par: acteur(c).nom);
+/// La transformation d'un dossier à l'enregistrement (celle du domaine) PLUS le consentement SMS tracé : TROIS états, jamais présumé (E5201, parité CBG), date et auteur du changement (RG-12).
+Fiche patTransformerPatientSms(ContexteEcran c, Map<String, Object?> saisie, Fiche? existante) {
+  final v = patTransformerPatient(saisie, existante, c.aujourdhui, assureurs: c.magasin.collection('assureurs').actives);
+  // Une allergie ou un antécédent saisi hors liste n'empêche rien : il entre au référentiel pour les saisies suivantes.
+  enrichirElementsMedicaux(c.magasin, allergies: patListe(v['allergies']), antecedents: patListe(v['antecedents']));
+  return smsAppliquerConsentement(v, existante, c.aujourdhui, acteur(c).nom);
+}
 
 /// Les valeurs du formulaire pour un dossier : la branche « âge déclaré » se lit SUR LA FICHE (rouvrir un dossier sans date doit proposer « Inconnue »).
 Map<String, Object?> valeursPatient(Fiche? r) {
-  if (r == null) return {'naissanceConnue': 'date', 'tauxPriseEnCharge': '0', 'consentementSms': true};
+  if (r == null) return {'naissanceConnue': 'date', 'tauxPriseEnCharge': '0'};
   final v = valeursFormulaire(r);
   v['naissanceConnue'] = (!patVrai(r['dateNaissance']) && r['age'] != null && r['age'] != '') ? 'age' : 'date';
   v['antecedents'] = patListe(r['antecedents']);
   v['allergies'] = patListe(r['allergies']);
-  v['consentementSms'] = r['consentementSms'] != false;
+  v['consentementSms'] = smsChoixDeFiche(r);
   return v;
 }
 
@@ -135,10 +158,10 @@ Widget enteteCode(String code) => Padding(
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: JetonsShell.slate300)),
           child: Text(code, key: const Key('m1:code'), style: monoM1.copyWith(fontSize: 14, color: JetonsShell.slate900))),
-      const Padding(
-          padding: EdgeInsets.only(top: 4),
-          child: Text('RG-01 — attribué automatiquement au format CNT/[n° d’ordre]/[année] ; non modifiable après création.',
-              style: TextStyle(color: JetonsShell.slate400, fontSize: 12, height: 16 / 12))),
+      Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text('Attribué automatiquement au format ${IdentiteClinique.sigle}/[n° d’ordre]/[année] ; non modifiable après création.',
+              style: const TextStyle(color: JetonsShell.slate400, fontSize: 12, height: 16 / 12))),
     ]));
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -154,7 +177,7 @@ class EcranPatients extends StatelessWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'RG-01 — Chaque patient est identifié par un code unique au format CNT/[n° d’ordre]/[année], généré automatiquement et non modifiable après création.';
+      'Chaque patient est identifié par un code unique au format ${IdentiteClinique.sigle}/[n° d’ordre]/[année], généré automatiquement et non modifiable après création.';
 
   @override
   List<Widget> actionsEntete(BuildContext context) {
@@ -186,7 +209,9 @@ class EcranPatients extends StatelessWidget with EcranMaquette {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => EcouteDroitsSensibles(builder: _construire);
+
+  Widget _construire(BuildContext context, AccesSensible a) {
     final c = ContexteEcran.of(context);
     final col = c.magasin.collection('patients');
     final couvertures = c.magasin.collection('couverturesAssurance').actives;
@@ -219,21 +244,42 @@ class EcranPatients extends StatelessWidget with EcranMaquette {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                 Text('${r['nom']} ${r['prenom']}',
                     overflow: TextOverflow.ellipsis, style: styleM1(c: JetonsShell.slate800, p: FontWeight.w500)),
-                Text('${r['sexe'] == 'F' ? 'Femme' : 'Homme'} — ${age != null ? '$age ans' : '—'}',
+                Text('${r['sexe'] == 'F' ? 'Femme' : 'Homme'}${a.peut('identite_detaillee') ? ' — ${age != null ? '$age ans' : '—'}' : ''}',
                     style: styleM1(t: 12, c: JetonsShell.slate400)),
               ])),
             ]);
           }),
-      const ColonneTableau(cle: 'telephone', libelle: 'Téléphone', sansCoupure: true),
-      const ColonneTableau(cle: 'quartier', libelle: 'Quartier'),
-      const ColonneTableau(cle: 'groupeSanguin', libelle: 'Groupe', droite: true),
+      // Une colonne dont la catégorie est refusée porte la mention, ne se trie pas et ne s'exporte pas : le texte de colonne est aussi ce que la recherche lit.
+      ColonneTableau(
+          cle: 'telephone',
+          libelle: 'Téléphone',
+          sansCoupure: true,
+          triable: a.peut('coordonnees'),
+          texte: (r) => a.texteSi('coordonnees', '${r['telephone'] ?? ''}'),
+          rendu: (ctx, r) => a.peut('coordonnees') ? Text('${r['telephone'] ?? ''}') : const MentionReservee('coordonnees')),
+      ColonneTableau(
+          cle: 'quartier',
+          libelle: 'Quartier',
+          triable: a.peut('coordonnees'),
+          texte: (r) => a.texteSi('coordonnees', '${r['quartier'] ?? ''}'),
+          rendu: (ctx, r) => a.peut('coordonnees') ? Text('${r['quartier'] ?? ''}') : const MentionReservee('coordonnees')),
+      ColonneTableau(
+          cle: 'groupeSanguin',
+          libelle: 'Groupe',
+          droite: true,
+          triable: a.peut('groupe_serologies'),
+          texte: (r) => a.texteSi('groupe_serologies', '${r['groupeSanguin'] ?? ''}'),
+          rendu: (ctx, r) => a.peut('groupe_serologies') ? Text('${r['groupeSanguin'] ?? ''}') : const MentionReservee('groupe_serologies')),
       ColonneTableau(
           cle: 'assureur',
           libelle: 'Assurance',
-          texte: (r) => !patVrai(r['assureur'])
-              ? 'Non assuré'
-              : '${r['assureurNom'] ?? r['assureur']} — ${valide(r) ? 'carte valide' : 'carte non valide'}',
-          rendu: (ctx, r) => _celluleAssurance(ctx, r, valide(r))),
+          triable: a.peut('couverture_assurance'),
+          texte: (r) => !a.peut('couverture_assurance')
+              ? a.mention('couverture_assurance')
+              : !patVrai(r['assureur'])
+                  ? 'Non assuré'
+                  : '${r['assureurNom'] ?? r['assureur']} — ${valide(r) ? 'carte valide' : 'carte non valide'}',
+          rendu: (ctx, r) => a.peut('couverture_assurance') ? _celluleAssurance(ctx, r, valide(r)) : const MentionReservee('couverture_assurance')),
       ColonneTableau(
           cle: 'dateCreation',
           libelle: 'Créé le',
@@ -249,12 +295,12 @@ class EcranPatients extends StatelessWidget with EcranMaquette {
     final filtres = [
       const FiltreTableau(
           nom: 'sexe', libelle: 'Sexe', options: [OptionChamp('M', 'Masculin'), OptionChamp('F', 'Féminin')]),
-      FiltreTableau(
+      if (a.peut('couverture_assurance')) FiltreTableau(
           nom: 'couverture',
           libelle: 'Couverture',
           options: const [OptionChamp('assure', 'Assurés'), OptionChamp('non', 'Non assurés'), OptionChamp('expiree', 'Carte expirée')],
           correspond: (r, v) => patFiltreCouverture(r, v, couvertures, c.aujourdhui)),
-      FiltreTableau(
+      if (a.peut('coordonnees')) FiltreTableau(
           nom: 'quartier',
           libelle: 'Quartier',
           options: [for (final q in quartiers) OptionChamp(q)],
@@ -269,18 +315,21 @@ class EcranPatients extends StatelessWidget with EcranMaquette {
             KpiGrilleSigh(kpis: [
               KpiSigh(libelle: 'Dossiers actifs', valeur: nombre(k.actifs), icone: LucideIcons.users),
               KpiSigh(libelle: 'Créés en ${c.aujourdhui.year}', valeur: nombre(k.creesExercice), icone: LucideIcons.userPlus, ton: TonSigh.succes),
-              KpiSigh(
-                  libelle: 'Patients assurés',
-                  valeur: nombre(k.assures),
-                  icone: LucideIcons.shieldCheck,
-                  ton: TonSigh.info,
-                  indice: '${k.partAssures} du répertoire'),
-              KpiSigh(
-                  libelle: 'Cartes expirées',
-                  valeur: nombre(k.expirees),
-                  icone: LucideIcons.shieldAlert,
-                  ton: k.expirees > 0 ? TonSigh.danger : TonSigh.neutre,
-                  indice: 'Facturation intégrale (RG-09)'),
+              // Les KPI agrégés de couverture révèlent la couverture de chacun : refusée la catégorie, ils disparaissent (jamais un 0 qui se lirait comme une donnée).
+              if (a.peut('couverture_assurance')) ...[
+                KpiSigh(
+                    libelle: 'Patients assurés',
+                    valeur: nombre(k.assures),
+                    icone: LucideIcons.shieldCheck,
+                    ton: TonSigh.info,
+                    indice: '${k.partAssures} du répertoire'),
+                KpiSigh(
+                    libelle: 'Cartes expirées',
+                    valeur: nombre(k.expirees),
+                    icone: LucideIcons.shieldAlert,
+                    ton: k.expirees > 0 ? TonSigh.danger : TonSigh.neutre,
+                    indice: 'Facturation intégrale'),
+              ],
             ]),
             const SizedBox(height: 16),
             OngletsSigh(onglets: [
@@ -306,7 +355,7 @@ class EcranPatients extends StatelessWidget with EcranMaquette {
                       },
                       detail: (cc, f) => FichePatient(f),
                       titreDetail: (f) => '${f['nom']} ${f['prenom']}',
-                      sousTitreDetail: (f) => '${f['code']} — ${f['quartier'] ?? ''}',
+                      sousTitreDetail: (f) => a.peut('coordonnees') ? '${f['code']} — ${f['quartier'] ?? ''}' : '${f['code']}',
                       etat: (cc, f) => imprimerFichePatient(cc, f),
                       titreModification: 'Modifier l’enregistrement')),
               OngletDef(
@@ -342,7 +391,7 @@ class EcranPatientNouveau extends StatefulWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'RG-01 — le code CNT/[n° d’ordre]/[année] est attribué d’office et ne se modifie plus. Il est réservé à l’ouverture de l’écran : deux guichets qui saisissent en même temps n’obtiennent pas le même numéro.';
+      'Le code ${IdentiteClinique.sigle}/[n° d’ordre]/[année] est attribué d’office et ne se modifie plus. Il est réservé à l’ouverture de l’écran : deux guichets qui saisissent en même temps n’obtiennent pas le même numéro.';
 
   @override
   State<EcranPatientNouveau> createState() => _EtatPatientNouveau();
@@ -406,7 +455,7 @@ class _EtatPatientNouveau extends State<EcranPatientNouveau> {
     if (!c.droit.editer) {
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const NoteSigh(
-            'Votre profil consulte le répertoire sans y ouvrir de dossier. L’ouverture appartient à l’accueil (RG-13).',
+            'Votre profil consulte le répertoire sans y ouvrir de dossier. L’ouverture appartient à l’accueil.',
             ton: TonSigh.attention,
             icone: LucideIcons.lock),
         const SizedBox(height: 12),
@@ -439,11 +488,11 @@ class _EtatPatientNouveau extends State<EcranPatientNouveau> {
           titre: 'Ce que l’ouverture engage',
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             NoteSigh(
-                'RG-01 — le code est unique et non modifiable. Les dossiers antérieurs gardent l’ancien format : renuméroter romprait le lien avec l’archive papier.',
+                'Le code est unique et non modifiable. Les dossiers antérieurs gardent l’ancien format : renuméroter romprait le lien avec l’archive papier.',
                 icone: LucideIcons.idCard),
             SizedBox(height: 12),
             NoteSigh(
-                'RG-09 — une carte d’assurance n’ouvre droit à la prise en charge que si elle est valide à la date de facturation. Saisir la validité ici évite un litige au guichet.',
+                'Une carte d’assurance n’ouvre droit à la prise en charge que si elle est valide à la date de facturation. Saisir la validité ici évite un litige au guichet.',
                 ton: TonSigh.attention,
                 icone: LucideIcons.shieldAlert),
             SizedBox(height: 12),
@@ -497,9 +546,28 @@ class EcranPatientProfil extends StatefulWidget with EcranMaquette {
 
 class _EtatProfil extends State<EcranPatientProfil> {
   ControleurFormulaire? _sel;
+  VoidCallback? _desabonner;
+
+  /// Le dossier demandé par la RECHERCHE GLOBALE (par identifiant) : pris à l'ouverture, ou reçu quand l'écran est déjà ouvert.
+  String? _demande;
+
+  @override
+  void initState() {
+    super.initState();
+    _demande = CiblesFiches.prendre(TypeFiche.patient);
+    _desabonner = CiblesFiches.abonner(TypeFiche.patient, (id) {
+      if (!mounted) return;
+      if (_sel != null) {
+        _sel!.poser('dossier', id);
+      } else {
+        setState(() => _demande = id);
+      }
+    });
+  }
 
   @override
   void dispose() {
+    _desabonner?.call();
     _sel?.dispose();
     super.dispose();
   }
@@ -543,15 +611,16 @@ class _EtatProfil extends State<EcranPatientProfil> {
         listenable: col,
         builder: (context, _) {
           final tries = trierPar([...col.actives], (p) => p['code']);
+          final acces = AccesSensible.de(c);
           _sel ??= ControleurFormulaire([
             ChampDef(
                 nom: 'dossier',
                 libelle: 'Sélectionner un dossier patient',
                 type: TypeChamp.select,
                 col: ColChamp.plein,
-                options: [for (final p in tries) OptionChamp('${p['id']}', '${p['nom']} ${p['prenom']} — ${p['code']} — ${p['quartier'] ?? ''}')])
+                options: [for (final p in tries) OptionChamp('${p['id']}', acces.peut('coordonnees') ? '${p['nom']} ${p['prenom']} — ${p['code']} — ${p['quartier'] ?? ''}' : '${p['nom']} ${p['prenom']} — ${p['code']}')])
           ], {
-            'dossier': tries.isEmpty ? '' : '${tries.first['id']}'
+            'dossier': tries.isEmpty ? '' : (tries.any((p) => '${p['id']}' == _demande) ? _demande! : '${tries.first['id']}')
           });
           return ListenableBuilder(
               listenable: _sel!,

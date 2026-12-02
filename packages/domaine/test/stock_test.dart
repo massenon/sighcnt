@@ -197,7 +197,7 @@ void main() {
               'perime')
           .length;
       expect((d()['notes']! as List), [
-        '$nb produit(s) sous le seuil d’alerte — établir un bon de commande (validation Direction requise, RG-04).',
+        '$nb produit(s) sous le seuil d’alerte — établir un bon de commande (validation Direction requise).',
         '$pe lot(s) périmé(s) — retour aux fournisseurs habilités (CAME, SoBAPS) et valorisation de la perte.',
       ]);
     });
@@ -304,7 +304,7 @@ void main() {
           final m = mouvementsDuStock(mouvements, type, def[0], def[1]);
           final att = carte(e()['mouvementsDefaut']);
           expect([for (final x in m) x['justificatif']],
-              colonne(att, 'JUSTIFICATIF (RG-03)'));
+              colonne(att, 'JUSTIFICATIF'));
           expect([for (final x in m) '${x['quantite']}'],
               colonne(att, 'QUANTITÉ'));
         });
@@ -316,7 +316,7 @@ void main() {
           final m = mouvementsDuStock(
               mouvements, type, '${pl['debut']}', '${pl['fin']}');
           expect([for (final x in m) x['justificatif']],
-              colonne(pl['table'], 'JUSTIFICATIF (RG-03)'));
+              colonne(pl['table'], 'JUSTIFICATIF'));
         });
       });
     }
@@ -355,6 +355,14 @@ void main() {
       expect(teinteEcheance(90, preavis: preavisSeme), 'attention');
       expect(teinteEcheance(91, preavis: preavisSeme), 'neutre');
       expect(teinteEcheance(-5, preavis: preavisSeme), 'danger');
+    });
+
+    test("l'échéance urgente est un PARAMÈTRE (règle 6) : sa valeur semée est 30, et le délai passé à la règle prime", () {
+      expect(seuilSeme('stock.delaiEcheanceUrgenteJours'), 30);
+      expect(delaiEcheanceUrgente, 30);
+      expect(teinteEcheance(45, preavis: preavisSeme, urgent: 60), 'danger');
+      expect(teinteEcheance(45, preavis: preavisSeme, urgent: 10), 'attention');
+      expect(teinteEcheance(45, preavis: preavisSeme), 'attention', reason: 'sans délai passé : la valeur semée');
     });
 
     test(
@@ -492,7 +500,7 @@ void main() {
         if (sortie['creee'] == null) {
           // soit un champ obligatoire manque (contrôle du formulaire, côté écran), soit RG-03
           if (erreurs.isEmpty) {
-            expect(refus, 'RG-03 — le stock ne peut pas devenir négatif.');
+            expect(refus, 'Le stock ne peut pas devenir négatif.');
             expect(toasts, contains(refus));
           } else {
             expect(refus, isNull);

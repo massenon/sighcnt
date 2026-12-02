@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Relais\Synchro\Reglages;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 /**
@@ -18,7 +20,7 @@ class RelaisTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        config(['relais.secret_mere' => self::SECRET, 'relais.seuil_battement_ms' => 1000, 'relais.banc' => false]);
+        config(['relais.secret_mere' => self::SECRET, 'relais.banc' => false]);
     }
 
     private function mere(): array
@@ -46,6 +48,15 @@ class RelaisTest extends TestCase
         $this->postJson('/appairage', ['code' => $a['code'], 'uuid' => 'm-2'])->assertStatus(403)->assertJson(['code' => 'code_utilise']);
         $this->assertDatabaseMissing('relais_codes', ['hash' => $a['code']]);
         $this->assertDatabaseHas('relais_codes', ['hash' => hash('sha256', $a['code']), 'utilise' => true]);
+    }
+
+    /** 24/11/2026 : un code déclaré sans empreinte était accepté (`{ok:true}`) sans rien enregistrer : la mère croyait le code posé. Refus nommé, rien d'écrit. */
+    public function test_un_code_declare_sans_empreinte_valable_est_refuse_et_rien_n_est_ecrit(): void
+    {
+        $avant = \DB::table('relais_codes')->count();
+        $this->postJson('/mere/code', [], $this->mere())->assertStatus(422)->assertJson(['code' => 'hash_invalide']);
+        $this->postJson('/mere/code', ['hash' => 'pas-une-empreinte'], $this->mere())->assertStatus(422)->assertJson(['code' => 'hash_invalide']);
+        $this->assertSame($avant, \DB::table('relais_codes')->count());
     }
 
     /** E1600 : la mère déclare le profil et la fonction avec le code ; le relais les range comme ÉTIQUETTE, sans en tirer aucun droit. */
@@ -160,7 +171,11 @@ class RelaisTest extends TestCase
         $this->getJson('/admin/etat', $this->mere())->assertOk()->assertJson(['alerte_battement' => true]); // jamais vue
         $this->postJson('/mere/battement', [], $this->mere())->assertOk();
         $this->getJson('/admin/etat', $this->mere())->assertJson(['alerte_battement' => false]);
-        usleep(1300 * 1000); // seuil de 1000 ms
+        // Le seuil est le RÉGLAGE en base (« mère silencieuse », 5 minutes par défaut) : une mère qui a battu il y a 3 minutes est vivante…
+        DB::table('relais_meta')->where('k', 'battement')->update(['v' => (string) ((int) (microtime(true) * 1000) - 180000)]);
+        $this->getJson('/admin/etat', $this->mere())->assertJson(['alerte_battement' => false]);
+        // … jusqu'à ce que la Direction ramène le seuil à 2 minutes.
+        $this->assertSame([], Reglages::poser(['mere_en_retard_min' => 1, 'mere_silencieuse_min' => 2], 'test'));
         $this->getJson('/admin/etat', $this->mere())->assertJson(['alerte_battement' => true]);
     }
 

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:sigh_domaine/sigh_domaine.dart' show IdentiteImprimee;
+import 'package:sigh_domaine/sigh_domaine.dart' show IdentiteImprimee, cleCaisseProformaReservationJours;
 
 import '../../donnees/magasin.dart';
 import '../../donnees/versements_poste.dart';
 import '../../impression/apercu.dart';
 import '../../impression/identite_poste.dart';
 import '../../impression/piece.dart';
+import '../../core/service_parametres.dart' show seuilClinique;
 import '../../kit/acteur.dart';
 import '../../shell/contexte_ecran.dart';
 import 'commun.dart';
@@ -28,6 +29,7 @@ Future<void> imprimerFacture(BuildContext ctx, Fiche f,
           utilisateur: acteur(c).nom,
           edite: c.aujourdhui,
           reference: _ref(c),
+          reservationJours: proforma ? seuilClinique(c.magasin, cleCaisseProformaReservationJours, c.aujourdhui) : 0,
           identite: _identite(c, f)));
 }
 

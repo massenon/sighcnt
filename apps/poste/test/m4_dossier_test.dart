@@ -54,6 +54,22 @@ void main() {
   setUpAll(chargerPolices);
   tearDown(ToastsSigh.viderPourTests);
 
+  test('PARITÉ SIGH-CBG : le rôle Sage-femme (Responsable Maternité) ouvre et écrit tous les écrans du module M4, ouvre ses statistiques et son tableau de bord', () {
+    final m4 = [for (final e in donnees.manifeste.tousLesEcrans) if (e.module == 'M4' && e.id.startsWith('m4-')) e.id];
+    expect(m4.length, greaterThanOrEqualTo(14));
+    for (final id in m4) {
+      if (id == 'm4-stats-maternite') {
+        expect(donnees.matrice.peutVoir('sage_femme', id), isTrue, reason: '$id : lecture');
+        continue;
+      }
+      expect(donnees.matrice.peutVoir('sage_femme', id), isTrue, reason: '$id : ouvre');
+      expect(donnees.matrice.peutEditer('sage_femme', id), isTrue, reason: '$id : écrit');
+    }
+    expect(donnees.matrice.peutVoir('sage_femme', 'dash-sage-femme'), isTrue);
+    expect(donnees.manifeste.ecran('m4-stats-maternite')!.roles, contains('sage_femme'), reason: 'le manifeste nomme le rôle (E : parité CBG)');
+    expect(donnees.matrice.peutVoir('caissier', 'm4-dossier-obstetrical'), isFalse, reason: 'Un rôle sans le module M4 ne lit pas le dossier obstétrical');
+  });
+
   cas('la page propose le numéro de série annuelle lu sur le registre (archivés compris, cinq chiffres)', (t) async {
     for (final sr in liste(dossier['series'])) {
       final m = Magasin.depuisDossier(Magasin.collectionsDuJeu);

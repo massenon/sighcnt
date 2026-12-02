@@ -4,9 +4,11 @@ import 'package:sigh_poste/donnees/magasin.dart';
 import 'package:sigh_poste/donnees/planning_rh_poste.dart';
 import 'package:sigh_poste/kit/kit.dart';
 
+import 'package:sigh_domaine/sigh_domaine.dart' show PaiQualite;
 import 'aide_polices.dart';
 import 'm14_aide.dart';
 import 'rhb_aide.dart';
+import 'aide_signataires.dart';
 
 /// Le repos individuel gouverne le contrôle de l'agent : 24 h pour lui (dérogation), 48 h pour son collègue de la même catégorie.
 bool rhbPlanningPoste24(Magasin m) {
@@ -115,7 +117,7 @@ void main() {
       expect({for (final e in attendu.entries) if (!session.contains(e.key)) e.key: f[e.key]}, {for (final e in attendu.entries) if (!session.contains(e.key)) e.key: e.value});
       expect(f['statut'], 'validee');
       expect([f['validationEtat'], f['origine'], f['valideLe']], ['validee', 'poste', '2026-08-16']);
-      expect('${f['validePar']}'.isNotEmpty, isTrue, reason: 'RG-12 : la pose est attribuée');
+      expect('${f['validePar']}'.isNotEmpty, isTrue, reason: 'La pose est attribuée');
       expect(find.text('Vacation enregistrée.'), findsOneWidget);
     });
 
@@ -173,7 +175,7 @@ void main() {
       expect(m.collection('regimesTravail').actives.firstWhere((x) => x['id'] == 'REG01')['portee'], 'tout');
     });
 
-    casM14('archiver un régime : le MOTIF est exigé, puis le régime part à la corbeille (RG-14), restaurable', (t) async {
+    casM14('archiver un régime : le MOTIF est exigé, puis le régime part à la corbeille, restaurable', (t) async {
       final m = magasinRhb();
       await ouvrirM14(t, m, 'm10-planning', horloge: auj16);
       final avant = m.collection('regimesTravail').actives.length;
@@ -203,12 +205,15 @@ void main() {
     });
 
     casM14('« Imprimer le planning » : la semaine, les agents, les trois signatures', (t) async {
-      await ouvrirM14(t, magasinRhb(), 'm10-planning', horloge: auj16);
+      final m = magasinRhb();
+      await ouvrirM14(t, m, 'm10-planning', horloge: auj16);
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Imprimer le planning'));
       expect(find.text('Planning de garde et de permanence'), findsOneWidget);
       expect(find.text('Semaine du 13/08/2026 au 19/08/2026'), findsWidgets);
-      expect(find.text('Le Surveillant Général'), findsWidgets);
-      expect(find.text('Le Directeur Médical'), findsWidgets);
+      // Les signataires se lisent à l'organigramme (intitulé) et au personnel (nom) : une pièce n'écrit aucun nom dans le code.
+      expect(find.text(intituleSigne(m, PaiQualite.surveillant, 'Le Surveillant Général')), findsWidgets);
+      expect(find.text(intituleSigne(m, PaiQualite.directeurMedical, 'Le Directeur Médical')), findsWidgets);
+      expect(find.text(titulaire(PaiQualite.surveillant)!), findsWidgets);
     });
 
     casM14('filtres avancés : les douze cas de la maquette, la grille ET le registre se recalculent, « Effacer les filtres » remet tout', (t) async {

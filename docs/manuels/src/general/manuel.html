@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Guide général simplifié SIGH-CNT</title>
+<meta name="pied" content="SIGH-CNT, Manuel d’utilisation">
+<link rel="stylesheet" href="../commun/manuel.css">
+
+<style>
+.cat-fiche { margin: 0 0 1.4em; padding-top: 0.2em; border-top: 1px solid var(--gris-200); }
+.cat-tete { break-inside: avoid; break-after: avoid; }
+.cat-capture { break-inside: avoid; margin: 0.4em 0 0.3em; }
+.cat-fiche h4 { font-size: 10.9pt; margin: 0.6em 0 0.25em; color: var(--sante-900); }
+.cat-chemin, .cat-desc, .cat-acces { font-size: 9.1pt; margin: 0 0 0.3em; }
+.cat-role { display: inline-block; font-size: 8pt; border: 1px solid var(--sante-100); background: var(--sante-50); color: var(--sante-900); border-radius: 3px; padding: 0 0.35em; margin: 0.08em 0; white-space: nowrap; }
+.cat-note, .cat-hors { color: var(--gris-600); font-style: italic; }
+.cat-nb { font-weight: 400; color: var(--gris-600); font-size: 0.75em; }
+.cat-capture img { width: 78%; margin: 0 auto; height: auto; display: block; border: 1px solid var(--gris-200); border-radius: 5px; }
+.cat-capture figcaption { text-align: center; font-size: 7.7pt; color: var(--gris-600); font-style: italic; margin-top: 0.25em; }
+.cat-id { font-size: 7.7pt; color: var(--gris-400); margin: 0; }
+.cat-fiche .encadre { font-size: 8.9pt; margin: 0.4em 0 0.5em; padding-top: 0.5em; padding-bottom: 0.5em; }
+.cat-compte td { font-size: 11.8pt; text-align: center; }
+</style>
+</head>
+<body>
+
+<section class="couverture">
+  <div class="bandeau"></div>
+  <div class="contenu">
+    <img class="logo" src="../../../../apps/poste/assets/img/logo.png" alt="Logo de la clinique">
+    <div class="clinique">CLINIQUE NASSIERA TOO SARL</div>
+    <div class="ville">Natitingou, Bénin</div>
+    <div class="devise">Votre santé, notre raison de vivre</div>
+    <div class="titre-manuel">Guide général simplifié<br>SIGH-CNT</div>
+    <div class="sous-titre">Découvrir le logiciel de la clinique, sans connaissance en informatique</div>
+    <div class="filets"></div>
+  </div>
+  <div class="meta">
+    <span>SIGH-CNT · Système intégré de gestion hospitalière</span>
+    <span>Édition du 30 novembre 2026</span>
+  </div>
+</section>
+
+
+<nav class="tdm">
+  <h1 id="sommaire">Sommaire</h1>
+  
+  <ol id="tdm-liste"></ol>
+</nav>
+
+<main>
+
+<h1 class="chap" id="bienvenue">1. Bienvenue</h1>
+<p>SIGH-CNT est le logiciel de gestion de la CLINIQUE NASSIERA TOO SARL. Il remplace les cahiers, les classeurs et les fichiers séparés par un seul outil : dossiers des patients, consultations, laboratoire, pharmacie et stocks, caisse, comptabilité, personnel et paie. Ce guide est court : il vous apprend à ouvrir une session, à vous repérer et à demander de l’aide. Le détail de chaque écran est dans le <i>Manuel utilisateur</i>, et le manuel de votre profil ne présente que vos écrans.</p>
+<div class="encadre info" data-titre="Votre devise"><p>Votre santé, notre raison de vivre.</p></div>
+<h2 id="regles">1.1 Quatre règles à retenir</h2>
+<ol>
+<li><b>Un compte, une personne.</b> Chaque agent a son identifiant et son mot de passe. On ne prête jamais sa session : chaque action est enregistrée au nom de son auteur, avec la date et l’heure.</li>
+<li><b>Une commande absente veut dire « pas le droit ».</b> Le logiciel ne grise pas une commande interdite, il la retire de l’écran. Si un collègue voit un bouton que vous ne voyez pas, vos rôles diffèrent.</li>
+<li><b>Rien ne se supprime.</b> On archive, et l’archivage peut être annulé par qui en a le droit.</li>
+<li><b>Un refus s’explique.</b> Quand le logiciel refuse un geste, le message dit pourquoi et ce qu’il faut faire pour le corriger.</li>
+</ol>
+
+<h1 class="chap" id="session">2. Ouvrir et fermer sa session</h1>
+<h2 id="connexion">2.1 Se connecter</h2>
+<ol class="etapes">
+<li>Ouvrez le logiciel SIGH-CNT sur votre poste : l’écran de connexion s’affiche.</li>
+<li>Saisissez votre <b>identifiant</b> et votre <b>mot de passe</b>.</li>
+<li>Validez : vous arrivez sur l’écran d’accueil de votre rôle.</li>
+</ol>
+<figure class="cat-capture"><img src="../captures/ins-06-connexion.png" alt="L’écran de connexion du poste."><figcaption>L’écran de connexion du poste.</figcaption></figure>
+<h2 id="verrou">2.2 Quitter votre poste</h2>
+<p>Le menu du profil, en haut à droite (votre nom et votre rôle), propose deux commandes : <b>Verrouiller l’écran</b> (la session est suspendue, votre mot de passe la rouvre sur le même écran) et <b>Se déconnecter</b> (la session est fermée). Après 15 minutes sans activité, le poste se verrouille de lui-même.</p>
+<div class="encadre attention" data-titre="Attention"><p>Si vous quittez votre poste, verrouillez-le. Ne laissez jamais une session ouverte sans surveillance.</p></div>
+
+<h1 class="chap" id="reperes">3. Se repérer dans l’écran</h1>
+<h2 id="ruban">3.1 Le ruban</h2>
+<p>Le menu est un ruban horizontal en haut de l’écran. Chaque onglet est un domaine ; sous l’onglet choisi, des rangées regroupent les écrans d’un même module. Vous ne voyez que les domaines et les écrans de votre rôle.</p>
+<table class="tableau"><thead><tr><th style="width:26%">Domaine du ruban</th><th style="width:14%">Écrans</th><th>Rangées</th></tr></thead><tbody><tr><td><b>Accueil</b></td><td>13</td><td>RDV, Visites &amp; Consultations</td></tr><tr><td><b>Soins</b></td><td>85</td><td>Patients &amp; Dossier médical ; Consultations &amp; prescriptions ; Imagerie médicale ; Hospitalisation ; Maternité, Naissances &amp; Décès ; Laboratoire</td></tr><tr><td><b>Logistique</b></td><td>32</td><td>Pharmacie &amp; Stocks ; Achats &amp; Fournisseurs</td></tr><tr><td><b>Finances</b></td><td>63</td><td>Facturation &amp; Caisse ; Assurances &amp; Créances ; MECeF — Facture normalisée ; Comptabilité SYSCOHADA</td></tr><tr><td><b>RH</b></td><td>38</td><td>Ressources humaines ; Paie &amp; Primes</td></tr><tr><td><b>Administration</b></td><td>23</td><td>Administration &amp; Ambulance ; Gestion documentaire ; Rapports &amp; Impression</td></tr><tr><td><b>Système</b></td><td>80</td><td>Sécurité &amp; Utilisateurs ; Configuration Clinique ; Importation de données</td></tr><tr><td><b>Poste mère</b></td><td>29</td><td>Exploitation de la synchronisation ; Sécurité et continuité ; Liaison avec le relais ; Plateforme locale ; Cycle de vie</td></tr><tr><td><b>Relais en ligne</b></td><td>13</td><td>Relais en ligne (apps/web)</td></tr><tr><td><b>Pilotage</b></td><td>41</td><td>Pilotage &amp; analyse ; Gestion &amp; trésorerie ; Tableaux de bord par poste</td></tr></tbody></table>
+<h2 id="barre">3.2 La barre du haut</h2>
+<ul>
+<li><b>Recherche</b> (Ctrl K) : tapez un nom de patient, de produit, d’employé ou d’écran ; un clic sur un résultat ouvre l’écran visé.</li>
+<li><b>Actions</b> : les actions rapides de votre rôle.</li>
+<li><b>Plein écran</b> (F11, Échap pour quitter).</li>
+<li><b>Pastille de synchronisation</b> : Synchronisé, Synchronisation…, En retard, Hors ligne, Poste suspendu, ou En attente du premier échange. Hors ligne, le poste continue de travailler et renvoie vos saisies quand la liaison revient.</li>
+<li><b>Cloche</b> : vos alertes non acquittées.</li>
+<li><b>Votre profil</b> : Mon compte, Notifications, Aide &amp; À propos, Contactez l’éditeur, Verrouiller l’écran, Se déconnecter.</li>
+</ul>
+<h2 id="roles">3.3 Les rôles de la clinique</h2>
+<table class="tableau"><thead><tr><th style="width:42%">Rôle (libellé à l’écran)</th><th>Écran d’arrivée</th><th style="width:16%">Écrans visibles</th></tr></thead><tbody><tr><td><b>Administrateur système</b></td><td>Tableau de bord — Administration système</td><td>390</td></tr><tr><td><b>Direction / Gérance</b></td><td>Tableau de bord — Direction</td><td>318</td></tr><tr><td><b>Directeur Médical</b></td><td>Tableau de bord — Direction</td><td>149</td></tr><tr><td><b>Directrice de l’Administration et des Finances (DAF)</b></td><td>Tableau de bord — Direction</td><td>286</td></tr><tr><td><b>Médecin</b></td><td>Tableau de bord — Médecin</td><td>123</td></tr><tr><td><b>Infirmier / Sage-femme</b></td><td>Tableau de bord — Infirmier / Sage-femme</td><td>105</td></tr><tr><td><b>Biologiste médical</b></td><td>Tableau de bord — Laboratoire</td><td>45</td></tr><tr><td><b>Gestionnaire de Stock</b></td><td>Tableau de bord — Gestion des stocks</td><td>68</td></tr><tr><td><b>Caissier — Dispensaire (Pharmacie)</b></td><td>Tableau de bord — Caisse</td><td>66</td></tr><tr><td><b>Comptable</b></td><td>Tableau de bord — Comptabilité</td><td>143</td></tr><tr><td><b>Réception / Accueil</b></td><td>Tableau de bord — Accueil</td><td>73</td></tr><tr><td><b>Agent Administratif</b></td><td>Tableau de bord — Agent administratif</td><td>36</td></tr><tr><td><b>Ambulancier</b></td><td>Tableau de bord — Ambulance</td><td>21</td></tr><tr><td><b>Aide-soignante</b></td><td>Tableau de bord — Aide-soignante</td><td>20</td></tr><tr><td><b>Technicien d’échographie</b></td><td>Tableau de bord — Échographie</td><td>64</td></tr><tr><td><b>Surveillant</b></td><td>Tableau de bord — Surveillant</td><td>28</td></tr><tr><td><b>Assistant de Direction</b></td><td>Tableau de bord — Assistant de Direction</td><td>32</td></tr><tr><td><b>Chirurgien</b></td><td>Tableau de bord — Chirurgien</td><td>96</td></tr><tr><td><b>Anesthésiste — Réanimateur</b></td><td>Tableau de bord — Anesthésiste</td><td>68</td></tr><tr><td><b>Assistant Comptable</b></td><td>Tableau de bord — Assistant Comptable</td><td>97</td></tr><tr><td><b>Responsable Radiologie</b></td><td>Responsable Radiologie</td><td>68</td></tr><tr><td><b>Responsable Maternité (sage-femme)</b></td><td>Responsable Maternité</td><td>66</td></tr><tr><td><b>Responsable Assurance</b></td><td>Responsable Assurance</td><td>45</td></tr><tr><td><b>Responsable Bloc Opératoire</b></td><td>Responsable Bloc Opératoire</td><td>28</td></tr></tbody></table>
+
+<h1 class="chap" id="aide">4. Demander de l’aide</h1>
+<ul>
+<li>Le menu du profil ouvre <b>Aide &amp; À propos</b> et <b>Contactez l’éditeur</b>.</li>
+<li>Pour un droit qui vous manque, adressez-vous à l’administrateur : lui seul règle la fiche des droits d’un rôle.</li>
+<li>Pour un mot de passe perdu, adressez-vous à l’administrateur.</li>
+<li>Ne communiquez jamais votre mot de passe, même à un collègue ou à l’administrateur.</li>
+</ul>
+<div class="encadre info" data-titre="Aller plus loin"><p>Le <i>Manuel utilisateur</i> décrit les 417 écrans du poste ; le manuel de votre profil ne retient que les écrans de votre rôle ; le <i>Manuel administrateur</i> et le manuel <i>Configuration du poste mère et des postes fileuls</i> s’adressent à ceux qui installent et administrent le logiciel.</p></div>
+
+</main>
+</body>
+</html>

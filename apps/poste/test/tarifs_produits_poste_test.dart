@@ -38,7 +38,7 @@ void main() {
     expect([for (final p in m.collection('produits').actives) '${p['id']}:${p['prixAchat']}:${p['prixVente']}'], avant, reason: 'la reprise ne touche aucune fiche');
     final p = produit(m);
     final r = TarifsPoste.prixProduit(m, p, aujourdhui: auj);
-    expect([r.absent, r.achat, r.vente, r.version], [false, p['prixAchat'], p['prixAchat'], 1], reason: 'médicament : vente = achat (RG-02)');
+    expect([r.absent, r.achat, r.vente, r.version], [false, p['prixAchat'], p['prixAchat'], 1], reason: 'médicament : vente = achat');
   });
 
   test('un changement AJOUTE une version datée : l\'ancien prix reste lisible, rien ne bouge avant le Oui ; le Oui prend effet à sa date et la fiche suit ; une autre fiche ne bouge pas', () {
@@ -66,10 +66,10 @@ void main() {
     final v2 = daf.proposerPrixAchat(changer(q, 25, jours: 0, valider: true));
     expect(v2.ok && v2.valideeEnUnGeste, isTrue, reason: '${v2.refus?.code}');
     final f = m.collection('produits').parId(q['id'])!;
-    expect([f['prixAchat'], f['prixVente']], [prixQ + 25, prixQ + 25], reason: 'valider en un geste a effet aujourd\'hui : la fiche suit, la vente suit l\'achat (RG-02)');
+    expect([f['prixAchat'], f['prixVente']], [prixQ + 25, prixQ + 25], reason: 'valider en un geste a effet aujourd\'hui : la fiche suit, la vente suit l\'achat');
   });
 
-  test('RG-02 : refusé en nommant (marge, dessous du prix d\'achat) ET au moteur du magasin (insertion ou modification d\'une fiche) ; l\'alignement sur l\'achat passe', () {
+  test('Refusé en nommant (marge, dessous du prix d\'achat) ET au moteur du magasin (insertion ou modification d\'une fiche) ; l\'alignement sur l\'achat passe', () {
     final m = jeu();
     TarifsPoste.assurerProduits(m);
     final p = produit(m), stock = poste(m, 'stock');

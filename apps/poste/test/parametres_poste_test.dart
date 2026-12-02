@@ -17,7 +17,7 @@ void main() {
   const circuit = 'planning.circuitPresences';
 
   group('service branché sur le magasin', () {
-    test('la mère sème un défaut par définition, une seule fois, et le journal le dit (RG-12)', () {
+    test('la mère sème un défaut par définition, une seule fois, et le journal le dit', () {
       final m = vide();
       final s = serviceParametres(m, auteur: () => 'Poste mère');
       expect(s.semerDefauts(), definitionsParametres.length);

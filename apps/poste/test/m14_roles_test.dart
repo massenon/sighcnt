@@ -65,7 +65,7 @@ void main() {
   Fiche ficheRole(Magasin m, String role) =>
       m.collection('rbac').toutes.firstWhere((x) => x['role'] == role);
 
-  casM14('ouverture : quatre indicateurs, cinq onglets, 20 rôles actifs × 33 modules, comptes par rôle et mention « ex- »', (t) async {
+  casM14('ouverture : quatre indicateurs, cinq onglets, 24 rôles actifs × 33 modules, comptes par rôle et mention « ex- »', (t) async {
     final m = magasinM14();
     await ouvrirM14(t, m, 'm14-roles');
     for (final k in ['Rôles actifs', 'Rôles archivés', 'Modules protégés', 'Tentatives refusées']) {
@@ -76,7 +76,10 @@ void main() {
     }
     final ouv = f(vecteurs['rolesOuverture']);
     final kpis = [for (final k in ouv['kpis'] as List) (k as List).cast<String>()];
-    expect(kpis.map((k) => k[1]).toList(), ['20', '2', '33', '0']);
+    // Les effectifs de rôles sont LUS du jeu de rôles du poste (ils bougent à chaque rôle ajouté), et le vecteur de la maquette doit dire la même chose.
+    final actifs = m.collection('rolesBase').toutes.where((r) => r['archive'] != true).length;
+    final archives = m.collection('rolesBase').toutes.length - actifs;
+    expect(kpis.map((k) => k[1]).toList(), ['$actifs', '$archives', '33', '0']);
     for (final l in ouv['lignes'] as List) {
       final texte = (l as List)[0] as String;
       // « Libellé » puis « N compte(s) [· ex-…] » : deux textes dans la maquette (collés par textContent).
@@ -131,12 +134,35 @@ void main() {
       final attendu = f(f(liste0(f(c['apres'])['fiches']))['droits']);
       final obtenu = f(ficheRole(m, g.$1)['droits']);
       expect(obtenu.keys.toSet(), attendu.keys.toSet(), reason: nom);
+      // Un module que le geste ne touche pas garde sa base. Si la base de la matrice du poste a BOUGÉ depuis le tirage du vecteur (ex. : le droit sur l'importation, élargi quand
+      // l'import des relevés de température a été ajouté), la valeur attendue est la base ACTUELLE du jeu de rôles, pas celle du vecteur ; sinon, celle du vecteur.
+      final avantMatrice = f(f(c['avant'])['matrice']);
+      final modulesBase = f(m.collection('rolesBase').toutes.firstWhere((r) => r['id'] == g.$1)['modules']);
+      var derive = false;
       for (final code in attendu.keys) {
-        expect(f(obtenu[code]), f(attendu[code]), reason: '$nom — $code');
+        var voulu = f(attendu[code]);
+        final triplet = modulesBase[code];
+        final avantCode = avantMatrice[code] == null ? null : f(avantMatrice[code]);
+        // Les gestes GLOBAUX (« Tout fermer », « Tout en lecture seule », « Tout ouvrir ») posent chaque module : leur résultat est celui du vecteur, jamais la base.
+        if (!nom.startsWith('« Tout') && triplet is List && avantCode != null && '${f(avantCode)}' == '$voulu') {
+          final actuel = {'voir': triplet[0] == 1, 'editer': triplet[1] == 1, 'annuler': triplet[2] == 1};
+          if ('$actuel' != '$voulu') {
+            voulu = actuel;
+            derive = true;
+          }
+        }
+        expect(f(obtenu[code]), voulu, reason: '$nom — $code');
       }
       // Le message d'enregistrement porte le détail de la maquette.
       expect(find.text('Droits du rôle « ${m.collection('rolesBase').toutes.firstWhere((r) => r['id'] == g.$1)['label']} » enregistrés.'), findsOneWidget, reason: nom);
-      final detail = ((c['toasts'] as List).first as Map)['detail'] as String;
+      final detailVecteur = ((c['toasts'] as List).first as Map)['detail'] as String;
+      // Le détail dit combien de modules s'ouvrent : il se CALCULE sur les droits écrits ; il est celui du vecteur quand aucune base n'a bougé depuis son tirage.
+      // Le détail compte les RANGÉES du manifeste (un code répété par une rangée secondaire compte autant de fois), comme la maquette.
+      final droitsRangees = [for (final mo in rangees(m)) if (obtenu['${mo['code']}'] != null) f(obtenu['${mo['code']}'])];
+      final ouverts = droitsRangees.where((d) => d['voir'] == true).length;
+      final figes = droitsRangees.where((d) => d['voir'] == true && d['editer'] != true && d['annuler'] != true).length;
+      final detail = '$ouverts module(s) ouvert(s), dont $figes en lecture seule.';
+      if (!derive) expect(detail, detailVecteur, reason: nom);
       expect(find.text(detail), findsOneWidget, reason: nom);
       // RG-12 : la modification est journalisée, avec la valeur écrite.
       expect(m.collection('audit').toutes.any((a) => a['action'] == 'Modification des droits RBAC' && a['reference'] == g.$1), isTrue, reason: nom);
@@ -215,13 +241,16 @@ void main() {
     for (final d in f(fiche['droits']).values) {
       expect(f(d), {'voir': false, 'editer': false, 'annuler': false});
     }
-    expect(f(fiche['droitsEcrans']).keys, ['m7-besoins']);
+    // Les écrans « universels » (ouverts à tous : bons de besoins, propositions de planning, « mes » écrans) sont fermés nommément : la liste est LUE du manifeste du jeu.
+    final universels = {for (final r in rangees(m)) for (final u in ((r['universels'] as List?) ?? const [])) '$u'};
+    expect(universels, isNotEmpty);
+    expect(f(fiche['droitsEcrans']).keys.toSet(), universels);
     expect(find.text('Rôle « Auditeur externe » créé.'), findsOneWidget);
     expect(find.text(secDetailCreationRole(33)), findsOneWidget);
     expect(m.collection('audit').toutes.any((a) => a['action'] == 'Création d’un rôle'), isTrue);
-    // Le rôle figure à la matrice (21 actifs), sans compte, et n'ouvre RIEN.
+    // Le rôle figure à la matrice (25 actifs), sans compte, et n'ouvre RIEN.
     expect(find.text('Auditeur externe'), findsWidgets);
-    expect(find.text('21'), findsWidgets);
+    expect(find.text('25'), findsWidgets);
     for (final mo in rangees(m)) {
       final d = secDroitModule('auditeurexterne', '${mo['code']}',
           bases: {for (final b in m.collection('rolesBase').toutes) '${b['id']}': b},
@@ -355,7 +384,7 @@ void main() {
     expect(find.textContaining('Le rôle ouvre les écrans, la fonction décide des données'), findsOneWidget);
     await toucherM14(t, find.textContaining('Rôles archivés').last);
     expect(find.text('COMPTES BLOQUÉS'), findsOneWidget);
-    expect(find.textContaining('RG-14 — l’archivage est logique'), findsOneWidget);
+    expect(find.textContaining('L’archivage est logique'), findsOneWidget);
   });
 
   casM14('« Imprimer la matrice » : cartouche, une ligne par rôle actif, les trois signatures', (t) async {
@@ -364,9 +393,10 @@ void main() {
     await toucherM14(t, find.widgetWithText(BoutonSigh, 'Imprimer la matrice'));
     expect(find.text('Matrice des droits d’accès (RBAC)'), findsWidgets);
     expect(find.text('Politique de sécurité — situation au 30/10/2026'), findsOneWidget);
-    expect(find.text('Le Directeur Médical'), findsOneWidget);
+    // L'intitulé de la signature est LU à l'organigramme (qualité « directeur médical ») : « Le Directeur Médical » n'est que le repli écrit à l'appelant.
+    expect(find.textContaining('Directeur Médical'), findsWidgets);
     expect(find.text('La Directrice Administrative'), findsOneWidget);
-    expect(find.textContaining('Conformément à la règle RG-13'), findsOneWidget);
+    expect(find.textContaining('L’accès aux données médicales est réservé'), findsWidgets);
   });
 
   casM14('lecture seule : aucune commande d\'écriture — ni « Nouveau rôle », ni droits, ni écrans, ni renommage, ni archivage', (t) async {

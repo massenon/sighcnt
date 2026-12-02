@@ -1,4 +1,5 @@
 import 'mat_donnees.dart';
+import '../numerotation/numerotation_compat.dart';
 
 /// RÈGLES DE LA MATERNITÉ (M4) — portées de `prototype_html/assets/js/modules/m4-maternite.js` et rejouées sur les vecteurs de la maquette
 /// (`test/vecteurs/mat_*.json`, engendrés par `prototype_html/build/vecteurs-maternite.js`). Les référentiels (`mat_donnees.dart`) sont ENGENDRÉS depuis
@@ -104,6 +105,8 @@ num? matNombreSaisi(Object? v) {
 
 /// `C.referenceSuivante(prefixe, 4, fiches)` : le plus grand rang déjà écrit pour ce préfixe — archivées comprises —, plus un.
 String matReferenceSuivante(String prefixe, Iterable<MatFiche> fiches, {int largeur = 4}) {
+  final auto = numeroParTete(prefixe, largeur, fiches);
+  if (auto != null) return auto;
   var max = 0;
   for (final f in fiches) {
     final r = '${f['reference'] ?? ''}';

@@ -53,7 +53,7 @@
    "question": "L'assurance de CNT530/25 est valide aujourd'hui ?",
    "intentionAnnexe": "2",
    "profilAnnexe": "caisse",
-   "attenduAnnexe": "compagnie, dates, valide ou non à la date du jour (RG-09)",
+   "attenduAnnexe": "compagnie, dates, valide ou non à la date du jour",
    "limite": false,
    "reaction": {
     "statut": "comprise",
@@ -297,7 +297,7 @@
    "question": "Quel lot d'amoxicilline sortir en premier ?",
    "intentionAnnexe": "7",
    "profilAnnexe": "pharmacie",
-   "attenduAnnexe": "lot FEFO (RG-05)",
+   "attenduAnnexe": "lot FEFO",
    "limite": false,
    "reaction": {
     "statut": "comprise",
@@ -532,7 +532,7 @@
    "question": "Commandes en attente de validation",
    "intentionAnnexe": "13",
    "profilAnnexe": "DAF",
-   "attenduAnnexe": "liste, qui doit valider (RG-04)",
+   "attenduAnnexe": "liste, qui doit valider",
    "limite": false,
    "reaction": {
     "statut": "comprise",

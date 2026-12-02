@@ -132,7 +132,7 @@ void main() {
 
       final fileulOps = await recues('fileul', {});
       expect(fileulOps, contains(demandesImportCollection), reason: 'un fileul reçoit les demandes et leur verdict');
-      final mobileOps = await recues('mobile', {'profil': 'soignant', 'fonction': 'infirmier'});
+      final mobileOps = await recues('mobile', {'profil': 'soignant', 'fonction': 'medecin'});
       expect(mobileOps, isNotEmpty, reason: 'le téléphone lit bien le journal : l\'absence des demandes est une EXCLUSION, pas un journal vide');
       expect(mobileOps, isNot(contains(demandesImportCollection)), reason: 'ni les lignes d\'un fichier, ni le verdict ne partent vers un téléphone');
       http0.close(force: true);

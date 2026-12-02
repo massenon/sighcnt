@@ -3,7 +3,7 @@
  * -----------------------------------------------------------------------------
  *   node build/vecteurs-paie.js          (sous flock /tmp/sigh-banc.lock ; SIGH_PORT_PHP=<port inhabituel>)
  *
- * Le JEU du poste (apps/poste/assets/donnees/jeu) est posé dans le magasin de la maquette ; l'horloge de la page est celle de la fiche de
+ * Le JEU du poste (apps/poste/test/fixtures/jeu_demo) est posé dans le magasin de la maquette ; l'horloge de la page est celle de la fiche de
  * parité : 30/10/2026 10 h (posée AVANT le chargement du module, qui fige AUJ). Les écrans sont MONTÉS et LUS comme l'agent les lit (tableaux
  * sur toutes leurs pages, indicateurs, tiroirs, pièces imprimées capturées), les gestes d'écriture (génération des bulletins, validation du
  * lot, déclaration d'heures, avance, prêt) sont ACCOMPLIS par les boutons de l'écran et l'écart du magasin est enregistré.
@@ -15,7 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
-const JEU_DIR = path.join(ROOT, '..', 'apps/poste/assets/donnees/jeu');
+const JEU_DIR = path.join(ROOT, '..', 'apps/poste/test/fixtures/jeu_demo');
 const NOMS = ['personnel', 'planning', 'evaluations', 'avances', 'participations', 'grillePrimes', 'historiquePrimes', 'heuresSup', 'pretsEtudes', 'bulletins'];
 const jeu = {};
 NOMS.forEach((n) => { jeu[n] = JSON.parse(fs.readFileSync(path.join(JEU_DIR, n + '.json'), 'utf8')); });

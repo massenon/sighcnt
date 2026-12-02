@@ -6,12 +6,25 @@ import 'package:sigh_sync/sigh_sync.dart';
 
 import '../core/config_poste.dart';
 import '../core/parametres_poste.dart';
+import '../core/port_mere.dart';
+
+export '../core/port_mere.dart' show portMereParDefaut;
 
 /// Refus nommé de l'activation : le message dit POURQUOI et ce qui reste possible. Jamais une exception muette.
 class ActivationRefusee implements Exception {
-  ActivationRefusee(this.code, this.motif);
+  ActivationRefusee(this.code, this.motif, {this.geste = '', this.etiquetteActuelle, this.silencieuse});
   final String code;
   final String motif;
+
+  /// Le geste de correction que le relais nomme (vide : aucun).
+  final String geste;
+
+  /// `mere_deja_active` / `mere_vivante` : le NOM de la mère déjà déclarée au relais et si elle ne bat plus (`true` : elle peut être remplacée, avec la saisie de ce nom).
+  final String? etiquetteActuelle;
+  final bool? silencieuse;
+
+  /// Le relais propose le REMPLACEMENT : une mère est déclarée, elle ne bat plus, et son nom est connu (il sera exigé en confirmation).
+  bool get remplacementPossible => code == 'mere_deja_active' && silencieuse == true && (etiquetteActuelle ?? '').isNotEmpty;
   @override
   String toString() => motif;
 }
@@ -21,7 +34,8 @@ abstract class RelaisMere {
   Future<void> activer(
       {required String uuid,
       required String etiquette,
-      required bool remplacer});
+      required bool remplacer,
+      String? confirmation});
   Future<void> desactiver(String uuid);
 }
 
@@ -44,27 +58,42 @@ class RelaisMereHttp implements RelaisMere {
               },
               body: jsonEncode(corps))
           .timeout(const Duration(seconds: 8));
-    } catch (e) {
+    } catch (_) {
       throw ActivationRefusee('relais_injoignable',
-          'Le relais n’a pas répondu : l’activation exige de le joindre (une seule mère par clinique). $e');
+          'Le relais n’a pas répondu : l’activation exige de le joindre (une seule mère par clinique). Vérifiez l’adresse du relais (sans « https:// ») et la connexion Internet de ce poste.');
     }
     if (r.statusCode == 200) return;
-    final j = r.body.isEmpty ? const {} : (jsonDecode(r.body) as Map);
+    // La réponse d'un site qui n'est pas le relais (page HTML, texte, adresse d'un autre service) ne se lit pas comme du JSON : on le dit en français courant, sans le texte de l'exception.
+    Map<Object?, Object?> j = const {};
+    try {
+      final lu = r.body.isEmpty ? null : jsonDecode(r.body);
+      if (lu is Map) j = lu;
+    } catch (_) {
+      j = const {};
+    }
     if (r.statusCode == 403) {
       throw ActivationRefusee(
           'secret_invalide', 'Le secret de la mère est refusé par le relais.');
     }
+    final motifRelais = '${j['motif'] ?? ''}'.trim();
+    if (j['code'] == null && motifRelais.isEmpty) {
+      throw ActivationRefusee('relais_refuse',
+          'Le site joint n’a pas accepté la demande : ce n’est probablement pas le relais web. Vérifiez l’adresse du relais (le site hébergé sur Internet), puis recommencez.');
+    }
     throw ActivationRefusee('${j['code'] ?? 'http_${r.statusCode}'}',
-        '${j['motif'] ?? 'Refus du relais (${r.statusCode}).'}');
+        '${j['motif'] ?? 'Refus du relais (${r.statusCode}).'}',
+        geste: '${j['geste'] ?? ''}'.trim(),
+        etiquetteActuelle: j['etiquette_actuelle'] == null ? null : '${j['etiquette_actuelle']}',
+        silencieuse: j['silencieuse'] is bool ? j['silencieuse'] as bool : null);
   }
 
   @override
   Future<void> activer(
           {required String uuid,
           required String etiquette,
-          required bool remplacer}) =>
-      _post('/mere/activer',
-          {'uuid': uuid, 'etiquette': etiquette, 'remplacer': remplacer});
+          required bool remplacer,
+          String? confirmation}) =>
+      _post('/mere/activer', {'uuid': uuid, 'etiquette': etiquette, 'remplacer': remplacer, if (remplacer) 'confirmation': confirmation ?? ''});
 
   @override
   Future<void> desactiver(String uuid) =>
@@ -83,8 +112,11 @@ abstract class ServiceMere {
 
 /// Service réel : `packages/sync_dart` dans le processus de l'application.
 class ServiceMereLocal implements ServiceMere {
-  ServiceMereLocal(this.config);
+  ServiceMereLocal(this.config, {this.garde});
   final ConfigMere config;
+
+  /// Une garde posée AVANT le démarrage (secret d'administration de production, E4701) : elle lève un refus nommé, la mère ne démarre pas.
+  final void Function()? garde;
   Mere? _mere;
 
   @override
@@ -93,9 +125,31 @@ class ServiceMereLocal implements ServiceMere {
   @override
   Future<void> demarrer({String relais = '', String secretRelais = ''}) async {
     if (_mere != null) return;
+    garde?.call();
     final m = await Mere.creer(config, relaisActive: relais, secretActive: secretRelais);
-    await m.demarrer();
+    try {
+      await m.demarrer();
+    } catch (e) {
+      // UN PORT PRIS (ou réservé) N'EST PAS UN ÉCHEC MUET (25/11/2026) : refus nommé `PORT_OCCUPE`, écrit au journal technique de la mère, base refermée proprement.
+      final refus = refusDemarrageDe(e, config.port);
+      if (refus == null) {
+        await _fermerSansServeur(m);
+        rethrow;
+      }
+      try {
+        await m.evenement('erreur', 'reseau', refus.texte);
+      } catch (_) {/* journal illisible : le refus reste dit à l'écran */}
+      await _fermerSansServeur(m);
+      throw refus;
+    }
     _mere = m;
+  }
+
+  /// Referme une mère dont le serveur n'a pas démarré (base comprise) ; un échec de fermeture ne masque pas le refus.
+  static Future<void> _fermerSansServeur(Mere m) async {
+    try {
+      await m.arreter();
+    } catch (_) {}
   }
 
   /// La mère démarrée (tests et lecture seule).
@@ -108,6 +162,26 @@ class ServiceMereLocal implements ServiceMere {
     if (oublierRelais) await m?.oublierRelais();
     await m?.arreter();
   }
+}
+
+/// LE DÉMARRAGE DU SERVICE D'UNE MÈRE DÉJÀ ACTIVÉE (lancement du logiciel, tâche « à l'ouverture de session ») : un refus du port est NOMMÉ et RENDU, jamais levé : le poste
+/// reste utilisable en autonome et l'écran « Réseau local » le dit. Un `PORT_INVALIDE` (valeur ignorée, défaut appliqué) est écrit au journal technique une fois le service en
+/// marche. Les autres refus (secret d'administration faible, base d'une version plus récente) remontent tels quels : ils empêchent la mère de démarrer.
+Future<RefusPortMere?> demarrerServiceMereNomme(ServiceMere service) async {
+  try {
+    await service.demarrer();
+  } on RefusPortMere catch (r) {
+    PortMerePoste.signaler(r);
+    return r;
+  }
+  PortMerePoste.serviceDemarre();
+  final avertissement = PortMerePoste.valeur.value.refus;
+  if (avertissement != null && service is ServiceMereLocal) {
+    try {
+      await service.mere?.evenement('avertissement', 'reseau', avertissement.texte);
+    } catch (_) {/* le refus reste dit à l'écran */}
+  }
+  return null;
 }
 
 /// Un nom de site (`xxx.yyy`), `localhost` ou une adresse IP : « pas-une-adresse » n'en est pas une.
@@ -128,11 +202,11 @@ class ActivationMere {
       {required this.stockage,
       required this.service,
       required this.relaisPour,
-      this.portMere = 9000,
+      this.portMere = portMereParDefaut,
       this.adressesLocales = _aucuneAdresse});
 
   /// Le port du service de la mère de ce poste (celui de la configuration) et les adresses des interfaces réseau de la machine : l'adresse du relais
-  /// ne peut pas être celle de ce poste sur ce port (refus nommé `RELAIS_EST_CE_POSTE`, avant toute requête).
+  /// ne peut pas être celle de ce poste sur ce port (refus nommé `relais_adresse_de_la_mere`, avant toute requête).
   final int portMere;
   final Set<String> Function() adressesLocales;
   static Set<String> _aucuneAdresse() => const {};
@@ -155,7 +229,8 @@ class ActivationMere {
       required String secretMere,
       required String cleClinique,
       String? nomPoste,
-      bool remplacer = false}) async {
+      bool remplacer = false,
+      String? confirmation}) async {
     final p = await parametres();
     if (p.mode == ModePoste.mere && service.enMarche) return p;
     relais = normaliserAdresseRelais(relais);
@@ -177,8 +252,7 @@ class ActivationMere {
         ? p.nomPoste
         : nomPoste.trim();
     final r = relaisPour(relais.trim(), secretMere.trim());
-    await r.activer(
-        uuid: p.uuidPoste, etiquette: etiquette, remplacer: remplacer);
+    await r.activer(uuid: p.uuidPoste, etiquette: etiquette, remplacer: remplacer, confirmation: confirmation);
     try {
       await service.demarrer(relais: relais.trim(), secretRelais: secretMere.trim());
     } catch (e) {
@@ -186,6 +260,9 @@ class ActivationMere {
         await r.desactiver(p.uuidPoste);
       } catch (_) {
         /* le relais est peut-être injoignable : la déclaration expirera avec le silence de la mère */
+      }
+      if (e is RefusPortMere) {
+        throw ActivationRefusee('service_non_demarre', 'Le service de synchronisation n’a pas pu démarrer sur ce poste (${e.code} : ${e.motif}) Le poste reste fileul.', geste: e.geste);
       }
       throw ActivationRefusee('service_non_demarre',
           'Le service de synchronisation n’a pas pu démarrer : $e. Le poste reste fileul.');

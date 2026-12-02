@@ -32,11 +32,11 @@ final auj = DateTime.parse(v['horloge'] as String);
 
 /// Le jeu de la sonde de la maquette (collections de la barre) par-dessus les collections vides d'un poste neuf.
 Magasin magasin({bool vide = false}) {
-  final ref = obj(jsonDecode(File('assets/donnees/jeu/referentiels.json').readAsStringSync()));
+  final ref = obj(jsonDecode(File('test/fixtures/jeu_demo/referentiels.json').readAsStringSync()));
   final jeu = obj(v['jeu']);
   return Magasin({
     'audit': const <M>[],
-    'rbac': fl(jsonDecode(File('assets/donnees/jeu/rbac.json').readAsStringSync())),
+    'rbac': fl(jsonDecode(File('test/fixtures/jeu_demo/rbac.json').readAsStringSync())),
     if (!vide) for (final e in jeu.entries) e.key: fl(e.value),
   }, 'POSTE', ref);
 }
@@ -111,12 +111,12 @@ void main() {
       expect(find.byKey(const Key('recherche-vide')), findsOneWidget, reason: 'moins de deux caractères : le modal le dit');
       await t.enterText(find.byKey(const Key('recherche-champ')), 'amox');
       await t.pump();
-      final resultat = find.byKey(const Key('resultat:m6-produits:AMOXICILLINE 500 MG'));
+      final resultat = find.byKey(const Key('resultat:m6-produit-fiche:AMOXICILLINE 500 MG'));
       expect(resultat, findsOneWidget);
       expect(find.textContaining('MED001'), findsOneWidget, reason: 'le détail du produit : code, stock, unité');
       await toucher(t, resultat);
       expect(modaleOuverte(), isFalse, reason: 'le clic referme le modal');
-      expect(ecranCourant(t), 'm6-produits', reason: 'et ouvre l\'écran visé');
+      expect(ecranCourant(t), 'm6-produit-fiche', reason: 'et ouvre la FICHE du produit par son identifiant (recherche vers fiche, 23/11/2026)');
       await fin(t);
     });
 
@@ -142,7 +142,7 @@ void main() {
       await toucher(t, find.byKey(const Key('recherche-globale')));
       await t.enterText(find.byKey(const Key('recherche-champ')), 'amox');
       await t.pump();
-      expect(find.byKey(const Key('resultat:m6-produits:AMOXICILLINE 500 MG')), findsNothing, reason: 'm6-produits est fermé à la réception');
+      expect(find.byKey(const Key('resultat:m6-produit-fiche:AMOXICILLINE 500 MG')), findsNothing, reason: 'm6-produits est fermé à la réception');
       expect(find.byKey(const Key('recherche-aucun')), findsOneWidget);
       expect(find.text('Aucun résultat pour « amox ».'), findsOneWidget);
       await t.enterText(find.byKey(const Key('recherche-champ')), 'padonou');

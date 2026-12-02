@@ -98,7 +98,7 @@ void main() {
   });
 
   testWidgets(
-      'encaisser : plus de bloc « Facture normalisée » (ni IFU, ni nom, ni taux d’AIB) ; l’encaissement passe sans acheteur et la pièce ne porte aucun AIB (lot FISC-2)',
+      'encaisser : plus de bloc « Facture normalisée » (ni IFU, ni nom, ni taux d’AIB) ; l’encaissement passe sans acheteur et la pièce ne porte aucun AIB',
       (t) async {
     final m = magasin();
     final f = aRegler(m);
@@ -120,7 +120,7 @@ void main() {
   });
 
   testWidgets(
-      'encaisser le reste solde la facture PAR LE MOTEUR : écriture posée (571, 411 de l’assureur, 706), reçu ouvert, aucune annulation offerte (E2260)',
+      'encaisser le reste solde la facture PAR LE MOTEUR : écriture posée (571, 411 de l’assureur, 706), reçu ouvert, aucune annulation offerte',
       (t) async {
     final m = magasin();
     final avantTout = {
@@ -231,7 +231,7 @@ void main() {
     expect(f['reliquat'], premiere['reliquat'],
         reason: 'la créance n’est jamais effacée');
     expect(f['declarePar'], isNotEmpty,
-        reason: 'RG-12 : aucune action anonyme');
+        reason: 'Aucune action anonyme');
     await toucher(t, find.widgetWithText(BoutonSigh, 'Annuler').last);
     expect(
         m.collection('factures').parId(premiere['id'])!['insolvable'], isNull);

@@ -133,7 +133,7 @@ class _Mentions extends StatelessWidget {
         ('Adresse postale', identite.bp),
         ('Téléphones', identite.telephones.join('  /  ')),
         ('Adresse électronique', identite.email),
-        ('Autorisation d’ouverture', identite.autorisation),
+        ('Autorisation d’ouverture', identite.autorisationOuverture),
         (
           'IFU',
           Text(identite.ifu,

@@ -95,6 +95,19 @@ void main() {
         expect(capacites(SessionLabo(role: en.key)).fonction, en.value, reason: en.key);
       }
     });
+    test('la portée des comptes rendus d’imagerie est dite par la MATRICE (voirImagerie), le rôle sage_femme déduit la fonction sage-femme', () {
+      for (final c in capacitesLabo.values) {
+        expect(['tous', 'secteur', 'aucun'], contains(c.voirImagerie), reason: c.fonction);
+        expect(patPorteeImagerie(SessionLabo(fonction: c.fonction)), c.voirImagerie, reason: c.fonction);
+      }
+      expect(capacitesLabo['sage_femme']!.voirImagerie, 'secteur');
+      expect(capacitesLabo['medecin']!.voirImagerie, 'tous');
+      expect(capacitesLabo['infirmier']!.voirImagerie, 'aucun');
+      expect(capacites(const SessionLabo(role: 'sage_femme')).fonction, 'sage_femme');
+      expect(capacites(const SessionLabo(role: 'sage_femme')).voirResultats, 'secteur');
+      expect(patPorteeImagerie(const SessionLabo(role: 'echographiste')), 'tous', reason: 'le poste d’imagerie produit les comptes rendus : il les lit tous');
+      expect(patPorteeImagerie(const SessionLabo(role: 'reception', fonction: 'inventee')), 'aucun');
+    });
     for (final c in liste(v['capacites'])) {
       test('${c['nom']}', () {
         final r = capacites(session((c['session'] as Map).cast()));
@@ -236,8 +249,8 @@ void main() {
   });
 
   group('saisie structurée : quel examen, quelles variables, quel résumé', () {
-    final examens = liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/examensLabo.json').readAsStringSync()));
-    final variables = liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/variablesLabo.json').readAsStringSync()));
+    final examens = liste(jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/examensLabo.json').readAsStringSync()));
+    final variables = liste(jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/variablesLabo.json').readAsStringSync()));
     for (final c in liste(v['saisie'])) {
       test('${c['nom']}', () {
         final d = (c['demande'] as Map).cast<String, Object?>();
@@ -304,9 +317,9 @@ void main() {
     final ent = (v['entrees'] as Map)['comparatif'] as Map;
     final demandes = liste(ent['demandes']);
     final plages = liste(ent['plages']);
-    final examens = liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/examensLabo.json').readAsStringSync()));
-    final variables = liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/variablesLabo.json').readAsStringSync()));
-    final unites = liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/unitesLabo.json').readAsStringSync()));
+    final examens = liste(jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/examensLabo.json').readAsStringSync()));
+    final variables = liste(jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/variablesLabo.json').readAsStringSync()));
+    final unites = liste(jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/unitesLabo.json').readAsStringSync()));
     final cas = liste(v['comparatif']);
     final direction = const SessionLabo(role: 'direction', fonction: 'direction');
     test('les patients comparables, dans l\'ordre du registre', () {
@@ -352,7 +365,7 @@ void main() {
     final ent = (v['entrees'] as Map)['stats'] as Map;
     final demandes = liste(ent['demandes']);
     final patients = liste(ent['patients']);
-    final examens = liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/examensLabo.json').readAsStringSync()));
+    final examens = liste(jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/examensLabo.json').readAsStringSync()));
     final aujourdhui = DateTime.utc(2026, 10, 30, 12);
     for (final c in liste(v['stats'])) {
       final fl = (c['filtres'] as Map).cast<String, Object?>();

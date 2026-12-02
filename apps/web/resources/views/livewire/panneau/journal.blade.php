@@ -1,5 +1,5 @@
 <div>
-    @include('livewire.panneau._entete', ['titre' => 'Journal d’audit du relais', 'description' => 'Qui a fait quoi sur le panneau : connexions, révocations, codes, changements de paramètres.', 'regle' => 'Aucune action anonyme (RG-12). Conservation '.config('relais.retention_audit_jours').' jours (30 au minimum) ; la purge ne touche jamais aux enveloppes. Les 200 dernières actions sont affichées et aucun contenu de santé n’y figure.'])
+    @include('livewire.panneau._entete', ['titre' => 'Journal d’audit du relais', 'description' => 'Qui a fait quoi sur le panneau : connexions, révocations, codes, changements de paramètres.', 'regle' => 'Aucune action anonyme. Conservation '.config('relais.retention_audit_jours').' jours (30 au minimum) ; la purge ne touche jamais aux enveloppes. Les 200 dernières actions sont affichées et aucun contenu de santé n’y figure.'])
     <div class="carte">
         <h2>Journal</h2>
         @if($lignes->isEmpty())

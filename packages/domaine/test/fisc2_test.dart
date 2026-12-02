@@ -117,7 +117,7 @@ void main() {
     });
   });
 
-  group('la configuration fiscale ne va JAMAIS vers un téléphone (RG-13)', () {
+  group('la configuration fiscale ne va JAMAIS vers un téléphone', () {
     test('les collections fiscales du poste sont toutes fermées au mobile', () {
       expect(collectionsFiscalesJamaisMobile,
           containsAll(['obligationsFiscales', 'historiqueObligations', 'echeancesFiscales', 'parametresFiscaux', 'situationsAib', 'baremeAib', 'reglagesAib', 'imputationsAib']));

@@ -50,7 +50,7 @@ void main() {
     expect(m.collection('produits').parId(p['id'])!['prixAchat'], ancien, reason: 'la fiche ne reçoit rien : une proposition ne change RIEN avant le Oui');
     expect(TarifsPoste.prixProduit(m, p, aujourdhui: aujourdhui).achat, ancien);
     expect(find.text('Proposition enregistrée : elle attend la décision (Oui ou Non).'), findsOneWidget);
-    expect(m.collection('audit').toutes.where((a) => a['action'] == 'Changement de prix : proposition').length, 1, reason: 'RG-12 : une ligne de journal');
+    expect(m.collection('audit').toutes.where((a) => a['action'] == 'Changement de prix : proposition').length, 1, reason: 'Une ligne de journal');
   });
 
   casM14('« Valider » est ABSENT pour le gestionnaire de stock (qui propose) et PRÉSENT pour la Directrice Administrative : validé en un geste, il prend effet et la fiche suit sa propre décision', (t) async {
@@ -247,7 +247,7 @@ void main() {
     expect(find.textContaining('proposition(s) de changement du prix d’achat ouverte(s)'), findsOneWidget);
     await t.pump(const Duration(milliseconds: 400));
     await toucherM14(t, find.text('Annuler').last);
-    expect(TarifsPoste.lire(m).versionsDe(code).last['statut'], 'retire', reason: 'annuler la réception retire la proposition qu\'elle a ouverte (jamais supprimée, RG-14)');
+    expect(TarifsPoste.lire(m).versionsDe(code).last['statut'], 'retire', reason: 'annuler la réception retire la proposition qu\'elle a ouverte (jamais supprimée)');
   });
 
   test('une version à DATE FUTURE prend effet le jour venu : la projection du jour met la fiche au pas de la version en vigueur, sans qu\'aucune décision ne passe', () {
@@ -264,7 +264,7 @@ void main() {
     expect(m.collection('produits').parId(p['id'])!['prixAchat'], prix, reason: 'la veille : toujours l\'ancien');
     TarifsPoste.projeter(m, aujourdhui.add(const Duration(days: 3)));
     expect(m.collection('produits').parId(p['id'])!['prixAchat'], prix + 90, reason: 'le jour venu la fiche suit la version');
-    expect(m.collection('produits').parId(p['id'])!['prixVente'], prix + 90, reason: 'RG-02 : médicament, vente = achat');
+    expect(m.collection('produits').parId(p['id'])!['prixVente'], prix + 90, reason: 'Médicament, vente = achat');
   });
 
   casM14('l\'onglet Produits de « Tarifs et prix » lit la VERSION en vigueur, pas la fiche', (t) async {

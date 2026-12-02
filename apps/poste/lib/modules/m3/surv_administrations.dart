@@ -67,7 +67,8 @@ class EcranAdministrations extends StatelessWidget with EcranMaquette {
     return res;
   }
 
-  void _administrer(BuildContext ecran, ContexteEcran c, Fiche r) {
+  /// Public et statique : le poste de soins par service (`m3-poste-soins`) administre par CE dialogue, avec les mêmes refus nommés, sans le recopier.
+  static void dialogueAdministrer(BuildContext ecran, ContexteEcran c, Fiche r) {
     final ctl = ControleurFormulaire([
       ChampDef(
           nom: 'executantId',
@@ -116,8 +117,11 @@ class EcranAdministrations extends StatelessWidget with EcranMaquette {
         .whenComplete(ctl.dispose);
   }
 
+  // Tout l'écran porte des données d'hospitalisation d'un patient : refusée la catégorie, il le dit au lieu de s'ouvrir (point unique `GardeSensible`).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => GardeSensible(categorie: 'hospitalisation_soins', enfant: Builder(builder: _corps));
+
+  Widget _corps(BuildContext context) {
     final c = ContexteEcran.of(context);
     final prescriptions = c.magasin.collection('prescriptions');
     final administrations = c.magasin.collection('administrations');
@@ -191,7 +195,7 @@ class EcranAdministrations extends StatelessWidget with EcranMaquette {
                               libelle: 'Administrer',
                               icone: LucideIcons.check,
                               taille: TailleBouton.sm,
-                              onPressed: () => _administrer(context, c, r)),
+                              onPressed: () => dialogueAdministrer(context, c, r)),
                       ],
                     )),
             OngletDef(

@@ -23,7 +23,7 @@ String nt(Object? s) => '$s'.replaceAll(RegExp(r'[\s  ]+'), ' ').trim();
 /// l'hydratation, comme un journal repris).
 Magasin magasinAvec2025() {
   List<Fiche> lire(String n) =>
-      [for (final f in jsonDecode(File('assets/donnees/jeu/$n.json').readAsStringSync()) as List) (f as Map).cast<String, Object?>()];
+      [for (final f in jsonDecode(File('test/fixtures/jeu_demo/$n.json').readAsStringSync()) as List) (f as Map).cast<String, Object?>()];
   final jeux = {for (final n in Magasin.collectionsDuJeu) n: lire(n)};
   jeux['ecritures'] = [
     for (final (i, x) in const [
@@ -35,17 +35,19 @@ Magasin magasinAvec2025() {
       {'id': 'X25-$i', 'numero': 'E25-${i ~/ 2}', 'date': '2025-03-01', 'journal': 'OD', 'compte': x[0], 'debit': x[1], 'credit': x[2], 'statut': 'validee'},
     ...jeux['ecritures']!
   ];
-  return Magasin(jeux, 'POSTE', (jsonDecode(File('assets/donnees/jeu/referentiels.json').readAsStringSync()) as Map).cast<String, Object?>());
+  return Magasin(jeux, 'POSTE', (jsonDecode(File('test/fixtures/jeu_demo/referentiels.json').readAsStringSync()) as Map).cast<String, Object?>());
 }
 
 /// Un onglet de l'écran (le ruban de la coque porte, lui aussi, des pastilles « Compte de résultat » ou « Flux de trésorerie » : on ne touche que l'onglet).
 Future<void> onglet(WidgetTester t, String libelle) =>
     toucherM14(t, find.descendant(of: find.byType(OngletsSigh), matching: find.text(libelle)).first);
 
+/// La liasse déposée EN FORCE, lue À CHAQUE usage : elle vient de la base (import daté), pas d'une constante évaluée avant l'ouverture du magasin.
+CpcLiasseDonnees get L => cpcLiasseDonnees;
+
 void main() {
   setUpAll(chargerPolices);
   tearDown(ToastsSigh.viderPourTests);
-  final L = cpcLiasseDonnees;
 
   casM14('parité N1 : N1 = 100 %', (t) async {
     final m = magasinComplet();

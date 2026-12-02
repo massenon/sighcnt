@@ -34,7 +34,8 @@
    "logo": "assets/img/logo.jpeg",
    "formuleArrete": "Arrêtée la présente facture à la somme de",
    "formulePolitesse": "QUE DIEU VOUS GUÉRISSE ! AMINE !",
-   "regimeTva": "Taux normal 18 %"
+   "regimeTva": "Taux normal 18 %",
+   "coordonneesBancaires": null
   },
   "creation": {
    "ok": true,

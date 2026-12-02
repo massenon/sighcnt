@@ -199,7 +199,7 @@ ResultatEtape _m002(CollectionsMaj c) {
 
 final List<MigrationDonnees> migrationsDonnees = [
   MigrationDonnees(id: 'M001', de: 0, vers: 1, description: 'Repère de version du jeu de données', appliquer: _m001),
-  MigrationDonnees(id: 'M002', de: 1, vers: 2, description: 'Champs nuls retirés des fiches, noms archivés (RG-14)', appliquer: _m002),
+  MigrationDonnees(id: 'M002', de: 1, vers: 2, description: 'Champs nuls retirés des fiches, noms archivés', appliquer: _m002),
 ];
 
 class PlanMigration {

@@ -3,7 +3,7 @@
  * -----------------------------------------------------------------------------
  *   node build/vecteurs-m9.js          (sous flock /tmp/sigh-banc.lock ; SIGH_PORT_PHP=<port inhabituel>)
  *
- * Le JEU du poste (apps/poste/assets/donnees/jeu) est posé dans le magasin de la maquette : c'est lui que les tests Flutter chargent. L'horloge de la
+ * Le JEU du poste (apps/poste/test/fixtures/jeu_demo) est posé dans le magasin de la maquette : c'est lui que les tests Flutter chargent. L'horloge de la
  * page est décalée au 16/08/2026 midi (comme le banc : `HORLOGE_BANC`) — le jeu est daté de l'été 2026. Les écrans sont MONTÉS, leurs indicateurs,
  * tableaux, filtres, tiroirs et pièces imprimées sont LUS comme l'agent les lit ; les gestes d'écriture (couverture, grille, émission de la facture
  * mère, règlement, relance) sont ACCOMPLIS par les boutons de l'écran, et l'écart du magasin est enregistré.
@@ -13,7 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
-const JEU_DIR = path.join(ROOT, '..', 'apps/poste/assets/donnees/jeu');
+const JEU_DIR = path.join(ROOT, '..', 'apps/poste/test/fixtures/jeu_demo');
 const NOMS = ['assureurs', 'patients', 'factures', 'souscripteurs', 'garanties', 'couverturesAssurance', 'facturesMere', 'relances', 'actes', 'audit'];
 const jeu = {};
 NOMS.forEach((n) => { jeu[n] = JSON.parse(fs.readFileSync(path.join(JEU_DIR, n + '.json'), 'utf8')); });

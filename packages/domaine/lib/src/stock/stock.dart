@@ -12,6 +12,7 @@ library;
 
 import '../format/js.dart';
 import '../format/recherche.dart';
+import '../parametres/seuil_entier.dart' show seuilSeme;
 import 'referentiels_stock.dart';
 
 /// Une fiche du magasin (produit, lot, mouvement).
@@ -20,8 +21,8 @@ typedef FicheStock = Map<String, Object?>;
 // RG-05 : le préavis de péremption n'est PLUS une constante (lot PARAM-CLINIQUE, décision 10) : c'est un paramètre de clinique daté, lu à la date par
 // `pcDelaiPeremption` (`parametres_clinique.dart`) et passé à chaque fonction ci-dessous ([preavis] obligatoire, aucun défaut écrit ici).
 
-/// En deçà, l'échéance s'affiche en rouge (le lot doit être servi sans attendre).
-const int delaiEcheanceUrgente = 30;
+/// En deçà, l'échéance s'affiche en rouge (le lot doit être servi sans attendre) : le paramètre `stock.delaiEcheanceUrgenteJours`, ici sa valeur SEMÉE (règle 6 : jamais une constante).
+int get delaiEcheanceUrgente => seuilSeme('stock.delaiEcheanceUrgenteJours');
 
 bool _faux(Object? v) =>
     v == null || v == '' || v == 0 || v == false || (v is double && v.isNaN);
@@ -128,9 +129,9 @@ String statutLot(int? jours, {required int preavis}) {
 }
 
 /// Teinte d'une échéance : `danger` (périmé ou ≤ 30 j), `attention` (dans le préavis lu), `neutre` au-delà.
-String teinteEcheance(int? jours, {required int preavis}) {
+String teinteEcheance(int? jours, {required int preavis, int? urgent}) {
   if (jours == null) return 'neutre';
-  if (jours < 0 || jours <= delaiEcheanceUrgente) return 'danger';
+  if (jours < 0 || jours <= (urgent ?? delaiEcheanceUrgente)) return 'danger';
   if (jours <= preavis) return 'attention';
   return 'neutre';
 }
@@ -246,7 +247,7 @@ Object _entier(double d) => d == d.truncateToDouble() ? d.toInt() : d;
 String? refuserProduit(Map<String, Object?> saisie) {
   if (_nombreSaisiOuZero(saisie['stockGros']) < 0 ||
       _nombreSaisiOuZero(saisie['stockDetail']) < 0) {
-    return 'RG-03 — le stock ne peut pas devenir négatif.';
+    return 'Le stock ne peut pas devenir négatif.';
   }
   return null;
 }

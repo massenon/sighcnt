@@ -41,7 +41,7 @@ const AdmNoteService admNs131 = AdmNoteService(
   dateSignature: '2026-07-13',
   dateEffet: '2026-07-13',
   statut: 'ACTIVE',
-  signataire: 'BASSONGUI C. Séko Y., Directeur Médical',
+  signataire: 'Directeur Médical',
   source: 'DOC — Note de service NS 131/07/DM/DA/CNT/2026',
   mention: 'Abroge toute disposition antérieure contraire.',
 );
@@ -53,7 +53,7 @@ const AdmNoteService admNs132 = AdmNoteService(
   dateSignature: '2026-07-13',
   dateEffet: '2026-07-13',
   statut: 'ACTIVE',
-  signataire: 'BASSONGUI Chabi Séko, Directeur Médical',
+  signataire: 'Directeur Médical',
   source: 'DOC — Note de service NS 132/07/DM/DA/CNT/2026',
   mention: 'Abroge toute disposition antérieure contraire.',
 );
@@ -76,7 +76,7 @@ const List<AdmPrime> admPrimesNs132 = [
   AdmPrime('urgence', 'Urgence', 'occurrence', {'tsl': 2500}),
   AdmPrime('incineration', 'Incinération', 'fixe', {'aide_soignant': 5000}),
   AdmPrime('accueil', 'Accueil', 'fixe', {'accueil': 7000}),
-  AdmPrime('circoncision', 'Circoncision', 'occurrence', {'sage_femme': 1000}),
+  AdmPrime('circoncision', 'Circoncision', 'occurrence', {'infirmier': 1000}),
 ];
 
 /// `D.FONCTIONS` : identifiant → libellé (la carte de la NS 132 n’en affiche que le premier mot).

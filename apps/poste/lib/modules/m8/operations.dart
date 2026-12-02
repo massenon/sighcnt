@@ -398,8 +398,8 @@ class _EcranOperationsState extends State<EcranOperations> {
                           signatures: [
                             Signature('L’agent de caisse',
                                 nom: '${v['agent']}'),
-                            const Signature('La Directrice Administrative',
-                                nom: 'TAKI Alimatou')
+                            const Signature('La Direction',
+                                qualite: PaiQualite.daf)
                           ],
                         ));
                   }),

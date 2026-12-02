@@ -24,7 +24,7 @@ void main() {
       expect(def, isNotNull, reason: '${d['cle']}');
       expect(def!.branche, isTrue);
       expect(def.famille, 'bareme_aib');
-      expect(def.mobile, isFalse, reason: 'le barème ne va jamais au téléphone (RG-13)');
+      expect(def.mobile, isFalse, reason: 'le barème ne va jamais au téléphone');
     }
     expect(definitionDeParametre('bareme_aib.chargePrelevement')!.defaut, 'clinique');
     expect(definitionDeParametre('bareme_aib.branchementAchats')!.defaut, 'desactive');
@@ -85,7 +85,7 @@ void main() {
 
   test('les semences du barème sont celles de la maquette (trois situations, quatre versions, toutes « à valider » : texte réglementaire à produire)', () {
     final sem = obj2(lireVecteurs('aib')['semences']);
-    memes(aibSituationsSemees, liste(sem['situations']).map((f) => {for (final k in const ['id', 'code', 'libelle', 'declencheur', 'ordre', 'description']) k: f[k]}).toList(), 'situations');
+    memes(aibSituationsSemees, liste(sem['situations']).map((f) => {for (final k in const ['id', 'code', 'libelle', 'declencheur', 'ordre', 'famille', 'description']) k: f[k]}).toList(), 'situations');
     memes(aibBaremeSeme, liste(sem['bareme']).map((f) => {for (final k in const ['id', 'situation', 'taux', 'dateEffet', 'dateFin', 'source', 'motif']) k: f[k]}).toList(), 'bareme');
     // Le taux se lit à la version datée : sans IFU, 1 % avant le 07/09/2026 et 5 % après.
     final d = AibDonnees(

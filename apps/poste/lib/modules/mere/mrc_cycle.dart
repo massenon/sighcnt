@@ -7,6 +7,7 @@ import '../../core/jetons_shell.dart';
 import '../../kit/kit.dart';
 import '../../mere/client_mere.dart';
 import '../../shell/contexte_ecran.dart';
+import '../../shell/gestes_ecran.dart';
 import 'mrc_commun.dart';
 import 'mrc_sources.dart';
 
@@ -51,10 +52,9 @@ class _EtatMiseEnService extends MrcEtatEcran<EcranMereMiseEnService> {
   Map<String, MrcEtatEtape> get _etats => mrcEtatsEtapes(_constats);
 
   Color _teinte(MrcEtatEtape e) => switch (e) {
-        MrcEtatEtape.fait => JetonsShell.success600,
+        MrcEtatEtape.verifiee => JetonsShell.success600,
         MrcEtatEtape.bloquee => JetonsShell.danger600,
-        MrcEtatEtape.aFaire => JetonsShell.slate700,
-        MrcEtatEtape.nonVerifiee => JetonsShell.warning600,
+        MrcEtatEtape.aCorriger => JetonsShell.warning600,
       };
 
   Future<void> _ouvrir(MrcEtape e) async {
@@ -70,29 +70,15 @@ class _EtatMiseEnService extends MrcEtatEcran<EcranMereMiseEnService> {
         corps: _CorpsEtape(
             etape: e,
             etat: etats[e.id]!,
-            peutAgir: mrcPeutAgir(c),
             aller: (id) {
               Navigator.of(context, rootNavigator: true).pop();
               c.aller(id);
-            },
-            consigner: (choix) async {
-              final r = src.consigner(e.id, choix: choix, par: c.agent.nom);
-              if (!mounted) return;
-              Navigator.of(context, rootNavigator: true).pop();
-              annoncerResultat(r);
-              await actualiser();
-            },
-            confirmer: (titre, message, phrase) async {
-              if (phrase == null) {
-                return confirmerSigh(context, titre: titre, message: message, libelleOk: 'Consigner');
-              }
-              return (await mrcConfirmerNommee(context, titre: titre, message: message, phrase: phrase, libelleOk: 'Consigner')).ok;
             }));
   }
 
   @override
   Widget build(BuildContext context) {
-    if (!mrcRolesAdmin.contains(c.role)) return MrcAccesRefuse(role: c.role);
+    if (!gestePeutEcran(c, gesteSystemeAdministrer)) return MrcAccesRefuse(role: c.role);
     final etats = _etats;
     final p = mrcProgression(etats);
     final lignes = [
@@ -102,11 +88,11 @@ class _EtatMiseEnService extends MrcEtatEcran<EcranMereMiseEnService> {
       mrcBandeauPanne(panne),
       KpiGrilleSigh(colonnes: 2, kpis: [
         KpiSigh(
-            libelle: 'Étapes faites',
+            libelle: 'Étapes vérifiées',
             valeur: charge ? '${p.faites} sur ${p.total}' : '…',
             icone: LucideIcons.listChecks,
             ton: p.faites == p.total ? TonSigh.succes : TonSigh.navy,
-            indice: 'relues sur l’état réel du serveur, pas sur une progression mémorisée'),
+            indice: 'contrôlées sur l’état réel du poste à chaque ouverture, pas sur une progression mémorisée'),
       ]),
       const SizedBox(height: 16),
       Wrap(spacing: 8, children: [boutonActualiser()]),
@@ -126,7 +112,7 @@ class _EtatMiseEnService extends MrcEtatEcran<EcranMereMiseEnService> {
           ], lignes: lignes)),
       const SizedBox(height: 16),
       const NoteSigh(
-          'Ce que l’assistant ne vérifie pas : l’identité de la clinique (aucune donnée du poste ne dit qu’elle a été saisie, l’état reste « non vérifié » jusqu’à la confirmation consignée) et le vidage du jeu de départ (il se fait à « Réinitialisation de production », avec sa fenêtre, son second profil et sa sauvegarde préalable). Une étape « non vérifié » ne compte pas comme faite.',
+          'Chaque étape est contrôlée sur l’état réel du poste : « Vérifié » quand le contrôle passe, « À corriger » avec sa cause sinon, « Bloquée » tant qu’un prérequis n’est pas vérifié. L’assistant ne vérifie pas le contenu de l’identité au-delà de ses champs obligatoires (dénomination, IFU de 13 chiffres, RCCM, devise) : relisez-la à « En-tête officiel ». Le jeu livré avec le poste ne porte aucune donnée de démonstration.',
           ton: TonSigh.attention,
           icone: LucideIcons.triangleAlert),
     ]);
@@ -134,57 +120,33 @@ class _EtatMiseEnService extends MrcEtatEcran<EcranMereMiseEnService> {
 }
 
 class _CorpsEtape extends StatelessWidget {
-  const _CorpsEtape({required this.etape, required this.etat, required this.peutAgir, required this.aller, required this.consigner, required this.confirmer});
+  const _CorpsEtape({required this.etape, required this.etat, required this.aller});
   final MrcEtape etape;
   final MrcEtatEtape etat;
-  final bool peutAgir;
   final void Function(String ecran) aller;
-  final Future<void> Function(String? choix) consigner;
-  final Future<bool> Function(String titre, String message, String? phrase) confirmer;
 
   Widget _texte(String t) => Padding(
       padding: const EdgeInsets.only(bottom: 10), child: Text(t, style: const TextStyle(color: JetonsShell.slate700, fontSize: 14, height: 20 / 14)));
 
+  /// Ce que le contrôle a constaté et le geste de correction, dits quand l'étape n'est pas vérifiée.
+  static const _causes = {
+    'identite': 'La version de l’identité en force aujourd’hui n’a pas de dénomination, d’IFU de 13 chiffres, de RCCM ou de devise. Corrigez-la à « En-tête officiel ».',
+    'administrateur': 'Aucun compte administrateur actif ne détient un mot de passe défini. Créez-le à « Utilisateurs » et définissez-lui un mot de passe.',
+    'jeu_depart': 'Un référentiel du jeu de départ est vide (identité, tarifs, rôles, droits ou plan comptable). Restaurez le jeu livré ou importez le référentiel manquant.',
+    'activation': 'Le service de la mère ne répond pas sur ce poste. Activez le mode mère aux réglages du poste, puis relisez l’étape.',
+    'appairage': 'Aucun appareil appairé et non révoqué : générez le code d’appairage d’un premier poste ou mobile à « Appareils ».',
+  };
+
   @override
   Widget build(BuildContext context) {
-    final fait = etat == MrcEtatEtape.fait;
     final actions = <Widget>[];
     switch (etape.id) {
       case 'identite':
         actions.add(BoutonSigh(libelle: 'Ouvrir l’en-tête officiel', variante: VarianteBouton.secondaire, onPressed: () => aller('cfg-entetes')));
-        if (peutAgir && !fait) {
-          actions.add(BoutonSigh(
-              libelle: 'Consigner : identité vérifiée',
-              onPressed: () async {
-                if (await confirmer('Consigner l’identité ?', 'Vous confirmez avoir relu la dénomination, l’IFU, le RCCM et la devise de l’en-tête officiel.', null)) {
-                  await consigner(null);
-                }
-              }));
-        }
       case 'administrateur':
         actions.add(BoutonSigh(libelle: 'Ouvrir la gestion des comptes', variante: VarianteBouton.secondaire, onPressed: () => aller('m14-utilisateurs')));
       case 'jeu_depart':
         actions.add(BoutonSigh(libelle: 'Ouvrir la réinitialisation de production', variante: VarianteBouton.secondaire, onPressed: () => aller('mere-reinit')));
-        if (peutAgir && !fait) {
-          actions.add(BoutonSigh(
-              libelle: 'Consigner : jeu de démonstration conservé',
-              variante: VarianteBouton.secondaire,
-              onPressed: () async {
-                if (await confirmer('Conserver le jeu de démonstration ?', 'Le jeu de démonstration reste en place. Ce choix est consigné avec votre nom.', null)) {
-                  await consigner('demonstration');
-                }
-              }));
-          actions.add(BoutonSigh(
-              libelle: 'Consigner : essentiels seulement',
-              variante: VarianteBouton.danger,
-              onPressed: () async {
-                if (await confirmer('Ne garder que les essentiels ?',
-                    'Vous consignez que l’activité de démonstration a été vidée en ne gardant que les essentiels (référentiels, comptes, droits, tarifs). Le vidage lui-même se fait à « Réinitialisation de production » : il n’est pas fait ici.',
-                    etape.phrase)) {
-                  await consigner('essentiels');
-                }
-              }));
-        }
       case 'activation':
         actions.add(BoutonSigh(libelle: 'Ouvrir les réglages du poste', variante: VarianteBouton.secondaire, onPressed: () => aller('cfg-poste')));
       case 'appairage':
@@ -192,9 +154,8 @@ class _CorpsEtape extends StatelessWidget {
     }
     return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
       _texte(etape.contenu),
-      if (etape.id == 'administrateur' || etape.id == 'activation' || etape.id == 'appairage')
-        _texte('Cette étape se constate sur l’état réel du serveur : elle devient « Fait » d’elle-même, sans confirmation à consigner.'),
-      if (etat == MrcEtatEtape.nonVerifiee) _texte('Aucune source ne permet de dire si cette étape est faite.'),
+      _texte('Cette étape se contrôle sur l’état réel du poste : elle devient « Vérifié » d’elle-même, sans confirmation à consigner.'),
+      if (etat == MrcEtatEtape.aCorriger) _texte(_causes[etape.id] ?? 'Le contrôle de cette étape a échoué.'),
       Wrap(spacing: 8, runSpacing: 8, children: actions),
     ]);
   }
@@ -230,7 +191,7 @@ class _EtatMisesAJour extends MrcEtatEcran<EcranMereMisesAJour> {
 
   @override
   Widget build(BuildContext context) {
-    if (!mrcRolesAdmin.contains(c.role)) return MrcAccesRefuse(role: c.role);
+    if (!gestePeutEcran(c, gesteSystemeAdministrer)) return MrcAccesRefuse(role: c.role);
     final sm = src.schemaMere();
     final appareils = (_etat?.appareils ?? const <Appareil>[]).where((a) => !a.revoque).toList();
     final lignes = <Map<String, Object?>>[];
@@ -323,7 +284,7 @@ class _EtatImport extends MrcEtatEcran<EcranMereImport> {
 
   @override
   Widget build(BuildContext context) {
-    if (!mrcRolesAdmin.contains(c.role)) return MrcAccesRefuse(role: c.role);
+    if (!gestePeutEcran(c, gesteSystemeAdministrer)) return MrcAccesRefuse(role: c.role);
     final lots = src.lots();
     final importes = lots.where((l) => l['etat'] == 'importé');
     final rejetees = lots.fold<int>(0, (s, l) => s + ((l['rejetees'] as num?)?.toInt() ?? 0));
@@ -360,7 +321,7 @@ class _EtatImport extends MrcEtatEcran<EcranMereImport> {
               vide: 'Aucun lot importé ni refusé sur ce poste.')),
       const SizedBox(height: 16),
       const NoteSigh(
-          'Profil disponible : inventaire initial (Grand Stock). Colonnes : reference; designation; quantite; pr_unitaire; categorie (unite facultative). Le prix de revient nul signale un article non valorisé, jamais valorisé d’office ; le prix de vente reprend le prix d’achat (RG-02) ; aucun seuil d’alerte n’est inventé. Les classeurs Excel ne se lisent pas encore : les exporter en CSV. Le sélecteur de fichier natif est absent (D5) : on saisit le chemin.',
+          'Profil disponible : inventaire initial (Grand Stock). Colonnes : reference; designation; quantite; pr_unitaire; categorie (unite facultative). Le prix de revient nul signale un article non valorisé, jamais valorisé d’office ; le prix de vente reprend le prix d’achat ; aucun seuil d’alerte n’est inventé. Les classeurs Excel ne se lisent pas encore : les exporter en CSV. Le sélecteur de fichier natif est absent (D5) : on saisit le chemin.',
           icone: LucideIcons.info),
     ]);
   }
@@ -417,7 +378,7 @@ class _EtatModaleImport extends State<_ModaleImport> {
     final ok = await confirmerSigh(context,
         titre: 'Valider et importer ce lot ?',
         message:
-            '${a.lignes.length} ligne(s) du fichier « $_fichier » vont s’écrire dans « ${a.profil.collection} » en un seul geste, au nom de ${widget.par} (validé par). Un article importé s’archive, il ne se supprime pas (RG-14).',
+            '${a.lignes.length} ligne(s) du fichier « $_fichier » vont s’écrire dans « ${a.profil.collection} » en un seul geste, au nom de ${widget.par} (validé par). Un article importé s’archive, il ne se supprime pas.',
         libelleOk: 'Valider et importer');
     if (!ok || !mounted) return;
     setState(() => _occupe = true);

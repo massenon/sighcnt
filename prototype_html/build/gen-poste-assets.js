@@ -20,7 +20,7 @@ let src = '';
 try {
   const cfg = JSON.parse(fs.readFileSync(path.join(POSTE, '.dart_tool', 'package_config.json'), 'utf8'));
   const p = cfg.packages.find((x) => x.name === 'lucide_icons_flutter');
-  const racine = decodeURIComponent(new URL(p.rootUri, 'file://' + path.join(POSTE, '.dart_tool', 'package_config.json')).pathname);
+  const racine = require('url').fileURLToPath(new URL(p.rootUri, require('url').pathToFileURL(path.join(POSTE, '.dart_tool', 'package_config.json'))));
   src = fs.readFileSync(path.join(racine, 'lib', 'lucide_icons.dart'), 'utf8');
 } catch (e) { console.error('paquet lucide_icons_flutter introuvable : lancer `flutter pub get` dans apps/poste'); process.exit(1); }
 const camel = (k) => k.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());

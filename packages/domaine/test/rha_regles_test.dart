@@ -15,7 +15,7 @@ final v = obj(jsonDecode(File('test/vecteurs/rh.json').readAsStringSync()));
 final auj = DateTime(2026, 10, 30, 10);
 final aout = DateTime(2026, 8, 20, 10);
 
-List<M> jeu(String nom) => liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/$nom.json').readAsStringSync()));
+List<M> jeu(String nom) => liste(jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/$nom.json').readAsStringSync()));
 List<M> actives(String nom) => [
       for (final f in jeu(nom))
         if (f['statut'] != 'archive') f
@@ -110,7 +110,7 @@ void main() {
           kpisEgaux([RhaKpi('Gardes', '$gardes'), RhaKpi('Permanences', '$perm')], plan['kpis']);
           expect((obj((plan['tableaux'] as List).first)['lignes'] as List).length, vac.length);
         }
-        final primes = rhaPrimesAgent(actives('grillePrimes'), agent['fonction'], gardes, perm);
+        final primes = rhaPrimesAgent(actives('grillePrimes'), agent['fonction'], gardes, perm, historique: actives('historiquePrimes'));
         final t = obj(onglets)['Primes'];
         final tab = obj(t)['tableaux'] as List;
         if (primes.isEmpty) {
@@ -130,8 +130,8 @@ void main() {
       });
     }
 
-    test('la grille DATÉE prime sur le barème d’origine ; sans fiche, c’est le barème de la NS 132', () {
-      expect(rhaMontantPrime([], 'garde', 'infirmier'), 1500);
+    test('la grille DATÉE est la seule source ; sans fiche en base, 0 (jamais un montant du code)', () {
+      expect(rhaMontantPrime([], 'garde', 'infirmier'), 0, reason: 'aucun montant écrit dans le code : sans fiche en base, 0');
       expect(rhaMontantPrime([], 'garde', 'medecin'), 0, reason: 'aucune prime de garde pour un médecin : ce n’est pas un zéro inventé');
       expect(
           rhaMontantPrime([
@@ -163,7 +163,7 @@ void main() {
       expect(vus, containsAll(['Indéterminée', 'Échu', 'dans']));
     });
 
-    test('référence : la suivante de la SÉRIE (CT-0045), gardée à la modification (E620)', () {
+    test('référence : la suivante de la SÉRIE (CT-0045), gardée à la modification', () {
       final c = jeu('contrats');
       final e = obj(v['contrats']);
       expect(admReferenceSuivante('CT-', 4, c), obj(obj(obj(e['creation'])['creee'])['fiche'])['reference']);
@@ -311,11 +311,11 @@ void main() {
       kpisEgaux(rhaKpisFichesPoste(f), obj(e['archivage'])['kpis']);
     });
 
-    test('seules deux fiches sont rédigées : 8 missions, 17 indicateurs', () {
+    test('seules deux fiches sont rédigées : 10 missions, 22 résultats attendus (relevés sur les deux documents)', () {
       final f = actives('fichesPoste');
       expect(f.where((x) => rhaVrai(x['redigee'])).length, 2);
-      expect(rhaKpisFichesPoste(f)[2].valeur, '8');
-      expect(rhaKpisFichesPoste(f)[3].valeur, '17');
+      expect(rhaKpisFichesPoste(f)[2].valeur, '10');
+      expect(rhaKpisFichesPoste(f)[3].valeur, '22');
     });
   });
 }

@@ -11,17 +11,21 @@ use Illuminate\Support\Facades\Route;
 | d'appareil (Bearer uuid.secret) ou le secret de la mère (en-tête x-mere). Chemins identiques à ceux du banc.
 */
 Route::post('/mere/code', [RelaisController::class, 'code']);
-Route::post('/appairage', [RelaisController::class, 'appairage']);
-Route::post('/depot', [RelaisController::class, 'depot']);
-Route::get('/releve', [RelaisController::class, 'releve']);
+Route::post('/appairage', [RelaisController::class, 'appairage'])->middleware('throttle:relais-appairage');
+Route::post('/depot', [RelaisController::class, 'depot'])->middleware('throttle:relais-appareil');
+Route::get('/releve', [RelaisController::class, 'releve'])->middleware('throttle:relais-appareil');
 Route::get('/mere/appareils', [RelaisController::class, 'appareilsMere']);
+// Lot G (24/11/2026) : les silences ouverts par appareil (identifiants, dates, seuils), relevés par la mère pour sa cloche.
+Route::get('/mere/silences', [RelaisController::class, 'silencesMere']);
 Route::get('/pair/appareils', [RelaisController::class, 'appareilsPair']);
 Route::get('/compteur', [RelaisController::class, 'compteur']);
 Route::post('/mere/revoquer', [RelaisController::class, 'revoquer']);
 Route::post('/mere/activer', [RelaisController::class, 'activerMere']);
 Route::post('/mere/desactiver', [RelaisController::class, 'desactiverMere']);
 Route::post('/mere/battement', [RelaisController::class, 'battement']);
+Route::post('/mere/accuse', [RelaisController::class, 'accuse']);
 Route::post('/mere/indicateurs', [RelaisController::class, 'indicateurs']);
+Route::post('/mere/indicateurs-clinique', [RelaisController::class, 'indicateursClinique']);
 Route::post('/recuperation/envoyer', [RecuperationController::class, 'envoyer']);
 Route::get('/admin/etat', [RelaisController::class, 'etat']);
 
@@ -51,3 +55,6 @@ Route::post('/sms/deposer', [SmsController::class, 'deposer']);
 Route::post('/sms/annuler', [SmsController::class, 'annuler']);
 Route::post('/sms/tester', [SmsController::class, 'tester'])->middleware('throttle:10,1');
 Route::get('/sms/journal', [SmsController::class, 'journal']);
+
+/* Demande d'accès d'un poste non rattaché par le relais seul (fichier à part). */
+require __DIR__.'/relais-acces.php';

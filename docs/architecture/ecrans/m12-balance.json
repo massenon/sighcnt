@@ -19,7 +19,7 @@
  ],
  "regle": [
   "Balance calculée sur les écritures validées de l’exercice 2026. 94 ligne(s) en brouillon sont écartées.",
-  "La balance est équilibrée : le total des débits est égal au total des crédits (RG-10)."
+  "La balance est équilibrée : le total des débits est égal au total des crédits."
  ],
  "onglets": [
   "Balance générale",
@@ -29,7 +29,7 @@
   "Comptes mouvementés",
   "Total débit",
   "Total crédit",
-  "Équilibre (RG-10)"
+  "Équilibre"
  ],
  "cartes": [],
  "tableaux": [

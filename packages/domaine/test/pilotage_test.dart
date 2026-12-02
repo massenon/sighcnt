@@ -24,7 +24,7 @@ Object? _surMurale(String nom, Object? brut) => const {'demandesImagerie', 'resu
           {for (final e in (f as Map).entries) e.key: const {'dateHeure', 'renduLe'}.contains(e.key) ? rebaserInstants(e.value) : e.value}
       ]
     : brut;
-List<F> jeu(String nom) => liste(_surMurale(nom, jsonDecode(File('../../apps/poste/assets/donnees/jeu/$nom.json').readAsStringSync())));
+List<F> jeu(String nom) => liste(_surMurale(nom, jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/$nom.json').readAsStringSync())));
 List<F> actives(List<F> l) => [for (final x in l) if (x['statut'] != 'archive') x];
 
 String libelleMode(String id) =>
@@ -191,22 +191,24 @@ void main() {
   });
 
   group('m3-stats-hospitalisations : durée moyenne sur les séjours TERMINÉS seulement', () {
-    parPlage('hospitalisations', (du, au) => pilStatsHospitalisations(col('admissions'), du, au, auj, refMois: aout).vue, pagines: []);
+    // La journée par type de chambre est lue par l'appelant au référentiel de prix : ici les trois prix semés (HO01 à HO03), ceux de la maquette.
+    const journee = {'standard': 5000, 'vip': 15000, 'vvip': 25000};
+    parPlage('hospitalisations', (du, au) => pilStatsHospitalisations(col('admissions'), du, au, auj, refMois: aout, tarifsJournee: journee).vue, pagines: []);
     test('un séjour en cours n’abaisse pas la durée moyenne', () {
       final base = pilStatsHospitalisations([
         {'dateEntree': '2026-10-01', 'dateSortie': '2026-10-11', 'typeChambre': 'standard'},
-      ], '', '', auj, refMois: aout);
+      ], '', '', auj, refMois: aout, tarifsJournee: journee);
       final avec = pilStatsHospitalisations([
         {'dateEntree': '2026-10-01', 'dateSortie': '2026-10-11', 'typeChambre': 'standard'},
         {'dateEntree': '2026-10-28', 'typeChambre': 'standard'},
-      ], '', '', auj, refMois: aout);
+      ], '', '', auj, refMois: aout, tarifsJournee: journee);
       expect(base.dms, 10);
       expect(avec.dms, 10, reason: 'le séjour en cours est exclu de la moyenne');
       expect(avec.enCours, 1);
       expect(avec.terminees, 1);
     });
     test('l’état imprimé : cartouche et tableau avec TOTAL', () {
-      final h = pilStatsHospitalisations(col('admissions'), '', '', auj, refMois: aout);
+      final h = pilStatsHospitalisations(col('admissions'), '', '', auj, refMois: aout, tarifsJournee: journee);
       final p = carte(carte(v['hospitalisations'])['piece']);
       expect([for (final c in pilCartoucheHospitalisations(h, '', '')) [c.$1, nt(c.$2)]], [for (final c in (p['cartouche'] as List)) [(c as List)[0], nt(c[1])]]);
       expect(h.parType.fold<int>(0, (a, r) => a + r.sejours), 91);

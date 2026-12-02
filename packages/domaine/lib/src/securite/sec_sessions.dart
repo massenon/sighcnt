@@ -195,9 +195,9 @@ class SecParametrePolitique {
 
 /// Les six paramètres modifiables, avec leur SOURCE et ce que l'application en fait. La profondeur de l'historique est une PROPOSITION À VALIDER.
 const secParametresPolitique = [
-  SecParametrePolitique('longueurMin', 'Longueur minimale du mot de passe', 'caractères', 8, 64, 'Politique affichée par l’écran de réinitialisation (écart E1107)',
+  SecParametrePolitique('longueurMin', 'Longueur minimale du mot de passe', 'caractères', 8, 64, 'Politique affichée par l’écran de réinitialisation',
       'Appliquée : 8 caractères minimum à la création et au changement (serveur)'),
-  SecParametrePolitique('expirationJours', 'Durée de validité du mot de passe', 'jours', 0, 365, 'Renouvellement à 90 jours affiché par la maquette (écart E1107)',
+  SecParametrePolitique('expirationJours', 'Durée de validité du mot de passe', 'jours', 0, 365, 'Renouvellement à 90 jours affiché par la maquette',
       'Calculée par cet écran (mots de passe à renouveler)'),
   SecParametrePolitique('historique', 'Historique des mots de passe interdits', 'derniers', 0, 24, 'Proposition à valider : aucun document ne fixe cette profondeur',
       'Non appliquée par la maquette'),

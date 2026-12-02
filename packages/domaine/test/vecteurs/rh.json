@@ -1,5 +1,5 @@
 {
- "_doc": "ENGENDRÉ par prototype_html/build/vecteurs-rh.js — ne pas éditer. Horloge : 30/10/2026 10 h. Jeu : apps/poste/assets/donnees/jeu.",
+ "_doc": "ENGENDRÉ par prototype_html/build/vecteurs-rh.js — ne pas éditer. Horloge : 30/10/2026 10 h. Jeu : apps/poste/test/fixtures/jeu_demo.",
  "dashboard": {
   "ecran": {
    "kpis": [
@@ -180,8 +180,9 @@
  "fichesPoste": {
   "jeu": [
    {
-    "id": "FDPxmvvp35ycdm7sd",
+    "id": "FDPxmvuv1trw59cwz",
     "statut": "Employé(e)",
+    "posteId": "PST010",
     "intitule": "Chauffeur Coursier",
     "rattachement": "Direction",
     "resume": "",
@@ -189,11 +190,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.148Z"
    },
    {
-    "id": "FDPxmvvp35ycr3zjv",
+    "id": "FDPxmvuv1trwv4e8k",
     "statut": "Employé(e)",
+    "posteId": "PST009",
     "intitule": "Agent d’Entretien",
     "rattachement": "Direction",
     "resume": "",
@@ -201,11 +203,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.148Z"
    },
    {
-    "id": "FDPxmvvp35yci3x4b",
+    "id": "FDPxmvuv1trw0fg5s",
     "statut": "Employé(e)",
+    "posteId": "PST009",
     "intitule": "Agent d’Entretien — Chef de service",
     "rattachement": "Direction",
     "resume": "",
@@ -213,11 +216,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.148Z"
    },
    {
-    "id": "FDPxmvvp35ychz3g1",
+    "id": "FDPxmvuv1trwlx1eh",
     "statut": "Employé(e)",
+    "posteId": "PST008",
     "intitule": "Agent de Sécurité",
     "rattachement": "Direction",
     "resume": "",
@@ -225,11 +229,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.148Z"
    },
    {
-    "id": "FDPxmvvp35yc2hvsv",
+    "id": "FDPxmvuv1trwi8h90",
     "statut": "Employé(e)",
+    "posteId": "PST008",
     "intitule": "Agent de Sécurité — Chef de service",
     "rattachement": "Direction",
     "resume": "",
@@ -237,11 +242,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.148Z"
    },
    {
-    "id": "FDPxmvvp35yco8omh",
+    "id": "FDPxmvuv1trwoyr20",
     "statut": "Employé(e)",
+    "posteId": "PST005",
     "intitule": "Gestionnaire de Stock",
     "rattachement": "Direction",
     "resume": "",
@@ -249,11 +255,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.148Z"
    },
    {
-    "id": "FDPxmvvp35ycszvzp",
+    "id": "FDPxmvuv1trw6dc84",
     "statut": "Employé(e)",
+    "posteId": "PST006",
     "intitule": "Secrétaire Médicale",
     "rattachement": "Accueil",
     "resume": "",
@@ -261,10 +268,10 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.148Z"
    },
    {
-    "id": "FDPxmvvp35yccn8ov",
+    "id": "FDPxmvuv1trwzlwbs",
     "statut": "Employé(e)",
     "intitule": "Caissière",
     "rattachement": "Accueil",
@@ -273,11 +280,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.148Z"
    },
    {
-    "id": "FDPxmvvp35yci1auh",
+    "id": "FDPxmvuv1trwnezpe",
     "statut": "Employé(e)",
+    "posteId": "PST006",
     "intitule": "Secrétaire Médical — Chef de service",
     "rattachement": "Accueil",
     "resume": "",
@@ -285,11 +293,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.148Z"
    },
    {
-    "id": "FDPxmvvp35ycrlfdt",
+    "id": "FDPxmvuv1trwb1twc",
     "statut": "Employé(e)",
+    "posteId": "PST007",
     "intitule": "Dispensatrice",
     "rattachement": "Pharmacie",
     "resume": "",
@@ -297,11 +306,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.148Z"
    },
    {
-    "id": "FDPxmvvp35ycnp18y",
+    "id": "FDPxmvuv1trw11e39",
     "statut": "Employé(e)",
+    "posteId": "PST007",
     "intitule": "Caissière-Dispensatrice",
     "rattachement": "Pharmacie",
     "resume": "",
@@ -309,11 +319,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.148Z"
    },
    {
-    "id": "FDPxmvvp35ycvswkj",
+    "id": "FDPxmvuv1trvf72sp",
     "statut": "Employé(e)",
+    "posteId": "PST016",
     "intitule": "Aide-soignante",
     "rattachement": "Soins infirmiers",
     "resume": "",
@@ -321,11 +332,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.147Z"
    },
    {
-    "id": "FDPxmvvp35yc1u3s6",
+    "id": "FDPxmvuv1trvg5mb4",
     "statut": "Employé(e)",
+    "posteId": "PST016",
     "intitule": "Aide-soignante — Chef de service",
     "rattachement": "Soins infirmiers",
     "resume": "",
@@ -333,11 +345,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.147Z"
    },
    {
-    "id": "FDPxmvvp35yc3exyt",
+    "id": "FDPxmvuv1trv6n1b6",
     "statut": "Employé(e)",
+    "posteId": "PST015",
     "intitule": "Sage-femme",
     "rattachement": "Maternité",
     "resume": "",
@@ -345,11 +358,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.147Z"
    },
    {
-    "id": "FDPxmvvp35ycnhctf",
+    "id": "FDPxmvuv1trvwev27",
     "statut": "Employé(e)",
+    "posteId": "PST014",
     "intitule": "Infirmier(ère)",
     "rattachement": "Soins infirmiers",
     "resume": "",
@@ -357,11 +371,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.147Z"
    },
    {
-    "id": "FDPxmvvp35yc7ggid",
+    "id": "FDPxmvuv1trv4moly",
     "statut": "Employé(e)",
+    "posteId": "PST014",
     "intitule": "Infirmière",
     "rattachement": "Soins infirmiers",
     "resume": "",
@@ -369,11 +384,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.147Z"
    },
    {
-    "id": "FDPxmvvp35ych7coz",
+    "id": "FDPxmvuv1trve9fkd",
     "statut": "Employé(e)",
+    "posteId": "PST014",
     "intitule": "Infirmier",
     "rattachement": "Soins infirmiers",
     "resume": "",
@@ -381,11 +397,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.147Z"
    },
    {
-    "id": "FDPxmvvp35yc6xzue",
+    "id": "FDPxmvuv1trve5kwk",
     "statut": "Employé(e)",
+    "posteId": "PST014",
     "intitule": "Surveillant",
     "rattachement": "Soins infirmiers",
     "resume": "",
@@ -393,11 +410,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.147Z"
    },
    {
-    "id": "FDPxmvvp35ycgtiyw",
+    "id": "FDPxmvuv1trvfxjkb",
     "statut": "Employé(e)",
+    "posteId": "PST013",
     "intitule": "Biologiste médical",
     "rattachement": "Laboratoire",
     "resume": "",
@@ -405,11 +423,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.147Z"
    },
    {
-    "id": "FDPxmvvp35ycojsct",
+    "id": "FDPxmvuv1trvilwgv",
     "statut": "Employé(e)",
+    "posteId": "PST013",
     "intitule": "Biologiste médical — Chef de service",
     "rattachement": "Laboratoire",
     "resume": "",
@@ -417,11 +436,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.147Z"
    },
    {
-    "id": "FDPxmvvp35yc0o95z",
+    "id": "FDPxmvuv1trv7g7sr",
     "statut": "Employé(e)",
+    "posteId": "PST012",
     "intitule": "Échographiste",
     "rattachement": "Imagerie / Échographie",
     "resume": "",
@@ -429,11 +449,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.147Z"
    },
    {
-    "id": "FDPxmvvp35ycha9k6",
+    "id": "FDPxmvuv1trvjv1nb",
     "statut": "Employé(e)",
+    "posteId": "PST011",
     "intitule": "Médecin Généraliste",
     "rattachement": "Médecine générale",
     "resume": "",
@@ -441,11 +462,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.147Z"
    },
    {
-    "id": "FDPxmvvp35ycseguk",
+    "id": "FDPxmvuv1trvrspgh",
     "statut": "Employé(e)",
+    "posteId": "PST004",
     "intitule": "Assistant de Direction",
     "rattachement": "Direction",
     "resume": "",
@@ -453,11 +475,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.147Z"
    },
    {
-    "id": "FDPxmvvp35yc9ze44",
+    "id": "FDPxmvuv1trvvhmi3",
     "statut": "Employé(e)",
+    "posteId": "PST003",
     "intitule": "Comptable",
     "rattachement": "Comptabilité",
     "resume": "",
@@ -465,11 +488,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.147Z"
    },
    {
-    "id": "FDPxmvvp35ycj5zuc",
+    "id": "FDPxmvuv1trvjfk7z",
     "statut": "Employé(e)",
+    "posteId": "PST002",
     "intitule": "Directrice de l’Administration et des Finances",
     "rattachement": "Direction",
     "resume": "",
@@ -477,11 +501,12 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.147Z"
    },
    {
-    "id": "FDPxmvvp35ycsspvs",
+    "id": "FDPxmvuv1truezida",
     "statut": "Employé(e)",
+    "posteId": "PST001",
     "intitule": "Directeur Médical",
     "rattachement": "Direction",
     "resume": "",
@@ -489,183 +514,299 @@
     "redigee": false,
     "source": "Poste relevé à l’organigramme — fiche à rédiger",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.068Z"
+    "_creeLe": "2026-10-30T11:00:01.147Z"
    },
    {
-    "id": "FDPxmvvp35ybjvez4",
-    "statut": "Employé(e)",
+    "id": "FDPxmvuv1truywuor",
+    "statut": "Employée",
     "redigee": true,
+    "posteId": "PST004",
     "intitule": "Assistant(e) de Direction",
     "elaboration": "2023-12-01",
     "archivage": "245",
-    "rattachement": "Administration de la CNT",
+    "rattachement": "Administration de CNT",
     "niveauN": "Décideur",
-    "niveauSup": "Directeur Médical",
+    "niveauSup": "DM",
     "niveauInf": "DAF",
-    "textes": "Convention collective du travail · Contrat de travail · Note de service portant nomination",
-    "resume": "Tenir la comptabilité, assister la DA, représenter la clinique à diverses occasions, sous l’autorité de la DA.",
-    "anomalie": "Le document s’intitule « DIRECTRICE ADMINISTRATIVE (DA) » mais son corps décrit son ADJOINT : mission 2 « assister la Directrice Administrative », activité 28 « assurer l’intérim de la DA ». Un poste ne peut pas être à la fois la DA et son assistant. L’intitulé retenu est donc « Assistant(e) de Direction », conformément à la liste de comptes du 25/08/2026 — et l’écart avec le titre du document est signalé plutôt que corrigé en silence.",
+    "textes": "Convention collective du travail\nContrat de travail\nNote de service portant nomination de la DA",
+    "resume": "Tenir la comptabilité, assister la DA, représenter la Clinique à diverses occasions, sous l’autorité de la DA.",
+    "anomalie": "Le document s’intitule « DIRECTRICE ADMINISTRATIVE (DA) » mais son corps décrit son ADJOINT : mission 2 « assister la Directrice Administrative », activité 28 « assurer l’intérim de la DA ». Un poste ne peut pas être à la fois la DA et son assistant. L’intitulé retenu est donc « Assistant(e) de Direction », conformément à la liste de comptes du 25/08/2026, et l’écart avec le titre du document est signalé plutôt que corrigé en silence. Le document numérote deux fois « Activité 29 » (petites commandes, puis porte-parole) et deux fois « Activité 30 » (courses administratives, puis réunions), place l’activité 28 après la 29, saute la mission 4 et ne donne à la mission 6 aucune activité ; la case « mise à jour » est vide. Numéros relevés tels quels.",
     "missions": [
      {
+      "numero": "1",
       "mission": "Tenir la comptabilité",
       "activites": [
        "Mettre à jour les différents livres de compte",
        "Réclamer les factures normalisées après chaque achat",
        "Enregistrer les recettes et les dépenses",
-       "Suivre les versements des recettes à la banque",
-       "Suivre le compte de la banque à la clinique et de la clinique à la banque",
+       "Suivre les versements des recettes à la Banque",
+       "Suivre le compte de la banque à la clinique et le compte de la clinique à la banque",
        "Faire les rapprochements bancaires",
-       "Faire le recouvrement des créances chez les débiteurs particuliers et les compagnies d’assurance",
-       "Suivre le règlement des créances par les débiteurs et surtout les assureurs",
+       "Faire le recouvrement de créances de la clinique chez les débiteurs particuliers et les compagnies d’assurance",
+       "Suivre le règlement des créances par nos débiteurs et surtout les Assureurs",
        "Exécuter les achats et les dépenses budgétisés",
-       "Faire les dépôts de recettes, remises de chèque, ordres de virement et retraits",
-       "Traiter les salaires des employés et les rémunérations des prestataires, sur avis de la DA",
-       "Faire le point des recettes et dépenses autorisées à la caisse en l’absence de la DA",
+       "Faire les dépôts des recettes, les remises de chèque, de l’ordre de virement et les retraits à la banque en cas d’indisponibilité du Chauffeur-Coursier",
+       "Faire à bonne date, le traitement des salaires des employés, les rémunérations des prestataires et procéder à leurs paiements sur avis de la DA",
+       "Faire le point des recettes et dépenses autorisées à la caisse en l’absence de la DA ou à sa demande",
        "Déclarer et payer à bonne date les obligations fiscales et sociales (Impôts, CNSS, CCIB)",
        "Suivre et rembourser les emprunts de la clinique à bonne date",
-       "Calculer chaque mois le bénéfice comptable et le bénéfice fiscal",
+       "Calculer pour chaque mois le bénéfice comptable et le bénéfice fiscal",
        "Suivre les décaissements et les recouvrements des prêts-études",
        "Faire un compte rendu mensuel de la comptabilité à la hiérarchie",
        "Analyser et commenter l’évolution des recettes et des dépenses"
       ],
+      "numerosActivites": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "13",
+       "14",
+       "15",
+       "16",
+       "17",
+       "18"
+      ],
       "indicateurs": [
-       "100 % des livres de compte à jour",
-       "100 % des factures d’achats normalisées",
-       "100 % des irrégularités et écarts à la banque constatés et réglés",
-       "100 % des traitements salariaux et rémunérations prêts à bonne date",
-       "100 % des déclarations fiscales et sociales faites à bonne date"
+       "100 % des livres de compte sont à jour",
+       "100 % des factures d’achats sont normalisées",
+       "100 % des irrégularités et écarts à la banque sont constatés et réglés",
+       "Proportion de créances recouvrées",
+       "100 % des traitements salariaux et de rémunérations sont prêts à bonne date",
+       "100 % des déclarations des obligations fiscales et sociales sont faites à bonne date",
+       "Proportion de retard de paiement des emprunts",
+       "Proportions de compte rendu de la comptabilité effectué"
       ]
      },
      {
+      "numero": "2",
       "mission": "Assister la Directrice Administrative",
       "activites": [
-       "Faire des suggestions pour améliorer le climat des affaires",
-       "Anticiper par proactivité sur les événements susceptibles de susciter des déconvenues",
-       "Veiller au bon fonctionnement du groupe électrogène avec les agents de sécurité",
+       "Faire des suggestions éventuelles pour améliorer le climat des affaires",
+       "Anticiper par une proactivité, sur les évènements susceptibles de susciter des déconvenues à la clinique Nassièra Too, en matière de comptabilité, de fiscalité et de gestion",
+       "Veiller au bon fonctionnement du groupe électrogène en collaboration avec les agents de sécurité",
        "Assister la DA dans la gestion du personnel médical, paramédical et non soignant",
-       "Faire l’inventaire périodique et annuel des médicaments d’urgence et des réactifs de laboratoire",
-       "Faire l’inventaire périodique et annuel des matériels avec le Directeur Médical",
-       "Faire le point journalier de la caisse en l’absence de la DA",
-       "Faire appel aux réparateurs pour les pannes, sur avis de la DA",
-       "Établir un plan de maintenance des appareils et matériels",
+       "Faire l’inventaire périodique et annuel des médicaments d’urgence et des réactifs de laboratoire en collaboration avec le gestionnaire du Stock et/ou de la DA",
+       "Faire l’inventaire périodique et annuel des matériels en collaboration avec le Directeur Médical",
+       "Faire le point journalier de la caisse en l’absence de la DA ou à sa demande",
+       "Faire appel aux réparateurs pour les pannes quelconques sur avis de la DA",
+       "Établir un plan de maintenance des appareils et matériels (informatique, mécanique, médical, électrique, de plomberie, de froid, etc…) sur avis de la DA et du DM",
        "Faire les petites commandes et les petites dépenses urgentes sur avis de la DA",
        "Assurer l’intérim de la DA"
       ],
+      "numerosActivites": [
+       "19",
+       "20",
+       "21",
+       "22",
+       "23",
+       "24",
+       "25",
+       "26",
+       "27",
+       "29",
+       "28"
+      ],
       "indicateurs": [
-       "Proportion de bonnes suggestions faites",
-       "Proportion des inventaires faits à bonne date"
+       "Proportions de bonnes suggestions faites",
+       "Proportions des inventaires faits à bonne date"
       ]
      },
      {
+      "numero": "3",
       "mission": "Représenter la clinique à diverses occasions",
       "activites": [
        "Être le porte-parole de la clinique",
        "Faire les courses administratives"
       ],
+      "numerosActivites": [
+       "29",
+       "30"
+      ],
       "indicateurs": [
        "Pourcentage de courses administratives réussies"
       ]
+     },
+     {
+      "numero": "5",
+      "mission": "Responsabilités managériales",
+      "activites": [
+       "Participer aux réunions et aux prises de décisions pour la clinique",
+       "Participer à l’élaboration du budget de la clinique",
+       "Aider à l’élaboration du bilan financier annuel",
+       "Procéder au contrôle des agents dans l’exécution de leurs attributs"
+      ],
+      "numerosActivites": [
+       "30",
+       "31",
+       "32",
+       "33"
+      ],
+      "indicateurs": [
+       "Proportions de participation aux réunions",
+       "80 % des cas de manquements aux tâches des agents constatés"
+      ]
+     },
+     {
+      "numero": "6",
+      "mission": "Accomplir toutes tâches conviées par la hiérarchie",
+      "activites": [],
+      "numerosActivites": [],
+      "indicateurs": []
      }
     ],
-    "relationsInternes": "Direction · comptabilité · caisse · tous les secteurs",
-    "relationsExternes": "Banques · administration fiscale · CNSS · CCIB · compagnies d’assurance · fournisseurs",
-    "environnement": "Mobilier de bureau, PC, imprimante, connexion internet, logiciels de gestion",
-    "diplomes": "À préciser par la Direction",
-    "savoirFaire": "À préciser par la Direction",
-    "savoirEtre": "À préciser par la Direction",
+    "relationsInternes": "Clinique Nassièra Too\nAdministration CNT",
+    "contactsInternes": "Contacts physiques\nCorporate ou non\nMails\nCourriers",
+    "relationsExternes": "MS\nDDS\nZone Sanitaire Nati.\nSOBAPS\nFournisseurs/prestataires\nImpôts, CNSS\nBanques, microfinances\nAutres administrations\nUsagers",
+    "contactsExternes": "Contacts physiques\nCorporate ou non\nMails\nCourriers",
+    "environnementLieux": "CNT\nAdministration",
+    "environnement": "Mobilier de bureau, armoire, brasseur, ordinateur de bureau, imprimante, connexion internet, corporate, logiciels.",
+    "diplomes": "Bac G2\nLicence en comptabilité",
+    "savoirFaire": "Expérience professionnelle d’au moins 02 ans\nMaîtrise de la comptabilité\nMaîtrise de la gestion d’entreprise\nConnaissances des textes réglementaires\nMaîtrise de la loi des finances\nMaîtrise du code général des impôts\nMaîtrise du référentiel comptable SYSCOHADA\nMaîtrise de l’outil informatique et de l’internet\nAptitude à organiser\nFacilité à communiquer et sens de la négociation\nRigueur et méthode",
+    "savoirEtre": "Respect de la hiérarchie\nRespect du secret professionnel\nCourtoisie avec les collègues\nCourtoisie avec les usagers\nRéactivité, disponibilité et discrétion\nTravail en équipe et sous pression\nÉviction des actes immoraux : ivresse, propos déplacés, vol…",
     "source": "Description de poste du 01/12/2023",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.067Z"
+    "_creeLe": "2026-10-30T11:00:01.146Z"
    },
    {
-    "id": "FDPxmvvp35ybnlx49",
+    "id": "FDPxmvuv1trszm5wl",
     "statut": "Employé",
     "redigee": true,
+    "posteId": "PST014",
     "intitule": "Infirmier Général (IG)",
     "elaboration": "2023-10-26",
     "archivage": "213/10/CNT/DA/2023",
     "rattachement": "Soins médico-infirmiers et obstétricaux",
     "niveauN": "Exécutant",
     "niveauSup": "Médecin, DA",
-    "niveauInf": "Infirmiers, sages-femmes",
-    "textes": "Convention collective du travail · Contrat de travail · Note de service portant nomination de l’IG",
+    "niveauInf": "Infirmiers, SF",
+    "textes": "Convention collective du travail\nContrat de travail\nNote de service portant nomination de l’IG",
     "resume": "Contrôler le personnel, superviser les soins, produire les statistiques, régler les conflits.",
+    "anomalie": "Le document numérote deux fois « Activité 8 » (surveiller l’utilisation du portable, puis faire la visite des patients) et saute les activités 17 à 19 ; la case « mise à jour » est un tiret (non renseignée). Numéros relevés tels quels.",
     "missions": [
      {
+      "numero": "1",
       "mission": "Contrôler le personnel",
       "activites": [
-       "Contrôler et superviser l’exécution des soins prescrits par les médecins et sages-femmes",
+       "Contrôler et superviser l’exécution des soins prescrits par les Médecins/Sages-femmes",
        "Vérifier le bon remplissage des documents de transfusion sanguine",
        "Veiller au bon remplissage des différents registres en vigueur",
        "Contrôler la bonne tenue des documents médicaux",
        "Veiller au port des tenues réglementaires",
        "Veiller à l’exécution des programmes nationaux",
        "Surveiller les retards, les sorties et les absences non autorisées",
-       "Surveiller l’utilisation du portable durant le service"
+       "Surveiller l’utilisation de portable durant le service"
+      ],
+      "numerosActivites": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
       ],
       "indicateurs": [
-       "100 % des documents de transfusion sanguine vérifiés et corrigés par mois",
-       "100 % des registres contrôlés par mois",
-       "100 % des agents en tenue réglementaire",
+       "100 % des documents de TS sont vérifiés et corrigés /mois",
+       "100 % des registres sont contrôlés /mois",
+       "100 % des agents sont en tenue réglementaire",
        "95 % des retards constatés et notifiés"
       ]
      },
      {
+      "numero": "2",
       "mission": "Participer aux soins",
       "activites": [
-       "Faire la visite des patients avec les médecins",
+       "Faire la visite des patients avec les Médecins",
        "Superviser les soins infirmiers aux patients",
-       "Informer les médecins et le chirurgien des cas réputés graves"
+       "Informer les médecins et chirurgien des cas réputés graves"
+      ],
+      "numerosActivites": [
+       "8",
+       "9",
+       "10"
       ],
       "indicateurs": []
      },
      {
+      "numero": "3",
       "mission": "Commander les registres à mettre à la disposition du personnel",
       "activites": [
        "Collecter les données pour les statistiques",
        "Transmettre les statistiques à la zone sanitaire à bonne date"
+      ],
+      "numerosActivites": [
+       "11",
+       "12"
       ],
       "indicateurs": [
        "100 % des statistiques mensuelles transmises à bonne date"
       ]
      },
      {
+      "numero": "4",
       "mission": "Régler les conflits entre agents et avec les usagers",
       "activites": [
        "Écouter les agents en conflit et faire la réconciliation",
        "Faire la médiation entre usagers en conflit"
+      ],
+      "numerosActivites": [
+       "13",
+       "14"
       ],
       "indicateurs": [
        "Au moins 75 % des conflits réglés"
       ]
      },
      {
-      "mission": "Représenter la clinique et faire le planning du personnel paramédical",
+      "numero": "5",
+      "mission": "Représenter la clinique au besoin aux différentes réunions avec la DDS, Zone Sanitaire etc. Faire le planning de travail du personnel paramédical",
       "activites": [
-       "Conseiller l’administration sur les améliorations à apporter",
+       "Conseiller l’administration sur les améliorations à apporter pour la bonne marche du travail",
        "Servir d’intermédiaire entre l’administration et le personnel",
-       "Signaler les pannes et défectuosités constatées sur les matériels",
-       "Participer aux réunions et aux prises de décisions",
-       "Participer à l’élaboration des protocoles de soins",
-       "Faire des staffs cliniques avec les infirmiers et sages-femmes",
+       "Signaler les pannes, défectuosités constatées sur les matériels mis à disposition du personnel",
+       "Participer aux réunions et aux prises de décisions pour la clinique",
+       "Participer à l’élaboration des protocoles de soins de la CNT",
+       "Faire des staffs cliniques avec les Infirmiers et Sages-femmes",
        "Veiller à l’hygiène"
+      ],
+      "numerosActivites": [
+       "15",
+       "16",
+       "20",
+       "21",
+       "22",
+       "23",
+       "24"
       ],
       "indicateurs": [
        "80 % de suggestions faites à l’administration",
-       "100 % des pannes signalées",
-       "Au moins 12 staffs cliniques par an"
+       "100 % des pannes sont signalées",
+       "Au moins 12 staffs cliniques effectués/an"
       ]
      }
     ],
-    "relationsInternes": "Clinique Nassièra Too · tous les secteurs de la CNT — contacts physiques, corporate, mails, courriers",
-    "relationsExternes": "DDS · Zone Sanitaire de Natitingou · Ministère de la Santé · usagers",
-    "environnement": "Mobilier de bureau, armoire, brasseur, PC, imprimante, connexion internet, corporate, oxymètre de pouls, stéthoscope, tensiomètre",
+    "relationsInternes": "Clinique Nassièra Too\nTous les secteurs de la CNT",
+    "contactsInternes": "Contacts physiques\nCorporate ou non\nMails\nCourriers",
+    "relationsExternes": "DDS\nZone Sanitaire Nati\nMS\nUsagers",
+    "contactsExternes": "Contacts physiques\nCorporate ou non\nMails\nCourriers",
+    "environnementLieux": "CNT\nSecteur soins",
+    "environnement": "Mobilier de bureau, armoire, brasseur, PC, imprimante, connexion internet, corporate, oxymètre de pouls, stéthoscope, tensiomètre.",
     "diplomes": "Diplôme d’Infirmier d’État",
-    "savoirFaire": "Expérience professionnelle d’au moins 2 ans · maîtrise de la déontologie médicale · connaissance des textes réglementaires · facilité à communiquer et habileté diplomatique · travail en équipe et sous pression · maîtrise minimale de l’outil informatique et d’internet",
-    "savoirEtre": "Respect de la hiérarchie · courtoisie avec les collègues · courtoisie avec les usagers · éviction des actes immoraux (ivresse, propos déplacés, vol)",
+    "savoirFaire": "Expérience professionnelle d’au moins 02 ans\nMaîtrise de la déontologie médicale\nConnaissances des textes réglementaires\nFacilité à communiquer et habileté diplomatique\nTravail en équipe et sous pression\nMaîtrise minimale de l’outil informatique et de l’internet",
+    "savoirEtre": "Respect de la hiérarchie\nCourtoisie avec les collègues\nCourtoisie avec les usagers\nÉviction des actes immoraux : ivresse, propos déplacés, vol…",
     "source": "Description de poste du 26/10/2023",
     "_creePar": "BASSONGUI Chabi Séko",
-    "_creeLe": "2026-10-31T01:00:52.067Z"
+    "_creeLe": "2026-10-30T11:00:01.144Z"
    }
   ],
   "ecran": {
@@ -682,12 +823,12 @@
     },
     {
      "libelle": "Missions décrites",
-     "valeur": "8",
+     "valeur": "10",
      "indice": null
     },
     {
      "libelle": "Indicateurs de performance",
-     "valeur": "17",
+     "valeur": "22",
      "indice": "ils rendent l’évaluation mesurable"
     }
    ],
@@ -762,9 +903,9 @@
       ],
       [
        "Assistant(e) de Direction",
-       "Administration de la CNT",
+       "Administration de CNT",
        "245",
-       "3",
+       "5",
        "Rédigée",
        ""
       ],
@@ -890,9 +1031,9 @@
    [
     "",
     "Assistant(e) de Direction",
-    "Administration de la CNT",
+    "Administration de CNT",
     "245",
-    "3",
+    "5",
     "Rédigée",
     ""
    ],
@@ -953,7 +1094,7 @@
    "Archiver"
   ],
   "detailIG": {
-   "texte": "Infirmier Général (IG) INTITULÉ DU POSTE Infirmier Général (IG) NUMÉRO D’ARCHIVAGE 213/10/CNT/DA/2023 ÉLABORATION 26/10/2023 MISE À JOUR — STRUCTURE DE RATTACHEMENT Soins médico-infirmiers et obstétricaux NIVEAU N Exécutant NIVEAU N+1 Médecin, DA NIVEAU N−1 Infirmiers, sages-femmes STATUT DU TITULAIRE Employé SOURCE Description de poste du 26/10/2023 Résumé succinct du poste Contrôler le personnel, superviser les soins, produire les statistiques, régler les conflits. Mission 1 — Contrôler le personnel Exporter ACTIVITÉS ET TÂCHES Contrôler et superviser l’exécution des soins prescrits par les médecins et sages-femmes Vérifier le bon remplissage des documents de transfusion sanguine Veiller au bon remplissage des différents registres en vigueur Contrôler la bonne tenue des documents médicaux Veiller au port des tenues réglementaires Veiller à l’exécution des programmes nationaux Surveiller les retards, les sorties et les absences non autorisées Surveiller l’utilisation du portable durant le service RÉSULTATS ATTENDUS ET INDICATEURS Exporter INDICATEUR 100 % des documents de transfusion sanguine vérifiés et corrigés par mois 100 % des registres contrôlés par mois 100 % des agents en tenue réglementaire 95 % des retards constatés et notifiés Mission 2 — Participer aux soins Exporter ACTIVITÉS ET TÂCHES Faire la visite des patients avec les médecins Superviser les soins infirmiers aux patients Informer les médecins et le chirurgien des cas réputés graves Aucun indicateur chiffré au document. Mission 3 — Commander les registres à mettre à la disposition du personnel Exporter ACTIVITÉS ET TÂCHES Collecter les données pour les statistiques Transmettre les statistiques à la zone sanitaire à bonne date RÉSULTATS ATTENDUS ET INDICATEURS Exporter INDICATEUR 100 % des statistiques mensuelles transmises à bonne date Mission 4 — Régler les conflits entre agents et avec les usagers Exporter ACTIVITÉS ET TÂCHES Écouter les agents en conflit et faire la réconciliation Faire la médiation entre usagers en conflit RÉSULTATS ATTENDUS ET INDICATEURS Exporter INDICATEUR Au moins 75 % des conflits réglés Mission 5 — Représenter la clinique et faire le planning du personnel paramédical Exporter ACTIVITÉS ET TÂCHES Conseiller l’administration sur les améliorations à apporter Servir d’intermédiaire entre l’administration et le personnel Signaler les pannes et défectuosités constatées sur les matériels Participer aux réunions et aux prises de décisions Participer à l’élaboration des protocoles de soins Faire des staffs cliniques avec les infirmiers et sages-femmes Veiller à l’hygiène RÉSULTATS ATTENDUS ET INDICATEURS Exporter INDICATEUR 80 % de suggestions faites à l’administration 100 % des pannes signalées Au moins 12 staffs cliniques par an Relations fonctionnelles et compétences Exporter RUBRIQUE CONTENU Relations internes Clinique Nassièra Too · tous les secteurs de la CNT — contacts physiques, corporate, mails, courriers Relations externes DDS · Zone Sanitaire de Natitingou · Ministère de la Santé · usagers Environnement et moyens Mobilier de bureau, armoire, brasseur, PC, imprimante, connexion internet, corporate, oxymètre de pouls, stéthoscope, tensiomètre Diplômes attendus Diplôme d’Infirmier d’État Savoir-faire Expérience professionnelle d’au moins 2 ans · maîtrise de la déontologie médicale · connaissance des textes réglementaires · facilité à communiquer et habileté diplomatique · travail en équipe et sous pression · maîtrise minimale de l’outil informatique et d’internet Savoir-être Respect de la hiérarchie · courtoisie avec les collègues · courtoisie avec les usagers · éviction des actes immoraux (ivresse, propos déplacés, vol)",
+   "texte": "Infirmier Général (IG) INTITULÉ DU POSTE Infirmier Général (IG) NUMÉRO D’ARCHIVAGE 213/10/CNT/DA/2023 ÉLABORATION 26/10/2023 MISE À JOUR — STRUCTURE DE RATTACHEMENT Soins médico-infirmiers et obstétricaux NIVEAU N Exécutant NIVEAU N+1 Médecin, DA NIVEAU N−1 Infirmiers, SF STATUT DU TITULAIRE Employé SOURCE Description de poste du 26/10/2023 Le document numérote deux fois « Activité 8 » (surveiller l’utilisation du portable, puis faire la visite des patients) et saute les activités 17 à 19 ; la case « mise à jour » est un tiret (non renseignée). Numéros relevés tels quels. Résumé succinct du poste Contrôler le personnel, superviser les soins, produire les statistiques, régler les conflits. Mission 1 — Contrôler le personnel Exporter ACTIVITÉS ET TÂCHES Contrôler et superviser l’exécution des soins prescrits par les Médecins/Sages-femmes Vérifier le bon remplissage des documents de transfusion sanguine Veiller au bon remplissage des différents registres en vigueur Contrôler la bonne tenue des documents médicaux Veiller au port des tenues réglementaires Veiller à l’exécution des programmes nationaux Surveiller les retards, les sorties et les absences non autorisées Surveiller l’utilisation de portable durant le service RÉSULTATS ATTENDUS ET INDICATEURS Exporter INDICATEUR 100 % des documents de TS sont vérifiés et corrigés /mois 100 % des registres sont contrôlés /mois 100 % des agents sont en tenue réglementaire 95 % des retards constatés et notifiés Mission 2 — Participer aux soins Exporter ACTIVITÉS ET TÂCHES Faire la visite des patients avec les Médecins Superviser les soins infirmiers aux patients Informer les médecins et chirurgien des cas réputés graves Aucun indicateur chiffré au document. Mission 3 — Commander les registres à mettre à la disposition du personnel Exporter ACTIVITÉS ET TÂCHES Collecter les données pour les statistiques Transmettre les statistiques à la zone sanitaire à bonne date RÉSULTATS ATTENDUS ET INDICATEURS Exporter INDICATEUR 100 % des statistiques mensuelles transmises à bonne date Mission 4 — Régler les conflits entre agents et avec les usagers Exporter ACTIVITÉS ET TÂCHES Écouter les agents en conflit et faire la réconciliation Faire la médiation entre usagers en conflit RÉSULTATS ATTENDUS ET INDICATEURS Exporter INDICATEUR Au moins 75 % des conflits réglés Mission 5 — Représenter la clinique au besoin aux différentes réunions avec la DDS, Zone Sanitaire etc. Faire le planning de travail du personnel paramédical Exporter ACTIVITÉS ET TÂCHES Conseiller l’administration sur les améliorations à apporter pour la bonne marche du travail Servir d’intermédiaire entre l’administration et le personnel Signaler les pannes, défectuosités constatées sur les matériels mis à disposition du personnel Participer aux réunions et aux prises de décisions pour la clinique Participer à l’élaboration des protocoles de soins de la CNT Faire des staffs cliniques avec les Infirmiers et Sages-femmes Veiller à l’hygiène RÉSULTATS ATTENDUS ET INDICATEURS Exporter INDICATEUR 80 % de suggestions faites à l’administration 100 % des pannes sont signalées Au moins 12 staffs cliniques effectués/an Relations fonctionnelles et compétences Exporter RUBRIQUE CONTENU Relations internes Clinique Nassièra Too Tous les secteurs de la CNT Relations externes DDS Zone Sanitaire Nati MS Usagers Environnement et moyens Mobilier de bureau, armoire, brasseur, PC, imprimante, connexion internet, corporate, oxymètre de pouls, stéthoscope, tensiomètre. Diplômes attendus Diplôme d’Infirmier d’État Savoir-faire Expérience professionnelle d’au moins 02 ans Maîtrise de la déontologie médicale Connaissances des textes réglementaires Facilité à communiquer et habileté diplomatique Travail en équipe et sous pression Maîtrise minimale de l’outil informatique et de l’internet Savoir-être Respect de la hiérarchie Courtoisie avec les collègues Courtoisie avec les usagers Éviction des actes immoraux : ivresse, propos déplacés, vol…",
    "boutons": [
     "Fermer",
     "Exporter",
@@ -976,9 +1117,11 @@
    ]
   },
   "detailAssistant": {
-   "texte": "Assistant(e) de Direction INTITULÉ DU POSTE Assistant(e) de Direction NUMÉRO D’ARCHIVAGE 245 ÉLABORATION 01/12/2023 MISE À JOUR — STRUCTURE DE RATTACHEMENT Administration de la CNT NIVEAU N Décideur NIVEAU N+1 Directeur Médical NIVEAU N−1 DAF STATUT DU TITULAIRE Employé(e) SOURCE Description de poste du 01/12/2023 Le document s’intitule « DIRECTRICE ADMINISTRATIVE (DA) » mais son corps décrit son ADJOINT : mission 2 « assister la Directrice Administrative », activité 28 « assurer l’intérim de la DA ». Un poste ne peut pas être à la fois la DA et son assistant. L’intitulé retenu est donc « Assistant(e) de Direction », conformément à la liste de comptes du 25/08/2026 — et l’écart avec le titre du document est signalé plutôt que corrigé en silence. Résumé succinct du poste Tenir la comptabilité, assister la DA, représenter la clinique à diverses occasions, sous l’autorité de la DA. Mission 1 — Tenir la comptabilité Exporter ACTIVITÉS ET TÂCHES Mettre à jour les différents livres de compte Réclamer les factures normalisées après chaque achat Enregistrer les recettes et les dépenses Suivre les versements des recettes à la banque Suivre le compte de la banque à la clinique et de la clinique à la banque Faire les rapprochements bancaires Faire le recouvrement des créances chez les débiteurs particuliers et les compagnies d’assurance Suivre le règlement des créances par les débiteurs et surtout les assureurs Exécuter les achats et les dépenses budgétisés Faire les dépôts de recettes, remises de chèque, ordres de virement et retraits Traiter les salaires des employés et les rémunérations des prestataires, sur avis de la DA Faire le point des recettes et dépenses autorisées à la caisse en l’absence de la DA Déclarer et payer à bonne date les obligations fiscales et sociales (Impôts, CNSS, CCIB) Suivre et rembourser les emprunts de la clinique à bonne date Calculer chaque mois le bénéfice comptable et le bénéfice fiscal Suivre les décaissements et les recouvrements des prêts-études Faire un compte rendu mensuel de la comptabilité à la hiérarchie Analyser et commenter l’évolution des recettes et des dépenses RÉSULTATS ATTENDUS ET INDICATEURS Exporter INDICATEUR 100 % des livres de compte à jour 100 % des factures d’achats normalisées 100 % des irrégularités et écarts à la banque constatés et réglés 100 % des traitements salariaux et rémunérations prêts à bonne date 100 % des déclarations fiscales et sociales faites à bonne date Mission 2 — Assister la Directrice Administrative Exporter ACTIVITÉS ET TÂCHES Faire des suggestions pour améliorer le climat des affaires Anticiper par proactivité sur les événements susceptibles de susciter des déconvenues Veiller au bon fonctionnement du groupe électrogène avec les agents de sécurité Assister la DA dans la gestion du personnel médical, paramédical et non soignant Faire l’inventaire périodique et annuel des médicaments d’urgence et des réactifs de laboratoire Faire l’inventaire périodique et annuel des matériels avec le Directeur Médical Faire le point journalier de la caisse en l’absence de la DA Faire appel aux réparateurs pour les pannes, sur avis de la DA Établir un plan de maintenance des appareils et matériels Faire les petites commandes et les petites dépenses urgentes sur avis de la DA Assurer l’intérim de la DA RÉSULTATS ATTENDUS ET INDICATEURS Exporter INDICATEUR Proportion de bonnes suggestions faites Proportion des inventaires faits à bonne date Mission 3 — Représenter la clinique à diverses occasions Exporter ACTIVITÉS ET TÂCHES Être le porte-parole de la clinique Faire les courses administratives RÉSULTATS ATTENDUS ET INDICATEURS Exporter INDICATEUR Pourcentage de courses administratives réussies Relations fonctionnelles et compétences Exporter RUBRIQUE CONTENU Relations internes Direction · comptabilité · caisse · tous les secteurs Relations externes Banques · administration fiscale · CNSS · CCIB · compagnies d’assurance · fournisseurs Environnement et moyens Mobilier de bureau, PC, imprimante, connexion internet, logiciels de gestion Diplômes attendus À préciser par la Direction Savoir-faire À préciser par la Direction Savoir-être À préciser par la Direction",
+   "texte": "Assistant(e) de Direction INTITULÉ DU POSTE Assistant(e) de Direction NUMÉRO D’ARCHIVAGE 245 ÉLABORATION 01/12/2023 MISE À JOUR — STRUCTURE DE RATTACHEMENT Administration de CNT NIVEAU N Décideur NIVEAU N+1 DM NIVEAU N−1 DAF STATUT DU TITULAIRE Employée SOURCE Description de poste du 01/12/2023 Le document s’intitule « DIRECTRICE ADMINISTRATIVE (DA) » mais son corps décrit son ADJOINT : mission 2 « assister la Directrice Administrative », activité 28 « assurer l’intérim de la DA ». Un poste ne peut pas être à la fois la DA et son assistant. L’intitulé retenu est donc « Assistant(e) de Direction », conformément à la liste de comptes du 25/08/2026, et l’écart avec le titre du document est signalé plutôt que corrigé en silence. Le document numérote deux fois « Activité 29 » (petites commandes, puis porte-parole) et deux fois « Activité 30 » (courses administratives, puis réunions), place l’activité 28 après la 29, saute la mission 4 et ne donne à la mission 6 aucune activité ; la case « mise à jour » est vide. Numéros relevés tels quels. Résumé succinct du poste Tenir la comptabilité, assister la DA, représenter la Clinique à diverses occasions, sous l’autorité de la DA. Mission 1 — Tenir la comptabilité Exporter ACTIVITÉS ET TÂCHES Mettre à jour les différents livres de compte Réclamer les factures normalisées après chaque achat Enregistrer les recettes et les dépenses Suivre les versements des recettes à la Banque Suivre le compte de la banque à la clinique et le compte de la clinique à la banque Faire les rapprochements bancaires Faire le recouvrement de créances de la clinique chez les débiteurs particuliers et les compagnies d’assurance Suivre le règlement des créances par nos débiteurs et surtout les Assureurs Exécuter les achats et les dépenses budgétisés Faire les dépôts des recettes, les remises de chèque, de l’ordre de virement et les retraits à la banque en cas d’indisponibilité du Chauffeur-Coursier Faire à bonne date, le traitement des salaires des employés, les rémunérations des prestataires et procéder à leurs paiements sur avis de la DA Faire le point des recettes et dépenses autorisées à la caisse en l’absence de la DA ou à sa demande Déclarer et payer à bonne date les obligations fiscales et sociales (Impôts, CNSS, CCIB) Suivre et rembourser les emprunts de la clinique à bonne date Calculer pour chaque mois le bénéfice comptable et le bénéfice fiscal Suivre les décaissements et les recouvrements des prêts-études Faire un compte rendu mensuel de la comptabilité à la hiérarchie Analyser et commenter l’évolution des recettes et des dépenses RÉSULTATS ATTENDUS ET INDICATEURS Exporter INDICATEUR 100 % des livres de compte sont à jour 100 % des factures d’achats sont normalisées 100 % des irrégularités et écarts à la banque sont constatés et réglés Proportion de créances recouvrées 100 % des traitements salariaux et de rémunérations sont prêts à bonne date 100 % des déclarations des obligations fiscales et sociales sont faites à bonne date Proportion de retard de paiement des emprunts Proportions de compte rendu de la comptabilité effectué Mission 2 — Assister la Directrice Administrative Exporter ACTIVITÉS ET TÂCHES Faire des suggestions éventuelles pour améliorer le climat des affaires Anticiper par une proactivité, sur les évènements susceptibles de susciter des déconvenues à la clinique Nassièra Too, en matière de comptabilité, de fiscalité et de gestion Veiller au bon fonctionnement du groupe électrogène en collaboration avec les agents de sécurité Assister la DA dans la gestion du personnel médical, paramédical et non soignant Faire l’inventaire périodique et annuel des médicaments d’urgence et des réactifs de laboratoire en collaboration avec le gestionnaire du Stock et/ou de la DA Faire l’inventaire périodique et annuel des matériels en collaboration avec le Directeur Médical Faire le point journalier de la caisse en l’absence de la DA ou à sa demande Faire appel aux réparateurs pour les pannes quelconques sur avis de la DA Établir un plan de maintenance des appareils et matériels (informatique, mécanique, médical, électrique, de plomberie, de froid, etc…) sur avis de la DA et du DM Faire les petites commandes et les petites dépenses urgentes sur avis de la DA Assurer l’intérim de la DA RÉSULTATS ATTENDUS ET INDICATEURS Exporter INDICATEUR Proportions de bonnes suggestions faites Proportions des inventaires faits à bonne date Mission 3 — Représenter la clinique à diverses occasions Exporter ACTIVITÉS ET TÂCHES Être le porte-parole de la clinique Faire les courses administratives RÉSULTATS ATTENDUS ET INDICATEURS Exporter INDICATEUR Pourcentage de courses administratives réussies Mission 5 — Responsabilités managériales Exporter ACTIVITÉS ET TÂCHES Participer aux réunions et aux prises de décisions pour la clinique Participer à l’élaboration du budget de la clinique Aider à l’élaboration du bilan financier annuel Procéder au contrôle des agents dans l’exécution de leurs attributs RÉSULTATS ATTENDUS ET INDICATEURS Exporter INDICATEUR Proportions de participation aux réunions 80 % des cas de manquements aux tâches des agents constatés Mission 6 — Accomplir toutes tâches conviées par la hiérarchie Aucune donnée. Aucun indicateur chiffré au document. Relations fonctionnelles et compétences Exporter RUBRIQUE CONTENU Relations internes Clinique Nassièra Too Administration CNT Relations externes MS DDS Zone Sanitaire Nati. SOBAPS Fournisseurs/prestataires Impôts, CNSS Banques, microfinances Autres administrations Usagers Environnement et moyens Mobilier de bureau, armoire, brasseur, ordinateur de bureau, imprimante, connexion internet, corporate, logiciels. Diplômes attendus Bac G2 Licence en comptabilité Savoir-faire Expérience professionnelle d’au moins 02 ans Maîtrise de la comptabilité Maîtrise de la gestion d’entreprise Connaissances des textes réglementaires Maîtrise de la loi des finances Maîtrise du code général des impôts Maîtrise du référentiel comptable SYSCOHADA Maîtrise de l’outil informatique et de l’internet Aptitude à organiser Facilité à communiquer et sens de la négociation Rigueur et méthode Savoir-être Respect de la hiérarchie Respect du secret professionnel Courtoisie avec les collègues Courtoisie avec les usagers Réactivité, disponibilité et discrétion Travail en équipe et sous pression Éviction des actes immoraux : ivresse, propos déplacés, vol…",
    "boutons": [
     "Fermer",
+    "Exporter",
+    "Exporter",
     "Exporter",
     "Exporter",
     "Exporter",
@@ -1004,7 +1147,7 @@
      "mention": "Signature et cachet"
     }
    ],
-   "texte": "I — Identification du posteRubriqueContenuIntitulé du posteInfirmier Général (IG)Numéro d’archivage213/10/CNT/DA/2023Élaboration26/10/2023Structure de rattachementSoins médico-infirmiers et obstétricauxNiveau hiérarchiqueN : Exécutant N+1 : Médecin, DA N−1 : Infirmiers, sages-femmesStatut du titulaireEmployéTextes réglementairesConvention collective du travail · Contrat de travail · Note de service portant nomination de l’IGRésumé succinctContrôler le personnel, superviser les soins, produire les statistiques, régler les conflits.II — Missions, activités et tâchesMission 1 : Contrôler le personnelActivités et tâchesRésultats attendus et indicateursActivité 1 : Contrôler et superviser l’exécution des soins prescrits par les médecins et sages-femmes100 % des documents de transfusion sanguine vérifiés et corrigés par moisActivité 2 : Vérifier le bon remplissage des documents de transfusion sanguine100 % des registres contrôlés par moisActivité 3 : Veiller au bon remplissage des différents registres en vigueur100 % des agents en tenue réglementaireActivité 4 : Contrôler la bonne tenue des documents médicaux95 % des retards constatés et notifiésActivité 5 : Veiller au port des tenues réglementairesActivité 6 : Veiller à l’exécution des programmes nationauxActivité 7 : Surveiller les retards, les sorties et les absences non autoriséesActivité 8 : Surveiller l’utilisation du portable durant le serviceMission 2 : Participer aux soinsActivités et tâchesRésultats attendus et indicateursActivité 1 : Faire la visite des patients avec les médecinsActivité 2 : Superviser les soins infirmiers aux patientsActivité 3 : Informer les médecins et le chirurgien des cas réputés gravesMission 3 : Commander les registres à mettre à la disposition du personnelActivités et tâchesRésultats attendus et indicateursActivité 1 : Collecter les données pour les statistiques100 % des statistiques mensuelles transmises à bonne dateActivité 2 : Transmettre les statistiques à la zone sanitaire à bonne dateMission 4 : Régler les conflits entre agents et avec les usagersActivités et tâchesRésultats attendus et indicateursActivité 1 : Écouter les agents en conflit et faire la réconciliationAu moins 75 % des conflits réglésActivité 2 : Faire la médiation entre usagers en conflitMission 5 : Représenter la clinique et faire le planning du personnel paramédicalActivités et tâchesRésultats attendus et indicateursActivité 1 : Conseiller l’administration sur les améliorations à apporter80 % de suggestions faites à l’administrationActivité 2 : Servir d’intermédiaire entre l’administration et le personnel100 % des pannes signaléesActivité 3 : Signaler les pannes et défectuosités constatées sur les matérielsAu moins 12 staffs cliniques par anActivité 4 : Participer aux réunions et aux prises de décisionsActivité 5 : Participer à l’élaboration des protocoles de soinsActivité 6 : Faire des staffs cliniques avec les infirmiers et sages-femmesActivité 7 : Veiller à l’hygièneIII — Relations fonctionnelles et environnement de travailRubriqueContenuAu plan interneClinique Nassièra Too · tous les secteurs de la CNT — contacts physiques, corporate, mails, courriersAu plan externeDDS · Zone Sanitaire de Natitingou · Ministère de la Santé · usagersEnvironnement et moyens de travailMobilier de bureau, armoire, brasseur, PC, imprimante, connexion internet, corporate, oxymètre de pouls, stéthoscope, tensiomètreIV — Compétences et qualifications requisesDiplômes attendusCompétences techniques (savoir-faire)Savoir-êtreDiplôme d’Infirmier d’ÉtatExpérience professionnelle d’au moins 2 ans · maîtrise de la déontologie médicale · connaissance des textes réglementaires · facilité à communiquer et habileté diplomatique · travail en équipe et sous pression · maîtrise minimale de l’outil informatique et d’internetRespect de la hiérarchie · courtoisie avec les collègues · courtoisie avec les usagers · éviction des actes immoraux (ivresse, propos déplacés, vol)",
+   "texte": "I — Identification du posteRubriqueContenuIntitulé du posteInfirmier Général (IG)Numéro d’archivage213/10/CNT/DA/2023Élaboration26/10/2023Structure de rattachementSoins médico-infirmiers et obstétricauxNiveau hiérarchiqueN : Exécutant N+1 : Médecin, DA N−1 : Infirmiers, SFStatut du titulaireEmployéTextes réglementairesConvention collective du travail Contrat de travail Note de service portant nomination de l’IGRésumé succinctContrôler le personnel, superviser les soins, produire les statistiques, régler les conflits.II — Missions, activités et tâchesMission 1 : Contrôler le personnelActivités et tâchesRésultats attendusActivité 1 : Contrôler et superviser l’exécution des soins prescrits par les Médecins/Sages-femmes100 % des documents de TS sont vérifiés et corrigés /mois ; 100 % des registres sont contrôlés /mois ; 100 % des agents sont en tenue réglementaire ; 95 % des retards constatés et notifiésActivité 2 : Vérifier le bon remplissage des documents de transfusion sanguineActivité 3 : Veiller au bon remplissage des différents registres en vigueurActivité 4 : Contrôler la bonne tenue des documents médicauxActivité 5 : Veiller au port des tenues réglementairesActivité 6 : Veiller à l’exécution des programmes nationauxActivité 7 : Surveiller les retards, les sorties et les absences non autoriséesActivité 8 : Surveiller l’utilisation de portable durant le serviceMission 2 : Participer aux soinsActivités et tâchesRésultats attendusActivité 8 : Faire la visite des patients avec les MédecinsActivité 9 : Superviser les soins infirmiers aux patientsActivité 10 : Informer les médecins et chirurgien des cas réputés gravesMission 3 : Commander les registres à mettre à la disposition du personnelActivités et tâchesRésultats attendusActivité 11 : Collecter les données pour les statistiques100 % des statistiques mensuelles transmises à bonne dateActivité 12 : Transmettre les statistiques à la zone sanitaire à bonne dateMission 4 : Régler les conflits entre agents et avec les usagersActivités et tâchesRésultats attendusActivité 13 : Écouter les agents en conflit et faire la réconciliationAu moins 75 % des conflits réglésActivité 14 : Faire la médiation entre usagers en conflitMission 5 : Représenter la clinique au besoin aux différentes réunions avec la DDS, Zone Sanitaire etc. Faire le planning de travail du personnel paramédicalActivités et tâchesRésultats attendusActivité 15 : Conseiller l’administration sur les améliorations à apporter pour la bonne marche du travail80 % de suggestions faites à l’administration ; 100 % des pannes sont signalées ; Au moins 12 staffs cliniques effectués/anActivité 16 : Servir d’intermédiaire entre l’administration et le personnelActivité 20 : Signaler les pannes, défectuosités constatées sur les matériels mis à disposition du personnelActivité 21 : Participer aux réunions et aux prises de décisions pour la cliniqueActivité 22 : Participer à l’élaboration des protocoles de soins de la CNTActivité 23 : Faire des staffs cliniques avec les Infirmiers et Sages-femmesActivité 24 : Veiller à l’hygièneIII — Relations fonctionnelles et environnement de travailRubriqueContenuAu plan interneClinique Nassièra Too Tous les secteurs de la CNTAu plan externeDDS Zone Sanitaire Nati MS UsagersEnvironnement et moyens de travailMobilier de bureau, armoire, brasseur, PC, imprimante, connexion internet, corporate, oxymètre de pouls, stéthoscope, tensiomètre.IV — Compétences et qualifications requisesDiplômes attendusCompétences techniques (savoir-faire)Savoir-êtreDiplôme d’Infirmier d’ÉtatExpérience professionnelle d’au moins 02 ans Maîtrise de la déontologie médicale Connaissances des textes réglementaires Facilité à communiquer et habileté diplomatique Travail en équipe et sous pression Maîtrise minimale de l’outil informatique et de l’internetRespect de la hiérarchie Courtoisie avec les collègues Courtoisie avec les usagers Éviction des actes immoraux : ivresse, propos déplacés, vol…",
    "tableaux": [
     {
      "entetes": [
@@ -1030,7 +1173,7 @@
       ],
       [
        "Niveau hiérarchique",
-       "N : Exécutant N+1 : Médecin, DA N−1 : Infirmiers, sages-femmes"
+       "N : Exécutant N+1 : Médecin, DA N−1 : Infirmiers, SF"
       ],
       [
        "Statut du titulaire",
@@ -1038,7 +1181,7 @@
       ],
       [
        "Textes réglementaires",
-       "Convention collective du travail · Contrat de travail · Note de service portant nomination de l’IG"
+       "Convention collective du travail Contrat de travail Note de service portant nomination de l’IG"
       ],
       [
        "Résumé succinct",
@@ -1050,24 +1193,24 @@
     {
      "entetes": [
       "Activités et tâches",
-      "Résultats attendus et indicateurs"
+      "Résultats attendus"
      ],
      "lignes": [
       [
-       "Activité 1 : Contrôler et superviser l’exécution des soins prescrits par les médecins et sages-femmes",
-       "100 % des documents de transfusion sanguine vérifiés et corrigés par mois"
+       "Activité 1 : Contrôler et superviser l’exécution des soins prescrits par les Médecins/Sages-femmes",
+       "100 % des documents de TS sont vérifiés et corrigés /mois ; 100 % des registres sont contrôlés /mois ; 100 % des agents sont en tenue réglementaire ; 95 % des retards constatés et notifiés"
       ],
       [
        "Activité 2 : Vérifier le bon remplissage des documents de transfusion sanguine",
-       "100 % des registres contrôlés par mois"
+       ""
       ],
       [
        "Activité 3 : Veiller au bon remplissage des différents registres en vigueur",
-       "100 % des agents en tenue réglementaire"
+       ""
       ],
       [
        "Activité 4 : Contrôler la bonne tenue des documents médicaux",
-       "95 % des retards constatés et notifiés"
+       ""
       ],
       [
        "Activité 5 : Veiller au port des tenues réglementaires",
@@ -1082,7 +1225,7 @@
        ""
       ],
       [
-       "Activité 8 : Surveiller l’utilisation du portable durant le service",
+       "Activité 8 : Surveiller l’utilisation de portable durant le service",
        ""
       ]
      ],
@@ -1091,19 +1234,19 @@
     {
      "entetes": [
       "Activités et tâches",
-      "Résultats attendus et indicateurs"
+      "Résultats attendus"
      ],
      "lignes": [
       [
-       "Activité 1 : Faire la visite des patients avec les médecins",
+       "Activité 8 : Faire la visite des patients avec les Médecins",
        ""
       ],
       [
-       "Activité 2 : Superviser les soins infirmiers aux patients",
+       "Activité 9 : Superviser les soins infirmiers aux patients",
        ""
       ],
       [
-       "Activité 3 : Informer les médecins et le chirurgien des cas réputés graves",
+       "Activité 10 : Informer les médecins et chirurgien des cas réputés graves",
        ""
       ]
      ],
@@ -1112,15 +1255,15 @@
     {
      "entetes": [
       "Activités et tâches",
-      "Résultats attendus et indicateurs"
+      "Résultats attendus"
      ],
      "lignes": [
       [
-       "Activité 1 : Collecter les données pour les statistiques",
+       "Activité 11 : Collecter les données pour les statistiques",
        "100 % des statistiques mensuelles transmises à bonne date"
       ],
       [
-       "Activité 2 : Transmettre les statistiques à la zone sanitaire à bonne date",
+       "Activité 12 : Transmettre les statistiques à la zone sanitaire à bonne date",
        ""
       ]
      ],
@@ -1129,15 +1272,15 @@
     {
      "entetes": [
       "Activités et tâches",
-      "Résultats attendus et indicateurs"
+      "Résultats attendus"
      ],
      "lignes": [
       [
-       "Activité 1 : Écouter les agents en conflit et faire la réconciliation",
+       "Activité 13 : Écouter les agents en conflit et faire la réconciliation",
        "Au moins 75 % des conflits réglés"
       ],
       [
-       "Activité 2 : Faire la médiation entre usagers en conflit",
+       "Activité 14 : Faire la médiation entre usagers en conflit",
        ""
       ]
      ],
@@ -1146,35 +1289,35 @@
     {
      "entetes": [
       "Activités et tâches",
-      "Résultats attendus et indicateurs"
+      "Résultats attendus"
      ],
      "lignes": [
       [
-       "Activité 1 : Conseiller l’administration sur les améliorations à apporter",
-       "80 % de suggestions faites à l’administration"
+       "Activité 15 : Conseiller l’administration sur les améliorations à apporter pour la bonne marche du travail",
+       "80 % de suggestions faites à l’administration ; 100 % des pannes sont signalées ; Au moins 12 staffs cliniques effectués/an"
       ],
       [
-       "Activité 2 : Servir d’intermédiaire entre l’administration et le personnel",
-       "100 % des pannes signalées"
-      ],
-      [
-       "Activité 3 : Signaler les pannes et défectuosités constatées sur les matériels",
-       "Au moins 12 staffs cliniques par an"
-      ],
-      [
-       "Activité 4 : Participer aux réunions et aux prises de décisions",
+       "Activité 16 : Servir d’intermédiaire entre l’administration et le personnel",
        ""
       ],
       [
-       "Activité 5 : Participer à l’élaboration des protocoles de soins",
+       "Activité 20 : Signaler les pannes, défectuosités constatées sur les matériels mis à disposition du personnel",
        ""
       ],
       [
-       "Activité 6 : Faire des staffs cliniques avec les infirmiers et sages-femmes",
+       "Activité 21 : Participer aux réunions et aux prises de décisions pour la clinique",
        ""
       ],
       [
-       "Activité 7 : Veiller à l’hygiène",
+       "Activité 22 : Participer à l’élaboration des protocoles de soins de la CNT",
+       ""
+      ],
+      [
+       "Activité 23 : Faire des staffs cliniques avec les Infirmiers et Sages-femmes",
+       ""
+      ],
+      [
+       "Activité 24 : Veiller à l’hygiène",
        ""
       ]
      ],
@@ -1188,15 +1331,15 @@
      "lignes": [
       [
        "Au plan interne",
-       "Clinique Nassièra Too · tous les secteurs de la CNT — contacts physiques, corporate, mails, courriers"
+       "Clinique Nassièra Too Tous les secteurs de la CNT"
       ],
       [
        "Au plan externe",
-       "DDS · Zone Sanitaire de Natitingou · Ministère de la Santé · usagers"
+       "DDS Zone Sanitaire Nati MS Usagers"
       ],
       [
        "Environnement et moyens de travail",
-       "Mobilier de bureau, armoire, brasseur, PC, imprimante, connexion internet, corporate, oxymètre de pouls, stéthoscope, tensiomètre"
+       "Mobilier de bureau, armoire, brasseur, PC, imprimante, connexion internet, corporate, oxymètre de pouls, stéthoscope, tensiomètre."
       ]
      ],
      "pied": []
@@ -1210,8 +1353,8 @@
      "lignes": [
       [
        "Diplôme d’Infirmier d’État",
-       "Expérience professionnelle d’au moins 2 ans · maîtrise de la déontologie médicale · connaissance des textes réglementaires · facilité à communiquer et habileté diplomatique · travail en équipe et sous pression · maîtrise minimale de l’outil informatique et d’internet",
-       "Respect de la hiérarchie · courtoisie avec les collègues · courtoisie avec les usagers · éviction des actes immoraux (ivresse, propos déplacés, vol)"
+       "Expérience professionnelle d’au moins 02 ans Maîtrise de la déontologie médicale Connaissances des textes réglementaires Facilité à communiquer et habileté diplomatique Travail en équipe et sous pression Maîtrise minimale de l’outil informatique et de l’internet",
+       "Respect de la hiérarchie Courtoisie avec les collègues Courtoisie avec les usagers Éviction des actes immoraux : ivresse, propos déplacés, vol…"
       ]
      ],
      "pied": []
@@ -1316,21 +1459,24 @@
    ]
   },
   "creation": {
-   "modale": "Fiche de poste Les champs marqués d’un astérisque sont obligatoires. Intitulé du poste * Numéro d’archivage Date d’élaboration Date de mise à jour Structure de rattachement * Niveau hiérarchique — N N",
+   "modale": "Fiche de poste Les champs marqués d’un astérisque sont obligatoires. I. IDENTIFICATION DU POSTE Date d’élaboration Date de mise à jour Intitulé du poste * Numéro d’archivage Structure de rattachement ",
    "champs": [
-    "Intitulé du poste *",
-    "Numéro d’archivage",
     "Date d’élaboration",
     "Date de mise à jour",
+    "Intitulé du poste *",
+    "Numéro d’archivage",
     "Structure de rattachement *",
-    "Niveau hiérarchique — N",
-    "Niveau hiérarchique — N+1",
-    "Niveau hiérarchique — N−1",
+    "Niveau hiérarchique : N",
+    "Niveau hiérarchique : N+1",
+    "Niveau hiérarchique : N−1",
     "Statut du titulaire",
     "Textes réglementaires liés au poste",
     "Résumé succinct du poste *",
-    "Relations internes",
-    "Relations externes",
+    "Au plan interne : poste et entités",
+    "Au plan interne : moyens de contact",
+    "Au plan externe : entités",
+    "Au plan externe : moyens de contact",
+    "Environnement de travail : lieux",
     "Environnement et moyens de travail",
     "Diplômes attendus",
     "Compétences techniques (savoir-faire)",
@@ -1370,91 +1516,133 @@
      ]
     ],
     "fiche": {
-     "id": "FDPxmvvp35ybnlx49",
+     "id": "FDPxmvuv1trszm5wl",
      "statut": "Employé",
      "redigee": true,
+     "posteId": "PST014",
      "intitule": "Infirmier Général (IG)",
      "elaboration": "2023-10-26",
      "archivage": "213/10/CNT/DA/2023",
      "rattachement": "Soins médico-infirmiers et obstétricaux",
      "niveauN": "Exécutant",
      "niveauSup": "Médecin, DA",
-     "niveauInf": "Infirmiers, sages-femmes",
-     "textes": "Convention collective du travail · Contrat de travail · Note de service portant nomination de l’IG",
+     "niveauInf": "Infirmiers, SF",
+     "textes": "Convention collective du travail\nContrat de travail\nNote de service portant nomination de l’IG",
      "resume": "Contrôler le personnel, superviser les soins, produire les statistiques, régler les conflits.",
+     "anomalie": "Le document numérote deux fois « Activité 8 » (surveiller l’utilisation du portable, puis faire la visite des patients) et saute les activités 17 à 19 ; la case « mise à jour » est un tiret (non renseignée). Numéros relevés tels quels.",
      "missions": [
       {
+       "numero": "1",
        "mission": "Contrôler le personnel",
        "activites": [
-        "Contrôler et superviser l’exécution des soins prescrits par les médecins et sages-femmes",
+        "Contrôler et superviser l’exécution des soins prescrits par les Médecins/Sages-femmes",
         "Vérifier le bon remplissage des documents de transfusion sanguine",
         "Veiller au bon remplissage des différents registres en vigueur",
         "Contrôler la bonne tenue des documents médicaux",
         "Veiller au port des tenues réglementaires",
         "Veiller à l’exécution des programmes nationaux",
         "Surveiller les retards, les sorties et les absences non autorisées",
-        "Surveiller l’utilisation du portable durant le service"
+        "Surveiller l’utilisation de portable durant le service"
+       ],
+       "numerosActivites": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
        ],
        "indicateurs": [
-        "100 % des documents de transfusion sanguine vérifiés et corrigés par mois",
-        "100 % des registres contrôlés par mois",
-        "100 % des agents en tenue réglementaire",
+        "100 % des documents de TS sont vérifiés et corrigés /mois",
+        "100 % des registres sont contrôlés /mois",
+        "100 % des agents sont en tenue réglementaire",
         "95 % des retards constatés et notifiés"
        ]
       },
       {
+       "numero": "2",
        "mission": "Participer aux soins",
        "activites": [
-        "Faire la visite des patients avec les médecins",
+        "Faire la visite des patients avec les Médecins",
         "Superviser les soins infirmiers aux patients",
-        "Informer les médecins et le chirurgien des cas réputés graves"
+        "Informer les médecins et chirurgien des cas réputés graves"
+       ],
+       "numerosActivites": [
+        "8",
+        "9",
+        "10"
        ],
        "indicateurs": []
       },
       {
+       "numero": "3",
        "mission": "Commander les registres à mettre à la disposition du personnel",
        "activites": [
         "Collecter les données pour les statistiques",
         "Transmettre les statistiques à la zone sanitaire à bonne date"
+       ],
+       "numerosActivites": [
+        "11",
+        "12"
        ],
        "indicateurs": [
         "100 % des statistiques mensuelles transmises à bonne date"
        ]
       },
       {
+       "numero": "4",
        "mission": "Régler les conflits entre agents et avec les usagers",
        "activites": [
         "Écouter les agents en conflit et faire la réconciliation",
         "Faire la médiation entre usagers en conflit"
+       ],
+       "numerosActivites": [
+        "13",
+        "14"
        ],
        "indicateurs": [
         "Au moins 75 % des conflits réglés"
        ]
       },
       {
-       "mission": "Représenter la clinique et faire le planning du personnel paramédical",
+       "numero": "5",
+       "mission": "Représenter la clinique au besoin aux différentes réunions avec la DDS, Zone Sanitaire etc. Faire le planning de travail du personnel paramédical",
        "activites": [
-        "Conseiller l’administration sur les améliorations à apporter",
+        "Conseiller l’administration sur les améliorations à apporter pour la bonne marche du travail",
         "Servir d’intermédiaire entre l’administration et le personnel",
-        "Signaler les pannes et défectuosités constatées sur les matériels",
-        "Participer aux réunions et aux prises de décisions",
-        "Participer à l’élaboration des protocoles de soins",
-        "Faire des staffs cliniques avec les infirmiers et sages-femmes",
+        "Signaler les pannes, défectuosités constatées sur les matériels mis à disposition du personnel",
+        "Participer aux réunions et aux prises de décisions pour la clinique",
+        "Participer à l’élaboration des protocoles de soins de la CNT",
+        "Faire des staffs cliniques avec les Infirmiers et Sages-femmes",
         "Veiller à l’hygiène"
+       ],
+       "numerosActivites": [
+        "15",
+        "16",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
        ],
        "indicateurs": [
         "80 % de suggestions faites à l’administration",
-        "100 % des pannes signalées",
-        "Au moins 12 staffs cliniques par an"
+        "100 % des pannes sont signalées",
+        "Au moins 12 staffs cliniques effectués/an"
        ]
       }
      ],
-     "relationsInternes": "Clinique Nassièra Too · tous les secteurs de la CNT — contacts physiques, corporate, mails, courriers",
-     "relationsExternes": "DDS · Zone Sanitaire de Natitingou · Ministère de la Santé · usagers",
-     "environnement": "Mobilier de bureau, armoire, brasseur, PC, imprimante, connexion internet, corporate, oxymètre de pouls, stéthoscope, tensiomètre",
+     "relationsInternes": "Clinique Nassièra Too\nTous les secteurs de la CNT",
+     "contactsInternes": "Contacts physiques\nCorporate ou non\nMails\nCourriers",
+     "relationsExternes": "DDS\nZone Sanitaire Nati\nMS\nUsagers",
+     "contactsExternes": "Contacts physiques\nCorporate ou non\nMails\nCourriers",
+     "environnementLieux": "CNT\nSecteur soins",
+     "environnement": "Mobilier de bureau, armoire, brasseur, PC, imprimante, connexion internet, corporate, oxymètre de pouls, stéthoscope, tensiomètre.",
      "diplomes": "Diplôme d’Infirmier d’État",
-     "savoirFaire": "Expérience professionnelle d’au moins 2 ans · maîtrise de la déontologie médicale · connaissance des textes réglementaires · facilité à communiquer et habileté diplomatique · travail en équipe et sous pression · maîtrise minimale de l’outil informatique et d’internet",
-     "savoirEtre": "Respect de la hiérarchie · courtoisie avec les collègues · courtoisie avec les usagers · éviction des actes immoraux (ivresse, propos déplacés, vol)",
+     "savoirFaire": "Expérience professionnelle d’au moins 02 ans\nMaîtrise de la déontologie médicale\nConnaissances des textes réglementaires\nFacilité à communiquer et habileté diplomatique\nTravail en équipe et sous pression\nMaîtrise minimale de l’outil informatique et de l’internet",
+     "savoirEtre": "Respect de la hiérarchie\nCourtoisie avec les collègues\nCourtoisie avec les usagers\nÉviction des actes immoraux : ivresse, propos déplacés, vol…",
      "source": "Description de poste du 26/10/2023"
     },
     "total": 29
@@ -1473,12 +1661,12 @@
      },
      {
       "libelle": "Missions décrites",
-      "valeur": "8",
+      "valeur": "10",
       "indice": null
      },
      {
       "libelle": "Indicateurs de performance",
-      "valeur": "17",
+      "valeur": "22",
       "indice": "ils rendent l’évaluation mesurable"
      }
     ],
@@ -1553,9 +1741,9 @@
        ],
        [
         "Assistant(e) de Direction",
-        "Administration de la CNT",
+        "Administration de CNT",
         "245",
-        "3",
+        "5",
         "Rédigée",
         ""
        ],
@@ -1681,9 +1869,9 @@
     [
      "",
      "Assistant(e) de Direction",
-     "Administration de la CNT",
+     "Administration de CNT",
      "245",
-     "3",
+     "5",
      "Rédigée",
      ""
     ],
@@ -1740,23 +1928,27 @@
      ]
     ],
     "fiche": {
-     "id": "FDPxmvvp35yc9ze44",
+     "id": "FDPxmvuv1trvvhmi3",
      "statut": "Employé(e)",
+     "posteId": "PST003",
      "intitule": "Comptable",
      "rattachement": "Comptabilité",
      "resume": "Tenir les livres.",
      "missions": [],
      "redigee": false,
      "source": "Poste relevé à l’organigramme — fiche à rédiger",
-     "archivage": "999/CNT",
      "elaboration": "",
      "miseAJour": "",
+     "archivage": "999/CNT",
      "niveauN": "",
      "niveauSup": "",
      "niveauInf": "",
      "textes": "",
      "relationsInternes": "",
+     "contactsInternes": "",
      "relationsExternes": "",
+     "contactsExternes": "",
+     "environnementLieux": "",
      "environnement": "",
      "diplomes": "",
      "savoirFaire": "",
@@ -1766,15 +1958,15 @@
   },
   "archivage": {
    "fiche": {
-    "id": "FDPxmvuswn40nu86a",
+    "id": "FDPxmvuqrhc0jud5z",
     "statut": "archive",
     "missions": [],
     "redigee": true,
     "source": "Rédigée dans l’application",
-    "intitule": "Responsable qualité",
-    "archivage": "",
     "elaboration": "",
     "miseAJour": "",
+    "intitule": "Responsable qualité",
+    "archivage": "",
     "rattachement": "Direction",
     "niveauN": "",
     "niveauSup": "",
@@ -1782,7 +1974,10 @@
     "textes": "",
     "resume": "Suivre les indicateurs de qualité.",
     "relationsInternes": "",
+    "contactsInternes": "",
     "relationsExternes": "",
+    "contactsExternes": "",
+    "environnementLieux": "",
     "environnement": "",
     "diplomes": "",
     "savoirFaire": "",
@@ -1856,9 +2051,9 @@
     [
      "",
      "Assistant(e) de Direction",
-     "Administration de la CNT",
+     "Administration de CNT",
      "245",
-     "3",
+     "5",
      "Rédigée",
      ""
     ],
@@ -1912,12 +2107,12 @@
     },
     {
      "libelle": "Missions décrites",
-     "valeur": "8",
+     "valeur": "10",
      "indice": null
     },
     {
      "libelle": "Indicateurs de performance",
-     "valeur": "17",
+     "valeur": "22",
      "indice": "ils rendent l’évaluation mesurable"
     }
    ],
@@ -2505,11 +2700,11 @@
      "notes": []
     },
     "Planning personnalisé": {
-     "texte": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime. Imprimer Modifier Archiver",
+     "texte": "BASSONGUI Chabi Séko BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime. Imprimer Modifier Archiver",
      "kpis": [],
      "tableaux": [],
      "notes": [
-      "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
+      "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
      ]
     },
     "Planning du mois": {
@@ -3115,11 +3310,11 @@
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
-        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
+        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
        ]
       },
       "Planning du mois": {
@@ -3313,11 +3508,11 @@
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
-        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
+        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
        ]
       },
       "Planning du mois": {
@@ -3327,7 +3522,7 @@
        "notes": []
       },
       "Primes": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 800 0 0 Garde Par occurrence 1 500 0 0 Aide bloc Par occurrence 500 0 0 Prime de bloc fixe Forfait mensuel 10 000 1 10 000 Hydrotubation Par occurrence 1 300 0 0",
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 800 0 0 Garde Par occurrence 1 500 0 0 Aide bloc Par occurrence 500 0 0 Prime de bloc fixe Forfait mensuel 10 000 1 10 000 Hydrotubation Par occurrence 1 300 0 0 Circoncision Par occurrence 1 000 0 0",
        "kpis": [],
        "tableaux": [
         {
@@ -3371,6 +3566,13 @@
            "Hydrotubation",
            "Par occurrence",
            "1 300",
+           "0",
+           "0"
+          ],
+          [
+           "Circoncision",
+           "Par occurrence",
+           "1 000",
            "0",
            "0"
           ]
@@ -3560,11 +3762,11 @@
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
-        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
+        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
        ]
       },
       "Planning du mois": {
@@ -3574,7 +3776,7 @@
        "notes": []
       },
       "Primes": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 800 0 0 Garde Par occurrence 1 500 0 0 Aide bloc Par occurrence 500 0 0 Accouchement Par occurrence 1 000 0 0 Circoncision Par occurrence 1 000 0 0",
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 800 0 0 Garde Par occurrence 1 500 0 0 Aide bloc Par occurrence 500 0 0 Accouchement Par occurrence 1 000 0 0",
        "kpis": [],
        "tableaux": [
         {
@@ -3609,13 +3811,6 @@
           ],
           [
            "Accouchement",
-           "Par occurrence",
-           "1 000",
-           "0",
-           "0"
-          ],
-          [
-           "Circoncision",
            "Par occurrence",
            "1 000",
            "0",
@@ -3807,11 +4002,11 @@
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
-        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
+        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
        ]
       },
       "Planning du mois": {
@@ -4010,11 +4205,11 @@
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
-        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
+        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
        ]
       },
       "Planning du mois": {
@@ -4257,11 +4452,11 @@
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
-        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
+        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
        ]
       },
       "Planning du mois": {
@@ -4444,11 +4639,11 @@
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "BC BASSONGUI Chabi Séko Directeur Médical Matricule 1 — Direction — catégorie E5-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
-        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
+        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
        ]
       },
       "Planning du mois": {
@@ -4818,11 +5013,11 @@
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
-        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
+        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
        ]
       },
       "Planning du mois": {
@@ -5008,7 +5203,7 @@
        "notes": []
       },
       "Primes": {
-       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 800 0 0 Garde Par occurrence 1 500 0 0 Aide bloc Par occurrence 500 0 0 Prime de bloc fixe Forfait mensuel 10 000 1 10 000 Hydrotubation Par occurrence 1 300 0 0",
+       "texte": "GY GARBA Yahouza Surveillant Matricule 10 — Soins infirmiers — catégorie E2-2 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 800 0 0 Garde Par occurrence 1 500 0 0 Aide bloc Par occurrence 500 0 0 Prime de bloc fixe Forfait mensuel 10 000 1 10 000 Hydrotubation Par occurrence 1 300 0 0 Circoncision Par occurrence 1 000 0 0",
        "kpis": [],
        "tableaux": [
         {
@@ -5052,6 +5247,13 @@
            "Hydrotubation",
            "Par occurrence",
            "1 300",
+           "0",
+           "0"
+          ],
+          [
+           "Circoncision",
+           "Par occurrence",
+           "1 000",
            "0",
            "0"
           ]
@@ -5241,11 +5443,11 @@
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
-        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
+        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
        ]
       },
       "Planning du mois": {
@@ -5431,7 +5633,7 @@
        "notes": []
       },
       "Primes": {
-       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 800 0 0 Garde Par occurrence 1 500 15 22 500 Aide bloc Par occurrence 500 0 0 Accouchement Par occurrence 1 000 0 0 Circoncision Par occurrence 1 000 0 0",
+       "texte": "BB BADO BANI A. B. Zoulehath Sage-femme Matricule 18 — Maternité — catégorie E1-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Grille issue de la note de service NS n° 132/07/DM/DA/CNT/2026, en vigueur depuis le 13/07/2026. Exporter PRIME MODE MONTANT UNITAIRE NOMBRE TOTAL DU MOIS Permanence Par occurrence 800 0 0 Garde Par occurrence 1 500 15 22 500 Aide bloc Par occurrence 500 0 0 Accouchement Par occurrence 1 000 0 0",
        "kpis": [],
        "tableaux": [
         {
@@ -5466,13 +5668,6 @@
           ],
           [
            "Accouchement",
-           "Par occurrence",
-           "1 000",
-           "0",
-           "0"
-          ],
-          [
-           "Circoncision",
            "Par occurrence",
            "1 000",
            "0",
@@ -5664,11 +5859,11 @@
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "DA DIEYABIDI Aïssatou Caissière-Dispensatrice Matricule 29 — Pharmacie — catégorie E3-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
-        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
+        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
        ]
       },
       "Planning du mois": {
@@ -6043,11 +6238,11 @@
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "TS TEPA Séraphine Aide-soignante — Chef de service Matricule 21 — Soins infirmiers — catégorie E4-1 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
-        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
+        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
        ]
       },
       "Planning du mois": {
@@ -6466,11 +6661,11 @@
        "notes": []
       },
       "Planning personnalisé": {
-       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
+       "texte": "TN TCHANE Nourou Chauffeur Coursier Matricule 44 — Direction — catégorie E4-3 Informations Planning personnalisé Planning du mois Primes Présences & congés Évaluations & sanctions Assurances Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé. Définir une version Aucun planning personnalisé : cet agent suit la grille de son régime.",
        "kpis": [],
        "tableaux": [],
        "notes": [
-        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
+        "Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé."
        ]
       },
       "Planning du mois": {
@@ -7460,7 +7655,7 @@
      "nom": "TAKI Alimatou"
     }
    ],
-   "texte": "Entre la CLINIQUE NASSIERA TOO SARL, représentée par sa Directrice Administrative, ci-après dénommée « l’Employeur », d’une part,Et TAKI Alimatou, matricule 2, ci-après dénommé(e) « l’Employé(e) », d’autre part,Il a été convenu ce qui suit :ArticleDispositionArticle 1 — ObjetEngagement au poste de Directrice de l’Administration et des Finances.Article 2 — NatureContrat à durée indéterminée.Article 3 — Prise d’effetLe présent contrat prend effet le 28/08/2017.Article 4 — Période d’essai3 mois, renouvelable une fois.Article 5 — RémunérationSalaire mensuel de base de 350 000 FCFA, auquel s’ajoutent les primes prévues par la note de service en vigueur.Article 6 — ObligationsL’Employé(e) est soumis(e) au règlement intérieur et au barème d’évaluation en vigueur.",
+   "texte": "Entre la CLINIQUE NASSIERA TOO SARL, représentée par sa Direction, ci-après dénommée « l’Employeur », d’une part,Et TAKI Alimatou, matricule 2, ci-après dénommé(e) « l’Employé(e) », d’autre part,Il a été convenu ce qui suit :ArticleDispositionArticle 1 — ObjetEngagement au poste de Directrice de l’Administration et des Finances.Article 2 — NatureContrat à durée indéterminée.Article 3 — Prise d’effetLe présent contrat prend effet le 28/08/2017.Article 4 — Période d’essai3 mois, renouvelable une fois.Article 5 — RémunérationSalaire mensuel de base de 350 000 FCFA, auquel s’ajoutent les primes prévues par la note de service en vigueur.Article 6 — ObligationsL’Employé(e) est soumis(e) au règlement intérieur et au barème d’évaluation en vigueur.",
    "tableaux": [
     {
      "entetes": [
@@ -7537,7 +7732,7 @@
      "nom": "TAKI Alimatou"
     }
    ],
-   "texte": "Entre la CLINIQUE NASSIERA TOO SARL, représentée par sa Directrice Administrative, ci-après dénommée « l’Employeur », d’une part,Et BASSONGUI Chabi Séko, matricule 1, ci-après dénommé(e) « l’Employé(e) », d’autre part,Il a été convenu ce qui suit :ArticleDispositionArticle 1 — ObjetEngagement au poste de Directeur Médical.Article 2 — NatureContrat à durée déterminée, prenant fin le 27/06/2019.Article 3 — Prise d’effetLe présent contrat prend effet le 27/06/2018.Article 4 — Période d’essai6 mois, renouvelable une fois.Article 5 — RémunérationSalaire mensuel de base de 450 000 FCFA, auquel s’ajoutent les primes prévues par la note de service en vigueur.Article 6 — ObligationsL’Employé(e) est soumis(e) au règlement intérieur et au barème d’évaluation en vigueur.",
+   "texte": "Entre la CLINIQUE NASSIERA TOO SARL, représentée par sa Direction, ci-après dénommée « l’Employeur », d’une part,Et BASSONGUI Chabi Séko, matricule 1, ci-après dénommé(e) « l’Employé(e) », d’autre part,Il a été convenu ce qui suit :ArticleDispositionArticle 1 — ObjetEngagement au poste de Directeur Médical.Article 2 — NatureContrat à durée déterminée, prenant fin le 27/06/2019.Article 3 — Prise d’effetLe présent contrat prend effet le 27/06/2018.Article 4 — Période d’essai6 mois, renouvelable une fois.Article 5 — RémunérationSalaire mensuel de base de 450 000 FCFA, auquel s’ajoutent les primes prévues par la note de service en vigueur.Article 6 — ObligationsL’Employé(e) est soumis(e) au règlement intérieur et au barème d’évaluation en vigueur.",
    "tableaux": [
     {
      "entetes": [
@@ -8612,7 +8807,7 @@
        "nom": "TAKI Alimatou"
       }
      ],
-     "texte": "La Directrice Administrative de la CLINIQUE NASSIERA TOO SARL,Accorde à YENI M’PO Florent, matricule 5, un congé annuel de 4 jour(s), du 26/10/2026 au 30/10/2026 inclus.Pendant cette période, l’intéressé(e) est remplacé(e) par TAKI Orou.",
+     "texte": "La Direction de la CLINIQUE NASSIERA TOO SARL,Accorde à YENI M’PO Florent, matricule 5, un congé annuel de 4 jour(s), du 26/10/2026 au 30/10/2026 inclus.Pendant cette période, l’intéressé(e) est remplacé(e) par TAKI Orou.",
      "tableaux": []
     }
    },
@@ -8657,7 +8852,7 @@
        "nom": "TAKI Alimatou"
       }
      ],
-     "texte": "La Directrice Administrative de la CLINIQUE NASSIERA TOO SARL,Rejette la demande de congé de maladie formulée par TAKI Alimatou pour la période du 22/07/2026 au 26/07/2026.Pendant cette période, l’intéressé(e) est remplacé(e) par DIEYABIDI Aïssatou.",
+     "texte": "La Direction de la CLINIQUE NASSIERA TOO SARL,Rejette la demande de congé de maladie formulée par TAKI Alimatou pour la période du 22/07/2026 au 26/07/2026.Pendant cette période, l’intéressé(e) est remplacé(e) par DIEYABIDI Aïssatou.",
      "tableaux": []
     }
    },
@@ -8702,7 +8897,7 @@
        "nom": "TAKI Alimatou"
       }
      ],
-     "texte": "La Directrice Administrative de la CLINIQUE NASSIERA TOO SARL,Accuse réception de la demande de congé de maladie formulée par AGOSSOU Yahouza, en cours d’instruction.Pendant cette période, l’intéressé(e) est remplacé(e) par DOSSOU Moussa.",
+     "texte": "La Direction de la CLINIQUE NASSIERA TOO SARL,Accuse réception de la demande de congé de maladie formulée par AGOSSOU Yahouza, en cours d’instruction.Pendant cette période, l’intéressé(e) est remplacé(e) par DOSSOU Moussa.",
      "tableaux": []
     }
    }
@@ -9238,7 +9433,7 @@
     "Modifier",
     "Archiver"
    ],
-   "confirmation": "Valider cette demande de congé ? La validation est celle de le surveillant, consignée au journal (RG-12). Circuit en vigueur : Surveillant seul. Annuler Valider",
+   "confirmation": "Valider cette demande de congé ? La validation est celle de le surveillant, consignée au journal. Circuit en vigueur : Surveillant seul. Annuler Valider",
    "valider": {
     "toasts": [
      [
@@ -9895,7 +10090,7 @@
        "nom": "TAKI Alimatou"
       }
      ],
-     "texte": "La Directrice Administrative de la Clinique NASSIERA TOO donne ordre à NKOUÉ Jean, Infirmier, de se rendre à Parakou du 18/11/2026 au 22/11/2026, à l’effet de : Formation en hygiène hospitalière.Les frais afférents à cette mission sont pris en charge par Ministère de la Santé.Visa de départDate, cachet et signatureVisa de retourDate, cachet et signature",
+     "texte": "La Direction de la Clinique NASSIERA TOO donne ordre à NKOUÉ Jean, Infirmier, de se rendre à Parakou du 18/11/2026 au 22/11/2026, à l’effet de : Formation en hygiène hospitalière.Les frais afférents à cette mission sont pris en charge par Ministère de la Santé.Visa de départDate, cachet et signatureVisa de retourDate, cachet et signature",
      "tableaux": []
     }
    },
@@ -9948,7 +10143,7 @@
        "nom": "TAKI Alimatou"
       }
      ],
-     "texte": "La Directrice Administrative de la Clinique NASSIERA TOO donne ordre à ADAM Alimatou, Dispensatrice, de se rendre à Kandi du 14/09/2026 au 19/09/2026, à l’effet de : Recyclage en soins obstétricaux d’urgence.Les frais afférents à cette mission sont pris en charge par UNFPA.Visa de départDate, cachet et signatureVisa de retourDate, cachet et signature",
+     "texte": "La Direction de la Clinique NASSIERA TOO donne ordre à ADAM Alimatou, Dispensatrice, de se rendre à Kandi du 14/09/2026 au 19/09/2026, à l’effet de : Recyclage en soins obstétricaux d’urgence.Les frais afférents à cette mission sont pris en charge par UNFPA.Visa de départDate, cachet et signatureVisa de retourDate, cachet et signature",
      "tableaux": []
     }
    }
@@ -9962,7 +10157,7 @@
     "Modifier",
     "Archiver"
    ],
-   "modale": "Valider cet ordre de mission ? La validation est celle de le surveillant, consignée au journal (RG-12). Circuit en vigueur : Surveillant seul. Annuler Valider",
+   "modale": "Valider cet ordre de mission ? La validation est celle de le surveillant, consignée au journal. Circuit en vigueur : Surveillant seul. Annuler Valider",
    "sansAvis": {
     "toasts": [
      [

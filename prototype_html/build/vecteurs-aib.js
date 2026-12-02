@@ -152,7 +152,7 @@ const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
       + '// Les semences du barème de l\'AIB : trois situations de l\'acheteur et quatre versions datées, toutes « à valider » (aucun texte réglementaire au dépôt, Direction 09/11/2026).\n\n';
     const sit = final.semences.situations, bar = final.semences.bareme;
     const src = entete
-      + 'const List<Map<String, Object?>> aibSituationsSemees = [\n' + champs(sit, ['id', 'code', 'libelle', 'declencheur', 'ordre', 'description']) + '\n];\n\n'
+      + 'const List<Map<String, Object?>> aibSituationsSemees = [\n' + champs(sit, ['id', 'code', 'libelle', 'declencheur', 'ordre', 'famille', 'description']) + '\n];\n\n'
       + 'const List<Map<String, Object?>> aibBaremeSeme = [\n' + champs(bar, ['id', 'situation', 'taux', 'dateEffet', 'dateFin', 'source', 'motif']) + '\n];\n';
     ecrire('packages/domaine/lib/src/comptabilite/aib_donnees.dart', src);
   } finally { await m.fermer(); }

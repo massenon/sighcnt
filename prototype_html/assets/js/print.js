@@ -45,7 +45,7 @@
     return B;
   }
   /* Deux options d'impression vivent au MAGASIN (réglages d'exploitation) et
-     sont LUES ici : un réglage que rien ne lit est un mensonge (E2271). */
+     sont LUES ici : un réglage que rien ne lit est un mensonge. */
   function reglageImpression(cle, defaut) {
     try { return S().reglage('impression.' + cle, defaut); } catch (e) { return defaut; }
   }
@@ -397,7 +397,7 @@
         type: 'button',
         onclick: function () {
           /* Ce geste ne dépose RIEN dans la GED (aucune catégorie documentaire ne reçoit les états imprimés) :
-             il journalise l'édition (RG-12), et le dit. log() ne sauve pas : save() explicite, sinon l'entrée se perd. */
+             il journalise l'édition, et le dit. log() ne sauve pas : save() explicite, sinon l'entrée se perd. */
           global.SIGH.store.log('Impression', 'RAP', 'Document', ref, null, { titre: titre });
           global.SIGH.store.save();
           U.toast('Édition journalisée.', { type: 'success', detail: 'Réf. ' + ref + '. La pièce n’est pas déposée dans la GED : imprimez ou enregistrez-la en PDF.' });

@@ -11,10 +11,10 @@ import '../../shell/contexte_ecran.dart';
 /// Briques communes aux huit écrans de M10 (B). Les règles chiffrées sont dans `packages/domaine/lib/src/rh/rhb_regles.dart` ; ce fichier ne porte que
 /// de la mise en page et la lecture du magasin du poste.
 
-const rhbSignSurveillant = Signature('Le Surveillant Général', nom: 'GARBA Yahouza');
-const rhbSignDaf = Signature('La Directrice Administrative', nom: 'TAKI Alimatou');
-const rhbSignDm = Signature('Le Directeur Médical', nom: 'BASSONGUI Chabi Séko');
-const rhbSignDirecteurAdmin = Signature('La Directrice de l’Administration et des Finances', nom: 'TAKI Alimatou');
+const rhbSignSurveillant = Signature('Le Surveillant Général', qualite: PaiQualite.surveillant);
+const rhbSignDaf = Signature('La Direction', qualite: PaiQualite.daf);
+const rhbSignDm = Signature('Le Directeur Médical', qualite: PaiQualite.directeurMedical);
+const rhbSignDirecteurAdmin = Signature('La Direction', qualite: PaiQualite.daf);
 
 /// Reconstruit la vue quand l'une des collections [collections] change (insertion, mise à jour, archivage, annulation).
 class RhbEcoute extends StatefulWidget {
@@ -228,6 +228,8 @@ bool rhbPorteBaremeOuverte(ContexteEcran c) =>
 
 /// `C.referenceSuivante(prefixe, largeur, fiches)` : le plus grand rang déjà écrit pour ce préfixe, plus un.
 String rhbReferenceSuivante(String prefixe, int largeur, Iterable<Fiche> fiches) {
+  final auto = numeroParTete(prefixe, largeur, fiches);
+  if (auto != null) return auto;
   var max = 0;
   for (final f in fiches) {
     final r = '${f['reference'] ?? ''}';

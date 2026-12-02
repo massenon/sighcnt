@@ -97,7 +97,7 @@ void main() {
     expect(ecr.every((e) => e['statut'] == 'brouillon'), isTrue);
     final debit = ecr.fold<num>(0, (t, e) => t + (e['debit'] as num));
     final credit = ecr.fold<num>(0, (t, e) => t + (e['credit'] as num));
-    expect(debit, credit, reason: 'RG-10 : débit égal crédit');
+    expect(debit, credit, reason: 'Débit égal crédit');
     expect(debit, 1000 + 1000 + 5000);
     expect(ecr.firstWhere((e) => e['numero'] == 'AIB-FF-C' && (e['debit'] as num) > 0)['compte'], '447000');
     // Rejoué : aucune pièce de plus.

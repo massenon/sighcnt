@@ -121,7 +121,7 @@ void main() {
     expect(find.textContaining('Fichier refusé. Rien n’a été écrit.'), findsOneWidget);
     // Le refus est NOMMÉ : colonne, motif et geste, jamais muet.
     expect(find.byKey(const Key('imp-constat-RG03_STOCK_NEGATIF')), findsOneWidget);
-    expect(find.textContaining('le stock ne peut jamais être négatif (RG-03)'), findsOneWidget);
+    expect(find.textContaining('le stock ne peut jamais être négatif'), findsOneWidget);
     expect(find.textContaining('Saisissez la quantité réellement comptée'), findsOneWidget);
     expect(find.widgetWithText(BoutonSigh, 'Confirmer l’importation (1 ligne)'), findsNothing, reason: 'aucune confirmation sur un fichier refusé');
     expect({for (final n in ['produits', 'lots', 'mouvements']) n: m.collection(n).toutes.length}, avant);
@@ -149,7 +149,7 @@ void main() {
     expect(m.collection('produits').toutes.length, nbProduitsDuMagasin, reason: 'rien n\'est écrit');
   });
 
-  cas('un fichier conforme : aperçu, confirmation, lot écrit d\'un seul geste et signé, historique, annulation par archivage (RG-14)', (t) async {
+  cas('un fichier conforme : aperçu, confirmation, lot écrit d\'un seul geste et signé, historique, annulation par archivage', (t) async {
     final m = magasin();
     await ouvrir(t, m, 'm6-import-grand-stock');
     await choisirFichier(t, 'gs-valide');
@@ -171,7 +171,7 @@ void main() {
     expect('${med['source']}', 'Import Importation Grand Stock (gs-valide.xlsx)');
     expect(m.collection('lots').actives.map((l) => l['numeroLot']), containsAll(['L1', 'L2']));
     expect(m.collection('mouvements').actives.where((x) => x['lotImport'] == 'IMP-2026-001').length, 3);
-    expect(m.collection('audit').toutes.where((a) => a['action'] == 'Import').length, 1, reason: 'RG-12 : le lot est journalisé');
+    expect(m.collection('audit').toutes.where((a) => a['action'] == 'Import').length, 1, reason: 'Le lot est journalisé');
     expect(find.textContaining('Lot IMP-2026-001 appliqué. 7 fiche(s) écrite(s)'), findsWidgets);
     expect(find.text('Appliqué'), findsWidgets);
     // Rejouer le même fichier : refusé, les articles existent maintenant.
@@ -185,11 +185,11 @@ void main() {
     await toucher(t, find.widgetWithText(BoutonSigh, 'Annuler le lot'));
     expect(m.collection(collectionLots).parId(lot['id'])!['etat'], 'annule');
     expect(m.collection('produits').toutes.where((p) => p['lotImport'] == 'IMP-2026-001').every((p) => p['statut'] == 'archive'), isTrue);
-    expect(m.collection('produits').toutes.where((p) => p['lotImport'] == 'IMP-2026-001').length, 2, reason: 'RG-14 : rien n\'est supprimé');
+    expect(m.collection('produits').toutes.where((p) => p['lotImport'] == 'IMP-2026-001').length, 2, reason: 'Rien n\'est supprimé');
     expect(find.text('Lot annulé.'), findsOneWidget);
   });
 
-  cas('annuler un lot sous un mouvement de stock postérieur est refusé en le nommant (RG-03)', (t) async {
+  cas('annuler un lot sous un mouvement de stock postérieur est refusé en le nommant', (t) async {
     final m = magasin();
     await ouvrir(t, m, 'm6-import-grand-stock');
     await choisirFichier(t, 'gs-valide');
@@ -220,16 +220,16 @@ void main() {
     expect((lot['ecrits'] as List), isEmpty);
   });
 
-  cas('RG-10 : une écriture non équilibrée est refusée avec les deux totaux ; RG-01 : un code patient existant aussi', (t) async {
+  cas('Une écriture non équilibrée est refusée avec les deux totaux ; RG-01 : un code patient existant aussi', (t) async {
     final m = magasin();
     await ouvrir(t, m, 'imp-soldes-ouverture');
     await choisirFichier(t, 'so-desequilibre');
     expect(find.byKey(const Key('imp-constat-RG10_DESEQUILIBRE')), findsNothing, reason: 'le constat du fichier entier est un tableau, pas une ligne');
-    expect(find.textContaining('écriture non équilibrée (RG-10)'), findsOneWidget);
+    expect(find.textContaining('écriture non équilibrée'), findsOneWidget);
     expect(find.textContaining('écart 50'), findsOneWidget);
     await ouvrir(t, m, 'imp-patients');
     await choisirFichier(t, 'pa-code-existant');
-    expect(find.textContaining('RG-01 : le code CNT/1/25 est déjà attribué'), findsOneWidget);
+    expect(find.textContaining('Le code CNT/1/25 est déjà attribué'), findsOneWidget);
     expect(m.collection('patients').toutes.length, 4, reason: 'le magasin contrôlé tient quatre dossiers (deux assurés pour les jeux de garanties et de couvertures) : le fichier refusé n\'en ajoute aucun');
   });
 
@@ -246,12 +246,12 @@ void main() {
     final portes = visibles.where((d) => jeuImportParId(d.id) != null).length;
     expect(find.text('Jeux d’import'), findsWidgets);
     expect(find.textContaining('Supervision. Votre profil détient le droit d’annuler sur chaque jeu'), findsOneWidget);
-    expect(find.widgetWithText(BoutonSigh, 'Ouvrir'), findsNWidgets(portes));
-    expect(find.text('Non porté au poste'), findsNWidgets(visibles.length - portes), reason: 'un jeu que le poste ne porte pas le dit, sans bouton');
+    // Cartes d'accès communes (23/11/2026) : une carte par jeu visible, sans bouton « Ouvrir » ni « Source » ni « Écrit dans » (ils sont dans l'écran du jeu et l'historique).
+    expect(find.byType(CarteAccesSigh), findsNWidgets(visibles.length));
+    expect(find.widgetWithText(BoutonSigh, 'Ouvrir'), findsNothing);
+    expect(find.textContaining('Source : '), findsNothing);
+    expect(find.text('Non porté au poste'), findsNWidgets(visibles.length - portes), reason: 'un jeu que le poste ne porte pas le dit (badge)');
     expect(find.text('Proposition à valider'), findsOneWidget);
-    expect(find.textContaining('Source : Inventaire initial (reprise)'), findsOneWidget);
-    // Le Grand Stock ET le stock détail initial (lot 8) écrivent produits, lots et mouvements : deux cartes le disent.
-    expect(find.textContaining('Écrit dans : produits, lots, mouvements. Aucun lot à ce jour.'), findsNWidgets(2));
     await toucher(t, find.text('Historique des lots'));
     expect(find.text('Aucun lot.'), findsOneWidget);
   });

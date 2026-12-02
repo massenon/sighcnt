@@ -268,9 +268,9 @@ Future<void> imprimerDemande(BuildContext ctx, Fiche r) {
                 italique: true),
           ],
           signatures: [
-            Signature('Le Laborantin', nom: '${r['laborantin'] ?? ''}'),
+            Signature('Le Laborantin', nom: '${r['laborantin'] ?? ''}', nomFige: true, qualite: PaiQualite.laborantin),
             const Signature('Le Biologiste responsable',
-                nom: 'KINNOU Addoul Ganiou'),
+                qualite: PaiQualite.laborantin),
           ],
         ));
   }
@@ -302,7 +302,7 @@ Future<void> imprimerDemande(BuildContext ctx, Fiche r) {
         ],
         signatures: [
           Signature('Le Médecin prescripteur', nom: '${r['prescripteur'] ?? ''}'),
-          const Signature('Le Laborantin'),
+          const Signature('Le Laborantin', qualite: PaiQualite.laborantin),
         ],
       ));
 }
@@ -339,7 +339,7 @@ Future<void> imprimerBonAnalyse(BuildContext ctx, Fiche r) {
             'Service demandeur',
             '${r['serviceDemandeur'] ?? r['secteurDemandeur'] ?? '—'}'
           ),
-          ('Indication', '${vrai(r['indication']) ? r['indication'] : '—'}'),
+          ('Renseignements cliniques', demRenseignementsCliniques(r).isEmpty ? '—' : demRenseignementsCliniques(r)),
           ('Prescripteur', '${vrai(r['prescripteur']) ? r['prescripteur'] : '—'}'),
           (
             'Heure de prélèvement',

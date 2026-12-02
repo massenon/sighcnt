@@ -10,6 +10,9 @@ library;
 
 import 'package:sigh_domaine/sigh_domaine.dart';
 
+import 'bornes_mobile.dart';
+import 'droits_mobile.dart';
+
 /// Une fiche du lot, telle que le moteur la livre.
 class LigneLot {
   const LigneLot(this.id, this.data, {this.archive = false});
@@ -47,10 +50,13 @@ class SessionSoignant {
 
 /// Une ligne de l'agenda du jour.
 class LigneAgenda {
-  const LigneAgenda({required this.heure, required this.patient, required this.patientId, required this.motif, required this.type, required this.statut, required this.enSouffrance, required this.jour});
+  const LigneAgenda({required this.heure, required this.patient, required this.patientId, required this.motif, required this.type, required this.statut, required this.enSouffrance, required this.jour, this.motifMasque = false});
   final String heure, patient, motif, type, statut, jour;
   final String? patientId;
   final bool enSouffrance;
+
+  /// Le motif est remplacé par la mention « Information réservée » (droit refusé) : il ne doit alors ni se recopier ni préremplir une saisie.
+  final bool motifMasque;
 }
 
 class AgendaDuJour {
@@ -60,8 +66,12 @@ class AgendaDuJour {
 
 /// Le dossier en lecture : le résumé du domaine, la fiche brute et le rendez-vous du jour (le motif de la visite).
 class DossierLu {
-  const DossierLu({required this.patientId, required this.fiche, required this.resume, this.rendezVous, this.transcriptions = const {}});
+  const DossierLu({required this.patientId, required this.fiche, required this.resume, this.rendezVous, this.transcriptions = const {}, this.masques = const {}});
   final String patientId;
+
+  /// Les catégories de données sensibles que la matrice de l'agent NE lui ouvre PAS (`donnees_sensibles.dart`) : leurs champs ont été retirés de [fiche] et
+  /// [resume] AVANT l'écran, et l'écran dit « Information réservée » à leur place. Vide = rien de masqué.
+  final Set<String> masques;
 
   /// Où en est chaque prescription du dossier au poste de la clinique (clé : identifiant de la pièce) : en attente, transcrite ou refusée (E1559).
   final Map<String, MobTranscription> transcriptions;
@@ -79,20 +89,33 @@ const _libellesStatut = {
 };
 
 class ServiceSoignant {
-  ServiceSoignant(this.source, {required this.session, DateTime Function()? maintenant}) : _maintenant = maintenant ?? DateTime.now;
+  /// [droits] : la matrice que la mère diffuse, évaluée à chaque affichage et à chaque geste. Absent (tests de service seuls), le profil du téléphone décide seul ;
+  /// le moteur réel (`MoteurMobileSync`) le fournit toujours.
+  ServiceSoignant(this.source, {required this.session, DateTime Function()? maintenant, this.droits}) : _maintenant = maintenant ?? DateTime.now;
 
   final SourceMobile source;
   final SessionSoignant session;
+  final SuiviDroits? droits;
   final DateTime Function() _maintenant;
 
   DateTime get maintenant => _maintenant();
 
   // --- commandes offertes (une commande interdite est ABSENTE) -----------------------------------------------------------------------------
 
-  bool get peutSaisirNote => mobEcranOuvert(session.fonction, 'consultation');
+  bool get peutSaisirNote => mobEcranOuvert(session.fonction, 'consultation') && (droits?.peutEditer('consultation') ?? true);
 
-  /// Les natures offertes à la prescription : habilitation de la fonction ET écran ouvert au profil. Vide : la commande n'existe pas.
-  List<String> get naturesPrescriptibles => mobNaturesPrescriptibles(session.fonction);
+  /// Saisir les constantes : le droit d'écrire de la matrice (le profil du téléphone l'ouvre à toutes les fonctions du soignant).
+  bool get peutSaisirConstantes => droits?.peutEditer('constantes') ?? true;
+
+  /// Lire les dossiers du lot / l'agenda du jour : le droit de voir de la matrice.
+  bool get peutVoirDossiers => droits?.peutVoir('dossier') ?? true;
+  bool get peutVoirAgenda => droits?.peutVoir('agenda') ?? true;
+
+  /// Les natures offertes à la prescription : habilitation de la fonction ET écran ouvert au profil ET droit d'écrire de la matrice. Vide : la commande n'existe pas.
+  List<String> get naturesPrescriptibles => [
+        for (final n in mobNaturesPrescriptibles(session.fonction))
+          if (droits?.peutEditer(mobNaturesMobile[n] == 'prescription' ? 'prescription' : 'demande-analyse') ?? true) n
+      ];
 
   /// Le catalogue des médicaments du lot (le téléphone CHOISIT, il ne tape plus un nom) : vide pour une fonction qui ne prescrit pas, le lot n'en porte alors aucun.
   Future<List<MobProduit>> produits() async => mobProduitsPrescriptibles([for (final l in await _actives('produits')) {...l.data, 'id': l.id}]);
@@ -115,7 +138,11 @@ class ServiceSoignant {
 
   List<Map<String, Object?>> _avecId(List<LigneLot> l) => [for (final x in l) {...x.data, 'id': x.id}];
 
-  LigneAgenda _ligne(Map<String, Object?> r, List<FichePatient> patients, {required bool souffrance}) {
+  /// Le motif d'un rendez-vous est la raison de venue du patient : la catégorie « notes et dossier de consultation ». Relu à chaque appel, depuis les droits en
+  /// force (jamais capturé) ; sans suivi de droits (tests de service seuls), rien n'est masqué.
+  bool get _motifLisible => droits?.value.matrice.donneesSensibles.peut(droits?.role ?? '', 'notes_consultation') ?? true;
+
+  LigneAgenda _ligne(Map<String, Object?> r, List<FichePatient> patients, {required bool souffrance, bool motifLisible = true}) {
     FichePatient? p;
     for (final x in patients) {
       if (x.id == r['patientId'] || (r['patientCode'] != null && x.champs['code'] == r['patientCode'])) p = x;
@@ -125,7 +152,8 @@ class ServiceSoignant {
       heure: mobHeureRendezVous(r),
       patient: nom,
       patientId: p?.id,
-      motif: '${r['motif'] ?? ''}',
+      motif: motifLisible ? '${r['motif'] ?? ''}' : mentionReservee('notes_consultation'),
+      motifMasque: !motifLisible,
       type: '${r['type'] ?? ''}',
       statut: _libellesStatut['${r['statut']}'] ?? '${r['statut'] ?? ''}',
       enSouffrance: souffrance,
@@ -135,25 +163,38 @@ class ServiceSoignant {
 
   /// L'agenda du jour, lu dans le lot : les rendez-vous d'aujourd'hui du plus tôt au plus tard ; les planifiés d'un jour passé sont signalés à part.
   Future<AgendaDuJour> agenda() async {
+    droits?.exiger('agenda', ecriture: false);
     final pats = await patients();
     final rdv = [for (final l in await _actives('rendezvous')) l.data];
     final a = mobAgendaDuJour(rdv, maintenant);
+    final lisible = _motifLisible;
     return AgendaDuJour(
-      [for (final r in a.duJour) _ligne(r, pats, souffrance: false)],
-      [for (final r in a.enSouffrance) _ligne(r, pats, souffrance: true)],
+      [for (final r in a.duJour) _ligne(r, pats, souffrance: false, motifLisible: lisible)],
+      [for (final r in a.enSouffrance) _ligne(r, pats, souffrance: true, motifLisible: lisible)],
     );
   }
 
   /// Le dossier d'un patient du lot, en LECTURE seule.
   Future<DossierLu> dossier(String patientId) async {
+    droits?.exiger('dossier', ecriture: false);
     final p = await _patient(patientId);
+    // LE MASQUAGE SE FAIT ICI, avant que l'écran reçoive quoi que ce soit : une donnée retirée ne peut pas réapparaître par un autre chemin de l'écran.
+    // Évalué à chaque lecture, sur les fiches que la mère a livrées. Sans suivi de droits (tests de service seuls), rien n'est masqué.
+    final masques = <String>{};
+    final ds = droits?.value.matrice.donneesSensibles;
+    final role = droits?.role ?? '';
+    final champs = ds == null ? p.champs : ds.masquer(role, p.champs, masques: masques);
+    final lireNotes = ds?.peut(role, 'notes_consultation') ?? true;
+    final lireDiag = ds?.peut(role, 'diagnostic_pathologie') ?? true;
+    if (!lireNotes) masques.add('notes_consultation');
+    if (!lireDiag) masques.add('diagnostic_pathologie');
     final resume = mobDossier(
-      patient: p.champs,
+      patient: champs,
       patientId: patientId,
       maintenant: maintenant,
       constantes: [for (final l in await _actives('constantes')) l.data],
-      notes: [for (final l in await _actives('notes')) l.data],
-      prescriptions: [for (final l in await _actives('prescriptions')) {...l.data, 'id': l.id}],
+      notes: lireNotes ? [for (final l in await _actives('notes')) lireDiag ? l.data : ({...l.data}..remove('diagnostic'))] : const [],
+      prescriptions: lireNotes ? [for (final l in await _actives('prescriptions')) {...l.data, 'id': l.id}] : const [],
     );
     final comptes = [for (final l in await _actives('transcriptions')) l.data];
     final transcriptions = {for (final p in resume.prescriptions) '${p['id']}': mobTranscriptionDe('${p['id']}', comptes)};
@@ -162,7 +203,7 @@ class ServiceSoignant {
     for (final l in ag.duJour) {
       if (l.patientId == patientId) rdv ??= l;
     }
-    return DossierLu(patientId: patientId, fiche: p.champs, resume: resume, rendezVous: rdv, transcriptions: transcriptions);
+    return DossierLu(patientId: patientId, fiche: champs, masques: masques, resume: resume, rendezVous: rdv, transcriptions: transcriptions);
   }
 
   // --- écriture : un geste = une opération --------------------------------------------------------------------------------------------------
@@ -170,19 +211,21 @@ class ServiceSoignant {
   /// Contrôles communs : un agent nommé (RG-12), un lot encore valide, un patient du lot.
   Future<FichePatient> _preparer(String patientId) async {
     if (session.agent.trim().isEmpty) {
-      throw const RefusMobile('ACTEUR_INCONNU', 'Aucune action anonyme : le nom de l’agent n’est pas renseigné sur ce téléphone (RG-12).', 'Réappairer le téléphone en indiquant l’agent');
+      throw const RefusMobile('ACTEUR_INCONNU', 'Aucune action anonyme : le nom de l’agent n’est pas renseigné sur ce téléphone.', 'Réappairer le téléphone en indiquant l’agent');
     }
     mobControlerLot(await source.lotExpire(), maintenant);
     return _patient(patientId);
   }
 
   Future<String> enregistrerConstantes(String patientId, Map<String, String> saisie) async {
+    droits?.exiger('constantes');
     final p = await _preparer(patientId);
-    final champs = mobChampsConstantes(patient: p.champs, patientId: patientId, saisie: saisie, acteur: session.agent, maintenant: maintenant);
+    final champs = mobChampsConstantes(patient: p.champs, patientId: patientId, saisie: saisie, acteur: session.agent, maintenant: maintenant, bornes: await bornesDe(source, maintenant));
     return source.creer('constantes', champs);
   }
 
   Future<String> enregistrerNote(String patientId, Map<String, String> saisie) async {
+    droits?.exiger('consultation');
     if (!peutSaisirNote) {
       throw RefusMobile('ECRAN_FERME_AU_PROFIL', '${session.libelleFonction} : la consultation à domicile n’est pas ouverte à ce profil.', 'Utiliser un poste de la clinique');
     }
@@ -214,15 +257,17 @@ class ServiceSoignant {
 
   /// Prescrit un médicament. Le contrôle (fonction, écran, note du jour, lot) est REFAIT ici : un bouton absent ne protège rien.
   Future<String> prescrireMedicament(String patientId, Map<String, String> saisie) async {
+    droits?.exiger('prescription');
     final p = await _preparer(patientId);
     final noteId = await _noteDuJour(patientId, 'medicament');
     final champs = mobChampsOrdonnance(
-        patient: p.champs, patientId: patientId, noteId: noteId, saisie: saisie, acteur: session.agent, fonction: session.fonction, maintenant: maintenant, produits: [for (final l in await _actives('produits')) {...l.data, 'id': l.id}]);
+        patient: p.champs, patientId: patientId, noteId: noteId, saisie: saisie, acteur: session.agent, fonction: session.fonction, maintenant: maintenant, produits: [for (final l in await _actives('produits')) {...l.data, 'id': l.id}], bornes: await bornesDe(source, maintenant));
     return source.creer('prescriptions', champs);
   }
 
   /// Demande des analyses. Rien ne se prélève avant le paiement : la demande part, le patient règle à la caisse de la clinique.
   Future<String> prescrireAnalyses(String patientId, List<String> examens, String urgence) async {
+    droits?.exiger('demande-analyse');
     final p = await _preparer(patientId);
     final noteId = await _noteDuJour(patientId, 'analyse');
     final champs = mobChampsDemandeAnalyses(

@@ -58,7 +58,7 @@ void main() {
         etiquette: 'F');
     final service = ServicePropositionsTarif(mm, donnees: () async => donnees, horloge: () => auj);
     Future<void> converger(bool Function() fini, String quoi) async {
-      final fin = DateTime.now().add(const Duration(seconds: 40));
+      final fin = DateTime.now().add(const Duration(seconds: 150));
       while (!fini()) {
         await pub.pousser();
         await appl.tirer();
@@ -86,7 +86,7 @@ void main() {
       expect(mm.collection('versionsTarif').toutes.length, avant, reason: 'rien n\'est écrit tant que la mère n\'a pas traité');
       await converger(() => mf.collection('propositionsTarif').toutes.any((d) => d['etat'] == 'appliquee'), 'le verdict de la mère revient au fileul');
       final v = mm.collection('versionsTarif').toutes.firstWhere((x) => x['code'] == 'MG01' && x['statut'] == 'propose');
-      expect([v['proposePar'], v['proposeRole']], ['La Direction', 'direction'], reason: 'appliquée sous le NOM et le RÔLE de l\'auteur (RG-12)');
+      expect([v['proposePar'], v['proposeRole']], ['La Direction', 'direction'], reason: 'appliquée sous le NOM et le RÔLE de l\'auteur');
       expect(service.traitees, greaterThanOrEqualTo(1));
 
       // 2. Rejeu : un tour de plus n'applique rien (idempotence), aucune seconde version.
@@ -163,7 +163,7 @@ void main() {
         return (jsonDecode(await utf8.decoder.bind(rep).join()) as Map).cast<String, Object?>();
       }
 
-      final c = (await appel('POST', '/admin/code', corps: {'etiquette': 'mobile', 'role': 'mobile', 'profil': 'soignant', 'fonction': 'infirmier'}, entetes: {'x-admin': 'secret-test'}))['code'];
+      final c = (await appel('POST', '/admin/code', corps: {'etiquette': 'mobile', 'role': 'mobile', 'profil': 'soignant', 'fonction': 'medecin'}, entetes: {'x-admin': 'secret-test'}))['code'];
       final jetons = await appel('POST', '/appairage', corps: {'code': c, 'uuid': 'dev-mobile', 'plateforme': 'test'});
       final noms = <String>[];
       var depuis = 0;

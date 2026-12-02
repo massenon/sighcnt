@@ -84,4 +84,4 @@ void main() {
 
 /// La surcouche semée au socle de la maquette (34 fiches), telle que le jeu du poste la porte.
 List<Map<String, Object?>> _surcoucheDuJeu() => liste(jsonDecode(
-    File('../../apps/poste/assets/donnees/jeu/valorisationsSage.json').readAsStringSync()));
+    File('../../apps/poste/test/fixtures/jeu_demo/valorisationsSage.json').readAsStringSync()));

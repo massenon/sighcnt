@@ -40,6 +40,9 @@ PieceA4 pieceLivraison(Fiche l,
       BlocTableau(TableauEtat(colonnes: [
         ColonneEtat(libelle: 'Désignation', valeur: (x) => x['produit']),
         ColonneEtat(libelle: 'Unité', valeur: (x) => x['unite']),
+        // Modèle du bon de livraison (lot et péremption sous chaque désignation) : relevés à la réception, vides s'ils n'y figurent pas.
+        ColonneEtat(libelle: 'Lot', valeur: (x) => x['lot'] ?? ''),
+        ColonneEtat(libelle: 'Péremption', valeur: (x) => '${x['peremption'] ?? ''}'.isEmpty ? '' : dateDe(x['peremption'])),
         ColonneEtat(libelle: 'Qté commandée', valeur: (x) => x['quantite'], droite: true),
         ColonneEtat(libelle: 'Qté livrée', valeur: (x) => x['quantiteLivree'], droite: true),
         ColonneEtat(libelle: 'Écart', valeur: (x) => x['ecart'] ?? 0, droite: true),
@@ -52,7 +55,7 @@ PieceA4 pieceLivraison(Fiche l,
     ],
     signatures: const [
       Signature('Le Livreur', mention: 'Fournisseur'),
-      Signature('Le Gestionnaire de Stock', nom: 'MAMAN Zoukanéri'),
+      Signature('Le Gestionnaire de Stock', qualite: PaiQualite.gestionnaireStock),
       Signature('Le Contrôleur', mention: 'Vérification contradictoire'),
     ],
   );
@@ -223,6 +226,8 @@ void _consulter(BuildContext ecran, Fiche l) {
             sansRemplissage: true,
             child: MiniTableauSigh(colonnes: [
               ColonneMini('Article', (x) => '${x['produit']}'),
+              ColonneMini('Lot', (x) => '${x['lot'] ?? ''}'),
+              ColonneMini('Péremption', (x) => '${x['peremption'] ?? ''}'.isEmpty ? '' : dateDe(x['peremption'])),
               ColonneMini('Commandé', (x) => '${x['quantite'] ?? ''}', droite: true),
               ColonneMini('Livré', (x) => '${x['quantiteLivree'] ?? ''}', droite: true),
               ColonneMini('Écart', (x) => '${x['ecart'] ?? ''}',
@@ -249,7 +254,7 @@ Future<void> _archiver(BuildContext ecran, Fiche l) async {
   final motif = await confirmerAvecMotif(ecran,
       titre: 'Archiver cet enregistrement ?',
       message:
-          'Archivage logique (RG-14) : la donnée reste consultable et l’opération est annulable.',
+          'Archivage logique : la donnée reste consultable et l’opération est annulable.',
       libelleOk: 'Archiver',
       dangereux: true);
   if (motif == null || !ecran.mounted) return;

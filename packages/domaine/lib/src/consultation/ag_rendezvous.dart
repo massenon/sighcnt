@@ -5,10 +5,12 @@
 /// n'ouvre aucun dossier, ne consomme aucun code CNT (RG-01).
 library;
 
+import '../parametres/listes_reference.dart' show ListesReference;
 import '../format/format_fr.dart';
 import '../format/recherche.dart';
 import '../referentiels/periodes.dart' show ajouterJours;
 import 'ag_commun.dart';
+import '../numerotation/numerotation.dart' show numeroSuivant;
 
 // --- états et suites d'un rendez-vous ------------------------------------------------------------------------------------------
 
@@ -31,14 +33,7 @@ AgFiche agPatchNonHonore(String motif, DateTime maintenant) => {
     };
 
 /// Les motifs de report proposés.
-const agMotifsReport = [
-  'Indisponibilité du praticien',
-  'Demande du patient',
-  'Urgence prioritaire',
-  'Examen non disponible',
-  'Patient absent — nouvelle date convenue',
-  'Autre motif'
-];
+List<String> get agMotifsReport => ListesReference.valeurs('listes.m2.motifsReport');
 
 /// `reporter` : une NOUVELLE date est fixée, l'ancienne reste écrite (`dateInitiale` : la première date, jamais écrasée par un second report).
 AgFiche agPatchReport(AgFiche r, String nouvelleDate, String motif, DateTime maintenant) => {
@@ -50,14 +45,15 @@ AgFiche agPatchReport(AgFiche r, String nouvelleDate, String motif, DateTime mai
     };
 
 /// Les natures de venue.
-const agTypesRdv = [
-  'Consultation',
-  'Contrôle',
-  'Urgence',
-  'Domicile',
-  'Visite',
-  'Affaire privée'
-];
+List<String> get agTypesRdv => ListesReference.valeurs('listes.m2.typesRendezvous');
+
+/// Un rendez-vous est URGENT quand la FICHE le dit (`urgent: true/false`, la donnée l'emporte) ou, à défaut, quand son type figure aux types marqués urgents
+/// (réglage `listes.m2.typesRendezvousUrgents`). Aucun libellé n'est comparé dans le code : renommer ou ajouter un type urgent se règle, ne se programme pas.
+bool agEstUrgent(AgFiche r) {
+  final explicite = r['urgent'];
+  if (explicite is bool) return explicite;
+  return ListesReference.contient('listes.m2.typesRendezvousUrgents', r['type']);
+}
 
 // --- la personne non enregistrée ------------------------------------------------------------------------------------------------
 
@@ -93,7 +89,7 @@ AgFiche _completerPatient(AgFiche v, AgFiche? record, Iterable<AgFiche> patients
   if (!agVrai(r['reference'])) {
     r['reference'] = agVrai(record?['reference'])
         ? record!['reference']
-        : agReferenceSuivante('C', 5, existantes);
+        : numeroSuivant('agenda.rendezvous', existants: existantes);
   }
   return r;
 }
@@ -116,7 +112,7 @@ AgFiche agCompleterVenue(AgFiche v,
   if (!agVrai(r['reference'])) {
     r['reference'] = agVrai(record?['reference'])
         ? record!['reference']
-        : agReferenceSuivante('C', 5, existantes);
+        : numeroSuivant('agenda.rendezvous', existants: existantes);
   }
   return r;
 }
@@ -134,6 +130,7 @@ AgFiche agPassage(AgFiche saisie,
     required Iterable<AgFiche> patients,
     required Iterable<AgFiche> existantes}) {
   final v = {...saisie}..remove('priorite');
+  v['prioritaire'] = agVrai(saisie['priorite']); // conservé sur la venue (m2-consultations.js : la case n'est plus un simple signal sonore)
   v['statut'] = 'en_cours';
   final d = agDate(v['date']);
   v['date'] = d == null ? 'Invalid Date' : agInstant(d);
@@ -143,17 +140,7 @@ AgFiche agPassage(AgFiche saisie,
 }
 
 /// Les orientations proposées au passage sans rendez-vous.
-const agOrientations = [
-  'Médecine générale',
-  'Chirurgie',
-  'Maternité',
-  'Laboratoire',
-  'Imagerie / Échographie',
-  'Salle de soins',
-  'Mise en observation',
-  'Pharmacie',
-  'Retour à domicile'
-];
+List<String> get agOrientations => ListesReference.valeurs('listes.m2.orientations');
 
 /// Le message qui suit l'enregistrement d'un passage : prioritaire → alerte, sinon confirmation.
 ({bool alerte, String message, String detail}) agMessagePassage(AgFiche v, bool prioritaire) =>
@@ -409,7 +396,7 @@ List<({String ton, String texte})> agNotesDetail(AgFiche r, DateTime aujourdhui)
 /// La note d'assurance du détail : le patient couvert, le taux (RG-09 — la répartition se fait à la facturation).
 String? agNoteAssurance(AgFiche? patient) {
   if (patient == null || !agVrai(patient['assureur'])) return null;
-  return 'Patient couvert par ${patient['assureurNom']} à hauteur de ${patient['tauxPriseEnCharge']} %. La facturation appliquera la répartition patient / assureur (RG-09).';
+  return 'Patient couvert par ${patient['assureurNom']} à hauteur de ${patient['tauxPriseEnCharge']} %. La facturation appliquera la répartition patient / assureur.';
 }
 
 // --- interventions à domicile, appels, agenda du médecin -----------------------------------------------------------------------------------
@@ -432,25 +419,10 @@ List<AgKpi> agKpisDomicile(List<AgFiche> rows) {
 }
 
 /// Les objets d'appel relevés au standard.
-const agObjetsAppel = [
-  'Prise de rendez-vous',
-  'Report de rendez-vous',
-  'Demande de résultat d’analyse',
-  'Renseignement tarifaire',
-  'Suivi post-hospitalisation',
-  'Rappel de règlement',
-  'Demande d’ambulance',
-  'Information administrative'
-];
+List<String> get agObjetsAppel => ListesReference.valeurs('listes.m2.objetsAppel');
 
 /// Les suites données à un appel.
-const agSuitesAppel = [
-  'Rendez-vous fixé',
-  'Information donnée',
-  'Rappel à programmer',
-  'Transféré au médecin',
-  'Sans suite'
-];
+List<String> get agSuitesAppel => ListesReference.valeurs('listes.m2.suitesAppel');
 
 List<AgKpi> agKpisAppels(List<AgFiche> rows) => [
       AgKpi('Appels enregistrés', agNum(rows.length)),

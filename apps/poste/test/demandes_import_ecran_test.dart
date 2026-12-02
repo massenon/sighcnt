@@ -134,7 +134,7 @@ void main() {
     await toucher(t, find.widgetWithText(BoutonSigh, 'Écrire chez moi et envoyer la demande'));
     final d = m.collection(demandesImportCollection).toutes.single;
     expect([d['etat'], d['jeu'], d['demandeRole'], d['aEcrire'], d['ecritureDirecte']], [demandeImportEnAttente, 'fournisseurs', 'stock', 2, true]);
-    expect(d['demandePar'], donnees.matrice.libelle('stock'), reason: 'RG-12 : la demande porte son auteur');
+    expect(d['demandePar'], donnees.matrice.libelle('stock'), reason: 'La demande porte son auteur');
     expect(m.collection('fournisseurs').toutes.length, avant + 2, reason: 'écrit chez le fileul tout de suite');
     expect(m.collection('fournisseurs').actives.where((f) => f[champEnAttenteMere] == d['id']), hasLength(2));
     expect(m.collection(collectionLots).toutes.single['etat'], 'applique');

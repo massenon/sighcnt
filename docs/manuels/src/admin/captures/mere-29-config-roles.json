@@ -1,0 +1,1850 @@
+{
+ "nom": "m14-roles",
+ "ecran": "m14-roles",
+ "role": "admin",
+ "taille": [
+  1440.0,
+  900.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Nouveau rôle",
+   "rect": [
+    916.0,
+    137.0,
+    144.1,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Utilisateurs",
+   "rect": [
+    1068.0,
+    137.0,
+    132.4,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Sécurité & Utilisateurs",
+   "rect": [
+    1208.5,
+    137.0,
+    207.5,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Imprimer la matrice",
+   "rect": [
+    1235.2,
+    552.0,
+    159.8,
+    28.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   270.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "recherche-globale": [
+   294.0,
+   10.0,
+   310.6,
+   36.0
+  ],
+  "barre-actions": [
+   917.2,
+   10.0,
+   99.4,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   1020.6,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-cloche": [
+   1170.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "cloche-badge": [
+   1190.0,
+   12.0,
+   16.0,
+   14.0
+  ],
+  "barre-profil": [
+   1216.0,
+   0.0,
+   212.0,
+   56.0
+  ],
+  "nom-courant": [
+   1262.0,
+   14.5,
+   144.0,
+   14.0
+  ],
+  "role-courant": [
+   1262.0,
+   28.5,
+   122.8,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   105.4,
+   36.0
+  ],
+  "domaine-Soins": [
+   113.4,
+   60.0,
+   92.2,
+   36.0
+  ],
+  "domaine-Logistique": [
+   205.7,
+   60.0,
+   126.2,
+   36.0
+  ],
+  "domaine-Finances": [
+   331.9,
+   60.0,
+   116.4,
+   36.0
+  ],
+  "domaine-RH": [
+   448.3,
+   60.0,
+   74.0,
+   36.0
+  ],
+  "domaine-Administration": [
+   522.3,
+   60.0,
+   154.7,
+   36.0
+  ],
+  "domaine-Système": [
+   676.9,
+   60.0,
+   114.8,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   791.7,
+   60.0,
+   110.2,
+   36.0
+  ],
+  "raccourci-Patients": [
+   918.9,
+   60.0,
+   99.1,
+   36.0
+  ],
+  "raccourci-Consultations": [
+   1019.9,
+   60.0,
+   137.3,
+   36.0
+  ],
+  "raccourci-Pharmacie": [
+   1159.2,
+   60.0,
+   115.9,
+   36.0
+  ],
+  "raccourci-Facturation": [
+   1277.1,
+   60.0,
+   120.7,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "m14-roles|fileul": [
+   0.0,
+   96.0,
+   1440.0,
+   775.0
+  ],
+  "fil-ariane": [
+   24.0,
+   112.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   112.0,
+   43.6,
+   17.0
+  ],
+  "fil-lien:2": [
+   166.5,
+   112.0,
+   130.7,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   137.0,
+   275.8,
+   28.0
+  ],
+  "kit:note": [
+   24.0,
+   224.0,
+   1392.0,
+   50.0
+  ],
+  "kit:kpi": [
+   24.0,
+   290.0,
+   339.0,
+   122.0
+  ],
+  "kit:kpi-libelle": [
+   41.0,
+   307.0,
+   69.2,
+   16.0
+  ],
+  "kit:kpi-valeur": [
+   41.0,
+   327.0,
+   29.9,
+   32.0
+  ],
+  "kit:kpi-pastille": [
+   310.0,
+   307.0,
+   36.0,
+   36.0
+  ],
+  "kit:onglets-barre": [
+   24.0,
+   428.0,
+   1392.0,
+   43.0
+  ],
+  "kit:onglet:matrice:actif": [
+   24.0,
+   428.0,
+   184.5,
+   42.0
+  ],
+  "kit:onglet:detail": [
+   208.5,
+   428.0,
+   124.9,
+   42.0
+  ],
+  "kit:onglet:metier": [
+   333.4,
+   428.0,
+   162.4,
+   42.0
+  ],
+  "kit:onglet:tentatives": [
+   495.8,
+   428.0,
+   189.3,
+   42.0
+  ],
+  "kit:onglet:archives": [
+   685.1,
+   428.0,
+   153.0,
+   42.0
+  ],
+  "kit:carte-entete": [
+   25.0,
+   538.0,
+   1390.0,
+   57.0
+  ],
+  "kit:carte-titre": [
+   45.0,
+   556.0,
+   1190.2,
+   20.0
+  ],
+  "kit:carte-corps": [
+   25.0,
+   595.0,
+   1390.0,
+   1312.0
+  ],
+  "pied-legal": [
+   0.0,
+   871.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   878.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    917.2,
+    10.0,
+    99.4,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    1020.6,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "2 alerte(s) en attente",
+   "rect": [
+    1170.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1216.0,
+    0.0,
+    212.0,
+    56.0
+   ]
+  },
+  {
+   "message": "Déplier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  },
+  {
+   "message": "RDV, Visites & Consultations",
+   "rect": [
+    265.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Patients & constantes",
+   "rect": [
+    309.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Courriers & orientation",
+   "rect": [
+    353.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Tarification & information patient",
+   "rect": [
+    397.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Patients & Dossier médical",
+   "rect": [
+    441.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Consultations & prescriptions",
+   "rect": [
+    485.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Imagerie médicale",
+   "rect": [
+    529.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Hospitalisation",
+   "rect": [
+    573.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Maternité, Naissances & Décès",
+   "rect": [
+    617.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Laboratoire",
+   "rect": [
+    661.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Pharmacie & Stocks",
+   "rect": [
+    705.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Achats & Fournisseurs",
+   "rect": [
+    749.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Facturation & Caisse",
+   "rect": [
+    793.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Assurances & Créances",
+   "rect": [
+    837.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "MECeF — Facture normalisée",
+   "rect": [
+    881.0,
+    595.0,
+    44.0,
+    48.0
+   ]
+  },
+  {
+   "message": "Comptabilité SYSCOHADA",
+   "rect": [
+    925.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Ressources humaines",
+   "rect": [
+    969.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Paie & Primes",
+   "rect": [
+    1013.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Administration & Ambulance",
+   "rect": [
+    1057.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Gestion documentaire",
+   "rect": [
+    1101.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Rapports & Impression",
+   "rect": [
+    1145.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Sécurité & Utilisateurs",
+   "rect": [
+    1189.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Configuration Clinique",
+   "rect": [
+    1233.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Importation de données",
+   "rect": [
+    1277.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Exploitation de la synchronisation",
+   "rect": [
+    1321.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Sécurité et continuité",
+   "rect": [
+    1365.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Liaison avec le relais",
+   "rect": [
+    1409.0,
+    603.0,
+    44.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    277.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    321.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    365.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    409.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    453.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    497.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    541.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    585.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    629.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    673.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    717.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    761.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    805.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    849.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    893.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    937.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    981.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1025.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1069.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1113.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1157.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1201.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1245.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1289.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1333.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1377.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1421.0,
+    659.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    277.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    321.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    365.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Édition",
+   "rect": [
+    409.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    453.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    497.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    541.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    585.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    629.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    673.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    717.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    761.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    805.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    849.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    893.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    937.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    981.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    1025.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1069.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Édition",
+   "rect": [
+    1113.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Édition",
+   "rect": [
+    1157.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1201.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Édition",
+   "rect": [
+    1245.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1289.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1333.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1377.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1421.0,
+    711.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    277.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Édition",
+   "rect": [
+    321.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Édition",
+   "rect": [
+    365.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    409.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Édition",
+   "rect": [
+    453.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    497.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    541.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    585.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Édition",
+   "rect": [
+    629.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Édition",
+   "rect": [
+    673.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    717.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    761.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    805.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    849.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    893.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    937.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    981.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1025.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Édition",
+   "rect": [
+    1069.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1113.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Édition",
+   "rect": [
+    1157.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1201.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1245.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1289.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1333.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1377.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1421.0,
+    763.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    277.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    321.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    365.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    409.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    453.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    497.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    541.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    585.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    629.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    673.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    717.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    761.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    805.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    849.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    893.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    937.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    981.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1025.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1069.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1113.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1157.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1201.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1245.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1289.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1333.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1377.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1421.0,
+    823.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    277.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Édition",
+   "rect": [
+    321.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    365.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    409.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Édition",
+   "rect": [
+    453.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    497.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    541.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    585.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Édition",
+   "rect": [
+    629.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Édition",
+   "rect": [
+    673.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Lecture seule",
+   "rect": [
+    717.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    761.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    805.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    849.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    893.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    937.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    981.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1025.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1069.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1113.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Voir, éditer, annuler",
+   "rect": [
+    1157.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1201.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1245.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1289.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1333.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1377.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "message": "Module fermé",
+   "rect": [
+    1421.0,
+    883.0,
+    20.0,
+    20.0
+   ]
+  }
+ ],
+ "onglets": []
+}

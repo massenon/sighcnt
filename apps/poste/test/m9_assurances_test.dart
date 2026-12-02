@@ -56,19 +56,19 @@ void main() {
     cas('KPI, 13 compagnies, assurés et créances par ligne (valeurs de l’écran réel)', (t) async {
       await ouvrir(t, magasin(), 'm9-compagnies');
       expect(kpis(t), ['13', '13', '70', '1 733 134 FCFA']);
-      expect(find.text('Tous les compagnies'), findsWidgets);
+      expect(find.text('Toutes les compagnies'), findsWidgets);
       for (final c in cellulesVecteur(v, 'm9-compagnies')) {
         expect(find.text(c[2]), findsWidgets, reason: c[2]);
         if (c[8] != '—') expect(texteSp(c[8]), findsWidgets, reason: 'créance ${c[2]}');
       }
     });
 
-    cas('« Nouveau » écrit la compagnie telle que la maquette l’écrit, et Annuler l’archive (RG-14)',
+    cas('« Nouveau » écrit la compagnie telle que la maquette l’écrit, et Annuler l’archive',
         (t) async {
       final m = magasin();
       await ouvrir(t, m, 'm9-compagnies');
       await toucher(t, find.text('Nouveau'));
-      expect(find.text('Nouveau compagnie'), findsOneWidget);
+      expect(find.text('Nouvelle compagnie'), findsOneWidget);
       await saisir(t, 'code', 'TST');
       await saisir(t, 'nom', 'COMPAGNIE DE TEST');
       await saisir(t, 'email', 'test@exemple.bj');
@@ -149,7 +149,7 @@ void main() {
       await toucher(t, find.text('Vérifier la carte').first);
       await t.pumpAndSettle();
       expect(find.text('Carte expirée — prise en charge refusée'), findsOneWidget);
-      expect(find.textContaining('Facturation intégrale au patient (RG-09)'), findsOneWidget);
+      expect(find.textContaining('Facturation intégrale au patient'), findsOneWidget);
     });
 
     Future<void> changer(WidgetTester t, {int jour = 20, String police = 'NSIA/2026/9999'}) async {
@@ -229,7 +229,7 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text('Attestation de prise en charge'), findsWidgets);
       expect(find.text('CARTE EXPIRÉE'), findsOneWidget);
-      expect(find.textContaining('règle RG-09'), findsOneWidget);
+      expect(find.textContaining('la facturation est intégrale au patient'), findsWidgets);
       expect(textes(t).where((x) => x.startsWith('Validité au 16/08/2026')), isNotEmpty);
     });
   });

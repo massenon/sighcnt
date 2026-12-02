@@ -42,11 +42,16 @@ class _ReglagesPosteState extends State<ReglagesPoste> {
   String? _codeErreur;
   bool _occupe = false;
 
+  /// Le nom de l'ancienne mère que le relais a rendu (refus `mere_deja_active`) et sa saisie de confirmation (exigée par le relais pour un remplacement).
+  String? _ancienneMere;
+  final _confirmation = TextEditingController();
+
   Future<void> _activer({bool remplacer = false}) async {
     setState(() {
       _occupe = true;
       _erreur = null;
       _codeErreur = null;
+      if (!remplacer) _ancienneMere = null;
     });
     try {
       await widget.controleur.activer(
@@ -54,7 +59,8 @@ class _ReglagesPosteState extends State<ReglagesPoste> {
           secretMere: _secret.text,
           cleClinique: _cle.text,
           nomPoste: _nom.text,
-          remplacer: remplacer);
+          remplacer: remplacer,
+          confirmation: remplacer ? _confirmation.text : null);
       _secret.clear();
       _cle.clear();
     } on ActivationRefusee catch (e) {
@@ -62,6 +68,7 @@ class _ReglagesPosteState extends State<ReglagesPoste> {
         setState(() {
           _erreur = e.motif;
           _codeErreur = e.code;
+          if (e.etiquetteActuelle != null) _ancienneMere = e.etiquetteActuelle;
         });
       }
     } finally {
@@ -105,7 +112,7 @@ class _ReglagesPosteState extends State<ReglagesPoste> {
           DescListeSigh([
             ('Liaison', e == null ? 'Non mesurée' : e.libelle),
             if (e?.depuis != null && e!.niveau != NiveauSync.synchronise) ('Depuis', _quand(e.depuis!)),
-            if (e?.niveau == NiveauSync.attentePremierEchange) ('Détail', 'Aucun échange réussi depuis l’appairage'),
+            if (e?.niveau == NiveauSync.premierEchange) ('Détail', 'Aucun échange réussi depuis l’appairage'),
             ('Opérations en attente d’envoi', e == null ? 'Non mesurées' : '${e.enAttente}'),
             ('Refus à traiter', e == null ? 'Non mesurés' : '${e.aTraiter}'),
           ]),
@@ -230,7 +237,13 @@ class _ReglagesPosteState extends State<ReglagesPoste> {
                   label:
                       Text(_occupe ? 'Activation…' : 'Activer le mode mère')),
               // Reprise après sinistre : proposée SEULEMENT quand le relais a dit « une mère existe » (jamais d'emblée).
-              if (_codeErreur == 'mere_deja_active') ...[
+              if (_codeErreur == 'mere_deja_active' || _codeErreur == 'confirmation_remplacement_invalide') ...[
+                SizedBox(
+                    width: 320,
+                    child: TextField(
+                        key: const Key('confirmation-remplacement'),
+                        controller: _confirmation,
+                        decoration: InputDecoration(labelText: 'Nom de l’ancienne mère${_ancienneMere == null ? '' : ' (« $_ancienneMere »)'}'))),
                 OutlinedButton(
                     key: const Key('remplacer'),
                     onPressed: _occupe ? null : () => _activer(remplacer: true),

@@ -4,6 +4,7 @@
 library;
 
 import '../navigation/manifeste.dart';
+import '../numerotation/numerotation.dart' show numeroSuivant;
 
 /// Coordonnées de l'éditeur (`EDITEUR` de la maquette).
 const Map<String, Object> accEditeur = {
@@ -50,21 +51,21 @@ class AccQuestion {
 
 const List<AccQuestion> accFaq = [
   AccQuestion('Comment est attribué le numéro de dossier d’un patient ?',
-      'Automatiquement, au format <code>CNT/[n° d’ordre]/[année]</code> — par exemple <code>CNT/530/25</code>. Le champ est verrouillé à la saisie : il ne peut être ni choisi ni modifié après création (règle RG-01). C’est cette unicité qui permet de retrouver un dossier partout dans l’application.'),
+      'Automatiquement, au format <code>CNT/[n° d’ordre]/[année]</code> — par exemple <code>CNT/530/25</code>. Le champ est verrouillé à la saisie : il ne peut être ni choisi ni modifié après création. C’est cette unicité qui permet de retrouver un dossier partout dans l’application.'),
   AccQuestion('Pourquoi le prix de vente d’un médicament est-il égal à son prix d’achat ?',
-      'C’est la règle RG-02 arrêtée par la clinique : les médicaments sont facturés au prix d’achat, sans marge. Toute exception doit être validée par la Direction et reste tracée. Le référentiel tarifaire signale immédiatement une ligne dont le prix de vente s’écarterait du prix d’achat.'),
+      'C’est la règle arrêtée par la clinique : les médicaments sont facturés au prix d’achat, sans marge. Toute exception doit être validée par la Direction et reste tracée. Le référentiel tarifaire signale immédiatement une ligne dont le prix de vente s’écarterait du prix d’achat.'),
   AccQuestion('Un patient présente une carte d’assurance expirée : que fait le système ?',
-      'La prise en charge n’est pas appliquée et la facturation devient intégrale au patient (règle RG-09). L’écran de facturation affiche un bandeau rouge rappelant la date d’expiration ; il suffit de mettre à jour la validité dans le dossier du patient pour rétablir la couverture.'),
+      'La prise en charge n’est pas appliquée et la facturation devient intégrale au patient. L’écran de facturation affiche un bandeau rouge rappelant la date d’expiration ; il suffit de mettre à jour la validité dans le dossier du patient pour rétablir la couverture.'),
   AccQuestion('Pourquoi une sortie de stock est-elle refusée ?',
-      'Parce que la quantité demandée dépasse le stock disponible : le stock ne peut jamais devenir négatif (règle RG-03). Vérifier l’état réel du rayon, puis régulariser par un inventaire ou une réception.'),
+      'Parce que la quantité demandée dépasse le stock disponible : le stock ne peut jamais devenir négatif. Vérifier l’état réel du rayon, puis régulariser par un inventaire ou une réception.'),
   AccQuestion('Comment obtenir un document en PDF ?',
       'Chaque état dispose d’un bouton <strong>Imprimer</strong> qui ouvre l’aperçu au papier à en-tête de la clinique, puis la boîte d’impression du navigateur. Y choisir la destination <strong>« Enregistrer au format PDF »</strong>. Le catalogue complet se trouve dans <em>Rapports & Impression → Bibliothèque des états</em>.'),
   AccQuestion('J’ai supprimé un enregistrement par erreur : est-il perdu ?',
-      'Non. La suppression physique n’existe pas (règle RG-14) : l’enregistrement est <strong>archivé</strong>. Il reste consultable dans l’onglet « Archivés » de son écran et peut être restauré. Juste après l’opération, le message de confirmation propose d’ailleurs « Annuler ».'),
+      'Non. La suppression physique n’existe pas : l’enregistrement est <strong>archivé</strong>. Il reste consultable dans l’onglet « Archivés » de son écran et peut être restauré. Juste après l’opération, le message de confirmation propose d’ailleurs « Annuler ».'),
   AccQuestion('Pourquoi certains écrans ne proposent-ils pas de modification ?',
       'Parce qu’ils affichent un <strong>état calculé</strong> ou une <strong>preuve</strong> : grand livre, balance, état de caisse, alertes de stock, journal d’audit, journal MECeF. Les modifier reviendrait à falsifier un résultat. Chacun de ces écrans indique où corriger la donnée d’origine.'),
   AccQuestion('Qui a accès à quoi ?',
-      'Le périmètre dépend du profil de connexion (règle RG-13) : le médical est réservé aux soignants habilités, le financier et les ressources humaines aux profils comptables et RH. Le menu lui-même est filtré : un écran interdit n’apparaît pas. Toute action reste journalisée avec son auteur (RG-12).'),
+      'Le périmètre dépend du profil de connexion : le médical est réservé aux soignants habilités, le financier et les ressources humaines aux profils comptables et RH. Le menu lui-même est filtré : un écran interdit n’apparaît pas. Toute action reste journalisée avec son auteur.'),
   AccQuestion('Mes saisies disparaissent après un rechargement de la page.',
       'C’est le comportement du prototype ouvert par double-clic : le navigateur refuse alors l’accès au stockage local et les données ne vivent qu’en mémoire. Servir le dossier (<code>npx serve .</code>) pour les conserver. La version définitive s’appuiera sur une base PostgreSQL installée sur le serveur.'),
 ];
@@ -139,15 +140,7 @@ String? accControlerAnomalie(String? module, String description) =>
 /// La référence suivante d'une demande : `SUP-AAAA-NNNN`. La maquette compte avec un compteur de PAGE (`C.nextRef`) qui repart de 1 à chaque
 /// chargement et écrit « 2026 » en dur ; le poste prend le plus grand numéro DÉJÀ ÉCRIT + 1, de l'année courante (écart consigné).
 String accReferenceSupport(int annee, Iterable<Object?> existantes) {
-  final prefixe = 'SUP-$annee-';
-  var max = 0;
-  for (final r in existantes) {
-    final s = '$r';
-    if (!s.startsWith(prefixe)) continue;
-    final n = int.tryParse(s.substring(prefixe.length));
-    if (n != null && n > max) max = n;
-  }
-  return '$prefixe${(max + 1).toString().padLeft(4, '0')}';
+  return numeroSuivant('acces.support', annee: annee, existants: existantes);
 }
 
 /// La demande « message » : les champs que la maquette écrit (hors référence, date, auteur et état, posés par l'appelant).

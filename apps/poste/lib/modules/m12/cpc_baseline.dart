@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sigh_domaine/sigh_domaine.dart';
 
+import '../../core/donnees_navigation.dart';
 import '../../core/jetons_shell.dart';
 import '../../impression/apercu.dart';
 import '../../impression/piece.dart';
@@ -22,23 +23,30 @@ class EcranBaseline2025 extends StatelessWidget with EcranMaquette {
   const EcranBaseline2025({super.key});
 
   @override
-  String get titre => 'Baseline financière 2025';
+  String get titre {
+    const base = DonneesNavigation.libelleEcranReferenceFinanciere;
+    return cpcClasseurImporte ? '$base $_an' : base;
+  }
 
   @override
   String get description =>
-      'Compte de résultat réel de l’exercice 2025, servant de référence de comparaison à l’exercice courant.';
+      'Compte de résultat réel de l’exercice précédent, servant de référence de comparaison à l’exercice courant.';
 
   @override
   String get regle =>
-      'Le compte de résultat 2025 n’est pas un simple archivage : il constitue la référence de comparaison des tableaux de bord (2025 réel / 2026 réel / budget 2026), conformément au principe de reprise des documents de cadrage.';
+      'L’exercice de référence est le compte de résultat réel d’un exercice passé${cpcClasseurImporte ? ' ($_an)' : ''}, repris du classeur déposé. Il n’est pas un simple archivage : il sert de base de comparaison aux tableaux de bord (exercice de référence, exercice courant, budget), conformément au principe de reprise des documents de cadrage.';
 
   @override
-  List<Widget> actionsEntete(BuildContext context) => [
-        BoutonSigh(
-            libelle: 'Imprimer le compte de résultat 2025',
-            icone: LucideIcons.printer,
-            onPressed: () => _imprimer(context, ContexteEcran.of(context))),
-      ];
+  List<Widget> actionsEntete(BuildContext context) => !cpcClasseurImporte
+      ? const []
+      : [
+          BoutonSigh(
+              libelle: 'Imprimer le compte de résultat $_an',
+              icone: LucideIcons.printer,
+              onPressed: () => _imprimer(context, ContexteEcran.of(context))),
+        ];
+
+  static int get _an => cpcExercice2025.annee;
 
   static const _vert = Color(0xFF22A170), _rouge = Color(0xFFEF4444), _navy = Color(0xFF12315E);
 
@@ -49,10 +57,10 @@ class EcranBaseline2025 extends StatelessWidget with EcranMaquette {
     afficherApercu(
         ctx,
         pieceM9(c,
-            titre: 'Compte de résultat — exercice 2025',
-            sousTitre: 'Baseline financière de référence',
+            titre: 'Compte de résultat — exercice $_an',
+            sousTitre: 'Exercice de référence',
             cartouche: [
-              ('Exercice', '2025'),
+              ('Exercice', '$_an'),
               ('Chiffre d’affaires', money(e.totalChiffreAffaires)),
               ('Charges d’exploitation', money(e.totalCharges)),
               ('Résultat', money(e.resultat)),
@@ -61,7 +69,7 @@ class EcranBaseline2025 extends StatelessWidget with EcranMaquette {
             ],
             blocs: [
               const BlocTexte('Chiffre d’affaires mensuel', gras: true),
-              BlocTableau(TableauEtat(libelleTotal: 'TOTAL 2025', colonnes: [
+              BlocTableau(TableauEtat(libelleTotal: 'TOTAL $_an', colonnes: [
                 ColonneEtat(libelle: 'Mois', valeur: (l) => l['m']),
                 ColonneEtat(libelle: 'Chiffre d’affaires', droite: true, valeur: (l) => m(l['ca']), somme: (l) => n(l['ca'])),
                 ColonneEtat(libelle: 'Charges', droite: true, valeur: (l) => m(l['ch']), somme: (l) => n(l['ch'])),
@@ -79,7 +87,7 @@ class EcranBaseline2025 extends StatelessWidget with EcranMaquette {
               BlocTableau(TableauEtat(colonnes: [
                 ColonneEtat(libelle: 'Compte', valeur: (p) => p['num'] ?? '(à rattacher)'),
                 ColonneEtat(libelle: 'Libellé', valeur: (p) => p['libelle']),
-                ColonneEtat(libelle: 'Total 2025', droite: true, valeur: (p) => m(p['total']), somme: (p) => n(p['total'])),
+                ColonneEtat(libelle: 'Total $_an', droite: true, valeur: (p) => m(p['total']), somme: (p) => n(p['total'])),
                 ColonneEtat(libelle: 'Poids', droite: true, valeur: (p) => pourcent(n(p['total']) / e.totalCharges * 100)),
               ], lignes: [
                 for (final p in e.postesCharges()) {'num': p.num, 'libelle': p.libelle, 'total': p.total}
@@ -90,7 +98,7 @@ class EcranBaseline2025 extends StatelessWidget with EcranMaquette {
             signatures: [
               signComptable,
               signDafCompta,
-              const Signature('Le Directeur Médical', nom: 'BASSONGUI Chabi Séko'),
+              const Signature('Le Directeur Médical', qualite: PaiQualite.directeurMedical),
             ]));
   }
 
@@ -133,7 +141,7 @@ class EcranBaseline2025 extends StatelessWidget with EcranMaquette {
         ..add(const SizedBox(height: 12))
         ..add(MiniTableauSigh(colonnes: [
           ColonneMini('Poste du classeur', (r) => '${r['poste']}'),
-          ColonneMini('Montant 2025', (r) => '${r['montant']}', droite: true),
+          ColonneMini('Montant $_an', (r) => '${r['montant']}', droite: true),
           ColonneMini('Compte proposé', (r) => r['compte'] == null ? 'à déterminer' : '${r['compte']} ${r['intitule']}',
               rendu: (r) => r['compte'] == null
                   ? const Text('à déterminer', style: TextStyle(color: JetonsShell.slate400, fontSize: 12, height: 16 / 12, fontStyle: FontStyle.italic))
@@ -163,18 +171,19 @@ class EcranBaseline2025 extends StatelessWidget with EcranMaquette {
   @override
   Widget build(BuildContext context) {
     final c = ContexteEcran.of(context);
+    if (!cpcClasseurImporte) return noteSansDocumentFiscal('classeur de l’exercice de référence');
     final e = cpcExercice2025;
-    final courts = [for (final mo in e.mois) '${mo.substring(0, mo.length < 4 ? mo.length : 4)}. 25'];
+    final courts = [for (final mo in e.mois) '${mo.substring(0, mo.length < 4 ? mo.length : 4)}. ${'$_an'.substring(2)}'];
     final meilleur = e.indiceMeilleurMois, faible = e.indiceMoisFaible;
     final postes = e.postesCharges();
     return ListenableBuilder(
       listenable: c.magasin.collection('factures'),
       builder: (context, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         KpiGrilleSigh(kpis: [
-          KpiSigh(libelle: 'Chiffre d’affaires 2025', valeur: money(e.totalChiffreAffaires), icone: LucideIcons.trendingUp, ton: TonSigh.succes),
+          KpiSigh(libelle: 'Chiffre d’affaires $_an', valeur: money(e.totalChiffreAffaires), icone: LucideIcons.trendingUp, ton: TonSigh.succes),
           KpiSigh(libelle: 'Charges d’exploitation', valeur: money(e.totalCharges), icone: LucideIcons.trendingDown, ton: TonSigh.attention),
           KpiSigh(
-              libelle: 'Résultat 2025',
+              libelle: 'Résultat $_an',
               valeur: money(e.resultat),
               icone: e.resultat >= 0 ? LucideIcons.smile : LucideIcons.frown,
               ton: e.resultat >= 0 ? TonSigh.succes : TonSigh.danger,
@@ -195,7 +204,7 @@ class EcranBaseline2025 extends StatelessWidget with EcranMaquette {
         if (e.controle.postesSansCompte != 0 || e.controle.ecart != 0) const SizedBox(height: 16),
         deuxCartes(
           CarteSigh(
-              titre: 'Chiffre d’affaires mensuel 2025',
+              titre: 'Chiffre d’affaires mensuel $_an',
               child: GraphiqueBarres(etiquettes: courts, series: [SerieGraphique('Chiffre d’affaires', e.chiffreAffaires, couleur: _vert)])),
           CarteSigh(
               titre: 'Chiffre d’affaires, charges et résultat',
@@ -209,9 +218,9 @@ class EcranBaseline2025 extends StatelessWidget with EcranMaquette {
         OngletsSigh(onglets: [
           OngletDef(id: 'mensuel', libelle: 'Détail mensuel', construire: (_) => _mensuel(e)),
           OngletDef(id: 'charges', libelle: 'Postes de charges', compte: postes.length, construire: (_) => _charges(e, postes)),
-          OngletDef(id: 'comparaison', libelle: 'Comparaison 2025 / ${c.aujourdhui.year}', construire: (_) => _comparaison(c, e, courts)),
+          OngletDef(id: 'comparaison', libelle: 'Comparaison $_an / ${c.aujourdhui.year}', construire: (_) => _comparaison(c, e, courts)),
         ]),
-        sourceQual('Classeur comptable SYSCOHADA et compte de résultat 2025 — feuilles « DEPENSES25 » et « Recette ».'),
+        sourceQual('Classeur comptable SYSCOHADA et compte de résultat $_an — feuilles « DEPENSES25 » et « Recette ».'),
       ]),
     );
   }
@@ -221,14 +230,14 @@ class EcranBaseline2025 extends StatelessWidget with EcranMaquette {
           for (var i = 0; i < 12; i++)
             {
               'id': '$i',
-              'mois': '${_cap(e.mois[i])} 2025',
+              'mois': '${_cap(e.mois[i])} $_an',
               'ca': e.chiffreAffaires[i],
               'charges': arrondiJs(e.chargesDuMois(i)),
               'resultat': arrondiJs(e.resultatDuMois(i)),
               'marge': cpcMargeMois(e, i),
             }
         ],
-        nomExport: 'baseline-2025-mensuel',
+        nomExport: 'reference-$_an-mensuel',
         taillePage: 13,
         recherche: false,
         colonnes: [
@@ -269,7 +278,7 @@ class EcranBaseline2025 extends StatelessWidget with EcranMaquette {
           lignes: [
             for (final p in postes) {'id': p.libelle, 'num': p.num, 'libelle': p.libelle, 'total': p.total}
           ],
-          nomExport: 'baseline-2025-charges',
+          nomExport: 'reference-$_an-charges',
           taillePage: 20,
           triInitial: 'total',
           sensInitial: 'desc',
@@ -283,7 +292,7 @@ class EcranBaseline2025 extends StatelessWidget with EcranMaquette {
             const ColonneTableau(cle: 'libelle', libelle: 'Poste de charge'),
             ColonneTableau(
                 cle: 'total',
-                libelle: 'Total 2025',
+                libelle: 'Total $_an',
                 droite: true,
                 texte: (p) => m(p['total']),
                 rendu: (_, p) => Text(m(p['total']), style: const TextStyle(color: JetonsShell.slate800, fontSize: 14, height: 20 / 14, fontWeight: FontWeight.w600))),
@@ -306,9 +315,9 @@ class EcranBaseline2025 extends StatelessWidget with EcranMaquette {
           'L’exercice ${c.aujourdhui.year} est alimenté par le jeu de démonstration du prototype : la comparaison illustre le mécanisme, elle ne reflétera l’activité réelle qu’après la bascule en production.'),
       const SizedBox(height: 12),
       CarteSigh(
-          titre: 'Chiffre d’affaires 2025 et ${c.aujourdhui.year}',
+          titre: 'Chiffre d’affaires $_an et ${c.aujourdhui.year}',
           child: GraphiqueBarres(etiquettes: [for (final k in courts) k.substring(0, k.length < 4 ? k.length : 4)], series: [
-            SerieGraphique('2025 (réel)', [for (final r in rows) r.ca2025], couleur: _navy),
+            SerieGraphique('$_an (réel)', [for (final r in rows) r.ca2025], couleur: _navy),
             SerieGraphique('${c.aujourdhui.year} (prototype)', [for (final r in rows) r.ca2026], couleur: _vert),
           ])),
       const SizedBox(height: 12),
@@ -317,12 +326,12 @@ class EcranBaseline2025 extends StatelessWidget with EcranMaquette {
           for (final (i, r) in rows.indexed)
             {'id': '$i', 'mois': r.mois, 'ca2025': r.ca2025, 'ca2026': r.ca2026, 'ecart': r.ecart, 'evolution': r.evolution}
         ],
-        nomExport: 'comparaison-2025-${c.aujourdhui.year}',
+        nomExport: 'comparaison-$_an-${c.aujourdhui.year}',
         taillePage: 13,
         recherche: false,
         colonnes: [
           const ColonneTableau(cle: 'mois', libelle: 'Mois', sansCoupure: true),
-          ColonneTableau(cle: 'ca2025', libelle: 'CA 2025 (réel)', droite: true, texte: (r) => m(r['ca2025'])),
+          ColonneTableau(cle: 'ca2025', libelle: 'CA $_an (réel)', droite: true, texte: (r) => m(r['ca2025'])),
           ColonneTableau(cle: 'ca2026', libelle: 'CA ${c.aujourdhui.year}', droite: true, texte: (r) => m(r['ca2026'])),
           ColonneTableau(
               cle: 'ecart',

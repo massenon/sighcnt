@@ -98,7 +98,7 @@ void main() {
       expect(imprimanteDuPoste(m, auj).source, 'defaut');
     });
 
-    test('RG-13 : le défaut semé de la définition est celui du domaine ; la famille mecef est fermée aux téléphones et hors du panneau générique', () {
+    test('Le défaut semé de la définition est celui du domaine ; la famille mecef est fermée aux téléphones et hors du panneau générique', () {
       final d = definitionsParametres.firstWhere((x) => x.cle == mecefCleImprimante);
       expect(jsonDecode('${d.defaut}')['modele'], imprimanteSemee.modele);
       expect(parFamillesJamaisMobile, contains('mecef'));

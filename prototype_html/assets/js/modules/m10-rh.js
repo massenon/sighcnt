@@ -188,7 +188,7 @@
     var f = U.form([{ name: 'motif', label: 'Motif (document ou décision qui arrête la valeur)', type: 'textarea', rows: 2, required: true, col: 'full' }], {});
     var m = U.modal({
       title: 'Confirmer : ' + PRH().libelleChampAttente(cle), subtitle: e.nomComplet + ' · ' + e.matricule, size: 'md',
-      body: el('div.space-y-3', null, [K.note('La valeur est gardée telle quelle et ne porte plus la mention « valeur d’attente ». Le geste est journalisé (RG-12).', { tone: 'info' }), f]),
+      body: el('div.space-y-3', null, [K.note('La valeur est gardée telle quelle et ne porte plus la mention « valeur d’attente ». Le geste est journalisé.', { tone: 'info' }), f]),
       footer: [
         K.btn('Annuler', { onclick: function () { m.close(); } }),
         K.btn('Confirmer la valeur', { variant: 'primary', icon: 'check', onclick: function () {
@@ -233,7 +233,7 @@
       var actions = [];
       if (peutGeste('regler_planning_personnalise')) actions.push(K.btn('Définir une version', { variant: 'primary', size: 'sm', icon: 'calendar-plus', onclick: function () { definirPerso(e, dessiner); } }));
       if (PRH().peutPoserPlanning() && h.length) actions.push(K.btn('Appliquer à une période', { size: 'sm', icon: 'calendar-check', onclick: function () { appliquerPerso(e, dessiner); } }));
-      panel.appendChild(K.note('Le planning personnalisé est un <strong>modèle</strong> (une semaine type ou un mois type). Il ne compte pour <strong>aucune prime</strong> : seules les vacations <strong>validées</strong> du planning comptent (RG-11). '
+      panel.appendChild(K.note('Le planning personnalisé est un <strong>modèle</strong> (une semaine type ou un mois type). Il ne compte pour <strong>aucune prime</strong> : seules les vacations <strong>validées</strong> du planning comptent. '
         + '« Appliquer à une période » pose des vacations, jamais sur un jour occupé.', { tone: 'info' }));
       if (actions.length) panel.appendChild(el('div.flex.flex-wrap.gap-2', null, actions));
       if (!h.length) { panel.appendChild(U.empty('Aucun planning personnalisé : cet agent suit la grille de son régime.', { icon: 'calendar' })); return; }
@@ -1553,7 +1553,7 @@
           var res = colRegimes().archive(regime.id, rep.motif);
           rafraichirTout();
           U.toast('Régime archivé.', {
-            type: 'success', detail: 'Restaurable depuis la corbeille (RG-14).',
+            type: 'success', detail: 'Restaurable depuis la corbeille.',
             undo: function () { res.undo(); rafraichirTout(); },
           });
         });
@@ -2106,7 +2106,7 @@
     var def = { presences: 'ce pointage', conges: 'cette demande de congé', missions: 'cet ordre de mission' }[nom];
     a.push(K.iconBtn('check', 'Valider ' + def, function (ev) {
       if (ev && ev.stopPropagation) ev.stopPropagation();
-      U.confirm({ title: 'Valider ' + def + ' ?', message: 'La validation est celle de <strong>' + (p.etape === 'daf' ? 'la directrice administrative' : 'le surveillant') + '</strong>, consignée au journal (RG-12). '
+      U.confirm({ title: 'Valider ' + def + ' ?', message: 'La validation est celle de <strong>' + (p.etape === 'daf' ? 'la directrice administrative' : 'le surveillant') + '</strong>, consignée au journal. '
         + 'Circuit en vigueur : ' + PRH().CIRCUITS.filter(function (c) { return c.id === PRH().circuit(); })[0].libelle + '.', confirmLabel: 'Valider' }).then(function (ok) {
         if (!ok) return;
         var res = PRH().trancher({ collection: nom, id: r.id, decision: 'valider' });
@@ -2964,7 +2964,7 @@
         var res = colBareme().archive(b.id, rep.motif);
         dessiner(); if (rafraichir) rafraichir();
         U.toast('Critère retiré du barème.', {
-          type: 'success', detail: 'Archivage logique (RG-14) — restaurable depuis la corbeille.',
+          type: 'success', detail: 'Archivage logique — restaurable depuis la corbeille.',
           undo: function () { res.undo(); dessiner(); if (rafraichir) rafraichir(); },
         });
       });
@@ -3333,7 +3333,7 @@
     title: 'Sanctions',
     regle: 'Écran <strong>calculé</strong> : une sanction découle d’une évaluation dont la retenue est '
       + 'supérieure à zéro. Elle ne se saisit pas ici — pour la corriger, modifier l’évaluation d’origine, '
-      + 'ce qui recalcule la retenue et laisse trace du motif (RG-12).',
+      + 'ce qui recalcule la retenue et laisse trace du motif.',
     description: 'Sanctions issues des évaluations mensuelles et sanctions disciplinaires, avec incidence sur le salaire.',
     render: function (root) {
       var evals = S.collection('evaluations').active().filter(function (e) { return e.prelevementPct > 0; });
@@ -3876,7 +3876,7 @@
                 var res = colGrille().archive(prime.id, rep.motif);
                 rendreGrille(); rendreAcquises();
                 U.toast('Prime retirée de la grille.', {
-                  type: 'success', detail: 'Dernier jour : ' + C.dateFR(rep.dateFin) + '. Archivage logique (RG-14), restaurable depuis la corbeille.',
+                  type: 'success', detail: 'Dernier jour : ' + C.dateFR(rep.dateFin) + '. Archivage logique, restaurable depuis la corbeille.',
                   undo: function () { res.undo(); rendreGrille(); rendreAcquises(); },
                 });
               },
@@ -3897,7 +3897,7 @@
         var pPerm = D.NS132.montant('permanence', e.fonction) * permanences;
         /* Les primes fixes : barème d'origine ET primes créées à l'écran (E651),
            retirées exclues à partir de leur date de fin, forfait versé aux seuls
-           bénéficiaires désignés quand il y en a (E654). */
+           bénéficiaires désignés quand il y en a. */
         var fixes = D.NS132.primesALaDate().filter(function (p) { return p.mode === 'fixe'; })
           .reduce(function (s, p) { return s + D.NS132.montantAgent(p.id, e, C.iso(AUJ)); }, 0);
         return {
@@ -4545,7 +4545,7 @@
             type: 'success',
             detail: C.num(archivees) + ' participation(s) non réglée(s) archivée(s).',
             /* L'annulation restitue l'événement ET ses participations : ne restaurer que l'événement laissait ses participations archivées,
-               donc un événement vivant dont le montant attendu avait fondu (E741). */
+               donc un événement vivant dont le montant attendu avait fondu. */
             undo: function () { res.undo(); annulations.forEach(function (u) { u(); }); afficher(); },
           });
         });
@@ -4598,7 +4598,7 @@
     description: 'Participations dues par chaque agent : mode de règlement, encaissement au comptant et retenue sur salaire.',
     regle: 'Deux modes de règlement, au choix de l’agent : <strong>imputation sur salaire</strong> — la retenue '
       + 'figure au bulletin du mois de paiement — ou <strong>paiement au comptant</strong>, avec reçu. '
-      + 'Une participation déjà réglée ne se modifie plus : elle s’annule, et l’annulation est tracée (RG-12).',
+      + 'Une participation déjà réglée ne se modifie plus : elle s’annule, et l’annulation est tracée.',
     render: function (root) {
       var vue = el('div.space-y-4');
       var selEvenement = el('select.select');
@@ -4852,7 +4852,7 @@
             + ' est portée en retenue sur le bulletin de <strong>'
             + (x.periodeRetenue ? C.moisAnnee(new Date(x.periodeRetenue + '-01')) : 'la période retenue')
             + '</strong>.<br><br>Confirmer signifie que la retenue a bien été opérée sur la paie du mois. '
-            + 'L’opération reste annulable et journalisée (RG-12).',
+            + 'L’opération reste annulable et journalisée.',
           confirmLabel: 'Confirmer la retenue',
         }).then(function (ok) {
           if (!ok) return;
@@ -4875,7 +4875,7 @@
           message: 'Le règlement de <strong>' + C.money(x.montant) + '</strong> par ' + x.agent
             + (x.recu ? ' (reçu ' + x.recu + ')' : '') + ' est annulé et la participation redevient due.<br><br>'
             + 'Si des espèces ont été encaissées, leur restitution se fait hors application. '
-            + 'L’annulation est journalisée (RG-12).',
+            + 'L’annulation est journalisée.',
           confirmLabel: 'Annuler le règlement', danger: true, requireMotif: true,
         }).then(function (rep) {
           if (!rep) return;
@@ -5408,7 +5408,7 @@
               onclick: function () {
                 U.confirm({
                   title: 'Retirer cette vacation ?',
-                  message: 'La vacation est <strong>archivée</strong>, pas supprimée (RG-14) : elle reste '
+                  message: 'La vacation est <strong>archivée</strong>, pas supprimée : elle reste '
                     + 'consultable et l’opération est annulable. Le poste redevient vacant sur la rotation.',
                   confirmLabel: 'Retirer', danger: true,
                 }).then(function (ok) {
@@ -5916,141 +5916,182 @@
       afficher();
       return null;
 
-      /* Les deux fiches documentées, relevées mot pour mot. */
+      /* Les deux fiches documentées, relevées sur les scans des descriptions de poste (D:\PAEB\clinique_nassieratoo\newinfos\description_de_poste*.pdf),
+         dans l'ordre et sous les intitulés du modèle papier. Les numéros d'activité et de mission sont ceux du document (y compris ses sauts et ses doublons,
+         consignés dans `anomalie`) ; une coquille évidente est corrigée (« compatibilité » pour « comptabilité », « ourriers » pour « courriers »). */
       function documentees() {
+        function mission(numero, intitule, activites, indicateurs) {
+          return {
+            numero: numero, mission: intitule,
+            activites: activites.map(function (a) { return a[1]; }),
+            numerosActivites: activites.map(function (a) { return a[0]; }),
+            indicateurs: indicateurs,
+          };
+        }
+        var contacts = 'Contacts physiques\nCorporate ou non\nMails\nCourriers';
         return [
           {
             intitule: 'Infirmier Général (IG)',
             elaboration: '2023-10-26', archivage: '213/10/CNT/DA/2023',
             rattachement: 'Soins médico-infirmiers et obstétricaux',
-            niveauN: 'Exécutant', niveauSup: 'Médecin, DA', niveauInf: 'Infirmiers, sages-femmes',
+            niveauN: 'Exécutant', niveauSup: 'Médecin, DA', niveauInf: 'Infirmiers, SF',
             statut: 'Employé',
-            textes: 'Convention collective du travail · Contrat de travail · Note de service portant nomination de l’IG',
+            textes: 'Convention collective du travail\nContrat de travail\nNote de service portant nomination de l’IG',
             resume: 'Contrôler le personnel, superviser les soins, produire les statistiques, régler les conflits.',
+            anomalie: 'Le document numérote deux fois « Activité 8 » (surveiller l’utilisation du portable, puis faire la visite des patients) et saute les activités 17 à 19 ; la case « mise à jour » est un tiret (non renseignée). Numéros relevés tels quels.',
             missions: [
-              { mission: 'Contrôler le personnel', activites: [
-                'Contrôler et superviser l’exécution des soins prescrits par les médecins et sages-femmes',
-                'Vérifier le bon remplissage des documents de transfusion sanguine',
-                'Veiller au bon remplissage des différents registres en vigueur',
-                'Contrôler la bonne tenue des documents médicaux',
-                'Veiller au port des tenues réglementaires',
-                'Veiller à l’exécution des programmes nationaux',
-                'Surveiller les retards, les sorties et les absences non autorisées',
-                'Surveiller l’utilisation du portable durant le service',
-              ], indicateurs: [
-                '100 % des documents de transfusion sanguine vérifiés et corrigés par mois',
-                '100 % des registres contrôlés par mois',
-                '100 % des agents en tenue réglementaire',
+              mission('1', 'Contrôler le personnel', [
+                ['1', 'Contrôler et superviser l’exécution des soins prescrits par les Médecins/Sages-femmes'],
+                ['2', 'Vérifier le bon remplissage des documents de transfusion sanguine'],
+                ['3', 'Veiller au bon remplissage des différents registres en vigueur'],
+                ['4', 'Contrôler la bonne tenue des documents médicaux'],
+                ['5', 'Veiller au port des tenues réglementaires'],
+                ['6', 'Veiller à l’exécution des programmes nationaux'],
+                ['7', 'Surveiller les retards, les sorties et les absences non autorisées'],
+                ['8', 'Surveiller l’utilisation de portable durant le service'],
+              ], [
+                '100 % des documents de TS sont vérifiés et corrigés /mois',
+                '100 % des registres sont contrôlés /mois',
+                '100 % des agents sont en tenue réglementaire',
                 '95 % des retards constatés et notifiés',
-              ] },
-              { mission: 'Participer aux soins', activites: [
-                'Faire la visite des patients avec les médecins',
-                'Superviser les soins infirmiers aux patients',
-                'Informer les médecins et le chirurgien des cas réputés graves',
-              ], indicateurs: [] },
-              { mission: 'Commander les registres à mettre à la disposition du personnel', activites: [
-                'Collecter les données pour les statistiques',
-                'Transmettre les statistiques à la zone sanitaire à bonne date',
-              ], indicateurs: ['100 % des statistiques mensuelles transmises à bonne date'] },
-              { mission: 'Régler les conflits entre agents et avec les usagers', activites: [
-                'Écouter les agents en conflit et faire la réconciliation',
-                'Faire la médiation entre usagers en conflit',
-              ], indicateurs: ['Au moins 75 % des conflits réglés'] },
-              { mission: 'Représenter la clinique et faire le planning du personnel paramédical', activites: [
-                'Conseiller l’administration sur les améliorations à apporter',
-                'Servir d’intermédiaire entre l’administration et le personnel',
-                'Signaler les pannes et défectuosités constatées sur les matériels',
-                'Participer aux réunions et aux prises de décisions',
-                'Participer à l’élaboration des protocoles de soins',
-                'Faire des staffs cliniques avec les infirmiers et sages-femmes',
-                'Veiller à l’hygiène',
-              ], indicateurs: [
+              ]),
+              mission('2', 'Participer aux soins', [
+                ['8', 'Faire la visite des patients avec les Médecins'],
+                ['9', 'Superviser les soins infirmiers aux patients'],
+                ['10', 'Informer les médecins et chirurgien des cas réputés graves'],
+              ], []),
+              mission('3', 'Commander les registres à mettre à la disposition du personnel', [
+                ['11', 'Collecter les données pour les statistiques'],
+                ['12', 'Transmettre les statistiques à la zone sanitaire à bonne date'],
+              ], ['100 % des statistiques mensuelles transmises à bonne date']),
+              mission('4', 'Régler les conflits entre agents et avec les usagers', [
+                ['13', 'Écouter les agents en conflit et faire la réconciliation'],
+                ['14', 'Faire la médiation entre usagers en conflit'],
+              ], ['Au moins 75 % des conflits réglés']),
+              mission('5', 'Représenter la clinique au besoin aux différentes réunions avec la DDS, Zone Sanitaire etc. Faire le planning de travail du personnel paramédical', [
+                ['15', 'Conseiller l’administration sur les améliorations à apporter pour la bonne marche du travail'],
+                ['16', 'Servir d’intermédiaire entre l’administration et le personnel'],
+                ['20', 'Signaler les pannes, défectuosités constatées sur les matériels mis à disposition du personnel'],
+                ['21', 'Participer aux réunions et aux prises de décisions pour la clinique'],
+                ['22', 'Participer à l’élaboration des protocoles de soins de la CNT'],
+                ['23', 'Faire des staffs cliniques avec les Infirmiers et Sages-femmes'],
+                ['24', 'Veiller à l’hygiène'],
+              ], [
                 '80 % de suggestions faites à l’administration',
-                '100 % des pannes signalées',
-                'Au moins 12 staffs cliniques par an',
-              ] },
+                '100 % des pannes sont signalées',
+                'Au moins 12 staffs cliniques effectués/an',
+              ]),
             ],
-            relationsInternes: 'Clinique Nassièra Too · tous les secteurs de la CNT — contacts physiques, corporate, mails, courriers',
-            relationsExternes: 'DDS · Zone Sanitaire de Natitingou · Ministère de la Santé · usagers',
-            environnement: 'Mobilier de bureau, armoire, brasseur, PC, imprimante, connexion internet, corporate, oxymètre de pouls, stéthoscope, tensiomètre',
+            relationsInternes: 'Clinique Nassièra Too\nTous les secteurs de la CNT',
+            contactsInternes: contacts,
+            relationsExternes: 'DDS\nZone Sanitaire Nati\nMS\nUsagers',
+            contactsExternes: contacts,
+            environnementLieux: 'CNT\nSecteur soins',
+            environnement: 'Mobilier de bureau, armoire, brasseur, PC, imprimante, connexion internet, corporate, oxymètre de pouls, stéthoscope, tensiomètre.',
             diplomes: 'Diplôme d’Infirmier d’État',
-            savoirFaire: 'Expérience professionnelle d’au moins 2 ans · maîtrise de la déontologie médicale · '
-              + 'connaissance des textes réglementaires · facilité à communiquer et habileté diplomatique · '
-              + 'travail en équipe et sous pression · maîtrise minimale de l’outil informatique et d’internet',
-            savoirEtre: 'Respect de la hiérarchie · courtoisie avec les collègues · courtoisie avec les usagers · '
-              + 'éviction des actes immoraux (ivresse, propos déplacés, vol)',
+            savoirFaire: 'Expérience professionnelle d’au moins 02 ans\nMaîtrise de la déontologie médicale\nConnaissances des textes réglementaires\nFacilité à communiquer et habileté diplomatique\nTravail en équipe et sous pression\nMaîtrise minimale de l’outil informatique et de l’internet',
+            savoirEtre: 'Respect de la hiérarchie\nCourtoisie avec les collègues\nCourtoisie avec les usagers\nÉviction des actes immoraux : ivresse, propos déplacés, vol…',
             source: 'Description de poste du 26/10/2023',
           },
           {
             intitule: 'Assistant(e) de Direction',
             elaboration: '2023-12-01', archivage: '245',
-            rattachement: 'Administration de la CNT',
-            niveauN: 'Décideur', niveauSup: 'Directeur Médical', niveauInf: 'DAF',
-            statut: 'Employé(e)',
-            textes: 'Convention collective du travail · Contrat de travail · Note de service portant nomination',
-            resume: 'Tenir la comptabilité, assister la DA, représenter la clinique à diverses occasions, sous l’autorité de la DA.',
-            anomalie: 'Le document s’intitule « DIRECTRICE ADMINISTRATIVE (DA) » mais son corps décrit son '
-              + 'ADJOINT : mission 2 « assister la Directrice Administrative », activité 28 « assurer l’intérim '
-              + 'de la DA ». Un poste ne peut pas être à la fois la DA et son assistant. L’intitulé retenu est '
-              + 'donc « Assistant(e) de Direction », conformément à la liste de comptes du 25/08/2026 — et '
-              + 'l’écart avec le titre du document est signalé plutôt que corrigé en silence.',
+            rattachement: 'Administration de CNT',
+            niveauN: 'Décideur', niveauSup: 'DM', niveauInf: 'DAF',
+            statut: 'Employée',
+            textes: 'Convention collective du travail\nContrat de travail\nNote de service portant nomination de la DA',
+            resume: 'Tenir la comptabilité, assister la DA, représenter la Clinique à diverses occasions, sous l’autorité de la DA.',
+            anomalie: 'Le document s’intitule « DIRECTRICE ADMINISTRATIVE (DA) » mais son corps décrit son ADJOINT : mission 2 « assister la Directrice Administrative », activité 28 « assurer l’intérim de la DA ». '
+              + 'Un poste ne peut pas être à la fois la DA et son assistant. L’intitulé retenu est donc « Assistant(e) de Direction », conformément à la liste de comptes du 25/08/2026, et l’écart avec le titre du document est signalé plutôt que corrigé en silence. '
+              + 'Le document numérote deux fois « Activité 29 » (petites commandes, puis porte-parole) et deux fois « Activité 30 » (courses administratives, puis réunions), place l’activité 28 après la 29, saute la mission 4 et ne donne à la mission 6 aucune activité ; la case « mise à jour » est vide. Numéros relevés tels quels.',
             missions: [
-              { mission: 'Tenir la comptabilité', activites: [
-                'Mettre à jour les différents livres de compte',
-                'Réclamer les factures normalisées après chaque achat',
-                'Enregistrer les recettes et les dépenses',
-                'Suivre les versements des recettes à la banque',
-                'Suivre le compte de la banque à la clinique et de la clinique à la banque',
-                'Faire les rapprochements bancaires',
-                'Faire le recouvrement des créances chez les débiteurs particuliers et les compagnies d’assurance',
-                'Suivre le règlement des créances par les débiteurs et surtout les assureurs',
-                'Exécuter les achats et les dépenses budgétisés',
-                'Faire les dépôts de recettes, remises de chèque, ordres de virement et retraits',
-                'Traiter les salaires des employés et les rémunérations des prestataires, sur avis de la DA',
-                'Faire le point des recettes et dépenses autorisées à la caisse en l’absence de la DA',
-                'Déclarer et payer à bonne date les obligations fiscales et sociales (Impôts, CNSS, CCIB)',
-                'Suivre et rembourser les emprunts de la clinique à bonne date',
-                'Calculer chaque mois le bénéfice comptable et le bénéfice fiscal',
-                'Suivre les décaissements et les recouvrements des prêts-études',
-                'Faire un compte rendu mensuel de la comptabilité à la hiérarchie',
-                'Analyser et commenter l’évolution des recettes et des dépenses',
-              ], indicateurs: [
-                '100 % des livres de compte à jour',
-                '100 % des factures d’achats normalisées',
-                '100 % des irrégularités et écarts à la banque constatés et réglés',
-                '100 % des traitements salariaux et rémunérations prêts à bonne date',
-                '100 % des déclarations fiscales et sociales faites à bonne date',
-              ] },
-              { mission: 'Assister la Directrice Administrative', activites: [
-                'Faire des suggestions pour améliorer le climat des affaires',
-                'Anticiper par proactivité sur les événements susceptibles de susciter des déconvenues',
-                'Veiller au bon fonctionnement du groupe électrogène avec les agents de sécurité',
-                'Assister la DA dans la gestion du personnel médical, paramédical et non soignant',
-                'Faire l’inventaire périodique et annuel des médicaments d’urgence et des réactifs de laboratoire',
-                'Faire l’inventaire périodique et annuel des matériels avec le Directeur Médical',
-                'Faire le point journalier de la caisse en l’absence de la DA',
-                'Faire appel aux réparateurs pour les pannes, sur avis de la DA',
-                'Établir un plan de maintenance des appareils et matériels',
-                'Faire les petites commandes et les petites dépenses urgentes sur avis de la DA',
-                'Assurer l’intérim de la DA',
-              ], indicateurs: [
-                'Proportion de bonnes suggestions faites',
-                'Proportion des inventaires faits à bonne date',
-              ] },
-              { mission: 'Représenter la clinique à diverses occasions', activites: [
-                'Être le porte-parole de la clinique',
-                'Faire les courses administratives',
-              ], indicateurs: ['Pourcentage de courses administratives réussies'] },
+              mission('1', 'Tenir la comptabilité', [
+                ['1', 'Mettre à jour les différents livres de compte'],
+                ['2', 'Réclamer les factures normalisées après chaque achat'],
+                ['3', 'Enregistrer les recettes et les dépenses'],
+                ['4', 'Suivre les versements des recettes à la Banque'],
+                ['5', 'Suivre le compte de la banque à la clinique et le compte de la clinique à la banque'],
+                ['6', 'Faire les rapprochements bancaires'],
+                ['7', 'Faire le recouvrement de créances de la clinique chez les débiteurs particuliers et les compagnies d’assurance'],
+                ['8', 'Suivre le règlement des créances par nos débiteurs et surtout les Assureurs'],
+                ['9', 'Exécuter les achats et les dépenses budgétisés'],
+                ['10', 'Faire les dépôts des recettes, les remises de chèque, de l’ordre de virement et les retraits à la banque en cas d’indisponibilité du Chauffeur-Coursier'],
+                ['11', 'Faire à bonne date, le traitement des salaires des employés, les rémunérations des prestataires et procéder à leurs paiements sur avis de la DA'],
+                ['12', 'Faire le point des recettes et dépenses autorisées à la caisse en l’absence de la DA ou à sa demande'],
+                ['13', 'Déclarer et payer à bonne date les obligations fiscales et sociales (Impôts, CNSS, CCIB)'],
+                ['14', 'Suivre et rembourser les emprunts de la clinique à bonne date'],
+                ['15', 'Calculer pour chaque mois le bénéfice comptable et le bénéfice fiscal'],
+                ['16', 'Suivre les décaissements et les recouvrements des prêts-études'],
+                ['17', 'Faire un compte rendu mensuel de la comptabilité à la hiérarchie'],
+                ['18', 'Analyser et commenter l’évolution des recettes et des dépenses'],
+              ], [
+                '100 % des livres de compte sont à jour',
+                '100 % des factures d’achats sont normalisées',
+                '100 % des irrégularités et écarts à la banque sont constatés et réglés',
+                'Proportion de créances recouvrées',
+                '100 % des traitements salariaux et de rémunérations sont prêts à bonne date',
+                '100 % des déclarations des obligations fiscales et sociales sont faites à bonne date',
+                'Proportion de retard de paiement des emprunts',
+                'Proportions de compte rendu de la comptabilité effectué',
+              ]),
+              mission('2', 'Assister la Directrice Administrative', [
+                ['19', 'Faire des suggestions éventuelles pour améliorer le climat des affaires'],
+                ['20', 'Anticiper par une proactivité, sur les évènements susceptibles de susciter des déconvenues à la clinique Nassièra Too, en matière de comptabilité, de fiscalité et de gestion'],
+                ['21', 'Veiller au bon fonctionnement du groupe électrogène en collaboration avec les agents de sécurité'],
+                ['22', 'Assister la DA dans la gestion du personnel médical, paramédical et non soignant'],
+                ['23', 'Faire l’inventaire périodique et annuel des médicaments d’urgence et des réactifs de laboratoire en collaboration avec le gestionnaire du Stock et/ou de la DA'],
+                ['24', 'Faire l’inventaire périodique et annuel des matériels en collaboration avec le Directeur Médical'],
+                ['25', 'Faire le point journalier de la caisse en l’absence de la DA ou à sa demande'],
+                ['26', 'Faire appel aux réparateurs pour les pannes quelconques sur avis de la DA'],
+                ['27', 'Établir un plan de maintenance des appareils et matériels (informatique, mécanique, médical, électrique, de plomberie, de froid, etc…) sur avis de la DA et du DM'],
+                ['29', 'Faire les petites commandes et les petites dépenses urgentes sur avis de la DA'],
+                ['28', 'Assurer l’intérim de la DA'],
+              ], [
+                'Proportions de bonnes suggestions faites',
+                'Proportions des inventaires faits à bonne date',
+              ]),
+              mission('3', 'Représenter la clinique à diverses occasions', [
+                ['29', 'Être le porte-parole de la clinique'],
+                ['30', 'Faire les courses administratives'],
+              ], ['Pourcentage de courses administratives réussies']),
+              mission('5', 'Responsabilités managériales', [
+                ['30', 'Participer aux réunions et aux prises de décisions pour la clinique'],
+                ['31', 'Participer à l’élaboration du budget de la clinique'],
+                ['32', 'Aider à l’élaboration du bilan financier annuel'],
+                ['33', 'Procéder au contrôle des agents dans l’exécution de leurs attributs'],
+              ], [
+                'Proportions de participation aux réunions',
+                '80 % des cas de manquements aux tâches des agents constatés',
+              ]),
+              mission('6', 'Accomplir toutes tâches conviées par la hiérarchie', [], []),
             ],
-            relationsInternes: 'Direction · comptabilité · caisse · tous les secteurs',
-            relationsExternes: 'Banques · administration fiscale · CNSS · CCIB · compagnies d’assurance · fournisseurs',
-            environnement: 'Mobilier de bureau, PC, imprimante, connexion internet, logiciels de gestion',
-            diplomes: 'À préciser par la Direction',
-            savoirFaire: 'À préciser par la Direction',
-            savoirEtre: 'À préciser par la Direction',
+            relationsInternes: 'Clinique Nassièra Too\nAdministration CNT',
+            contactsInternes: contacts,
+            relationsExternes: 'MS\nDDS\nZone Sanitaire Nati.\nSOBAPS\nFournisseurs/prestataires\nImpôts, CNSS\nBanques, microfinances\nAutres administrations\nUsagers',
+            contactsExternes: contacts,
+            environnementLieux: 'CNT\nAdministration',
+            environnement: 'Mobilier de bureau, armoire, brasseur, ordinateur de bureau, imprimante, connexion internet, corporate, logiciels.',
+            diplomes: 'Bac G2\nLicence en comptabilité',
+            savoirFaire: 'Expérience professionnelle d’au moins 02 ans\nMaîtrise de la comptabilité\nMaîtrise de la gestion d’entreprise\nConnaissances des textes réglementaires\nMaîtrise de la loi des finances\nMaîtrise du code général des impôts\nMaîtrise du référentiel comptable SYSCOHADA\nMaîtrise de l’outil informatique et de l’internet\nAptitude à organiser\nFacilité à communiquer et sens de la négociation\nRigueur et méthode',
+            savoirEtre: 'Respect de la hiérarchie\nRespect du secret professionnel\nCourtoisie avec les collègues\nCourtoisie avec les usagers\nRéactivité, disponibilité et discrétion\nTravail en équipe et sous pression\nÉviction des actes immoraux : ivresse, propos déplacés, vol…',
             source: 'Description de poste du 01/12/2023',
           },
         ];
+      }
+
+      /* Le poste de l'organigramme (`postes`, PST001 à PST016) que décrit la fiche : le « chef de service » est le même poste que ses agents. Un intitulé sans poste à
+         l'organigramme (la caissière) n'en porte pas : il reste dit, jamais rattaché au hasard. */
+      function posteDe(titre) {
+        var t = String(titre || '').replace(/\s+[—-]\s+Chef de service$/, '');
+        var table = {
+          'Directeur Médical': 'PST001', 'Directrice de l’Administration et des Finances': 'PST002', 'Comptable': 'PST003',
+          'Assistant de Direction': 'PST004', 'Assistant(e) de Direction': 'PST004', 'Gestionnaire de Stock': 'PST005',
+          'Secrétaire Médical': 'PST006', 'Secrétaire Médicale': 'PST006', 'Dispensatrice': 'PST007', 'Caissière-Dispensatrice': 'PST007',
+          'Agent de Sécurité': 'PST008', 'Agent d’Entretien': 'PST009', 'Chauffeur Coursier': 'PST010', 'Médecin Généraliste': 'PST011',
+          'Échographiste': 'PST012', 'Biologiste médical': 'PST013', 'Infirmier': 'PST014', 'Infirmière': 'PST014', 'Infirmier(ère)': 'PST014',
+          'Surveillant': 'PST014', 'Infirmier Général (IG)': 'PST014', 'Sage-femme': 'PST015', 'Aide-soignante': 'PST016',
+        };
+        return table[t];
       }
 
       /* La collection est amorcée par CET écran : lui seul la lit. */
@@ -6058,7 +6099,7 @@
         var col = colFichesPoste();
         /* Un jeu vidé ne recense plus les postes d'office : les fiches de démonstration ne renaissent pas. */
         if (col.all().length || !S.amorcable('fichesPoste')) return;
-        documentees().forEach(function (f) { col.insert(Object.assign({ redigee: true }, f)); });
+        documentees().forEach(function (f) { col.insert(Object.assign({ redigee: true, posteId: posteDe(f.intitule) }, f)); });
         /* Les autres postes reçoivent une fiche VIDE, marquée : la clinique
            n'a remis que deux documents, en inventer douze donnerait des
            missions qu'elle n'a jamais écrites. */
@@ -6069,6 +6110,7 @@
           if (!titre || vus[titre]) return;
           vus[titre] = true;
           col.insert({
+            posteId: posteDe(titre),
             intitule: titre, rattachement: a.service, statut: 'Employé(e)',
             resume: '', missions: [], redigee: false,
             source: 'Poste relevé à l’organigramme — fiche à rédiger',
@@ -6077,24 +6119,30 @@
         S.save();
       }
 
+      /* Les rubriques du formulaire suivent le modèle papier de la clinique (description de poste) : I identification, II missions (éditées au poste seulement),
+         III relations et environnement, IV compétences. */
       function champs() {
         return [
-          { name: 'intitule', label: 'Intitulé du poste', type: 'text', required: true },
-          { name: 'archivage', label: 'Numéro d’archivage', type: 'text' },
+          { type: 'section', label: 'I. Identification du poste' },
           { name: 'elaboration', label: 'Date d’élaboration', type: 'date' },
           { name: 'miseAJour', label: 'Date de mise à jour', type: 'date' },
+          { name: 'intitule', label: 'Intitulé du poste', type: 'text', required: true },
+          { name: 'archivage', label: 'Numéro d’archivage', type: 'text' },
           { name: 'rattachement', label: 'Structure de rattachement', type: 'text', required: true },
-          { name: 'niveauN', label: 'Niveau hiérarchique — N', type: 'text' },
-          { name: 'niveauSup', label: 'Niveau hiérarchique — N+1', type: 'text' },
-          { name: 'niveauInf', label: 'Niveau hiérarchique — N−1', type: 'text' },
+          { name: 'niveauN', label: 'Niveau hiérarchique : N', type: 'text' },
+          { name: 'niveauSup', label: 'Niveau hiérarchique : N+1', type: 'text' },
+          { name: 'niveauInf', label: 'Niveau hiérarchique : N−1', type: 'text' },
           { name: 'statut', label: 'Statut du titulaire', type: 'text' },
           { name: 'textes', label: 'Textes réglementaires liés au poste', type: 'textarea', rows: 2 },
           { name: 'resume', label: 'Résumé succinct du poste', type: 'textarea', rows: 2, required: true },
-          { type: 'section', label: 'Relations fonctionnelles et environnement' },
-          { name: 'relationsInternes', label: 'Relations internes', type: 'textarea', rows: 2 },
-          { name: 'relationsExternes', label: 'Relations externes', type: 'textarea', rows: 2 },
+          { type: 'section', label: 'III. Relations fonctionnelles et environnement de travail' },
+          { name: 'relationsInternes', label: 'Au plan interne : poste et entités', type: 'textarea', rows: 2 },
+          { name: 'contactsInternes', label: 'Au plan interne : moyens de contact', type: 'textarea', rows: 2 },
+          { name: 'relationsExternes', label: 'Au plan externe : entités', type: 'textarea', rows: 2 },
+          { name: 'contactsExternes', label: 'Au plan externe : moyens de contact', type: 'textarea', rows: 2 },
+          { name: 'environnementLieux', label: 'Environnement de travail : lieux', type: 'textarea', rows: 2 },
           { name: 'environnement', label: 'Environnement et moyens de travail', type: 'textarea', rows: 2 },
-          { type: 'section', label: 'Compétences et qualifications requises' },
+          { type: 'section', label: 'IV. Compétences et qualifications requises' },
           { name: 'diplomes', label: 'Diplômes attendus', type: 'textarea', rows: 2 },
           { name: 'savoirFaire', label: 'Compétences techniques (savoir-faire)', type: 'textarea', rows: 3 },
           { name: 'savoirEtre', label: 'Savoir-être', type: 'textarea', rows: 3 },
@@ -6187,7 +6235,7 @@
             el('p.text-sm.text-slate-600', { text: r.resume })) : null,
         ];
         (r.missions || []).forEach(function (m, i) {
-          blocs.push(K.section('Mission ' + (i + 1) + ' — ' + m.mission,
+          blocs.push(K.section('Mission ' + (m.numero || (i + 1)) + ' — ' + m.mission,
             el('div.space-y-3', null, [
               K.miniTable(['Activités et tâches'], (m.activites || []).map(function (a) { return [a]; })),
               (m.indicateurs || []).length
@@ -6232,15 +6280,20 @@
         ]));
         corps.appendChild(el('p.mb-2.mt-4.text-\\[10px\\].font-bold.uppercase',
           { text: 'II — Missions, activités et tâches' }));
+        var compteur = 0;
         (r.missions || []).forEach(function (m, i) {
           corps.appendChild(el('p.mb-1.mt-2.text-\\[10px\\].font-semibold',
-            { text: 'Mission ' + (i + 1) + ' : ' + m.mission }));
+            { text: 'Mission ' + (m.numero || (i + 1)) + ' : ' + m.mission }));
+          var lignes = (m.activites || []).map(function (a, j) {
+            compteur += 1;
+            return { a: 'Activité ' + ((m.numerosActivites || [])[j] || compteur) + ' : ' + a, i: '' };
+          });
+          /* Les résultats attendus du modèle papier couvrent la mission entière (cellule fusionnée) : ils se lisent sur la première ligne. */
+          if (lignes.length) lignes[0].i = (m.indicateurs || []).join(' ; ');
           corps.appendChild(P.tableau([
             { label: 'Activités et tâches', key: 'a' },
-            { label: 'Résultats attendus et indicateurs', key: 'i' },
-          ], (m.activites || []).map(function (a, j) {
-            return { a: 'Activité ' + (j + 1) + ' : ' + a, i: (m.indicateurs || [])[j] || '' };
-          })));
+            { label: 'Résultats attendus', key: 'i' },
+          ], lignes));
         });
         corps.appendChild(el('p.mb-2.mt-4.text-\\[10px\\].font-bold.uppercase',
           { text: 'III — Relations fonctionnelles et environnement de travail' }));
@@ -7221,7 +7274,7 @@
           subtitle: 'Le badge reste au registre : c’est la fiche qu’on ressort si quelqu’un se présente avec.',
           size: 'md', body: el('div.space-y-3', null, [
             f,
-            K.note('Un badge <strong>se retire, il ne se supprime pas</strong> (RG-14). Il basculera à '
+            K.note('Un badge <strong>se retire, il ne se supprime pas</strong>. Il basculera à '
               + 'l’onglet « Retirés » et sera refusé à la vérification, en nommant le motif.',
             { tone: 'warning', icon: 'ban' }),
           ]),
@@ -7460,7 +7513,7 @@
     description: 'Le badge présenté est-il valide ? Réponse immédiate, avec la photo et la fonction — et la vérification est journalisée.',
     regle: 'Le code QR ne portant <strong>que le matricule et le numéro de série</strong>, la réponse '
       + 'vient du <strong>logiciel</strong> et non de la carte : lui seul sait si le badge a été retiré. '
-      + 'Chaque vérification est <strong>journalisée</strong> (RG-12) et se retrouve au journal d’audit.',
+      + 'Chaque vérification est <strong>journalisée</strong> et se retrouve au journal d’audit.',
     render: function (root) {
       amorcerBadges();
       var host = el('div.space-y-4');
@@ -7647,7 +7700,7 @@
   global.SIGH.screen('m10-mes', {
     title: 'Mon espace',
     description: 'Mes informations d’agent, en lecture : poste, paie, contrat, planning, présences, congés, missions, primes, événements, assurance, notes de service, agenda.',
-    regle: 'Cet espace montre <strong>vos</strong> données et celles d’aucun autre agent (RG-13). Il se lit, il ne se saisit pas : chaque demande reste à son écran. '
+    regle: 'Cet espace montre <strong>vos</strong> données et celles d’aucun autre agent. Il se lit, il ne se saisit pas : chaque demande reste à son écran. '
       + 'Sur un <strong>poste partagé</strong>, ouvrez votre propre session ; le compte d’un poste n’a pas d’espace « Mes ». '
       + 'À la déconnexion, l’affichage est vidé ; au verrou, seule la rubrique ouverte est gardée. La fiche de paie est la <strong>pièce émise</strong>, jamais recalculée.',
     render: function (root) {

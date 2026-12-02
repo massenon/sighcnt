@@ -18,7 +18,7 @@
   "Pharmacie & Stocks"
  ],
  "regle": [
-  "La pharmacie de détail dispense aux patients et aux services. Toute sortie est rattachée à une facture ou à un bon de service (RG-03)."
+  "La pharmacie de détail dispense aux patients et aux services. Toute sortie est rattachée à une facture ou à un bon de service."
  ],
  "onglets": [],
  "kpis": [

@@ -22,10 +22,7 @@ export '../m9/commun.dart' show pieceM9, signDaf, monoTexte, tiret, ecoute, deux
 DateTime Function() paiHorloge = DateTime.now;
 int get paiAnnee => paiHorloge().year;
 
-const signComptable = Signature('Le Comptable', nom: 'KASSA Augustin');
-
-/// La Direction signe la paie : son nom figure sur les journaux (« Validation » / « Bon à payer »).
-const String paiNomDirection = 'BASSONGUI Chabi Séko';
+const signComptable = Signature('Le Comptable', qualite: PaiQualite.comptable);
 
 /// Ce que le moteur lit au magasin (la maquette interroge les collections à chaque calcul).
 PaiEntrees entreesPaie(Magasin mag) => PaiEntrees(

@@ -22,7 +22,7 @@ import 'aide_polices.dart';
 /// ouvre une AUTRE. Un compte bloqué n'ouvre pas de session. Les règles sont rejouées sur les vecteurs de la maquette par packages/domaine/test.
 typedef M = Map<String, Object?>;
 List<M> fl(Object? v) => [for (final x in (v as List)) (x as Map).cast<String, Object?>()];
-List<M> jeu(String nom) => fl(jsonDecode(File('assets/donnees/jeu/$nom.json').readAsStringSync()));
+List<M> jeu(String nom) => fl(jsonDecode(File('test/fixtures/jeu_demo/$nom.json').readAsStringSync()));
 
 final donnees = DonneesNavigation.depuisDossier();
 final auj = DateTime(2026, 10, 30, 10);
@@ -129,7 +129,7 @@ void main() {
     expect(cl['clotureLe'], isNotNull);
     expect(cl['cloturePar'], 'BASSONGUI Chabi Séko');
     expect(cl['clotureMotif'], 'Poste laissé ouvert');
-    expect(cl['statut'], isNot('archive'), reason: 'rien n\'est archivé ni supprimé (RG-14)');
+    expect(cl['statut'], isNot('archive'), reason: 'rien n\'est archivé ni supprimé');
 
     // Se reconnecter ouvre une AUTRE session ; l'ancienne ne rouvre pas.
     maintenant = auj.add(const Duration(seconds: 4));
@@ -210,7 +210,7 @@ void main() {
     expect(refus.decision.accepte, isFalse);
     expect(refus.decision.issue, AccIssue.compteBloque);
     expect(refus.decision.message, accMessageCompteBloque);
-    expect(m.collection('tentativesConnexion').toutes.last['motif'], accMotifCompteBloque, reason: 'la tentative est écrite (RG-12)');
+    expect(m.collection('tentativesConnexion').toutes.last['motif'], accMotifCompteBloque, reason: 'la tentative est écrite');
 
     final deb = secDebloquerCompte(m.collection('utilisateurs').parId(id),
         acteur: const SecActeurCompte(identifiant: 'c.bassongui', nom: 'BASSONGUI Chabi Séko'), politique: secPolitique(null), maintenant: auj);

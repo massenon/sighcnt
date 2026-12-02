@@ -312,7 +312,7 @@ class _CartePieceState extends State<CartePieceNumerisee> {
     return widget.famille == 'patient' ? '${f?['type']}' : null;
   }
 
-  bool get _peutVoir => widget.famille != 'patient' ? widget.droit.voir : (widget.droit.voir && docPeutVoir(_type, widget.role).autorise);
+  bool get _peutVoir => widget.famille != 'patient' ? widget.droit.voir : (widget.droit.voir && (FichiersPoste.de(_magasin)?.peutLireType(widget.role, _type) ?? docPeutVoir(_type, widget.role).autorise));
   bool get _peutDeposer => widget.droit.editer && _peutVoir && _col.parId(widget.ficheId)?['statut'] != 'archive';
   bool get _peutRetirer => widget.droit.annuler && _col.parId(widget.ficheId)?['statut'] != 'archive';
 
@@ -376,7 +376,7 @@ class _CartePieceState extends State<CartePieceNumerisee> {
     if (fp == null) return;
     final motif = await confirmerAvecMotif(context,
         titre: 'Retirer la pièce de la fiche ?',
-        message: 'La pièce est retirée de la fiche, non supprimée (RG-14) : le fichier et son empreinte restent conservés, l’opération est journalisée et annulable.',
+        message: 'La pièce est retirée de la fiche, non supprimée : le fichier et son empreinte restent conservés, l’opération est journalisée et annulable.',
         libelleOk: 'Retirer',
         dangereux: true);
     if (motif == null || !mounted) return;
@@ -420,7 +420,7 @@ class _CartePieceState extends State<CartePieceNumerisee> {
           if (fp == null) {
             corps.add(const NoteSigh('Le stockage des fichiers numérisés n’est pas disponible sur ce poste.', ton: TonSigh.attention, icone: LucideIcons.triangleAlert));
           } else if (!_peutVoir) {
-            corps.add(NoteSigh('Pièce non affichée à votre profil : ${widget.motifLecture ?? 'les pièces médicales du dossier ne se lisent que par les profils cliniques (RG-13).'}', icone: LucideIcons.lock));
+            corps.add(NoteSigh('Pièce non affichée à votre profil : ${widget.motifLecture ?? 'les pièces médicales du dossier ne se lisent que par les profils cliniques.'}', icone: LucideIcons.lock));
           } else {
             final x = fichierDe(fiche);
             if (x != null) {

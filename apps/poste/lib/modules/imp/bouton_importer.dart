@@ -7,7 +7,7 @@ import '../../kit/kit.dart';
 import '../../shell/contexte_ecran.dart';
 import 'imp_ecrans.dart';
 
-/// LE BOUTON « Importer les données » : FABRIQUE UNIQUE (équivalent de `K.importer` de la maquette), posée une seule fois par la coque dans les commandes de l'en-tête de
+/// LE BOUTON « Importer » (parité CBG, 29/11/2026 ; sa fenêtre garde le titre « Importer les données ») : FABRIQUE UNIQUE (équivalent de `K.importer` de la maquette), posée une seule fois par la coque dans les commandes de l'en-tête de
 /// chaque écran hôte. Les hôtes d'un jeu sont DÉCLARÉS au manifeste de la maquette (`N.IMPORTS`, section `import` de `rbac.json`), jamais devinés écran par écran ; un écran
 /// hôte n'a rien à écrire.
 ///
@@ -21,7 +21,7 @@ List<Widget> boutonsImporter(BuildContext context, {required String ecranId, req
   return [
     BoutonSigh(
       key: const Key('imp-bouton-importer'),
-      libelle: 'Importer les données',
+      libelle: 'Importer',
       icone: LucideIcons.upload,
       variante: VarianteBouton.secondaire,
       onPressed: () => ouvrirFenetreImport(context, jeux),

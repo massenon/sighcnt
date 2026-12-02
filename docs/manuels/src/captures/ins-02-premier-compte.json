@@ -1,0 +1,134 @@
+{
+ "nom": "ins-02-premier-compte",
+ "ecran": null,
+ "role": "admin",
+ "taille": [
+  1440.0,
+  900.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Créer le compte",
+   "rect": [
+    816.0,
+    636.5,
+    384.0,
+    44.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "autonome|ins-premiere": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "acces:scene": [
+   144.0,
+   50.5,
+   1152.0,
+   770.0
+  ],
+  "logo-clinique": [
+   190.0,
+   96.5,
+   36.0,
+   36.0
+  ],
+  "acces:carte": [
+   784.0,
+   114.5,
+   448.0,
+   642.0
+  ],
+  "ins:nom": [
+   816.0,
+   334.5,
+   384.0,
+   38.0
+  ],
+  "ins:identifiant": [
+   816.0,
+   410.5,
+   384.0,
+   38.0
+  ],
+  "ins:motdepasse": [
+   816.0,
+   486.5,
+   384.0,
+   40.0
+  ],
+  "ins:motdepasse:oeil": [
+   1160.0,
+   486.5,
+   40.0,
+   40.0
+  ],
+  "ins:confirmation": [
+   816.0,
+   564.5,
+   384.0,
+   40.0
+  ],
+  "ins:confirmation:oeil": [
+   1160.0,
+   564.5,
+   40.0,
+   40.0
+  ],
+  "ins:creer": [
+   816.0,
+   636.5,
+   384.0,
+   44.0
+  ],
+  "pied-legal": [
+   0.0,
+   871.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   878.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Afficher le mot de passe",
+   "rect": [
+    1164.0,
+    490.5,
+    32.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Afficher le mot de passe",
+   "rect": [
+    1164.0,
+    568.5,
+    32.0,
+    32.0
+   ]
+  }
+ ],
+ "onglets": []
+}

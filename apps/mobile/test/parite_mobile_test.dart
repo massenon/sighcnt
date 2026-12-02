@@ -179,7 +179,7 @@ void main() {
       final textes = f['textes'] as List;
       // Valeurs de démonstration : le nom de l'agent, la ligne « Appareil u-06 · version 1.0.1 · schéma v66 ».
       final valeurs = {normaliser('${textes[3]}'), normaliser('${textes[4]}')};
-      final mesure = comparer('parametres-${e.key}', f, textesAgent(t), exclure: {...valeurs, normaliser('Activées')}, motifs: {normaliser('Activées'): 'garantie fausse : « Non branchées » (E1571)'});
+      final mesure = comparer('parametres-${e.key}', f, textesAgent(t), exclure: {...valeurs, normaliser('Activées')}, motifs: {normaliser('Activées'): 'garantie fausse : « Non branchées »'});
       verifier('parametres-${e.key}', mesure);
     });
   }

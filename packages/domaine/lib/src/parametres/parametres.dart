@@ -62,6 +62,8 @@ class DefinitionParametre {
     this.source,
     this.branche = true,
     this.appliquePar,
+    this.min,
+    this.max,
   });
   final String cle;
   final String famille;
@@ -84,6 +86,10 @@ class DefinitionParametre {
   /// Faux : le réglage s'enregistre mais l'écran qu'il commande ne le lit pas encore (lot à venir). L'écran des paramètres le dit.
   final bool branche;
   final String? appliquePar;
+
+  /// Les bornes acceptées d'un seuil entier (`seuilEntierA`) : hors bornes, la valeur lue retombe sur le défaut semé. `null` : pas de borne propre.
+  final int? min;
+  final int? max;
 
   factory DefinitionParametre.fromJson(Map<String, Object?> j) => DefinitionParametre(
         cle: '${j['cle']}',
@@ -263,7 +269,7 @@ class Parametres {
     for (final k in const ['cle', 'famille', 'type', 'auteur']) {
       final v = c[k];
       if (v is! String || v.trim().isEmpty) {
-        return _r(k == 'auteur' ? 'auteur_manquant' : 'champ_manquant', 'Le champ « $k » est obligatoire${k == 'auteur' ? ' (RG-12 : aucune action anonyme)' : ''}.', 'Renseigner le champ');
+        return _r(k == 'auteur' ? 'auteur_manquant' : 'champ_manquant', 'Le champ « $k » est obligatoire${k == 'auteur' ? ' (aucune action anonyme)' : ''}.', 'Renseigner le champ');
       }
     }
     final type = TypeParametre.depuis(c['type']);
@@ -298,7 +304,7 @@ class Parametres {
       }
     }
     if (c['mobile'] == true && (c['sensible'] == true || parFamillesJamaisMobile.contains(c['famille']))) {
-      return _r('mobile_interdit', '« $cle » ne peut pas aller sur un téléphone : ${c['sensible'] == true ? 'paramètre sensible' : 'famille « ${c['famille']} » réservée'} (RG-13).', 'Retirer l\'envoi au téléphone de la définition');
+      return _r('mobile_interdit', '« $cle » ne peut pas aller sur un téléphone : ${c['sensible'] == true ? 'paramètre sensible' : 'famille « ${c['famille']} » réservée'}.', 'Retirer l\'envoi au téléphone de la définition');
     }
     return null;
   }

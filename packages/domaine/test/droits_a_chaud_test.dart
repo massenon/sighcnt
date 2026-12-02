@@ -13,11 +13,13 @@ void main() {
   final brut = (jsonDecode(File('../rbac/data/rbac.json').readAsStringSync()) as Map).cast<String, Object?>();
   final base = MatriceDroits.depuisJson(brut);
   final manifeste = Manifeste.depuisJson((jsonDecode(File('../referentiels/data/manifeste.json').readAsStringSync()) as Map).cast<String, Object?>());
-  final jeuRbac = _lire('../../apps/poste/assets/donnees/jeu/rbac.json');
+  final jeuRbac = _lire('../../apps/poste/test/fixtures/jeu_demo/rbac.json');
   // Le jeu livré porte aussi les fermetures PROPRES AU POSTE (`proprePoste`, ECARTS E2422) : la maquette ne les connaît pas, `rbac.json` non plus. `jeuModules` est donc l'état
   // de la MAQUETTE (la référence de la superposition, comme `DonneesNavigation`) ; `fermeturesPoste` s'y ajoute au poste.
-  final fichierModules = _lire('../../apps/poste/assets/donnees/jeu/modulesActifs.json');
-  final jeuModules = [for (final f in fichierModules) if (f['proprePoste'] != true) f];
+  final fichierModules = _lire('../../apps/poste/test/fixtures/jeu_demo/modulesActifs.json');
+  // Parité SIGH-CBG : le jeu livré ne ferme plus la banque de sang ni les donneurs. La configuration AVEC laquelle `rbac.json` est engendré (MOD01 et MOD02 fermés) est le
+  // fichier `modulesActifs.reference.json` (gen-poste-jeu.js), référence de la superposition (`DonneesNavigation.fichierReferenceModules`) : c'est elle l'état de la maquette.
+  final jeuModules = [for (final f in _lire('../../apps/poste/assets/donnees/modulesActifs.reference.json')) if (f['proprePoste'] != true) f];
   final fermeturesPoste = [for (final f in fichierModules) if (f['proprePoste'] == true) f];
 
   MatriceDroits calc({List<Fiche>? rbac, List<Fiche>? modules}) =>
@@ -64,7 +66,7 @@ void main() {
     expect(ecarts, isEmpty, reason: ecarts.take(40).join('\n'));
   });
 
-  test('MATRICE ENGENDRÉE : une page de saisie y porte les mêmes droits que son registre (extraction corrigée, E1123)', () {
+  test('MATRICE ENGENDRÉE : une page de saisie y porte les mêmes droits que son registre (extraction corrigée)', () {
     final pages = manifeste.tousLesEcrans.where((e) => e.servant != null).toList();
     expect(pages, isNotEmpty);
     for (final role in base.rolesBruts.map((r) => '${r['id']}')) {
@@ -74,7 +76,7 @@ void main() {
     }
   });
 
-  test('FERMETURE : la banque de sang et la transfusion sont fermées pour TOUS les rôles, administrateur compris (E203)', () {
+  test('FERMETURE : la banque de sang et la transfusion sont fermées pour TOUS les rôles, administrateur compris', () {
     final m = calc();
     for (final role in base.rolesBruts.map((r) => '${r['id']}')) {
       expect(m.peutVoir(role, 'm5-banque-sang'), isFalse, reason: role);
@@ -89,7 +91,7 @@ void main() {
     expect(m.ecranActif('m5-demandes', 'M5'), isTrue);
   });
 
-  test('RÉOUVERTURE : une fiche de fermeture ARCHIVÉE ne ferme plus rien (RG-14) ; les droits d\'origine reviennent', () {
+  test('RÉOUVERTURE : une fiche de fermeture ARCHIVÉE ne ferme plus rien ; les droits d\'origine reviennent', () {
     final m = calc(modules: rouvertes());
     expect(m.fermetures!.ecrans, isEmpty);
     // Les rôles que le manifeste ouvre à la banque de sang : laborantin, médecin, dm, admin, direction.
@@ -219,7 +221,7 @@ void main() {
     expect(fermee.peutVoir('admin', 'm5-banque-sang'), isFalse);
   });
 
-  test('RÔLE ARCHIVÉ (RG-14) : aucun écran, mais le rôle reste connu ; la restauration le rend', () {
+  test('RÔLE ARCHIVÉ : aucun écran, mais le rôle reste connu ; la restauration le rend', () {
     final fiches = [
       ...jeuRbac,
       {'id': 'T5', 'role': 'comptable', 'statut': 'archive'}
@@ -487,7 +489,7 @@ void main() {
       expect(m.peutVoir('admin', 'cfg-bareme-aib'), isTrue, reason: 'lot FISC-2 : le barème de l\'AIB est ouvert au poste');
     });
 
-    test('réouverture (fiche archivée, RG-14) : l\'écran revient, case pour case, comme avant la fermeture', () {
+    test('réouverture (fiche archivée) : l\'écran revient, case pour case, comme avant la fermeture', () {
       final rouvertes = [for (final f in [...fermeturesPoste, ...essai]) {...f, 'statut': 'archive'}];
       final m = chaud(modules: [...jeuModules, ...rouvertes]);
       for (final role in roles) {

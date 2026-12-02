@@ -235,6 +235,9 @@
         "m8-facture-avoir",
         "m8-factures-tiers",
         "m8-caisse",
+        "m8-sessions-caisse",
+        "m8-remboursements-caisse",
+        "m8-parametres-caisse",
         "m8-operations",
         "m8-recettes",
         "m8-modalites-versement",
@@ -293,6 +296,8 @@
         "m12-seuil-rentabilite",
         "m12-etats-financiers",
         "m12-baseline-2025",
+        "m12-liasse-import",
+        "m12-aib",
         "m12-echeances",
         "m12-calendrier-fiscal",
         "m12-cloture",
@@ -431,6 +436,7 @@
         "cfg-entetes",
         "cfg-types-piece",
         "cfg-rappels",
+        "cfg-fiches-aide",
         "cfg-certificats",
         "cfg-natures-facture",
         "cfg-centres-couts",
@@ -438,11 +444,13 @@
         "cfg-fiscalite",
         "cfg-comptabilite",
         "cfg-bareme-aib",
+        "cfg-validations-aib",
         "cfg-notifications",
         "cfg-compte",
         "cfg-modules",
         "cfg-systeme",
         "cfg-poste",
+        "cfg-synchronisation",
         "cfg-pair",
         "cfg-smtp",
         "cfg-sms"
@@ -478,7 +486,8 @@
         "imp-couvertures-assurance",
         "imp-immobilisations",
         "imp-budgets",
-        "imp-courriers"
+        "imp-courriers",
+        "imp-releves-temperature"
        ]
       }
      ]
@@ -492,7 +501,10 @@
        "hub": "hub-mere",
        "ecrans": [
         "mere-supervision",
+        "mere-synchronisation",
         "mere-appareils",
+        "mere-demandes-acces",
+        "mere-reprise-poste",
         "mere-conflits",
         "mere-a-traiter",
         "mere-journal-operations",
@@ -508,6 +520,7 @@
         "mere-journal-technique",
         "mere-sauvegardes",
         "mere-cle-clinique",
+        "mere-cle-restauration",
         "mere-integrite",
         "mere-reinit"
        ]
@@ -518,7 +531,9 @@
        "hub": "hub-mere",
        "ecrans": [
         "mere-relais",
-        "mere-indicateurs"
+        "mere-indicateurs",
+        "mere-sms-passerelle",
+        "mere-sms-journal"
        ]
       },
       {
@@ -600,6 +615,10 @@
         "dash-chirurgien",
         "dash-anesthesiste",
         "dash-aide-comptable",
+        "dash-responsable-radiologie",
+        "dash-sage-femme",
+        "dash-responsable-assurance",
+        "dash-responsable-bloc",
         "dash-maternite",
         "dash-patient"
        ]
@@ -639,6 +658,7 @@
         "cfg-entetes",
         "cfg-types-piece",
         "cfg-rappels",
+        "cfg-fiches-aide",
         "cfg-certificats",
         "cfg-natures-facture",
         "cfg-centres-couts",
@@ -646,11 +666,13 @@
         "cfg-fiscalite",
         "cfg-comptabilite",
         "cfg-bareme-aib",
+        "cfg-validations-aib",
         "cfg-notifications",
         "cfg-compte",
         "cfg-modules",
         "cfg-systeme",
         "cfg-poste",
+        "cfg-synchronisation",
         "cfg-pair",
         "cfg-smtp",
         "cfg-sms"
@@ -686,7 +708,8 @@
         "imp-couvertures-assurance",
         "imp-immobilisations",
         "imp-budgets",
-        "imp-courriers"
+        "imp-courriers",
+        "imp-releves-temperature"
        ]
       }
      ]
@@ -700,7 +723,10 @@
        "hub": "hub-mere",
        "ecrans": [
         "mere-supervision",
+        "mere-synchronisation",
         "mere-appareils",
+        "mere-demandes-acces",
+        "mere-reprise-poste",
         "mere-conflits",
         "mere-a-traiter",
         "mere-journal-operations",
@@ -716,6 +742,7 @@
         "mere-journal-technique",
         "mere-sauvegardes",
         "mere-cle-clinique",
+        "mere-cle-restauration",
         "mere-integrite",
         "mere-reinit"
        ]
@@ -726,7 +753,9 @@
        "hub": "hub-mere",
        "ecrans": [
         "mere-relais",
-        "mere-indicateurs"
+        "mere-indicateurs",
+        "mere-sms-passerelle",
+        "mere-sms-journal"
        ]
       },
       {
@@ -1013,6 +1042,8 @@
         "m8-facture-avoir",
         "m8-factures-tiers",
         "m8-caisse",
+        "m8-sessions-caisse",
+        "m8-remboursements-caisse",
         "m8-operations",
         "m8-recettes"
        ]
@@ -1068,6 +1099,8 @@
         "m12-seuil-rentabilite",
         "m12-etats-financiers",
         "m12-baseline-2025",
+        "m12-liasse-import",
+        "m12-aib",
         "m12-echeances",
         "m12-calendrier-fiscal",
         "m12-cloture",
@@ -1202,7 +1235,8 @@
         "imp-couvertures-assurance",
         "imp-immobilisations",
         "imp-budgets",
-        "imp-courriers"
+        "imp-courriers",
+        "imp-releves-temperature"
        ]
       }
      ]
@@ -1247,6 +1281,10 @@
         "dash-chirurgien",
         "dash-anesthesiste",
         "dash-aide-comptable",
+        "dash-responsable-radiologie",
+        "dash-sage-femme",
+        "dash-responsable-assurance",
+        "dash-responsable-bloc",
         "dash-maternite"
        ]
       }
@@ -1283,6 +1321,7 @@
         "cfg-entetes",
         "cfg-types-piece",
         "cfg-rappels",
+        "cfg-fiches-aide",
         "cfg-certificats",
         "cfg-natures-facture",
         "cfg-centres-couts",
@@ -1290,6 +1329,7 @@
         "cfg-fiscalite",
         "cfg-comptabilite",
         "cfg-bareme-aib",
+        "cfg-validations-aib",
         "cfg-notifications",
         "cfg-compte",
         "cfg-modules",
@@ -1321,7 +1361,8 @@
         "imp-couvertures-assurance",
         "imp-immobilisations",
         "imp-budgets",
-        "imp-courriers"
+        "imp-courriers",
+        "imp-releves-temperature"
        ]
       }
      ]
@@ -1527,6 +1568,8 @@
         "m8-facture-avoir",
         "m8-factures-tiers",
         "m8-caisse",
+        "m8-sessions-caisse",
+        "m8-remboursements-caisse",
         "m8-operations",
         "m8-recettes"
        ]
@@ -1605,6 +1648,7 @@
         "dash-surveillant",
         "dash-chirurgien",
         "dash-anesthesiste",
+        "dash-responsable-bloc",
         "dash-maternite"
        ]
       }
@@ -1749,6 +1793,9 @@
         "m8-facture-avoir",
         "m8-factures-tiers",
         "m8-caisse",
+        "m8-sessions-caisse",
+        "m8-remboursements-caisse",
+        "m8-parametres-caisse",
         "m8-operations",
         "m8-recettes",
         "m8-modalites-versement",
@@ -1807,6 +1854,8 @@
         "m12-seuil-rentabilite",
         "m12-etats-financiers",
         "m12-baseline-2025",
+        "m12-liasse-import",
+        "m12-aib",
         "m12-echeances",
         "m12-calendrier-fiscal",
         "m12-cloture",
@@ -1944,6 +1993,7 @@
         "cfg-entetes",
         "cfg-types-piece",
         "cfg-rappels",
+        "cfg-fiches-aide",
         "cfg-certificats",
         "cfg-natures-facture",
         "cfg-centres-couts",
@@ -1951,11 +2001,13 @@
         "cfg-fiscalite",
         "cfg-comptabilite",
         "cfg-bareme-aib",
+        "cfg-validations-aib",
         "cfg-notifications",
         "cfg-compte",
         "cfg-modules",
         "cfg-systeme",
         "cfg-poste",
+        "cfg-synchronisation",
         "cfg-pair",
         "cfg-smtp",
         "cfg-sms"
@@ -1991,7 +2043,8 @@
         "imp-couvertures-assurance",
         "imp-immobilisations",
         "imp-budgets",
-        "imp-courriers"
+        "imp-courriers",
+        "imp-releves-temperature"
        ]
       }
      ]
@@ -2005,7 +2058,10 @@
        "hub": "hub-mere",
        "ecrans": [
         "mere-supervision",
+        "mere-synchronisation",
         "mere-appareils",
+        "mere-demandes-acces",
+        "mere-reprise-poste",
         "mere-conflits",
         "mere-a-traiter",
         "mere-journal-operations",
@@ -2021,6 +2077,7 @@
         "mere-journal-technique",
         "mere-sauvegardes",
         "mere-cle-clinique",
+        "mere-cle-restauration",
         "mere-integrite",
         "mere-reinit"
        ]
@@ -2031,7 +2088,9 @@
        "hub": "hub-mere",
        "ecrans": [
         "mere-relais",
-        "mere-indicateurs"
+        "mere-indicateurs",
+        "mere-sms-passerelle",
+        "mere-sms-journal"
        ]
       },
       {
@@ -2100,7 +2159,10 @@
         "dash-rh",
         "dash-surveillant",
         "dash-assistant-comptable",
-        "dash-aide-comptable"
+        "dash-aide-comptable",
+        "dash-responsable-radiologie",
+        "dash-sage-femme",
+        "dash-responsable-assurance"
        ]
       }
      ]
@@ -2137,6 +2199,7 @@
         "cfg-entetes",
         "cfg-types-piece",
         "cfg-rappels",
+        "cfg-fiches-aide",
         "cfg-certificats",
         "cfg-natures-facture",
         "cfg-centres-couts",
@@ -2144,11 +2207,13 @@
         "cfg-fiscalite",
         "cfg-comptabilite",
         "cfg-bareme-aib",
+        "cfg-validations-aib",
         "cfg-notifications",
         "cfg-compte",
         "cfg-modules",
         "cfg-systeme",
         "cfg-poste",
+        "cfg-synchronisation",
         "cfg-pair",
         "cfg-smtp",
         "cfg-sms"
@@ -2184,7 +2249,8 @@
         "imp-couvertures-assurance",
         "imp-immobilisations",
         "imp-budgets",
-        "imp-courriers"
+        "imp-courriers",
+        "imp-releves-temperature"
        ]
       }
      ]
@@ -2198,7 +2264,10 @@
        "hub": "hub-mere",
        "ecrans": [
         "mere-supervision",
+        "mere-synchronisation",
         "mere-appareils",
+        "mere-demandes-acces",
+        "mere-reprise-poste",
         "mere-conflits",
         "mere-a-traiter",
         "mere-journal-operations",
@@ -2214,6 +2283,7 @@
         "mere-journal-technique",
         "mere-sauvegardes",
         "mere-cle-clinique",
+        "mere-cle-restauration",
         "mere-integrite",
         "mere-reinit"
        ]
@@ -2224,7 +2294,9 @@
        "hub": "hub-mere",
        "ecrans": [
         "mere-relais",
-        "mere-indicateurs"
+        "mere-indicateurs",
+        "mere-sms-passerelle",
+        "mere-sms-journal"
        ]
       },
       {
@@ -2692,6 +2764,20 @@
      ]
     },
     {
+     "domaine": "Système",
+     "rangees": [
+      {
+       "code": "IMP",
+       "label": "Importation de données",
+       "hub": "hub-imp",
+       "ecrans": [
+        "imp-accueil",
+        "imp-releves-temperature"
+       ]
+      }
+     ]
+    },
+    {
      "domaine": "Pilotage",
      "rangees": [
       {
@@ -2715,7 +2801,22 @@
      ]
     }
    ],
-   "cartes": []
+   "cartes": [
+    {
+     "domaine": "Système",
+     "rangees": [
+      {
+       "code": "IMP",
+       "label": "Importation de données",
+       "hub": "hub-imp",
+       "ecrans": [
+        "imp-accueil",
+        "imp-releves-temperature"
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "role": "pharmacien",
@@ -2948,6 +3049,8 @@
         "m8-facture-avoir",
         "m8-factures-tiers",
         "m8-caisse",
+        "m8-sessions-caisse",
+        "m8-remboursements-caisse",
         "m8-operations",
         "m8-recettes"
        ]
@@ -3121,6 +3224,8 @@
         "m8-facture-avoir",
         "m8-factures-tiers",
         "m8-caisse",
+        "m8-sessions-caisse",
+        "m8-remboursements-caisse",
         "m8-operations",
         "m8-recettes"
        ]
@@ -3295,6 +3400,8 @@
         "m8-facture-avoir",
         "m8-factures-tiers",
         "m8-caisse",
+        "m8-sessions-caisse",
+        "m8-remboursements-caisse",
         "m8-operations",
         "m8-recettes",
         "m8-rapprochement-mobile-money"
@@ -3351,6 +3458,8 @@
         "m12-seuil-rentabilite",
         "m12-etats-financiers",
         "m12-baseline-2025",
+        "m12-liasse-import",
+        "m12-aib",
         "m12-echeances",
         "m12-calendrier-fiscal",
         "m12-cloture",
@@ -3490,7 +3599,8 @@
        "label": "Configuration Clinique",
        "hub": "hub-cfg",
        "ecrans": [
-        "cfg-bareme-aib"
+        "cfg-bareme-aib",
+        "cfg-validations-aib"
        ]
       },
       {
@@ -4877,6 +4987,8 @@
         "m8-facture-avoir",
         "m8-factures-tiers",
         "m8-caisse",
+        "m8-sessions-caisse",
+        "m8-remboursements-caisse",
         "m8-operations",
         "m8-recettes"
        ]
@@ -4933,6 +5045,8 @@
         "m12-seuil-rentabilite",
         "m12-etats-financiers",
         "m12-baseline-2025",
+        "m12-liasse-import",
+        "m12-aib",
         "m12-echeances",
         "m12-calendrier-fiscal",
         "m12-ouverture"
@@ -5041,6 +5155,602 @@
      ]
     }
    ]
+  },
+  {
+   "role": "responsable_radiologie",
+   "archive": false,
+   "domaines": [
+    {
+     "domaine": "Accueil",
+     "rangees": [
+      {
+       "code": "M2",
+       "label": "RDV, Visites & Consultations",
+       "hub": "hub-m2",
+       "ecrans": [
+        "m2-agenda",
+        "m2-rendezvous",
+        "m2-file-attente",
+        "m2-file-cabinet",
+        "m2-agenda-medecin",
+        "m2-affichage",
+        "m2-domicile",
+        "m2-registre-appels",
+        "m2-consultations"
+       ]
+      },
+      {
+       "code": "M1",
+       "label": "Patients & constantes",
+       "hub": "hub-m1",
+       "ecrans": [
+        "m1-patients",
+        "m1-externe"
+       ]
+      },
+      {
+       "code": "CFG",
+       "label": "Tarification & information patient",
+       "hub": "hub-cfg",
+       "ecrans": [
+        "cfg-tarifs"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Soins",
+     "rangees": [
+      {
+       "code": "M1",
+       "label": "Patients & Dossier médical",
+       "hub": "hub-m1",
+       "ecrans": [
+        "m1-patients",
+        "m1-patient-profil",
+        "m1-externe",
+        "m1-antecedents"
+       ]
+      },
+      {
+       "code": "M2",
+       "label": "Consultations & prescriptions",
+       "hub": "hub-m2",
+       "ecrans": [
+        "m2-consultation-fiche",
+        "m2-prescriptions"
+       ]
+      },
+      {
+       "code": "M2",
+       "label": "Imagerie médicale",
+       "hub": "hub-m2",
+       "ecrans": [
+        "m2-dashboard-imagerie",
+        "m2-imagerie-demandes",
+        "m2-imagerie",
+        "m2-imagerie-radiographie",
+        "m2-imagerie-mammographie",
+        "m2-imagerie-scanner",
+        "m2-imagerie-irm",
+        "m2-echographie-galerie"
+       ]
+      },
+      {
+       "code": "M5",
+       "label": "Laboratoire",
+       "hub": "hub-m5",
+       "ecrans": [
+        "m5-demandes",
+        "m5-demandes-maternite",
+        "m5-demandes-hospitalisation",
+        "m5-resultats",
+        "m5-resultats-comparatif",
+        "m5-impression-resultats",
+        "m5-catalogue",
+        "m5-unites",
+        "m5-valeurs-reference",
+        "m5-prelevement",
+        "m5-stats",
+        "m5-reactifs",
+        "m5-reactifs-stats"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Logistique",
+     "rangees": [
+      {
+       "code": "M7",
+       "label": "Achats & Fournisseurs",
+       "hub": "hub-m7",
+       "ecrans": [
+        "m7-besoins"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "RH",
+     "rangees": [
+      {
+       "code": "M10",
+       "label": "Ressources humaines",
+       "hub": "hub-m10",
+       "ecrans": [
+        "m10-propositions-planning",
+        "m10-mes"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Administration",
+     "rangees": [
+      {
+       "code": "M13",
+       "label": "Administration & Ambulance",
+       "hub": "hub-m13",
+       "ecrans": [
+        "adm-validations"
+       ]
+      },
+      {
+       "code": "RAP",
+       "label": "Rapports & Impression",
+       "hub": "hub-rap",
+       "ecrans": [
+        "rapports-bibliotheque",
+        "rapports-direction",
+        "rapports-generateur",
+        "rapports-historique"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Pilotage",
+     "rangees": [
+      {
+       "code": "PIL",
+       "label": "Pilotage & analyse",
+       "hub": "hub-pil",
+       "ecrans": [
+        "m2-stats-echographie"
+       ]
+      },
+      {
+       "code": "DASH",
+       "label": "Tableaux de bord par poste",
+       "hub": "hub-dash",
+       "ecrans": [
+        "dash-responsable-radiologie"
+       ]
+      }
+     ]
+    }
+   ],
+   "cartes": [
+    {
+     "domaine": "Système",
+     "rangees": [
+      {
+       "code": "CFG",
+       "label": "Configuration Clinique",
+       "hub": "hub-cfg",
+       "ecrans": [
+        "cfg-tarifs",
+        "cfg-imagerie-catalogue"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "role": "sage_femme",
+   "archive": false,
+   "domaines": [
+    {
+     "domaine": "Accueil",
+     "rangees": [
+      {
+       "code": "M2",
+       "label": "RDV, Visites & Consultations",
+       "hub": "hub-m2",
+       "ecrans": [
+        "m2-agenda",
+        "m2-rendezvous",
+        "m2-file-attente",
+        "m2-file-cabinet",
+        "m2-agenda-medecin",
+        "m2-affichage",
+        "m2-domicile",
+        "m2-registre-appels",
+        "m2-consultations"
+       ]
+      },
+      {
+       "code": "M1",
+       "label": "Patients & constantes",
+       "hub": "hub-m1",
+       "ecrans": [
+        "m1-patients",
+        "m1-constantes",
+        "m1-externe"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Soins",
+     "rangees": [
+      {
+       "code": "M1",
+       "label": "Patients & Dossier médical",
+       "hub": "hub-m1",
+       "ecrans": [
+        "m1-patients",
+        "m1-patient-profil",
+        "m1-externe",
+        "m1-antecedents",
+        "m1-constantes",
+        "m1-reference",
+        "m1-contre-reference"
+       ]
+      },
+      {
+       "code": "M2",
+       "label": "Consultations & prescriptions",
+       "hub": "hub-m2",
+       "ecrans": [
+        "m2-dossiers-consultation",
+        "m2-consultation-fiche",
+        "m2-pathologies",
+        "m2-ordonnances",
+        "m2-prescriptions",
+        "m2-salle-soins"
+       ]
+      },
+      {
+       "code": "M4",
+       "label": "Maternité, Naissances & Décès",
+       "hub": "hub-m4",
+       "ecrans": [
+        "m4-dossier-obstetrical",
+        "m4-maternite",
+        "m4-cpn",
+        "m4-partogramme",
+        "m4-accouchements",
+        "m4-dossier-bebe",
+        "m4-cpon",
+        "m4-planification",
+        "m4-sonu",
+        "m4-ptme",
+        "m4-soins-curatifs",
+        "m4-comptes-rendus",
+        "m4-naissances",
+        "m4-deces"
+       ]
+      },
+      {
+       "code": "M5",
+       "label": "Laboratoire",
+       "hub": "hub-m5",
+       "ecrans": [
+        "m5-demandes-maternite",
+        "m5-resultats",
+        "m5-resultats-comparatif"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Logistique",
+     "rangees": [
+      {
+       "code": "M7",
+       "label": "Achats & Fournisseurs",
+       "hub": "hub-m7",
+       "ecrans": [
+        "m7-besoins"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "RH",
+     "rangees": [
+      {
+       "code": "M10",
+       "label": "Ressources humaines",
+       "hub": "hub-m10",
+       "ecrans": [
+        "m10-propositions-planning",
+        "m10-mes"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Administration",
+     "rangees": [
+      {
+       "code": "RAP",
+       "label": "Rapports & Impression",
+       "hub": "hub-rap",
+       "ecrans": [
+        "rapports-bibliotheque",
+        "rapports-direction",
+        "rapports-generateur",
+        "rapports-historique"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Pilotage",
+     "rangees": [
+      {
+       "code": "PIL",
+       "label": "Pilotage & analyse",
+       "hub": "hub-pil",
+       "ecrans": [
+        "m4-stats-maternite"
+       ]
+      },
+      {
+       "code": "DASH",
+       "label": "Tableaux de bord par poste",
+       "hub": "hub-dash",
+       "ecrans": [
+        "dash-sage-femme"
+       ]
+      }
+     ]
+    }
+   ],
+   "cartes": []
+  },
+  {
+   "role": "responsable_assurance",
+   "archive": false,
+   "domaines": [
+    {
+     "domaine": "Accueil",
+     "rangees": [
+      {
+       "code": "M1",
+       "label": "Patients & constantes",
+       "hub": "hub-m1",
+       "ecrans": [
+        "m1-patients"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Soins",
+     "rangees": [
+      {
+       "code": "M1",
+       "label": "Patients & Dossier médical",
+       "hub": "hub-m1",
+       "ecrans": [
+        "m1-patients",
+        "m1-patient-profil"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Logistique",
+     "rangees": [
+      {
+       "code": "M7",
+       "label": "Achats & Fournisseurs",
+       "hub": "hub-m7",
+       "ecrans": [
+        "m7-besoins"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Finances",
+     "rangees": [
+      {
+       "code": "M8",
+       "label": "Facturation & Caisse",
+       "hub": "hub-m8",
+       "ecrans": [
+        "m8-dashboard",
+        "m8-facturation",
+        "m8-factures",
+        "m8-proforma",
+        "m8-paiements",
+        "m8-reliquats",
+        "m8-remboursements",
+        "m8-facture-avoir",
+        "m8-factures-tiers",
+        "m8-sessions-caisse",
+        "m8-remboursements-caisse"
+       ]
+      },
+      {
+       "code": "M9",
+       "label": "Assurances & Créances",
+       "hub": "hub-m9",
+       "ecrans": [
+        "m9-dashboard",
+        "m9-compagnies",
+        "m9-assures",
+        "m9-conventions",
+        "m9-prises-en-charge",
+        "m9-factures-assureur",
+        "m9-facture-mere",
+        "m9-historique",
+        "m9-creances",
+        "m9-relances"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "RH",
+     "rangees": [
+      {
+       "code": "M10",
+       "label": "Ressources humaines",
+       "hub": "hub-m10",
+       "ecrans": [
+        "m10-propositions-planning",
+        "m10-mes"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Administration",
+     "rangees": [
+      {
+       "code": "RAP",
+       "label": "Rapports & Impression",
+       "hub": "hub-rap",
+       "ecrans": [
+        "rapports-bibliotheque",
+        "rapports-direction",
+        "rapports-generateur",
+        "rapports-historique"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Pilotage",
+     "rangees": [
+      {
+       "code": "DASH",
+       "label": "Tableaux de bord par poste",
+       "hub": "hub-dash",
+       "ecrans": [
+        "dash-responsable-assurance"
+       ]
+      }
+     ]
+    }
+   ],
+   "cartes": []
+  },
+  {
+   "role": "responsable_bloc",
+   "archive": false,
+   "domaines": [
+    {
+     "domaine": "Accueil",
+     "rangees": [
+      {
+       "code": "M1",
+       "label": "Patients & constantes",
+       "hub": "hub-m1",
+       "ecrans": [
+        "m1-patients"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Soins",
+     "rangees": [
+      {
+       "code": "M1",
+       "label": "Patients & Dossier médical",
+       "hub": "hub-m1",
+       "ecrans": [
+        "m1-patients",
+        "m1-patient-profil",
+        "m1-antecedents"
+       ]
+      },
+      {
+       "code": "M3",
+       "label": "Hospitalisation",
+       "hub": "hub-m3",
+       "ecrans": [
+        "m3-cpa",
+        "m3-bloc-cro",
+        "m3-cr-anesthesie",
+        "m3-bloc-checklist"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Logistique",
+     "rangees": [
+      {
+       "code": "M7",
+       "label": "Achats & Fournisseurs",
+       "hub": "hub-m7",
+       "ecrans": [
+        "m7-besoins"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "RH",
+     "rangees": [
+      {
+       "code": "M10",
+       "label": "Ressources humaines",
+       "hub": "hub-m10",
+       "ecrans": [
+        "m10-planning",
+        "m10-propositions-planning",
+        "m10-mes"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Administration",
+     "rangees": [
+      {
+       "code": "M13",
+       "label": "Administration & Ambulance",
+       "hub": "hub-m13",
+       "ecrans": [
+        "adm-validations"
+       ]
+      }
+     ]
+    },
+    {
+     "domaine": "Pilotage",
+     "rangees": [
+      {
+       "code": "PIL",
+       "label": "Pilotage & analyse",
+       "hub": "hub-pil",
+       "ecrans": [
+        "m3-stats-bloc"
+       ]
+      },
+      {
+       "code": "DASH",
+       "label": "Tableaux de bord par poste",
+       "hub": "hub-dash",
+       "ecrans": [
+        "dash-chirurgien",
+        "dash-responsable-bloc"
+       ]
+      }
+     ]
+    }
+   ],
+   "cartes": []
   }
  ]
 }

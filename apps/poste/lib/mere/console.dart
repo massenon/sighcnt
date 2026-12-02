@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:sigh_domaine/sigh_domaine.dart' show mobFonctions, mobLibelleFonction;
+import 'package:sigh_domaine/sigh_domaine.dart' show hosServicesDeSoins, mobFonctions, mobFonctionsDirection, mobLibelleFonction, mobLibelleFonctionDirection, mobLibelleProfilDirection, mobProfilDirection, repPhraseValiditeCode;
 
 import '../core/jetons_shell.dart';
 import '../core/theme.dart';
 import '../kit/kit.dart';
 import 'client_mere.dart';
 
-/// CONSOLE DU POSTE MÈRE — DAF / administrateur (spec §13). Elle ne décide de rien : elle montre l'état que la mère
+/// CONSOLE DU POSTE MÈRE : DAF et administrateur (spec §13). Elle ne décide de rien : elle montre l'état que la mère
 /// annonce et appelle les gestes que la mère accepte ; tout refus s'affiche avec la cause nommée par la mère.
 /// Les conflits (qui contiennent des données de santé) s'arbitrent ICI et nulle part ailleurs : le panneau en ligne
 /// n'en montre que le nombre.
@@ -43,6 +43,7 @@ class _ConsoleMereState extends State<ConsoleMere> {
   // Les champs de la maintenance vivent dans l'état : la console se rafraîchit toutes les 3 s et ne doit pas vider la saisie.
   final TextEditingController _confirmation = TextEditingController();
   final TextEditingController _secondProfil = TextEditingController();
+  final TextEditingController _motifReinit = TextEditingController();
 
   DateTime _maintenant() => (widget.maintenant ?? DateTime.now)();
 
@@ -58,6 +59,7 @@ class _ConsoleMereState extends State<ConsoleMere> {
     _minuterie?.cancel();
     _confirmation.dispose();
     _secondProfil.dispose();
+    _motifReinit.dispose();
     super.dispose();
   }
 
@@ -98,7 +100,7 @@ class _ConsoleMereState extends State<ConsoleMere> {
       length: 5,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('SIGH-CNT — Poste mère'),
+          title: Text('SIGH-CNT : Poste mère'),
           bottom: const TabBar(isScrollable: true, tabs: [
             Tab(text: 'Supervision'),
             Tab(text: 'Appareils'),
@@ -267,9 +269,8 @@ class _ConsoleMereState extends State<ConsoleMere> {
       ];
 
   Widget _journalVue() {
-    if (_journal.isEmpty) {
+    if (_journal.isEmpty)
       return const Center(child: Text('Aucun évènement enregistré.'));
-    }
     return ListView(
       padding: const EdgeInsets.all(16),
       children: _journal
@@ -367,6 +368,8 @@ class _ConsoleMereState extends State<ConsoleMere> {
     // E1600 : pour un mobile, la console affecte le PROFIL et la FONCTION du soignant ; le téléphone les reçoit de la mère et ne peut plus les déclarer.
     var profil = 'soignant';
     var fonction = mobFonctions.first;
+    var fonctionDirection = mobFonctionsDirection.isEmpty ? '' : mobFonctionsDirection.first;
+    var service = '';
     final etiquette = await afficherModale<String>(
       context,
       titre: mobile ? 'Appairer un mobile' : 'Appairer un poste',
@@ -382,7 +385,7 @@ class _ConsoleMereState extends State<ConsoleMere> {
               key: const Key('console-profil'),
               libelle: 'Profil du téléphone',
               valeur: profil,
-              options: const [OptionChamp('soignant', 'Soignant'), OptionChamp('reception', 'Réception de secours')],
+              options: const [OptionChamp('soignant', 'Soignant'), OptionChamp('reception', 'Réception de secours'), OptionChamp(mobProfilDirection, mobLibelleProfilDirection)],
               surChange: (v) => majEtat(() => profil = v),
             ),
             if (profil == 'soignant') ...[
@@ -395,9 +398,27 @@ class _ConsoleMereState extends State<ConsoleMere> {
                 options: [for (final f in mobFonctions) OptionChamp(f, mobLibelleFonction(f))],
                 surChange: (v) => majEtat(() => fonction = v),
               ),
-              const SizedBox(height: 4),
-              const Text('La fonction est fixée par ce code : le téléphone ne peut ni la choisir ni la changer.',
-                  style: TextStyle(color: JetonsShell.slate500, fontSize: 12, height: 16 / 12)),
+              // Textes d'aide retirés (Direction, 25/11/2026, images 173 et 174) : purement explicatifs.
+              const SizedBox(height: 12),
+              const LibelleChamp('Service du soignant (aile) pour « Mon service »'),
+              SelecteurSigh(
+                key: const Key('console-service'),
+                libelle: 'Service du soignant',
+                valeur: service,
+                options: [const OptionChamp('', 'Aucun service (pas de « Mon service »)'), for (final s in hosServicesDeSoins()) OptionChamp(s, s)],
+                surChange: (v) => majEtat(() => service = v),
+              ),
+            ],
+            if (profil == mobProfilDirection) ...[
+              const SizedBox(height: 12),
+              const LibelleChamp('Rôle de la Direction sur le téléphone'),
+              SelecteurSigh(
+                key: const Key('console-fonction-direction'),
+                libelle: 'Rôle de la Direction sur le téléphone',
+                valeur: fonctionDirection,
+                options: [for (final f in mobFonctionsDirection) OptionChamp(f, mobLibelleFonctionDirection(f))],
+                surChange: (v) => majEtat(() => fonctionDirection = v),
+              ),
             ],
           ],
         ]),
@@ -408,18 +429,23 @@ class _ConsoleMereState extends State<ConsoleMere> {
       ],
     );
     if (etiquette == null || etiquette.isEmpty || !mounted) return;
-    // Reprise sighcbg R92 : le navigateur RACINE est pris AVANT l'attente. Un code de téléphone attend le relais ; si la console est reconstruite pendant ce temps,
-    // son contexte n'est plus monté alors que le code est déjà consommé : l'affichage ne doit jamais dépendre de lui.
+    // Le navigateur RACINE est pris AVANT l'attente. Un code de téléphone attend le relais ; si la console est reconstruite pendant ce temps, son contexte n'est plus monté alors que le code est
+    // déjà consommé : l'affichage ne doit jamais dépendre de lui (reprise R92).
     final racine = Navigator.of(context, rootNavigator: true).context;
     try {
       final String code;
       String? cle;
+      int? validite;
       if (mobile) {
-        final r = await widget.client.codeMobile(etiquette, profil: profil, fonction: profil == 'soignant' ? fonction : null);
+        final r = await widget.client.codeMobileEmis(etiquette,
+            profil: profil, fonction: profil == 'soignant' ? fonction : (profil == mobProfilDirection ? fonctionDirection : null), service: profil == 'soignant' && service.isNotEmpty ? service : null);
         code = r.code;
         cle = r.cle;
+        validite = r.validiteSecondes;
       } else {
-        code = await widget.client.codeAppareil(etiquette);
+        final r = await widget.client.emettreCodeAppareil(etiquette);
+        code = r.code;
+        validite = r.validiteSecondes;
       }
       if (!racine.mounted) return;
       await afficherModale<void>(
@@ -429,8 +455,7 @@ class _ConsoleMereState extends State<ConsoleMere> {
         corps: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           SelectableText(code,
               style: const TextStyle(color: JetonsShell.slate900, fontSize: 32, fontWeight: FontWeight.w700, letterSpacing: 4)),
-          const Text('À usage unique, valable 15 minutes.',
-              style: TextStyle(color: JetonsShell.slate600, fontSize: 14, height: 20 / 14)),
+          Text(repPhraseValiditeCode(validite), style: const TextStyle(color: JetonsShell.slate600, fontSize: 14, height: 20 / 14)),
           if (cle != null) ...[
             const SizedBox(height: 12),
             const Text('Clé de la clinique à saisir sur le téléphone (ne jamais l’envoyer par messagerie) :',
@@ -448,9 +473,8 @@ class _ConsoleMereState extends State<ConsoleMere> {
 
   // --- Conflits ----------------------------------------------------------------------------------------------------
   Widget _conflitsVue() {
-    if (_conflits.isEmpty) {
+    if (_conflits.isEmpty)
       return const Center(child: Text('Aucun conflit à régulariser.'));
-    }
     return ListView(
         padding: const EdgeInsets.all(16),
         children: _conflits.map((c) {
@@ -462,13 +486,13 @@ class _ConsoleMereState extends State<ConsoleMere> {
                   children: [
                     Text(
                         c.estDoublon
-                            ? 'Doublon possible — ${c.collection}'
-                            : 'Conflit — ${c.collection} · champ « ${c.champ} »',
+                            ? 'Doublon possible : ${c.collection}'
+                            : 'Conflit : ${c.collection}, champ « ${c.champ} »',
                         style: Theme.of(context).textTheme.titleSmall),
                     const SizedBox(height: 6),
                     if (c.estDoublon)
                       Text(
-                          'Fiche existante : ${c.a}\nFiche créée : ${c.b}\nLe code patient attribué ne change jamais (RG-01) ; une fusion se fait par une nouvelle opération.')
+                          'Fiche existante : ${c.a}\nFiche créée : ${c.b}\nLe code patient attribué ne change jamais ; une fusion se fait par une nouvelle opération.')
                     else
                       Text(
                           'Version A (déjà enregistrée) : ${c.a}\nVersion B (proposée) : ${c.b}'),
@@ -510,16 +534,17 @@ class _ConsoleMereState extends State<ConsoleMere> {
               child: const Text('Renvoyer')),
         ),
       ),
+      ...[
       const SizedBox(height: 12),
       Card(
         child: Padding(
           padding: const EdgeInsets.all(16),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Réinitialiser les données de test',
+            Text('Archiver le jeu de démonstration',
                 style: Theme.of(context).textTheme.titleMedium),
             const Text(
-                'Vide l’activité (patients, factures, stocks mouvementés…) et conserve ce qui fait fonctionner le logiciel (référentiels, comptes, droits, tarifs). Une sauvegarde préalable est toujours faite. La commande n’est disponible que pendant une fenêtre ouverte par l’administrateur.'),
+                'Archive l’activité de démonstration (patients, factures, stocks mouvementés, brouillons…) sans rien supprimer et conserve ce qui fait fonctionner le logiciel (référentiels, comptes, droits, tarifs). Une sauvegarde préalable est toujours faite. La commande n’est disponible que pendant une fenêtre ouverte par l’administrateur. La suppression physique se fait à l’écran « Réinitialisation de production ».'),
             SwitchListTile(
                 value: e.reinitOuverte,
                 onChanged: (v) =>
@@ -535,6 +560,10 @@ class _ConsoleMereState extends State<ConsoleMere> {
                   decoration: const InputDecoration(
                       labelText:
                           'Second profil confirmant (Direction)')),
+              TextField(
+                  controller: _motifReinit,
+                  decoration: const InputDecoration(
+                      labelText: 'Motif de l’archivage (obligatoire)')),
               const SizedBox(height: 8),
               FilledButton(
                 style:
@@ -542,10 +571,11 @@ class _ConsoleMereState extends State<ConsoleMere> {
                 onPressed: () => _geste(() async {
                   final sauv = await widget.client.reinitialiser(
                       confirmation: _confirmation.text,
-                      second: _secondProfil.text);
-                  if (mounted) ToastsSigh.afficher(context, 'Réinitialisé. Sauvegarde : $sauv', type: TypeToast.succes);
+                      second: _secondProfil.text,
+                      motif: _motifReinit.text.trim());
+                  if (mounted) ToastsSigh.afficher(context, 'Jeu de démonstration archivé. Sauvegarde : $sauv', type: TypeToast.succes);
                 }),
-                child: const Text('Réinitialiser'),
+                child: const Text('Archiver'),
               ),
             ] else
               const Text(
@@ -554,6 +584,7 @@ class _ConsoleMereState extends State<ConsoleMere> {
           ]),
         ),
       ),
+      ],
     ]);
   }
 }

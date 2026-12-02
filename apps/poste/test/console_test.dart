@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sigh_domaine/sigh_domaine.dart' show IdentiteClinique;
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:sigh_poste/kit/kit.dart';
@@ -86,17 +87,15 @@ class FauxService {
   http.Client client() => MockClient((req) async {
         appels.add(
             '${req.method} ${req.url.path}${req.body.isEmpty ? '' : ' ${req.body}'}');
-        if (req.headers['x-admin'] != 'secret') {
+        if (req.headers['x-admin'] != 'secret')
           return http.Response(
               jsonEncode({
                 'code': 'admin_requis',
                 'motif': 'Accès administrateur requis.'
               }),
               403);
-        }
-        if (refus != null && req.method == 'POST') {
+        if (refus != null && req.method == 'POST')
           return http.Response(jsonEncode(refus), 422);
-        }
         switch ('${req.method} ${req.url.path}') {
           case 'GET /admin/etat':
             return http.Response(jsonEncode(etat), 200);
@@ -280,34 +279,37 @@ void main() {
   });
 
   testConsole(
-      'maintenance : fenêtre fermée → la réinitialisation est ABSENTE ; ouverte → saisie préservée',
+      'maintenance : fenêtre fermée → l’archivage est ABSENT ; ouverte → saisie préservée, motif transmis, mode archiver',
       (t) async {
     final f = await monter(t);
     await t.tap(find.text('Maintenance'));
     await t.pumpAndSettle();
-    expect(find.widgetWithText(FilledButton, 'Réinitialiser'), findsNothing);
+    expect(find.widgetWithText(FilledButton, 'Archiver'), findsNothing);
     expect(find.textContaining('absente, pas grisée'), findsOneWidget);
     f.etat = {...f.etat, 'reinit_ouverte': true};
     await t.tap(find.byType(Switch)); // la mère répond ensuite « ouverte »
     await t.pumpAndSettle();
     expect(f.appels.any((a) => a.startsWith('POST /admin/reinit-fenetre')),
         isTrue);
-    expect(find.widgetWithText(FilledButton, 'Réinitialiser'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Archiver'), findsOneWidget);
     await t.enterText(
         find.widgetWithText(
             TextField, 'Tapez le nom de la clinique pour confirmer'),
-        'NASSIERA TOO');
+        IdentiteClinique.confirmationReinit);
     await t.enterText(
         find.widgetWithText(
             TextField, 'Second profil confirmant (Direction)'),
         'DAF');
-    await t.tap(find.widgetWithText(FilledButton, 'Réinitialiser'));
+    await t.enterText(find.widgetWithText(TextField, 'Motif de l’archivage (obligatoire)'), 'Mise en production');
+    await t.tap(find.widgetWithText(FilledButton, 'Archiver'));
     await t.pumpAndSettle();
     expect(
         f.appels.any((a) =>
             a.startsWith('POST /admin/reinitialiser') &&
-            a.contains('NASSIERA TOO') &&
-            a.contains('DAF')),
+            a.contains(IdentiteClinique.confirmationReinit) &&
+            a.contains('DAF') &&
+            a.contains('archiver') &&
+            a.contains('Mise en production')),
         isTrue);
   });
 

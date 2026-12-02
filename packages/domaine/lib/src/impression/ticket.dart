@@ -5,22 +5,33 @@ import 'identite.dart';
 class LigneTicket {
   const LigneTicket.texte(this.gauche, {this.style = StyleLigne.normal})
       : droite = null,
-        gras = false;
+        gras = false,
+        cellules = null;
   const LigneTicket.paire(this.gauche, String this.droite, {this.gras = false})
-      : style = StyleLigne.normal;
+      : style = StyleLigne.normal,
+        cellules = null;
+
+  /// Une ligne de TABLEAU : désignation, quantité, prix unitaire, montant (le ticket de caisse de la clinique).
+  const LigneTicket.colonnes(List<String> this.cellules, {this.gras = false})
+      : gauche = '',
+        droite = null,
+        style = StyleLigne.normal;
 
   final String gauche;
   final String? droite;
   final bool gras;
   final StyleLigne style;
+  final List<String>? cellules;
+
+  bool get estTableau => cellules != null;
 
   bool get estPaire => droite != null;
 
   /// Forme du vecteur de la maquette : « gauche|droite » ou texte seul.
-  String get brut => estPaire ? '$gauche|$droite' : gauche;
+  String get brut => estTableau ? cellules!.join('|') : (estPaire ? '$gauche|$droite' : gauche);
 }
 
-enum StyleLigne { normal, titre, centre, centreGras, lettres, separateur, fin }
+enum StyleLigne { normal, titre, centre, centreGras, lettres, separateur, fin, cadreTitre, cadre, entete, fiscal }
 
 class LigneArticle {
   const LigneArticle(
@@ -64,6 +75,9 @@ class EntreeTicket {
     this.reste,
     this.baseMecef,
     this.mecef,
+    this.service,
+    this.patient,
+    this.fonctionOperateur,
   });
 
   final String operateur;
@@ -84,6 +98,11 @@ class EntreeTicket {
   final num? reste;
   final num? baseMecef;
   final BlocMecef? mecef;
+
+  /// Le ticket de caisse de la clinique : le service où l'acte a été fait, le nom du patient (toujours, même au comptant) et la fonction de l'agent qui encaisse.
+  final String? service;
+  final String? patient;
+  final String? fonctionOperateur;
 }
 
 const _sep = '--------------------------------';
@@ -171,5 +190,63 @@ List<LigneTicket> lignesTicket(EntreeTicket o, {IdentiteImprimee identite = Iden
   l.add(sep);
   l.add(LigneTicket.texte(identite.formulePolitesse,
       style: StyleLigne.centreGras));
+  return l;
+}
+
+String _deux(int n) => n.toString().padLeft(2, '0');
+
+/// LE TICKET DE CAISSE DE LA CLINIQUE (Direction, 27/11/2026, d'après le ticket du système existant) : cadre d'identité, « Ticket N° », date et heure à la seconde, service,
+/// prise en charge, patient, tableau DÉSIGNATION · QTÉ · P.U. · MONTANT, total, prise en charge, montant à payer, payé, monnaie rendue, formule de politesse, fonction de
+/// l'agent. Un ticket NORMALISÉ ajoute, sous le tableau, le bloc fiscal (NIM, code MECeF/DGI, compteurs, heure). Chaque champ vide n'imprime ni sa ligne ni son libellé.
+List<LigneTicket> lignesTicketCaisse(EntreeTicket o, {IdentiteImprimee identite = IdentiteImprimee.semence}) {
+  final tel = identite.telephones.isEmpty ? '' : 'Tel ${identite.telephones.first}';
+  final adresse = identite.adresse.trim();
+  final l = <LigneTicket>[
+    LigneTicket.texte(identite.nomCourt, style: StyleLigne.cadreTitre),
+    if (adresse.isNotEmpty) LigneTicket.texte(adresse, style: StyleLigne.cadre),
+    if (identite.bp.isNotEmpty || tel.isNotEmpty)
+      LigneTicket.texte([identite.bp, tel].where((t) => t.isNotEmpty).join('  '), style: StyleLigne.cadre),
+    LigneTicket.texte('Ticket N° ${o.numero}', style: StyleLigne.titre),
+    LigneTicket.texte(
+        'Date: ${dateFR(o.date)} à ${_deux(o.date.hour)}:${_deux(o.date.minute)}:${_deux(o.date.second)}',
+        style: StyleLigne.entete),
+    if ((o.service ?? '').trim().isNotEmpty) LigneTicket.texte('Service: ${o.service}', style: StyleLigne.entete),
+    if ((o.assureur ?? '').trim().isNotEmpty) LigneTicket.texte('PEC: ${o.assureur}', style: StyleLigne.entete),
+    if ((o.dossier ?? '').trim().isNotEmpty) LigneTicket.texte('N° Patient: ${o.dossier}', style: StyleLigne.entete),
+    if ((o.patient ?? o.assure ?? '').trim().isNotEmpty) LigneTicket.texte('Patient: ${o.patient ?? o.assure}', style: StyleLigne.entete),
+    const LigneTicket.colonnes(['DESIGNATION', 'QTE', 'P.U.', 'MONTANT'], gras: true),
+  ];
+  for (final a in o.lignes) {
+    l.add(LigneTicket.colonnes([
+      a.designation,
+      nombre(a.quantite),
+      money(a.prixUnitaire, avecDevise: false),
+      money(a.montant, avecDevise: false),
+    ]));
+  }
+  l.add(LigneTicket.paire('TOTAL', money(o.total, avecDevise: false), gras: true));
+  if (_vrai(o.remise)) l.add(LigneTicket.paire('Remise', '- ${money(o.remise, avecDevise: false)}'));
+  if (_vrai(o.partAssureur)) l.add(LigneTicket.paire('Prise en charge', money(o.partAssureur, avecDevise: false)));
+  if (_vrai(o.partNonAssuree)) l.add(LigneTicket.paire('dont non assurée', money(o.partNonAssuree, avecDevise: false)));
+  l.add(LigneTicket.paire('MONTANT A PAYER', money(o.partPatient, avecDevise: false), gras: true));
+  if (o.regle != null) l.add(LigneTicket.paire('Montant payé :', money(o.regle, avecDevise: false)));
+  final rendu = o.rendu ?? (o.regle != null ? (o.regle! - o.partPatient).clamp(0, double.infinity) : null);
+  if (rendu != null) l.add(LigneTicket.paire('Monnaie Rendue', money(rendu, avecDevise: false)));
+  final due = o.reste ?? (o.regle != null ? (o.partPatient - o.regle!).clamp(0, double.infinity) : null);
+  if (due != null && due > 0) l.add(LigneTicket.paire('TOTAL DÛ', money(due, avecDevise: false), gras: true));
+  final m = o.mecef;
+  if (m != null) {
+    l.addAll([
+      const LigneTicket.texte(_sep, style: StyleLigne.separateur),
+      if (identite.ifu.isNotEmpty) LigneTicket.texte('IFU ${identite.ifu}', style: StyleLigne.fiscal),
+      LigneTicket.texte('NIM : ${m.nim ?? 'non reçu'}', style: StyleLigne.fiscal),
+      LigneTicket.texte('CODE DGI : ${m.code ?? 'non reçu'}', style: StyleLigne.fiscal),
+      LigneTicket.texte('CPT : ${m.compteurs ?? 'non reçu'}', style: StyleLigne.fiscal),
+      LigneTicket.texte('HEURE : ${m.heure ?? heure(o.date)}', style: StyleLigne.fiscal),
+    ]);
+    if (_vrai(o.baseMecef)) l.add(LigneTicket.texte('BASE MECeF : ${money(o.baseMecef, avecDevise: false)}', style: StyleLigne.fiscal));
+  }
+  if (identite.formulePolitesse.isNotEmpty) l.add(LigneTicket.texte(identite.formulePolitesse, style: StyleLigne.centreGras));
+  if ((o.fonctionOperateur ?? '').trim().isNotEmpty) l.add(LigneTicket.texte(o.fonctionOperateur!, style: StyleLigne.centre));
   return l;
 }

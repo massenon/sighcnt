@@ -4,16 +4,16 @@
  * -----------------------------------------------------------------------------
  *   node build/vecteurs-comptabilite-b.js      (sous flock /tmp/sigh-banc.lock ; SIGH_PORT_PHP=<port inhabituel 100xx>)
  *
- * Le JEU du poste (apps/poste/assets/donnees/jeu) est posé dans le magasin de la maquette ; l'horloge de la page est décalée au 30/10/2026 10 h.
+ * Le JEU du poste (apps/poste/test/fixtures/jeu_demo) est posé dans le magasin de la maquette ; l'horloge de la page est décalée au 30/10/2026 10 h.
  * Les écrans sont MONTÉS, lus comme l'agent les lit, et leurs gestes sont ACCOMPLIS par les boutons.
- * Sorties (ENGENDRÉES) : packages/domaine/test/vecteurs/comptabilite_b.json, packages/domaine/lib/src/comptabilite/cpb_liasse.dart (la liasse DÉPOSÉE,
- * `SIGH.liasse`) et cpb_donnees.dart (`D.RUBRIQUES_RESULTAT`, `D.NATURE_CHARGE`). Jamais recopiés à la main.
+ * Sorties (ENGENDRÉES) : packages/domaine/test/vecteurs/comptabilite_b.json et packages/domaine/lib/src/comptabilite/cpb_donnees.dart (`D.RUBRIQUES_RESULTAT`, `D.NATURE_CHARGE`).
+ * La liasse DÉPOSÉE (`SIGH.liasse`) n'est plus engendrée dans le code : c'est un document importé en base. Jamais recopiés à la main.
  * ========================================================================== */
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
-const JEU_DIR = path.join(ROOT, '..', 'apps/poste/assets/donnees/jeu');
+const JEU_DIR = path.join(ROOT, '..', 'apps/poste/test/fixtures/jeu_demo');
 const NOMS = ['ecritures', 'comptes', 'banques', 'centresCouts', 'depenses', 'factures', 'budgets', 'immobilisations', 'rapprochements'];
 const jeu = {};
 NOMS.forEach((n) => { jeu[n] = JSON.parse(fs.readFileSync(path.join(JEU_DIR, n + '.json'), 'utf8')); });
@@ -533,16 +533,13 @@ function litDart(v, ind) {
     ecrire('packages/domaine/test/vecteurs/comptabilite_b.json', Object.assign({}, sortie, { donnees: undefined }));
     const d = sortie.donnees;
     const entete = (what) => `// ENGENDRÉ par prototype_html/build/vecteurs-comptabilite-b.js — NE PAS ÉDITER. ${what}\nlibrary;\n\n`;
-    fs.writeFileSync(path.join(ROOT, '..', 'packages/domaine/lib/src/comptabilite/cpb_liasse.dart'),
-      entete('La liasse fiscale DÉPOSÉE à la DGI le 15/05/2026 (code BK505416) — `SIGH.liasse` de prototype_html/assets/js/data-liasse.js : structure du formulaire\n// (références, libellés, ordre, sous-totaux) ET valeurs déposées (exercice N = 2025, N-1 = 2024). Des faits : ils se citent, ils ne se recalculent pas.\n// Les écarts internes du document (`ECARTS`) sont CONSERVÉS, non arbitrés.')
-      + '/// `SIGH.liasse` : DEPOT, BILAN_ACTIF, BILAN_PASSIF, RESULTAT, FLUX, DISPONIBILITES, SYNTHESE, NOTES_SYNTHESE, ECARTS.\n'
-      + 'const Map<String, Object?> cpbLiasse = ' + litDart(d.liasse, 0) + ';\n');
+    // La liasse déposée n'est plus engendrée dans le code (`cpb_liasse.dart` supprimé) : c'est un document importé en base (`documents_fiscaux.dart`).
     fs.writeFileSync(path.join(ROOT, '..', 'packages/domaine/lib/src/comptabilite/cpb_donnees.dart'),
       entete('`D.RUBRIQUES_RESULTAT` (la cascade des soldes de gestion) et `D.NATURE_CHARGE` (la répartition fixe / variable PROPOSÉE — un jugement de gestion,\n// non une donnée du plan comptable) de prototype_html/assets/js/data.js.')
       + 'const List<Map<String, Object?>> cpbRubriquesResultat = ' + litDart(d.rubriquesResultat, 0) + ';\n\n'
       + "/// Préfixe de compte → `fixe` ou `variable` (le préfixe le plus long l'emporte). `aValider` et `note` sont lus à part.\n"
       + 'const Map<String, Object?> cpbNatureChargeReferentiel = ' + litDart(d.natureCharge, 0) + ';\n');
-    console.log('  écrit : cpb_liasse.dart, cpb_donnees.dart, comptabilite_b.json');
+    console.log('  écrit : cpb_donnees.dart, comptabilite_b.json');
     if (m.erreurs.length) console.log('  avertissements : ' + m.erreurs.slice(0, 5).join(' | '));
   } finally { await m.fermer(); }
 })().catch((e) => { console.error(e); process.exit(1); });

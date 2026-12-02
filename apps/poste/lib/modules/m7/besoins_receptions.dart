@@ -184,6 +184,9 @@ class _EtatModaleReception extends State<_ModaleReception> {
   late final ControleurFormulaire _f;
   late final List<Fiche> _lignes;
   late final List<TextEditingController> _recus;
+  /// Lot et péremption relevés sur le bon de livraison, par ligne (facultatifs : modèle SoBAPS, « Lot : ... Exp : ... »).
+  late final List<TextEditingController> _lots;
+  late final List<TextEditingController> _peremptions;
 
   @override
   void initState() {
@@ -193,6 +196,8 @@ class _EtatModaleReception extends State<_ModaleReception> {
     _recus = [
       for (final l in _lignes) TextEditingController(text: '${l['quantite']}')
     ];
+    _lots = [for (final _ in _lignes) TextEditingController()];
+    _peremptions = [for (final _ in _lignes) TextEditingController()];
     _f = ControleurFormulaire([
       const ChampDef(
           nom: 'referenceBL',
@@ -215,8 +220,8 @@ class _EtatModaleReception extends State<_ModaleReception> {
           col: ColChamp.plein),
     ], {
       'date': iso(widget.contexte.aujourdhui),
-      'controleur1': 'MAMAN Zoukanéri',
-      'controleur2': 'DIEYABIDI Aïssatou',
+      'controleur1': paiSignataire(widget.contexte.magasin.collection('personnel').actives, PaiQualite.gestionnaireStock) ?? '',
+      'controleur2': paiSignataire(widget.contexte.magasin.collection('personnel').actives, PaiQualite.pharmacien) ?? '',
     });
     for (final r in _recus) {
       r.addListener(() => setState(() {}));
@@ -226,7 +231,7 @@ class _EtatModaleReception extends State<_ModaleReception> {
   @override
   void dispose() {
     _f.dispose();
-    for (final r in _recus) {
+    for (final r in [..._recus, ..._lots, ..._peremptions]) {
       r.dispose();
     }
     super.dispose();
@@ -247,12 +252,21 @@ class _EtatModaleReception extends State<_ModaleReception> {
       for (final (i, l) in _lignes.indexed) '${l['produitId']}': _recu(i)
     };
     final produitsCol = c.magasin.collection('produits');
-    final calc = calculerReception(
-        commande: widget.commande,
-        recus: recus,
-        entete: v,
-        produits: produitsCol.actives,
-        mouvements: c.magasin.collection('mouvements').toutes);
+    final ReceptionCalculee calc;
+    try {
+      calc = calculerReception(
+          commande: widget.commande,
+          recus: recus,
+          entete: v,
+          produits: produitsCol.actives,
+          mouvements: c.magasin.collection('mouvements').toutes,
+          lots: {
+            for (final (i, l) in _lignes.indexed) '${l['produitId']}': (lot: _lots[i].text, peremption: _peremptions[i].text)
+          });
+    } on RefusReception catch (e) {
+      dire(widget.ecran, '${e.code} : ${e.message}', type: TypeToast.erreur, detail: e.geste);
+      return;
+    }
     final annulations = <VoidCallback>[];
     final bl = c.magasin
         .collection('livraisons')
@@ -348,6 +362,8 @@ class _EtatModaleReception extends State<_ModaleReception> {
               1: FlexColumnWidth(1),
               2: FixedColumnWidth(120),
               3: FlexColumnWidth(1),
+              4: FixedColumnWidth(130),
+              5: FixedColumnWidth(150),
             }, children: [
               TableRow(
                   decoration: const BoxDecoration(color: JetonsShell.slate50),
@@ -356,6 +372,8 @@ class _EtatModaleReception extends State<_ModaleReception> {
                     tete('Commandé', droite: true),
                     tete('Reçu', droite: true),
                     tete('Écart', droite: true),
+                    tete('Lot'),
+                    tete('Péremption'),
                   ]),
               for (final (i, l) in _lignes.indexed)
                 TableRow(
@@ -399,6 +417,17 @@ class _EtatModaleReception extends State<_ModaleReception> {
                                         : JetonsShell.danger600));
                           }),
                           droite: true),
+                      cel(SizedBox(
+                          width: 110,
+                          child: TextField(
+                              key: Key('lot:$i'), controller: _lots[i], style: styleSaisie, decoration: decorationChamp()))),
+                      cel(SizedBox(
+                          width: 130,
+                          child: TextField(
+                              key: Key('peremption:$i'),
+                              controller: _peremptions[i],
+                              style: styleSaisie,
+                              decoration: decorationChamp(indicatif: 'AAAA-MM-JJ')))),
                     ]),
             ]),
           ),

@@ -7,6 +7,7 @@ import '../../donnees/magasin.dart';
 import '../../impression/apercu.dart';
 import '../../impression/piece.dart';
 import '../../kit/kit.dart';
+import '../../kit/sigle_unique.dart';
 import '../../shell/contexte_ecran.dart';
 
 /// `SIGH.kit.crud()` AVEC son formulaire de création et d'édition (`openForm`), tel que `m7-fournisseurs` l'emploie. Le `CrudSigh` du kit n'a
@@ -35,6 +36,7 @@ class CrudFormulaireSigh extends StatefulWidget {
     this.prefixeId = 'ID',
     this.valeursCreation = const {},
     this.provenance,
+    this.sigle,
   });
 
   final CollectionMagasin collection;
@@ -49,6 +51,9 @@ class CrudFormulaireSigh extends StatefulWidget {
   final Fiche Function(Map<String, Object?> saisie) versFiche;
   final Map<String, Object?> valeursCreation;
   final String prefixeId;
+
+  /// Le champ du sigle ou du code court unique : la règle [sigleUnique] du domaine s'applique à l'enregistrement.
+  final SigleUnique? sigle;
 
   /// `cfg.source` (`K.source`) : la provenance de la donnée, en pied d'écran.
   final String? provenance;
@@ -94,6 +99,7 @@ class _CrudFormulaireSighState extends State<CrudFormulaireSigh> {
       record: record,
       prefixeId: widget.prefixeId,
       valeursCreation: widget.valeursCreation,
+      sigle: widget.sigle,
       identifiant: _identifiant);
 
   Future<void> _archiver(BuildContext ctx, List<Fiche> fiches) async {
@@ -200,10 +206,10 @@ class _CrudFormulaireSighState extends State<CrudFormulaireSigh> {
       nomExport: widget.collection.nom,
       triInitial: widget.triInitial,
       sensInitial: widget.sensInitial,
-      libelleRecherche: 'Rechercher un ${widget.entite}…',
+      libelleRecherche: rechercherEntite(widget.entite),
       messageVide: archive
           ? 'Aucun enregistrement archivé.'
-          : 'Aucun ${widget.entite} enregistré.',
+          : aucuneEntiteEnregistree(widget.entite),
       indiceVide: archive
           ? null
           : 'Utiliser le bouton « Nouveau » pour créer le premier enregistrement.',
@@ -290,7 +296,7 @@ class _CrudFormulaireSighState extends State<CrudFormulaireSigh> {
       OngletsSigh(onglets: [
         OngletDef(
             id: 'liste',
-            libelle: 'Tous les $_p',
+            libelle: tousLesEntites(widget.entite, _p),
             compte: actives.length,
             construire: (ctx) => _tableau(ctx, c, archive: false)),
         OngletDef(
@@ -340,6 +346,7 @@ void ouvrirFormulaireFiche(
   String prefixeId = 'ID',
   Map<String, Object?> valeursCreation = const {},
   bool detailMessage = true,
+  SigleUnique? sigle,
 }) {
   final edition = record != null;
   final controleur = ControleurFormulaire(champs, {
@@ -350,7 +357,7 @@ void ouvrirFormulaireFiche(
       ...valeursCreation,
   });
   afficherModale<void>(ctx,
-      titre: edition ? 'Modifier l’enregistrement' : 'Nouveau $entite',
+      titre: edition ? 'Modifier l’enregistrement' : nouvelleEntite(entite),
       sousTitre: edition
           ? (identifiant(record).isEmpty ? '${record['id']}' : identifiant(record))
           : 'Les champs marqués d’un astérisque sont obligatoires.',
@@ -380,6 +387,11 @@ void ouvrirFormulaireFiche(
                         type: TypeToast.erreur);
                     return;
                   }
+                  if (sigle != null) {
+                    final s = appliquerSigleUnique(ctx, sigle, collection, valeurs, record);
+                    if (s == null) return;
+                    valeurs = s;
+                  }
                   final VoidCallback annuler;
                   final String ref;
                   if (edition) {
@@ -397,7 +409,7 @@ void ouvrirFormulaireFiche(
                       ctx,
                       edition
                           ? 'Modifications enregistrées.'
-                          : 'Nouveau $entite créé.',
+                          : entiteCreee(entite),
                       type: TypeToast.succes,
                       detail: detailMessage && ref.isNotEmpty ? ref : null,
                       annuler: annuler);
@@ -410,7 +422,7 @@ Future<void> archiverAvecMotif(BuildContext ctx, CollectionMagasin collection, F
   final motif = await confirmerAvecMotif(ctx,
       titre: 'Archiver cet enregistrement ?',
       message:
-          'Archivage logique (RG-14) : la donnée reste consultable et l’opération est annulable.',
+          'Archivage logique : la donnée reste consultable et l’opération est annulable.',
       libelleOk: 'Archiver',
       dangereux: true);
   if (motif == null || !ctx.mounted) return;

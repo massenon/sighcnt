@@ -48,7 +48,7 @@ void main() {
         }
       });
     }
-    test('une demande archivée ne compte pas (RG-14)', () {
+    test('une demande archivée ne compte pas', () {
       final d = liste(liste(v['registre'])[0]['demandes']);
       final avec = [...d, {...d.first, 'statut': 'archive'}];
       expect(comptesParEtat(avec), comptesParEtat(d));
@@ -195,7 +195,7 @@ void main() {
         expect(r.tacheExamen['factureId'], r.facture['id']);
       });
     }
-    test('RG-09 : carte expirée → tarif non assuré ET aucune part à l’assureur', () {
+    test('Carte expirée → tarif non assuré ET aucune part à l’assureur', () {
       final c = liste(v['ouverture'])[2];
       final f = liste(c['factures']).single;
       expect(f['partAssurance'], 0);
@@ -204,7 +204,7 @@ void main() {
   });
 
   group('modale « Nouvelle demande » (pilotée dans la maquette)', () {
-    test('le nom du prescripteur : la liste de la maison, ou le champ libre du prescripteur extérieur (E102)', () {
+    test('le nom du prescripteur : la liste de la maison, ou le champ libre du prescripteur extérieur', () {
       for (final c in liste(v['nomsPrescripteur'])) {
         final q = (c['v']! as Map).cast<String, Object?>();
         expect(nomPrescripteurImagerie(q['prescripteur'], q['prescripteurExterne']), c['attendu'], reason: '${c['nom']}');
@@ -225,7 +225,7 @@ void main() {
       expect(m['toast'], refusIdentiteImagerie);
       expect(m['demandes'], isEmpty);
     });
-    test('l’âge déclaré est transmis au dossier externe (E103) et daté du jour', () {
+    test('l’âge déclaré est transmis au dossier externe et daté du jour', () {
       final m = modales.firstWhere((m) => '${m['nom']}'.contains('âge déclaré'));
       final p = liste(m['patientsCrees']).single;
       expect(p['age'], 33);
@@ -235,7 +235,7 @@ void main() {
     });
   });
 
-  group('prix d’un examen (RG-09) — tout le catalogue tarifaire de la maquette', () {
+  group('prix d’un examen — tout le catalogue tarifaire de la maquette', () {
     final cas = liste(v['tarifPrix']);
     test('${cas.length} entrées, non assuré et assuré', () {
       expect(cas.length, greaterThan(100));

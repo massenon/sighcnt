@@ -37,7 +37,7 @@ final JeuImport jeuImmobilisations = JeuImport(
         exemple: 'IM-050',
         aide: 'Vide : numéro IM-NNN attribué par le logiciel. Renseignée, elle ne doit pas déjà exister.'),
     _oblig('designation', 'Désignation du bien', 'texte', longueurMax: 160, exemple: 'Moniteur multiparamétrique'),
-    _oblig('categorie', 'Catégorie', 'liste', liste: _fixe(importCategoriesImmobilisation), exemple: 'Matériel médical'),
+    _oblig('categorie', 'Catégorie', 'liste', liste: (_) => [for (final v in cpbCategoriesImmobilisation) ValeurListe(v)], exemple: 'Matériel médical'),
     _oblig('dateAcquisition', 'Date d’acquisition', 'date', exemple: '2026-03-15', aide: 'Jamais dans le futur.'),
     _oblig('valeur', 'Valeur d’acquisition (FCFA)', 'entier',
         min: 1,
@@ -135,7 +135,7 @@ final JeuImport jeuBudgets = JeuImport(
         liste: (ctx) => [for (final c in ((ctx as Map)['centresListe'] as List)) ValeurListe('${(c as List)[0]}', '${c[1]}')],
         exemple: 'Laboratoire',
         aide: 'Le code ou l’intitulé d’un centre connu : importez-le d’abord au besoin.'),
-    _oblig('nature', 'Nature budgétaire', 'liste', liste: _fixe(importNaturesBudget), exemple: 'Charges de fonctionnement'),
+    _oblig('nature', 'Nature budgétaire', 'liste', liste: (_) => [for (final v in cpbNaturesBudget) ValeurListe(v)], exemple: 'Charges de fonctionnement'),
     _oblig('prevu', 'Montant prévisionnel (FCFA)', 'entier', min: 0, exemple: 5000000, aide: 'Montant entier, zéro ou plus. Un tiret n’est pas un zéro : il est refusé.'),
   ],
   contexte: (port) {
@@ -274,6 +274,6 @@ final JeuImport jeuCourriers = JeuImport(
         .firstOrNull;
     return c == null
         ? null
-        : DependanceImport('COURRIER_TRAITE', 'le courrier ${c['reference']} a déjà été traité, accusé ou numérisé', 'Un courrier traité reste au registre : archivez-le à l’écran (RG-14) plutôt que d’annuler son lot.');
+        : DependanceImport('COURRIER_TRAITE', 'le courrier ${c['reference']} a déjà été traité, accusé ou numérisé', 'Un courrier traité reste au registre : archivez-le à l’écran plutôt que d’annuler son lot.');
   },
 );

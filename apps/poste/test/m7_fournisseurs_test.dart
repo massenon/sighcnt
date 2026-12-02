@@ -14,6 +14,7 @@ import 'package:sigh_poste/modules/m7/pv_factures_fournisseurs.dart';
 import 'package:sigh_poste/modules/m7/pv_fournisseurs.dart';
 
 import 'aide_polices.dart';
+import 'aide_signataires.dart';
 import 'parite/extracteur.dart';
 
 /// Fournisseurs et factures fournisseurs (M7) : les règles sont rejouées sur les vecteurs du domaine ; ici, l'ÉCRAN — les gestes pilotés dans la
@@ -174,7 +175,7 @@ void main() {
       expect(m.collection('fournisseurs').toutes.length, avant);
     });
 
-    cas('un code DÉJÀ pris est accepté : aucun contrôle d\'unicité (écart de la maquette, porté et signalé)',
+    cas('un code DÉJÀ pris pour un autre fournisseur : accepté avec le code suivant libre (règle du sigle unique), l’utilisateur est informé',
         (t) async {
       final m = magasin();
       await ouvrir(t, m, 'm7-fournisseurs');
@@ -182,9 +183,10 @@ void main() {
       await saisir(t, 'code', 'SOBAPS');
       await saisir(t, 'nom', 'Doublon SoBAPS');
       await toucher(t, find.widgetWithText(BoutonSigh, 'Créer'));
-      expect(
-          m.collection('fournisseurs').actives.where((x) => x['code'] == 'SOBAPS').length,
-          2);
+      expect(m.collection('fournisseurs').actives.where((x) => x['code'] == 'SOBAPS').length, 1, reason: 'le code existant n’est pas partagé');
+      expect(m.collection('fournisseurs').actives.where((x) => x['code'] == 'SOBAPS-1' && x['nom'] == 'Doublon SoBAPS').length, 1);
+      expect(find.text('Sigle déjà utilisé : « SOBAPS-1 » attribué.'), findsOneWidget);
+      await t.pump(const Duration(seconds: 15));
     });
 
     cas('« Modifier » : la modale est préremplie par la fiche ; le délai et l\'habilitation changent',
@@ -244,9 +246,10 @@ void main() {
         () {
       final cmds = liste(etat['commandes']);
       for (final d in liste(f['detail'])) {
-        final p = pieceFournisseur(
+        // La maquette écrit le nom du signataire ; le poste le lit au personnel selon sa qualité : on compare la pièce résolue.
+        final p = pieceResolue(pieceFournisseur(
             (d['fiche']! as Map).cast<String, Object?>(), cmds,
-            utilisateur: 'Test', edite: aujourdhui, reference: 'CNT-20261030-0001');
+            utilisateur: 'Test', edite: aujourdhui, reference: 'CNT-20261030-0001'));
         final a = (d['impression']! as Map).cast<String, Object?>();
         expect(p.titre, a['titre']);
         expect(p.sousTitre, a['sousTitre']);
@@ -267,7 +270,7 @@ void main() {
       }
     });
 
-    cas('« Archiver » exige un MOTIF ; la fiche reste au magasin (RG-14) et l\'archivage s\'annule visiblement',
+    cas('« Archiver » exige un MOTIF ; la fiche reste au magasin et l\'archivage s\'annule visiblement',
         (t) async {
       final m = magasin();
       await ouvrir(t, m, 'm7-fournisseurs');
@@ -414,9 +417,9 @@ void main() {
       expect(find.byTooltip('Archiver'), findsNothing);
     });
 
-    test('le formulaire propose les noms de champs de la maquette, dans son ordre', () {
+    test('le formulaire propose les noms de champs de la maquette, dans son ordre, puis le hors-taxes, la TVA (D7) et l’AIB facturé (facultatif)', () {
       expect([for (final c in champsFactureFournisseur) c.nom],
-          ['numero', 'date', 'fournisseur', 'montant', 'echeance', 'statutPaiement']);
+          ['numero', 'date', 'fournisseur', 'montant', 'montantHT', 'montantTVA', 'aibFactureMontant', 'aibFactureTaux', 'aibFactureBase', 'echeance', 'statutPaiement']);
     });
   });
 }

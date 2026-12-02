@@ -75,7 +75,7 @@ void main() {
     await t.pump(const Duration(seconds: 10));
   });
 
-  testWidgets('RG-11 : la fiche de l\'agent ne compte que les vacations VALIDÉES (une garde « à valider » ne compte pas pour les primes)', (t) async {
+  testWidgets('La fiche de l\'agent ne compte que les vacations VALIDÉES (une garde « à valider » ne compte pas pour les primes)', (t) async {
     final premier = (jeu('personnel')..sort((a, b) => '${a['matricule']}'.compareTo('${b['matricule']}'))).first;
     M garde(String id, String date, {String? etat}) => {'id': id, 'statut': 'actif', 'employeId': premier['id'], 'date': date, 'type': 'garde', if (etat != null) 'validationEtat': etat};
     final m = poste({

@@ -126,7 +126,7 @@ class Clinique {
   }
 
   Future<void> converger(bool Function() fini, String quoi) async {
-    final fin = DateTime.now().add(const Duration(seconds: 60));
+    final fin = DateTime.now().add(const Duration(seconds: 150));
     while (!fini()) {
       await tour();
       if (DateTime.now().isAfter(fin)) fail('$quoi : pas de convergence (pub ${pub.erreur.value}, pontM ${pontM.erreur.value}, service ${service.derniereErreur}, fileuls ${[for (final f in fileuls) '${f.nom}: ${f.appl.erreur.value}/${f.pont.erreur.value}']})');
@@ -172,8 +172,8 @@ void main() {
       final v = f1.demande(id)!;
       expect([v['resultatEcrits'], v['traitePar'], v['lignes']], [2, 'Mère', isEmpty]);
       final surMere = c.mm.collection('fournisseurs').actives.where((f) => f['lotImport'] == v['resultatLot']).toList();
-      expect({for (final f in surMere) '${f['id']}'}, {'FOU-$serie-1', 'FOU-$serie-2'}, reason: 'la mère rejoue avec les identifiants de la série du lot (dérivée du contenu, lot IDEM)');
-      expect(surMere.every((f) => f['validePar'] == 'GESTIONNAIRE UN'), isTrue, reason: 'au nom de l\'auteur (RG-12)');
+      expect({for (final f in surMere) '${f['id']}'}, {'FOU-$serie-1', 'FOU-$serie-2'}, reason: 'la mère rejoue avec les identifiants de la série du lot (dérivée du contenu)');
+      expect(surMere.every((f) => f['validePar'] == 'GESTIONNAIRE UN'), isTrue, reason: 'au nom de l\'auteur');
       // Une identité de ligne : aucun doublon chez le fileul qui a écrit, ni chez l'autre qui a reçu la configuration.
       await c.converger(() => f2.actives('fournisseurs', 'CAME').isNotEmpty, 'la configuration de la mère arrive au second fileul');
       for (final f in [f1, f2]) {
@@ -235,7 +235,7 @@ void main() {
         expect(f.actives('assureurs', 'SUNU').single['id'], 'ASS-${r1.demande!['serieIdentifiants']}-1', reason: '${f.nom} : la fiche de la première demande, celle de la mère');
         expect(f.m.collection('assureurs').actives.where((x) => x.containsKey(champEnAttenteMere)), isEmpty);
       }
-      expect(f2.m.collection('assureurs').toutes.where((x) => x['statut'] == 'archive'), hasLength(2), reason: 'la restitution archive (RG-14), elle ne supprime rien');
+      expect(f2.m.collection('assureurs').toutes.where((x) => x['statut'] == 'archive'), hasLength(2), reason: 'la restitution archive, elle ne supprime rien');
       expect(f2.m.collection(collectionLots).toutes.single['etat'], 'restitue');
       expect(f1.m.collection(collectionLots).toutes.single['etat'], 'applique');
     } finally {
@@ -287,7 +287,7 @@ Future<List<String>> _collectionsRecuesParUnMobile(int port) async {
   }
 
   try {
-    final c = (await appel('POST', '/admin/code', corps: {'etiquette': 'mobile', 'role': 'mobile', 'profil': 'soignant', 'fonction': 'infirmier'}, entetes: {'x-admin': 'secret-test'}))['code'];
+    final c = (await appel('POST', '/admin/code', corps: {'etiquette': 'mobile', 'role': 'mobile', 'profil': 'soignant', 'fonction': 'medecin'}, entetes: {'x-admin': 'secret-test'}))['code'];
     final jetons = await appel('POST', '/appairage', corps: {'code': c, 'uuid': 'dev-mobile-$port', 'plateforme': 'test'});
     final noms = <String>[];
     var depuis = 0;

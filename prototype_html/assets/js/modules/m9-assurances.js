@@ -45,7 +45,7 @@
         var expirees = assures().filter(function (p) { return !carteValide(p); });
         if (!expirees.length) return null;
         return K.note('<strong>' + expirees.length + ' carte(s) d’assurance expirée(s)</strong>. '
-          + 'En application de la règle RG-09, la facturation de ces patients doit être <strong>intégrale</strong> tant que la carte n’est pas renouvelée.',
+          + 'La facturation de ces patients doit être <strong>intégrale</strong> tant que la carte n’est pas renouvelée.',
           { tone: 'danger', icon: 'shield-alert' });
       },
       kpis: function () {
@@ -417,7 +417,7 @@
       host.appendChild(U.kpiGrid([
         { label: 'Assurés enregistrés', value: C.num(rows.length), icon: 'id-card', tone: 'navy' },
         { label: 'Cartes valides', value: C.num(rows.length - expirees.length), icon: 'shield-check', tone: 'success' },
-        { label: 'Cartes expirées', value: C.num(expirees.length), icon: 'shield-alert', tone: 'danger', hint: 'Facturation intégrale (RG-09)' },
+        { label: 'Cartes expirées', value: C.num(expirees.length), icon: 'shield-alert', tone: 'danger', hint: 'Facturation intégrale' },
         { label: 'Taux moyen', value: C.pct(rows.length ? C.sum(rows, 'tauxPriseEnCharge') / rows.length : 0), icon: 'percent', tone: 'info' },
       ]));
 
@@ -491,7 +491,7 @@
             render: function (p) { return C.dateFR(p.carteExpiration); },
           },
           {
-            key: 'validite', label: 'Validité (RG-09)',
+            key: 'validite', label: 'Validité',
             value: function (p) { return carteValide(p) ? 'valide' : 'expiree'; },
             text: function (p) { return carteValide(p) ? 'Valide' : 'Expirée'; },
             render: function (p) {
@@ -530,7 +530,7 @@
             el('p.text-sm.font-semibold', { class: valide ? 'text-success-900' : 'text-danger-900', text: valide ? 'Carte valide — prise en charge applicable' : 'Carte expirée — prise en charge refusée' }),
             el('p.text-xs', { class: valide ? 'text-success-700' : 'text-danger-700',
               text: valide ? 'Taux applicable : ' + p.tauxPriseEnCharge + ' % — expire le ' + C.dateFR(p.carteExpiration)
-                : 'Expirée depuis le ' + C.dateFR(p.carteExpiration) + '. Facturation intégrale au patient (RG-09).' }),
+                : 'Expirée depuis le ' + C.dateFR(p.carteExpiration) + '. Facturation intégrale au patient.' }),
           ]),
         ]));
         body.appendChild(U.descList([
@@ -581,7 +581,7 @@
             el('p.mt-3.text-\\[10px\\].italic', {
               text: carteValide(p)
                 ? 'La prise en charge est appliquée au taux ci-dessus pour les prestations réalisées jusqu’à la date d’expiration de la carte.'
-                : 'La carte étant expirée, aucune prise en charge ne peut être appliquée : la facturation est intégrale au patient (règle RG-09).',
+                : 'La carte étant expirée, aucune prise en charge ne peut être appliquée : la facturation est intégrale au patient.',
             }),
           ]),
           signatures: [{ role: 'Le Caissier' }, { role: 'La Directrice Administrative', nom: 'TAKI Alimatou' }],
@@ -2142,7 +2142,7 @@
       Object.assign({}, base, { compte: '411110', compteLibelle: 'Clients compagnie d\u2019assurance', debit: 0, credit: montant }),
     ];
     if (C.sum(lignes, 'debit') !== C.sum(lignes, 'credit')) {
-      return { erreur: 'RG-10 : écriture de règlement déséquilibrée, rien n\u2019est écrit.' };
+      return { erreur: 'Écriture de règlement déséquilibrée, rien n\u2019est écrit.' };
     }
     var ids = lignes.map(function (l) { return colEcr.insert(l).record.id; });
 

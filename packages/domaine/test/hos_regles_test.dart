@@ -21,7 +21,8 @@ void main() {
       expect(hosChambres[i].aile, ch[i]['aile']);
       expect(hosChambres[i].lits, [for (final l in liste(ch[i]['lits'])) l['label']]);
     }
-    expect([for (final t in hosTypesChambre) {'id': t.id, 'label': t.label, 'tarif': t.tarif}], liste(r['typesChambre']));
+    // La nomenclature ne porte plus de prix (T7) : seuls l'identifiant et le libellé se comparent au vecteur ; la journée se lit au référentiel de prix (`TarifsPoste.tarifsJournee`).
+    expect([for (final t in hosTypesChambre) {'id': t.id, 'label': t.label}], [for (final t in liste(r['typesChambre'])) {'id': t['id'], 'label': t['label']}]);
     expect([for (final u in hosUnitesObservation) '${u.id}|${u.label}|${u.places}'],
         [for (final u in liste(r['unitesObservation'])) '${u['id']}|${u['label']}|${u['places']}']);
     expect([for (final o in hosOrientations) '${o.id}|${o.label}|${o.ton}'],
@@ -118,7 +119,8 @@ void main() {
     final c = hosCourbe(rel);
     expect(c.largeurTotale, dessin['largeur']);
     expect(c.hauteurTotale, dessin['hauteur']);
-    expect(c.graduations, [for (final t in liste(dessin['textes']).take(6)) t['t']]);
+    // Le vecteur est régénéré depuis la maquette du lot B : l'échelle de diurèse est graduée en MILLILITRES (0, 500 ... 2500), comme le domaine. Plus aucune adaptation.
+    expect(c.graduations, [for (final t in liste(dessin['textes']).take(6)) '${t['t']}']);
     final pl = liste(dessin['polylignes']);
     for (var i = 0; i < pl.length; i++) {
       final pts = c.polylignes[hosEchelles[i].code]!;

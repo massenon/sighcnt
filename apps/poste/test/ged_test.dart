@@ -18,7 +18,7 @@ List<Fiche> docsDe(Object? entrees) => [
       for (final (i, d) in liste(entrees).indexed) {'id': 'GED${i + 1}', ...d}
     ];
 
-Magasin magasinGed(List<Fiche> docs) => magasinDe({'documents': docs});
+Magasin magasinGed(List<Fiche> docs) => magasinDe({'documents': docs, 'personnel': jeuJson('personnel'), 'postes': jeuJson('postes')});
 
 void main() {
   setUpAll(chargerPolices);
@@ -160,7 +160,7 @@ void main() {
       expect(sp(kpi(t, 'Rejetés à corriger')), isNot(sp(m_(liste(c0['kpis'])[1])['valeur'])), reason: 'un rejet de plus');
     });
 
-    cas('plus de validation en masse : ni « Valider la sélection », ni « Valider » dans la barre de sélection (les cases ne servent qu’à sortir des lignes, lot EXP), seulement le geste unitaire de la ligne', (t) async {
+    cas('plus de validation en masse : ni « Valider la sélection », ni « Valider » dans la barre de sélection (les cases ne servent qu’à sortir des lignes), seulement le geste unitaire de la ligne', (t) async {
       final m = magasin();
       await ouvrir(t, m, 'ged-workflow');
       expect(find.widgetWithText(BoutonSigh, 'Valider la sélection'), findsNothing);
@@ -271,7 +271,7 @@ void main() {
       expect(find.text('Modifications enregistrées.'), findsOneWidget);
     });
 
-    cas('archiver (RG-14) : le document sort de la liste, reste restaurable, annulable', (t) async {
+    cas('archiver : le document sort de la liste, reste restaurable, annulable', (t) async {
       final m = magasinGed(docsDe(c0['entrees']));
       await ouvrir(t, m, 'ged-archives');
       final avant = m.collection('documents').actives.length;
@@ -279,7 +279,7 @@ void main() {
       await toucher(t, find.widgetWithText(BoutonSigh, 'Archiver').last);
       expect(m.collection('documents').actives.length, avant - 1);
       expect(m.collection('documents').archivees.length, 1);
-      expect(m.collection('documents').toutes.length, avant, reason: 'RG-14 : rien n’est supprimé');
+      expect(m.collection('documents').toutes.length, avant, reason: 'Rien n’est supprimé');
       await toucher(t, find.widgetWithText(BoutonSigh, 'Annuler').last);
       expect(m.collection('documents').actives.length, avant);
     });

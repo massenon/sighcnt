@@ -9,6 +9,7 @@ import '../../donnees/organigramme_poste.dart';
 import '../../impression/apercu.dart';
 import '../../impression/piece.dart';
 import '../../kit/kit.dart';
+import '../../kit/sigle_unique.dart';
 import '../../shell/contexte_ecran.dart';
 import '../m14/commun_m14.dart';
 import 'cfa_commun.dart';
@@ -23,7 +24,7 @@ class EcranOrganisation extends StatelessWidget with EcranMaquette {
   String get description => 'Secteurs de la clinique, structure hiérarchique et rôles qui en découlent.';
   @override
   String get regle =>
-      'Deux référentiels administrables. Les secteurs donnent la maille réelle des habilitations et de l’évaluation des services. L’organigramme pilote la matrice RBAC : chaque poste porte un rôle qui détermine son périmètre d’accès. RG-14 — retirer un secteur ou un poste l’archive : rien n’est supprimé, tout se restaure.';
+      'Deux référentiels administrables. Les secteurs donnent la maille réelle des habilitations et de l’évaluation des services. L’organigramme pilote la matrice RBAC : chaque poste porte un rôle qui détermine son périmètre d’accès. Retirer un secteur ou un poste l’archive : rien n’est supprimé, tout se restaure.';
 
   @override
   List<Widget> actionsEntete(BuildContext context) {
@@ -40,7 +41,7 @@ class EcranOrganisation extends StatelessWidget with EcranMaquette {
     final secteurs = c.magasin.collection('secteurs');
     final postes = c.magasin.collection('postes');
     return ListenableBuilder(
-        listenable: Listenable.merge([secteurs, postes]),
+        listenable: Listenable.merge([secteurs, postes, c.magasin.collection('fonctions')]),
         builder: (ctx, _) {
           final nbRoles = rolesDe(c.magasin).length;
           return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -49,8 +50,9 @@ class EcranOrganisation extends StatelessWidget with EcranMaquette {
                 secteurs: secteurs.actives.length, postes: postes.actives.length, effectif: cfaEffectifTotal(cfaArbre(postes.actives)), roles: nbRoles)),
             const SizedBox(height: 16),
             OngletsSigh(onglets: [
-              OngletDef(id: 'secteurs', libelle: 'Secteurs', compte: secteurs.actives.length, construire: (_) => const _OngletSecteurs()),
-              OngletDef(id: 'organigramme', libelle: 'Organigramme', compte: postes.actives.length, construire: (_) => const _OngletOrganigramme()),
+              OngletDef(id: 'secteurs', libelle: 'Services', compte: secteurs.actives.length, construire: (_) => const _OngletSecteurs()),
+              OngletDef(id: 'fonctions', libelle: 'Fonctions', compte: FonctionsClinique.en().length, construire: (_) => const _OngletFonctions()),
+              OngletDef(id: 'organigramme', libelle: 'Postes (organigramme)', compte: postes.actives.length, construire: (_) => const _OngletOrganigramme()),
               OngletDef(id: 'roles', libelle: 'Poste → rôle → accès', construire: (_) => const _OngletRoles()),
             ]),
           ]);
@@ -83,6 +85,7 @@ class _OngletSecteurs extends StatelessWidget {
                 icone: LucideIcons.fileCheck2),
             CfaTableau(
               collection: 'secteurs',
+              sigle: const SigleUnique(champ: 'code', champLibelle: 'libelle', entite: 'secteur'),
               entite: 'Secteur',
               titreCreation: 'Nouveau secteur',
               prefixeId: 'SEC',
@@ -150,7 +153,7 @@ class _OngletSecteurs extends StatelessWidget {
                             ColonneEtat(libelle: 'Qualification', valeur: (l) => cfaOuTiret(l['qualification'])),
                           ], lignes: rows)),
                         ],
-                        signatures: const [Signature('La Directrice Administrative', nom: 'TAKI Alimatou épse BASSONGUI')])),
+                        signatures: const [Signature('La Direction', qualite: PaiQualite.daf)])),
               ],
             ),
             cfaSource(CfaNs145.source),
@@ -158,6 +161,99 @@ class _OngletSecteurs extends StatelessWidget {
         });
   }
 }
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------
+// Onglet « Fonctions » (Direction, 25/11/2026 : créer, renommer, archiver les fonctions des agents)
+// ---------------------------------------------------------------------------------------------------------------------------------------------
+
+class _OngletFonctions extends StatelessWidget {
+  const _OngletFonctions();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = ContexteEcran.of(context);
+    final col = c.magasin.collection('fonctions');
+    return ListenableBuilder(
+        listenable: col,
+        builder: (ctx, _) {
+          // Les fonctions de départ qu'aucune fiche ne porte encore : elles restent proposées aux agents ; les charger les rend modifiables ici.
+          final codes = {for (final f in col.toutes) if ('${f['code'] ?? ''}'.isNotEmpty) '${f['code']}'};
+          final absentes = [for (final e in fonctionsSemence.entries) if (!codes.contains(e.key)) e];
+          return cfaPile([
+            CfaTableau(
+              collection: 'fonctions',
+              entite: 'Fonction',
+              titreCreation: 'Nouvelle fonction',
+              libelleNouveau: 'Nouvelle fonction',
+              prefixeId: 'FON',
+              taillePage: 20,
+              triInitial: 'libelle',
+              nomExport: 'fonctions',
+              messageVide: 'Aucune fonction enregistrée : les fonctions de départ sont proposées aux agents.',
+              colonnes: [
+                ColonneTableau(cle: 'code', libelle: 'Code', sansCoupure: true, texte: (f) => '${f['code'] ?? ''}', rendu: (_, f) => cfaCode(f['code'])),
+                ColonneTableau(cle: 'libelle', libelle: 'Fonction', texte: (f) => '${f['libelle'] ?? ''}', rendu: (_, f) => cfaGras('${f['libelle'] ?? ''}')),
+                ColonneTableau(
+                    cle: 'agents',
+                    libelle: 'Agents',
+                    texte: (f) => '${_agentsDeLaFonction(c.magasin, f['code'])}',
+                    rendu: (_, f) => Text('${_agentsDeLaFonction(c.magasin, f['code'])}', style: const TextStyle(fontSize: 14, color: JetonsShell.slate700))),
+              ],
+              champs: (e) => [
+                const ChampDef(nom: 'libelle', libelle: 'Fonction', requis: true, col: ColChamp.plein, indicatif: 'ex. Responsable assurance'),
+                ChampDef(
+                    nom: 'code',
+                    libelle: 'Code',
+                    aide: e == null ? 'Laissé vide, le code est déduit du libellé. Il ne change plus ensuite : les dossiers des agents le portent.' : 'Le code ne change plus : les dossiers des agents le portent.',
+                    valider: (v, _) => e != null || '${v ?? ''}'.trim().isEmpty || RegExp(r'^[a-z0-9_]{1,40}$').hasMatch('$v'.trim()) ? null : 'Minuscules, chiffres et « _ », 40 caractères au plus.'),
+              ],
+              fiche: (s, e) {
+                final v = {...s};
+                if (e != null) {
+                  v['code'] = e['code'];
+                } else if ('${v['code'] ?? ''}'.trim().isEmpty) {
+                  v['code'] = codeDeFonction(v['libelle']);
+                } else {
+                  v['code'] = '${v['code']}'.trim();
+                }
+                return v;
+              },
+              // Le code d'une fonction est unique (archivées comprises : un code ne se réutilise pas pour une autre fonction).
+              avant: (ctx, saisie, existante) {
+                if (existante != null) return true;
+                final code = '${saisie['code'] ?? ''}'.trim().isEmpty ? codeDeFonction(saisie['libelle']) : '${saisie['code']}'.trim();
+                if (code.isEmpty) {
+                  ToastsSigh.afficher(ctx, 'Le libellé de la fonction est obligatoire.', type: TypeToast.erreur);
+                  return false;
+                }
+                if (codes.contains(code)) {
+                  ToastsSigh.afficher(ctx, 'Une fonction porte déjà le code « $code ». Modifiez-la, ou choisissez un autre libellé.', type: TypeToast.erreur);
+                  return false;
+                }
+                return true;
+              },
+              actions: [
+                if (absentes.isNotEmpty)
+                  BoutonSigh(
+                      libelle: 'Charger les fonctions de départ (${absentes.length})',
+                      icone: LucideIcons.download,
+                      variante: VarianteBouton.secondaire,
+                      taille: TailleBouton.sm,
+                      onPressed: () {
+                        for (final e in absentes) {
+                          col.inserer({'statut': 'actif', 'code': e.key, 'libelle': e.value, '_creePar': acteur(c).nom, '_creeLe': c.aujourdhui.toIso8601String()}, prefixe: 'FON');
+                        }
+                        ToastsSigh.afficher(ctx, '${absentes.length} fonction(s) chargée(s).', type: TypeToast.succes);
+                      }),
+              ],
+            ),
+          ], espace: 12);
+        });
+  }
+}
+
+/// Le nombre d'agents actifs qui portent la fonction [code].
+int _agentsDeLaFonction(Magasin m, Object? code) => m.collection('personnel').actives.where((a) => a['fonction'] == code).length;
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 // Onglet « Organigramme »
@@ -316,7 +412,7 @@ class _OngletOrganigramme extends StatelessWidget {
     }
     final motif = await confirmerAvecMotif(ctx,
         titre: 'Archiver ce poste ?',
-        message: 'Archivage logique (RG-14) : le poste « ${p['poste']} » reste consultable à la corbeille et l’opération est annulable${n > 0 ? ' (les postes réaffectés retrouvent leur place).' : '.'}',
+        message: 'Archivage logique : le poste « ${p['poste']} » reste consultable à la corbeille et l’opération est annulable${n > 0 ? ' (les postes réaffectés retrouvent leur place).' : '.'}',
         libelleOk: n > 0 ? 'Archiver et réaffecter' : 'Archiver',
         dangereux: true,
         corps: corps,

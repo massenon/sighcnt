@@ -34,7 +34,7 @@ final donnees = DonneesNavigation.depuisDossier();
 final v = obj(jsonDecode(File('../../packages/domaine/test/vecteurs/acces.json').readAsStringSync()));
 final auj = DateTime(2026, 10, 30, 10);
 
-List<M> jeu(String nom) => fl(jsonDecode(File('assets/donnees/jeu/$nom.json').readAsStringSync()));
+List<M> jeu(String nom) => fl(jsonDecode(File('test/fixtures/jeu_demo/$nom.json').readAsStringSync()));
 String sp(Object? s) => '$s'.replaceAll(RegExp(r'[\s  ]+'), ' ').trim();
 
 Magasin poste({List<M> utilisateurs = const [], List<M> rbac = const [], List<M> jetons = const [], List<M> enquetes = const []}) => Magasin({
@@ -289,7 +289,7 @@ void main() {
       await fin(t);
     });
 
-    cas('identifiant inconnu : refus générique, tentative écrite (RG-12), session non ouverte', (t) async {
+    cas('identifiant inconnu : refus générique, tentative écrite, session non ouverte', (t) async {
       final m = poste();
       final s = SessionPoste(exigeConnexion: true, horloge: () => auj);
       await monter(t, m, session: s);
@@ -453,7 +453,7 @@ void main() {
       await fin(t);
     });
 
-    cas('compte archivé : refus nommé (RG-14)', (t) async {
+    cas('compte archivé : refus nommé', (t) async {
       final m = poste(utilisateurs: [
         {'id': 'U1', 'statut': 'archive', 'identifiant': 'a.ferme', 'nomComplet': 'Compte fermé', 'role': 'caissier'}
       ]);
@@ -463,7 +463,7 @@ void main() {
       await saisir(t, 'acces:motdepasse', secret);
       await bouton(t, 'Se connecter');
       await calculer(t);
-      expect(find.text('Ce compte a été archivé : il n’ouvre plus de session (RG-14).'), findsOneWidget);
+      expect(find.text('Ce compte a été archivé : il n’ouvre plus de session.'), findsOneWidget);
       await fin(t);
     });
 
@@ -479,7 +479,7 @@ void main() {
   });
 
   // ============================================================================================================================ R10 : MARGES, NOTE RETIRÉE
-  group('écrans d\'accès : marges et notes (R10)', () {
+  group('écrans d\'accès : marges et notes', () {
     cas('large (1400 px) : la carte est CENTRÉE dans la moitié droite avec 64 px de marge intérieure (et garde ses 448 px)', (t) async {
       await monter(t, poste(), session: SessionPoste(exigeConnexion: true, horloge: () => auj), taille: const Size(1400, 1000));
       final scene = find.byKey(const Key('acces:scene'));
@@ -491,6 +491,19 @@ void main() {
       expect(t.getTopRight(scene).dx - t.getTopRight(carte).dx, 64, reason: 'marge intérieure à droite de la carte');
       final milieu = t.getTopLeft(scene).dy + t.getSize(scene).height / 2;
       expect((t.getTopLeft(carte).dy + t.getSize(carte).height / 2 - milieu).abs(), lessThan(1), reason: 'centrée verticalement');
+      await fin(t);
+    });
+
+    cas('le contenu du panneau bleu est CENTRÉ (haut/bas et gauche/droite), marges de 40 px au moins (Direction, 23/11/2026)', (t) async {
+      await monter(t, poste(), session: SessionPoste(exigeConnexion: true, horloge: () => auj), taille: const Size(1400, 1000));
+      final scene = find.byKey(const Key('acces:scene'));
+      final contenu = t.getRect(find.byKey(const Key('acces:panneau-contenu')));
+      final carte = t.getRect(find.byKey(const Key('acces:carte')));
+      expect((contenu.center.dy - carte.center.dy).abs(), lessThan(6), reason: 'même axe horizontal que le bloc de saisie de droite');
+      expect(contenu.left - t.getTopLeft(scene).dx, greaterThanOrEqualTo(40), reason: 'marge gauche');
+      expect(contenu.width, lessThanOrEqualTo(560));
+      final moitie = t.getTopLeft(scene).dx + 576;
+      expect(((contenu.left - t.getTopLeft(scene).dx) - (moitie - contenu.right)).abs(), lessThan(2), reason: 'centré dans le panneau');
       await fin(t);
     });
 
@@ -793,7 +806,9 @@ void main() {
           expect(find.text('${mo['titre']}'), findsWidgets, reason: '${mo['titre']}');
         }
       }
-      expect(find.text(p['pied'] as String), findsOneWidget);
+      // Le total d'écrans se DÉRIVE du manifeste adapté par la Direction (écrans ajoutés, lien Importation) : seul le nombre de pages d'accès et système reste celui de la maquette.
+      final pageSysteme = (p['pied'] as String).replaceFirst(RegExp(r'^\d+ écrans métier recensés au manifeste, '), '');
+      expect(find.textContaining('écrans métier recensés au manifeste, $pageSysteme'), findsOneWidget);
       expect(find.text('ACCÈS ET PAGES SYSTÈME'), findsOneWidget);
       for (final l in fl(fl(p['sections']).last['liensSysteme'])) {
         expect(find.widgetWithText(BoutonSigh, '${l['label']}'), findsOneWidget, reason: '${l['label']}');
@@ -801,7 +816,7 @@ void main() {
       await fin(t);
     });
 
-    cas('un écran permis s’ouvre dans la coque ; un écran fermé au profil mène à la 403 et la tentative est journalisée (RG-13)', (t) async {
+    cas('un écran permis s’ouvre dans la coque ; un écran fermé au profil mène à la 403 et la tentative est journalisée', (t) async {
       final m = avecPlan(poste());
       await monter(t, m, ecran: 'plan-du-site', role: 'reception', taille: const Size(1600, 30000));
       // m14-audit est fermé à la réception.
@@ -840,9 +855,12 @@ void main() {
     cas('textes, quatre chiffres dérivés du manifeste, une carte par module, neuf questions', (t) async {
       await monter(t, poste(), ecran: 'aide-apropos', taille: const Size(1600, 12000));
       final a = obj(v['aide']);
-      for (final k in fl(a['kpis'])) {
+      // Modules et écrans se DÉRIVENT du manifeste du poste, adapté par la Direction (écrans ajoutés, lien « Importation de données ») ; règles et profils restent ceux de la maquette.
+      final c = accChiffresAide(donnees.manifeste, (a['nbRoles'] as num).toInt());
+      final derives = [c.modules, c.ecrans];
+      for (final (i, k) in fl(a['kpis']).indexed) {
         final w = t.widget<KpiSigh>(find.byWidgetPredicate((w) => w is KpiSigh && w.libelle == k['label']));
-        expect(sp(w.valeur), sp(k['valeur']), reason: '${k['label']}');
+        expect(sp(w.valeur), i < 2 ? '${derives[i]}' : sp(k['valeur']), reason: '${k['label']}');
       }
       for (final mo in fl(a['modules'])) {
         expect(find.text('${mo['resume']}'), findsWidgets, reason: '${mo['titre']}');
@@ -907,7 +925,7 @@ void main() {
       expect(f['type'], 'message');
       expect(f['objet'], 'Question sur la comptabilité');
       expect(f['description'], 'Comment lire la balance ?');
-      expect(f['auteur'], isNotEmpty, reason: 'RG-12 : aucune action anonyme');
+      expect(f['auteur'], isNotEmpty, reason: 'Aucune action anonyme');
       expect(audit(m, 'Création'), isNotEmpty);
       // Le formulaire est vidé, la demande figure au tableau des demandes envoyées.
       expect(t.widget<TextField>(find.descendant(of: find.byKey(const Key('kit:champ:objet')), matching: find.byType(TextField))).controller!.text, isEmpty);

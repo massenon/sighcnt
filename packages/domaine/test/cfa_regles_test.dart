@@ -10,7 +10,7 @@ typedef M = Map<String, Object?>;
 M obj(Object? o) => (o as Map).cast<String, Object?>();
 List<M> liste(Object? o) => [for (final x in (o as List)) obj(x)];
 M lire(String nom) => obj(jsonDecode(File('test/vecteurs/$nom.json').readAsStringSync()));
-List<M> jeu(String nom) => liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/$nom.json').readAsStringSync()));
+List<M> jeu(String nom) => liste(jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/$nom.json').readAsStringSync()));
 List<M> actives(String nom) => [for (final f in jeu(nom)) if (f['statut'] != 'archive') f];
 
 /// Les espaces (ordinaires, fines, insécables) ne comptent pas dans une comparaison de libellés.
@@ -55,7 +55,8 @@ void main() {
       expect(CfaNs145.objet, n['objet']);
       expect(CfaNs145.dateSignature, n['dateSignature']);
       expect(CfaNs145.dateEffet, n['dateEffet']);
-      expect(CfaNs145.signataire, n['signataire']);
+      // La maquette écrit le NOM du signataire ; le domaine garde sa seule QUALITÉ (le nom se lit au dossier du personnel).
+      expect(n['signataire'], contains(CfaNs145.signataire));
       expect(CfaNs145.source, n['source']);
     });
     test('familles tarifaires et types de variable', () {
@@ -401,7 +402,7 @@ void main() {
       fiche(cfaTransformVariableImagerie({...e2}..remove('options')..['optionsTexte'] = '' ..['ordre'] = '8'), {...e2, 'options': null}, 'sans');
       expect(cfaOptionsTexte(e), 'homogène|hétérogène');
     });
-    test('fermer une variable le dit — le message se décide AVANT l’écriture (E845)', () {
+    test('fermer une variable le dit — le message se décide AVANT l’écriture', () {
       final b = obj(obj(v['imagerieCreations'])['apresFermeture']);
       final m = cfaMessageBascule(etaitFermee: false);
       expect(m.message, obj(liste(b['toasts']).single)['message']);

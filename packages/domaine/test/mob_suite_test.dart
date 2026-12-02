@@ -11,6 +11,9 @@ import 'package:test/test.dart';
 import 'aide_vecteurs.dart';
 
 void main() {
+  // Le blocage de 30 s après trois essais est LEVÉ par défaut (26/11/2026) ; ces essais le remettent pour éprouver le mécanisme, puis le lèvent.
+  setUpAll(() => mobPinBlocage = const Duration(seconds: 30));
+  tearDownAll(() => mobPinBlocage = Duration.zero);
   final v = lireVecteurs('mobile_suite');
   Map<String, String> saisie(Object? m) => {for (final e in (m as Map).entries) '${e.key}': '${e.value}'};
   Map<String, Object?> m(Object? o) => (o as Map).cast<String, Object?>();
@@ -127,7 +130,7 @@ void main() {
       }
     });
 
-    test('la ligne de journal se rattache à une patiente (E1652) et ne garde que les mesures données', () {
+    test('la ligne de journal se rattache à une patiente et ne garde que les mesures données', () {
       final f = mobChampsSurveillance(
           patient: {'code': 'CNT/913/25', 'nom': 'SOUROU', 'prenom': 'Mariam'},
           patientId: 'p4',
@@ -210,7 +213,7 @@ void main() {
       expect(mobProfilDe(reception: false, fonction: 'infirmier'), 'soignant');
     });
 
-    test('rbac.json (le poste) : le rôle de la sage-femme écrit la CPN et la CPoN, la réception n\'a aucun écran de maternité (E1659 : le mobile ferme CPN au médecin que le poste laisse écrire)', () {
+    test('rbac.json (le poste) : le rôle de la sage-femme écrit la CPN et la CPoN, la réception n\'a aucun écran de maternité (le mobile ferme CPN au médecin que le poste laisse écrire)', () {
       final rbac = m(jsonDecode(File('../rbac/data/rbac.json').readAsStringSync()));
       final par = m(rbac['parRole']);
       for (final e in ['m4-cpn', 'm4-cpon']) {
@@ -266,7 +269,7 @@ void main() {
       }
     });
 
-    test('la réinitialisation est confirmée ; accepter ramène à l\'appairage ; des saisies non parties la REFUSENT en le disant (E1655)', () {
+    test('la réinitialisation est confirmée ; accepter ramène à l\'appairage ; des saisies non parties la REFUSENT en le disant', () {
       final r = m(v['reglages']);
       expect(m(r['confirmation'])['urlApres'], 'parametres.php', reason: 'refuser la confirmation ne change rien');
       expect(m(r['acceptation'])['urlApres'], 'appairage.php');

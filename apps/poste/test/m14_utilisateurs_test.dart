@@ -116,7 +116,7 @@ void main() {
     expect(m.collection('utilisateurs').actives.length, 48);
   });
 
-  casM14('modification : pas de champ de mot de passe, dernier accès et échecs CONSERVÉS (E591)', (t) async {
+  casM14('modification : pas de champ de mot de passe, dernier accès et échecs CONSERVÉS', (t) async {
     final m = magasinM14();
     final cible = m.collection('utilisateurs').actives.firstWhere((u) => u['identifiant'] == 's.bassongui');
     expect(cible['echecs'], 2);
@@ -149,7 +149,7 @@ void main() {
     await t.enterText(find.byType(TextField).last, 'Poste supprimé');
     await toucherM14(t, find.widgetWithText(BoutonSigh, 'Archiver').last);
     expect(m.collection('utilisateurs').archivees.single['identifiant'], 'admin.systeme');
-    expect(m.collection('utilisateurs').toutes.length, 48, reason: 'RG-14 : rien n\'est supprimé');
+    expect(m.collection('utilisateurs').toutes.length, 48, reason: 'Rien n\'est supprimé');
     expect(m.collection('audit').toutes.any((a) => a['action'] == 'Motif d’archivage' && '${a['apres']}'.contains('Poste supprimé')), isTrue);
   });
 

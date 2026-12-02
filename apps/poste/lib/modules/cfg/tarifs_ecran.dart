@@ -10,7 +10,7 @@ import '../../shell/contexte_ecran.dart';
 /// rattaché, le moteur DÉPOSE une demande que la mère applique : il n'écrit jamais une version (famille R).
 ///
 /// Lot TFIN-2 : sorti de `cft_tarifs.dart` pour que « Référentiel produits » (m6) et « Réceptions & contrôles » (m7) portent le MÊME geste que l'écran des prix, par le même objet.
-TarifsPoste tarifsDeEcran(ContexteEcran c) {
+TarifsPoste tarifsDeEcran(ContexteEcran c, {String? droitPrix, bool? peutEditerEcran}) {
   final m = c.magasin;
   final matrice = c.donnees?.matrice;
   return TarifsPoste(m,
@@ -18,7 +18,8 @@ TarifsPoste tarifsDeEcran(ContexteEcran c) {
       auteur: () => c.agent.nom.isEmpty ? 'Utilisateur' : c.agent.nom,
       fileul: ServiceInstallation.de(m).rattache,
       libelles: ValidationPoste(c).libelles,
-      peutEditerEcran: c.droit.editer,
+      // `droitPrix` (parité CBG) : l'écran dont le droit d'ÉDITER vaut droit de proposer un prix quand l'appelant n'est pas « Tarifs et prix » (le centre des validations arbitre un doublon de prix).
+      peutEditerEcran: peutEditerEcran ?? (droitPrix == null ? c.droit.editer : (matrice?.peutEditer(c.role, droitPrix) ?? false)),
       peutEditerPour: matrice == null ? null : (r) => matrice.peutEditer(r, 'cfg-tarifs'),
       peutProposerPrixAchat: matrice?.peutEditer(c.role, 'm6-produits') ?? false,
       peutProposerPrixAchatPour: matrice == null ? null : (r) => matrice.peutEditer(r, 'm6-produits'),

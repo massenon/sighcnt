@@ -42,10 +42,12 @@ class EcranRapport extends StatelessWidget with EcranMaquette {
     ('diagnosticSortie', 'Diagnostic de sortie'),
   ];
 
-  static ChampDef _zone(String nom, String libelle, int lignes, {bool requis = false, String? aide}) => ChampDef(
+  /// [riche] : une rubrique RÉDIGÉE du rapport passe à l'éditeur riche, texte brut gardé sous son nom, Delta sous `<nom>Riche`. Le motif et les deux diagnostics restent des champs courts.
+  static ChampDef _zone(String nom, String libelle, int lignes, {bool requis = false, String? aide, bool riche = false}) => ChampDef(
       nom: nom,
       libelle: libelle,
-      type: TypeChamp.textarea,
+      type: riche ? TypeChamp.texteRiche : TypeChamp.textarea,
+      stockageTexte: riche,
       lignes: lignes,
       requis: requis,
       aide: aide,
@@ -61,16 +63,16 @@ class EcranRapport extends StatelessWidget with EcranMaquette {
         const ChampDef(nom: 'dateEntree', libelle: 'Date d’entrée', type: TypeChamp.date, requis: true),
         const ChampDef(nom: 'dateSortie', libelle: 'Date de sortie', type: TypeChamp.date),
         _zone('motif', 'Motif de consultation', 2, requis: true),
-        _zone('anamnese', 'Anamnèse', 4, requis: true),
-        _zone('examenPhysique', 'Examen physique', 5, requis: true),
+        _zone('anamnese', 'Anamnèse', 4, requis: true, riche: true),
+        _zone('examenPhysique', 'Examen physique', 5, requis: true, riche: true),
         _zone('hypotheses', 'Hypothèses diagnostiques', 2,
-            requis: true, aide: 'Ce que l’on suspecte à l’entrée — à distinguer du diagnostic retenu.'),
-        _zone('traitementEntree', 'Traitement d’entrée', 3, requis: true),
-        _zone('examensParacliniques', 'Examens paracliniques', 3),
+            requis: true, aide: 'Ce que l’on suspecte à l’entrée — à distinguer du diagnostic retenu.', riche: true),
+        _zone('traitementEntree', 'Traitement d’entrée', 3, requis: true, riche: true),
+        _zone('examensParacliniques', 'Examens paracliniques', 3, riche: true),
         _zone('diagnosticRetenu', 'Diagnostic retenu', 2, requis: true, aide: 'Ce que les examens ont confirmé.'),
-        _zone('traitementReajuste', 'Traitement réajusté', 4),
-        _zone('evolution', 'Évolution et traitement des complications', 4),
-        _zone('traitementSortie', 'Traitement de sortie', 3),
+        _zone('traitementReajuste', 'Traitement réajusté', 4, riche: true),
+        _zone('evolution', 'Évolution et traitement des complications', 4, riche: true),
+        _zone('traitementSortie', 'Traitement de sortie', 3, riche: true),
         _zone('diagnosticSortie', 'Diagnostic de sortie', 2,
             requis: true, aide: 'Tient compte de l’évolution et des complications.'),
         ChampDef(
@@ -133,7 +135,8 @@ class EcranRapport extends StatelessWidget with EcranMaquette {
               for (final x in rubriques)
                 if (vrai(r[x.$1])) ...[
                   BlocTexte('${x.$2} :', gras: true),
-                  BlocTexte('${r[x.$1]}'),
+                  // Une rubrique rédigée s'imprime avec sa mise en forme (éditeur riche) ; une rubrique simple, ou une fiche d'avant, en texte brut.
+                  blocTexteOuRiche(r, x.$1),
                 ],
             ],
             signatures: [Signature('Le Médecin traitant', nom: '${r['medecin']}', mention: 'Signature et cachet')],
@@ -142,8 +145,11 @@ class EcranRapport extends StatelessWidget with EcranMaquette {
             edite: c.aujourdhui));
   }
 
+  // Tout l'écran porte des données d'hospitalisation d'un patient : refusée la catégorie, il le dit au lieu de s'ouvrir (point unique `GardeSensible`).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => GardeSensible(categorie: 'hospitalisation_soins', enfant: Builder(builder: _corps));
+
+  Widget _corps(BuildContext context) {
     final c = ContexteEcran.of(context);
     final col = c.magasin.collection('rapportsMedicaux');
     return ListenableBuilder(

@@ -160,6 +160,22 @@ void main() {
       expect(sangEligibilite(auj, {'eligible': true}).libelle, 'Délai inconnu');
     });
 
+    test('le délai entre deux dons est le paramètre laboratoire.delaiEntreDonsSangJours (défaut semé 90), jamais un littéral', () {
+      final def = definitionDeParametre('laboratoire.delaiEntreDonsSangJours')!;
+      expect(def.defaut, 90);
+      expect(def.mobile, isFalse);
+      expect(sangDelaiEntreDons, 90);
+      final f = {'eligible': true, 'dernierDon': iso(auj.add(const Duration(days: -77)))};
+      expect(sangEligibilite(auj, f).libelle, 'Délai 13 j');
+      expect(sangEligibilite(auj, f, delaiEntreDons: 60).libelle, 'Éligible');
+      expect(sangDonneurDisponible(auj, f, delaiEntreDons: 60), isTrue);
+      expect(sangDonneurDisponible(auj, f, delaiEntreDons: 120), isFalse);
+      expect(sangKpisDonneurs(auj, [f], delaiEntreDons: 60).eligibles, 1);
+      expect(sangKpisDonneurs(auj, [f]).eligibles, 0);
+      expect(seuilEntierDe('laboratoire.delaiEntreDonsSangJours', 0), 90, reason: 'hors bornes : le défaut semé');
+      expect(seuilEntierDe('laboratoire.delaiEntreDonsSangJours', 60), 60);
+    });
+
     test('création : valeurs par défaut du formulaire', () {
       final def = ((d['creation'] as Map)['defauts'] as Map).cast<String, Object?>();
       final v = sangValeursInitialesDonneur(auj);

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sigh_domaine/sigh_domaine.dart';
@@ -310,78 +312,104 @@ void _consulter(BuildContext ctx, ContexteEcran c, Fiche e) {
           ]);
 }
 
-/// Reproduction fidèle de la fiche d'évaluation et de solde de la clinique : éléments d'évaluation à gauche, éléments de solde à droite (la pièce A4 les
-/// superpose : écart E664).
+/// (année, mois de 1 à 12) d'une période « Juillet 2026 » ; `null` quand elle ne se lit pas.
+(int, int)? rhbMoisDePeriode(Object? periode) {
+  final m = RegExp(r'^\s*(\S+)\s+(\d{4})\s*$').firstMatch('$periode');
+  if (m == null) return null;
+  final i = _mois.indexOf(m.group(1)!.toLowerCase());
+  return i < 0 ? null : (int.parse(m.group(2)!), i + 1);
+}
+
+/// LA FICHE D'ÉVALUATION DU MOIS, d'après le modèle papier de la clinique (`exemple_fiche_evaluation_mois.pdf`) : le titre « Fiche d'Évaluation du mois de JUILLET 2026 »,
+/// « Nom et prénoms », « Numéro matricule, Ancienneté, Catégorie / Échelon », puis UN tableau : à gauche N° et « Éléments d'évaluation » avec « 1) Résultat 2) Sanction 3) Prélèvement » et
+/// « TOTAL À PRÉLEVER », à droite N° et « Éléments de solde » (salaire de base, primes d'ancienneté, de garde, de permanence, d'accueil, autre prime, salaire brut, salaire brut restant),
+/// puis la signature de la Direction. Les pourcentages sont ceux du barème en base à la date de l'évaluation, les montants ceux de la grille en base à la date de la période : rien n'est
+/// écrit dans le code. Le mois compté est celui de la PÉRIODE de la fiche (jamais le mois du jour).
 void imprimerFiche(BuildContext ctx, ContexteEcran c, Fiche e) {
   final emp = rhbActives(c, 'personnel').where((x) => x['id'] == e['employeId']).firstOrNull;
-  final a = emp != null ? rhbAnciennete(emp['dateEmbauche'], c.aujourdhui) : (ans: 0, mois: 0);
-  final grille = rhbActives(c, 'grillePrimes'), hist = rhbActives(c, 'historiquePrimes'), pl = rhbActives(c, 'planning');
+  final pm = rhbMoisDePeriode(e['periode']) ?? (c.aujourdhui.year, c.aujourdhui.month);
+  final datePeriode = '${pm.$1.toString().padLeft(4, '0')}-${pm.$2.toString().padLeft(2, '0')}-28';
+  final a = emp != null ? rhbAnciennete(emp['dateEmbauche'], DateTime.parse(datePeriode)) : (ans: 0, mois: 0);
+  final grille = rhbActives(c, 'grillePrimes'), hist = rhbActives(c, 'historiquePrimes'), pl = rhbActives(c, 'planning'), des = rhbActives(c, 'beneficiairesPrimes');
   final f = emp != null ? '${emp['fonction']}' : '';
+  num autre = 0;
+  if (emp != null) {
+    for (final p in rhbPrimesALaDate(grille, hist)) {
+      if (p.mode == 'fixe' && p.id != 'accueil') autre += rhbMontantAgent(grille, hist, des, p.id, emp['id'], f, datePeriode);
+    }
+  }
   final s = rhbSolde(
       salaireBrut: e['salaireBrut'],
       prelevementPct: e['prelevementPct'],
-      gardes: emp != null ? rhbCompter(pl, emp['id'], c.aujourdhui.year, c.aujourdhui.month, 'garde') : 0,
-      permanences: emp != null ? rhbCompter(pl, emp['id'], c.aujourdhui.year, c.aujourdhui.month, 'permanence') : 0,
-      montantGarde: emp != null ? rhbMontantPrime(grille, hist, 'garde', f) : 0,
-      montantPermanence: emp != null ? rhbMontantPrime(grille, hist, 'permanence', f) : 0,
-      montantAccueil: emp != null ? rhbMontantPrime(grille, hist, 'accueil', f) : 0,
-      ans: a.ans);
+      gardes: emp != null ? rhbCompter(pl, emp['id'], pm.$1, pm.$2, 'garde') : 0,
+      permanences: emp != null ? rhbCompter(pl, emp['id'], pm.$1, pm.$2, 'permanence') : 0,
+      montantGarde: emp != null ? rhbMontantPrime(grille, hist, 'garde', f, datePeriode) : 0,
+      montantPermanence: emp != null ? rhbMontantPrime(grille, hist, 'permanence', f, datePeriode) : 0,
+      montantAccueil: emp != null ? rhbMontantPrime(grille, hist, 'accueil', f, datePeriode) : 0,
+      ans: a.ans,
+      autrePrime: autre);
   String m(num x) => money(x, avecDevise: false);
   final cr = (e['criteres'] as Map?) ?? const {};
   String lib(Object? n) => switch (n) { 'bonne' => 'Bonne', 'moyenne' => 'Moyenne', 'faible' => 'Faible à mauvaise', _ => '' };
-  final gauche = [
-    for (final k in rhbCriteresDe(c, rhbDateBaremeDe(e)))
-      {
-        'num': k.num,
-        'label': k.label,
-        'res': '1) ${lib(cr[k.id])}   2) ${k.sanction(cr[k.id]) > 0 ? '${k.sanction(cr[k.id])} %' : 'Aucune'}   3) ${k.sanction(cr[k.id]) > 0 ? m(arrondiJs(s.brut * k.sanction(cr[k.id]) / 100)) : '0'}',
-      }
+  final criteres = rhbCriteresDe(c, rhbDateBaremeDe(e));
+  const double haut = 17;
+  CelluleForm lignes(List<String> l, {int flex = 1, bool gras = false, bool centre = false, double h = 0}) =>
+      CelluleForm([for (final x in l) [TxtForm(x, gras: gras)]], flex: flex, centre: centre, hauteurMm: h);
+  // Une ligne d'évaluation fait face à DEUX lignes de solde, comme le tableau papier.
+  List<CelluleForm> solde(List<String> nums, List<String> libelles, List<String> montants) =>
+      [lignes(nums, centre: true, h: haut), lignes(libelles, flex: 5, h: haut), lignes(montants, flex: 2, centre: true, h: haut)];
+  final rangees = <LigneFormulaire>[
+    RangeeForm([
+      lignes(['N°'], centre: true, gras: true, h: 14),
+      lignes(['ÉLÉMENTS D’ÉVALUATION'], flex: 6, gras: true, h: 14),
+      lignes(['1) RÉSULTAT', '2) SANCTION', '3) PRÉLÈVEMENT'], flex: 4, gras: true, h: 14),
+      lignes(['N°'], centre: true, gras: true, h: 14),
+      lignes(['ÉLÉMENTS DE SOLDE'], flex: 7, gras: true, h: 14),
+    ]),
   ];
-  final droite = <Fiche>[
-    {'n': '01', 'l': 'SALAIRE DE BASE', 'm': m((e['salaireBrut'] as num?) ?? 0)},
-    {'n': '02', 'l': 'PRIME D’ANCIENNETÉ', 'm': a.ans >= 2 ? m(s.primeAnciennete) : ''},
-    {'n': '03', 'l': 'PRIME DE GARDE', 'm': s.primeGarde > 0 ? m(s.primeGarde) : ''},
-    {'n': '04', 'l': 'PRIME DE PERMANENCE', 'm': s.primePermanence > 0 ? m(s.primePermanence) : ''},
-    {'n': '05', 'l': 'PRIME D’ACCUEIL', 'm': s.primeAccueil > 0 ? m(s.primeAccueil) : ''},
-    {'n': '', 'l': 'AUTRE PRIME', 'm': ''},
-    {'n': '', 'l': 'SALAIRE BRUT', 'm': m(s.brut)},
-    {'n': '', 'l': 'SALAIRE BRUT RESTANT', 'm': m(s.brut - s.prelevement)},
+  final soldes = <List<List<String>>>[
+    [['01', '02'], ['SALAIRE DE BASE', 'PRIME D’ANCIENNETÉ'], [m((e['salaireBrut'] as num?) ?? 0), a.ans >= 2 ? m(s.primeAnciennete) : '']],
+    [['03', '04'], ['PRIME DE GARDE', 'PRIME DE PERMANENCE'], [s.primeGarde > 0 ? m(s.primeGarde) : '', s.primePermanence > 0 ? m(s.primePermanence) : '']],
+    [['05', ''], ['PRIME D’ACCUEIL', 'AUTRE PRIME'], [s.primeAccueil > 0 ? m(s.primeAccueil) : '', s.autrePrime > 0 ? m(s.autrePrime) : '']],
+    [['', ''], ['SALAIRE BRUT', ''], [m(s.brut), '']],
   ];
+  for (var i = 0; i < math.max(criteres.length, soldes.length); i++) {
+    final k = i < criteres.length ? criteres[i] : null;
+    final sk = k == null ? 0 : k.sanction(cr[k.id]);
+    final gauche = k == null
+        ? [lignes([''], centre: true, h: haut), lignes([''], flex: 6, h: haut), lignes([''], flex: 4, h: haut)]
+        : [
+            lignes([k.num], centre: true, h: haut),
+            lignes([k.label.toUpperCase()], flex: 6, h: haut),
+            lignes(['1) ${lib(cr[k.id])}', '2) ${sk > 0 ? '$sk %' : 'Aucune'}', '3) ${sk > 0 ? m(arrondiJs(s.brut * sk / 100)) : '0'}'], flex: 4, h: haut),
+          ];
+    final droite = i < soldes.length ? solde(soldes[i][0], soldes[i][1], soldes[i][2]) : solde(['', ''], ['', ''], ['', '']);
+    rangees.add(RangeeForm([...gauche, ...droite]));
+  }
+  rangees.add(RangeeForm([
+    lignes([''], centre: true, h: 9),
+    lignes(['TOTAL À PRÉLEVER'], flex: 6, centre: true, gras: true, h: 9),
+    lignes([m(s.prelevement)], flex: 4, centre: true, gras: true, h: 9),
+    lignes([''], centre: true, h: 9),
+    lignes(['SALAIRE BRUT RESTANT'], flex: 5, h: 9),
+    lignes([m(s.brut - s.prelevement)], flex: 2, centre: true, gras: true, h: 9),
+  ]));
   afficherApercu(
       ctx,
       rhbPiece(c,
-          titre: 'Fiche d’évaluation du mois de ${'${e['periode']}'.toUpperCase()}',
-          cartouche: [
-            ('Nom et prénoms', '${e['employe']}'),
-            ('Numéro matricule', '${e['matricule']}'),
-            ('Ancienneté', '${a.ans} ans ${a.mois} mois'),
-            ('Catégorie / Échelon', '${e['categorie']}'),
-            ('Service', '${e['service']}'),
-            ('Référence barème', rhbNs131Reference),
-          ],
-          tableaux: [
-            TableauEtat(colonnes: [
-              ColonneEtat(libelle: 'N°', valeur: (r) => r['num']),
-              ColonneEtat(libelle: 'Éléments d’évaluation', valeur: (r) => r['label']),
-              ColonneEtat(libelle: '1) Résultat  2) Sanction  3) Prélèvement', valeur: (r) => r['res']),
-            ], lignes: gauche),
-          ],
+          titre: 'Fiche d’Évaluation du mois de ${'${e['periode']}'.toUpperCase()}',
           blocs: [
-            BlocTexte('TOTAL À PRÉLEVER : ${m(s.prelevement)}', gras: true),
-            BlocTableau(TableauEtat(colonnes: [
-              ColonneEtat(libelle: 'N°', valeur: (r) => r['n']),
-              ColonneEtat(libelle: 'Éléments de solde', valeur: (r) => r['l']),
-              ColonneEtat(libelle: 'Montant', valeur: (r) => r['m'], droite: true),
-            ], lignes: droite)),
+            BlocTexte('Nom et prénoms : ${e['employe']}'),
+            BlocTexte('Numéro matricule ${e['matricule']}   Ancienneté : ${a.ans} ans ${a.mois} mois   Catégorie / Échelon : ${e['categorie']}'),
+            BlocFormulaire(rangees),
           ],
-          signatures: [
-            Signature('L’Évaluateur', nom: '${e['evaluateur']}'),
-            Signature('L’Agent', nom: '${e['employe']}'),
-            const Signature('La Directrice Administrative', nom: 'TAKI Alimatou épse BASSONGUI'),
-          ]));
+          signatures: [rhbSignDaf]));
 }
 
+/// LA NOTE DE SERVICE du barème (modèle `fiche_crtitere_evaluation_advanced.jpeg`) : le tableau est LU EN BASE (barème en vigueur à la date du jour), jamais un tableau écrit dans le code.
 void imprimerNoteNs131(BuildContext ctx, ContexteEcran c) {
+  final criteres = rhbCriteresDe(c, iso(c.aujourdhui));
+  String taux(int n) => n > 0 ? 'moins $n % du salaire brut' : 'aucune sanction';
   afficherApercu(
       ctx,
       rhbPiece(c,
@@ -402,16 +430,24 @@ void imprimerNoteNs131(BuildContext ctx, ContexteEcran c) {
               ColonneEtat(libelle: 'N°', valeur: (r) => r['num']),
               ColonneEtat(libelle: 'Éléments d’évaluation', valeur: (r) => r['label']),
               ColonneEtat(libelle: 'Critères', valeur: (r) => r['criteres']),
-              ColonneEtat(libelle: 'Bonne', valeur: (r) => 'Aucune'),
-              ColonneEtat(libelle: 'Moyenne (1er niveau)', valeur: (r) => '1 à 2 — moins ${r['moyenne']} % du salaire brut'),
-              ColonneEtat(libelle: 'Faible à mauvaise (2e niveau)', valeur: (r) => '3 et plus — ${r['faible']} % du salaire brut'),
+              ColonneEtat(libelle: 'Bonne', valeur: (r) => r['bonne']),
+              ColonneEtat(libelle: 'Moyenne (1er niveau de faute)', valeur: (r) => r['moyenne']),
+              ColonneEtat(libelle: 'Faible à mauvaise (2e niveau de faute)', valeur: (r) => r['faible']),
             ], lignes: [
-              for (final k in rhbCriteres) {'num': k.num, 'label': k.label, 'criteres': k.criteres.join(' ; '), 'moyenne': k.moyenne, 'faible': k.faible}
+              for (final k in criteres)
+                {
+                  'num': k.num,
+                  'label': k.label.toUpperCase(),
+                  'criteres': k.criteres.join(' ; '),
+                  'bonne': k.bonne > 0 ? taux(k.bonne) : 'Aucune',
+                  'moyenne': '1 à 2 : ${taux(k.moyenne)}',
+                  'faible': '3 et plus : ${taux(k.faible)}',
+                }
             ])),
             const BlocTexte('$rhbNs131Mention Entre en vigueur à compter de sa date de signature.'),
             const BlocTexte('Ampliation : $rhbNs131Ampliation', italique: true),
           ],
-          signatures: const [Signature('Le Directeur Médical', nom: rhbNs131Signataire)]));
+          signatures: const [Signature('Le Directeur Médical', qualite: PaiQualite.directeurMedical)]));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -538,9 +574,18 @@ class BlocBareme extends StatelessWidget {
       pct('bonne', 'Retenue — Bonne (%)'),
       pct('moyenne', 'Retenue — Moyenne (%)'),
       pct('faible', 'Retenue — Faible à mauvaise (%)'),
+      const ChampDef(
+          nom: 'motif',
+          libelle: 'Motif',
+          type: TypeChamp.textarea,
+          lignes: 2,
+          requis: true,
+          col: ColChamp.plein,
+          aide: 'Obligatoire : la note de service ou la décision qui justifie le changement. Il est gardé avec la version et au journal.'),
     ], creation
-        ? {'bonne': '0', 'moyenne': '5', 'faible': '10', 'num': '${colB.actives.length + 1}'.padLeft(2, '0')}
+        ? {'bonne': '0', 'moyenne': '', 'faible': '', 'motif': '', 'num': '${colB.actives.length + 1}'.padLeft(2, '0')}
         : {
+            'motif': '',
             'num': b['num'],
             'label': b['label'],
             'criteresTexte': ((b['criteres'] as List?) ?? const []).join('\n'),
@@ -586,12 +631,14 @@ class BlocBareme extends StatelessWidget {
                         'sanctions': sanctions,
                         'dateEffet': iso(c.aujourdhui),
                         'version': 1,
+                        'motif': '${v['motif']}',
                         'source': 'Créé dans l’application le ${dateFR(c.aujourdhui)} — à couvrir par un avenant',
                       }, prefixe: 'BAR');
+                      c.magasin.journaliser('Création d’un critère du barème d’évaluation', 'M10', 'Barème', id, null, {'sanctions': sanctions, 'motif': '${v['motif']}'});
                       ToastsSigh.afficher(ctx, 'Critère créé.', type: TypeToast.succes, detail: '${v['label']}');
                       return;
                     }
-                    _portee(ctx, c, b, {'num': v['num'], 'label': v['label'], 'criteres': criteres, 'sanctions': sanctions});
+                    _portee(ctx, c, b, {'num': v['num'], 'label': v['label'], 'criteres': criteres, 'sanctions': sanctions, 'motif': '${v['motif']}'});
                   }),
             ]);
   }
@@ -647,6 +694,7 @@ class BlocBareme extends StatelessWidget {
               'dateEffet': critere['dateEffet'],
               'dateFin': iso(ajouterJours(c.aujourdhui, -1)),
               'remplacePar': 'Version du ${dateFR(c.aujourdhui)}',
+              'motif': '${valeurs['motif'] ?? ''}',
               'archivePar': acteur(c).nom,
             }, prefixe: 'HBA');
           }
@@ -658,7 +706,7 @@ class BlocBareme extends StatelessWidget {
             'modifieLe': iso(c.aujourdhui),
             'modifiePar': acteur(c).nom,
           });
-          c.magasin.journaliser('Modification du barème d’évaluation', 'M10', 'Barème', '${critere['critereId']}', {'sanctions': avant}, {'sanctions': apres, 'portee': portee});
+          c.magasin.journaliser('Modification du barème d’évaluation', 'M10', 'Barème', '${critere['critereId']}', {'sanctions': avant}, {'sanctions': apres, 'portee': portee, 'motif': valeurs['motif']});
           ToastsSigh.afficher(ctx, 'Barème modifié.',
               type: portee == 'tout' ? TypeToast.attention : TypeToast.succes,
               duree: const Duration(seconds: 8),
@@ -673,7 +721,7 @@ class BlocBareme extends StatelessWidget {
     final motif = await confirmerAvecMotif(ctx,
         titre: 'Retirer le critère « ${b['label']} » ?',
         message:
-            'Ce critère cesse d’être évalué. Les évaluations déjà prononcées ne changent pas — les versions antérieures du barème restent consultables.\n\nConformément à RG-14, le critère est archivé et non supprimé. Un critère institué par note de service ne peut être retiré que par une note qui l’abroge.',
+            'Ce critère cesse d’être évalué. Les évaluations déjà prononcées ne changent pas — les versions antérieures du barème restent consultables.\n\nLe critère est archivé et non supprimé. Un critère institué par note de service ne peut être retiré que par une note qui l’abroge.',
         libelleOk: 'Retirer le critère',
         dangereux: true);
     if (motif == null || !ctx.mounted) return;
@@ -687,9 +735,10 @@ class BlocBareme extends StatelessWidget {
       'dateEffet': b['dateEffet'],
       'dateFin': iso(ajouterJours(c.aujourdhui, -1)),
       'remplacePar': 'Critère retiré — $motif',
+      'motif': motif,
       'archivePar': acteur(c).nom,
     }, prefixe: 'HBA');
     final annuler = c.magasin.collection('baremeNS131').archiver(b['id']);
-    ToastsSigh.afficher(ctx, 'Critère retiré du barème.', type: TypeToast.succes, detail: 'Archivage logique (RG-14) — restaurable depuis la corbeille.', annuler: annuler);
+    ToastsSigh.afficher(ctx, 'Critère retiré du barème.', type: TypeToast.succes, detail: 'Archivage logique — restaurable depuis la corbeille.', annuler: annuler);
   }
 }

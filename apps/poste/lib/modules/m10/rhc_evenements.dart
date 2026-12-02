@@ -153,7 +153,7 @@ class EcranEvenements extends StatelessWidget with EcranMaquette {
 
   List<ChampDef> _champs(Magasin m) => [
         ChampDef(nom: 'nature', libelle: 'Nature de l’événement', type: TypeChamp.select, requis: true, options: [for (final n in rhcNaturesEvenement) OptionChamp(n.id, n.label)]),
-        const ChampDef(nom: 'libelle', libelle: 'Intitulé de l’événement', requis: true, col: ColChamp.plein, aide: 'Par exemple « Mariage de KORA Salifou » ou « Décès du père de TEPA Séraphine »'),
+        const ChampDef(nom: 'libelle', libelle: 'Intitulé de l’événement', requis: true, col: ColChamp.plein, aide: 'Par exemple « Mariage de [nom de l’agent] » ou « Décès du père de [nom de l’agent] »'),
         ChampDef(
             nom: 'beneficiaireId',
             libelle: 'Agent bénéficiaire',
@@ -322,13 +322,13 @@ class EcranEvenements extends StatelessWidget with EcranMaquette {
     final String message;
     if (b.attendus == 0) {
       message =
-          'Aucune participation n’a encore été engendrée pour cet événement : l’annulation n’a donc aucune conséquence financière. Conformément à RG-14, l’événement est archivé et non supprimé — il reste consultable et restaurable.';
+          'Aucune participation n’a encore été engendrée pour cet événement : l’annulation n’a donc aucune conséquence financière. L’événement est archivé et non supprimé — il reste consultable et restaurable.';
     } else if (b.regles == 0) {
       message =
-          '${nombre(b.attendus)} participation(s) ont été engendrées, aucune n’a encore été réglée. L’annulation les archive toutes : rien n’a été encaissé, rien n’est à restituer. Conformément à RG-14, rien n’est supprimé : tout reste consultable et restaurable.';
+          '${nombre(b.attendus)} participation(s) ont été engendrées, aucune n’a encore été réglée. L’annulation les archive toutes : rien n’a été encaissé, rien n’est à restituer. Rien n’est supprimé : tout reste consultable et restaurable.';
     } else {
       message =
-          'Attention. ${nombre(b.regles)} participation(s) sur ${nombre(b.attendus)} ont déjà été réglées, pour ${money(b.collecte)}. L’annulation archive l’événement et ses participations non réglées ; les sommes déjà encaissées restent tracées et devront être restituées hors application. Conformément à RG-14, rien n’est supprimé : tout reste consultable et restaurable.';
+          'Attention. ${nombre(b.regles)} participation(s) sur ${nombre(b.attendus)} ont déjà été réglées, pour ${money(b.collecte)}. L’annulation archive l’événement et ses participations non réglées ; les sommes déjà encaissées restent tracées et devront être restituées hors application. Rien n’est supprimé : tout reste consultable et restaurable.';
     }
     final motif = await confirmerAvecMotif(ctx, titre: 'Annuler l’événement « ${evt['libelle']} » ?', message: message, libelleOk: 'Annuler l’événement', dangereux: b.regles > 0);
     if (motif == null || !ctx.mounted) return;

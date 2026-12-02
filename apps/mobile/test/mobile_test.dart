@@ -7,6 +7,9 @@ import 'aide_mobile.dart';
 
 void main() {
   testWidgets('appairage : champs obligatoires, puis l\'accueil du profil que le CODE porte (la réception de secours)', (t) async {
+    t.view.physicalSize = const Size(800, 2600); // le formulaire d’appairage porte le champ du QR : l’écran d’essai doit le contenir en entier
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
     final m = FauxMoteur(profilDuCode: ProfilMobile.receptionSecours);
     await t.pumpWidget(SighMobile(moteur: m));
     await t.tap(find.byKey(const Key('appairer')));
@@ -27,14 +30,17 @@ void main() {
     expect(find.text('Réception de secours'), findsWidgets);
   });
 
-  testWidgets('appairage soignant : l\'agent est obligatoire (RG-12), la fonction est celle du code, jamais une saisie', (t) async {
+  testWidgets('appairage soignant : l\'agent est obligatoire, la fonction est celle du code, jamais une saisie', (t) async {
+    t.view.physicalSize = const Size(800, 2600); // le formulaire d’appairage porte le champ du QR : l’écran d’essai doit le contenir en entier
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
     final m = FauxMoteur(fonction: 'infirmier');
     await t.pumpWidget(SighMobile(moteur: m));
     await t.enterText(find.byKey(const Key('code')), 'abcd2345');
     await t.enterText(find.byKey(const Key('cle')), 'Y2xl');
     await t.tap(find.byKey(const Key('appairer')));
     await t.pump();
-    expect(find.text('Le nom de l’agent est obligatoire : aucune action anonyme (RG-12).'), findsOneWidget);
+    expect(find.text('Le nom de l’agent est obligatoire : aucune action anonyme.'), findsOneWidget);
     expect(m.codeAppairage, isNull);
 
     await t.enterText(find.byKey(const Key('agent')), 'Dr YENI M’PO Florent');
@@ -54,7 +60,9 @@ void main() {
     await t.ensureVisible(find.byKey(const Key('appairer')));
     await t.tap(find.byKey(const Key('appairer')));
     await t.pumpAndSettle();
-    expect(find.textContaining('code_invalide'), findsOneWidget);
+    // Le refus est DIT EN FRANÇAIS (`phraseRefusAppairageMobile`), jamais le code technique.
+    expect(find.textContaining('Code d’appairage inconnu'), findsOneWidget);
+    expect(find.textContaining('code_invalide'), findsNothing);
     expect(find.byKey(const Key('appairer')), findsOneWidget);
   });
 
@@ -109,7 +117,7 @@ void main() {
   });
 
   test('le moteur réel (sigh_sync) s\'instancie dans l\'application : non appairé, rien en attente, aucun profil', () async {
-    final m = MoteurMobileSync.creer(dbChemin: ':memory:', relais: 'http://127.0.0.1:1');
+    final m = MoteurMobileSync.creer(dbChemin: ':memory:', relais: 'http://127.0.0.1:1', graine: graineDeTest());
     expect(m.profil, isNull);
     expect(m.soignant, isNull);
     await m.actualiser();
@@ -119,8 +127,8 @@ void main() {
     m.arreter();
   });
 
-  test('l\'agent est exigé à l\'appairage (RG-12) : refus avant tout appel réseau ; le profil et la fonction ne sont plus des paramètres du téléphone', () async {
-    final m = MoteurMobileSync.creer(dbChemin: ':memory:', relais: 'http://127.0.0.1:1');
+  test('l\'agent est exigé à l\'appairage : refus avant tout appel réseau ; le profil et la fonction ne sont plus des paramètres du téléphone', () async {
+    final m = MoteurMobileSync.creer(dbChemin: ':memory:', relais: 'http://127.0.0.1:1', graine: graineDeTest());
     await expectLater(m.appairer(code: 'ABCD2345', cleClinique: 'Y2xl'), throwsStateError);
     m.arreter();
   });

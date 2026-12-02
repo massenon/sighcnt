@@ -17,18 +17,68 @@ import '../comptabilite/cpc_circuit.dart';
 import '../validation/demande_validation.dart' show valCleDelaiAlerteHeures, valDelaiAlerteDefautHeures;
 import '../fichiers/ocr.dart' show ocrCleActif, ocrCleMoteur, ocrCleLangue, ocrCleDelai, ocrLangueDefaut, ocrDelaiDefautMs;
 import '../sauvegarde/sauvegarde_horssite.dart';
-import '../tableaux/sortie_tableau.dart' show tabCleLimiteLignes, tabLimiteDefaut;
+import '../tableaux/sortie_tableau.dart' show cleSuppressionDefinitive, tabCleLimiteEtats, tabCleLimiteLignes, tabLimiteDefaut, tabLimiteEtatsDefaut;
 import '../caisse/prix_manquant.dart' show cleEncaissementPartielSansPrix;
 import '../sms/sms_definitions.dart';
 import '../qualite/qual_en_ligne.dart' show qualDefinitionsEnLigne;
 import '../mecef/caisse.dart' show mecefCleImprimante, mecefImprimanteDefautJson;
+import 'definitions_appairage.dart' show definitionsAppairage;
+import 'definitions_synchro.dart' show definitionsSynchro;
+import 'definitions_imagerie.dart' show definitionsImagerie;
+import 'definitions_assistant.dart' show astDefinitions;
+import 'definitions_specialites.dart' show specDefinitions;
+import 'definitions_hospitalisation.dart' show definitionsHospitalisation;
+import 'definitions_enumerations.dart' show definitionsEnumerations;
+import 'definitions_listes_m1.dart' show definitionsListesM1;
+import 'definitions_numerisation.dart' show definitionsNumerisation;
+import 'definitions_listes.dart' show definitionsListes, libellesFamillesListes;
+import '../mobile/mob_bornes.dart' show mobDefinitionsBornes;
 import 'parametres.dart';
 import 'parametres_clinique.dart' show pcDefinitions;
+import 'definitions_caisse.dart' show caisseSessionDefinitions;
 
-const String _decisions = 'Décision de la Direction du 09/11/2026 (DECISIONS-A-VALIDER, section D)';
+const String _decisions = 'Décision de la Direction (DECISIONS-A-VALIDER, section D)';
 
 final List<DefinitionParametre> definitionsParametres = [
   ...definitionsSms,
+  ...definitionsAppairage,
+  ...definitionsSynchro,
+  ...definitionsImagerie,
+  ...specDefinitions,
+  ...definitionsHospitalisation,
+  ...definitionsListesM1,
+  ...definitionsNumerisation,
+  ...definitionsListes,
+  ...definitionsEnumerations,
+  ...astDefinitions,
+  // Parité CBG (règle 6) : le délai d'une échéance urgente d'un lot était un 30 écrit dans le code.
+  DefinitionParametre(
+    cle: 'stock.delaiEcheanceUrgenteJours',
+    famille: 'stock',
+    type: TypeParametre.entier,
+    defaut: 30,
+    min: 1,
+    max: 365,
+    libelle: "Échéance urgente d'un lot (jours)",
+    aide: "Un lot dont la péremption tombe dans ce délai est signalé comme urgent à l'écran des alertes de stock. Valeur d'attente reprise du code, à valider par la Direction. Entier de 1 à 365 ; hors bornes, la valeur d'attente de 30 s'applique. Se règle par une nouvelle version datée.",
+    source: "Valeur d'attente reprise du code (littéral d'avant), à confirmer par la Direction",
+    branche: true,
+    appliquePar: 'Alertes de stock (m6)',
+  ),
+  // Parité CBG (règle 6) : le délai entre deux dons de sang était un 90 écrit dans le code.
+  DefinitionParametre(
+    cle: 'laboratoire.delaiEntreDonsSangJours',
+    famille: 'laboratoire',
+    type: TypeParametre.entier,
+    defaut: 90,
+    min: 1,
+    max: 365,
+    libelle: 'Banque de sang : délai minimal entre deux dons (jours)',
+    aide: "Un donneur ne peut redonner qu'après ce nombre de jours. Valeur de la maquette, à valider par le biologiste (norme de collecte). Entier de 1 à 365 ; hors bornes, la valeur d'attente de 90 s'applique. Se règle par une nouvelle version datée.",
+    source: "Valeur d'attente reprise du code (littéral d'avant), à confirmer par le Biologiste médical",
+    branche: true,
+    appliquePar: 'Banque de sang (m5)',
+  ),
   DefinitionParametre(
     cle: 'mecef.mode',
     famille: 'mecef',
@@ -51,7 +101,7 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: mecefImprimanteDefautJson,
     libelle: 'Imprimante de caisse',
     aide: 'Modèle, type, largeur du rouleau, liaison (USB ou Ethernet) et nom de l\'imprimante de caisse. Réglé à « Configuration fiscale » par le droit « Régler l\'imprimante de caisse ». La liaison semée est « à vérifier à l\'arrière de l\'appareil » : rien n\'est supposé.',
-    source: 'Proposition à valider (lot MECEF-M) : Xprinter XP-Q800, thermique, rouleau 80 mm, liaison à vérifier',
+    source: 'Proposition à valider : Xprinter XP-Q800, thermique, rouleau 80 mm, liaison à vérifier',
     branche: true,
     appliquePar: 'Lot MECEF-M',
   ),
@@ -156,7 +206,7 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: 5,
     libelle: 'Délai minimal entre deux pointages par badge (minutes)',
     aide: 'Deux passages du même badge plus rapprochés sont refusés. Entier de 0 à 720 ; 0 ne refuse jamais. Valeur d\'attente de 5 minutes : aucun document ne la fixe, proposition à valider par la Direction.',
-    source: 'Proposition à valider (lot L8) : aucun document ne fixe ce délai',
+    source: 'Proposition à valider : aucun document ne fixe ce délai',
     branche: true,
     appliquePar: 'Lot L8 (badge et pointage)',
   ),
@@ -178,7 +228,7 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: false,
     libelle: 'Afficher le plan du site',
     aide: 'Non par défaut (case décochée, « Installation et données », carte « Affichage ») : le plan du site (liste de tous les écrans) n\'est ni proposé dans les paramètres, ni sur les pages 403 et 404, et son adresse directe mène à la page 404. Seuls l\'administrateur et la Directrice Administrative le règlent. Réglage de la clinique : il voyage aux postes par le journal de configuration, jamais aux téléphones.',
-    source: 'Demande de la Direction du 11/11/2026 (DECISIONS-A-VALIDER, section J) : désactivé par défaut',
+    source: 'Demande de la Direction (DECISIONS-A-VALIDER, section J) : désactivé par défaut',
     branche: true,
     appliquePar: 'Lot U (plan du site réglable)',
   ),
@@ -191,7 +241,7 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: false,
     libelle: 'Lecture automatique des scans (OCR)',
     aide: 'Désactivée par défaut : l\'administrateur ou la Directrice Administrative l\'active à la main, une fois un moteur installé. Réglage de la clinique, posé à le poste mère.',
-    source: 'Décision de la Direction du 13/11/2026 (DECISIONS-A-VALIDER, sections T et V) : désactivée par défaut, activée à la main',
+    source: 'Décision de la Direction (DECISIONS-A-VALIDER, sections T et V) : désactivée par défaut, activée à la main',
     branche: true,
     appliquePar: 'Lot C (réglage OCR de clinique)',
   ),
@@ -202,7 +252,7 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: '',
     libelle: 'Moteur d\'OCR choisi',
     aide: 'Identifiant du moteur ; vide : aucun. Chaque poste dit seulement s\'il l\'a installé. Aucun moteur n\'est livré : la Direction le choisit après un essai sur trois vrais scans. Proposition à valider : le choix du moteur est posé par la clinique.',
-    source: 'Proposition à valider (lot C) : la Direction n\'a pas dit qui choisit le moteur',
+    source: 'Proposition à valider : la Direction n\'a pas dit qui choisit le moteur',
     branche: true,
     appliquePar: 'Lot C (réglage OCR de clinique)',
   ),
@@ -213,7 +263,7 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: ocrLangueDefaut,
     libelle: 'Langue de lecture',
     aide: 'Code de langue du moteur (« fra » pour le français).',
-    source: 'Défaut du lot OCR-prep : français (langue de travail de la clinique)',
+    source: 'Défaut : français (langue de travail de la clinique)',
     branche: true,
     appliquePar: 'Lot C (réglage OCR de clinique)',
   ),
@@ -223,8 +273,8 @@ final List<DefinitionParametre> definitionsParametres = [
     type: TypeParametre.entier,
     defaut: ocrDelaiDefautMs,
     libelle: 'Délai de lecture par page (millisecondes)',
-    aide: 'Au-delà, la lecture de la page est arrêtée, puis se relance. Valeur d\'attente de 120 secondes (lot OCR-prep) : aucun document ne la fixe, à valider.',
-    source: 'Proposition à valider (lot OCR-prep) : aucun document ne fixe ce délai',
+    aide: 'Au-delà, la lecture de la page est arrêtée, puis se relance. Valeur d\'attente de 120 secondes : aucun document ne la fixe, à valider.',
+    source: 'Proposition à valider : aucun document ne fixe ce délai',
     branche: true,
     appliquePar: 'Lot C (réglage OCR de clinique)',
   ),
@@ -237,7 +287,7 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: false,
     libelle: 'Copie hors site active',
     aide: 'Désactivée par défaut : l\'administrateur ou la Directrice Administrative l\'active à la main, une fois une destination choisie. Réglage de la clinique, posé à le poste mère.',
-    source: 'Décision de la Direction du 14/11/2026 (DECISIONS-A-VALIDER, sections V et Z) : lot 5, ADR-0007',
+    source: 'Décision de la Direction (sections V et Z des décisions à valider)',
     branche: true,
     appliquePar: 'Lot 5 (sauvegarde hors site)',
   ),
@@ -295,8 +345,8 @@ final List<DefinitionParametre> definitionsParametres = [
     type: TypeParametre.entier,
     defaut: shFrequenceDefaut,
     libelle: 'Fréquence de la copie des fichiers (minutes)',
-    aide: 'Entier de 15 à 1440. Une heure par défaut (décision de la Direction du 13/11/2026, section V) : incrémentale, peu coûteuse tant que rien ne change.',
-    source: 'Décision de la Direction du 13/11/2026 (DECISIONS-A-VALIDER, section V) : copie des fichiers toutes les heures',
+    aide: 'Entier de 15 à 1440. Une heure par défaut (décision de la Direction, section V) : incrémentale, peu coûteuse tant que rien ne change.',
+    source: 'Décision de la Direction (DECISIONS-A-VALIDER, section V) : copie des fichiers toutes les heures',
     branche: true,
     appliquePar: 'Lot 5 (sauvegarde hors site)',
   ),
@@ -307,7 +357,7 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: shHeureControleDefaut,
     libelle: 'Heure du contrôle nocturne',
     aide: 'Entier de 0 à 23 (heure locale de la mère). Le contrôle nocturne copie le magasin et vérifie les copies hors site (décision du 13/11/2026, section V). 2 h par défaut.',
-    source: 'Décision de la Direction du 13/11/2026 (DECISIONS-A-VALIDER, section V) : contrôle chaque nuit ; l\'heure est une proposition',
+    source: 'Décision de la Direction (DECISIONS-A-VALIDER, section V) : contrôle chaque nuit ; l\'heure est une proposition',
     branche: true,
     appliquePar: 'Lot 5 (sauvegarde hors site)',
   ),
@@ -366,7 +416,7 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: 'comptable,da,admin',
     libelle: cpcLibelleDemarrer,
     aide: 'Identifiants de rôle séparés par des virgules. Le droit d\'écrire sur l\'écran de la clôture reste exigé en plus.',
-    source: 'Valeur d\'avant le lot CLO (liste écrite dans le moteur), reprise telle quelle',
+    source: 'Valeur d\'avant (liste écrite dans le moteur), reprise telle quelle',
     branche: true,
     appliquePar: 'Lot CLO C1 (circuit de clôture)',
   ),
@@ -377,7 +427,7 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: 'comptable,admin',
     libelle: cpcLibelleInventaire,
     aide: 'Les rôles dont la saisie manuelle est acceptée dans un exercice en clôture ; les modules, eux, n\'y écrivent plus.',
-    source: 'Valeur d\'avant le lot CLO (liste écrite dans le moteur), reprise telle quelle',
+    source: 'Valeur d\'avant (liste écrite dans le moteur), reprise telle quelle',
     branche: true,
     appliquePar: 'Lot CLO C1 (circuit de clôture)',
   ),
@@ -388,7 +438,7 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: 'da,direction,admin,comptable',
     libelle: cpcLibelleCloturer,
     aide: 'Jamais la personne qui a démarré la clôture : signer n\'est pas saisir.',
-    source: 'Réponse de la Direction du 11/11/2026 (Q2) : la Directrice Administrative, la Direction, l\'administrateur ou le comptable',
+    source: 'Réponse de la Direction (Q2) : la Directrice Administrative, la Direction, l\'administrateur ou le comptable',
     branche: true,
     appliquePar: 'Lot CLO C1 (circuit de clôture)',
   ),
@@ -399,7 +449,7 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: 'comptable,admin',
     libelle: cpcLibelleRouvrir,
     aide: 'Avec un motif d\'au moins dix caractères (contre-passation des pièces de clôture).',
-    source: 'Valeur d\'avant le lot CLO (liste écrite dans le moteur), reprise telle quelle',
+    source: 'Valeur d\'avant (liste écrite dans le moteur), reprise telle quelle',
     branche: true,
     appliquePar: 'Lot CLO C1 (circuit de clôture)',
   ),
@@ -410,7 +460,7 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: 12,
     libelle: cpcLibelleMoisOuverture,
     aide: 'Entier de 1 à 12. À partir de ce mois, l\'exercice de l\'année suivante est ouvert aussi ; aucune pièce n\'est écrite.',
-    source: 'Texte de spécification de la Direction du 11/11/2026 : l\'exercice N+1 s\'ouvre en décembre',
+    source: 'Texte de spécification de la Direction : l\'exercice N+1 s\'ouvre en décembre',
     branche: true,
     appliquePar: 'Lot CLO C4 (ouverture des exercices)',
   ),
@@ -421,7 +471,7 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: 24,
     libelle: cpcLibelleDelaiPostes,
     aide: 'Entier d\'au moins 1. Avant « Démarrer la clôture », un poste sans contact depuis ce délai est signalé « état inconnu » (avertissement non bloquant).',
-    source: 'Texte de spécification de la Direction du 11/11/2026 : état inconnu au-delà de 24 heures',
+    source: 'Texte de spécification de la Direction : état inconnu au-delà de 24 heures',
     branche: true,
     appliquePar: 'Lot CLO-2 C5 (postes appairés)',
   ),
@@ -434,7 +484,7 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: valDelaiAlerteDefautHeures,
     libelle: 'Délai d\'alerte d\'une décision en attente de la mère (heures)',
     aide: 'Entier d\'au moins 1. Au-delà, une alerte (jamais un blocage, jamais une validation d\'office) est adressée au profil qui valide et à l\'administrateur. Défaut semé : 4 heures (Direction, 16/11/2026).',
-    source: 'Direction, 16/11/2026 (lot CLO-3, section AR) : 4 heures ; remplace la proposition de 24 heures du lot CONT (section AG)',
+    source: 'Direction, 16/11/2026 : 4 heures ; remplace la proposition de 24 heures',
     branche: true,
     appliquePar: 'Lot CONT (continuité des validations)',
   ),
@@ -447,9 +497,37 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: tabLimiteDefaut,
     libelle: 'Lignes au plus par export d\'un tableau',
     aide: 'Entier de 1 à 100 000. Au-delà, l\'export ou l\'impression d\'un tableau est refusé en le disant (jamais un fichier tronqué) ; le geste : affiner le filtre ou cocher moins de lignes. Valeur d\'attente : 2 000.',
-    source: 'Proposition à valider (lot EXP, DECISIONS-A-VALIDER section AK) : la Direction n\'a fixé aucune valeur (section AH, point 40) ; 2 000 laisse sortir la plus grande table du jeu de démonstration (planning, 1 394 lignes)',
+    source: 'Proposition à valider : la Direction n\'a fixé aucune valeur (section AH, point 40) ; 2 000 laisse sortir la plus grande table du jeu de démonstration (planning, 1 394 lignes)',
     branche: true,
     appliquePar: 'Lot EXP (sortie des tableaux)',
+  ),
+  // Parité CBG (29/11/2026) : la SUPPRESSION DÉFINITIVE d'une fiche archivée (onglet « Archivés », administrateur, motif, sauvegarde chiffrée) est portée mais DÉSACTIVÉE : la Direction de CNT ne l'a
+  // pas accordée (RG-14 : archivage seul). Réglage de clinique posé à la mère, jamais vers un téléphone. Défaut semé : `non`.
+  DefinitionParametre(
+    cle: cleSuppressionDefinitive,
+    famille: 'securite',
+    type: TypeParametre.choix,
+    choix: ['non', 'oui'],
+    libellesChoix: {'non': 'Désactivée : l’archivage reste la seule voie', 'oui': 'Accordée : l’administrateur supprime définitivement une fiche archivée, avec motif'},
+    defaut: 'non',
+    libelle: 'Suppression définitive d’une fiche archivée',
+    aide: 'Désactivée par défaut. Accordée, l’onglet « Archivés » des registres propose « Suppression définitive » à l’administrateur (geste réservé « Administrer le système »), avec un motif obligatoire, une sauvegarde chiffrée relue avant et un refus nommé si la fiche est encore utilisée. Irréversible.',
+    source: 'Décision de la Direction de CBG (29/11/2026), à valider par la Direction de CNT : désactivée tant qu’elle ne l’a pas accordée',
+    branche: true,
+    appliquePar: 'Suppression définitive (onglets Archivés)',
+  ),
+  // Parité CBG (29/11/2026) : « Imprimer la sélection » peut produire UNE PIÈCE COMPLÈTE PAR LIGNE cochée (chacune sur sa page) ; au-delà de cette limite d'états l'impression est refusée nommée.
+  // Réglage de clinique posé à la mère, jamais vers un téléphone. Défaut semé : valeur d'ATTENTE, proposition à valider (la Direction n'a fixé aucune valeur).
+  DefinitionParametre(
+    cle: tabCleLimiteEtats,
+    famille: 'securite',
+    type: TypeParametre.entier,
+    defaut: tabLimiteEtatsDefaut,
+    libelle: 'États au plus imprimés d’un coup (une pièce par ligne cochée)',
+    aide: 'Entier de 1 à 100 000. Quand « Imprimer la sélection » produit une pièce complète par ligne cochée, au-delà de ce nombre l’impression est refusée en le disant ; le tableau unique n’est pas concerné. Valeur d’attente : 100.',
+    source: 'Proposition à valider (parité SIGH-CBG, 29/11/2026) : la Direction de CNT n’a fixé aucune valeur ; 100 est la valeur d’attente de SIGH-CBG',
+    branche: true,
+    appliquePar: 'Sortie des tableaux (impression de la sélection, une pièce par page)',
   ),
   // Lot TARIF-FIX-2 (16/11/2026, Direction, section AL point 2) : une pièce qui porte une ligne SANS PRIX s'encaisse-t-elle pour le reste ? Par défaut non (la pièce
   // entière attend le prix). Réglage de clinique posé à la mère, jamais vers un téléphone. Défaut semé : proposition à valider (section AM).
@@ -462,19 +540,24 @@ final List<DefinitionParametre> definitionsParametres = [
     defaut: 'non',
     libelle: 'Encaisser le reste d’une pièce en attente de prix',
     aide: 'Une ligne sans prix (prix à valoriser, prix à définir) ne s’encaisse jamais. Par défaut la pièce entière attend le prix ; « oui » permet d’encaisser les autres lignes. Proposition à valider : non.',
-    source: 'Proposition à valider (lot TARIF-FIX-2, DECISIONS-A-VALIDER section AM) : la Direction a dit « par défaut la pièce attend le prix » (section AL, point 2)',
+    source: 'Proposition à valider : la Direction a dit « par défaut la pièce attend le prix » (section AL, point 2)',
     branche: true,
     appliquePar: 'Lot TARIF-FIX-2 (prescrire toujours, bloquer seulement l’encaissement)',
   ),
   // Lot PARAM-CLINIQUE (16/11/2026, décisions 10 et 14) : le préavis de péremption (RG-05) et les deux bornes de la balance âgée. Famille `clinique` (réglage de BRANCHE : posé à la mère,
   // jamais vers un téléphone), réglée à l'écran « Règles métier versionnées » (geste réservé, bornes, motif, refus nommés), pas au panneau générique.
   ...pcDefinitions,
+  // Lot SESS-CAISSE : les reglages de la caisse par sessions (sessions obligatoires, fond fixe, seuils d'ecart et de liquidite, comptes, tiroirs).
+  ...caisseSessionDefinitions,
   // Lot SAT (16/11/2026, ADR-0009) : la satisfaction en ligne (réglage d'ouverture, désactivé par défaut) et ses points de collecte.
   ...qualDefinitionsEnLigne,
+  // Parité CBG : les bornes de plausibilité de saisie du téléphone, liste blanche mobile.
+  ...mobDefinitionsBornes(),
 ];
 
 /// Le libellé d'une famille de paramètres, pour les onglets de l'écran des paramètres. Une famille absente de la table s'affiche sous son identifiant.
-const Map<String, String> libellesFamillesParametres = {
+final Map<String, String> libellesFamillesParametres = {
+  ...libellesFamillesListes,
   'mecef': 'MECeF',
   'bareme_aib': 'AIB',
   'planning': 'Planning et présences',
@@ -484,10 +567,21 @@ const Map<String, String> libellesFamillesParametres = {
   'ocr': 'Lecture des scans (OCR)',
   'horssite': 'Sauvegarde hors site',
   'sms': 'Envois automatiques de SMS',
+  'assistant': 'Assistant',
   'exercice': 'Clôture annuelle',
   'caisse': 'Caisse',
   'clinique': 'Paramètres de clinique',
+  'stock': 'Stock et pharmacie',
+  'laboratoire': 'Laboratoire et banque de sang',
   'satisfaction': 'Satisfaction en ligne',
+  'mere': 'Poste mère et appairage',
+  'mobile': 'Téléphone : bornes de saisie',
+  'imagerie': 'Imagerie médicale',
+  'specialites': 'Spécialités et médecine du travail',
+  'listes_m2': 'Listes de référence : consultations',
+  'hospitalisation': 'Hospitalisation et soins',
+  'listes_m1': 'Listes de référence : patients',
+  'numerisation': 'Numérisation des dossiers papier',
 };
 
 /// La définition d'une clé, ou `null`.

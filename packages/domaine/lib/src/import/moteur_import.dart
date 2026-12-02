@@ -15,6 +15,7 @@ library;
 import '../droits/droit_import.dart';
 import '../format/recherche.dart' show normaliser;
 import 'identite_lot.dart';
+import '../numerotation/numerotation.dart' show numeroSuivant;
 
 typedef FicheImport = Map<String, Object?>;
 
@@ -519,7 +520,7 @@ ResultatImport? refusDroitImport(JeuImport j, String geste, PortImport port) {
 /// LOT 8 : un jeu réservé au poste de la mère ne s'écrit pas sur un fileul rattaché (le moteur refuse, masquer le bouton ne protège rien). Le refus se NOMME.
 ResultatImport? refusReserveALaMere(JeuImport j, PortImport port) => port.profil.reservesALaMere.contains(j.id)
     ? ResultatImport.refus('JEU_RESERVE_A_LA_MERE', 'le jeu « ${j.libelle} » est réservé au poste de la mère : ce poste est un fileul rattaché',
-        'Importez ce fichier au poste de la mère : un jeu restreint qui écrit la configuration ne voyage pas dans une demande (RG-13).')
+        'Importez ce fichier au poste de la mère : un jeu restreint qui écrit la configuration ne voyage pas dans une demande.')
     : null;
 
 /// Les colonnes du modèle SELON LE PROFIL : une colonne de capacité (« Salaire de base », capacité paie) n'existe que pour qui la détient.
@@ -569,18 +570,18 @@ const Map<String, String> motifsFixesImport = {
   'DEUX_SENS': 'débit et crédit renseignés ensemble',
   'LIGNE_NULLE': 'ligne sans montant',
   'DATES_MULTIPLES': 'plusieurs dates dans le fichier',
-  'RG10_DESEQUILIBRE': 'écriture non équilibrée (RG-10)',
+  'RG10_DESEQUILIBRE': 'écriture non équilibrée',
   'A_NOUVEAU_EXISTANT': 'l’exercice porte déjà un à-nouveau',
   'COLONNE_RESERVEE': 'colonne réservée à un autre profil',
   'COLONNE_RETIREE': 'colonne retirée du modèle',
   'ARTICLE_INCONNU': 'article absent du référentiel produits',
-  'RG03_STOCK_INSUFFISANT': 'stock du magasin insuffisant (RG-03)',
-  'RG03_STOCK_NEGATIF': 'quantité négative (RG-03)',
-  'LOT_OBLIGATOIRE': 'lot et péremption obligatoires (RG-05)',
+  'RG03_STOCK_INSUFFISANT': 'stock du magasin insuffisant',
+  'RG03_STOCK_NEGATIF': 'quantité négative',
+  'LOT_OBLIGATOIRE': 'lot et péremption obligatoires',
   'LOT_INCOMPLET': 'lot et péremption vont ensemble',
   'LOT_INCONNU': 'lot absent pour cet article',
   'LOT_PERIME': 'lot périmé',
-  'LOT_NON_FEFO': 'lot qui ne part pas en premier (FEFO, RG-05)',
+  'LOT_NON_FEFO': 'lot qui ne part pas en premier (FEFO)',
   'PEREMPTION_PASSEE': 'lot déjà périmé',
   'QUANTITE_NULLE': 'quantité nulle',
   'DETAIL_DEJA_MOUVEMENTE': 'article déjà mouvementé : le stock détail initial ne se pose qu’une fois',
@@ -893,15 +894,7 @@ const collectionLots = 'lotsImportation';
 
 String referenceLot(PortImport port) {
   final an = port.jour.substring(0, 4);
-  var max = 0;
-  for (final l in port.toutes(collectionLots)) {
-    final m = RegExp(r'^IMP-(\d{4})-(\d+)$').firstMatch('${l['reference'] ?? ''}');
-    if (m != null && m[1] == an) {
-      final k = int.parse(m[2]!);
-      if (k > max) max = k;
-    }
-  }
-  return 'IMP-$an-${(max + 1).toString().padLeft(3, '0')}';
+  return numeroSuivant('import.lots', date: port.jour, annee: int.tryParse(an), existants: port.toutes(collectionLots));
 }
 
 List<Map<String, Object?>> _erreursPlafonnees(List<ProblemeImport> ps) => [for (final p in ps.take(100)) p.versJson()];
@@ -1214,7 +1207,7 @@ List<List<Object?>> resumeRapportImport(String jeuLibelle, String fichier, Strin
       ['Lignes lues', nbLignes],
       ['Problèmes', nbProblemes],
       ['Lignes ignorées (fiche déjà tenue)', ignores],
-      if (sansValeur) ['Valeurs de cellule', 'non recopiées (jeu restreint, RG-13)'],
+      if (sansValeur) ['Valeurs de cellule', 'non recopiées (jeu restreint)'],
     ];
 
 // --- Lecture CSV et empreinte ----------------------------------------------------------------------------------------------------

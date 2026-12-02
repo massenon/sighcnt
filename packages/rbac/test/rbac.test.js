@@ -196,7 +196,7 @@ test('lot EXP : le geste « exporter ou imprimer les lignes d\'un tableau » est
 test('lot VAL : chaque validation, écriture ou arbitrage qui était une LISTE DE RÔLES du code est un geste réservé de la fiche, au défaut semé égal à la liste d\'hier (aucun changement de comportement), sans écran ; les rôles archivés n\'en détiennent aucun', () => {
   const hier = {
     valider_famille_enquetes: ['direction', 'da', 'admin'], valider_famille_labo_variables: ['laborantin'], valider_famille_pathologies: ['dm', 'medecin'],
-    valider_famille_imagerie: ['echographiste', 'dm'], valider_famille_checklists_bloc: ['chirurgien', 'anesthesiste'], valider_famille_actes: ['direction', 'da', 'admin'],
+    valider_famille_imagerie: ['echographiste', 'responsable_radiologie', 'dm'], valider_famille_checklists_bloc: ['responsable_bloc', 'chirurgien', 'anesthesiste'], valider_famille_actes: ['direction', 'da', 'admin'],
     valider_famille_analyses: ['direction', 'da', 'admin'], valider_famille_valorisation_sage: ['direction', 'da', 'admin'], valider_famille_objectifs_pilotage: ['direction', 'da', 'admin'],
     valider_famille_repartition_charges: ['comptable', 'direction', 'da', 'admin'], valider_famille_modeles_badge: ['direction', 'da', 'admin'], valider_famille_jeux_import: ['direction', 'da', 'admin'],
     valider_famille_modeles_messages: ['direction', 'da', 'admin'], valider_famille_bareme_aib: ['direction', 'da', 'admin', 'comptable'], valider_famille_bareme_its: ['direction', 'da', 'admin'],
@@ -227,4 +227,81 @@ test('lot MECEF-CAISSE (26/11/2026) : la caisse règle le mode et l\'imprimante 
   }
   const ids = ['regler_mode_mecef', 'regler_imprimante_caisse', 'tester_boitier'];
   assert.equal(new Set(ids).size, 3, 'trois gestes distincts : tester n\'est pas régler');
+});
+
+/* --- Quatre rôles de responsable créés par PARITÉ avec SIGH-CBG (29/11/2026, à valider par la Direction de CNT) : Responsable Radiologie, Responsable Maternité (id `sage_femme`),
+ * Responsable Assurance, Responsable Bloc Opératoire. Identifiants techniques identiques à ceux de CBG, jamais renommés. --- */
+const rolesEnModule = (role, mod) => Object.keys(rbac.parRole[role]).filter((id) => (manifeste.ecrans.find((e) => e.id === id) || {}).module === mod);
+// Les écrans UNIVERSELS (« Mon espace », « Propositions de planning ») sont ouverts à tout poste : ils ne donnent pas accès au module qui les porte, ce que ces tests mesurent.
+const modulesDe = (role) => new Set(Object.keys(rbac.parRole[role]).filter((id) => !(manifeste.ecrans.find((e) => e.id === id) || {}).universel).map((id) => (manifeste.ecrans.find((e) => e.id === id) || {}).module));
+test('les quatre rôles de responsable sont déclarés, actifs, avec leur tableau de bord pour accueil', () => {
+  const attendu = { responsable_radiologie: 'dash-responsable-radiologie', sage_femme: 'dash-sage-femme', responsable_assurance: 'dash-responsable-assurance', responsable_bloc: 'dash-responsable-bloc' };
+  for (const [role, home] of Object.entries(attendu)) {
+    const r = rbac.roles.find((x) => x.id === role);
+    assert.ok(r && !r.archive, role);
+    assert.equal(r.home, home);
+    assert.ok(droit(role, home), `${role} voit son accueil`);
+  }
+  assert.equal(rbac.roles.find((x) => x.id === 'sage_femme').label, 'Responsable Maternité (sage-femme)');
+  assert.equal(rbac.roles.find((x) => x.id === 'responsable_bloc').short, 'Resp. Bloc');
+});
+test('aucun rôle existant n\'est retiré ni renommé : les 22 identifiants d\'origine restent, archivés compris', () => {
+  const ids = new Set(rbac.roles.map((r) => r.id));
+  for (const id of ['admin', 'direction', 'dm', 'da', 'medecin', 'infirmier', 'pharmacien', 'laborantin', 'stock', 'caissier', 'comptable', 'rh', 'reception', 'agentadmin', 'ambulancier',
+    'aide_soignant', 'echographiste', 'surveillant', 'assistant_comptable', 'chirurgien', 'anesthesiste', 'aide_comptable']) assert.ok(ids.has(id), id);
+  assert.equal(rbac.roles.length, 26);
+});
+test('Responsable Radiologie : exécute l\'imagerie sans prescrire, comme l\'échographiste ; aucun accès financier', () => {
+  // Seules différences avec l'échographiste : son accueil et la LECTURE du référentiel tarifaire (ouverture de la fiche, comme chez CBG ; l'échographiste de CNT ne l'a pas).
+  const rr = Object.keys(rbac.parRole.responsable_radiologie).filter((id) => id !== 'dash-responsable-radiologie' && !['cfg-tarifs', 'cfg-catalogue', 'cfg-acte-fiche', 'cfg-analyse-fiche'].includes(id));
+  for (const id of ['cfg-tarifs', 'cfg-catalogue']) assert.deepEqual(droit('responsable_radiologie', id), [1, 0, 0], id);
+  for (const id of rr) assert.deepEqual(droit('responsable_radiologie', id), droit('echographiste', id), id);
+  assert.equal(droit('responsable_radiologie', 'm2-imagerie-demandes')[1], 1);
+  assert.equal(droit('responsable_radiologie', 'm2-ordonnances'), null);
+  assert.deepEqual(droit('responsable_radiologie', 'cfg-imagerie-catalogue'), [1, 0, 0]);
+  for (const mod of ['M8', 'M9', 'MECEF', 'M12', 'M10', 'M11']) assert.equal(modulesDe('responsable_radiologie').has(mod), false, mod);
+});
+test('Responsable Maternité (sage-femme) : M4 en écriture, M1 et M2 en lecture, constantes saisies, ni finance ni imagerie', () => {
+  for (const id of rolesEnModule('sage_femme', 'M4')) assert.equal(droit('sage_femme', id)[1], 1, id);
+  assert.ok(rolesEnModule('sage_femme', 'M4').length >= 15);
+  assert.deepEqual(droit('sage_femme', 'm1-patients'), [1, 0, 0]);
+  assert.equal(droit('sage_femme', 'm1-constantes')[1], 1);
+  assert.deepEqual(droit('sage_femme', 'm2-consultations'), [1, 0, 0]);
+  assert.ok(droit('sage_femme', 'm5-resultats') && droit('sage_femme', 'm5-demandes-maternite'));
+  for (const id of ['m5-demandes', 'm2-imagerie', 'm2-imagerie-demandes', 'm5-banque-sang']) assert.equal(droit('sage_femme', id), null, id);
+  for (const mod of ['M3', 'M6', 'M8', 'M9', 'MECEF', 'M10', 'M11', 'M12', 'M13', 'M14', 'CFG']) assert.equal(modulesDe('sage_femme').has(mod), false, mod);
+});
+test('Responsable Assurance : M9 en écriture sans archivage, M8 en lecture, répertoire sans dossier médical, rien en comptabilité ni clinique', () => {
+  assert.equal(rolesEnModule('responsable_assurance', 'M9').length, 11, 'les onze écrans de M9, fiche de la compagnie comprise');
+  for (const id of rolesEnModule('responsable_assurance', 'M9')) assert.deepEqual(droit('responsable_assurance', id), droit('comptable', id), `comme le comptable ${id}`);
+  for (const id of rolesEnModule('responsable_assurance', 'M9')) assert.equal(droit('responsable_assurance', id)[1], 1, id);
+  for (const id of rolesEnModule('responsable_assurance', 'M8')) assert.deepEqual(droit('responsable_assurance', id), [1, 0, 0], `M8 en lecture seule ${id}`);
+  assert.deepEqual(droit('responsable_assurance', 'm1-patients'), [1, 0, 0]);
+  for (const id of ['m1-dossier-medical', 'm1-antecedents', 'm1-constantes', 'm1-pieces', 'm8-caisse', 'm12-ecritures', 'm5-resultats', 'm2-consultations']) assert.equal(droit('responsable_assurance', id), null, id);
+  for (const mod of ['M2', 'M3', 'M4', 'M5', 'M6', 'M10', 'M11', 'M12', 'MECEF', 'M13', 'M14', 'CFG']) assert.equal(modulesDe('responsable_assurance').has(mod), false, mod);
+  assert.equal(rbac.matriceModules.responsable_assurance.M9.annuler, false);
+});
+test('Responsable Bloc Opératoire : les écrans du bloc, les dossiers en lecture, rien de financier, de RH, de paramétrage ni d’administration', () => {
+  for (const id of ['m3-cpa', 'm3-bloc-checklist', 'dash-chirurgien', 'dash-responsable-bloc']) assert.deepEqual(droit('responsable_bloc', id), [1, 1, 0], id);
+  for (const id of ['m3-bloc-cro', 'm3-cr-anesthesie', 'm3-stats-bloc', 'm1-patients', 'm1-patient-profil', 'm1-antecedents', 'm1-dossier-medical', 'm10-planning']) assert.deepEqual(droit('responsable_bloc', id), [1, 0, 0], id);
+  for (const id of Object.keys(rbac.parRole.responsable_bloc)) assert.ok(!/^(m[2456789]|m11|m12|m13|m14|cfg|mecef|mere|rls|imp|ged|rapports)-/.test(id) || id === 'm7-besoins', id);
+  for (const [mod, d] of Object.entries(rbac.matriceModules.responsable_bloc)) if (!['PIL', 'DASH', 'AUTH', 'SUP'].includes(mod)) assert.equal(d.voir, false, mod);
+});
+test('un tableau de bord de rôle n\'est ouvert qu\'à son rôle et aux profils qui le lisent', () => {
+  for (const [role, dash, autres] of [['responsable_radiologie', 'dash-responsable-radiologie', ['admin', 'da', 'direction']], ['sage_femme', 'dash-sage-femme', ['admin', 'da', 'direction']],
+    ['responsable_assurance', 'dash-responsable-assurance', ['admin', 'da', 'direction']], ['responsable_bloc', 'dash-responsable-bloc', ['admin', 'dm', 'direction']]]) {
+    for (const r of rbac.roles) assert.equal(!!droit(r.id, dash), r.id === role || autres.includes(r.id), `${dash} sous ${r.id}`);
+  }
+});
+test('gestes réservés : les quatre rôles entrent dans l\'origine des gestes de leur métier, sans rien retirer aux autres', () => {
+  const g = (id) => rbac.gestes.jeux.find((x) => x.id === id);
+  assert.deepEqual(g('valider_famille_imagerie').rolesDefaut, ['echographiste', 'responsable_radiologie', 'dm']);
+  assert.deepEqual(g('valider_famille_checklists_bloc').rolesDefaut, ['responsable_bloc', 'chirurgien', 'anesthesiste']);
+  assert.deepEqual(g('emettre_facture_tiers').rolesDefaut, ['caissier', 'da', 'comptable', 'admin', 'responsable_assurance']);
+  assert.equal(rbac.gestes.parRole.responsable_assurance.emettre_facture_tiers, 1);
+  assert.equal(rbac.gestes.parRole.responsable_bloc.valider_famille_checklists_bloc, 1);
+  assert.equal(rbac.gestes.parRole.responsable_radiologie.valider_famille_imagerie, 1);
+  for (const r of ['responsable_radiologie', 'sage_femme', 'responsable_assurance', 'responsable_bloc']) for (const interdit of ['gerer_appairage', 'systeme_administrer']) {
+    if (rbac.gestes.parRole[r][interdit] !== undefined) assert.equal(rbac.gestes.parRole[r][interdit], 0, `${r} ${interdit}`);
+  }
 });

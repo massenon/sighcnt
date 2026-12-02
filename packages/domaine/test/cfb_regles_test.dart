@@ -11,7 +11,7 @@ typedef M = Map<String, Object?>;
 M obj(Object? o) => (o as Map).cast<String, Object?>();
 List<M> liste(Object? o) => [for (final x in (o as List)) obj(x)];
 M lire(String nom) => obj(jsonDecode(File('test/vecteurs/$nom.json').readAsStringSync()));
-const jeuDir = '../../apps/poste/assets/donnees/jeu';
+const jeuDir = '../../apps/poste/test/fixtures/jeu_demo';
 /// Le jeu du poste tel que la MAQUETTE le porte : les vecteurs ont été tirés d'elle. Les fermetures propres au poste (`proprePoste`, quatre écrans non portés,
 /// ECARTS E2422) n'y sont pas : la maquette ne ferme que la banque de sang. Leur effet sur les droits est éprouvé à `droits_a_chaud_test.dart`.
 List<M> jeu(String nom) => [
@@ -341,20 +341,22 @@ void main() {
       final l = cfbListeModules(rangees);
       expect(l.map((m) => [m.code, m.label, m.icone, m.domaine, m.nbEcrans]).toList(), att);
     });
-    test('indicateurs à l’ouverture : deux activités fermées, deux écrans retirés', () {
+    test('indicateurs à l’ouverture : le jeu livré ne ferme plus la banque de sang ni les donneurs (parité SIGH-CBG), donc aucune activité fermée, aucun écran retiré', () {
       final f = CfbFermetures.depuis(fiches);
       final ecrans = cfbTousEcrans(rangees);
       final retires = ecrans.where((e) => !f.ecranActif(e.id, e.module)).toList();
       kpis(cfbKpisModules(ecrans: ecrans.length, fermees: fiches.where((x) => x['statut'] != 'archive' && x['actif'] == false).length, retires: retires.length), obj(md['lecture'])['kpis']);
-      final att = (liste(obj(md['lecture'])['tableaux'])[1]['lignes'] as List).cast<List>();
+      final tableaux = liste(obj(md['lecture'])['tableaux']);
+      final att = tableaux.length > 1 ? (tableaux[1]['lignes'] as List).cast<List>() : <List>[];
+      expect(retires, isEmpty, reason: 'le vecteur ne dit aucun écran retiré');
       expect(retires.map((e) => [e.label, e.moduleLabel, e.domaine, '${f.fermeturePour(e.id, e.module)?['motif'] ?? ''}']).toList(), att);
     });
-    test('fermer M7 retire ses neuf écrans, sur 11 retirés ; la rouvrir les rend', () {
+    test('fermer M7 retire ses neuf écrans, sur 9 retirés ; la rouvrir les rend', () {
       final fm = {'module': 'M7', 'libelle': 'Module — Achats & Fournisseurs', 'actif': false, 'motif': 'x'};
       final f = CfbFermetures.depuis([...fiches, fm]);
       final ecrans = cfbTousEcrans(rangees);
       final retires = ecrans.where((e) => !f.ecranActif(e.id, e.module)).length;
-      kpis(cfbKpisModules(ecrans: ecrans.length, fermees: 3, retires: retires), obj(md['fermerM7'])['kpis']);
+      kpis(cfbKpisModules(ecrans: ecrans.length, fermees: fiches.where((x) => x['statut'] != 'archive' && x['actif'] == false).length + 1, retires: retires), obj(md['fermerM7'])['kpis']);
       expect(f.ecranActif('m7-commandes', 'M7'), obj(md['fermerM7'])['ecransActifs']);
       expect(CfbFermetures.depuis([...fiches, {...fm, 'actif': true}]).ecranActif('m7-commandes', 'M7'), obj(md['rouvrirM7'])['ecranActif']);
     });
@@ -365,7 +367,7 @@ void main() {
       expect([f.ecranActif('m6-pertes', 'M6'), f.ecranActif('m6-lots', 'M6'), f.ecranActif('m6-stock', 'M6')], [o['pertesActif'], o['lotsActif'], o['autreActif']]);
       expect(f.fermeturePour('m6-lots', 'M6')?['motif'], o['fermeturePour']);
     });
-    test('une fiche ARCHIVÉE ne ferme plus rien (RG-14)', () {
+    test('une fiche ARCHIVÉE ne ferme plus rien', () {
       final fe = {'module': 'M6', 'ecrans': ['m6-pertes', 'm6-lots'], 'actif': false, 'statut': 'archive'};
       final f = CfbFermetures.depuis([...fiches, fe]);
       final o = obj(md['archivee']);
@@ -461,5 +463,31 @@ void main() {
       ]);
       expect(tri.map((l) => l.refId), ['3', '1', '2']);
     });
+  });
+
+  group('statut effectif des documents sources (26/11/2026)', () {
+    final labo = cfbSourcesVerite.firstWhere((s) => s.statut.contains('tarifs à confirmer'));
+    test('un catalogue tarifaire vide est « À importer », jamais « tarifs à confirmer »', () {
+      expect(cfbStatutEffectif(labo, catalogueVide: true), 'À importer');
+      expect(cfbStatutEffectif(labo, catalogueVide: false), labo.statut);
+      final autre = cfbSourcesVerite.firstWhere((s) => s.statut == 'Intégré');
+      expect(cfbStatutEffectif(autre, catalogueVide: true), 'Intégré');
+    });
+    test('les indicateurs suivent les statuts effectifs', () {
+      final st = [for (final s in cfbSourcesVerite) cfbStatutEffectif(s, catalogueVide: true)];
+      final base = cfbKpisRegles();
+      final eff = cfbKpisRegles(statuts: st);
+      expect(eff[1].valeur == base[1].valeur, isFalse, reason: 'deux documents quittent « Intégré »');
+      expect(int.parse(eff[2].valeur.replaceAll(RegExp(r'\D'), '')), greaterThan(int.parse(base[2].valeur.replaceAll(RegExp(r'\D'), ''))));
+    });
+  });
+
+  test('le nombre de lignes d’un catalogue tarifaire vient de la base, jamais du registre (26/11/2026)', () {
+    final labo = cfbSourcesVerite.firstWhere((s) => s.statut.contains('tarifs à confirmer'));
+    expect(cfbNomDocument(labo, lignes: 0), isNot(contains('(')), reason: 'catalogue vide : aucun nombre');
+    expect(cfbNomDocument(labo, lignes: 7), endsWith('(7)'));
+    final autre = cfbSourcesVerite.firstWhere((s) => s.statut == 'Intégré');
+    expect(cfbNomDocument(autre, lignes: 7), autre.document);
+    expect(cfbKpisRegles().last.valeur, nombre(cfbReglesGestion.length));
   });
 }

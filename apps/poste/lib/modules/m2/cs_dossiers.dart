@@ -6,6 +6,7 @@ import '../../core/jetons_shell.dart';
 import '../../donnees/magasin.dart';
 import '../../kit/kit.dart';
 import '../../shell/contexte_ecran.dart';
+import '../../shell/gestes_ecran.dart' show gestePeutEcran;
 import 'cs_commun.dart';
 import 'cs_modale.dart';
 
@@ -40,10 +41,12 @@ class EcranDossiersConsultation extends StatelessWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'Le dossier s’enregistre AVANT la fiche de consultation : la fiche en fait le récapitulatif, et c’est elle SEULE qui prescrit (médicaments, analyses, imagerie) vers la caisse. Les constantes sont celles de l’accueil, lues et non ressaisies. Le cycle est ordonné — EN ATTENTE → EN CONSULTATION → EN ATTENTE LABO → CLÔTURÉ — et les sauts sont refusés. L’accueil n’y accède pas (RG-13).';
+      'Le dossier s’enregistre AVANT la fiche de consultation : la fiche en fait le récapitulatif, et c’est elle SEULE qui prescrit (médicaments, analyses, imagerie) vers la caisse. Les constantes sont celles de l’accueil, lues et non ressaisies. Le cycle est ordonné — EN ATTENTE → EN CONSULTATION → EN ATTENTE LABO → CLÔTURÉ — et les sauts sont refusés. L’accueil n’y accède pas.';
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => GardeSensible(categorie: 'notes_consultation', enfant: Builder(builder: _corps));
+
+  Widget _corps(BuildContext context) {
     final c = ContexteEcran.of(context);
     final col = c.magasin.collection('dossiersConsultation');
     return ListenableBuilder(
@@ -121,6 +124,12 @@ class _Registre extends StatelessWidget {
                   icone: LucideIcons.printer,
                   variante: VarianteBouton.secondaire,
                   onPressed: () => imprimerDossier(ecran, d)),
+              BoutonSigh(
+                  key: const Key('dossier:rapport-medical'),
+                  libelle: 'Rapport médical',
+                  icone: LucideIcons.fileText,
+                  variante: VarianteBouton.secondaire,
+                  onPressed: () => imprimerRapportMedicalConsultation(ecran, d)),
             ]);
   }
 
@@ -282,6 +291,10 @@ class _Registre extends StatelessWidget {
             icone: LucideIcons.printer,
             libelle: 'Imprimer le dossier',
             onPressed: () => imprimerDossier(ecran, r)),
+        BoutonIcone(
+            icone: LucideIcons.fileText,
+            libelle: 'Rapport médical',
+            onPressed: () => imprimerRapportMedicalConsultation(ecran, r)),
       ],
     );
   }
@@ -365,7 +378,7 @@ class _EtatDossierNouveau extends State<EcranDossierConsultationNouveau> {
     _record = id == null ? null : m.collection('dossiersConsultation').parId(id);
     _introuvable = id != null && _record == null;
     final r = _record ?? const <String, Object?>{};
-    _chirurgien = c.role == 'chirurgien';
+    _chirurgien = gestePeutEcran(c, gesteRubriquesChirurgicales);
 
     _ident = ControleurFormulaire([
       const ChampDef.section('Patient et venue'),
@@ -413,7 +426,7 @@ class _EtatDossierNouveau extends State<EcranDossierConsultationNouveau> {
       ChampDef(
           nom: 'histoire',
           libelle: 'Histoire de la maladie',
-          type: TypeChamp.textarea,
+          type: TypeChamp.texteRiche, stockageTexte: true,
           lignes: 4,
           requis: true,
           col: _plein,
@@ -421,7 +434,7 @@ class _EtatDossierNouveau extends State<EcranDossierConsultationNouveau> {
       ChampDef(
           nom: 'traitementEnCours',
           libelle: 'Traitements en cours et habituels',
-          type: TypeChamp.textarea,
+          type: TypeChamp.texteRiche, stockageTexte: true,
           lignes: 2,
           col: _plein,
           aide: 'Y compris l’automédication — c’est elle qu’on oublie.'),
@@ -436,15 +449,13 @@ class _EtatDossierNouveau extends State<EcranDossierConsultationNouveau> {
             col: _plein,
             aide: '${cat['note']}')
     ], _chaines(r));
-    _prealables = ControleurFormulaire(const [
+    _prealables = ControleurFormulaire([
       ChampDef(nom: 'allergies', libelle: 'Allergies'),
       ChampDef(
           nom: 'allergiesMedicamenteuses',
           libelle: 'Allergies médicamenteuses',
           aide: 'Affichée en rouge au récapitulatif : elle conditionne la prescription.'),
-      ChampDef(nom: 'statutVaccinal', libelle: 'Statut vaccinal', type: TypeChamp.select, options: [
-        OptionChamp('À jour'), OptionChamp('Incomplet'), OptionChamp('Non vacciné'), OptionChamp('Inconnu')
-      ]),
+      ChampDef(nom: 'statutVaccinal', libelle: 'Statut vaccinal', type: TypeChamp.select, options: [for (final x in ListesReference.valeurs('listes.m2.statutsVaccinaux')) OptionChamp(x)]),
       ChampDef(nom: 'groupeSanguin', libelle: 'Groupe sanguin', type: TypeChamp.select, options: [
         OptionChamp('A+'), OptionChamp('A-'), OptionChamp('B+'), OptionChamp('B-'),
         OptionChamp('AB+'), OptionChamp('AB-'), OptionChamp('O+'), OptionChamp('O-'), OptionChamp('Inconnu')
@@ -464,7 +475,7 @@ class _EtatDossierNouveau extends State<EcranDossierConsultationNouveau> {
       ChampDef(
           nom: 'enqueteSociale',
           libelle: 'Enquête sociale',
-          type: TypeChamp.textarea,
+          type: TypeChamp.texteRiche, stockageTexte: true,
           lignes: 2,
           col: _plein),
     ], _chaines(r));
@@ -552,7 +563,7 @@ class _EtatDossierNouveau extends State<EcranDossierConsultationNouveau> {
         ChampDef(
             nom: rub,
             libelle: _libChirSaisie[rub] ?? rub,
-            type: TypeChamp.textarea,
+            type: TypeChamp.texteRiche, stockageTexte: true,
             lignes: 2)
     ], _chaines(r));
     _pret = true;
@@ -672,7 +683,9 @@ class _EtatDossierNouveau extends State<EcranDossierConsultationNouveau> {
   Widget _grille(ControleurFormulaire f) => FormulaireSigh(controleur: f);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => GardeSensible(categorie: 'notes_consultation', enfant: Builder(builder: _corps));
+
+  Widget _corps(BuildContext context) {
     final c = ContexteEcran.of(context);
     if (_introuvable) {
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

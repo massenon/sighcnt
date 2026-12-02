@@ -39,7 +39,7 @@ void main() {
     expect(affiche(t, (e['cartes'] as List).single as String), isTrue, reason: 'titre de la file, avec ses comptes');
     final tableaux = liste(e['tableaux']);
     // la file : ORD-T1 (urgent), ORD-T3, ORD-T2 (en attente de caisse), de haut en bas
-    final ys = [for (final l in (tableaux[0]['lignes'] as List)) t.getTopLeft(find.text(((l as List)[0] as String).replaceAll('Urgent', ''))).dy];
+    final ys = [for (final l in (tableaux[0]['lignes'] as List)) t.getTopLeft(find.text(((l as List)[1] as String).replaceAll('Urgent', ''))).dy];
     expect(ys, orderedEquals([...ys]..sort()));
     expect(affiche(t, 'Attente encaissement'), isTrue);
     // le registre : le plus récent d'abord ; l'acte archivé est exclu
@@ -155,7 +155,7 @@ void main() {
     for (final k in ['statut', 'admissionId', 'date', 'heure', 'acte', 'produit', 'quantite', 'soignant', 'etat', 'observations', 'patient', 'patientCode', 'patientId', 'lit']) {
       expect(f[k], att[k], reason: k);
     }
-    expect(find.text('Nouveau acte de soins créé.'), findsOneWidget);
+    expect(find.text('Nouvel acte de soins créé.'), findsOneWidget);
     final kp = liste(carte(soi()['apres'])['kpis']);
     for (final k in kp) {
       final w = t.widget<KpiSigh>(find.byWidgetPredicate((w) => w is KpiSigh && w.libelle == k['libelle']));
@@ -191,7 +191,7 @@ void main() {
     expect(find.byTooltip('Marquer le soin fait'), findsNothing);
   });
 
-  cas('archivage d\'un acte : annulable (RG-14)', (t) async {
+  cas('archivage d\'un acte : annulable', (t) async {
     final m = magasinEssai();
     await ouvrir(t, m, 'm3-soins');
     final col = m.collection('soins');

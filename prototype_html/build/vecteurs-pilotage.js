@@ -5,7 +5,7 @@
  * -----------------------------------------------------------------------------
  *   node build/vecteurs-pilotage.js     (sous flock /tmp/sigh-banc.lock ; SIGH_PORT_PHP=<port inhabituel 106xx>)
  *
- * Le JEU du poste (apps/poste/assets/donnees/jeu) est posé dans le magasin de la maquette et l'horloge est décalée au 30/10/2026 10 h
+ * Le JEU du poste (apps/poste/test/fixtures/jeu_demo) est posé dans le magasin de la maquette et l'horloge est décalée au 30/10/2026 10 h
  * (`_m12-outils.js`). Quatre registres du jeu sont VIDES (cpa, crAnesthesie, bulletins, tentativesConnexion) : le script en pose quelques fiches
  * (consignées sous `injections`, rejouées telles quelles par le test du domaine) pour que les écrans aient quelque chose à compter.
  * Sortie (ENGENDRÉE) : packages/domaine/test/vecteurs/pilotage.json
@@ -14,7 +14,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
-const JEU_DIR = path.join(ROOT, '..', 'apps/poste/assets/donnees/jeu');
+const JEU_DIR = path.join(ROOT, '..', 'apps/poste/test/fixtures/jeu_demo');
 const NOMS = ['demandesAnalyses', 'patients', 'demandesImagerie', 'resultatsImagerie', 'consultations', 'personnel', 'crOperatoires', 'avances', 'factures', 'ecritures',
   'centresCouts', 'admissions', 'grossesses', 'accouchements', 'naissances', 'planificationFamiliale', 'registreSONU', 'soinsCuratifsMaternite', 'echeancesFiscales',
   'produits', 'lots', 'depenses', 'audit', 'actes', 'mouvements', 'administrations', 'planning', 'prescriptions', 'objectifsPilotage', 'facturesFournisseurs',

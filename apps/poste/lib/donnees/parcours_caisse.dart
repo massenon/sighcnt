@@ -3,8 +3,10 @@ import 'package:sigh_domaine/sigh_domaine.dart' as d;
 
 import '../core/service_parametres.dart';
 import '../modules/m2/cs_commun.dart' show StockMagasin;
+import 'gestes_magasin.dart';
 import 'magasin.dart';
 import 'normalisation_mecef.dart';
+import 'session_caisse_poste.dart';
 import 'versements_poste.dart';
 
 /// LOT TARIF-FIX-2 : le réglage de clinique « encaisser le reste d'une pièce en attente de prix » à la date du geste (paramètre versionné, défaut semé « non »).
@@ -68,7 +70,8 @@ class ResultatCaisse {
     required this.annuler,
     this.normalisation,
     this.versements = const [],
-  });
+    String? Function()? refusAnnulationLu,
+  }) : _refusAnnulation = refusAnnulationLu;
   final Fiche facture;
   final bool deja;
   final List<String> lignesReglees;
@@ -85,12 +88,45 @@ class ResultatCaisse {
   /// LOT PAIE-V : les fiches de versement posées par cet encaissement (une par versement, liées à leur écriture comptable).
   final List<Fiche> versements;
 
-  /// Restitue TOUT ce que l'encaissement a écrit (facture, tâches, demandes, écritures) — une annulation visible, jamais partielle.
+  /// Restitue TOUT ce que l'encaissement a écrit (facture, tâches, demandes, écritures) — une annulation visible, jamais partielle. Elle est REFUSÉE, nommée
+  /// (`ANNULATION_LIGNE_DELIVREE`), sans rien défaire, si une ligne qu'il avait libérée a déjà été délivrée (voir [refusAnnulation]).
   final VoidCallback annuler;
+
+  final String? Function()? _refusAnnulation;
+
+  /// Le motif qui interdit d'annuler cet encaissement (une ligne libérée a déjà été délivrée), ou null : l'annulation reste possible.
+  String? refusAnnulation() => _refusAnnulation?.call();
 
   /// La normalisation de la vente SOLDÉE (null tant que la pièce n'est pas soldée, ou qu'il n'y a rien à normaliser). Son refus ne défait pas
   /// l'encaissement : l'argent est reçu, la pièce devient `refusee` en le disant.
   final ResultatNormalisation? normalisation;
+}
+
+/// Les modalités que le moteur lit pour cet encaissement : celles de la base ; si un versement UTILISE un crédit patient (modalité intégrée, PRD EX-28), la fiche intégrée au compte du crédit patient
+/// RÉGLÉ aux paramètres s'y ajoute (la collection vide retombe sur la semence, jamais sur la seule fiche intégrée).
+List<Map<String, Object?>> _modalitesDeLEncaissement(Magasin m, List<Map<String, Object?>>? versements, DateTime maintenant) {
+  final base = modalitesVersementPoste(m);
+  if (versements == null || !versements.any((v) => '${v['modalite']}' == d.codeModaliteCreditPatient)) return base;
+  return [...(base.isEmpty ? d.semenceModalitesVersement() : base), d.modaliteCreditPatientIntegree(compte: SessionCaissePoste.comptes(m, maintenant).creditPatient)];
+}
+
+/// L'UTILISATION d'un CRÉDIT PATIENT pour solder (en partie ou en entier) une pièce du même patient (PRD EX-28, Direction, 23/11/2026) : un geste EXPLICITE et tracé, sans mouvement d'espèces. C'est un
+/// versement de la modalité intégrée « crédit patient » (débit du compte du crédit patient, crédit des prestations), posé par le moteur d'encaissement : les refus du versement (dépassement du dû,
+/// pièce soldée) valent aussi. Les refus propres au crédit (insuffisant, autre patient, dossier absent) sont nommés par le domaine. Rien n'est écrit en cas de refus ; lève [RefusCaisse].
+ResultatCaisse utiliserCreditPatient(Magasin m, String factureId, {required String role, required num montant, required DateTime maintenant, String patientId = ''}) {
+  final fac = m.collection('factures').parId(factureId);
+  final pid = patientId.isNotEmpty ? patientId : '${fac?['patientId'] ?? ''}';
+  final refus = d.refusUtilisationCredit(
+      role: role, gestes: gestesDuMagasin(m), facture: fac, patientId: pid, montant: montant, creditDisponible: SessionCaissePoste.creditDuPatient(m, pid));
+  if (refus != null) throw RefusCaisse(refus.code, '${refus.motif} ${refus.geste ?? ''}'.trim());
+  final r = encaisserFacture(m, factureId,
+      versements: [
+        {'type': 'solde', 'modalite': d.codeModaliteCreditPatient, 'montant': montant}
+      ],
+      maintenant: maintenant);
+  m.journaliser('Utilisation d’un crédit patient', 'M8', 'Crédit patient', '${fac!['patientCode'] ?? pid}', null,
+      {'facture': '${fac['numero'] ?? factureId}', 'montant': montant, 'creditAvant': SessionCaissePoste.creditDuPatient(m, pid) + montant});
+  return r;
 }
 
 /// `PR.encaisser` côté poste : le cœur arithmétique est celui du domaine (vecteurs de la maquette) ; ici l'ORCHESTRATION — le laboratoire et
@@ -114,6 +150,9 @@ ResultatCaisse encaisserFacture(
   /// LOT PAIE-V2 : pièce sans lignes réglée par versements sur l'écran « Caisse » : le total attendu (le reste dû), à égaler EXACTEMENT.
   num? totalAttendu,
 }) {
+  // LOT SESS-CAISSE (Direction, 23/11/2026, PRD EX-08) : sans session de caisse OUVERTE à ce nom et à ce guichet, l'encaissement est refusé, nommé (le moteur refuse aussi : masquer un bouton ne protège rien).
+  final verrou = SessionCaissePoste.verrou(m);
+  if (verrou != null) throw RefusCaisse(verrou.code, '${verrou.motif} ${verrou.geste ?? ''}'.trim());
   var fac = m.collection('factures').parId(factureId);
   if (fac == null) {
     throw const RefusCaisse('FACTURE_INTROUVABLE', 'Facture introuvable.');
@@ -136,7 +175,7 @@ ResultatCaisse encaisserFacture(
     acheteur: acheteur,
     encaissementPartiel: encaissementPartielPoste(m, maintenant),
     versements: versements,
-    modalites: modalitesVersementPoste(m),
+    modalites: _modalitesDeLEncaissement(m, versements, maintenant),
     rangDepart: versementsDePiecePoste(m, fac).length,
     agent: m.utilisateur,
     totalAttendu: totalAttendu,
@@ -212,6 +251,16 @@ ResultatCaisse encaisserFacture(
   }
 
   final debloquees = <String>[];
+  // DÉLIVRANCE LIGNE PAR LIGNE (Direction, 16/11/2026) : la pharmacie n'attend plus le SOLDE. Dès qu'une ligne de MÉDICAMENT est réglée, la tâche de
+  // dispensation de l'ordonnance s'ouvre : la pharmacie délivre les lignes réglées, les autres restent en attente, nommées (`delivrerLignes`).
+  if (f['statutPaiement'] != 'soldee' && f['ordonnanceId'] != null && reglees.any((l) => l['categorie'] == 'medicament')) {
+    final taches = m.collection('taches');
+    for (final t in taches.actives.where((t) =>
+        t['type'] == 'dispensation' && t['statut'] == 'bloque' && (t['factureId'] == factureId || t['ordonnanceId'] == f['ordonnanceId']))) {
+      annulations.add(taches.mettreAJour(t['id'], {'statut': 'en_attente'}));
+      if (!debloquees.contains('dispensation')) debloquees.add('dispensation');
+    }
+  }
   if (f['statutPaiement'] == 'soldee') {
     final taches = m.collection('taches');
     for (final t in taches.actives.where((t) => t['factureId'] == factureId)) {
@@ -271,7 +320,7 @@ ResultatCaisse encaisserFacture(
         annulations.add(ins.annuler);
       }
       final fiche = {...r.versements[rang], 'groupe': groupe, 'ecritureIds': ids};
-      final ins = m.collection('versementsCaisse').inserer(fiche, prefixe: 'VRS');
+      final ins = m.collection('versementsCaisse').inserer(SessionCaissePoste.rattacher(m, fiche), prefixe: 'VRS');
       versementsPoses.add(ins.fiche);
       annulations.add(ins.annuler);
       rang++;
@@ -314,6 +363,13 @@ ResultatCaisse encaisserFacture(
     annulations.add(normalisation.annuler);
   }
 
+  final lignesLiberees = [...r.lignesReglees];
+  String? refusAnnulation() {
+    final fa = m.collection('factures').parId(factureId);
+    final ordId = fa?['ordonnanceId'] ?? f['ordonnanceId'];
+    return d.refusAnnulationEncaissement(ordId == null ? null : m.collection('ordonnances').parId(ordId), fa, lignesLiberees);
+  }
+
   return ResultatCaisse(
     facture: m.collection('factures').parId(factureId)!,
     normalisation: normalisation,
@@ -325,11 +381,16 @@ ResultatCaisse encaisserFacture(
     demandesLiberees: liberees,
     ecritures: ecr,
     versements: versementsPoses,
+    // L'annulation d'un encaissement dont une ligne libérée a DÉJÀ été délivrée est REFUSÉE, nommée : le produit est sorti du stock et remis ; défaire la caisse
+    // le laisserait sorti sans pièce réglée. La voie prudente : l'avoir pour la caisse, un mouvement d'entrée justifié pour le retour.
     annuler: () {
+      final motif = refusAnnulation();
+      if (motif != null) throw RefusCaisse('ANNULATION_LIGNE_DELIVREE', motif);
       for (final u in annulations.reversed) {
         u();
       }
     },
+    refusAnnulationLu: refusAnnulation,
   );
 }
 

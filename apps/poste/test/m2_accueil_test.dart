@@ -147,7 +147,7 @@ void main() {
       await fin(t);
     });
 
-    testWidgets('« Non honoré » exige un motif, « Annuler le rendez-vous » archive (RG-14) et s’annule', (t) async {
+    testWidgets('« Non honoré » exige un motif, « Annuler le rendez-vous » archive et s’annule', (t) async {
       final m = magasin(consultations: consultationsV());
       await ouvrir(t, m, 'm2-agenda');
       await toucher(t, find.text('Plaie infectée').first);
@@ -267,7 +267,7 @@ void main() {
       await fin(t);
     });
 
-    testWidgets('archiver est un archivage LOGIQUE annulable (RG-14) ; le profil sans droit d’annuler n’a pas la commande', (t) async {
+    testWidgets('archiver est un archivage LOGIQUE annulable ; le profil sans droit d’annuler n’a pas la commande', (t) async {
       final m = magasin(consultations: liste((v['rendezvous'] as Map)['fixtures']));
       await ouvrir(t, m, 'm2-rendezvous', role: 'infirmier');
       expect(find.byTooltip('Archiver'), findsNothing);
@@ -311,16 +311,16 @@ void main() {
       // le vecteur du domicile archive C00015 ; ici la liste complète compte trois prestations à domicile
       expect(kpis(t).first.$1, 'Interventions à domicile');
       expect(kpis(t).first.$2, '3');
-      expect(find.text('Tous les interventions à domicile'), findsOneWidget);
+      expect(find.text('Toutes les interventions à domicile'), findsOneWidget);
       expect(find.textContaining('Cet écran ne présente que les prestations de type Domicile'), findsOneWidget);
       expect(find.text('Plaie infectée'), findsWidgets);
-      expect((d['onglets'] as List).first, startsWith('Tous les interventions à domicile'));
+      expect((d['onglets'] as List).first, startsWith('Toutes les interventions à domicile'));
       await fin(t);
     });
   });
 
   group('m2-registre-appels', () {
-    testWidgets('indicateurs de la maquette et création : référence suivante de la série (E327)', (t) async {
+    testWidgets('indicateurs de la maquette et création : référence suivante de la série', (t) async {
       final a = (v['appels'] as Map).cast<String, Object?>();
       final m = magasin(appels: liste(a['fixtures']));
       await ouvrir(t, m, 'm2-registre-appels');
@@ -353,7 +353,7 @@ void main() {
       await fin(t);
     });
 
-    testWidgets('appeler un patient : le poste affiché est RETENU (E326), le patient est servi', (t) async {
+    testWidgets('appeler un patient : le poste affiché est RETENU, le patient est servi', (t) async {
       final fl = (v['file'] as Map).cast<String, Object?>();
       final m = magasin(file: liste(fl['fixtures']));
       await ouvrir(t, m, 'm2-file-attente');

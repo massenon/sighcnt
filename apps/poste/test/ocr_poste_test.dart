@@ -124,7 +124,7 @@ void main() {
   });
 
   group('réglage', () {
-    test('réservé à l’administrateur et à la DAF, motivé, journalisé (RG-12), en base avec son auteur et sa date', () {
+    test('réservé à l’administrateur et à la DAF, motivé, journalisé, en base avec son auteur et sa date', () {
       b.ocr.enregistrer(MoteurOcrFactice());
       expect(b.ocr.definirReglage(role: 'agentadmin', actif: true, moteur: 'factice', langue: 'fra', motif: 'x').refus!.code, CodeOcr.reglageReserve);
       expect(b.ocr.definirReglage(role: 'medecin', actif: false, moteur: null, langue: 'fra', motif: 'x').refus!.code, CodeOcr.reglageReserve);
@@ -454,7 +454,7 @@ void main() {
     });
   });
 
-  group('correction signée du texte lu (lot C)', () {
+  group('correction signée du texte lu', () {
     const corrige = 'Hyperglycémie sévère : père déjà traité à Natitingou, zebracorrige confirmé';
     Future<String> lu(Banc b, {String courrier = 'C1', String texte = texteLu}) async {
       b.activer(MoteurOcrFactice(texteParDefaut: texte));
@@ -625,7 +625,7 @@ void main() {
     });
   });
 
-  group('réglage de clinique (lot C) : posé à la mère, versionné par date, reçu des fileuls, jamais en silence le défaut', () {
+  group('réglage de clinique : posé à la mère, versionné par date, reçu des fileuls, jamais en silence le défaut', () {
     test('le défaut est SEMÉ (jamais une constante de l’écran) : désactivée, français, 120 s ; les quatre paramètres sont de la famille « ocr », jamais vers un téléphone', () {
       final p = serviceParametres(b.magasin, auteur: () => 'x', horloge: () => b.magasin.horloge());
       expect(b.ocr.reglageRecu, isTrue);

@@ -258,6 +258,9 @@ class EcranNotesService extends StatelessWidget with EcranMaquette {
   Widget build(BuildContext context) {
     final c = ContexteEcran.of(context);
     final agents = c.magasin.collection('personnel').actives.length;
+    // Barème et grille LUS EN BASE (collections datées), jamais d'un tableau écrit dans le code : modifiés à l'écran, ils se relisent ici.
+    final criteres = rhbCriteresALaDate(c.magasin.collection('baremeNS131').actives, c.magasin.collection('historiqueBareme').actives, iso(c.aujourdhui));
+    final grille = c.magasin.collection('grillePrimes').actives, histoPrimes = c.magasin.collection('historiquePrimes').actives;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       admKpis(admKpisNotesService(agents)),
       const SizedBox(height: 16),
@@ -269,7 +272,7 @@ class EcranNotesService extends StatelessWidget with EcranMaquette {
             ColonneMini('Moyenne', (x) => '− ${x['moyenne']} %', droite: true),
             ColonneMini('Faible à mauvaise', (x) => '− ${x['faible']} %', droite: true),
           ], lignes: [
-            for (final k in admCriteresNs131) {'num': k.numero, 'label': k.libelle, 'moyenne': k.moyenne, 'faible': k.faible}
+            for (final k in criteres) {'num': k.num, 'label': k.label, 'moyenne': k.moyenne, 'faible': k.faible}
           ])),
       const SizedBox(height: 16),
       _note(context, admNs132,
@@ -280,7 +283,12 @@ class EcranNotesService extends StatelessWidget with EcranMaquette {
             ColonneMini('Fonctions concernées', (x) => '',
                 rendu: (x) => Wrap(spacing: 4, runSpacing: 4, children: [for (final f in (x['fonctions'] as List)) BadgeSigh(admLibelleCourtFonction('$f'), ton: TonSigh.neutre)])),
           ], lignes: [
-            for (final p in admPrimesNs132) {'label': p.libelle, 'mode': p.mode, 'fonctions': p.montants.keys.toList()}
+            for (final p in rhbPrimesALaDate(grille, histoPrimes))
+              {
+                'label': p.label,
+                'mode': p.mode,
+                'fonctions': [for (final f in rhbColonnesDeGrille([for (final g in grille) if (g['primeId'] == p.id) g])) f]
+              }
           ])),
       const SizedBox(height: 16),
       const NoteSigh(

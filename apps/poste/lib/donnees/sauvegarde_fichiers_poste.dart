@@ -96,7 +96,7 @@ class SauvegardeFichiersPoste extends ChangeNotifier {
       return const RefusFichier('REGLAGE_RESERVE', 'seuls l’administrateur et la Directrice Administrative règlent la destination de la sauvegarde des fichiers', 'Demander à l’administrateur ou à la DAF.');
     }
     final m = (motif ?? '').trim();
-    if (m.isEmpty) return const RefusFichier('MOTIF_REQUIS', 'le motif du réglage est obligatoire', 'Écrire pourquoi la destination change (RG-12).');
+    if (m.isEmpty) return const RefusFichier('MOTIF_REQUIS', 'le motif du réglage est obligatoire', 'Écrire pourquoi la destination change.');
     final refus = await verifierDestinationSauvegarde(chemin, fichiers.stockage.dossier);
     if (refus != null) return refus;
     final avant = _destination;

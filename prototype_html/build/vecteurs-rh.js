@@ -1,7 +1,7 @@
 /* =============================================================================
  * VECTEURS DE M10 (RH) — m10-fiches-poste, m10-dashboard, m10-personnel, m10-employe-profil, m10-contrats, m10-conges, m10-missions, m10-prestataires
  * -----------------------------------------------------------------------------
- * Les huit écrans RÉELS sont montés dans Chrome sur le JEU DU POSTE (apps/poste/assets/donnees/jeu/*.json, posé dans le magasin de la maquette) à une
+ * Les huit écrans RÉELS sont montés dans Chrome sur le JEU DU POSTE (apps/poste/test/fixtures/jeu_demo/*.json, posé dans le magasin de la maquette) à une
  * HORLOGE FIGÉE (30/10/2026 10:00), LUS comme l'agent les lit (indicateurs, onglets, tableaux, cartes, graphiques interceptés, boutons) et PILOTÉS
  * (modales de création / modification, archivage, validation d'un ordre de mission, impressions).
  *   node build/vecteurs-rh.js   →   packages/domaine/test/vecteurs/rh.json
@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
-const JEU = path.resolve(ROOT, '..', 'apps', 'poste', 'assets', 'donnees', 'jeu');
+const JEU = path.resolve(ROOT, '..', 'apps', 'poste', 'test', 'fixtures', 'jeu_demo');
 const COLLECTIONS = ['personnel', 'contrats', 'conges', 'missions', 'prestataires', 'fichesPoste', 'planning', 'presences', 'evaluations', 'assurancesPersonnel', 'grillePrimes', 'historiquePrimes'];
 
 (async () => {
@@ -150,7 +150,7 @@ const COLLECTIONS = ['personnel', 'contrats', 'conges', 'missions', 'prestataire
       }
     }, Object.fromEntries(COLLECTIONS.map((n) => [n, JSON.parse(fs.readFileSync(path.join(JEU, n + '.json'), 'utf8'))])));
 
-    const sortie = { _doc: 'ENGENDRÉ par prototype_html/build/vecteurs-rh.js — ne pas éditer. Horloge : 30/10/2026 10 h. Jeu : apps/poste/assets/donnees/jeu.' };
+    const sortie = { _doc: 'ENGENDRÉ par prototype_html/build/vecteurs-rh.js — ne pas éditer. Horloge : 30/10/2026 10 h. Jeu : apps/poste/test/fixtures/jeu_demo.' };
 
     /* ------------------------------------------------------------------ TABLEAU DE BORD RH */
     sortie.dashboard = await m.page.evaluate(async () => {

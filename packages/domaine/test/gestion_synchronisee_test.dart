@@ -56,15 +56,15 @@ void main() {
       expect(identiteSyncGestion('planAnnuel', {'exercice': 2026, 'action': ''}), isNull);
       expect(identiteSyncGestion('adoptionsPlan', {'exercice': 2026}), 'ADP-2026');
       expect(identiteSyncGestion('adoptionsPlan', {}), isNull);
-      expect(collectionsGestionJamaisMobile, containsAll({'planAnnuel', 'adoptionsPlan', 'referentielsPlan', 'reglagesPlan'}), reason: 'RG-13 : rien du plan vers un téléphone');
+      expect(collectionsGestionJamaisMobile, containsAll({'planAnnuel', 'adoptionsPlan', 'referentielsPlan', 'reglagesPlan'}), reason: 'Rien du plan vers un téléphone');
       expect(paCollectionsConfiguration, {'referentielsPlan', 'reglagesPlan'});
     });
 
     test('une autre collection n\'a pas d\'identité par le contenu', () {
       expect(identiteSyncGestion('patients', {'code': 'CNT/1/26'}), isNull);
-      expect(collectionsGestionSynchronisees, {'budgets', 'immobilisations', 'couverturesAssurance', 'planAnnuel', 'adoptionsPlan', 'planningsPersonnalises', ...collectionsTiersSynchronisees, ...collectionsVersementsSynchronisees},
-          reason: 'le lot PTA y ajoute le plan annuel et son adoption, le lot PLAN-INDIV le planning personnalisé, le lot TIERS la facture à un tiers payeur et ses pièces, le lot PAIE-V les versements de caisse');
-      expect(collectionsGestionJamaisMobile, containsAll(collectionsGestionSynchronisees), reason: 'RG-13 : aucune de ces collections vers un téléphone');
+      expect(collectionsGestionSynchronisees, {'budgets', 'immobilisations', 'couverturesAssurance', 'planAnnuel', 'adoptionsPlan', 'planningsPersonnalises', ...collectionsTiersSynchronisees, ...collectionsVersementsSynchronisees, ...collectionsRedactionSynchronisees},
+          reason: 'la parité CBG y ajoute les modèles de rapports et les fiches d’aide (collectionsRedactionSynchronisees), le lot PTA y ajoute le plan annuel et son adoption, le lot PLAN-INDIV le planning personnalisé, le lot TIERS la facture à un tiers payeur et ses pièces, le lot PAIE-V les versements de caisse');
+      expect(collectionsGestionJamaisMobile, containsAll(collectionsGestionSynchronisees), reason: 'Aucune de ces collections vers un téléphone');
     });
   });
 

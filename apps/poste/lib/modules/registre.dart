@@ -1,5 +1,7 @@
 import 'm8/modalites_versement.dart';
 import 'm8/rapprochement_mobile_money.dart';
+import 'm8/session_ecrans.dart';
+import 'm8/parametres_caisse.dart';
 import 'package:flutter/material.dart';
 
 import '../core/config_poste.dart';
@@ -7,6 +9,7 @@ import '../core/controleur_poste.dart';
 import '../mere/client_mere.dart';
 import '../sync/etat_sync.dart';
 import 'auth/registre_auth.dart';
+import 'fiches/registre_fiches.dart';
 import 'cfg/registre_cfg.dart';
 import 'dash/registre_dash.dart';
 import 'ged/registre_ged.dart';
@@ -71,6 +74,7 @@ Map<String, ConstruireEcran> ecransPortes(
     for (final h in hubsDuManifeste) h: (c, cfg) => EcranHub.depuis(c, h, estMere: cfg.estMere),
     // Tranche 2 — chaque module déclare ses écrans dans SON registre (un fichier par module : pas de conflit d'édition).
     ...ecransAUTH,
+    ...ecransFICHES,
     ...ecransDASH,
     ...ecransGED,
     ...ecransM13,
@@ -109,6 +113,10 @@ Map<String, ConstruireEcran> ecransPortes(
     // Lot PAIE-V2 : deux écrans ouverts par un GESTE réservé de la fiche RBAC (`parGeste` du manifeste).
     'm8-modalites-versement': (c, cfg) => const EcranModalitesVersement(),
     'm8-rapprochement-mobile-money': (c, cfg) => const EcranRapprochementMobileMoney(),
+    // Lot SESS-CAISSE : la caisse par sessions (ouvrir et clôturer par billetage, bons de retour et remboursements, coupures et seuils).
+    'm8-sessions-caisse': (c, cfg) => const EcranSessionsCaisse(),
+    'm8-remboursements-caisse': (c, cfg) => const EcranRemboursementsCaisse(),
+    'm8-parametres-caisse': (c, cfg) => const EcranParametresCaisse(),
     'm8-proforma': (c, cfg) => const EcranProforma(),
     'm8-reliquats': (c, cfg) => const EcranReliquats(),
     'm8-recettes': (c, cfg) => const EcranRecettes(),

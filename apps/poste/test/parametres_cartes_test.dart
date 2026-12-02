@@ -48,7 +48,9 @@ void main() {
     final systeme = donneesNav.manifeste.ruban(donneesNav.matrice, 'direction', estMere: true).where((d) => d.nom == 'Système').toList();
     expect(systeme, hasLength(1));
     expect(systeme.single.rangees.map((r) => r.code).toList(), ['IMP']);
-    expect(find.byKey(const Key('domaine-Système')), findsOneWidget);
+    // Depuis le portage de SIGH-CBG (21/11/2026), la rangée IMP RESTE au manifeste mais n'est plus dessinée au ruban (`auRuban: false`) : un seul lien d'Administration ouvre
+    // « Jeux d'import et historique des lots ». Le domaine Système n'a donc plus d'onglet pour ce profil.
+    expect(find.byKey(const Key('domaine-Système')), findsNothing);
     expect(find.byKey(const Key('domaine-Relais en ligne')), findsNothing);
     await toucherM14(t, find.byKey(const Key('barre-profil')));
     expect(find.byKey(const Key('profil-lien:parametres-hub')), findsOneWidget);
@@ -60,7 +62,7 @@ void main() {
         .map((e) => '${(e.widget.key as ValueKey).value}'.substring('hub-carte:'.length))
         .toList();
     expect(ids, isNotEmpty);
-    expect(ids.every((id) => donneesNav.matrice.peutVoir('direction', id)), true, reason: 'jamais une carte vers un écran interdit (RG-13)');
+    expect(ids.every((id) => donneesNav.matrice.peutVoir('direction', id)), true, reason: 'jamais une carte vers un écran interdit');
     expect(ids.any((id) => id.startsWith('rls-')), false, reason: 'le relais est réservé à l\'administrateur');
   });
 

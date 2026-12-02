@@ -5,6 +5,7 @@ import 'package:sigh_poste/kit/kit.dart';
 
 import 'aide_polices.dart';
 import 'm14_aide.dart';
+import 'aide_signataires.dart';
 
 /// m14-audit : le journal RG-12, tel qu'il est tenu (plafonné à 400), lu sous ses deux formes de valeurs (texte du jeu, objets du poste).
 void main() {
@@ -85,7 +86,7 @@ void main() {
         '{"id":"CST1","statut":"actif","reference":"CST-00091","patientCode":"CNT/95/25","patien');
   });
 
-  casM14('RG-12 : toute écriture du poste entre au journal (en tête) ; il est plafonné à 400 entrées, les plus anciennes sortent du tampon', (t) async {
+  casM14('Toute écriture du poste entre au journal (en tête) ; il est plafonné à 400 entrées, les plus anciennes sortent du tampon', (t) async {
     final m = magasinM14();
     m.utilisateur = 'Administrateur système';
     final avant = m.collection('audit').toutes.length;
@@ -111,8 +112,8 @@ void main() {
     expect(find.text('Traçabilité des actions — situation au 30/10/2026'), findsOneWidget);
     expect(find.text('Actions journalisées'), findsWidgets);
     expect(find.text('L’Administrateur système'), findsOneWidget);
-    expect(find.text('La Direction'), findsOneWidget);
-    expect(find.text('BASSONGUI Chabi Séko'), findsWidgets);
+    expect(find.text(intituleSigne(m, PaiQualite.directeurMedical, 'La Direction')), findsOneWidget);
+    expect(find.text(titulaire(PaiQualite.directeurMedical)!), findsWidgets);
   });
 
   casM14('le journal est en lecture seule par nature : aucune commande d\'écriture, même pour l\'administrateur', (t) async {

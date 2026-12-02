@@ -15,6 +15,7 @@ class SceneAcces extends StatelessWidget {
   const SceneAcces({super.key, required this.titre, this.sousTitre, this.icone, required this.corps, this.pied});
   final String titre;
   final String? sousTitre;
+  /// Conservé pour les appelants, jamais peint : le carré d'icône des écrans d'accès est retiré (décision du journal 24/11/2026).
   final IconData? icone;
   final Widget corps;
   final Widget? pied;
@@ -39,9 +40,21 @@ class SceneAcces extends StatelessWidget {
       alignment: Alignment.center,
       child: LogoClinique(largeur: interieur, hauteur: interieur, fondSombre: fond != Colors.white));
 
-  Widget _panneau(IdentiteImprimee id) => Padding(
-      padding: const EdgeInsets.all(40),
-      child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.start, children: [
+  /// Le contenu est CENTRÉ (haut/bas et gauche/droite) dans le panneau, marges de 40 px au moins, bloc de 560 px au plus (Direction, 23/11/2026) ;
+  /// le panneau défile si la fenêtre est trop basse : rien ne déborde, rien ne se perd.
+  Widget _panneau(IdentiteImprimee id) => LayoutBuilder(
+      builder: (context, c) => SingleChildScrollView(
+          child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: c.maxHeight),
+              child: Center(
+                  child: Padding(
+                      padding: const EdgeInsets.all(40),
+                      child: ConstrainedBox(
+                          key: const Key('acces:panneau-contenu'),
+                          constraints: const BoxConstraints(maxWidth: 560),
+                          child: _contenuPanneau(id)))))));
+
+  Widget _contenuPanneau(IdentiteImprimee id) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           _logo(48, Colors.white, 36),
           const SizedBox(width: 12),
@@ -51,6 +64,7 @@ class SceneAcces extends StatelessWidget {
             Text('Natitingou — République du Bénin', style: TextStyle(color: JetonsShell.navy200, fontSize: 12, height: 16 / 12)),
           ]),
         ]),
+        const SizedBox(height: 24),
         ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 512),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -81,9 +95,10 @@ class SceneAcces extends StatelessWidget {
                   child: const Text('« ${IdentiteClinique.slogan} »',
                       style: TextStyle(color: Colors.white, fontSize: 16, height: 24 / 16, fontWeight: FontWeight.w500, fontStyle: FontStyle.italic))),
             ])),
+        const SizedBox(height: 24),
         Text('${id.nom} — IFU ${id.ifu} — RCCM ${id.rccm}',
             style: const TextStyle(color: JetonsShell.navy300, fontSize: 12, height: 16 / 12)),
-      ]));
+      ]);
 
   /// Lot R10 (Direction, 23/11/2026) : la carte de saisie est CENTRÉE (haut/bas et gauche/droite) dans la moitié droite, avec une marge intérieure de 64 px
   /// au-delà de 1024 px (24 px en dessous). À 1152 px de scène, 576 - 2 x 64 = 448 : la carte garde sa largeur pleine.
@@ -112,13 +127,6 @@ class SceneAcces extends StatelessWidget {
                                     style: TextStyle(color: JetonsShell.slate500, fontSize: 12, height: 16 / 12, fontStyle: FontStyle.italic)),
                               ])),
                             ])),
-                      if (icone != null)
-                        Container(
-                            width: 48,
-                            height: 48,
-                            margin: const EdgeInsets.only(bottom: 16),
-                            decoration: BoxDecoration(color: JetonsShell.navy50, borderRadius: BorderRadius.circular(12)),
-                            child: Icon(icone, size: 24, color: JetonsShell.navy800)),
                       Semantics(
                           header: true,
                           child: Text(titre,

@@ -5,6 +5,9 @@ rem  Usage :  build_windows.bat
 rem  Resultat : build\installer\SIGH_Poste_Setup_<version>.exe  (+ .sha256)
 rem  S'arrete a la PREMIERE etape qui echoue, en la nommant.
 rem  Prerequis : Flutter (Desktop Windows), Visual Studio 2022 (C++), Inno Setup 6.
+rem  SIGH_ADMIN (OBLIGATOIRE) : secret d'administration de la mere, d'au moins 16 caracteres, jamais 'admin-local'.
+rem     Sans lui (ou faible), la construction S'ARRETE : un poste de production ne demarre pas en mere sans secret solide.
+rem     Le secret n'est jamais affiche ni ecrit dans le depot ; le poste le refuse aussi a l'execution (core/secret_admin.dart, SECRET_ADMIN_FAIBLE).
 rem  PRD : docs/prd/PRD-POSTE-installateur-windows.md
 rem =============================================================================
 setlocal EnableExtensions EnableDelayedExpansion
@@ -23,6 +26,13 @@ if not defined ISCC if exist "%ProgramFiles%\Inno Setup 6\ISCC.exe" set "ISCC=%P
 if not defined ISCC if exist "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" set "ISCC=%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe"
 if not defined ISCC ( echo ECHEC : Inno Setup 6 est introuvable ^(ISCC.exe^). Installez-le : https://jrsoftware.org/isdl.php & goto :echec )
 echo   flutter : OK ^| ISCC : %ISCC%
+
+echo   Secret d'administration ^(SIGH_ADMIN^)
+if not defined SIGH_ADMIN ( echo ECHEC : la variable d'environnement SIGH_ADMIN n'est pas definie. Definissez-la ^(16 caracteres au moins^) avant de construire un poste de production. & goto :echec )
+if /I "%SIGH_ADMIN%"=="admin-local" ( echo ECHEC : SIGH_ADMIN vaut la valeur de developpement : elle est refusee pour un poste de production. Definissez un secret d'au moins 16 caracteres. & goto :echec )
+powershell -NoProfile -Command "if ($env:SIGH_ADMIN.Trim().Length -lt 16) { exit 1 }"
+if errorlevel 1 ( echo ECHEC : SIGH_ADMIN est trop court ^(moins de 16 caracteres^) ou vide. Definissez un secret d'au moins 16 caracteres. & goto :echec )
+echo   SIGH_ADMIN : OK ^(valeur non affichee^)
 
 echo.
 echo [2/9] Fermeture de l'application ^(un sqlite3mc.dll verrouille ferait echouer le build^)
@@ -52,7 +62,7 @@ if errorlevel 1 (
 
 echo.
 echo [6/9] flutter build windows --release
-call flutter build windows --release || ( echo ECHEC : flutter build windows --release. Fermez l'application et tout flutter_tester, puis relancez. & goto :echec )
+call flutter build windows --release --dart-define=SIGH_ADMIN=%SIGH_ADMIN% || ( echo ECHEC : flutter build windows --release. Fermez l'application et tout flutter_tester, puis relancez. & goto :echec )
 
 echo.
 echo [7/9] Runtime Visual C++ ^(un poste neuf peut ne pas l'avoir : l'application ne demarrerait pas, sans message^)
@@ -60,6 +70,18 @@ for %%D in (msvcp140.dll vcruntime140.dll vcruntime140_1.dll) do (
   if not exist "%SystemRoot%\System32\%%D" ( echo ECHEC : %%D est introuvable dans %SystemRoot%\System32. Installez le "Microsoft Visual C++ Redistributable 2015-2022 x64". & goto :echec )
   copy /Y "%SystemRoot%\System32\%%D" "%SORTIE%\" >nul || ( echo ECHEC : copie de %%D vers %SORTIE%. & goto :echec )
   echo   %%D copiee
+)
+
+echo.
+echo   Moteur de lecture des scans ^(Tesseract, SIGH_OCR^)
+if /I "%SIGH_OCR%"=="aucun" (
+  echo   SIGH_OCR=aucun : installateur SANS moteur ^(la lecture des scans restera desactivee^)
+) else (
+  node ..\..\tools\ocr\telecharger-tesseract.mjs --verifier >nul 2>&1
+  if errorlevel 1 (
+    node ..\..\tools\ocr\telecharger-tesseract.mjs || ( echo ECHEC : moteur Tesseract non prepare ^(Node et 7-Zip requis ; SIGH_OCR=aucun pour construire sans moteur^). & goto :echec )
+  )
+  echo   Tesseract : OK ^(installer\ocr, empreintes verifiees^)
 )
 
 echo.

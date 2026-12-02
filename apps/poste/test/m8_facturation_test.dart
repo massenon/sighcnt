@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sigh_domaine/sigh_domaine.dart' show rangSerieFactures;
+import 'package:sigh_domaine/sigh_domaine.dart' show rangSerieFactures, definitionsParametres, cleCaisseProformaReservationJours, mentionReservationProforma;
 import 'package:sigh_poste/core/config_poste.dart';
 import 'package:sigh_poste/core/donnees_navigation.dart';
 import 'package:sigh_poste/donnees/magasin.dart';
 import 'package:sigh_poste/impression/apercu.dart';
 import 'package:sigh_poste/kit/kit.dart';
 import 'package:sigh_poste/main.dart';
+import 'package:sigh_poste/modules/m8/commun.dart' show pieceFacture, pieceRecu;
+import 'package:sigh_poste/modules/m8/factures_tiers.dart' show pieceFactureTiers;
+import 'package:sigh_poste/impression/piece.dart';
 
 import 'aide_polices.dart';
 
@@ -52,7 +55,10 @@ Future<void> ouvrir(WidgetTester t, Magasin m, {String role = 'admin'}) async {
 
 Future<void> toucher(WidgetTester t, Finder f) async {
   await t.ensureVisible(f);
+  // Près du bas d'une page courte, `ensureVisible` pose le défilement AU-DELÀ de sa fin ; la page s'y replace à l'image suivante, et un toucher immédiat
+  // tombe à côté (la facture patient a raccourci depuis que le bloc « Facture normalisée » a disparu) : on laisse la page se replacer avant de toucher.
   await t.pump();
+  await t.pump(const Duration(milliseconds: 300));
   await t.tap(f);
   await t.pump(const Duration(milliseconds: 300));
 }
@@ -94,6 +100,44 @@ void cas(String nom, Future<void> Function(WidgetTester) corps) =>
     });
 
 void main() {
+  test('modèle de facture : référence de ligne, réf. client, vendeur, formules du reçu, code client du tiers', () {
+    final f = <String, Object?>{
+      'numero': 'FN-1', 'date': '2026-10-30', 'patient': 'A B', 'patientCode': 'CNT/7/26', 'vendeur': 'Caissier Test', 'type': 'Consultation',
+      'montantTTC': 5000, 'partPatient': 5000, 'montantPaye': 5000, 'reliquat': 0,
+      'lignes': [{'designation': 'Consultation', 'quantite': 1, 'prixUnitaire': 5000, 'reference': 'CS01', 'montant': 5000, 'partPatient': 5000}],
+    };
+    PieceA4 fac(Map<String, Object?> x, {bool proforma = false}) => pieceFacture(x, proforma: proforma, utilisateur: 'T', edite: aujourdhui, reference: 'R');
+    expect(fac(f).cartouche, containsAll([('Réf. client', 'CNT/7/26'), ('Vendeur', 'Caissier Test')]));
+    expect(fac(f, proforma: true).cartouche, contains(('Facturier', 'Caissier Test')));
+    final t = fac(f).blocs.whereType<BlocTableau>().first.tableau;
+    expect(t.colonnes.first.valeur(t.lignes.first), 'CS01');
+    expect(fac({...f}..remove('vendeur')).cartouche.any((c) => c.$1 == 'Vendeur'), isFalse);
+    // Pro-forma (modèle SoBAPS) : encadré Numéro / Date, colonne N°, mention de réservation seulement si le réglage en base n'est pas 0.
+    final pf = fac(f, proforma: true);
+    final enc = pf.blocs.whereType<BlocTableau>().first.tableau;
+    expect([for (final c in enc.colonnes) c.libelle], ['Numéro', 'Date']);
+    expect(enc.cellules.single, ['FN-1', '30/10/2026']);
+    final lp = pf.blocs.whereType<BlocTableau>().elementAt(1).tableau;
+    expect(lp.colonnes.first.libelle, 'N°');
+    expect(lp.colonnes.first.valeur(lp.lignes.first), 1);
+    expect(fac(f).blocs.whereType<BlocTableau>().first.tableau.colonnes.any((c) => c.libelle == 'N°'), isFalse, reason: 'la facture normalisée garde ses colonnes');
+    List<String> notes(PieceA4 p) => [for (final b in p.blocs) if (b is BlocTexte) b.texte];
+    expect(notes(pf).any((t) => t.startsWith('NB :')), isFalse, reason: 'défaut 0 : aucune mention');
+    final avecMention = pieceFacture(f, proforma: true, reservationJours: 7, utilisateur: 'T', edite: aujourdhui, reference: 'R');
+    expect(notes(avecMention), contains(mentionReservationProforma(7)));
+    expect(mentionReservationProforma(7), contains('7 jours'));
+    expect(mentionReservationProforma(0), isNull);
+    final defn = definitionsParametres.firstWhere((d) => d.cle == cleCaisseProformaReservationJours);
+    expect(defn.defaut, 0);
+    final r = pieceRecu(f, utilisateur: 'T', edite: aujourdhui, reference: 'R');
+    final textes = [for (final b in r.blocs) if (b is BlocTexte) b.texte];
+    expect(textes.first, startsWith('Nous avons bien reçu votre règlement'));
+    expect(textes, contains('Recevez, cher client, nos sincères salutations.'));
+    expect(r.signatures.first.role, 'Visa du caissier');
+    final tiers = pieceFactureTiers({'numero': 'FT-1', 'date': '2026-10-30', 'nomAcheteur': 'X', 'ifuAcheteur': '3201642748214', 'tiersCode': 'TP-001', 'lignes': <Object?>[]}, null, utilisateur: 'T', edite: aujourdhui, reference: 'R');
+    expect(tiers.cartouche, contains(('Code client', 'TP-001')));
+  });
+
   setUpAll(chargerPolices);
   setUp(
       () => ImpressionPoste.enregistrer = (pdf, nom) async => '/faux/$nom.pdf');
@@ -146,13 +190,13 @@ void main() {
         isTrue);
   });
 
-  cas('RG-03 : un médicament au-delà du stock est refusé, nommément, et rien n\'est ajouté',
+  cas('Un médicament au-delà du stock est refusé, nommément, et rien n\'est ajouté',
       (t) async {
     await ouvrir(t, magasin());
     await choisir(t, 'Acte / consultation', 'Médicament');
     await saisir(t, 'quantite', '100000');
     await toucher(t, find.widgetWithText(BoutonSigh, 'Ajouter'));
-    expect(find.textContaining('RG-03 — stock insuffisant en pharmacie'), findsWidgets);
+    expect(find.textContaining('Stock insuffisant en pharmacie'), findsWidgets);
     expect(find.text('Aucune prestation ajoutée.'), findsOneWidget);
   });
 

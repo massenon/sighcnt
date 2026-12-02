@@ -104,7 +104,7 @@ void main() {
         expect(cm['reference'], 'BC-2026-0008');
       }
       expect(f2.m.collection(valCollectionDemandes).toutes, hasLength(1), reason: 'rejeu sans doublon : une seule décision');
-      expect(c.mm.collection('audit').toutes.where((a) => a['action'] == 'Validation' && '${a['entite']}' == valLibelleCommandeStock), hasLength(1), reason: 'une seule ligne de journal à la mère (RG-12)');
+      expect(c.mm.collection('audit').toutes.where((a) => a['action'] == 'Validation' && '${a['entite']}' == valLibelleCommandeStock), hasLength(1), reason: 'une seule ligne de journal à la mère');
 
       // 3. UNE DÉCISION SIGNÉE SANS DROIT qui arrive quand même (poste trafiqué) : la mère REFAIT le contrôle sous le rôle de l'auteur et la refuse en nommant.
       f1.m.collection('commandes').inserer(commande('2026-11-17', 'F1', 4, ref: referenceCommandeProvisoire(date: '2026-11-17', poste: f1.m.poste, commandes: f1.m.collection('commandes').toutes, maintenant: DateTime(2026, 11, 16))), prefixe: 'COM');
@@ -186,7 +186,7 @@ void main() {
         final code = await (await (await h.postUrl(Uri.parse('http://127.0.0.1:${c.port}/admin/code'))
                   ..headers.contentType = ContentType.json
                   ..headers.set('x-admin', 'secret-test')
-                  ..add(utf8.encode(jsonEncode({'etiquette': 'tel', 'role': 'mobile', 'profil': 'soignant', 'fonction': 'infirmier'}))))
+                  ..add(utf8.encode(jsonEncode({'etiquette': 'tel', 'role': 'mobile', 'profil': 'soignant', 'fonction': 'medecin'}))))
                 .close())
             .transform(utf8.decoder)
             .join();

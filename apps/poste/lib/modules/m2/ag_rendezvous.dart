@@ -7,6 +7,7 @@ import '../../donnees/magasin.dart';
 import '../../impression/apercu.dart';
 import '../../impression/piece.dart';
 import '../../kit/kit.dart';
+import '../../kit/suppression_definitive.dart';
 import '../../shell/contexte_ecran.dart';
 import 'ag_commun.dart';
 import 'img_commun.dart' show styleMono;
@@ -166,12 +167,12 @@ class _EtatCrudAg extends State<EcranCrudAg> {
       lignes: lignes,
       filtres: widget.filtres,
       taillePage: widget.taillePage,
-      selectionnable: !archive,
+      selectionnable: !archive || peutSuppressionDefinitive(c),
       nomExport: widget.collection,
       triInitial: widget.triInitial,
       sensInitial: widget.sensInitial,
-      libelleRecherche: 'Rechercher un ${widget.entite}…',
-      messageVide: archive ? 'Aucun enregistrement archivé.' : 'Aucun ${widget.entite} enregistré.',
+      libelleRecherche: rechercherEntite(widget.entite),
+      messageVide: archive ? 'Aucun enregistrement archivé.' : aucuneEntiteEnregistree(widget.entite),
       indiceVide: archive ? null : 'Utiliser le bouton « Nouveau » pour créer le premier enregistrement.',
       alClicLigne: (f) => _fiche(ecran, f),
       actions: [
@@ -182,15 +183,11 @@ class _EtatCrudAg extends State<EcranCrudAg> {
               taille: TailleBouton.sm,
               onPressed: () => widget.ouvrirFormulaire!(ecran, null)),
       ],
+      // « Imprimer la sélection » : celle du tableau commun (geste réservé, journal) ; la pièce de sélection propre à l'écran est conservée.
+      imprimerSelectionTableau: (_, sel) => _imprimerSelection(ecran, sel),
       actionsGroupe: archive
-          ? null
+          ? actionsGroupeSuppressionDefinitive(ecran, c, col)
           : (context, sel, effacer) => [
-                BoutonSigh(
-                    libelle: 'Imprimer la sélection',
-                    icone: LucideIcons.printer,
-                    taille: TailleBouton.sm,
-                    variante: VarianteBouton.secondaire,
-                    onPressed: () => _imprimerSelection(ecran, sel)),
                 if (c.droit.annuler)
                   BoutonSigh(
                       libelle: 'Archiver',
@@ -213,6 +210,7 @@ class _EtatCrudAg extends State<EcranCrudAg> {
                       ToastsSigh.afficher(ecran, 'Enregistrement restauré.',
                           type: TypeToast.succes);
                     }),
+              if (peutSuppressionDefinitive(c)) boutonLigneSuppressionDefinitive(ecran, col, f),
             ]
           : [
               BoutonIcone(
@@ -273,7 +271,7 @@ class _EtatCrudAg extends State<EcranCrudAg> {
             OngletsSigh(onglets: [
               OngletDef(
                   id: 'liste',
-                  libelle: widget.libelleListe ?? 'Tous les $_p',
+                  libelle: widget.libelleListe ?? tousLesEntites(widget.entite, _p),
                   compte: actives.where(_base).length,
                   construire: (ctx) => _tableau(context, c, liste, archive: false)),
               ...?widget.ongletsSupp?.call(context, actives),
@@ -393,7 +391,7 @@ class EcranRendezVous extends StatelessWidget with EcranMaquette {
             cle: 'type',
             libelle: 'Type',
             rendu: (_, r) => BadgeSigh('${r['type'] ?? ''}',
-                ton: r['type'] == 'Urgence' ? TonSigh.danger : TonSigh.navy)),
+                ton: agEstUrgent(r) ? TonSigh.danger : TonSigh.navy)),
         ColonneTableau(
             cle: 'statut',
             libelle: 'Statut',

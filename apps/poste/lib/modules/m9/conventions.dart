@@ -27,7 +27,7 @@ class EcranConventions extends StatelessWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'Le taux de couverture n’est pas unique par patient : il varie d’une convention à l’autre et, pour un même assuré, selon la nature de la prestation. Tant qu’une convention n’est pas saisie, la facturation reste intégralement à la charge du patient — et l’écran le dit. RG-09 — la prise en charge ne s’applique que si la carte est valide à la date de facturation.';
+      'Le taux de couverture n’est pas unique par patient : il varie d’une convention à l’autre et, pour un même assuré, selon la nature de la prestation. Tant qu’une convention n’est pas saisie, la facturation reste intégralement à la charge du patient — et l’écran le dit. La prise en charge ne s’applique que si la carte est valide à la date de facturation.';
 
   @override
   List<Widget> actionsEntete(BuildContext context) {
@@ -730,7 +730,7 @@ class _OngletSouscripteurs extends StatelessWidget {
                     ], lignes: g)
                   ],
             signatures: [
-              const Signature('Pour la clinique', nom: 'La Directrice Administrative'),
+              const Signature('Pour la clinique', nom: Signature.libelleDirectriceAdministrative),
               Signature('Pour le souscripteur', nom: '${s['contact'] ?? ''}'),
             ]));
   }

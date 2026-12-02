@@ -11,6 +11,7 @@ import 'package:sigh_poste/kit/kit.dart';
 import 'package:sigh_poste/main.dart';
 
 import 'aide_polices.dart';
+import 'aide_texte_riche.dart';
 
 /// L'imagerie médicale (cinq modalités) et la mécanique du compte rendu. Les règles sont rejouées dans `packages/domaine` sur les vecteurs tirés
 /// des écrans RÉELS ; ici, l'ÉCRAN : ce qui s'affiche, ce qui s'écrit, ce qui est refusé, ce qui s'annule.
@@ -63,6 +64,7 @@ Future<void> choisir(WidgetTester t, String nom, String cible) async {
 }
 
 Future<void> saisir(WidgetTester t, String nom, String texte) async {
+  if (await poserSiRiche(t, nom, texte)) return;
   final f = find.descendant(of: champ(nom), matching: find.byType(TextField));
   await t.ensureVisible(f);
   await t.enterText(f, texte);
@@ -186,7 +188,7 @@ void main() {
   });
 
   group('les gestes de ligne', () {
-    cas('les commandes d\'une ligne : imprimer et consulter toujours ; saisie et rendu seulement sur un brouillon ; « Modifier » absent (E121)',
+    cas('les commandes d\'une ligne : imprimer et consulter toujours ; saisie et rendu seulement sur un brouillon ; « Modifier » absent',
         (t) async {
       await ouvrir(t, magasin(), 'm2-imagerie-irm');
       expect(find.byTooltip('Imprimer le compte rendu'), findsWidgets);
@@ -281,7 +283,7 @@ void main() {
       expect(find.byTooltip('Rendre au prescripteur'), findsNothing);
     });
 
-    cas('Archiver demande un motif, archive (RG-14) et s\'annule', (t) async {
+    cas('Archiver demande un motif, archive et s\'annule', (t) async {
       final m = magasin();
       final avant = m.collection('resultatsImagerie').actives.length;
       await ouvrir(t, m, 'm2-imagerie-irm');
@@ -374,7 +376,7 @@ void main() {
       expect(m.collection('resultatsImagerie').toutes.length, avant);
     });
 
-    cas('l\'enregistrement fait NAÎTRE la fiche — IMG-0157, le rang suivant du registre (E120) — et ramène au tableau',
+    cas('l\'enregistrement fait NAÎTRE la fiche — IMG-0157, le rang suivant du registre — et ramène au tableau',
         (t) async {
       final m = magasin();
       final avant = m.collection('resultatsImagerie').toutes.length;

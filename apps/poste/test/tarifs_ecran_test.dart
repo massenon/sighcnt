@@ -37,7 +37,7 @@ void main() {
     for (final k in ['Prestations tarifées', 'Prix en vigueur', 'Propositions en attente', 'Sans prix en vigueur']) {
       expect(find.text(k), findsOneWidget, reason: k);
     }
-    expect(find.text('202'), findsWidgets, reason: 'les 202 prestations du référentiel (CERT-CA, lot TARIF-FIX)');
+    expect(find.text('202'), findsWidgets, reason: 'les 202 prestations du référentiel (CERT-CA)');
     expect(find.text('39'), findsWidgets, reason: 'les 39 prix de la grille imprimée des analyses sont des PROPOSITIONS à décider');
     for (final o in ['Prestations', 'Analyses', 'Imagerie', 'Produits', 'Alertes', 'Historique']) {
       expect(find.text(o), findsWidgets, reason: o);
@@ -70,7 +70,7 @@ void main() {
     expect(_prix(m, 'MG01'), '5200', reason: 'le Oui met le prix en vigueur à sa date d\'effet');
     final apres = TarifsPoste.lire(m).versionsDe('MG01').last;
     expect([apres['statut'], apres['roleDecision']], ['valide', 'da']);
-    expect(m.collection('audit').toutes.where((a) => a['action'] == 'Changement de prix : validation').length, 1, reason: 'UNE ligne de journal par transition (RG-12)');
+    expect(m.collection('audit').toutes.where((a) => a['action'] == 'Changement de prix : validation').length, 1, reason: 'UNE ligne de journal par transition');
   });
 
   casM14('un NON exige son motif, le prix ne change pas, la proposition reste lisible à l\'historique', (t) async {
@@ -155,11 +155,11 @@ void main() {
     expect(find.text('Variation du non assuré'), findsOneWidget);
   });
 
-  casM14('Produits : LECTURE SEULE (RG-02), sans commande d\'écriture', (t) async {
+  casM14('Produits : LECTURE SEULE, sans commande d\'écriture', (t) async {
     final m = magasinM14();
     await ouvrirM14(t, m, 'cfg-tarifs', role: 'da');
     await onglet(t, 'produits');
-    expect(find.textContaining('Lecture seule. RG-02'), findsOneWidget);
+    expect(find.textContaining('Lecture seule. Un médicament se facture au prix d’achat'), findsOneWidget);
     expect(find.text('Prix d’achat'.toUpperCase()), findsWidgets);
     expect(find.byTooltip('Modifier'), findsNothing);
     expect(find.widgetWithText(BoutonSigh, 'Nouveau'), findsNothing);

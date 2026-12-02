@@ -33,7 +33,7 @@ class EcranSortieAvisMedical extends StatelessWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'RG-08 — toute sortie contre avis médical est motivée ; si la situation l’exige, l’avis du Procureur est consigné avant clôture du dossier.';
+      'Toute sortie contre avis médical est motivée ; si la situation l’exige, l’avis du Procureur est consigné avant clôture du dossier.';
 
   static List<ChampDef> champs(Magasin m, Fiche? record) {
     final options = [
@@ -64,7 +64,7 @@ class EcranSortieAvisMedical extends StatelessWidget with EcranMaquette {
       const ChampDef(
           nom: 'risques',
           libelle: 'Risques exposés au patient',
-          type: TypeChamp.textarea,
+          type: TypeChamp.texteRiche, stockageTexte: true,
           lignes: 2,
           col: ColChamp.plein),
       const ChampDef(nom: 'avisProcureur', libelle: 'Avis du Procureur requis et consigné', type: TypeChamp.case_),
@@ -106,13 +106,13 @@ class EcranSortieAvisMedical extends StatelessWidget with EcranMaquette {
               },
               {'k': 'Décharge signée', 'v': r['decharge'] == true ? 'Oui' : 'Non'},
             ])),
-            const BlocTexte(
-                'Je soussigné(e), patient(e) ou représentant légal, déclare quitter la CLINIQUE NASSIERA TOO SARL contre l’avis du médecin traitant. J’ai été pleinement informé(e) des risques encourus pour ma santé et je décharge l’établissement ainsi que son personnel de toute responsabilité quant aux conséquences de cette décision.'),
+            BlocTexte(
+                'Je soussigné(e), patient(e) ou représentant légal, déclare quitter la ${IdentiteClinique.nom} contre l’avis du médecin traitant. J’ai été pleinement informé(e) des risques encourus pour ma santé et je décharge l’établissement ainsi que son personnel de toute responsabilité quant aux conséquences de cette décision.'),
           ],
           signatures: const [
             Signature('Le Patient ou son représentant', mention: 'Signature précédée de la mention « lu et approuvé »'),
             Signature('Le Médecin', mention: 'Signature'),
-            Signature('La Direction', mention: 'Visa'),
+            Signature('La Direction', mention: 'Visa', qualite: PaiQualite.direction),
           ],
           reference: PieceA4.reference_(c.aujourdhui, ImpressionPoste.prochainNumero()),
           utilisateur: acteur(c).nom,
@@ -129,7 +129,7 @@ class EcranSortieAvisMedical extends StatelessWidget with EcranMaquette {
     final ctl = ControleurFormulaire(defs, record != null ? valeursFormulaire(record) : {'dateSortie': iso(c.aujourdhui)});
     afficherModale<void>(ctx,
         titre: record != null ? 'Modifier la procédure' : 'Sortie contre avis médical',
-        sousTitre: 'RG-08 — motif obligatoire, avis du Procureur si la situation l’exige.',
+        sousTitre: 'Motif obligatoire, avis du Procureur si la situation l’exige.',
         taille: TailleModale.lg,
         corps: FormulaireSigh(controleur: ctl),
         pied: (fermer) => [
@@ -173,8 +173,11 @@ class EcranSortieAvisMedical extends StatelessWidget with EcranMaquette {
             ]);
   }
 
+  // Tout l'écran porte des données d'hospitalisation d'un patient : refusée la catégorie, il le dit au lieu de s'ouvrir (point unique `GardeSensible`).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => GardeSensible(categorie: 'hospitalisation_soins', enfant: Builder(builder: _corps));
+
+  Widget _corps(BuildContext context) {
     final c = ContexteEcran.of(context);
     final col = c.magasin.collection('sortiesAvisMedical');
     final adm = c.magasin.collection('admissions');

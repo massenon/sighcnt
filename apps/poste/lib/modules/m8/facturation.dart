@@ -13,11 +13,13 @@ import '../../donnees/normalisation_mecef.dart';
 import 'acheteur_normalise.dart';
 import 'commun.dart';
 import 'impression.dart';
+import 'session_ecrans.dart' show GardeSessionCaisse;
 
 const _naturesLigne = [
   OptionChamp('acte', 'Acte / consultation'),
   OptionChamp('analyse', 'Analyse de laboratoire'),
   OptionChamp('medicament', 'Médicament'),
+  OptionChamp(natureLigneConsommable, 'Consommable'),
   OptionChamp('hospitalisation', 'Journée d’hospitalisation'),
   OptionChamp('libre', 'Ligne libre'),
 ];
@@ -26,6 +28,7 @@ const _libellesNature = {
   'acte': 'Acte',
   'analyse': 'Analyse',
   'medicament': 'Médicament',
+  natureLigneConsommable: 'Consommable',
   'hospitalisation': 'Hospitalisation',
   'libre': 'Divers',
 };
@@ -35,8 +38,12 @@ typedef _Article = ({
   String libelle,
   num prix,
   String? produitId,
-  String? secteur
+  String? secteur,
+  String? reference
 });
+
+/// Le code d'une prestation ou d'un produit tel que le référentiel le porte, vide s'il est inconnu.
+String? _ref(Object? v) => '${v ?? ''}'.trim().isEmpty ? null : '$v'.trim();
 
 /// `m8-facturation` — « Nouvelle facture » : patient, prestations, prise en charge (RG-09) par ligne, encaissement.
 /// Un patient non assuré reçoit UNE pièce ; un assuré dont les lignes se partagent en reçoit DEUX (`-A` couvert, `-B` non couvert) —
@@ -53,7 +60,7 @@ class EcranFacturation extends StatefulWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'RG-02 — les médicaments sont ajoutés au prix d’achat, sans marge. RG-09 — la prise en charge assurance n’est appliquée que si la carte est valide à la date de facturation.';
+      'Les médicaments sont ajoutés au prix d’achat, sans marge. La prise en charge assurance n’est appliquée que si la carte est valide à la date de facturation.';
 
   @override
   State<EcranFacturation> createState() => _EtatFacturation();
@@ -125,7 +132,7 @@ class _EtatFacturation extends State<EcranFacturation> {
           recherche: true,
           condition: (
             controle: 'nature',
-            quand: ['acte', 'analyse', 'medicament', 'hospitalisation']
+            quand: ['acte', 'analyse', 'medicament', natureLigneConsommable, 'hospitalisation']
           )),
       const ChampDef(
           nom: 'designation',
@@ -230,7 +237,8 @@ class _EtatFacturation extends State<EcranFacturation> {
             libelle: '${a['libelle']}',
             prix: n(a['prix']),
             produitId: null,
-            secteur: a['secteur'] as String?
+            secteur: a['secteur'] as String?,
+            reference: _ref(a['code'])
           ));
         }
         if (liste.isEmpty) {
@@ -238,7 +246,8 @@ class _EtatFacturation extends State<EcranFacturation> {
             libelle: 'Aucun acte tarifé — voir le référentiel tarifaire',
             prix: 0,
             produitId: null,
-            secteur: null
+            secteur: null,
+            reference: null
           ));
         }
       case 'analyse':
@@ -248,18 +257,23 @@ class _EtatFacturation extends State<EcranFacturation> {
             libelle: '${a['designation']}',
             prix: n(a['prix']),
             produitId: null,
-            secteur: null
+            secteur: null,
+            reference: _ref(a['code'])
           ));
         }
       case 'medicament':
+      case natureLigneConsommable:
+        // Le stock nomme ses consommables (catégorie de produit) : la nature « Consommable » les propose, « Médicament » ne les propose plus (le brouillard de caisse les ventile à part).
         for (final p in m.collection('produits').actives) {
           if (n(p['stockDetail']) <= 0) continue;
+          if (produitEstConsommable(p) != (nature == natureLigneConsommable)) continue;
           liste.add((
             libelle:
                 '${p['designation']} (${nombre(p['stockDetail'])} ${p['unite']})',
             prix: n(p['prixVente']),
             produitId: '${p['id']}',
-            secteur: null
+            secteur: null,
+            reference: _ref(p['code'])
           ));
         }
       case 'hospitalisation':
@@ -268,7 +282,8 @@ class _EtatFacturation extends State<EcranFacturation> {
             libelle: 'Journée — chambre ${t['label']}',
             prix: n(t['tarif']),
             produitId: null,
-            secteur: null
+            secteur: null,
+            reference: _ref(t['code'])
           ));
         }
     }
@@ -365,6 +380,7 @@ class _EtatFacturation extends State<EcranFacturation> {
         prixUnitaire: nombreOuZero(v['prix']),
         produitId: art?.produitId,
         secteur: art?.secteur,
+        reference: art?.reference,
         remise: nombreOuZero(v['remise']),
         typeRemise: '${v['typeRemise']}',
         motifRemise: '${v['motif'] ?? ''}',
@@ -397,6 +413,7 @@ class _EtatFacturation extends State<EcranFacturation> {
           1,
       reglement: nombreOuZero(_reglement['regle']),
       proforma: proforma,
+      vendeur: acteur(c).nom,
       dissocier: _reglement['dissocier'] == true,
       couvertures: _liste('couverturesAssurance'),
       souscripteurs: _liste('souscripteurs'),
@@ -524,6 +541,9 @@ class _EtatFacturation extends State<EcranFacturation> {
         context,
         EntreeTicket(
           operateur: acteur(c).nom,
+          fonctionOperateur: acteur(c).fonction,
+          patient: '${p['nom']} ${p['prenom']}'.trim(),
+          service: _lignes.map((l) => '${l['secteur'] ?? l['service'] ?? ''}'.trim()).firstWhere((t) => t.isNotEmpty, orElse: () => acteur(c).secteur ?? ''),
           numero: 'T-${(nbFactures + 1).toString().padLeft(5, '0')}',
           typeVente: assure ? 'ASSURANCE' : 'COMPTANT',
           assureur: assure ? '${p['assureurNom']}' : null,
@@ -567,9 +587,8 @@ class _EtatFacturation extends State<EcranFacturation> {
           type: TypeChamp.select,
           requis: true,
           options: [
-            for (final s in c.magasin.referentiel('secteursActivite'))
-              OptionChamp('${s['id'] ?? s['label'] ?? s}',
-                  '${s['label'] ?? s['libelle'] ?? s}')
+            for (final s in ListesReference.valeurs('listes.cfg.secteursActivite'))
+              OptionChamp(s)
           ]),
     ]);
     await afficherModale<void>(context,
@@ -624,8 +643,11 @@ class _EtatFacturation extends State<EcranFacturation> {
   }
 
   // --- rendu -------------------------------------------------------------------------------------------------------
+  /// LOT SESS-CAISSE (Direction, 23/11/2026, PRD EX-08) : sans session de caisse OUVERTE, aucune commande de facturation ni d'encaissement (voir `GardeSessionCaisse`).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => GardeSessionCaisse(enfant: _corps);
+
+  Widget _corps(BuildContext context) {
     final c = ContexteEcran.of(context);
     _c = c;
     if (!_pret) _preparer(c);
@@ -709,7 +731,7 @@ class _EtatFacturation extends State<EcranFacturation> {
           icone: LucideIcons.shieldCheck);
     }
     return NoteSigh(
-        'RG-09 — carte expirée le ${expiration == null ? '—' : dateFR(expiration)}. La prise en charge ne peut pas être appliquée : la facturation est intégrale au patient.',
+        'Carte expirée le ${expiration == null ? '—' : dateFR(expiration)}. La prise en charge ne peut pas être appliquée : la facturation est intégrale au patient.',
         ton: TonSigh.danger,
         icone: LucideIcons.shieldAlert);
   }
@@ -935,9 +957,9 @@ class _EtatFacturation extends State<EcranFacturation> {
   Widget _carteRappels() => const CarteSigh(
         titre: 'Rappels',
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          NoteSigh('RG-02 — médicaments au prix d’achat, sans marge.'),
+          NoteSigh('Médicaments au prix d’achat, sans marge.'),
           SizedBox(height: 8),
-          NoteSigh('RG-09 — prise en charge uniquement si la carte est valide.',
+          NoteSigh('Prise en charge uniquement si la carte est valide.',
               ton: TonSigh.attention, icone: LucideIcons.shieldAlert),
           SizedBox(height: 8),
           NoteSigh(

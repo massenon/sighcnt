@@ -19,8 +19,10 @@
 library;
 
 import '../format/format_fr.dart';
+import '../parametres/enumerations.dart' show enumCategoriesProduit, enumTypesStock;
 import '../format/js.dart';
 import '../format/recherche.dart' show trierPar;
+import '../numerotation/numerotation_compat.dart';
 
 typedef FicheStock = Map<String, Object?>;
 
@@ -43,16 +45,8 @@ String _js(num v) => v == v.truncateToDouble() ? v.toInt().toString() : v.toStri
 // ============================================================================
 
 /// `D.CATEGORIES_PRODUIT` : (identifiant, libellé).
-const categoriesProduit = <(String, String)>[
-  ('medicament', 'Médicaments'),
-  ('reactif', 'Réactifs de laboratoire'),
-  ('conso_labo', 'Consommables de laboratoire'),
-  ('conso_medical', 'Consommables médicaux'),
-  ('fourniture', 'Fournitures administratives'),
-  ('entretien', 'Produits d’entretien'),
-  ('petit_materiel', 'Petit matériel médical'),
-  ('immobilisation', 'Immobilisations'),
-];
+/// Les LIBELLÉS viennent du réglage `libelles.m6.categoriesProduit` (parité CBG, règle 6), défaut semé = les libellés d'avant ; les CODES sont dans `enumerations.dart`.
+List<(String, String)> get categoriesProduit => enumCategoriesProduit.paires;
 
 String categorieLabel(Object? id) {
   for (final c in categoriesProduit) {
@@ -89,11 +83,7 @@ TypeMouvement? typeMouvement(Object? id) {
 
 /// `D.TYPES_STOCK` : (identifiant, libellé). La maquette propose « laboratoire » à la saisie d'un mouvement alors qu'un article ne porte que
 /// `stockGros` et `stockDetail` : le contrôle RG-03 retombe alors sur le stock détail (vecteur « stock laboratoire »).
-const typesStock = <(String, String)>[
-  ('gros', 'Stock gros (magasin central)'),
-  ('detail', 'Stock détail (pharmacie d’urgence)'),
-  ('labo', 'Stock laboratoire'),
-];
+List<(String, String)> get typesStock => enumTypesStock.paires;
 
 FicheStock? _produitDe(Iterable<FicheStock> produits, Object? id) {
   for (final p in produits) {
@@ -118,7 +108,7 @@ int rangMaxSerie(String prefixe, Iterable<FicheStock> fiches) {
 
 /// `C.referenceSuivante(prefixe, largeur, fiches)`.
 String referenceSuivante(String prefixe, int largeur, Iterable<FicheStock> fiches) =>
-    '$prefixe${(rangMaxSerie(prefixe, fiches) + 1).toString().padLeft(largeur, '0')}';
+    numeroParTete(prefixe, largeur, fiches) ?? '$prefixe${(rangMaxSerie(prefixe, fiches) + 1).toString().padLeft(largeur, '0')}';
 
 // ============================================================================
 // TRANSFERT MULTI-LIGNES
@@ -174,7 +164,7 @@ List<FicheStock> ajouterLigneTransfert({
   final reste = disponibleRestant(pr, lignes, produitId);
   if (qte > reste) {
     final gros = _n(pr['stockGros']);
-    throw RefusStock('RG-03 — « ${pr['designation']} » : ${nombre(reste)} ${pr['unite']} encore disponible(s) au magasin'
+    throw RefusStock('« ${pr['designation']} » : ${nombre(reste)} ${pr['unite']} encore disponible(s) au magasin'
         '${reste < gros ? ' (déjà ${nombre(gros - reste)} sur ce bon)' : ''}.');
   }
   final sortie = [for (final l in lignes) {...l}];
@@ -214,7 +204,7 @@ List<FicheStock> modifierQuantiteLigne({
   final reste = disponibleRestant(_produitDe(produits, l['produitId']), lignes, l['produitId'], saufIndex: rang);
   final q = _n(quantite);
   if (q > reste) {
-    throw RefusStock('RG-03 — « ${l['produit']} » : ${nombre(reste)} ${l['unite']} disponible(s) seulement.');
+    throw RefusStock('« ${l['produit']} » : ${nombre(reste)} ${l['unite']} disponible(s) seulement.');
   }
   return [
     for (var k = 0; k < lignes.length; k++) k == rang ? {...lignes[k], 'quantite': q} : lignes[k]
@@ -230,7 +220,7 @@ void controlerBonAvantEcriture(List<FicheStock> lignes, List<FicheStock> produit
     if (pr == null || _n(l['quantite']) > _n(pr['stockGros'])) faute = l;
   }
   if (faute != null) {
-    throw RefusStock('RG-03 — « ${faute['produit']} » : le stock du magasin ne couvre plus ${nombre(faute['quantite'])} ${faute['unite']}.');
+    throw RefusStock('« ${faute['produit']} » : le stock du magasin ne couvre plus ${nombre(faute['quantite'])} ${faute['unite']}.');
   }
 }
 
@@ -329,7 +319,7 @@ String? controleMouvement({
     final dispo = stockType == 'gros' ? _n(produit['stockGros']) : _n(produit['stockDetail']);
     final q = quantite is num ? quantite : (num.tryParse('$quantite') ?? 0);
     if (_n(q) > dispo) {
-      return 'RG-03 — sortie de ${_js(q)} impossible : stock disponible de ${_js(dispo)} seulement.';
+      return 'Sortie de ${_js(q)} impossible : stock disponible de ${_js(dispo)} seulement.';
     }
   }
   return null;
@@ -442,7 +432,7 @@ RegularisationImportee regulariserInventaireImporte({
           'Recompter cet article et importer une nouvelle feuille : un écart calculé sur un théorique périmé ne se régularise pas.');
     }
     if (_n(pr[champ]) + _n(x['ecart']) < 0) {
-      return RegularisationImportee.refus('RG03_STOCK_NEGATIF', 'RG-03 : la régularisation de « ${pr['designation']} » rendrait le stock négatif', 'Corriger le comptage.');
+      return RegularisationImportee.refus('RG03_STOCK_NEGATIF', 'La régularisation de « ${pr['designation']} » rendrait le stock négatif', 'Corriger le comptage.');
     }
   }
   final mvts = <FicheStock>[];
@@ -615,7 +605,7 @@ PerteDeclaree declarerPerte({
   final dispo = produit['stock'] != null ? _n(produit['stock']) : 0.0;
   if (q > dispo) {
     throw RefusStock('Perte supérieure au stock.',
-        detail: '${produit['designation']} — ${nombre(dispo)} en stock, ${nombre(q)} déclaré(s). RG-03 : le stock ne peut pas devenir négatif.');
+        detail: '${produit['designation']} — ${nombre(dispo)} en stock, ${nombre(q)} déclaré(s). Le stock ne peut pas devenir négatif.');
   }
   final valeur = q * _n(produit['cump']);
   final obs = (observation ?? '').isEmpty ? null : observation;

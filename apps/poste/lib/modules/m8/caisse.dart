@@ -15,10 +15,12 @@ import 'acheteur_normalise.dart';
 import 'commun.dart';
 import 'factures.dart';
 import 'impression.dart';
+import 'session_ecrans.dart' show GardeSessionCaisse;
 
 const _categories = {
   'analyse': 'Analyse',
   'medicament': 'Médicament',
+  'consommable': 'Consommable',
   'acte': 'Acte',
   'consultation': 'Consultation',
   'hospitalisation': 'Hospitalisation',
@@ -82,8 +84,11 @@ class _EcranCaisseState extends State<EcranCaisse> {
 
   String get _jour => '${_f!['jour']}';
 
+  /// LOT SESS-CAISSE (Direction, 23/11/2026, PRD EX-08) : sans session de caisse OUVERTE, aucune commande de facturation ni d'encaissement (voir `GardeSessionCaisse`).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => GardeSessionCaisse(enfant: _corps);
+
+  Widget _corps(BuildContext context) {
     final c = ContexteEcran.of(context);
     final col = c.magasin.collection('factures');
     return ListenableBuilder(
@@ -898,9 +903,9 @@ class _EcranCaisseState extends State<EcranCaisse> {
           ],
           signatures: [
             Signature('Le Caissier', nom: acteur(c).nom),
-            const Signature('Le Comptable', nom: 'KASSA Augustin'),
-            const Signature('La Directrice Administrative',
-                nom: 'TAKI Alimatou')
+            const Signature('Le Comptable', qualite: PaiQualite.comptable),
+            const Signature('La Direction',
+                qualite: PaiQualite.daf)
           ],
         ));
   }

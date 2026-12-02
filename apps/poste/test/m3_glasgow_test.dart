@@ -16,7 +16,7 @@ import 'parite/extracteur.dart';
 /// et sa parité N1 est mesurée contre la fiche extraite.
 final v = dico(lireVecteurs('hospitalisation.json')['glasgow']);
 final patients = liste(dico(lireVecteurs('hospitalisation.json')['transfusion'])['patients']);
-final soignants = liste(jsonDecode(File('assets/donnees/jeu/soignants.json').readAsStringSync()));
+final soignants = liste(jsonDecode(File('test/fixtures/jeu_demo/soignants.json').readAsStringSync()));
 
 Magasin magasin() => Magasin({
       'scoresGlasgow': [for (final x in liste(v['jeu'])) {...x}],
@@ -37,7 +37,8 @@ void main() {
       final w = t.widget<KpiSigh>(find.byWidgetPredicate((w) => w is KpiSigh && w.libelle == k['libelle']));
       expect(sans(w.valeur), sans(k['valeur']), reason: '${k['libelle']}');
     }
-    final lignes = (dico((ecran['tableaux'] as List).single)['lignes'] as List).cast<List>();
+    
+    final lignes = [for (final l in (dico((ecran['tableaux'] as List).single)['lignes'] as List)) (l as List).sublist(1)];
     final tab = t.widget<TableauSigh>(find.byType(TableauSigh));
     expect(tab.lignes.length, lignes.length, reason: 'une évaluation archivée ne se compte pas');
     for (var i = 0; i < lignes.length; i++) {
@@ -74,7 +75,7 @@ void main() {
     final attendu = dico(dico(dico(v['creation'])['cree'])['fiche']);
     expect(f['score'], attendu['score']);
     expect(f['axes'], attendu['axes']);
-    expect(f['reference'], attendu['reference'], reason: 'GCS-0007 : série lue sur le registre (E360)');
+    expect(f['reference'], attendu['reference'], reason: 'GCS-0007 : série lue sur le registre');
     expect(f['patient'], attendu['patient']);
     expect(f['nip'], attendu['nip'], reason: 'NIP absent → le code dossier');
     expect(f['evaluateur'], attendu['evaluateur']);
@@ -83,7 +84,7 @@ void main() {
     expect(find.text('Évaluation créé.'), findsOneWidget);
   });
 
-  cas('glasgow : modifier relit le patient et les axes de la fiche et RECALCULE le score (E364)', (t) async {
+  cas('glasgow : modifier relit le patient et les axes de la fiche et RECALCULE le score', (t) async {
     final m = magasin();
     await ouvrir(t, m, 'm3-glasgow');
     final modif = dico(v['modification']);
@@ -107,7 +108,7 @@ void main() {
     expect(find.text('Modifications enregistrées.'), findsOneWidget);
   });
 
-  cas('glasgow : l\'archivage est annulable et la fiche reste au registre (RG-14)', (t) async {
+  cas('glasgow : l\'archivage est annulable et la fiche reste au registre', (t) async {
     final m = magasin();
     await ouvrir(t, m, 'm3-glasgow');
     

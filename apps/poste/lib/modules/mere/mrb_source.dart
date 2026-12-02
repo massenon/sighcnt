@@ -111,17 +111,83 @@ class MrbEchangeRelais {
 }
 
 class MrbCodeMobile {
-  const MrbCodeMobile({required this.code, required this.payloadQr});
+  const MrbCodeMobile({required this.code, required this.payloadQr, this.validiteSecondes});
   final String code;
 
   /// Ce que le QR encode (code + clé de clinique). Réservé au QR : l'écran ne l'affiche JAMAIS en texte.
   final String payloadQr;
+
+  /// La durée de validité QUE LA MÈRE ANNONCE avec le code (`null` : elle n'annonce rien, l'écran le dit) ; jamais un nombre écrit dans l'écran.
+  final int? validiteSecondes;
 }
 
 class MrbResultatReinit {
-  const MrbResultatReinit({required this.sauvegarde, this.epoch});
+  const MrbResultatReinit({required this.sauvegarde, this.epoch, this.mode = mrbModeArchiver, this.archivees = const {}, this.brouillons = const {}});
   final String sauvegarde;
   final int? epoch;
+
+  /// `archiver` (défaut, RG-14) ou `supprimer` (suppression physique).
+  final String mode;
+
+  /// Le bilan d'un ARCHIVAGE : par collection, les fiches archivées et, à part, les brouillons.
+  final Map<String, int> archivees;
+  final Map<String, int> brouillons;
+  int get totalArchivees => archivees.values.fold(0, (a, n) => a + n);
+  int get totalBrouillons => brouillons.values.fold(0, (a, n) => a + n);
+}
+
+/// Les réglages et le dernier envoi des indicateurs agrégés non nominatifs de la clinique (port de CBG, ADR-0007 de CBG) tels que le service de la mère les annonce.
+class MrbIndicateursClinique {
+  MrbIndicateursClinique({
+    required this.publier,
+    required this.intervalleS,
+    required this.joursPeremption,
+    required this.relaisConfigure,
+    this.defautIntervalleS = 900,
+    int? defautJoursPeremption,
+    this.dernier,
+    this.envoyeLe,
+    this.derniereTentative,
+    this.erreur,
+  }) : defautJoursPeremption = defautJoursPeremption ?? seuilSeme(pcCleDelaiPeremption);
+
+  /// L'interrupteur : OUVERT par défaut, fermable ; fermé, rien ne part.
+  final bool publier;
+  final int intervalleS;
+  final int joursPeremption;
+  final int defautIntervalleS;
+  final int defautJoursPeremption;
+  final bool relaisConfigure;
+
+  /// Le contenu EXACT du dernier instantané réellement envoyé ; `null` : aucun n'est jamais parti.
+  final Map<String, Object?>? dernier;
+  final DateTime? envoyeLe;
+  final DateTime? derniereTentative;
+  final String? erreur;
+}
+
+/// La passerelle SMS MANUELLE (port de CBG) telle que le service de la mère l'annonce : l'interrupteur (fermé par défaut), l'état lu au relais de CNT (fournisseur, identifiants
+/// « définis » ou non, plafond restant du jour ; `null` quand le relais ne répond pas ou n'est pas configuré) et le journal des envois manuels (numéro MASQUÉ, longueur, modèle, statut).
+class MrbSms {
+  const MrbSms({required this.actif, required this.relaisConfigure, this.relais, this.erreurRelais, this.journal = const [], this.statutMotsInterdits = ''});
+  final bool actif;
+  final bool relaisConfigure;
+  final Map<String, Object?>? relais;
+  final String? erreurRelais;
+
+  /// Du plus récent au plus ancien.
+  final List<Map<String, Object?>> journal;
+  final String statutMotsInterdits;
+
+  int? get plafondRestant => relais?['plafondRestant'] is num ? (relais!['plafondRestant'] as num).toInt() : null;
+  int? get envoyesAujourdhui => relais?['envoyesAujourdhui'] is num ? (relais!['envoyesAujourdhui'] as num).toInt() : null;
+  int? get enAttenteRelais => relais?['planifies'] is num ? (relais!['planifies'] as num).toInt() : null;
+
+  /// La clé du fournisseur en service au relais (`twilio`, `vonage`).
+  String? get pilote => relais?['fournisseur'] is String && (relais!['fournisseur'] as String).isNotEmpty ? relais!['fournisseur'] as String : null;
+
+  /// Vrai quand le relais dit que les identifiants du fournisseur ne sont pas tous définis : jamais leur valeur.
+  bool get identifiantsManquants => relais != null && relais!['identifiantsDefinis'] == false;
 }
 
 abstract class MrbSource {
@@ -142,13 +208,41 @@ abstract class MrbSource {
   Future<void> debloquer(String uuid);
   Future<void> revoquer(String uuid);
   Future<void> ouvrirFenetreReinit(bool ouvrir);
-  Future<MrbResultatReinit> reinitialiser({required String confirmation, required String second});
-  Future<MrbCodeMobile> codeMobile(String etiquette, {required String profil, String? fonction});
+  Future<MrbResultatReinit> reinitialiser({required String confirmation, required String second, String motif = '', bool supprimer = false});
+  Future<MrbCodeMobile> codeMobile(String etiquette, {required String profil, String? fonction, String? service});
+
+  /// L'état de santé de la synchronisation rassemblé par la mère (décision U 12) : fileuls, téléphones, battement, boîte du relais, publication, historique. `null` : le service ne le propose pas.
+  Future<Map<String, Object?>?> synchronisation() async => null;
 
   /// Le nom de la clinique que le moteur exige en confirmation (`_clinique` dans `mere.dart`).
-  String get nomClinique => 'NASSIERA TOO';
+  String get nomClinique => IdentiteClinique.confirmationReinit;
 
   // --- ce que le moteur n'expose pas encore : « non disponible » par défaut -----------------------------------------------------------------
+  /// Réglages et dernier instantané des indicateurs agrégés de la clinique. `null` : le service ne propose pas cette publication.
+  Future<MrbIndicateursClinique?> indicateursClinique() async => null;
+
+  /// Ce que le prochain instantané contiendrait, calculé à l'instant (rien n'est envoyé).
+  Future<Map<String, Object?>?> apercuIndicateursClinique() async => null;
+
+  Future<void> reglerIndicateursClinique({bool? publier, int? intervalleS, int? joursPeremption}) async =>
+      throw MrbIndisponible('Le service de la mère ne propose pas la publication des indicateurs agrégés.');
+
+  /// Publie maintenant. Rend `null` si l'instantané est parti, sinon la raison.
+  Future<String?> publierIndicateursClinique() async =>
+      throw MrbIndisponible('Le service de la mère ne propose pas la publication des indicateurs agrégés.');
+
+  /// La passerelle SMS manuelle (port de CBG). `null` : le service ne la propose pas.
+  Future<MrbSms?> sms() async => null;
+
+  Future<void> reglerSms({required bool actif}) async => throw MrbIndisponible('Le service de la mère ne propose pas la passerelle SMS.');
+
+  /// Dépose au relais un SMS DÉJÀ COMPOSÉ (le service de la mère le recontrôle, et relit le consentement du patient [patientId], obligatoire hors essai). Rend l'identifiant du SMS.
+  Future<String> envoyerSms({required String numero, required String texte, String? modele, String? auteur, bool essai = false, String? patientId}) async =>
+      throw MrbIndisponible('Le service de la mère ne propose pas la passerelle SMS.');
+
+  /// Relève au relais le statut des SMS en attente ; rend le nombre de statuts changés.
+  Future<int> suivreSms() async => throw MrbIndisponible('Le service de la mère ne propose pas la passerelle SMS.');
+
   /// Le catalogue des fichiers de sauvegarde. `null` : le moteur ne les liste pas.
   Future<List<MrbSauvegarde>?> sauvegardes() async => null;
 
@@ -251,6 +345,88 @@ class MrbSourceClient extends MrbSource {
   }
 
   @override
+  Future<MrbIndicateursClinique?> indicateursClinique() async {
+    final j = await _get('/admin/indicateurs-clinique');
+    final r = j['reglages'];
+    if (r is! Map || r['publier'] is! bool) {
+      throw ErreurMere(502, 'reponse_inattendue', 'Le service de la mère a répondu sans réglages de publication : réponse ignorée.');
+    }
+    final d = (r['defauts'] as Map?) ?? const {};
+    final dernier = j['dernier'] is Map ? (j['dernier'] as Map).cast<String, Object?>() : null;
+    DateTime? ms(Object? v) => v is num ? DateTime.fromMillisecondsSinceEpoch(v.toInt()) : null;
+    return MrbIndicateursClinique(
+      publier: r['publier'] as bool,
+      intervalleS: _entier(r['intervalle_s']),
+      joursPeremption: _entier(r['jours_peremption']),
+      defautIntervalleS: d['intervalle_s'] is num ? _entier(d['intervalle_s']) : 900,
+      defautJoursPeremption: d['jours_peremption'] is num ? _entier(d['jours_peremption']) : seuilSeme(pcCleDelaiPeremption),
+      relaisConfigure: j['relais_configure'] == true,
+      dernier: dernier == null || dernier['instantane'] is! Map ? null : (dernier['instantane'] as Map).cast<String, Object?>(),
+      envoyeLe: dernier == null ? null : ms(dernier['envoye_le']),
+      derniereTentative: ms(j['derniere_tentative_ms']),
+      erreur: j['erreur'] as String?,
+    );
+  }
+
+  @override
+  Future<Map<String, Object?>?> apercuIndicateursClinique() async {
+    final j = await _get('/admin/indicateurs-clinique/apercu');
+    return j['instantane'] is Map ? (j['instantane'] as Map).cast<String, Object?>() : null;
+  }
+
+  @override
+  Future<void> reglerIndicateursClinique({bool? publier, int? intervalleS, int? joursPeremption}) async {
+    await client.brut('POST', '/admin/indicateurs-clinique/reglages', {
+      if (publier != null) 'publier': publier,
+      if (intervalleS != null) 'intervalle_s': intervalleS,
+      if (joursPeremption != null) 'jours_peremption': joursPeremption,
+    });
+  }
+
+  @override
+  Future<String?> publierIndicateursClinique() async {
+    final j = await client.brut('POST', '/admin/indicateurs-clinique/publier');
+    return j['publie'] == true ? null : '${j['raison'] ?? 'inconnue'}';
+  }
+
+  @override
+  Future<MrbSms?> sms() async {
+    final j = await _get('/admin/sms/manuel');
+    final r = j['reglages'];
+    if (r is! Map || r['actif'] is! bool) {
+      throw ErreurMere(502, 'reponse_inattendue', 'Le service de la mère a répondu sans réglage de la passerelle SMS : réponse ignorée.');
+    }
+    final er = j['erreurRelais'];
+    return MrbSms(
+      actif: r['actif'] as bool,
+      relaisConfigure: j['relaisRelie'] == true,
+      relais: j['relais'] is Map ? (j['relais'] as Map).cast<String, Object?>() : null,
+      erreurRelais: er is Map ? '${er['code']} : ${er['motif']}' : null,
+      journal: [for (final x in (j['journal'] as List? ?? const [])) (x as Map).cast<String, Object?>()],
+      statutMotsInterdits: '${j['motsInterditsStatut'] ?? ''}',
+    );
+  }
+
+  @override
+  Future<void> reglerSms({required bool actif}) async => client.brut('POST', '/admin/sms/manuel/reglage', {'actif': actif});
+
+  @override
+  Future<String> envoyerSms({required String numero, required String texte, String? modele, String? auteur, bool essai = false, String? patientId}) async {
+    final j = await client.brut('POST', '/admin/sms/manuel/envoyer', {
+      'numero': numero,
+      'texte': texte,
+      if (patientId != null) 'patient_id': patientId,
+      if (modele != null) 'modele': modele,
+      if (auteur != null) 'auteur': auteur,
+      if (essai) 'essai': true,
+    });
+    return '${j['id']}';
+  }
+
+  @override
+  Future<int> suivreSms() async => _entier((await client.brut('POST', '/admin/sms/manuel/releve'))['changes']);
+
+  @override
   Future<String> sauvegarderMaintenant() async => '${(await client.brut('POST', '/admin/sauvegarder'))['fichier']}';
 
   @override
@@ -263,15 +439,61 @@ class MrbSourceClient extends MrbSource {
   Future<void> ouvrirFenetreReinit(bool ouvrir) => client.ouvrirFenetreReinit(ouvrir);
 
   @override
-  Future<MrbResultatReinit> reinitialiser({required String confirmation, required String second}) async {
-    final j = await client.brut('POST', '/admin/reinitialiser', {'confirmation': confirmation, 'second': second});
-    return MrbResultatReinit(sauvegarde: '${j['sauvegarde']}', epoch: j['epoch'] is num ? _entier(j['epoch']) : null);
+  Future<Map<String, Object?>?> synchronisation() => _get('/admin/synchronisation');
+
+  @override
+  Future<MrbResultatReinit> reinitialiser({required String confirmation, required String second, String motif = '', bool supprimer = false}) async {
+    final j = await client.brut('POST', '/admin/reinitialiser', {
+      'confirmation': confirmation,
+      'second': second,
+      'mode': supprimer ? mrbModeSupprimer : mrbModeArchiver,
+      if (motif.isNotEmpty) 'motif': motif,
+      if (supprimer) 'suppression_physique': true,
+    });
+    Map<String, int> comptes(Object? o) => {for (final e in ((o as Map?) ?? const {}).entries) '${e.key}': _entier(e.value)};
+    return MrbResultatReinit(
+        sauvegarde: '${j['sauvegarde']}',
+        epoch: j['epoch'] is num ? _entier(j['epoch']) : null,
+        mode: '${j['mode'] ?? (supprimer ? mrbModeSupprimer : mrbModeArchiver)}',
+        archivees: comptes(j['archivees']),
+        brouillons: comptes(j['brouillons']));
   }
 
   @override
-  Future<MrbCodeMobile> codeMobile(String etiquette, {required String profil, String? fonction}) async {
-    final r = await client.codeMobile(etiquette, profil: profil, fonction: fonction);
-    return MrbCodeMobile(code: r.code, payloadQr: mrbPayloadQrMobile(code: r.code, cleBase64: r.cle));
+  Future<MrbCodeMobile> codeMobile(String etiquette, {required String profil, String? fonction, String? service}) async {
+    final r = await client.codeMobileEmis(etiquette, profil: profil, fonction: fonction, service: service);
+    return MrbCodeMobile(code: r.code, payloadQr: mrbPayloadQrMobile(code: r.code, cleBase64: r.cle), validiteSecondes: r.validiteSecondes);
+  }
+
+  /// L'empreinte SHA-256 de la clé de clinique (jamais la clé). Un service d'une version antérieure, sans cette route : `null` (« non disponible »).
+  @override
+  Future<String?> empreinteCle() async {
+    try {
+      final e = '${(await _get('/admin/cle/empreinte'))['empreinte'] ?? ''}';
+      return e.isEmpty ? null : e;
+    } on ErreurMere catch (e) {
+      if (e.statut == 404) return null;
+      rethrow;
+    }
+  }
+
+  /// Le dernier échange réussi avec le relais (battement, relève ou dépôt), tel que la barre supérieure le lit.
+  @override
+  Future<DateTime?> dernierBattement() async {
+    try {
+      final j = await _get('/admin/synchro/liaison');
+      return j['dernierEchange'] is num ? DateTime.fromMillisecondsSinceEpoch(_entier(j['dernierEchange'])) : null;
+    } on ErreurMere catch (e) {
+      if (e.statut == 404) return null; // service d'une version antérieure : « non disponible »
+      rethrow;
+    }
+  }
+
+  /// « Tester la liaison » : la mère bat MAINTENANT au relais puis lui remet ce qui attend (`POST /admin/synchro/envoyer`). Un relais injoignable, muet ou qui refuse le secret
+  /// lève un refus NOMMÉ (code, motif, geste) que l'écran affiche.
+  @override
+  Future<void> testerLiaison() async {
+    await client.brut('POST', '/admin/synchro/envoyer');
   }
 }
 

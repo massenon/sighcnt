@@ -10,7 +10,7 @@ import '../m4/mat_commun.dart';
 /// Briques communes aux écrans RH du premier lot (M10) : mise en page seulement — les règles chiffrées vivent dans
 /// `packages/domaine/lib/src/rh/rha_regles.dart`.
 
-const Signature rhaSignDa = Signature('La Directrice Administrative', nom: 'TAKI Alimatou');
+const Signature rhaSignDa = Signature('La Direction', qualite: PaiQualite.daf);
 
 /// Un indicateur du domaine devient une carte (`U.kpiGrid`) ; les icônes viennent de la déclaration de l'écran, dans l'ordre des indicateurs.
 List<KpiSigh> rhaKpisW(List<RhaKpi> kpis, List<IconData> icones) => [
@@ -26,7 +26,7 @@ List<OptionChamp> rhaOptionsEmployes(Magasin m) => [
       for (final e in rhaAgents(m)) OptionChamp('${e['id']}', '${e['matricule']} — ${e['nomComplet']} (${e['poste']})'),
     ];
 
-List<OptionChamp> rhaOptionsFonctions() => [for (final e in admFonctions.entries) OptionChamp(e.key, e.value)];
+List<OptionChamp> rhaOptionsFonctions({Iterable<Object?> existantes = const []}) => [for (final e in FonctionsClinique.avecValeurs(existantes)) OptionChamp(e.key, e.value)];
 
 List<OptionChamp> rhaOptions(Iterable<String> l) => [for (final x in l) OptionChamp(x)];
 

@@ -68,11 +68,15 @@ Map<String, Object?>? couvertureALaDate(Map<String, Object?>? patient,
     List<Map<String, Object?>> couvertures, String date) {
   if (patient == null) return null;
   final d = _jourLocal(date);
-  final hist = couvertures
-      .where((c) => _actif(c) && c['patientId'] == patient['id'])
-      .toList()
-    ..sort((a, b) => '${b['debut'] ?? '0000-00-00'}'
-        .compareTo('${a['debut'] ?? '0000-00-00'}'));
+  // Plusieurs couvertures ouvertes (conflit hors ligne) : celle dont le DÉBUT est le plus récent prend la main, jamais deux en même temps ; à début égal, la dernière dans l'ordre
+  // des fiches (le tri de Dart n'est pas stable : le rang est départagé explicitement).
+  final propres = couvertures.where((c) => _actif(c) && c['patientId'] == patient['id']).toList();
+  final rang = {for (var i = 0; i < propres.length; i++) propres[i]: i};
+  final hist = propres
+    ..sort((a, b) {
+      final c = '${b['debut'] ?? '0000-00-00'}'.compareTo('${a['debut'] ?? '0000-00-00'}');
+      return c != 0 ? c : rang[b]!.compareTo(rang[a]!);
+    });
   for (final c in hist) {
     final debut = c['debut'] as String?;
     final fin = c['fin'] as String?;
@@ -265,7 +269,7 @@ Repartition repartir({
       return avec({'motif': 'Patient non assuré'});
     if (!valide)
       return avec(
-          {'motif': 'Carte non valide à la date de facturation (RG-09)'});
+          {'motif': 'Carte non valide à la date de facturation'});
     if (sous == null)
       return avec({'motif': 'Assuré non rattaché à un souscripteur'});
     if (grille.isEmpty)

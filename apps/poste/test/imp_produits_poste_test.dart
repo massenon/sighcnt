@@ -161,7 +161,7 @@ void main() {
       expect(m.collection('produits').toutes.firstWhere((x) => x['code'] == 'DOLIP')['prixAchat'], 250, reason: 'avant la suite de la validation la fiche garde l\'ancien prix');
       demandes(m, 'da', 'LA DAF', etiquette: 'M').apresImportDePrix(r.lot);
       final dolip = m.collection('produits').toutes.firstWhere((x) => x['code'] == 'DOLIP');
-      expect([dolip['prixAchat'], dolip['prixVente']], [300, 300], reason: 'RG-02 : médicament, vente = achat');
+      expect([dolip['prixAchat'], dolip['prixVente']], [300, 300], reason: 'Médicament, vente = achat');
     });
   });
 

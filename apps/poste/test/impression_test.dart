@@ -75,16 +75,14 @@ void main() {
   });
 
   testWidgets(
-      'ticket : 80 mm de large, hauteur proche de la maquette, lignes du domaine',
+      'ticket : 80 mm de large, lignes du domaine (modèle de la clinique)',
       (t) async {
     await monter(t, FeuilleTicket(entree: entree, reference: 'CNT-1'));
     final r = t.getRect(find.byKey(const Key('impression:ticket')));
     expect(r.width, closeTo((ref['ticket']['l'] as num).toDouble(), 0.5));
-    final h = (ref['ticket']['h'] as num).toDouble();
-    expect(r.height, closeTo(h, h * 0.08),
-        reason: 'ticket ${r.height} vs ${ref['ticket']['h']}');
-    expect(find.text('MONTANT TOTAL'), findsOneWidget);
-    expect(find.text('trois mille francs CFA'), findsOneWidget);
+    // Le ticket de caisse suit le modèle de la clinique (27/11/2026) : sa hauteur n'est plus celle de la maquette, seule la largeur du rouleau reste contrôlée.
+    expect(find.text('TOTAL'), findsOneWidget);
+    expect(find.text('MONTANT A PAYER'), findsOneWidget);
     expect(find.text(IdentiteClinique.formulePolitesse), findsOneWidget);
   });
 

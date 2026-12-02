@@ -27,8 +27,8 @@ RefusAdresseRelais? refusAdresseRelaisLocale({required String adresse, required 
   final estCePoste = hote == 'localhost' || hote == '::1' || RegExp(r'^127\.\d{1,3}\.\d{1,3}\.\d{1,3}$').hasMatch(hote) || adressesLocales.contains(hote);
   if (!estCePoste) return null;
   return RefusAdresseRelais(
-    'RELAIS_EST_CE_POSTE',
-    'L’adresse saisie ($hote:$port) est celle de ce poste et du service de la mère, pas celle du relais web.',
-    'Saisissez l’adresse du site du relais web (par exemple sighcnt.nassieratoo.com).',
+    'relais_adresse_de_la_mere',
+    'Cette adresse est celle de la mère (le service de synchronisation de cet ordinateur : $hote:$port), pas celle du relais web.',
+    'Saisir l’adresse du site du relais web.',
   );
 }

@@ -6,6 +6,7 @@ import '../mere/activation.dart' show ActivationRefusee;
 import 'etat_installation.dart';
 import 'identifiants.dart';
 import 'parametres_poste.dart';
+import 'profil_poste.dart';
 
 /// L'ASSISTANT DE PREMIÈRE INSTALLATION (PRD-POSTE-premiere-installation, PLAN étapes 2 à 8). Tient l'état d'installation du poste, le range dans ses
 /// paramètres persistants, et fait les deux gestes qui touchent aux comptes : créer le premier administrateur, clore l'assistant.
@@ -78,7 +79,16 @@ class ServiceInstallation extends ChangeNotifier {
   Future<void> Function({required String relais, required String secretMere, required String cleClinique, String? nomPoste})? activerMere;
 
   /// Le geste réel de rattachement (posé par `main`, qui détient le moteur de synchronisation) : redirige vers la mère et consomme le code d'appairage.
-  Future<void> Function({required String adresse, required String code})? rattacherMoteur;
+  ///
+  /// Rend ce que la mère rapporte d'une REPRISE d'identité (`{de, plages, baux}`) ou `null` (appairage ordinaire).
+  Future<Object?> Function({required String adresse, required String code})? rattacherMoteur;
+
+  /// Ce que la mère a repris au dernier rattachement par un code de REPRISE (le poste remplacé, ses plages, ses baux) ; `null` : appairage ordinaire.
+  RepRepriseFaite? derniereReprise;
+
+  /// ADR-0010 : le geste réel de rattachement PAR LE RELAIS SEUL (posé par `main`) : adresse du relais, code et clé d'appairage. Rend `true` (la mère a validé) ou `false` (en attente :
+  /// la mère n'a pas encore relevé le relais).
+  Future<bool> Function({required String adresse, required String code, required String cle})? rattacherParRelaisMoteur;
 
   /// Appelé une fois le poste rattaché : `main` y démarre l'application de la configuration reçue.
   void Function(String adresse)? surRattache;
@@ -93,29 +103,63 @@ class ServiceInstallation extends ChangeNotifier {
     return null;
   }
 
+  /// Les règles de l'adresse du RELAIS : `https://hôte` (ex. `https://relais.exemple.test`) ; `http://` n'est admis que pour un essai.
+  static String? controlerAdresseRelais(String saisie) {
+    final a = saisie.trim();
+    if (a.isEmpty) return 'L’adresse du relais est obligatoire.';
+    if (!_adresse.hasMatch(a)) return 'Adresse invalide : saisissez l’adresse du relais, https://… (ex. https://relais.exemple.test).';
+    return null;
+  }
+
   /// REJOINDRE UNE CLINIQUE : redirige le moteur vers la mère, consomme le code d'appairage, range l'adresse et marque le poste RATTACHÉ. L'assistant n'a
   /// plus rien à proposer sur un poste rattaché : il est clos d'office. Rend le refus NOMMÉ (code expiré, déjà utilisé, mère injoignable…), ou `null`.
-  Future<String?> rejoindre({required String adresse, required String code, required DateTime maintenant}) async {
-    final refusAdresse = controlerAdresse(adresse);
+  ///
+  /// [parDemande] : le code vient de l'APPROBATION d'une demande d'accès ; l'utilisateur a déjà choisi son mot de passe. [cle] non vide : appairage PAR LE RELAIS SEUL (ADR-0010, poste hors
+  /// du bâtiment) ; [adresse] est alors celle du RELAIS. En attente de la mère : rend [attenteMere] (ce n'est pas un refus).
+  Future<String?> rejoindre({required String adresse, required String code, required DateTime maintenant, String cle = '', bool parDemande = false}) async {
+    final parRelais = cle.trim().isNotEmpty;
+    final refusAdresse = parRelais ? controlerAdresseRelais(adresse) : controlerAdresse(adresse);
     if (refusAdresse != null) return refusAdresse;
     if (code.trim().isEmpty) return 'Le code d’appairage est obligatoire.';
     final geste = rattacherMoteur;
-    if (geste == null) return 'Le rattachement à une clinique n’est pas disponible sur ce poste.';
+    final gesteRelais = rattacherParRelaisMoteur;
+    if ((parRelais ? gesteRelais : geste) == null) return 'Le rattachement à une clinique n’est pas disponible sur ce poste.';
     final a = adresse.trim().replaceAll(RegExp(r'/+$'), '');
+    derniereReprise = null;
     try {
-      await geste(adresse: a, code: code.trim().toUpperCase());
+      if (parRelais) {
+        final valide = await gesteRelais!(adresse: a, code: code.trim().toUpperCase(), cle: cle.trim());
+        if (!valide) return attenteMere;
+      } else {
+        derniereReprise = repLireRepriseFaite(await geste!(adresse: a, code: code.trim().toUpperCase()));
+      }
     } on StateError catch (e) {
       return _motifAppairage(e.message);
     } catch (e) {
-      return 'La mère n’a pas répondu à $a (${e.runtimeType}). Vérifiez l’adresse, le réseau et que la mère est démarrée.';
+      return parRelais
+          ? 'Le relais n’a pas répondu à $a (${e.runtimeType}). Vérifiez l’adresse et la connexion Internet de ce poste.'
+          : 'La mère n’a pas répondu à $a (${e.runtimeType}). Vérifiez l’adresse, le réseau et que la mère est démarrée.';
     }
     final st = _stockage;
     if (st != null) {
       final courant = (await st.lire()) ?? _parametres!;
       final clos = EtatInstallation.vide.creer(maintenant: maintenant, par: 'Rattachement').cloturer(maintenant: maintenant, par: 'Rattachement');
-      _parametres = courant.avec(adresseMere: a, rejoint: true, installation: clos);
+      // Par le relais, l'adresse de la MÈRE n'est pas connue de ce poste : on garde celle qu'il avait (le réseau local reste un accélérateur facultatif).
+      final profil = lireProfilPoste?.call() ?? '';
+      final utilisateur = lireUtilisateurPoste?.call() ?? '';
+      _parametres = courant.avec(adresseMere: parRelais ? courant.adresseMere : a, rejoint: true, installation: clos, profilPoste: profil, utilisateurPoste: utilisateur);
       await st.ecrire(_parametres!);
       _etat = clos;
+      ProfilPosteCourant.valeur.value = profil.isEmpty ? null : profil;
+      UtilisateurPosteCourant.valeur.value = utilisateur.isEmpty ? null : utilisateur;
+    }
+    // L'UTILISATEUR ATTRIBUÉ (Direction, 24/11/2026) : le code d'appairage devient son PREMIER secret, gardé sous forme d'empreinte seulement ; les comptes d'autres utilisateurs
+    // que le poste détiendrait (jeu d'origine, ancienne configuration) le quittent. Un code venu de l'APPROBATION d'une demande d'accès n'est pas un secret : l'utilisateur a déjà choisi son mot de passe.
+    final attribue = lireUtilisateurPoste?.call() ?? '';
+    if (attribue.isNotEmpty) {
+      final ident = ServiceIdentifiants.de(_magasin);
+      ident.retirerComptesEtrangers(attribue);
+      if (!parDemande) await ident.poserCodeAppairage(attribue, code, maintenant: maintenant);
     }
     _magasin.journaliser('Poste rattaché à la clinique', 'M14', 'Poste', a, null, null);
     surRattache?.call(a);
@@ -123,12 +167,55 @@ class ServiceInstallation extends ChangeNotifier {
     return null;
   }
 
+  /// Le texte rendu par [rejoindre] quand l'appairage par le relais attend la mère : ce n'est pas un refus, l'écran le dit comme une attente.
+  static const attenteMere = 'Le relais a accepté le code : la mère validera l’appairage à sa prochaine relève. Laissez ce poste allumé et relié à Internet, puis « Vérifier de nouveau ».';
+
+  /// Le profil du poste que la mère a fixé à l'appairage (posé par `main`, qui détient le moteur) ; `null` : aucun, le poste n'est pas borné.
+  String? Function()? lireProfilPoste;
+
+  /// L'utilisateur système que la mère a attribué au poste (posé par `main`) ; `null` : poste partagé.
+  String? Function()? lireUtilisateurPoste;
+
+  /// Appelé quand l'utilisateur attribué CHANGE (réattribution) : `main` y ferme la session de l'ancien utilisateur, avec un message clair.
+  void Function(String ancien, String nouveau)? surReattribution;
+
+  /// L'ATTRIBUTION reçue de la mère à un tirage (profil, utilisateur) : rangée dans les réglages du poste si elle a changé, et appliquée (bornes des écrans, connexion).
+  Future<void> appliquerAttribution({required String profil, required String utilisateur}) async {
+    final st = _stockage;
+    final p = _parametres;
+    if (st == null || p == null || !p.rejoint) return;
+    if (p.profilPoste == profil && p.utilisateurPoste == utilisateur) return;
+    final ancien = p.utilisateurPoste;
+    _parametres = p.avec(profilPoste: profil, utilisateurPoste: utilisateur);
+    await st.ecrire(_parametres!);
+    ProfilPosteCourant.valeur.value = profil.isEmpty ? null : profil;
+    UtilisateurPosteCourant.valeur.value = utilisateur.isEmpty ? null : utilisateur;
+    _magasin.journaliser('Attribution du poste reçue de la mère', 'M14', 'Poste', utilisateur.isEmpty ? 'poste partagé' : utilisateur, null, {'profil': profil});
+    // Un poste attribué ne garde que le compte de son utilisateur : l'ancien compte (fiche, empreinte, code) quitte le poste (Direction, 24/11/2026).
+    ServiceIdentifiants.de(_magasin).retirerComptesEtrangers(utilisateur);
+    if (ancien != utilisateur && ancien.isNotEmpty) surReattribution?.call(ancien, utilisateur);
+    notifyListeners();
+  }
+
+  /// Le profil (rôle de la matrice) fixé par le code d'appairage de la mère ; `null` : aucun, le poste n'est pas borné.
+  String? get profilPoste => (_parametres?.profilPoste ?? '').isEmpty ? null : _parametres!.profilPoste;
+
   static String _motifAppairage(String brut) {
     final code = brut.split(' — ').first.trim();
+    final motifMere = brut.contains(' — ') ? brut.substring(brut.indexOf(' — ') + 3) : '';
     return switch (code) {
-      'code_expire' => 'Ce code d’appairage a expiré (15 minutes). Demandez-en un nouveau sur la mère.',
+      // La durée de validité est celle de la mère : ce poste ne la connaît pas et ne la cite jamais.
+      'code_expire' => 'Ce code d’appairage a expiré. Demandez-en un nouveau sur la mère.',
       'code_utilise' => 'Ce code d’appairage a déjà servi. Demandez-en un nouveau sur la mère.',
       'code_invalide' || 'code_inconnu' => 'Code d’appairage inconnu. Vérifiez-le ou demandez-en un nouveau sur la mère.',
+      'code_annule' => 'Ce code a été annulé sur la mère. Demandez-en un nouveau.',
+      'code_coupe' => 'Ce code a été coupé au panneau du relais. Demandez un nouveau code à la console de la mère.',
+      'cle_appairage_invalide' => 'La clé d’appairage saisie n’est pas complète : recopiez-la telle que la console de la mère l’affiche avec le code.',
+      'adresse_relais_invalide' => 'L’adresse du relais n’est pas valide : saisissez https://… telle que l’administrateur l’a donnée.',
+      'relais_injoignable' => 'Le relais ne répond pas. Vérifiez l’adresse et la connexion Internet de ce poste.',
+      'deja_appaire' => 'Ce poste est déjà appairé à une clinique.',
+      // Un code de REPRISE refusé : le poste à remplacer est inconnu de la mère, ou a déjà été repris (règles du domaine, mêmes mots que la console de la mère).
+      'appareil_inconnu' || 'deja_repris' => '${repRefus(code, motifMere: motifMere).motif} ${repRefus(code, motifMere: motifMere).geste}',
       _ => 'La mère a refusé l’appairage : $brut',
     };
   }
@@ -281,7 +368,15 @@ class ServiceInstallation extends ChangeNotifier {
 
   /// Nombre de comptes qui PEUVENT se connecter : ceux dont un mot de passe est défini. Les fiches `utilisateurs` du jeu de démonstration, sans mot de passe,
   /// ne comptent pas : elles ne permettent aucune connexion.
-  int comptesConnectables() => _magasin.collection('identifiants').toutes.length;
+  int comptesConnectables() {
+    final n = _magasin.collection('identifiants').toutes.length;
+    // Un poste attribué dont l'utilisateur n'a pas encore de mot de passe est connectable par son CODE D'APPAIRAGE dès que sa fiche de compte est arrivée (24/11/2026).
+    final u = UtilisateurPosteCourant.valeur.value ?? (_parametres?.utilisateurPoste ?? '');
+    if (u.isNotEmpty && _magasin.collection('identifiants').parId(u) == null && _magasin.collection('utilisateurs').parId(u) != null && ServiceIdentifiants.de(_magasin).codeAppairageEnAttente(u)) {
+      return n + 1;
+    }
+    return n;
+  }
 
   /// Faut-il proposer l'assistant au démarrage ? Oui si le service est actif, que le poste n'a jamais été installé et qu'aucun compte ne peut se connecter.
   bool propose() => actif && posteVide(_etat, nombreComptes: comptesConnectables());

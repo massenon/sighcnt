@@ -23,7 +23,7 @@
    "ecran": "cfg-tarifs",
    "onglet": "produits",
    "label": "Produits et médicaments (lecture)",
-   "motsCles": "tarif prix médicament produit pharmacie prix d’achat prix de vente marge RG-02"
+   "motsCles": "tarif prix médicament produit pharmacie prix d’achat prix de vente marge"
   },
   {
    "ecran": "cfg-tarifs",
@@ -65,7 +65,7 @@
    "ecran": "cfg-systeme",
    "onglet": "corbeille",
    "label": "Corbeille — éléments archivés",
-   "motsCles": "corbeille archive archivé restaurer restauration supprimé suppression RG-14"
+   "motsCles": "corbeille archive archivé restaurer restauration supprimé suppression"
   },
   {
    "ecran": "cfg-systeme",
@@ -101,7 +101,7 @@
    "ecran": "m6-alertes",
    "onglet": "peremption",
    "label": "Péremptions",
-   "motsCles": "péremption périmé expiration FEFO lot date limite RG-05"
+   "motsCles": "péremption périmé expiration FEFO lot date limite"
   },
   {
    "ecran": "m8-paiements",

@@ -25,7 +25,7 @@ class EcranFeuilleTemperature extends StatefulWidget with EcranMaquette {
       'Relevé numérique des constantes : tension, fréquence cardiaque, saturation, diurèse, poids, taille, fréquence respiratoire et traitement.';
 
   /// Plage physiologique de la température saisie (°C).
-  static const temperatureMin = 30, temperatureMax = 45;
+  static const temperatureMin = hosTemperatureMin, temperatureMax = hosTemperatureMax;
 
   /// Un nombre saisi (virgule ou point) ; vide ou illisible → `null`. Un entier reste un entier (`Number('80')` s'écrit 80).
   static num? nombreSaisi(Object? v) {
@@ -44,7 +44,9 @@ class EcranFeuilleTemperature extends StatefulWidget with EcranMaquette {
         'date': v['date'],
         'heure': v['heure'],
         'temperature': nombreSaisi(v['temperature']),
-        'tension': v['tension'],
+        // LA TENSION EN DEUX NOMBRES (cmHg), comme à l'accueil : « 12/8 » n'est qu'une mise en forme, jamais une saisie.
+        'tensionSys': nombreSaisi(v['tensionSys']),
+        'tensionDia': nombreSaisi(v['tensionDia']),
         'fc': nombreSaisi(v['fc']),
         'spo2': nombreSaisi(v['spo2']),
         'fr': nombreSaisi(v['fr']),
@@ -52,6 +54,9 @@ class EcranFeuilleTemperature extends StatefulWidget with EcranMaquette {
         'poids': nombreSaisi(v['poids']),
         'taille': nombreSaisi(v['taille']),
         'traitement': v['traitement'],
+        // La colonne de la feuille papier (matin, midi, soir) et l'infirmier(ère) qui signe la date : posés seulement quand ils sont saisis (vide : l'heure désigne la colonne).
+        if ('${v['moment'] ?? ''}'.isNotEmpty) 'moment': v['moment'],
+        if ('${v['infirmier'] ?? ''}'.trim().isNotEmpty) 'infirmier': '${v['infirmier']}'.trim(),
         'admissionId': admissionId,
         'saisiPar': saisiPar,
       };
@@ -99,18 +104,26 @@ class _EtatTemperature extends State<EcranFeuilleTemperature> {
   void _saisie(BuildContext ctx, Fiche courant) {
     final c = ContexteEcran.of(ctx);
     final col = c.magasin.collection('releves');
-    final ctl = ControleurFormulaire(const [
+    final ctl = ControleurFormulaire([
       ChampDef(nom: 'date', libelle: 'Date', type: TypeChamp.date, requis: true),
       ChampDef(nom: 'heure', libelle: 'Heure', requis: true, indicatif: 'HH:mm', valider: validerHeure),
       ChampDef(nom: 'temperature', libelle: 'Température (°C)', type: TypeChamp.nombre, requis: true, valider: _validerTemperature),
-      ChampDef(nom: 'tension', libelle: 'Tension artérielle', requis: true, indicatif: '12/8'),
-      ChampDef(nom: 'fc', libelle: 'Fréquence cardiaque (bpm)', type: TypeChamp.nombre, requis: true),
+      ...champsTension(requis: true),
+      ChampDef(nom: 'fc', libelle: 'Pouls (bpm)', type: TypeChamp.nombre, requis: true),
       ChampDef(nom: 'spo2', libelle: 'Saturation SpO₂ (%)', type: TypeChamp.nombre, requis: true),
       ChampDef(nom: 'fr', libelle: 'Fréquence respiratoire', type: TypeChamp.nombre),
-      ChampDef(nom: 'diurese', libelle: 'Diurèse (ml)', type: TypeChamp.nombre),
+      champDiurese(),
       ChampDef(nom: 'poids', libelle: 'Poids (kg)', type: TypeChamp.nombre),
       ChampDef(nom: 'taille', libelle: 'Taille (cm)', type: TypeChamp.nombre),
       ChampDef(nom: 'traitement', libelle: 'Traitement administré', col: ColChamp.plein),
+      // Les trois colonnes par date de la feuille papier : « Selon l'heure » (vide) laisse l'heure désigner la colonne.
+      ChampDef(
+          nom: 'moment',
+          libelle: 'Colonne de la feuille',
+          type: TypeChamp.select,
+          options: [OptionChamp('', 'Selon l’heure'), for (final m in hosMoments) OptionChamp(m.$1, '${m.$3} (${m.$2})')],
+          aide: 'La feuille papier a trois colonnes par date : matin, midi, soir. Vide : celle que l’heure désigne.'),
+      ChampDef(nom: 'infirmier', libelle: 'Nom de l’infirmier(ère)', aide: 'Au pied de la date, comme sur la feuille papier.'),
     ], {
       'date': iso(c.aujourdhui),
       'heure': '08:00',
@@ -146,35 +159,51 @@ class _EtatTemperature extends State<EcranFeuilleTemperature> {
         : null;
   }
 
+  /// LA FEUILLE IMPRIMÉE SUIT LE MODÈLE PAPIER de la clinique (règles : `hos_feuille_temperature.dart` du domaine) : l'en-tête du patient (NOM, PRÉNOMS, ÂGE, SEXE, POIDS, TAILLE, IMC, SERVICE, N° DOSSIER,
+  /// CHAMBRE, LIT, MÉDECIN TRAITANT, ANNÉE, MOIS), puis par tranche de sept dates la grille M / Mi / S et ses cinq échelles (TA en cmHg, pouls, T, FR, diurèse en mL), le nom de l'infirmier(ère) de chaque
+  /// date ; le détail de tous les relevés (saturation, poids, traitement) suit, rien ne disparaît de l'impression.
   void _imprimer(BuildContext ctx, Fiche courant, List<Fiche> rel) {
     final c = ContexteEcran.of(ctx);
     final asc = trierPar(rel, (r) => '${r['date']} ${r['heure']}');
+    final feuilles = hosGrillesPapier(asc);
+    final patient = c.magasin.collection('patients').actives.where((p) => p['id'] == courant['patientId']).firstOrNull;
+    final entete = hosEnteteFeuille(
+        admission: courant,
+        patient: patient,
+        releves: asc,
+        serviceParDefaut: 'Hospitalisation et soins',
+        maintenant: c.aujourdhui,
+        premierJour: feuilles.isEmpty ? null : feuilles.first.jours.first);
     afficherApercu(
         ctx,
         PieceA4(
             titre: 'Feuille de température',
             sousTitre: 'Suivi des constantes — hospitalisation',
-            cartouche: [
-              ('Patient', '${courant['patient']}'),
-              ('Dossier', '${courant['patientCode']}'),
-              ('Lit', '${courant['lit']}'),
-              ('Chambre', hosLibelleTypeChambre(courant['typeChambre'])),
-              ('Date d’entrée', jourFR(courant['dateEntree'])),
-              ('Diagnostic', '${courant['diagnosticEntree'] ?? ''}'),
-            ],
+            cartouche: entete,
             blocs: asc.isEmpty
                 ? [const BlocTexte('Aucun relevé enregistré.', italique: true)]
                 : [
+                    for (final f in feuilles)
+                      BlocTableau(TableauEtat(colonnes: [
+                        ColonneEtat(libelle: '', valeur: (l) => l['lib']),
+                        for (var i = 0; i < f.entetes.length; i++) ColonneEtat(libelle: f.entetes[i], droite: true, valeur: (l) => (l['cases'] as List)[i]),
+                      ], lignes: [
+                        for (final g in f.rangees) {'lib': g.$1, 'cases': g.$2}
+                      ])),
+                    const BlocTexte('Détail des relevés', gras: true),
                     BlocTableau(TableauEtat(colonnes: [
                       ColonneEtat(libelle: 'Date', valeur: (r) => jourFR(r['date'])),
+                      ColonneEtat(libelle: 'Colonne', valeur: (r) => hosMomentLibelle(r)),
                       ColonneEtat(libelle: 'Heure', valeur: (r) => r['heure']),
-                      ColonneEtat(libelle: 'T° (°C)', droite: true, valeur: (r) => EcranFeuilleTemperature._n(r['temperature'])),
-                      ColonneEtat(libelle: 'TA', droite: true, valeur: (r) => r['tension']),
-                      ColonneEtat(libelle: 'FC', droite: true, valeur: (r) => EcranFeuilleTemperature._n(r['fc'])),
+                      ColonneEtat(libelle: 'T (°C)', droite: true, valeur: (r) => EcranFeuilleTemperature._n(r['temperature'])),
+                      ColonneEtat(libelle: 'TA ($hosUniteTension)', droite: true, valeur: (r) => hosTensionAffichee(r) ?? '—'),
+                      ColonneEtat(libelle: 'Pouls', droite: true, valeur: (r) => EcranFeuilleTemperature._n(r['fc'])),
                       ColonneEtat(libelle: 'SpO₂', droite: true, valeur: (r) => EcranFeuilleTemperature._n(r['spo2'])),
                       ColonneEtat(libelle: 'FR', droite: true, valeur: (r) => EcranFeuilleTemperature._n(r['fr'])),
-                      ColonneEtat(libelle: 'Diurèse', droite: true, valeur: (r) => EcranFeuilleTemperature._n(r['diurese'])),
+                      ColonneEtat(libelle: 'Diurèse ($hosUniteDiurese)', droite: true, valeur: (r) => EcranFeuilleTemperature._n(r['diurese'])),
+                      ColonneEtat(libelle: 'Poids (kg)', droite: true, valeur: (r) => EcranFeuilleTemperature._n(r['poids'])),
                       ColonneEtat(libelle: 'Traitement', valeur: (r) => r['traitement']),
+                      ColonneEtat(libelle: 'Infirmier(ère)', valeur: (r) => r['infirmier']),
                     ], lignes: asc))
                   ],
             signatures: [
@@ -186,8 +215,11 @@ class _EtatTemperature extends State<EcranFeuilleTemperature> {
             edite: c.aujourdhui));
   }
 
+  // Tout l'écran porte des données d'hospitalisation d'un patient : refusée la catégorie, il le dit au lieu de s'ouvrir (point unique `GardeSensible`).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => GardeSensible(categorie: 'hospitalisation_soins', enfant: Builder(builder: _corps));
+
+  Widget _corps(BuildContext context) {
     final c = ContexteEcran.of(context);
     final adm = c.magasin.collection('admissions');
     final releves = c.magasin.collection('releves');
@@ -248,7 +280,7 @@ class _EtatTemperature extends State<EcranFeuilleTemperature> {
                     ('Chambre', hosLibelleTypeChambre(courant['typeChambre'])),
                     ('Entrée', jourFR(courant['dateEntree'])),
                     ('Séjour', '${hosDureeSejour(courant, c.aujourdhui)} jour(s)'),
-                    ('Diagnostic', courant['diagnosticEntree']),
+                    ('Diagnostic', AccesSensible.de(c).masquerSi('diagnostic_pathologie', courant['diagnosticEntree'])),
                     ('Infirmier référent', courant['infirmier']),
                   ])),
               const SizedBox(height: 16),
@@ -311,7 +343,7 @@ class _EtatTemperature extends State<EcranFeuilleTemperature> {
                                   color: _couleurTemperature(t),
                                   fontWeight: t != null && (t >= 38 || t < 36) ? FontWeight.w600 : FontWeight.w400));
                         }),
-                    const ColonneTableau(cle: 'tension', libelle: 'TA', droite: true),
+                    ColonneTableau(cle: 'tension', libelle: 'TA ($hosUniteTension)', droite: true, texte: (r) => hosTensionAffichee(r) ?? '—'),
                     ColonneTableau(cle: 'fc', libelle: 'FC', droite: true, texte: (r) => EcranFeuilleTemperature._n(r['fc'])),
                     ColonneTableau(
                         cle: 'spo2',
@@ -329,7 +361,7 @@ class _EtatTemperature extends State<EcranFeuilleTemperature> {
                         }),
                     ColonneTableau(cle: 'fr', libelle: 'FR', droite: true, texte: (r) => EcranFeuilleTemperature._n(r['fr'])),
                     ColonneTableau(
-                        cle: 'diurese', libelle: 'Diurèse (ml)', droite: true, texte: (r) => EcranFeuilleTemperature._n(r['diurese'])),
+                        cle: 'diurese', libelle: 'Diurèse ($hosUniteDiurese)', droite: true, texte: (r) => EcranFeuilleTemperature._n(r['diurese'])),
                     ColonneTableau(
                         cle: 'poids', libelle: 'Poids (kg)', droite: true, texte: (r) => EcranFeuilleTemperature._n(r['poids'])),
                     const ColonneTableau(cle: 'traitement', libelle: 'Traitement'),

@@ -22,6 +22,7 @@ import '../labo/dem_regles.dart' show demCodeAnalyse;
 import '../referentiels/regles.dart' show joursEntre;
 import '../tarifs/tarifs.dart';
 import 'cs_referentiels.dart';
+import '../numerotation/numerotation.dart' show numeroSuivant;
 
 /// Refus NOMMÉ : [message] s'affiche tel quel ; [code] distingue `SANS_DOSSIER`.
 class RefusCs implements Exception {
@@ -53,8 +54,11 @@ abstract interface class StockCs {
 
 /// La session qui agit : sa fonction décide de l'écriture des rubriques chirurgicales ; son secteur est celui des demandes.
 class SessionCs {
-  const SessionCs({this.role = '', this.fonction = '', this.secteur});
+  const SessionCs({this.role = '', this.fonction = '', this.secteur, this.rubriquesChirurgicales = false});
   final String role, fonction;
+
+  /// La session détient-elle le geste réservé `rubriques_chirurgicales` (lu dans la matrice en force par l'appelant, jamais déduit du nom du rôle) ? L'axe FONCTION l'ouvre aussi.
+  final bool rubriquesChirurgicales;
 
   /// Libellé du secteur de la session (`secteurCourant().libelle`) : renseigné sur la demande d'analyse / d'imagerie quand la prescription n'en
   /// porte pas — sans lui, aucune sage-femme ne voit rien (RBAC métier).
@@ -186,11 +190,7 @@ ResultatDossier csEnregistrerDossier(StockCs s, Map<String, Object?> v,
   // Le contrôle d'écriture des rubriques chirurgicales est REFAIT au moteur : un champ désactivé dans l'interface ne protège rien.
   final capacite = '${_ou(session.fonction, session.role)}';
   for (final rub in csRubriquesChirurgicales) {
-    final permis = csPeutEcrireRubrique(
-        rub,
-        (capacite == 'chirurgien' || session.role == 'chirurgien')
-            ? 'chirurgien'
-            : capacite);
+    final permis = csPeutEcrireRubrique(rub, capacite, parGeste: session.rubriquesChirurgicales);
     if (!permis.ok) v[rub] = record != null ? record[rub] : null;
   }
   final releve = csDernierReleve(s, p['code'], p['id']);
@@ -257,6 +257,9 @@ class ResultatFiche {
 
 /// `enregistrerFiche(v)` : la fiche est le RÉCAPITULATIF d'un dossier enregistré et la SEULE porte de prescription (médicaments, analyses,
 /// imagerie). Un échec de prescription DÉFAIT la consultation — rien n'est écrit à moitié.
+/// Les rubriques RÉDIGÉES de la fiche de consultation, passées à l'éditeur riche (audit du 25/11/2026) : leur texte brut garde son nom, leur mise en forme va sous `<nom>Riche`.
+const csRubriquesRedigeesFiche = ['resumeSyndromique', 'hypotheses', 'traitementEmblee', 'conduite'];
+
 ResultatFiche csEnregistrerFiche(
     StockCs s, Map<String, Object?> v, SessionCs session) {
   final p = csPatientParCode(s, v['patientCode']);
@@ -308,6 +311,9 @@ ResultatFiche csEnregistrerFiche(
     'hypotheses': _ou(v['hypotheses'], ''),
     'traitementEmblee': _ou(v['traitementEmblee'], ''),
     'conduite': _ou(v['conduite'], ''),
+    // La MISE EN FORME des rubriques rédigées (éditeur riche, 25/11/2026) : rangée à côté du texte brut, sous `<nom>Riche`, pour qu'une réouverture ou une impression la retrouve.
+    for (final k in csRubriquesRedigeesFiche)
+      if ('${v['${k}Riche'] ?? ''}'.trim().isNotEmpty) '${k}Riche': v['${k}Riche'],
     'pathologies': pathologies,
     'pathologiePrincipale': pathologies.first,
     'pathologiesLibelles': [
@@ -326,7 +332,7 @@ ResultatFiche csEnregistrerFiche(
     'dossierReference': _ou(d['reference'], null),
     'patientId': p['id'],
     'patient': '${p['nom']} ${p['prenom']}',
-    'reference': referenceSerie('C', 5, s.toutes('consultations')),
+    'reference': numeroSuivant('consultation.consultations', existants: s.toutes('consultations')),
   };
   final ins = s.inserer('consultations', consult);
 
@@ -400,7 +406,7 @@ ResultatFiche csEnregistrerFiche(
       'statut': 'planifiee',
       'date': v['prochainRdv'],
       'motif': 'Contrôle — ${v['diagnostic']}',
-      'reference': referenceSerie('C', 5, s.toutes('consultations')),
+      'reference': numeroSuivant('consultation.consultations', existants: s.toutes('consultations')),
       'origine': 'fiche de consultation',
       'dossierConsultationId': d['id'],
     });
@@ -823,7 +829,7 @@ ResultatPrescription csPrescrire(
   final demandes = <FicheCs>[];
   for (final a in analyses) {
     demandes.add(s.inserer('demandesAnalyses', {
-      'reference': referenceSerie('LAB-', 5, s.toutes('demandesAnalyses')),
+      'reference': numeroSuivant('labo.demandes', existants: s.toutes('demandesAnalyses')),
       'codeAnalyse': demCodeAnalyse(date, s.toutes('demandesAnalyses'),
           maintenant: s.maintenant),
       'patientId': p['id'],
@@ -869,7 +875,7 @@ ResultatPrescription csPrescrire(
   final facture = s.inserer('factures', {
     'lignes': lignesFacture,
     // E6 (corrigé dans la maquette le 31/10/2026) : le rang est celui de la série de l'année, plus le nombre total de factures.
-    'numero': 'FP-$annee-${_pad(csRangSerieFactures(s, 'FP-$annee-'), 5)}',
+    'numero': numeroSuivant('consultation.factures', date: date, annee: annee, existants: s.toutes('factures')),
     'numeroMecef': null,
     'patientId': p['id'],
     'patient': '${p['nom']} ${p['prenom']}',

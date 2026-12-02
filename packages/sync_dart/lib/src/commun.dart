@@ -12,6 +12,9 @@ import 'package:sqlite3/sqlite3.dart';
 /// au démarrage de son moteur (proposition à valider, à mesurer sur le relais cPanel) ; le mobile n'en reçoit jamais le réglage (voir `delaiReponseMobileMs`).
 const int delaiReponseDefautMs = 1500;
 
+/// La VERSION DU PROTOCOLE de synchronisation (décision U 9 du 23/11/2026) : entier de 1 à 9999, publiée par la mère au relais ; à augmenter quand le format des enveloppes ou du journal change de façon incompatible.
+const int versionProtocole = 1;
+
 /// `--nom=valeur` → valeur (ou le défaut).
 String arg(List<String> args, String nom, String defaut) {
   for (final a in args) {
@@ -21,6 +24,9 @@ String arg(List<String> args, String nom, String defaut) {
 }
 
 String sha256hex(String s) => c.sha256.convert(utf8.encode(s)).toString();
+
+/// L'empreinte SHA-256 (64 hexadécimaux) d'une suite d'octets : celle de la clé de clinique, que l'écran « Clé de clinique » montre sans jamais montrer la clé.
+String empreinteCleOctets(List<int> octets) => c.sha256.convert(octets).toString();
 
 final Random _alea = Random.secure();
 String hexAlea(int octets) => List.generate(octets, (_) => _alea.nextInt(256).toRadixString(16).padLeft(2, '0')).join();
@@ -173,6 +179,16 @@ Future<void> repondre(HttpRequest req, int statut, Object? corps) async {
     ..add(octets);
   await req.response.close();
 }
+
+/// L'adresse du relais telle qu'on la tape : « relais.exemple.bj » suffit (https:// ajouté) ; `http://hôte:port` est gardée telle quelle (essai en réseau local). Vide : vide.
+String normaliserAdresseRelais(String saisie) {
+  final s = saisie.trim().replaceAll(RegExp(r'/+$'), '');
+  if (s.isEmpty) return '';
+  return RegExp(r'^[a-zA-Z][a-zA-Z0-9+.-]*://').hasMatch(s) ? s : 'https://$s';
+}
+
+/// L'adresse d'un relais est-elle utilisable (http ou https, un hôte) ?
+bool adresseRelaisValide(String adresse) => RegExp(r'^https?://[^\s/:]+(:\d{1,5})?(/[^\s]*)?$').hasMatch(adresse);
 
 /// Annonce au processus parent (le banc) que le serveur écoute : une ligne `PRET <port>` sur la sortie standard.
 void annoncerPret(int port) {

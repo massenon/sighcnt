@@ -226,6 +226,23 @@ class SmsTest extends TestCase
         $this->assertSame('test', $this->mere('GET', '/sms/journal')->json('messages.1.type'));
     }
 
+    public function test_un_sms_compose_a_la_main_est_depose_sous_le_type_manuel_et_son_clair_est_efface_apres_envoi(): void
+    {
+        $this->twilioOk();
+        $this->assertContains('manuel', Messages::TYPES, 'la passerelle manuelle de la mère dépose des messages de type manuel');
+        $rep = $this->mere('POST', '/sms/deposer', ['messages' => [$this->message('manuel1', ['type' => 'manuel', 'texte' => 'Votre rendez-vous est fixé à la clinique.'])]])->assertOk()->json('messages.0');
+        $this->assertSame('planifie', $rep['etat']);
+        $this->artisan('relais:sms-envoyer')->assertExitCode(0);
+        $ligne = DB::table('relais_sms')->where('id', $this->id('manuel1'))->first();
+        $this->assertSame('envoye', $ligne->etat);
+        $this->assertNull($ligne->numero, 'le numéro est effacé après l’envoi');
+        $this->assertNull($ligne->texte, 'le texte est effacé après l’envoi');
+        $journal = $this->mere('GET', '/sms/journal')->assertOk()->json('messages.0');
+        $this->assertSame('manuel', $journal['type']);
+        $this->assertSame('envoye', $journal['etat']);
+        $this->assertArrayNotHasKey('texte', $journal);
+    }
+
     public function test_le_panneau_dit_defini_ou_non_sans_rendre_le_secret_et_regle_les_limites(): void
     {
         $this->actingAs(User::factory()->create(['superadmin' => true]));

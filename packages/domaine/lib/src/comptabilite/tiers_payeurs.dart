@@ -22,15 +22,15 @@ bool _vide(Object? v) => v == null || v == '';
 String _jour(Object? d) => _s(d).length > 10 ? _s(d).substring(0, 10) : _s(d);
 bool _entier(Object? x) => x is num && x.isFinite && x == x.floor();
 
-/// L'acheteur d'une facture à un tiers : IFU de 13 chiffres ET nom OBLIGATOIRES, contrôlés AVANT toute écriture. Rend `{ok: true, ifu, nom}` ou le refus nommé.
-Map<String, Object?> tiersValiderAcheteur({Object? ifu, Object? nom}) {
+/// L'acheteur d'une facture à un tiers : IFU et nom OBLIGATOIRES, contrôlés AVANT toute écriture. [longueurIfu] vient des Paramètres de l'AIB (`parametresAib`, branchement de l'IFU ; 13 à l'origine). Rend `{ok: true, ifu, nom}` ou le refus nommé.
+Map<String, Object?> tiersValiderAcheteur({Object? ifu, Object? nom, int longueurIfu = 13}) {
   final i = aibNormaliserIfu(ifu);
   if (i.isEmpty) {
     return aibRefus('TIERS_IFU_ABSENT', 'L’IFU de l’acheteur est obligatoire sur une facture à un tiers payeur : une vente normalisée à un professionnel porte son identifiant fiscal.',
         'Renseigner l’IFU (13 chiffres) sur la fiche du tiers payeur, par une nouvelle version datée.');
   }
-  if (!RegExp(r'^\d{13}$').hasMatch(i)) {
-    return aibRefus('IFU_INVALIDE', 'L’IFU de l’acheteur (« $i ») doit comporter exactement 13 chiffres.', 'Corriger l’IFU du tiers payeur.');
+  if (!RegExp(r'^\d{' '$longueurIfu' r'}$').hasMatch(i)) {
+    return aibRefus('IFU_INVALIDE', 'L’IFU de l’acheteur (« $i ») doit comporter exactement $longueurIfu chiffres.', 'Corriger l’IFU du tiers payeur.');
   }
   final n = _s(nom).trim();
   if (n.isEmpty) return aibRefus('NOM_ACHETEUR_ABSENT', 'Le nom de l’acheteur est obligatoire sur une facture à un tiers payeur.', 'Renseigner le nom du tiers payeur sur sa fiche.');
@@ -38,12 +38,12 @@ Map<String, Object?> tiersValiderAcheteur({Object? ifu, Object? nom}) {
 }
 
 /// Les champs d'une fiche de tiers payeur (création ou nouvelle version) : refus nommé ou `{ok: true, champs}`.
-Map<String, Object?> tiersLireChamps(Map<String, Object?> o) {
+Map<String, Object?> tiersLireChamps(Map<String, Object?> o, {int longueurIfu = 13}) {
   final nom = _s(o['nom']).trim();
   if (nom.isEmpty) return aibRefus('TIERS_NOM_ABSENT', 'Le nom du tiers payeur est obligatoire.', 'Saisir le nom de l’entreprise, de l’assureur ou de la convention.');
   final ifu = aibNormaliserIfu(o['ifu']);
-  if (ifu.isNotEmpty && !RegExp(r'^\d{13}$').hasMatch(ifu)) {
-    return aibRefus('IFU_INVALIDE', 'L’IFU du tiers payeur (« $ifu ») doit comporter exactement 13 chiffres.', 'Corriger l’IFU, ou le laisser vide : il sera exigé à la première facture.');
+  if (ifu.isNotEmpty && !RegExp(r'^\d{' '$longueurIfu' r'}$').hasMatch(ifu)) {
+    return aibRefus('IFU_INVALIDE', 'L’IFU du tiers payeur (« $ifu ») doit comporter exactement $longueurIfu chiffres.', 'Corriger l’IFU, ou le laisser vide : il sera exigé à la première facture.');
   }
   if (!tiersTypes.contains(o['type'])) {
     return aibRefus('TIERS_TYPE_INCONNU', 'Le type « ${_s(o['type'])} » n’existe pas (entreprise, assureur, convention).', 'Choisir un type de la liste.');
@@ -131,7 +131,7 @@ Map<String, Object?> tiersDeciderAib(
 }
 
 /// Le contrôle d'ÉMISSION d'un brouillon : le droit d'émettre, la pièce encore brouillon, l'acheteur valide, puis la DÉCISION du comptable posée. Rend le refus nommé ou null.
-Map<String, Object?>? tiersControleEmission({required bool droit, required String libelleRole, required Map<String, Object?> facture}) {
+Map<String, Object?>? tiersControleEmission({required bool droit, required String libelleRole, required Map<String, Object?> facture, int longueurIfu = 13}) {
   if (!droit) {
     return aibRefus('FACTURE_TIERS_RESERVEE', 'Émettre une facture à un tiers payeur est un droit réservé de la fiche du rôle (« $tiersGesteEmettre ») : « $libelleRole » ne l’a pas.',
         'Demander ce geste à un rôle qui détient le droit « $tiersGesteEmettre ».');
@@ -139,7 +139,7 @@ Map<String, Object?>? tiersControleEmission({required bool droit, required Strin
   if (facture['statut'] != 'brouillon') {
     return aibRefus('FACTURE_TIERS_DEJA_EMISE', 'La facture ${_s(facture['numero'])} est déjà émise : elle ne se réémet ni ne se réécrit.', 'La corriger par un avoir.');
   }
-  final ach = tiersValiderAcheteur(ifu: facture['ifuAcheteur'], nom: facture['nomAcheteur']);
+  final ach = tiersValiderAcheteur(ifu: facture['ifuAcheteur'], nom: facture['nomAcheteur'], longueurIfu: longueurIfu);
   if (ach['ok'] != true) return ach;
   final dec = facture['aibDecision'];
   if (dec is! Map || (dec['appliquer'] != true && dec['appliquer'] != false)) {

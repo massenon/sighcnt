@@ -67,7 +67,7 @@ void main() {
   final magasinDuJeu = Magasin.depuisDossier(['rbac', 'modulesActifs']);
   final chaud = donnees.aChaud(magasinDuJeu);
   List<Map<String, Object?>> fichesDuJeu() => [
-        for (final f in (jsonDecode(File('assets/donnees/jeu/modulesActifs.json').readAsStringSync()) as List)) (f as Map).cast<String, Object?>()
+        for (final f in (jsonDecode(File('test/fixtures/jeu_demo/modulesActifs.json').readAsStringSync()) as List)) (f as Map).cast<String, Object?>()
       ];
 
   test('l\'inventaire des rôles n\'est pas vide', () => expect(roles.length, greaterThan(10)));
@@ -91,12 +91,12 @@ void main() {
       final ecrans = (f['ecrans'] as List);
       expect(ecrans.length, 1, reason: '${f['id']} ferme un seul écran');
       expect(f['actif'], false, reason: '${f['id']} doit être fermée');
-      expect(f['statut'], isNot('archive'), reason: 'une fiche archivée ne ferme plus rien (RG-14)');
+      expect(f['statut'], isNot('archive'), reason: 'une fiche archivée ne ferme plus rien');
       final jeuImport = impNonPortes.contains('${ecrans.single}');
-      expect('${f['motif']}', jeuImport ? contains('Jeu d’import non porté au poste (lot IMP-C), à porter') : allOf(contains('Non porté au poste, à porter'), contains('11/11/2026')),
+      expect('${f['motif']}', jeuImport ? contains('Jeu d’import non porté au poste, à porter') : allOf(contains('Non porté au poste, à porter'), contains('11/11/2026')),
           reason: '${f['id']} : motif écrit et daté');
       expect(f['fermeLe'], jeuImport ? '2026-11-12' : '2026-11-11');
-      expect('${f['fermePar']}', isNotEmpty, reason: 'RG-12 : une fermeture a un auteur');
+      expect('${f['fermePar']}', isNotEmpty, reason: 'Une fermeture a un auteur');
       expect(f['module'], donnees.manifeste.ecran('${ecrans.single}')!.module, reason: 'le module de la fiche est celui de l\'écran');
     }
     // La maquette ne les ferme pas : la RÉFÉRENCE de la matrice engendrée n'en connaît aucune.
@@ -243,7 +243,7 @@ void main() {
       }
       expect(find.byKey(const Key('ecran-a-porter')), findsNothing, reason: '$ecran affiche le gabarit de chantier');
       expect(find.byKey(const Key('activite-fermee')), findsOneWidget, reason: '$ecran doit dire qu\'il est fermé');
-      expect(find.textContaining(impNonPortes.contains(ecran) ? 'Jeu d’import non porté au poste (lot IMP-C), à porter' : 'Non porté au poste, à porter'), findsOneWidget,
+      expect(find.textContaining(impNonPortes.contains(ecran) ? 'Jeu d’import non porté au poste, à porter' : 'Non porté au poste, à porter'), findsOneWidget,
           reason: '$ecran : le motif de la fiche');
     }
   });

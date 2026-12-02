@@ -220,6 +220,46 @@
    "labelOrigine": "Assistant Comptable",
    "shortOrigine": "Assist. Compta",
    "archive": false
+  },
+  {
+   "id": "responsable_radiologie",
+   "label": "Responsable Radiologie",
+   "short": "Resp. Radiologie",
+   "color": "info",
+   "home": "dash-responsable-radiologie",
+   "labelOrigine": "Responsable Radiologie",
+   "shortOrigine": "Resp. Radiologie",
+   "archive": false
+  },
+  {
+   "id": "sage_femme",
+   "label": "Responsable Maternité (sage-femme)",
+   "short": "Resp. Maternité",
+   "color": "success",
+   "home": "dash-sage-femme",
+   "labelOrigine": "Responsable Maternité (sage-femme)",
+   "shortOrigine": "Resp. Maternité",
+   "archive": false
+  },
+  {
+   "id": "responsable_assurance",
+   "label": "Responsable Assurance",
+   "short": "Resp. Assurance",
+   "color": "warning",
+   "home": "dash-responsable-assurance",
+   "labelOrigine": "Responsable Assurance",
+   "shortOrigine": "Resp. Assurance",
+   "archive": false
+  },
+  {
+   "id": "responsable_bloc",
+   "label": "Responsable Bloc Opératoire",
+   "short": "Resp. Bloc",
+   "color": "success",
+   "home": "dash-responsable-bloc",
+   "labelOrigine": "Responsable Bloc Opératoire",
+   "shortOrigine": "Resp. Bloc",
+   "archive": false
   }
  ],
  "matriceModules": {
@@ -930,9 +970,9 @@
     "annuler": false
    },
    "IMP": {
-    "voir": false,
-    "editer": false,
-    "annuler": false
+    "voir": true,
+    "editer": true,
+    "annuler": true
    },
    "MERE": {
     "voir": false,
@@ -1540,9 +1580,9 @@
     "annuler": false
    },
    "CFG": {
-    "voir": false,
-    "editer": false,
-    "annuler": false
+    "voir": true,
+    "editer": true,
+    "annuler": true
    },
    "IMP": {
     "voir": true,
@@ -2928,6 +2968,498 @@
    "SUP": {
     "horsMatrice": true
    }
+  },
+  "responsable_radiologie": {
+   "M2": {
+    "voir": true,
+    "editer": false,
+    "annuler": false
+   },
+   "M1": {
+    "voir": true,
+    "editer": false,
+    "annuler": false
+   },
+   "M3": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M4": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M5": {
+    "voir": true,
+    "editer": false,
+    "annuler": false
+   },
+   "M6": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M7": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M8": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M9": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "MECEF": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M12": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M10": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M11": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M13": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "GED": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "RAP": {
+    "voir": true,
+    "editer": false,
+    "annuler": false
+   },
+   "M14": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "CFG": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "IMP": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "MERE": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "RLS": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "PIL": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "DASH": {
+    "voir": true,
+    "editer": true,
+    "annuler": true
+   },
+   "AUTH": {
+    "horsMatrice": true
+   },
+   "SUP": {
+    "horsMatrice": true
+   }
+  },
+  "sage_femme": {
+   "M2": {
+    "voir": true,
+    "editer": false,
+    "annuler": false
+   },
+   "M1": {
+    "voir": true,
+    "editer": false,
+    "annuler": false
+   },
+   "M3": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M4": {
+    "voir": true,
+    "editer": true,
+    "annuler": true
+   },
+   "M5": {
+    "voir": true,
+    "editer": false,
+    "annuler": false
+   },
+   "M6": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M7": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M8": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M9": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "MECEF": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M12": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M10": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M11": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M13": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "GED": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "RAP": {
+    "voir": true,
+    "editer": false,
+    "annuler": false
+   },
+   "M14": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "CFG": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "IMP": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "MERE": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "RLS": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "PIL": {
+    "voir": true,
+    "editer": true,
+    "annuler": true
+   },
+   "DASH": {
+    "voir": true,
+    "editer": true,
+    "annuler": true
+   },
+   "AUTH": {
+    "horsMatrice": true
+   },
+   "SUP": {
+    "horsMatrice": true
+   }
+  },
+  "responsable_assurance": {
+   "M2": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M1": {
+    "voir": true,
+    "editer": false,
+    "annuler": false
+   },
+   "M3": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M4": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M5": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M6": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M7": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M8": {
+    "voir": true,
+    "editer": false,
+    "annuler": false
+   },
+   "M9": {
+    "voir": true,
+    "editer": true,
+    "annuler": false
+   },
+   "MECEF": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M12": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M10": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M11": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M13": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "GED": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "RAP": {
+    "voir": true,
+    "editer": false,
+    "annuler": false
+   },
+   "M14": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "CFG": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "IMP": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "MERE": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "RLS": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "PIL": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "DASH": {
+    "voir": true,
+    "editer": true,
+    "annuler": true
+   },
+   "AUTH": {
+    "horsMatrice": true
+   },
+   "SUP": {
+    "horsMatrice": true
+   }
+  },
+  "responsable_bloc": {
+   "M2": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M1": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M3": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M4": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M5": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M6": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M7": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M8": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M9": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "MECEF": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M12": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M10": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M11": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M13": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "GED": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "RAP": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "M14": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "CFG": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "IMP": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "MERE": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "RLS": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "PIL": {
+    "voir": false,
+    "editer": false,
+    "annuler": false
+   },
+   "DASH": {
+    "voir": true,
+    "editer": true,
+    "annuler": true
+   },
+   "AUTH": {
+    "horsMatrice": true
+   },
+   "SUP": {
+    "horsMatrice": true
+   }
   }
  },
  "parRole": {
@@ -3512,6 +4044,21 @@
     1,
     1
    ],
+   "m8-sessions-caisse": [
+    1,
+    1,
+    1
+   ],
+   "m8-remboursements-caisse": [
+    1,
+    1,
+    1
+   ],
+   "m8-parametres-caisse": [
+    1,
+    1,
+    1
+   ],
    "m8-operations": [
     1,
     1,
@@ -3693,6 +4240,16 @@
     1
    ],
    "m12-baseline-2025": [
+    1,
+    1,
+    1
+   ],
+   "m12-liasse-import": [
+    1,
+    1,
+    1
+   ],
+   "m12-aib": [
     1,
     1,
     1
@@ -4067,6 +4624,11 @@
     1,
     1
    ],
+   "cfg-fiches-aide": [
+    1,
+    1,
+    1
+   ],
    "cfg-certificats": [
     1,
     1,
@@ -4102,6 +4664,11 @@
     1,
     1
    ],
+   "cfg-validations-aib": [
+    1,
+    1,
+    1
+   ],
    "cfg-notifications": [
     1,
     1,
@@ -4123,6 +4690,11 @@
     1
    ],
    "cfg-poste": [
+    1,
+    1,
+    1
+   ],
+   "cfg-synchronisation": [
     1,
     1,
     1
@@ -4272,12 +4844,32 @@
     1,
     1
    ],
+   "imp-releves-temperature": [
+    1,
+    1,
+    1
+   ],
    "mere-supervision": [
     1,
     1,
     1
    ],
+   "mere-synchronisation": [
+    1,
+    1,
+    1
+   ],
    "mere-appareils": [
+    1,
+    1,
+    1
+   ],
+   "mere-demandes-acces": [
+    1,
+    1,
+    1
+   ],
+   "mere-reprise-poste": [
     1,
     1,
     1
@@ -4322,6 +4914,11 @@
     1,
     1
    ],
+   "mere-cle-restauration": [
+    1,
+    1,
+    1
+   ],
    "mere-integrite": [
     1,
     1,
@@ -4338,6 +4935,16 @@
     1
    ],
    "mere-indicateurs": [
+    1,
+    1,
+    1
+   ],
+   "mere-sms-passerelle": [
+    1,
+    1,
+    1
+   ],
+   "mere-sms-journal": [
     1,
     1,
     1
@@ -4607,6 +5214,26 @@
     1,
     1
    ],
+   "dash-responsable-radiologie": [
+    1,
+    1,
+    1
+   ],
+   "dash-sage-femme": [
+    1,
+    1,
+    1
+   ],
+   "dash-responsable-assurance": [
+    1,
+    1,
+    1
+   ],
+   "dash-responsable-bloc": [
+    1,
+    1,
+    1
+   ],
    "dash-maternite": [
     1,
     1,
@@ -4663,6 +5290,66 @@
     1
    ],
    "contact-editeur": [
+    1,
+    1,
+    1
+   ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m8-facture-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m7-facture-fournisseur-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m7-fournisseur-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m9-compagnie-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m6-produit-fiche": [
+    1,
+    1,
+    1
+   ],
+   "cfg-acte-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m1-piece-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m5-resultat-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m14-soignant-fiche": [
+    1,
+    1,
+    1
+   ],
+   "cfg-analyse-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m12-compte-fiche": [
     1,
     1,
     1
@@ -5309,6 +5996,16 @@
     0,
     0
    ],
+   "m8-sessions-caisse": [
+    1,
+    0,
+    0
+   ],
+   "m8-remboursements-caisse": [
+    1,
+    0,
+    0
+   ],
    "m8-operations": [
     1,
     0,
@@ -5475,6 +6172,16 @@
     0
    ],
    "m12-baseline-2025": [
+    1,
+    0,
+    0
+   ],
+   "m12-liasse-import": [
+    1,
+    0,
+    0
+   ],
+   "m12-aib": [
     1,
     0,
     0
@@ -5839,6 +6546,11 @@
     1,
     0
    ],
+   "cfg-fiches-aide": [
+    1,
+    1,
+    0
+   ],
    "cfg-certificats": [
     1,
     1,
@@ -5872,6 +6584,11 @@
    "cfg-bareme-aib": [
     1,
     0,
+    0
+   ],
+   "cfg-validations-aib": [
+    1,
+    1,
     0
    ],
    "cfg-notifications": [
@@ -5999,6 +6716,11 @@
     1,
     1
    ],
+   "imp-releves-temperature": [
+    1,
+    1,
+    1
+   ],
    "dash-direction": [
     1,
     1,
@@ -6089,6 +6811,26 @@
     1,
     1
    ],
+   "dash-responsable-radiologie": [
+    1,
+    1,
+    1
+   ],
+   "dash-sage-femme": [
+    1,
+    1,
+    1
+   ],
+   "dash-responsable-assurance": [
+    1,
+    1,
+    1
+   ],
+   "dash-responsable-bloc": [
+    1,
+    1,
+    1
+   ],
    "dash-maternite": [
     1,
     1,
@@ -6143,6 +6885,66 @@
     1,
     1,
     1
+   ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m8-facture-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m7-facture-fournisseur-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m7-fournisseur-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m9-compagnie-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m6-produit-fiche": [
+    1,
+    0,
+    0
+   ],
+   "cfg-acte-fiche": [
+    1,
+    1,
+    0
+   ],
+   "m1-piece-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m5-resultat-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m14-soignant-fiche": [
+    1,
+    1,
+    1
+   ],
+   "cfg-analyse-fiche": [
+    1,
+    1,
+    0
+   ],
+   "m12-compte-fiche": [
+    1,
+    0,
+    0
    ],
    "m1-dossier-medical": [
     1,
@@ -6666,6 +7468,16 @@
     0,
     0
    ],
+   "m8-sessions-caisse": [
+    1,
+    0,
+    0
+   ],
+   "m8-remboursements-caisse": [
+    1,
+    0,
+    0
+   ],
    "m8-operations": [
     1,
     0,
@@ -6811,6 +7623,11 @@
     1,
     1
    ],
+   "dash-responsable-bloc": [
+    1,
+    1,
+    1
+   ],
    "dash-maternite": [
     1,
     1,
@@ -6865,6 +7682,26 @@
     1,
     1,
     1
+   ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m8-facture-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m1-piece-fiche": [
+    1,
+    1,
+    0
+   ],
+   "m5-resultat-fiche": [
+    1,
+    1,
+    0
    ],
    "m1-dossier-medical": [
     1,
@@ -7148,6 +7985,21 @@
     1,
     1
    ],
+   "m8-sessions-caisse": [
+    1,
+    1,
+    1
+   ],
+   "m8-remboursements-caisse": [
+    1,
+    1,
+    1
+   ],
+   "m8-parametres-caisse": [
+    1,
+    1,
+    1
+   ],
    "m8-operations": [
     1,
     1,
@@ -7329,6 +8181,16 @@
     1
    ],
    "m12-baseline-2025": [
+    1,
+    1,
+    1
+   ],
+   "m12-liasse-import": [
+    1,
+    1,
+    1
+   ],
+   "m12-aib": [
     1,
     1,
     1
@@ -7698,6 +8560,11 @@
     1,
     1
    ],
+   "cfg-fiches-aide": [
+    1,
+    1,
+    1
+   ],
    "cfg-certificats": [
     1,
     1,
@@ -7733,6 +8600,11 @@
     1,
     1
    ],
+   "cfg-validations-aib": [
+    1,
+    1,
+    1
+   ],
    "cfg-notifications": [
     1,
     1,
@@ -7754,6 +8626,11 @@
     1
    ],
    "cfg-poste": [
+    1,
+    1,
+    1
+   ],
+   "cfg-synchronisation": [
     1,
     1,
     1
@@ -7903,12 +8780,32 @@
     1,
     1
    ],
+   "imp-releves-temperature": [
+    1,
+    1,
+    1
+   ],
    "mere-supervision": [
     1,
     1,
     1
    ],
+   "mere-synchronisation": [
+    1,
+    1,
+    1
+   ],
    "mere-appareils": [
+    1,
+    1,
+    1
+   ],
+   "mere-demandes-acces": [
+    1,
+    1,
+    1
+   ],
+   "mere-reprise-poste": [
     1,
     1,
     1
@@ -7953,6 +8850,11 @@
     1,
     1
    ],
+   "mere-cle-restauration": [
+    1,
+    1,
+    1
+   ],
    "mere-integrite": [
     1,
     1,
@@ -7969,6 +8871,16 @@
     1
    ],
    "mere-indicateurs": [
+    1,
+    1,
+    1
+   ],
+   "mere-sms-passerelle": [
+    1,
+    1,
+    1
+   ],
+   "mere-sms-journal": [
     1,
     1,
     1
@@ -8118,6 +9030,21 @@
     1,
     1
    ],
+   "dash-responsable-radiologie": [
+    1,
+    1,
+    1
+   ],
+   "dash-sage-femme": [
+    1,
+    1,
+    1
+   ],
+   "dash-responsable-assurance": [
+    1,
+    1,
+    1
+   ],
    "index": [
     1,
     1,
@@ -8164,6 +9091,61 @@
     1
    ],
    "contact-editeur": [
+    1,
+    1,
+    1
+   ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m8-facture-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m7-facture-fournisseur-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m7-fournisseur-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m9-compagnie-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m6-produit-fiche": [
+    1,
+    1,
+    1
+   ],
+   "cfg-acte-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m1-piece-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m14-soignant-fiche": [
+    1,
+    1,
+    1
+   ],
+   "cfg-analyse-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m12-compte-fiche": [
     1,
     1,
     1
@@ -8755,6 +9737,26 @@
     1,
     1
    ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m6-produit-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m1-piece-fiche": [
+    1,
+    1,
+    0
+   ],
+   "m5-resultat-fiche": [
+    1,
+    1,
+    0
+   ],
    "m1-dossier-medical": [
     1,
     1,
@@ -9182,6 +10184,16 @@
     1,
     1
    ],
+   "imp-accueil": [
+    1,
+    1,
+    1
+   ],
+   "imp-releves-temperature": [
+    1,
+    1,
+    1
+   ],
    "m4-stats-maternite": [
     1,
     1,
@@ -9248,6 +10260,21 @@
     1
    ],
    "contact-editeur": [
+    1,
+    1,
+    1
+   ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m1-piece-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m5-resultat-fiche": [
     1,
     1,
     1
@@ -9505,6 +10532,16 @@
     1,
     1
    ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m5-resultat-fiche": [
+    1,
+    1,
+    1
+   ],
    "m1-patient-nouveau": [
     1,
     0,
@@ -9692,6 +10729,16 @@
     0,
     0
    ],
+   "m8-sessions-caisse": [
+    1,
+    0,
+    0
+   ],
+   "m8-remboursements-caisse": [
+    1,
+    0,
+    0
+   ],
    "m8-operations": [
     1,
     0,
@@ -9822,6 +10869,31 @@
     1,
     1
    ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m8-facture-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m7-facture-fournisseur-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m7-fournisseur-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m6-produit-fiche": [
+    1,
+    1,
+    1
+   ],
    "m6-inventaire-feuille": [
     1,
     1,
@@ -9945,6 +11017,16 @@
     0
    ],
    "m8-caisse": [
+    1,
+    1,
+    0
+   ],
+   "m8-sessions-caisse": [
+    1,
+    1,
+    0
+   ],
+   "m8-remboursements-caisse": [
     1,
     1,
     0
@@ -10113,6 +11195,26 @@
     1,
     1,
     1
+   ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m8-facture-fiche": [
+    1,
+    1,
+    0
+   ],
+   "m9-compagnie-fiche": [
+    1,
+    1,
+    0
+   ],
+   "m6-produit-fiche": [
+    1,
+    0,
+    0
    ],
    "m6-inventaire-feuille": [
     1,
@@ -10321,6 +11423,16 @@
     1,
     1
    ],
+   "m8-sessions-caisse": [
+    1,
+    1,
+    1
+   ],
+   "m8-remboursements-caisse": [
+    1,
+    1,
+    1
+   ],
    "m8-operations": [
     1,
     1,
@@ -10496,6 +11608,16 @@
     1,
     1
    ],
+   "m12-liasse-import": [
+    1,
+    1,
+    1
+   ],
+   "m12-aib": [
+    1,
+    1,
+    1
+   ],
    "m12-echeances": [
     1,
     1,
@@ -10607,6 +11729,11 @@
     0
    ],
    "cfg-bareme-aib": [
+    1,
+    1,
+    1
+   ],
+   "cfg-validations-aib": [
     1,
     1,
     1
@@ -10761,6 +11888,41 @@
     1,
     1
    ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m8-facture-fiche": [
+    1,
+    1,
+    1
+   ],
+   "m7-facture-fournisseur-fiche": [
+    1,
+    1,
+    0
+   ],
+   "m7-fournisseur-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m9-compagnie-fiche": [
+    1,
+    1,
+    0
+   ],
+   "m6-produit-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m12-compte-fiche": [
+    1,
+    1,
+    1
+   ],
    "m6-inventaire-feuille": [
     1,
     0,
@@ -10770,6 +11932,11 @@
     1,
     0,
     0
+   ],
+   "cfg-catalogue": [
+    1,
+    1,
+    1
    ],
    "m1-certificats-externes": [
     1,
@@ -11104,6 +12271,26 @@
     1,
     1
    ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "cfg-acte-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m1-piece-fiche": [
+    1,
+    1,
+    0
+   ],
+   "cfg-analyse-fiche": [
+    1,
+    0,
+    0
+   ],
    "m1-patient-nouveau": [
     1,
     1,
@@ -11296,6 +12483,11 @@
     1,
     1
    ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
    "m1-patient-nouveau": [
     1,
     0,
@@ -11394,6 +12586,11 @@
     1
    ],
    "contact-editeur": [
+    1,
+    1,
+    1
+   ],
+   "sup-assistant": [
     1,
     1,
     1
@@ -11501,6 +12698,11 @@
     1
    ],
    "contact-editeur": [
+    1,
+    1,
+    1
+   ],
+   "sup-assistant": [
     1,
     1,
     1
@@ -11792,6 +12994,16 @@
     1,
     1
    ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m5-resultat-fiche": [
+    1,
+    0,
+    0
+   ],
    "m1-dossier-medical": [
     1,
     0,
@@ -11953,6 +13165,11 @@
     1,
     1,
     1
+   ],
+   "sup-assistant": [
+    1,
+    1,
+    1
    ]
   },
   "assistant_comptable": {
@@ -12102,6 +13319,11 @@
     1
    ],
    "contact-editeur": [
+    1,
+    1,
+    1
+   ],
+   "sup-assistant": [
     1,
     1,
     1
@@ -12538,6 +13760,21 @@
     1,
     1
    ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m1-piece-fiche": [
+    1,
+    1,
+    0
+   ],
+   "m5-resultat-fiche": [
+    1,
+    0,
+    0
+   ],
    "m1-dossier-medical": [
     1,
     1,
@@ -12885,6 +14122,21 @@
     1,
     1
    ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m1-piece-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m5-resultat-fiche": [
+    1,
+    0,
+    0
+   ],
    "m1-dossier-medical": [
     1,
     0,
@@ -12998,6 +14250,16 @@
     0
    ],
    "m8-caisse": [
+    1,
+    0,
+    0
+   ],
+   "m8-sessions-caisse": [
+    1,
+    0,
+    0
+   ],
+   "m8-remboursements-caisse": [
     1,
     0,
     0
@@ -13177,6 +14439,16 @@
     1,
     0
    ],
+   "m12-liasse-import": [
+    1,
+    1,
+    0
+   ],
+   "m12-aib": [
+    1,
+    1,
+    0
+   ],
    "m12-echeances": [
     1,
     1,
@@ -13341,6 +14613,1079 @@
     1,
     1,
     1
+   ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m8-facture-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m7-facture-fournisseur-fiche": [
+    1,
+    1,
+    0
+   ],
+   "m7-fournisseur-fiche": [
+    1,
+    1,
+    0
+   ],
+   "m9-compagnie-fiche": [
+    1,
+    1,
+    0
+   ],
+   "m12-compte-fiche": [
+    1,
+    1,
+    0
+   ]
+  },
+  "responsable_radiologie": {
+   "m2-agenda": [
+    1,
+    0,
+    0
+   ],
+   "m2-rendezvous": [
+    1,
+    0,
+    0
+   ],
+   "m2-file-attente": [
+    1,
+    0,
+    0
+   ],
+   "m2-file-cabinet": [
+    1,
+    0,
+    0
+   ],
+   "m2-agenda-medecin": [
+    1,
+    0,
+    0
+   ],
+   "m2-affichage": [
+    1,
+    0,
+    0
+   ],
+   "m2-domicile": [
+    1,
+    0,
+    0
+   ],
+   "m2-registre-appels": [
+    1,
+    0,
+    0
+   ],
+   "m2-consultations": [
+    1,
+    0,
+    0
+   ],
+   "m1-patients": [
+    1,
+    0,
+    0
+   ],
+   "m1-patient-profil": [
+    1,
+    0,
+    0
+   ],
+   "m1-externe": [
+    1,
+    0,
+    0
+   ],
+   "m1-antecedents": [
+    1,
+    0,
+    0
+   ],
+   "m2-consultation-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m2-prescriptions": [
+    1,
+    0,
+    0
+   ],
+   "m2-dashboard-imagerie": [
+    1,
+    1,
+    0
+   ],
+   "m2-imagerie-demandes": [
+    1,
+    1,
+    0
+   ],
+   "m2-imagerie": [
+    1,
+    1,
+    1
+   ],
+   "m2-imagerie-radiographie": [
+    1,
+    1,
+    1
+   ],
+   "m2-imagerie-mammographie": [
+    1,
+    1,
+    1
+   ],
+   "m2-imagerie-scanner": [
+    1,
+    1,
+    1
+   ],
+   "m2-imagerie-irm": [
+    1,
+    1,
+    1
+   ],
+   "m2-echographie-galerie": [
+    1,
+    1,
+    1
+   ],
+   "m5-demandes": [
+    1,
+    0,
+    0
+   ],
+   "m5-demandes-maternite": [
+    1,
+    0,
+    0
+   ],
+   "m5-demandes-hospitalisation": [
+    1,
+    0,
+    0
+   ],
+   "m5-resultats": [
+    1,
+    0,
+    0
+   ],
+   "m5-resultats-comparatif": [
+    1,
+    0,
+    0
+   ],
+   "m5-impression-resultats": [
+    1,
+    0,
+    0
+   ],
+   "m5-catalogue": [
+    1,
+    0,
+    0
+   ],
+   "m5-unites": [
+    1,
+    0,
+    0
+   ],
+   "m5-valeurs-reference": [
+    1,
+    0,
+    0
+   ],
+   "m5-prelevement": [
+    1,
+    0,
+    0
+   ],
+   "m5-stats": [
+    1,
+    0,
+    0
+   ],
+   "m5-reactifs": [
+    1,
+    0,
+    0
+   ],
+   "m5-reactifs-stats": [
+    1,
+    0,
+    0
+   ],
+   "m7-besoins": [
+    1,
+    1,
+    0
+   ],
+   "m10-propositions-planning": [
+    1,
+    1,
+    0
+   ],
+   "m10-mes": [
+    1,
+    1,
+    0
+   ],
+   "adm-validations": [
+    1,
+    0,
+    0
+   ],
+   "rapports-bibliotheque": [
+    1,
+    0,
+    0
+   ],
+   "rapports-direction": [
+    1,
+    0,
+    0
+   ],
+   "rapports-generateur": [
+    1,
+    0,
+    0
+   ],
+   "rapports-historique": [
+    1,
+    0,
+    0
+   ],
+   "cfg-tarifs": [
+    1,
+    0,
+    0
+   ],
+   "cfg-imagerie-catalogue": [
+    1,
+    0,
+    0
+   ],
+   "m2-stats-echographie": [
+    1,
+    0,
+    0
+   ],
+   "dash-responsable-radiologie": [
+    1,
+    1,
+    0
+   ],
+   "index": [
+    1,
+    1,
+    1
+   ],
+   "auth-forgot": [
+    1,
+    1,
+    1
+   ],
+   "auth-reset": [
+    1,
+    1,
+    1
+   ],
+   "auth-2fa": [
+    1,
+    1,
+    1
+   ],
+   "auth-lock": [
+    1,
+    1,
+    1
+   ],
+   "error-404": [
+    1,
+    1,
+    1
+   ],
+   "error-403": [
+    1,
+    1,
+    1
+   ],
+   "aide-apropos": [
+    1,
+    1,
+    1
+   ],
+   "parametres-hub": [
+    1,
+    1,
+    1
+   ],
+   "contact-editeur": [
+    1,
+    1,
+    1
+   ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "cfg-acte-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m5-resultat-fiche": [
+    1,
+    0,
+    0
+   ],
+   "cfg-analyse-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m1-dossier-medical": [
+    1,
+    0,
+    0
+   ],
+   "m2-imagerie-cr": [
+    1,
+    1,
+    1
+   ],
+   "m1-patient-nouveau": [
+    1,
+    0,
+    0
+   ],
+   "m2-visites": [
+    1,
+    0,
+    0
+   ],
+   "cfg-catalogue": [
+    1,
+    0,
+    0
+   ],
+   "m1-certificats-externes": [
+    1,
+    0,
+    0
+   ]
+  },
+  "sage_femme": {
+   "m2-agenda": [
+    1,
+    0,
+    0
+   ],
+   "m2-rendezvous": [
+    1,
+    0,
+    0
+   ],
+   "m2-file-attente": [
+    1,
+    0,
+    0
+   ],
+   "m2-file-cabinet": [
+    1,
+    0,
+    0
+   ],
+   "m2-agenda-medecin": [
+    1,
+    0,
+    0
+   ],
+   "m2-affichage": [
+    1,
+    0,
+    0
+   ],
+   "m2-domicile": [
+    1,
+    0,
+    0
+   ],
+   "m2-registre-appels": [
+    1,
+    0,
+    0
+   ],
+   "m2-consultations": [
+    1,
+    0,
+    0
+   ],
+   "m1-patients": [
+    1,
+    0,
+    0
+   ],
+   "m1-patient-profil": [
+    1,
+    0,
+    0
+   ],
+   "m1-externe": [
+    1,
+    0,
+    0
+   ],
+   "m1-antecedents": [
+    1,
+    0,
+    0
+   ],
+   "m1-constantes": [
+    1,
+    1,
+    0
+   ],
+   "m1-reference": [
+    1,
+    0,
+    0
+   ],
+   "m1-contre-reference": [
+    1,
+    0,
+    0
+   ],
+   "m2-dossiers-consultation": [
+    1,
+    0,
+    0
+   ],
+   "m2-consultation-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m2-pathologies": [
+    1,
+    0,
+    0
+   ],
+   "m2-ordonnances": [
+    1,
+    0,
+    0
+   ],
+   "m2-prescriptions": [
+    1,
+    0,
+    0
+   ],
+   "m2-salle-soins": [
+    1,
+    0,
+    0
+   ],
+   "m4-dossier-obstetrical": [
+    1,
+    1,
+    1
+   ],
+   "m4-maternite": [
+    1,
+    1,
+    1
+   ],
+   "m4-cpn": [
+    1,
+    1,
+    1
+   ],
+   "m4-partogramme": [
+    1,
+    1,
+    1
+   ],
+   "m4-accouchements": [
+    1,
+    1,
+    1
+   ],
+   "m4-dossier-bebe": [
+    1,
+    1,
+    1
+   ],
+   "m4-cpon": [
+    1,
+    1,
+    1
+   ],
+   "m4-planification": [
+    1,
+    1,
+    1
+   ],
+   "m4-sonu": [
+    1,
+    1,
+    1
+   ],
+   "m4-ptme": [
+    1,
+    1,
+    1
+   ],
+   "m4-soins-curatifs": [
+    1,
+    1,
+    1
+   ],
+   "m4-comptes-rendus": [
+    1,
+    1,
+    1
+   ],
+   "m4-naissances": [
+    1,
+    1,
+    1
+   ],
+   "m4-deces": [
+    1,
+    1,
+    1
+   ],
+   "m5-demandes-maternite": [
+    1,
+    0,
+    0
+   ],
+   "m5-resultats": [
+    1,
+    0,
+    0
+   ],
+   "m5-resultats-comparatif": [
+    1,
+    0,
+    0
+   ],
+   "m7-besoins": [
+    1,
+    1,
+    0
+   ],
+   "m10-propositions-planning": [
+    1,
+    1,
+    0
+   ],
+   "m10-mes": [
+    1,
+    1,
+    0
+   ],
+   "rapports-bibliotheque": [
+    1,
+    0,
+    0
+   ],
+   "rapports-direction": [
+    1,
+    0,
+    0
+   ],
+   "rapports-generateur": [
+    1,
+    0,
+    0
+   ],
+   "rapports-historique": [
+    1,
+    0,
+    0
+   ],
+   "m4-stats-maternite": [
+    1,
+    0,
+    0
+   ],
+   "dash-sage-femme": [
+    1,
+    1,
+    0
+   ],
+   "index": [
+    1,
+    1,
+    1
+   ],
+   "auth-forgot": [
+    1,
+    1,
+    1
+   ],
+   "auth-reset": [
+    1,
+    1,
+    1
+   ],
+   "auth-2fa": [
+    1,
+    1,
+    1
+   ],
+   "auth-lock": [
+    1,
+    1,
+    1
+   ],
+   "error-404": [
+    1,
+    1,
+    1
+   ],
+   "error-403": [
+    1,
+    1,
+    1
+   ],
+   "aide-apropos": [
+    1,
+    1,
+    1
+   ],
+   "parametres-hub": [
+    1,
+    1,
+    1
+   ],
+   "contact-editeur": [
+    1,
+    1,
+    1
+   ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m5-resultat-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m1-dossier-medical": [
+    1,
+    0,
+    0
+   ],
+   "m2-dossier-consultation-nouveau": [
+    1,
+    0,
+    0
+   ],
+   "m2-ordonnance-nouvelle": [
+    1,
+    0,
+    0
+   ],
+   "m1-patient-nouveau": [
+    1,
+    0,
+    0
+   ],
+   "m4-dossier-obstetrical-nouveau": [
+    1,
+    1,
+    1
+   ],
+   "m2-visites": [
+    1,
+    0,
+    0
+   ]
+  },
+  "responsable_assurance": {
+   "m1-patients": [
+    1,
+    0,
+    0
+   ],
+   "m1-patient-profil": [
+    1,
+    0,
+    0
+   ],
+   "m7-besoins": [
+    1,
+    1,
+    0
+   ],
+   "m8-dashboard": [
+    1,
+    0,
+    0
+   ],
+   "m8-facturation": [
+    1,
+    0,
+    0
+   ],
+   "m8-factures": [
+    1,
+    0,
+    0
+   ],
+   "m8-proforma": [
+    1,
+    0,
+    0
+   ],
+   "m8-paiements": [
+    1,
+    0,
+    0
+   ],
+   "m8-reliquats": [
+    1,
+    0,
+    0
+   ],
+   "m8-remboursements": [
+    1,
+    0,
+    0
+   ],
+   "m8-facture-avoir": [
+    1,
+    0,
+    0
+   ],
+   "m8-factures-tiers": [
+    1,
+    0,
+    0
+   ],
+   "m8-sessions-caisse": [
+    1,
+    0,
+    0
+   ],
+   "m8-remboursements-caisse": [
+    1,
+    0,
+    0
+   ],
+   "m9-dashboard": [
+    1,
+    1,
+    0
+   ],
+   "m9-compagnies": [
+    1,
+    1,
+    0
+   ],
+   "m9-assures": [
+    1,
+    1,
+    0
+   ],
+   "m9-conventions": [
+    1,
+    1,
+    0
+   ],
+   "m9-prises-en-charge": [
+    1,
+    1,
+    0
+   ],
+   "m9-factures-assureur": [
+    1,
+    1,
+    0
+   ],
+   "m9-facture-mere": [
+    1,
+    1,
+    0
+   ],
+   "m9-historique": [
+    1,
+    1,
+    0
+   ],
+   "m9-creances": [
+    1,
+    1,
+    0
+   ],
+   "m9-relances": [
+    1,
+    1,
+    0
+   ],
+   "m10-propositions-planning": [
+    1,
+    1,
+    0
+   ],
+   "m10-mes": [
+    1,
+    1,
+    0
+   ],
+   "rapports-bibliotheque": [
+    1,
+    0,
+    0
+   ],
+   "rapports-direction": [
+    1,
+    0,
+    0
+   ],
+   "rapports-generateur": [
+    1,
+    0,
+    0
+   ],
+   "rapports-historique": [
+    1,
+    0,
+    0
+   ],
+   "dash-responsable-assurance": [
+    1,
+    1,
+    0
+   ],
+   "index": [
+    1,
+    1,
+    1
+   ],
+   "auth-forgot": [
+    1,
+    1,
+    1
+   ],
+   "auth-reset": [
+    1,
+    1,
+    1
+   ],
+   "auth-2fa": [
+    1,
+    1,
+    1
+   ],
+   "auth-lock": [
+    1,
+    1,
+    1
+   ],
+   "error-404": [
+    1,
+    1,
+    1
+   ],
+   "error-403": [
+    1,
+    1,
+    1
+   ],
+   "aide-apropos": [
+    1,
+    1,
+    1
+   ],
+   "parametres-hub": [
+    1,
+    1,
+    1
+   ],
+   "contact-editeur": [
+    1,
+    1,
+    1
+   ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m8-facture-fiche": [
+    1,
+    0,
+    0
+   ],
+   "m9-compagnie-fiche": [
+    1,
+    1,
+    0
+   ],
+   "m1-patient-nouveau": [
+    1,
+    0,
+    0
+   ]
+  },
+  "responsable_bloc": {
+   "m1-patients": [
+    1,
+    0,
+    0
+   ],
+   "m1-patient-profil": [
+    1,
+    0,
+    0
+   ],
+   "m1-antecedents": [
+    1,
+    0,
+    0
+   ],
+   "m3-cpa": [
+    1,
+    1,
+    0
+   ],
+   "m3-bloc-cro": [
+    1,
+    0,
+    0
+   ],
+   "m3-cr-anesthesie": [
+    1,
+    0,
+    0
+   ],
+   "m3-bloc-checklist": [
+    1,
+    1,
+    0
+   ],
+   "m7-besoins": [
+    1,
+    1,
+    0
+   ],
+   "m10-planning": [
+    1,
+    0,
+    0
+   ],
+   "m10-propositions-planning": [
+    1,
+    1,
+    0
+   ],
+   "m10-mes": [
+    1,
+    1,
+    0
+   ],
+   "adm-validations": [
+    1,
+    0,
+    0
+   ],
+   "m3-stats-bloc": [
+    1,
+    0,
+    0
+   ],
+   "dash-chirurgien": [
+    1,
+    1,
+    0
+   ],
+   "dash-responsable-bloc": [
+    1,
+    1,
+    0
+   ],
+   "index": [
+    1,
+    1,
+    1
+   ],
+   "auth-forgot": [
+    1,
+    1,
+    1
+   ],
+   "auth-reset": [
+    1,
+    1,
+    1
+   ],
+   "auth-2fa": [
+    1,
+    1,
+    1
+   ],
+   "auth-lock": [
+    1,
+    1,
+    1
+   ],
+   "error-404": [
+    1,
+    1,
+    1
+   ],
+   "error-403": [
+    1,
+    1,
+    1
+   ],
+   "aide-apropos": [
+    1,
+    1,
+    1
+   ],
+   "parametres-hub": [
+    1,
+    1,
+    1
+   ],
+   "contact-editeur": [
+    1,
+    1,
+    1
+   ],
+   "sup-assistant": [
+    1,
+    1,
+    1
+   ],
+   "m1-dossier-medical": [
+    1,
+    0,
+    0
+   ],
+   "m1-patient-nouveau": [
+    1,
+    0,
+    0
    ]
   }
  },
@@ -13355,6 +15700,14 @@
     "rolesDefaut": [
      "laborantin"
     ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "valider_seuil_labo_interim",
+    "libelle": "Valider un seuil de variation brutale avec la fonction de technicien de laboratoire",
+    "module": "M5",
+    "ecran": "m5-valeurs-reference",
+    "rolesDefaut": [],
     "defautSiEcritSur": null
    },
    {
@@ -13432,6 +15785,17 @@
     "defautSiEcritSur": null
    },
    {
+    "id": "numerotation_modifier",
+    "libelle": "Modifier une série de numérotation des pièces",
+    "module": "CFG",
+    "ecran": "cfg-fiscalite",
+    "rolesDefaut": [
+     "admin",
+     "da"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
     "id": "regler_modalites_versement",
     "libelle": "Régler les modalités de versement de la caisse (types, modalités, opérateurs de mobile money)",
     "module": "M8",
@@ -13462,6 +15826,259 @@
     "rolesDefaut": [
      "admin",
      "da"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "rapports_modeles_editer",
+    "libelle": "Éditer les modèles de rapports",
+    "module": "RAP",
+    "ecran": "rapports-generateur",
+    "rolesDefaut": [
+     "direction",
+     "da"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "fiches_aide_valider",
+    "libelle": "Valider une fiche d’aide de l’assistant",
+    "module": "CFG",
+    "ecran": "cfg-fiches-aide",
+    "rolesDefaut": [
+     "direction",
+     "da",
+     "admin"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "ouvrir_session_caisse",
+    "libelle": "Ouvrir sa session de caisse (fond déclaré par billetage), payer un remboursement validé, rendre ou conserver un trop-perçu",
+    "module": "M8",
+    "ecran": "m8-sessions-caisse",
+    "rolesDefaut": [
+     "caissier"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "cloturer_session_caisse",
+    "libelle": "Clôturer sa session de caisse (comptage, écart, motif)",
+    "module": "M8",
+    "ecran": "m8-sessions-caisse",
+    "rolesDefaut": [
+     "caissier"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "valider_cloture_caisse",
+    "libelle": "Valider la clôture d’une session de caisse (jamais celle de son propre agent)",
+    "module": "M8",
+    "ecran": "m8-sessions-caisse",
+    "rolesDefaut": [
+     "comptable",
+     "da"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "valider_remboursement",
+    "libelle": "Valider un remboursement (bon de retour ou d’avoir)",
+    "module": "M8",
+    "ecran": "m8-remboursements-caisse",
+    "rolesDefaut": [
+     "stock",
+     "da",
+     "comptable",
+     "pharmacien"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "approvisionner_caisse",
+    "libelle": "Approvisionner la caisse depuis le coffre",
+    "module": "M8",
+    "ecran": "m8-remboursements-caisse",
+    "rolesDefaut": [
+     "da",
+     "comptable"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "qualifier_ecart_caisse",
+    "libelle": "Qualifier et valider un écart de caisse (manquant ou excédent)",
+    "module": "M8",
+    "ecran": "m8-sessions-caisse",
+    "rolesDefaut": [
+     "comptable"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "regler_coupures_caisse",
+    "libelle": "Régler les coupures et les seuils de la caisse (coupures du franc, fond fixe, seuils d’écart et de liquidité, compte du coffre)",
+    "module": "M8",
+    "ecran": "m8-parametres-caisse",
+    "rolesDefaut": [
+     "admin",
+     "da"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "consulter_tableau_mobile",
+    "libelle": "Consulter le tableau de bord et les validations sur un téléphone",
+    "module": null,
+    "ecran": null,
+    "rolesDefaut": [
+     "direction",
+     "da",
+     "dm",
+     "comptable"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "valider_a_distance",
+    "libelle": "Valider à distance par une décision signée (poste rattaché, téléphone de la Direction)",
+    "module": null,
+    "ecran": null,
+    "rolesDefaut": [
+     "direction"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "consulter_service_mobile",
+    "libelle": "Consulter « Mon service » sur un téléphone (patients du service du soignant)",
+    "module": null,
+    "ecran": null,
+    "rolesDefaut": [
+     "infirmier",
+     "sage_femme",
+     "aide_soignant"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "executer_service_mobile",
+    "libelle": "Exécuter les soins du service depuis un téléphone (« Fait », « Administrer »)",
+    "module": null,
+    "ecran": null,
+    "rolesDefaut": [
+     "infirmier",
+     "sage_femme"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "gerer_appairage",
+    "libelle": "Gérer l’appairage des postes et des mobiles (codes, appareils, demandes d’accès)",
+    "module": null,
+    "ecran": null,
+    "rolesDefaut": [
+     "admin",
+     "direction"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "approuver_acces_eleve",
+    "libelle": "Approuver une demande d’accès à un rôle à privilèges élevés",
+    "module": null,
+    "ecran": null,
+    "rolesDefaut": [
+     "admin",
+     "direction",
+     "da"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "systeme_administrer",
+    "libelle": "Administrer le système (poste mère)",
+    "module": null,
+    "ecran": null,
+    "rolesDefaut": [
+     "admin",
+     "da"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "reprise_poste_emettre",
+    "libelle": "Émettre un code de reprise d’un poste fileul",
+    "module": null,
+    "ecran": null,
+    "rolesDefaut": [
+     "admin",
+     "da"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "bloc_programmer",
+    "libelle": "Programmer une intervention au bloc",
+    "module": null,
+    "ecran": null,
+    "rolesDefaut": [
+     "chirurgien",
+     "surveillant",
+     "admin",
+     "responsable_bloc"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "bloc_annuler",
+    "libelle": "Annuler une intervention programmée",
+    "module": null,
+    "ecran": null,
+    "rolesDefaut": [
+     "chirurgien",
+     "surveillant",
+     "direction",
+     "admin",
+     "responsable_bloc"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "bloc_signer_consentement",
+    "libelle": "Faire signer le consentement éclairé d’une intervention",
+    "module": null,
+    "ecran": null,
+    "rolesDefaut": [
+     "chirurgien",
+     "anesthesiste",
+     "medecin",
+     "infirmier",
+     "responsable_bloc"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "bloc_valider_texte_consentement",
+    "libelle": "Valider un texte de consentement éclairé",
+    "module": null,
+    "ecran": null,
+    "rolesDefaut": [
+     "dm",
+     "chirurgien",
+     "responsable_bloc"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "rubriques_chirurgicales",
+    "libelle": "Écrire les rubriques chirurgicales du dossier de consultation",
+    "module": null,
+    "ecran": null,
+    "rolesDefaut": [
+     "chirurgien"
     ],
     "defautSiEcritSur": null
    },
@@ -13521,7 +16138,8 @@
      "caissier",
      "da",
      "comptable",
-     "admin"
+     "admin",
+     "responsable_assurance"
     ],
     "defautSiEcritSur": null
    },
@@ -13550,7 +16168,7 @@
    },
    {
     "id": "valider_commande_stock",
-    "libelle": "Valider une commande de stock gros (RG-04) avant sa transmission au fournisseur",
+    "libelle": "Valider une commande de stock gros avant sa transmission au fournisseur",
     "module": "M7",
     "ecran": "m7-commandes",
     "rolesDefaut": [
@@ -13679,6 +16297,52 @@
     "defautSiEcritSur": null
    },
    {
+    "id": "documents_fiscaux_importer",
+    "libelle": "Importer ou archiver la liasse fiscale déposée et le classeur de l’exercice de référence",
+    "module": "M12",
+    "ecran": "m12-liasse-import",
+    "rolesDefaut": [
+     "comptable",
+     "da"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "certificat_modeles_regler",
+    "libelle": "Régler les modèles de texte des certificats",
+    "module": "CFG",
+    "ecran": "cfg-types-piece",
+    "rolesDefaut": [
+     "dm",
+     "direction"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "certificat_rediger_texte",
+    "libelle": "Rédiger ou corriger le texte d’un certificat médical",
+    "module": "M1",
+    "ecran": "m1-pieces",
+    "rolesDefaut": [
+     "dm",
+     "medecin",
+     "chirurgien"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
+    "id": "sync_declencher",
+    "libelle": "Déclencher la synchronisation à la main",
+    "module": null,
+    "ecran": null,
+    "rolesDefaut": [
+     "admin",
+     "da",
+     "direction"
+    ],
+    "defautSiEcritSur": null
+   },
+   {
     "id": "exporter_donnees",
     "libelle": "Exporter ou imprimer les lignes d’un tableau (classeur .xlsx, fichier .csv, impression des lignes cochées)",
     "module": null,
@@ -13705,7 +16369,11 @@
      "assistant_comptable",
      "chirurgien",
      "anesthesiste",
-     "aide_comptable"
+     "aide_comptable",
+     "responsable_radiologie",
+     "sage_femme",
+     "responsable_assurance",
+     "responsable_bloc"
     ],
     "defautSiEcritSur": null
    },
@@ -13773,6 +16441,7 @@
     "ecran": null,
     "rolesDefaut": [
      "echographiste",
+     "responsable_radiologie",
      "dm"
     ],
     "defautSiEcritSur": null
@@ -13783,6 +16452,7 @@
     "module": null,
     "ecran": null,
     "rolesDefaut": [
+     "responsable_bloc",
      "chirurgien",
      "anesthesiste"
     ],
@@ -14018,14 +16688,38 @@
   "parRole": {
    "admin": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 1,
     "voir_toutes_les_validations": 1,
     "regler_circuit_cloture": 1,
     "decider_prix": 1,
     "regler_parametres_clinique": 1,
+    "numerotation_modifier": 1,
     "regler_modalites_versement": 1,
     "rapprocher_mobile_money": 1,
     "lancer_mise_a_jour": 1,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 1,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 1,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 1,
+    "approuver_acces_eleve": 1,
+    "systeme_administrer": 1,
+    "reprise_poste_emettre": 1,
+    "bloc_programmer": 1,
+    "bloc_annuler": 1,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 1,
     "regler_mode_mecef": 1,
     "regler_imprimante_caisse": 1,
@@ -14045,6 +16739,10 @@
     "regler_planning_personnalise": 1,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 1,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 1,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 1,
     "imputer_aib": 1,
@@ -14075,14 +16773,38 @@
    },
    "direction": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 1,
     "voir_toutes_les_validations": 1,
     "regler_circuit_cloture": 0,
     "decider_prix": 1,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 1,
+    "fiches_aide_valider": 1,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 1,
+    "valider_a_distance": 1,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 1,
+    "approuver_acces_eleve": 1,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 1,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -14102,6 +16824,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 1,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 1,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 1,
     "imputer_aib": 0,
@@ -14132,14 +16858,38 @@
    },
    "dm": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 1,
     "voir_toutes_les_validations": 1,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 1,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 1,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -14159,6 +16909,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 1,
+    "certificat_rediger_texte": 1,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -14189,14 +16943,38 @@
    },
    "da": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 1,
     "voir_toutes_les_validations": 1,
     "regler_circuit_cloture": 1,
     "decider_prix": 1,
     "regler_parametres_clinique": 1,
+    "numerotation_modifier": 1,
     "regler_modalites_versement": 1,
     "rapprocher_mobile_money": 1,
     "lancer_mise_a_jour": 1,
+    "rapports_modeles_editer": 1,
+    "fiches_aide_valider": 1,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 1,
+    "valider_remboursement": 1,
+    "approvisionner_caisse": 1,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 1,
+    "consulter_tableau_mobile": 1,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 1,
+    "systeme_administrer": 1,
+    "reprise_poste_emettre": 1,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 1,
     "regler_mode_mecef": 1,
     "regler_imprimante_caisse": 1,
@@ -14216,6 +16994,10 @@
     "regler_planning_personnalise": 1,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 1,
+    "documents_fiscaux_importer": 1,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 1,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 1,
     "imputer_aib": 1,
@@ -14246,14 +17028,38 @@
    },
    "medecin": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 1,
     "voir_toutes_les_validations": 0,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 1,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -14273,6 +17079,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 1,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -14303,14 +17113,38 @@
    },
    "infirmier": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 1,
     "voir_toutes_les_validations": 0,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 1,
+    "executer_service_mobile": 1,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 1,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -14330,6 +17164,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -14360,14 +17198,38 @@
    },
    "pharmacien": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 0,
     "voir_toutes_les_validations": 0,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -14387,6 +17249,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
     "exporter_donnees": 0,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -14417,14 +17283,38 @@
    },
    "laborantin": {
     "valider_seuil_labo": 1,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 1,
     "voir_toutes_les_validations": 0,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -14444,6 +17334,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -14474,14 +17368,38 @@
    },
    "stock": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 0,
     "voir_toutes_les_validations": 0,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 1,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -14501,6 +17419,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -14531,14 +17453,38 @@
    },
    "caissier": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 0,
     "voir_toutes_les_validations": 0,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 1,
+    "cloturer_session_caisse": 1,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 1,
     "regler_imprimante_caisse": 1,
@@ -14558,6 +17504,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -14588,14 +17538,38 @@
    },
    "comptable": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 0,
     "voir_toutes_les_validations": 1,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 1,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 1,
+    "valider_remboursement": 1,
+    "approvisionner_caisse": 1,
+    "qualifier_ecart_caisse": 1,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 1,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -14615,6 +17589,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 1,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 1,
@@ -14645,14 +17623,38 @@
    },
    "rh": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 0,
     "voir_toutes_les_validations": 0,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -14672,6 +17674,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
     "exporter_donnees": 0,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -14702,14 +17708,38 @@
    },
    "reception": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 1,
     "voir_toutes_les_validations": 0,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -14729,6 +17759,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -14759,14 +17793,38 @@
    },
    "agentadmin": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 1,
     "voir_toutes_les_validations": 1,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -14786,6 +17844,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -14816,14 +17878,38 @@
    },
    "ambulancier": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 1,
     "voir_toutes_les_validations": 0,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -14843,6 +17929,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -14873,14 +17963,38 @@
    },
    "aide_soignant": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 0,
     "voir_toutes_les_validations": 0,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 1,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -14900,6 +18014,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -14930,14 +18048,38 @@
    },
    "echographiste": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 0,
     "voir_toutes_les_validations": 0,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -14957,6 +18099,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -14987,14 +18133,38 @@
    },
    "surveillant": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 0,
     "voir_toutes_les_validations": 1,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 1,
+    "bloc_annuler": 1,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -15014,6 +18184,10 @@
     "regler_planning_personnalise": 1,
     "ouvrir_fiche_personnel_equipe": 1,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -15044,14 +18218,38 @@
    },
    "assistant_comptable": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 1,
     "voir_toutes_les_validations": 0,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -15071,6 +18269,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -15101,14 +18303,38 @@
    },
    "chirurgien": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 1,
     "voir_toutes_les_validations": 0,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 1,
+    "bloc_annuler": 1,
+    "bloc_signer_consentement": 1,
+    "bloc_valider_texte_consentement": 1,
+    "rubriques_chirurgicales": 1,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -15128,6 +18354,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 1,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -15158,14 +18388,38 @@
    },
    "anesthesiste": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 0,
     "voir_toutes_les_validations": 0,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 1,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -15185,6 +18439,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -15215,14 +18473,38 @@
    },
    "aide_comptable": {
     "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
     "corriger_texte_ocr": 0,
     "voir_toutes_les_validations": 0,
     "regler_circuit_cloture": 0,
     "decider_prix": 0,
     "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
     "regler_modalites_versement": 0,
     "rapprocher_mobile_money": 0,
     "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
     "regler_passerelle_sms": 0,
     "regler_mode_mecef": 0,
     "regler_imprimante_caisse": 0,
@@ -15242,6 +18524,10 @@
     "regler_planning_personnalise": 0,
     "ouvrir_fiche_personnel_equipe": 0,
     "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
     "exporter_donnees": 1,
     "confirmer_obligation_fiscale": 0,
     "imputer_aib": 0,
@@ -15250,6 +18536,346 @@
     "valider_famille_pathologies": 0,
     "valider_famille_imagerie": 0,
     "valider_famille_checklists_bloc": 0,
+    "valider_famille_actes": 0,
+    "valider_famille_analyses": 0,
+    "valider_famille_valorisation_sage": 0,
+    "valider_famille_objectifs_pilotage": 0,
+    "valider_famille_repartition_charges": 0,
+    "valider_famille_modeles_badge": 0,
+    "valider_famille_jeux_import": 0,
+    "valider_famille_modeles_messages": 0,
+    "valider_famille_bareme_aib": 0,
+    "valider_famille_bareme_its": 0,
+    "valider_configuration_fiscale": 0,
+    "ecrire_bareme_aib": 0,
+    "retransmettre_mecef": 0,
+    "retransmettre_mecef_sans_limite": 0,
+    "trancher_pair": 0,
+    "valider_pair": 0,
+    "valider_etape_surveillant": 0,
+    "valider_etape_daf": 0,
+    "voir_toutes_les_familles_validation": 0
+   },
+   "responsable_radiologie": {
+    "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
+    "corriger_texte_ocr": 0,
+    "voir_toutes_les_validations": 0,
+    "regler_circuit_cloture": 0,
+    "decider_prix": 0,
+    "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
+    "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
+    "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
+    "regler_passerelle_sms": 0,
+    "regler_mode_mecef": 0,
+    "regler_imprimante_caisse": 0,
+    "tester_boitier": 0,
+    "emettre_facture_tiers": 0,
+    "corriger_facture_tiers": 0,
+    "adopter_plan_annuel": 0,
+    "valider_commande_stock": 0,
+    "arbitrer_besoins": 0,
+    "traiter_besoins_accordes": 0,
+    "regler_fichiers": 0,
+    "regler_lecture_scans": 0,
+    "dater_prix_passe": 0,
+    "poste_caisse": 0,
+    "poste_pharmacie": 0,
+    "regler_regime_individuel": 0,
+    "regler_planning_personnalise": 0,
+    "ouvrir_fiche_personnel_equipe": 0,
+    "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
+    "exporter_donnees": 1,
+    "confirmer_obligation_fiscale": 0,
+    "imputer_aib": 0,
+    "valider_famille_enquetes": 0,
+    "valider_famille_labo_variables": 0,
+    "valider_famille_pathologies": 0,
+    "valider_famille_imagerie": 1,
+    "valider_famille_checklists_bloc": 0,
+    "valider_famille_actes": 0,
+    "valider_famille_analyses": 0,
+    "valider_famille_valorisation_sage": 0,
+    "valider_famille_objectifs_pilotage": 0,
+    "valider_famille_repartition_charges": 0,
+    "valider_famille_modeles_badge": 0,
+    "valider_famille_jeux_import": 0,
+    "valider_famille_modeles_messages": 0,
+    "valider_famille_bareme_aib": 0,
+    "valider_famille_bareme_its": 0,
+    "valider_configuration_fiscale": 0,
+    "ecrire_bareme_aib": 0,
+    "retransmettre_mecef": 0,
+    "retransmettre_mecef_sans_limite": 0,
+    "trancher_pair": 0,
+    "valider_pair": 0,
+    "valider_etape_surveillant": 0,
+    "valider_etape_daf": 0,
+    "voir_toutes_les_familles_validation": 0
+   },
+   "sage_femme": {
+    "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
+    "corriger_texte_ocr": 0,
+    "voir_toutes_les_validations": 0,
+    "regler_circuit_cloture": 0,
+    "decider_prix": 0,
+    "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
+    "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
+    "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 1,
+    "executer_service_mobile": 1,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
+    "regler_passerelle_sms": 0,
+    "regler_mode_mecef": 0,
+    "regler_imprimante_caisse": 0,
+    "tester_boitier": 0,
+    "emettre_facture_tiers": 0,
+    "corriger_facture_tiers": 0,
+    "adopter_plan_annuel": 0,
+    "valider_commande_stock": 0,
+    "arbitrer_besoins": 0,
+    "traiter_besoins_accordes": 0,
+    "regler_fichiers": 0,
+    "regler_lecture_scans": 0,
+    "dater_prix_passe": 0,
+    "poste_caisse": 0,
+    "poste_pharmacie": 0,
+    "regler_regime_individuel": 0,
+    "regler_planning_personnalise": 0,
+    "ouvrir_fiche_personnel_equipe": 0,
+    "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
+    "exporter_donnees": 1,
+    "confirmer_obligation_fiscale": 0,
+    "imputer_aib": 0,
+    "valider_famille_enquetes": 0,
+    "valider_famille_labo_variables": 0,
+    "valider_famille_pathologies": 0,
+    "valider_famille_imagerie": 0,
+    "valider_famille_checklists_bloc": 0,
+    "valider_famille_actes": 0,
+    "valider_famille_analyses": 0,
+    "valider_famille_valorisation_sage": 0,
+    "valider_famille_objectifs_pilotage": 0,
+    "valider_famille_repartition_charges": 0,
+    "valider_famille_modeles_badge": 0,
+    "valider_famille_jeux_import": 0,
+    "valider_famille_modeles_messages": 0,
+    "valider_famille_bareme_aib": 0,
+    "valider_famille_bareme_its": 0,
+    "valider_configuration_fiscale": 0,
+    "ecrire_bareme_aib": 0,
+    "retransmettre_mecef": 0,
+    "retransmettre_mecef_sans_limite": 0,
+    "trancher_pair": 0,
+    "valider_pair": 0,
+    "valider_etape_surveillant": 0,
+    "valider_etape_daf": 0,
+    "voir_toutes_les_familles_validation": 0
+   },
+   "responsable_assurance": {
+    "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
+    "corriger_texte_ocr": 0,
+    "voir_toutes_les_validations": 0,
+    "regler_circuit_cloture": 0,
+    "decider_prix": 0,
+    "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
+    "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
+    "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 0,
+    "bloc_annuler": 0,
+    "bloc_signer_consentement": 0,
+    "bloc_valider_texte_consentement": 0,
+    "rubriques_chirurgicales": 0,
+    "regler_passerelle_sms": 0,
+    "regler_mode_mecef": 0,
+    "regler_imprimante_caisse": 0,
+    "tester_boitier": 0,
+    "emettre_facture_tiers": 1,
+    "corriger_facture_tiers": 0,
+    "adopter_plan_annuel": 0,
+    "valider_commande_stock": 0,
+    "arbitrer_besoins": 0,
+    "traiter_besoins_accordes": 0,
+    "regler_fichiers": 0,
+    "regler_lecture_scans": 0,
+    "dater_prix_passe": 0,
+    "poste_caisse": 0,
+    "poste_pharmacie": 0,
+    "regler_regime_individuel": 0,
+    "regler_planning_personnalise": 0,
+    "ouvrir_fiche_personnel_equipe": 0,
+    "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
+    "exporter_donnees": 1,
+    "confirmer_obligation_fiscale": 0,
+    "imputer_aib": 0,
+    "valider_famille_enquetes": 0,
+    "valider_famille_labo_variables": 0,
+    "valider_famille_pathologies": 0,
+    "valider_famille_imagerie": 0,
+    "valider_famille_checklists_bloc": 0,
+    "valider_famille_actes": 0,
+    "valider_famille_analyses": 0,
+    "valider_famille_valorisation_sage": 0,
+    "valider_famille_objectifs_pilotage": 0,
+    "valider_famille_repartition_charges": 0,
+    "valider_famille_modeles_badge": 0,
+    "valider_famille_jeux_import": 0,
+    "valider_famille_modeles_messages": 0,
+    "valider_famille_bareme_aib": 0,
+    "valider_famille_bareme_its": 0,
+    "valider_configuration_fiscale": 0,
+    "ecrire_bareme_aib": 0,
+    "retransmettre_mecef": 0,
+    "retransmettre_mecef_sans_limite": 0,
+    "trancher_pair": 0,
+    "valider_pair": 0,
+    "valider_etape_surveillant": 0,
+    "valider_etape_daf": 0,
+    "voir_toutes_les_familles_validation": 0
+   },
+   "responsable_bloc": {
+    "valider_seuil_labo": 0,
+    "valider_seuil_labo_interim": 0,
+    "corriger_texte_ocr": 0,
+    "voir_toutes_les_validations": 0,
+    "regler_circuit_cloture": 0,
+    "decider_prix": 0,
+    "regler_parametres_clinique": 0,
+    "numerotation_modifier": 0,
+    "regler_modalites_versement": 0,
+    "rapprocher_mobile_money": 0,
+    "lancer_mise_a_jour": 0,
+    "rapports_modeles_editer": 0,
+    "fiches_aide_valider": 0,
+    "ouvrir_session_caisse": 0,
+    "cloturer_session_caisse": 0,
+    "valider_cloture_caisse": 0,
+    "valider_remboursement": 0,
+    "approvisionner_caisse": 0,
+    "qualifier_ecart_caisse": 0,
+    "regler_coupures_caisse": 0,
+    "consulter_tableau_mobile": 0,
+    "valider_a_distance": 0,
+    "consulter_service_mobile": 0,
+    "executer_service_mobile": 0,
+    "gerer_appairage": 0,
+    "approuver_acces_eleve": 0,
+    "systeme_administrer": 0,
+    "reprise_poste_emettre": 0,
+    "bloc_programmer": 1,
+    "bloc_annuler": 1,
+    "bloc_signer_consentement": 1,
+    "bloc_valider_texte_consentement": 1,
+    "rubriques_chirurgicales": 0,
+    "regler_passerelle_sms": 0,
+    "regler_mode_mecef": 0,
+    "regler_imprimante_caisse": 0,
+    "tester_boitier": 0,
+    "emettre_facture_tiers": 0,
+    "corriger_facture_tiers": 0,
+    "adopter_plan_annuel": 0,
+    "valider_commande_stock": 0,
+    "arbitrer_besoins": 0,
+    "traiter_besoins_accordes": 0,
+    "regler_fichiers": 0,
+    "regler_lecture_scans": 0,
+    "dater_prix_passe": 0,
+    "poste_caisse": 0,
+    "poste_pharmacie": 0,
+    "regler_regime_individuel": 0,
+    "regler_planning_personnalise": 0,
+    "ouvrir_fiche_personnel_equipe": 0,
+    "confirmer_valeur_attente_personnel": 0,
+    "documents_fiscaux_importer": 0,
+    "certificat_modeles_regler": 0,
+    "certificat_rediger_texte": 0,
+    "sync_declencher": 0,
+    "exporter_donnees": 1,
+    "confirmer_obligation_fiscale": 0,
+    "imputer_aib": 0,
+    "valider_famille_enquetes": 0,
+    "valider_famille_labo_variables": 0,
+    "valider_famille_pathologies": 0,
+    "valider_famille_imagerie": 0,
+    "valider_famille_checklists_bloc": 1,
     "valider_famille_actes": 0,
     "valider_famille_analyses": 0,
     "valider_famille_valorisation_sage": 0,
@@ -15804,6 +19430,26 @@
      "agentadmin": "VIA",
      "direction": "V"
     }
+   },
+   {
+    "id": "releves-temperature",
+    "libelle": "Importation d’une fiche de température (patient hospitalisé)",
+    "ecran": "imp-releves-temperature",
+    "module": "M3",
+    "hotes": [
+     "m3-feuille-temperature"
+    ],
+    "sensibilite": "restreinte",
+    "collections": [
+     "releves"
+    ],
+    "doublon": "refuser",
+    "defaut": {
+     "admin": "VIA",
+     "da": "VIA",
+     "infirmier": "VIA",
+     "direction": "V"
+    }
    }
   ],
   "parRole": {
@@ -15934,6 +19580,11 @@
      1
     ],
     "courriers": [
+     1,
+     1,
+     1
+    ],
+    "releves-temperature": [
      1,
      1,
      1
@@ -16069,6 +19720,11 @@
      1,
      0,
      0
+    ],
+    "releves-temperature": [
+     1,
+     0,
+     0
     ]
    },
    "dm": {
@@ -16198,6 +19854,11 @@
      0
     ],
     "courriers": [
+     0,
+     0,
+     0
+    ],
+    "releves-temperature": [
      0,
      0,
      0
@@ -16333,6 +19994,11 @@
      1,
      1,
      1
+    ],
+    "releves-temperature": [
+     1,
+     1,
+     1
     ]
    },
    "medecin": {
@@ -16462,6 +20128,11 @@
      0
     ],
     "courriers": [
+     0,
+     0,
+     0
+    ],
+    "releves-temperature": [
      0,
      0,
      0
@@ -16597,6 +20268,11 @@
      0,
      0,
      0
+    ],
+    "releves-temperature": [
+     1,
+     1,
+     1
     ]
    },
    "pharmacien": {
@@ -16726,6 +20402,11 @@
      0
     ],
     "courriers": [
+     0,
+     0,
+     0
+    ],
+    "releves-temperature": [
      0,
      0,
      0
@@ -16861,6 +20542,11 @@
      0,
      0,
      0
+    ],
+    "releves-temperature": [
+     0,
+     0,
+     0
     ]
    },
    "stock": {
@@ -16990,6 +20676,11 @@
      0
     ],
     "courriers": [
+     0,
+     0,
+     0
+    ],
+    "releves-temperature": [
      0,
      0,
      0
@@ -17125,6 +20816,11 @@
      0,
      0,
      0
+    ],
+    "releves-temperature": [
+     0,
+     0,
+     0
     ]
    },
    "comptable": {
@@ -17254,6 +20950,11 @@
      1
     ],
     "courriers": [
+     0,
+     0,
+     0
+    ],
+    "releves-temperature": [
      0,
      0,
      0
@@ -17389,6 +21090,11 @@
      0,
      0,
      0
+    ],
+    "releves-temperature": [
+     0,
+     0,
+     0
     ]
    },
    "reception": {
@@ -17518,6 +21224,11 @@
      0
     ],
     "courriers": [
+     0,
+     0,
+     0
+    ],
+    "releves-temperature": [
      0,
      0,
      0
@@ -17653,6 +21364,11 @@
      1,
      1,
      1
+    ],
+    "releves-temperature": [
+     0,
+     0,
+     0
     ]
    },
    "ambulancier": {
@@ -17782,6 +21498,11 @@
      0
     ],
     "courriers": [
+     0,
+     0,
+     0
+    ],
+    "releves-temperature": [
      0,
      0,
      0
@@ -17917,6 +21638,11 @@
      0,
      0,
      0
+    ],
+    "releves-temperature": [
+     0,
+     0,
+     0
     ]
    },
    "echographiste": {
@@ -18046,6 +21772,11 @@
      0
     ],
     "courriers": [
+     0,
+     0,
+     0
+    ],
+    "releves-temperature": [
      0,
      0,
      0
@@ -18181,6 +21912,11 @@
      0,
      0,
      0
+    ],
+    "releves-temperature": [
+     0,
+     0,
+     0
     ]
    },
    "assistant_comptable": {
@@ -18310,6 +22046,11 @@
      0
     ],
     "courriers": [
+     0,
+     0,
+     0
+    ],
+    "releves-temperature": [
      0,
      0,
      0
@@ -18445,6 +22186,11 @@
      0,
      0,
      0
+    ],
+    "releves-temperature": [
+     0,
+     0,
+     0
     ]
    },
    "anesthesiste": {
@@ -18577,6 +22323,11 @@
      0,
      0,
      0
+    ],
+    "releves-temperature": [
+     0,
+     0,
+     0
     ]
    },
    "aide_comptable": {
@@ -18706,6 +22457,559 @@
      0
     ],
     "courriers": [
+     0,
+     0,
+     0
+    ],
+    "releves-temperature": [
+     0,
+     0,
+     0
+    ]
+   },
+   "responsable_radiologie": {
+    "grand-stock": [
+     0,
+     0,
+     0
+    ],
+    "personnel": [
+     0,
+     0,
+     0
+    ],
+    "patients": [
+     0,
+     0,
+     0
+    ],
+    "tarifs": [
+     0,
+     0,
+     0
+    ],
+    "tarifs-produits": [
+     0,
+     0,
+     0
+    ],
+    "analyses-modele": [
+     0,
+     0,
+     0
+    ],
+    "fournisseurs": [
+     0,
+     0,
+     0
+    ],
+    "assureurs": [
+     0,
+     0,
+     0
+    ],
+    "souscripteurs": [
+     0,
+     0,
+     0
+    ],
+    "plan-comptable": [
+     0,
+     0,
+     0
+    ],
+    "soldes-ouverture": [
+     0,
+     0,
+     0
+    ],
+    "produits-referentiel": [
+     0,
+     0,
+     0
+    ],
+    "emplacements": [
+     0,
+     0,
+     0
+    ],
+    "stock-detail-initial": [
+     0,
+     0,
+     0
+    ],
+    "transfert-lignes": [
+     0,
+     0,
+     0
+    ],
+    "inventaire-comptage": [
+     0,
+     0,
+     0
+    ],
+    "natures-facture": [
+     0,
+     0,
+     0
+    ],
+    "centres-couts": [
+     0,
+     0,
+     0
+    ],
+    "catalogue-imagerie": [
+     0,
+     0,
+     0
+    ],
+    "unites-labo": [
+     0,
+     0,
+     0
+    ],
+    "prestataires": [
+     0,
+     0,
+     0
+    ],
+    "garanties": [
+     0,
+     0,
+     0
+    ],
+    "couvertures-assurance": [
+     0,
+     0,
+     0
+    ],
+    "immobilisations": [
+     0,
+     0,
+     0
+    ],
+    "budgets": [
+     0,
+     0,
+     0
+    ],
+    "courriers": [
+     0,
+     0,
+     0
+    ],
+    "releves-temperature": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sage_femme": {
+    "grand-stock": [
+     0,
+     0,
+     0
+    ],
+    "personnel": [
+     0,
+     0,
+     0
+    ],
+    "patients": [
+     0,
+     0,
+     0
+    ],
+    "tarifs": [
+     0,
+     0,
+     0
+    ],
+    "tarifs-produits": [
+     0,
+     0,
+     0
+    ],
+    "analyses-modele": [
+     0,
+     0,
+     0
+    ],
+    "fournisseurs": [
+     0,
+     0,
+     0
+    ],
+    "assureurs": [
+     0,
+     0,
+     0
+    ],
+    "souscripteurs": [
+     0,
+     0,
+     0
+    ],
+    "plan-comptable": [
+     0,
+     0,
+     0
+    ],
+    "soldes-ouverture": [
+     0,
+     0,
+     0
+    ],
+    "produits-referentiel": [
+     0,
+     0,
+     0
+    ],
+    "emplacements": [
+     0,
+     0,
+     0
+    ],
+    "stock-detail-initial": [
+     0,
+     0,
+     0
+    ],
+    "transfert-lignes": [
+     0,
+     0,
+     0
+    ],
+    "inventaire-comptage": [
+     0,
+     0,
+     0
+    ],
+    "natures-facture": [
+     0,
+     0,
+     0
+    ],
+    "centres-couts": [
+     0,
+     0,
+     0
+    ],
+    "catalogue-imagerie": [
+     0,
+     0,
+     0
+    ],
+    "unites-labo": [
+     0,
+     0,
+     0
+    ],
+    "prestataires": [
+     0,
+     0,
+     0
+    ],
+    "garanties": [
+     0,
+     0,
+     0
+    ],
+    "couvertures-assurance": [
+     0,
+     0,
+     0
+    ],
+    "immobilisations": [
+     0,
+     0,
+     0
+    ],
+    "budgets": [
+     0,
+     0,
+     0
+    ],
+    "courriers": [
+     0,
+     0,
+     0
+    ],
+    "releves-temperature": [
+     0,
+     0,
+     0
+    ]
+   },
+   "responsable_assurance": {
+    "grand-stock": [
+     0,
+     0,
+     0
+    ],
+    "personnel": [
+     0,
+     0,
+     0
+    ],
+    "patients": [
+     0,
+     0,
+     0
+    ],
+    "tarifs": [
+     0,
+     0,
+     0
+    ],
+    "tarifs-produits": [
+     0,
+     0,
+     0
+    ],
+    "analyses-modele": [
+     0,
+     0,
+     0
+    ],
+    "fournisseurs": [
+     0,
+     0,
+     0
+    ],
+    "assureurs": [
+     0,
+     0,
+     0
+    ],
+    "souscripteurs": [
+     0,
+     0,
+     0
+    ],
+    "plan-comptable": [
+     0,
+     0,
+     0
+    ],
+    "soldes-ouverture": [
+     0,
+     0,
+     0
+    ],
+    "produits-referentiel": [
+     0,
+     0,
+     0
+    ],
+    "emplacements": [
+     0,
+     0,
+     0
+    ],
+    "stock-detail-initial": [
+     0,
+     0,
+     0
+    ],
+    "transfert-lignes": [
+     0,
+     0,
+     0
+    ],
+    "inventaire-comptage": [
+     0,
+     0,
+     0
+    ],
+    "natures-facture": [
+     0,
+     0,
+     0
+    ],
+    "centres-couts": [
+     0,
+     0,
+     0
+    ],
+    "catalogue-imagerie": [
+     0,
+     0,
+     0
+    ],
+    "unites-labo": [
+     0,
+     0,
+     0
+    ],
+    "prestataires": [
+     0,
+     0,
+     0
+    ],
+    "garanties": [
+     0,
+     0,
+     0
+    ],
+    "couvertures-assurance": [
+     0,
+     0,
+     0
+    ],
+    "immobilisations": [
+     0,
+     0,
+     0
+    ],
+    "budgets": [
+     0,
+     0,
+     0
+    ],
+    "courriers": [
+     0,
+     0,
+     0
+    ],
+    "releves-temperature": [
+     0,
+     0,
+     0
+    ]
+   },
+   "responsable_bloc": {
+    "grand-stock": [
+     0,
+     0,
+     0
+    ],
+    "personnel": [
+     0,
+     0,
+     0
+    ],
+    "patients": [
+     0,
+     0,
+     0
+    ],
+    "tarifs": [
+     0,
+     0,
+     0
+    ],
+    "tarifs-produits": [
+     0,
+     0,
+     0
+    ],
+    "analyses-modele": [
+     0,
+     0,
+     0
+    ],
+    "fournisseurs": [
+     0,
+     0,
+     0
+    ],
+    "assureurs": [
+     0,
+     0,
+     0
+    ],
+    "souscripteurs": [
+     0,
+     0,
+     0
+    ],
+    "plan-comptable": [
+     0,
+     0,
+     0
+    ],
+    "soldes-ouverture": [
+     0,
+     0,
+     0
+    ],
+    "produits-referentiel": [
+     0,
+     0,
+     0
+    ],
+    "emplacements": [
+     0,
+     0,
+     0
+    ],
+    "stock-detail-initial": [
+     0,
+     0,
+     0
+    ],
+    "transfert-lignes": [
+     0,
+     0,
+     0
+    ],
+    "inventaire-comptage": [
+     0,
+     0,
+     0
+    ],
+    "natures-facture": [
+     0,
+     0,
+     0
+    ],
+    "centres-couts": [
+     0,
+     0,
+     0
+    ],
+    "catalogue-imagerie": [
+     0,
+     0,
+     0
+    ],
+    "unites-labo": [
+     0,
+     0,
+     0
+    ],
+    "prestataires": [
+     0,
+     0,
+     0
+    ],
+    "garanties": [
+     0,
+     0,
+     0
+    ],
+    "couvertures-assurance": [
+     0,
+     0,
+     0
+    ],
+    "immobilisations": [
+     0,
+     0,
+     0
+    ],
+    "budgets": [
+     0,
+     0,
+     0
+    ],
+    "courriers": [
+     0,
+     0,
+     0
+    ],
+    "releves-temperature": [
      0,
      0,
      0

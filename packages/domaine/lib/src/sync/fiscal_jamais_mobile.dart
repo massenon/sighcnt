@@ -14,6 +14,8 @@ const Set<String> collectionsFiscalesJamaisMobile = {
   'baremeAib',
   'reglagesAib',
   'imputationsAib',
+  // Parité CBG : la liasse déposée et le classeur de baseline sont des documents financiers (RG-13), jamais vers un téléphone.
+  'documentsFiscaux',
 };
 
 /// Le code du refus d'un lot de tournée qui nomme l'une d'elles.

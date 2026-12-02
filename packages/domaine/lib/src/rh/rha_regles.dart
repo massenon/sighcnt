@@ -1,4 +1,5 @@
-import '../administration/adm_notes_donnees.dart' show admFonctions, admPrimesNs132;
+import '../parametres/listes_reference.dart' show ListesReference;
+import '../organisation/fonctions_clinique.dart' show FonctionsClinique;
 import '../format/format_fr.dart';
 import '../format/js.dart' show arrondiJs;
 import '../format/recherche.dart' show trierPar;
@@ -61,12 +62,12 @@ String rhaTypePlanningTon(Object? id) {
 }
 
 /// `fonctionLabel(id)` : le libellé de `D.FONCTIONS`, ou l'identifiant lui-même s'il est inconnu.
-String rhaFonctionLabel(Object? id) => admFonctions[id] ?? '$id';
+String rhaFonctionLabel(Object? id) => FonctionsClinique.libelle(id).isEmpty ? '$id' : FonctionsClinique.libelle(id);
 
 const List<String> rhaSituations = ['Célibataire', 'Marié(e)', 'Divorcé(e)', 'Veuf(ve)'];
-const List<String> rhaNaturesContrat = ['CDI', 'CDD', 'Stage', 'Prestation'];
-const List<String> rhaPeriodesEssai = ['1 mois', '3 mois', '6 mois'];
-const List<String> rhaNaturesConge = ['Congé annuel', 'Congé de maternité', 'Congé de maladie', 'Absence autorisée', 'Congé exceptionnel'];
+List<String> get rhaNaturesContrat => ListesReference.valeurs('listes.m10.naturesContrat');
+List<String> get rhaPeriodesEssai => ListesReference.valeurs('listes.m10.periodesEssai');
+List<String> get rhaNaturesConge => ListesReference.valeurs('listes.m10.naturesConge');
 
 /// Décisions d'un congé : identifiant → (libellé, ton).
 const Map<String, (String, String)> rhaDecisionsConge = {
@@ -75,8 +76,8 @@ const Map<String, (String, String)> rhaDecisionsConge = {
   'refuse': ('Refusé', 'danger'),
 };
 
-const List<String> rhaNaturesMission = ['Mission', 'Formation', 'Représentation', 'Convoyage'];
-const List<String> rhaMoyensMission = ['Véhicule de service', 'Transport en commun', 'Ambulance', 'Moyen personnel'];
+List<String> get rhaNaturesMission => ListesReference.valeurs('listes.m10.naturesMission');
+List<String> get rhaMoyensMission => ListesReference.valeurs('listes.m10.moyensMission');
 
 /// `STATUTS_MISSION` : (identifiant, libellé, ton).
 const List<(String, String, String)> rhaStatutsMission = [
@@ -98,24 +99,9 @@ const List<(String, String, String)> rhaStatutsMission = [
   return rhaStatutsMission.first;
 }
 
-const List<String> rhaSpecialitesPrestataire = [
-  'Circoncision',
-  'Hydrotubation',
-  'Accouchement',
-  'Analyses spécialisées',
-  'Chirurgie',
-  'Échographie',
-  'Anesthésie',
-];
+List<String> get rhaSpecialitesPrestataire => ListesReference.valeurs('listes.m10.specialitesPrestataire');
 
-const List<String> rhaTypesCouverture = [
-  'CNSS — régime général',
-  'Mutuelle de santé',
-  'Assurance accident du travail',
-  'Assurance maladie complémentaire',
-  'Assurance vie',
-  'Prise en charge clinique (personnel)',
-];
+List<String> get rhaTypesCouverture => ListesReference.valeurs('listes.m10.typesCouverture');
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 // Dates et nombres « à la JavaScript »
@@ -294,7 +280,7 @@ bool _dansMois(Object? date, int annee, int mois) {
 
 int rhaCompter(List<RhaFiche> vacations, String type) => vacations.where((p) => p['type'] == type).length;
 
-/// Montant d'une prime pour une fonction : la ligne COURANTE de la grille datée (`grillePrimes`) ; à défaut, le barème d'origine de la NS 132.
+/// Montant d'une prime pour une fonction : la ligne COURANTE de la grille datée (`grillePrimes`) ; à défaut 0 (aucun montant n'est écrit dans le code).
 /// Pas de date : la grille du jour s'applique (la fiche employé n'en passe pas).
 num rhaMontantPrime(Iterable<RhaFiche> grille, String primeId, Object? fonctionId) {
   for (final g in grille) {
@@ -302,9 +288,6 @@ num rhaMontantPrime(Iterable<RhaFiche> grille, String primeId, Object? fonctionI
       final montants = g['montants'];
       return montants is Map ? rhaNum(montants[fonctionId]) : 0;
     }
-  }
-  for (final p in admPrimesNs132) {
-    if (p.id == primeId) return p.montants['$fonctionId'] ?? 0;
   }
   return 0;
 }
@@ -497,7 +480,7 @@ RhaStatsConges rhaStatsConges(List<RhaFiche> rows) {
 List<String> rhaTexteDecisionConge(RhaFiche c) {
   final nature = '${c['nature']}'.toLowerCase();
   final periode = 'du ${rhaDateFR(c['dateDebut'])} au ${rhaDateFR(c['dateFin'])}';
-  final l = <String>['La Directrice Administrative de la CLINIQUE NASSIERA TOO SARL,'];
+  final l = <String>['La Direction de la CLINIQUE NASSIERA TOO SARL,'];
   if (c['statutConge'] == 'valide') {
     l.add('Accorde à ${c['employe']}, matricule ${c['matricule']}, un $nature de ${c['duree']} jour(s), $periode inclus.');
   } else if (c['statutConge'] == 'refuse') {

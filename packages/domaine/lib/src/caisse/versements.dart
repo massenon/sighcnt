@@ -12,6 +12,7 @@ library;
 
 import '../format/format_fr.dart';
 import '../format/js.dart';
+import 'comptes_caisse.dart' show compteCreditPatientGraine;
 import 'prix_manquant.dart';
 
 /// Le geste réservé de la fiche RBAC qui règle les modalités de versement (jamais un nom de rôle) ; d'origine l'administrateur et la Directrice Administrative.
@@ -19,7 +20,7 @@ const String gesteReglerModalitesVersement = 'regler_modalites_versement';
 
 const List<String> famillesVersement = ['type', 'modalite', 'operateur'];
 
-const String sourceModalitesVersement = 'Proposition à valider : réponses de la Direction du 20/11/2026 (DECISIONS-A-VALIDER, section BI)';
+const String sourceModalitesVersement = 'Proposition à valider : réponses de la Direction (DECISIONS-A-VALIDER, section BI)';
 
 /// Les codes de refus nommés (le moteur refuse aussi, au rejeu de la synchronisation).
 const String versementSuperieurAuDu = 'VERSEMENT_SUPERIEUR_AU_DU';
@@ -56,6 +57,27 @@ List<Map<String, Object?>> semenceModalitesVersement() {
   ];
 }
 
+/// LA MODALITÉ INTÉGRÉE « Crédit patient » (PRD EX-28, Direction, 23/11/2026) : l'UTILISATION d'un crédit patient pour solder une pièce est un versement sans mouvement d'espèces, au compte du crédit
+/// patient (4191 par défaut, jamais le compte de la caisse). Elle n'est PAS un choix de la clinique (jamais proposée par la liste des modalités à la saisie) : seul le geste d'utilisation explicite la
+/// pose ([refusUtilisationCredit]). Le moteur la reconnaît toujours, même quand la collection des modalités est vide ou ne la porte pas, au poste comme à la mère au rejeu.
+const String codeModaliteCreditPatient = 'credit_patient';
+
+/// La fiche de la modalité intégrée, au compte [compte] (le paramètre `caisse.compteCreditPatient` lu par l'appelant).
+Map<String, Object?> modaliteCreditPatientIntegree({String compte = compteCreditPatientGraine}) => {
+      'id': 'MVS-CREDIT-PATIENT',
+      'statut': 'actif',
+      'actif': true,
+      'dateEffet': null,
+      'famille': 'modalite',
+      'code': codeModaliteCreditPatient,
+      'libelle': 'Crédit patient (utilisé)',
+      'compte': compte,
+      'compteLibelle': 'Clients, avances et acomptes reçus',
+      'exigeReference': false,
+      'exigeOperateur': false,
+      'integree': true,
+    };
+
 String _jour(Object? d) => '$d'.length >= 10 ? '$d'.substring(0, 10) : '$d';
 
 /// Les fiches (toutes versions) d'une famille, de la plus ancienne à la plus récente ; une liste vide retombe sur la semence (comme la maquette).
@@ -78,6 +100,7 @@ Map<String, Object?>? modaliteVersementALaDate(List<Map<String, Object?>> fiches
   for (final r in versionsModalitesVersement(fiches, famille)) {
     if (r['code'] == code && (r['dateEffet'] == null || _jour(r['dateEffet']).compareTo(d) <= 0)) v = r;
   }
+  if (v == null && famille == 'modalite' && code == codeModaliteCreditPatient) return modaliteCreditPatientIntegree();
   return v;
 }
 

@@ -20,7 +20,13 @@ import '../labo/res_saisie.dart' show agePatient;
 import '../patients/pat_patients.dart' show patListe;
 import '../patients/pat_releves.dart' show patAnormale;
 import '../securite/sec_donnees.dart' show secDonnees;
+import 'mob_bornes.dart';
+import '../droits/gestes_appairage.dart' show DroitsGestes;
+import '../droits/gestes_mobile.dart' show gesteConsulterTableauMobile;
+import 'mob_direction.dart' show mobFonctionsDirection, mobProfilDirection;
 import 'mob_donnees.dart';
+import 'mob_service.dart' show mobEcranMonService, mobRefusServiceAffecte, mobRefusServiceRequis;
+import 'mob_suite.dart' show mobEcranOuvertAuProfil;
 
 /// Fiche d'une collection telle que le lot la livre (`data` du journal).
 typedef MobFiche = Map<String, Object?>;
@@ -85,24 +91,47 @@ bool mobPeutPrescrire(String fonction, String nature) {
 
 /// Les profils que la console de la mère peut affecter à un mobile : « soignant » (agenda, dossier, notes, prescription) ou « reception »
 /// (réception de secours, qui n'a PAS de fonction de soignant).
-const mobProfils = ['soignant', 'reception'];
+const mobProfils = ['soignant', 'reception', mobProfilDirection];
 
 /// Le contrôle d'un code d'appairage de mobile, à l'émission par la console : refus NOMMÉ (code, motif, geste) ou `null` quand l'affectation est bonne.
 /// Un soignant porte UNE des fonctions de [mobFonctions] ; la réception de secours n'en porte aucune.
-RefusMobile? mobRefusAffectation(String profil, String fonction) {
+RefusMobile? mobRefusAffectation(String profil, String fonction, {DroitsGestes? gestes, String? service}) {
   if (!mobProfils.contains(profil)) {
     return const RefusMobile('profil_requis', 'Choisir le profil du téléphone : soignant ou réception de secours.', 'Choisir un profil avant de générer le code');
+  }
+  // Le service (aile) d'un soignant (23/11/2026) : fixé par le code, jamais par le téléphone ; facultatif, mais inconnu du plan des chambres il est refusé. Seul un soignant porte un service.
+  if ((service ?? '').trim().isNotEmpty && profil != 'soignant') {
+    return const RefusMobile('service_non_applicable', 'Seul un téléphone de soignant porte un service.', 'Laisser le service vide pour ce profil');
+  }
+  if (profil == 'soignant') {
+    final s = mobRefusServiceAffecte(service);
+    if (s != null) return s;
   }
   if (profil == 'reception') {
     return fonction.isEmpty
         ? null
         : const RefusMobile('fonction_non_applicable', 'La réception de secours n’a pas de fonction de soignant.', 'Laisser la fonction vide pour ce profil');
   }
+  if (profil == mobProfilDirection) {
+    // Le téléphone de la Direction (23/11/2026) : la fonction est un rôle qui détient le geste réservé de consultation (matrice en force si [gestes], sinon l'origine) ;
+    // aucun autre rôle ne reçoit le tableau de bord.
+    return fonction.isNotEmpty && (gestes ?? DroitsGestes(fiches: const [])).peut(fonction, gesteConsulterTableauMobile)
+        ? null
+        : RefusMobile('fonction_inconnue', 'Fonction « ${fonction.isEmpty ? 'vide' : fonction} » inconnue pour ce profil : choisir parmi ${mobFonctionsDirection.join(', ')} (rôles qui détiennent le droit de consulter le tableau de bord sur un téléphone).', 'Choisir la fonction de la Direction dans la liste');
+  }
   if (!mobFonctions.contains(fonction)) {
     return RefusMobile('fonction_inconnue', 'Fonction « ${fonction.isEmpty ? 'vide' : fonction} » inconnue : choisir parmi ${mobFonctions.join(', ')}.', 'Choisir la fonction du soignant dans la liste');
   }
+  // ESSAI PILOTÉ DU 25/11/2026 : un soignant dont la fonction ouvre « Mon service », appairé sans service, donnait un téléphone connecté mais inutilisable. Le service est OBLIGATOIRE pour lui.
+  if ((service ?? '').trim().isEmpty && mobServiceRequis(profil, fonction)) return mobRefusServiceRequis;
   return null;
 }
+
+/// LE SERVICE EST-IL OBLIGATOIRE à l'émission du code (essai piloté du 25/11/2026) ? Vrai quand le profil du code porte un service (seul le soignant en porte un, voir
+/// [mobRefusAffectation]) ET que la fonction ouvre l'écran « Mon service » sur le téléphone (écrans du profil du simulateur plus ceux que le logiciel ajoute,
+/// `mobEcransAjoutesAuProfil`). Aucune fonction n'est nommée ici : un médecin, qui n'ouvre pas « Mon service », ne l'exige pas ; la réception et la Direction non plus.
+bool mobServiceRequis(String profil, String fonction) =>
+    profil == 'soignant' && mobFonctions.contains(fonction) && mobEcranOuvertAuProfil(mobProfilSimulateur(fonction), mobEcranMonService);
 
 /// Le contrôle de la fonction ÉCRITE sur une pièce par un mobile soignant, refait par la mère à chaque dépôt avec la fonction qu'ELLE a fixée à
 /// l'appairage ([fixee], lue dans sa table des appareils). `null` : la pièce est recevable (une fonction non déclarée sur la pièce reçoit celle de
@@ -195,26 +224,34 @@ Map<String, String> mobValider(List<MobRegle> regles, Map<String, String> saisie
   return erreurs;
 }
 
-/// Écran « Constantes » : la température est la seule obligatoire.
-const mobReglesConstantes = [
-  MobRegle('temperature', 'La température', requis: true, min: 30, max: 45),
-  MobRegle('sys', 'La systolique', min: 50, max: 260),
-  MobRegle('dia', 'La diastolique', min: 30, max: 160),
-  MobRegle('pouls', 'Le pouls', min: 20, max: 250),
-  MobRegle('fr', 'La FR', min: 5, max: 80),
-  MobRegle('spo2', 'La SpO₂', min: 50, max: 100),
-  MobRegle('poids', 'Le poids', min: 0.5, max: 300),
-];
+/// Une règle de saisie bornée : le libellé vient de la liste blanche des bornes (`mob_bornes.dart`), les bornes des RÉGLAGES en vigueur ([bornes]).
+MobRegle mobRegleBornee(MobBornes bornes, String ecran, String champ, {bool requis = false}) {
+  final d = mobBornesDefs.firstWhere((x) => x.ecran == ecran && x.champ == champ);
+  final i = bornes.intervalle(ecran, champ);
+  return MobRegle(champ, d.libelle, requis: requis, min: i.min, max: i.max);
+}
+
+/// Écran « Constantes » : la température est la seule obligatoire. Les bornes sont celles des réglages du téléphone ([bornes]) ; sans réglage reçu, les valeurs d'attente.
+List<MobRegle> mobReglesConstantesA([MobBornes bornes = MobBornes.attente]) => [
+      mobRegleBornee(bornes, 'constantes', 'temperature', requis: true),
+      for (final c in const ['sys', 'dia', 'pouls', 'fr', 'spo2', 'poids']) mobRegleBornee(bornes, 'constantes', c),
+    ];
+
+/// Les règles de l'écran « Constantes » avec les valeurs d'attente (aucun réglage reçu).
+List<MobRegle> get mobReglesConstantes => mobReglesConstantesA();
 
 /// Écran « Consultation à domicile » : le motif est obligatoire (le diagnostic est un choix, il a toujours une valeur).
 const mobReglesNote = [MobRegle('motif', 'Le motif', requis: true)];
 
-/// Écran « Prescription ».
-const mobReglesPrescription = [
-  MobRegle('med', 'Le médicament', requis: true),
-  MobRegle('poso', 'La posologie', requis: true),
-  MobRegle('duree', 'La durée', requis: true, min: 1, max: 90),
-];
+/// Écran « Prescription » : la durée est bornée par les réglages du téléphone ([bornes]).
+List<MobRegle> mobReglesPrescriptionA([MobBornes bornes = MobBornes.attente]) => [
+      const MobRegle('med', 'Le médicament', requis: true),
+      const MobRegle('poso', 'La posologie', requis: true),
+      mobRegleBornee(bornes, 'prescription', 'duree', requis: true),
+    ];
+
+/// Les règles de l'écran « Prescription » avec les valeurs d'attente.
+List<MobRegle> get mobReglesPrescription => mobReglesPrescriptionA();
 
 /// Le choix « Autre » du diagnostic : il exige sa précision (la FICHE refuse un diagnostic vide : « Rédiger le diagnostic retenu. »).
 const mobDiagnosticAutre = 'Autre (à préciser)';
@@ -247,7 +284,7 @@ String mobNomPatient(MobFiche p) => '${p['nom'] ?? ''} ${p['prenom'] ?? ''}'.tri
 // Constantes
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 
-Map<String, String> mobErreursConstantes(Map<String, String> saisie) => mobValider(mobReglesConstantes, saisie);
+Map<String, String> mobErreursConstantes(Map<String, String> saisie, {MobBornes bornes = MobBornes.attente}) => mobValider(mobReglesConstantesA(bornes), saisie);
 
 /// La fiche des constantes que le mobile écrit (collection `constantes`, famille B : une LIGNE de plus, jamais une modification). Mêmes champs que
 /// le relevé de l'accueil du poste (`tensionSys`, `tensionDia`, `tension`, `fr`, `spo2`) : la mère les range avec les siens.
@@ -257,8 +294,9 @@ Map<String, Object?> mobChampsConstantes({
   required Map<String, String> saisie,
   required String acteur,
   required DateTime maintenant,
+  MobBornes bornes = MobBornes.attente,
 }) {
-  final erreurs = mobErreursConstantes(saisie);
+  final erreurs = mobErreursConstantes(saisie, bornes: bornes);
   if (erreurs.isNotEmpty) throw _refusSaisie(erreurs);
   num? n(String k) {
     final v = (saisie[k] ?? '').trim();
@@ -436,7 +474,7 @@ List<MobProduit> mobProduitsPrescriptibles(Iterable<MobFiche> produits) {
 
 /// Le message d'un stock insuffisant : celui du refus de la pharmacie à la maquette (code `STOCK_INSUFFISANT`, « Stock disponible : 4 ; demandé : 6 (RG-03). »).
 String mobMotifStock(String designation, num dispo, num demande) =>
-    'Stock insuffisant pour « $designation » : disponible : ${_nombre(dispo)} ; demandé : ${_nombre(demande)} (RG-03).';
+    'Stock insuffisant pour « $designation » : disponible : ${_nombre(dispo)} ; demandé : ${_nombre(demande)}.';
 
 /// Le geste du refus de stock, repris de la maquette.
 const mobGesteStock = 'Corriger la quantité ou demander un transfert du gros.';
@@ -453,8 +491,9 @@ Map<String, Object?> mobChampsOrdonnance({
   required String fonction,
   required DateTime maintenant,
   required Iterable<MobFiche> produits,
+  MobBornes bornes = MobBornes.attente,
 }) {
-  final erreurs = mobValider(mobReglesPrescription, saisie);
+  final erreurs = mobValider(mobReglesPrescriptionA(bornes), saisie);
   final q = (saisie['quantite'] ?? '').trim();
   final quantite = q.isEmpty ? null : _nombreJs(q);
   if (q.isEmpty) {
@@ -627,7 +666,7 @@ const mobLibellesCouverture = {
 };
 
 /// Le texte qui accompagne une carte non valide : la facturation sera intégrale au patient.
-const mobExplicationCarteNonValide = 'La prise en charge ne s’applique pas : facturation intégrale au patient (RG-09).';
+const mobExplicationCarteNonValide = 'La prise en charge ne s’applique pas : facturation intégrale au patient.';
 
 MobCouverture mobCouvertureDe(MobFiche patient, DateTime maintenant) {
   if (!agVrai(patient['assureur'])) return MobCouverture.nonAssure;

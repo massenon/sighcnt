@@ -7,6 +7,7 @@ import 'cfa_imagerie.dart';
 import 'cfa_organisation.dart';
 import 'cfa_pieces.dart';
 import 'cfa_rappels.dart';
+import 'cfg_fiches_aide.dart';
 import 'cft_tarifs.dart';
 import 'cfb_centres.dart';
 import 'cfb_compte.dart';
@@ -16,6 +17,7 @@ import 'cfb_notifications.dart';
 import 'cfb_regles.dart';
 import 'cfb_systeme.dart';
 import 'cfg_bareme_aib.dart';
+import 'cfg_validations_aib.dart';
 import 'cfg_pair.dart';
 import 'cfg_sms.dart';
 import 'cfg_smtp.dart';
@@ -33,6 +35,7 @@ final Map<String, ConstruireEcran> ecransCFG = {
   'cfg-types-piece': (c, cfg) => const EcranTypesPiece(),
   'cfg-certificats': (c, cfg) => const EcranCertificats(),
   'cfg-rappels': (c, cfg) => const EcranRappels(),
+  'cfg-fiches-aide': (c, cfg) => const EcranFichesAide(),
   'cfg-imagerie-catalogue': (c, cfg) => const EcranImagerieCatalogue(),
   'cfg-natures-facture': (c, cfg) => const EcranNaturesFacture(),
   // CFG (B)
@@ -45,6 +48,7 @@ final Map<String, ConstruireEcran> ecransCFG = {
   'cfg-modules': (c, cfg) => const EcranModules(),
   'cfg-systeme': (c, cfg) => EcranSysteme(estMere: cfg.estMere),
   'cfg-bareme-aib': (c, cfg) => const EcranBaremeAib(),
+  'cfg-validations-aib': (c, cfg) => const EcranValidationsAib(),
   'cfg-pair': (c, cfg) => const EcranPair(),
   'cfg-smtp': (c, cfg) => const EcranSmtp(),
   'cfg-sms': (c, cfg) => const EcranPasserelleSms(),

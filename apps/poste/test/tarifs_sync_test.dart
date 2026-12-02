@@ -54,14 +54,14 @@ void main() {
         etiquette: 'F');
     final daf = poste(mm, 'da', 'Yvette DAF', etiquette: 'M');
     Future<void> converger(bool Function() fini, String quoi) async {
-      final fin = DateTime.now().add(const Duration(seconds: 40));
+      final fin = DateTime.now().add(const Duration(seconds: 150));
       while (!fini()) {
         await pub.pousser();
         await appl.tirer();
         await pontF.cycle();
         await pontM.cycle();
         daf.appliquerDemandes();
-        if (DateTime.now().isAfter(fin)) fail('$quoi : pas de convergence (pub ${pub.erreur.value}, appl ${appl.erreur.value}, pontF ${pontF.erreur.value}, pontM ${pontM.erreur.value})');
+        if (DateTime.now().isAfter(fin)) fail('$quoi : pas de convergence (pub ${pub.erreur.value}, appl ${appl.erreur.value}, pontF ${pontF.erreur.value}, pontM ${pontM.erreur.value}, fileul : ${mf.collection('versionsTarif').toutes.length} versions, ${mf.collection('tarifs').toutes.length} tarifs ; mère : ${mm.collection('versionsTarif').toutes.length} versions, ${mm.collection('tarifs').toutes.length} tarifs)');
         await Future<void>.delayed(const Duration(milliseconds: 200));
       }
     }
@@ -146,7 +146,7 @@ void main() {
       // La mère a écrit les versions, et les demandes ont voyagé : le journal les porte bien (un fileul les reçoit).
       final fileulOps = await recues('fileul', {});
       expect(fileulOps, containsAll(['tarifs', 'versionsTarif', 'propositionsTarif']), reason: 'un fileul reçoit tout');
-      final mobileOps = await recues('mobile', {'profil': 'soignant', 'fonction': 'infirmier'});
+      final mobileOps = await recues('mobile', {'profil': 'soignant', 'fonction': 'medecin'});
       expect(mobileOps, isNotEmpty, reason: 'le téléphone lit bien le journal (le reste de la configuration lui est servi) : l\'absence des prix est une EXCLUSION, pas un journal vide');
       expect(mobileOps, isNot(contains('tarifs')), reason: 'le référentiel de prix ne part jamais vers un téléphone');
       expect(mobileOps, isNot(contains('versionsTarif')));

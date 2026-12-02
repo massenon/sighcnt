@@ -8,6 +8,7 @@ import '../../kit/kit.dart';
 import '../../kit/validation_poste.dart';
 import '../../shell/contexte_ecran.dart';
 import '../cfg/tarifs_ecran.dart';
+import '../m1/elements_medicaux.dart' show enrichirElementsMedicaux;
 import 'stock_commun.dart';
 import 'stock_crud.dart';
 import 'stock_prix_achat.dart';
@@ -31,7 +32,7 @@ class EcranProduitsStock extends StatelessWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'RG-02 — le prix de vente des médicaments est égal au prix d’achat : aucune marge bénéficiaire n’est appliquée, sauf exception validée et tracée par la Direction.';
+      'Le prix de vente des médicaments est égal au prix d’achat : aucune marge bénéficiaire n’est appliquée, sauf exception validée et tracée par la Direction.';
 
   @override
   Widget build(BuildContext context) {
@@ -177,9 +178,13 @@ class EcranProduitsStock extends StatelessWidget with EcranMaquette {
           'seuilAlerte': '10',
           'unite': 'Unité'
         },
-        transformer: (_, v) => transformerProduit(v),
+        transformer: (_, v) {
+          enrichirElementsMedicaux(c.magasin, allergies: patListe(v['allergenes']));
+          return transformerProduit(v);
+        },
         // À la MODIFICATION la fiche ne reçoit NI prix d'achat NI prix de vente de ce formulaire (ils se proposent : version ajoutée, jamais réécriture). Le calcul du CUMP part du prix tenu.
         transformerExistante: (_, v, existante) {
+          enrichirElementsMedicaux(c.magasin, allergies: patListe(v['allergenes']));
           if (existante == null) return transformerProduit(v);
           final f = {
             ...transformerProduit({
@@ -255,7 +260,7 @@ List<ChampDef> _champs(Magasin m, bool edition) => [
             type: TypeChamp.nombre,
             requis: true,
             aide:
-                'Obligatoire, strictement positif. RG-02 : sert également de prix de vente pour les médicaments. Un article sans prix d’achat ne se crée pas.'),
+                'Obligatoire, strictement positif. Sert également de prix de vente pour les médicaments. Un article sans prix d’achat ne se crée pas.'),
         const ChampDef(
             nom: 'prixVente',
             libelle: 'Prix de vente (FCFA)',
@@ -282,6 +287,14 @@ List<ChampDef> _champs(Magasin m, bool edition) => [
           libelle: 'Emplacement (rayon / casier)',
           col: ColChamp.plein),
       ChampDef(
+          nom: 'allergenes',
+          libelle: 'Substances / allergènes concernés',
+          type: TypeChamp.multiselect,
+          col: ColChamp.plein,
+          options: [for (final a in patAllergies) if (a != patAucuneAllergie) OptionChamp(a)],
+          saisieLibre: true,
+          aide: 'Les allergies du référentiel que ce produit touche : la délivrance est REFUSÉE (ALLERGIE_PATIENT) quand le patient porte l’une d’elles. Une substance saisie ici entre au référentiel des allergies pour les saisies suivantes.'),
+      ChampDef(
           nom: 'fournisseur',
           libelle: 'Fournisseur habituel',
           type: TypeChamp.select,
@@ -303,7 +316,7 @@ String? _refuserCreation(Map<String, Object?> v) {
     return '${r.code} : ${r.motif}. ${r.geste}';
   }
   if (v['categorie'] == tarCategorieSansMarge && vente != null && vente != achat) {
-    return 'RG-02 : un médicament se facture au prix d’achat, sans marge : son prix de vente (${nombre(vente)}) ne peut pas différer de son prix d’achat (${nombre(achat)}). Laisser le prix de vente vide.';
+    return 'Un médicament se facture au prix d’achat, sans marge : son prix de vente (${nombre(vente)}) ne peut pas différer de son prix d’achat (${nombre(achat)}). Laisser le prix de vente vide.';
   }
   return null;
 }

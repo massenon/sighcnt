@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sigh_domaine/sigh_domaine.dart' show tarMigrer;
+import 'package:sigh_domaine/sigh_domaine.dart' show tarMigrer, demRenseignementsCliniques;
 import 'package:sigh_poste/core/config_poste.dart';
 import 'package:sigh_poste/core/donnees_navigation.dart';
 import 'package:sigh_poste/donnees/magasin.dart';
@@ -244,7 +244,7 @@ void main() {
   });
 
   group('m5-demandes — registre, file des prélèvements, création', () {
-    cas('file des prélèvements : « Prendre en charge » ne touche que les demandes encore en attente, et clôt la tâche (E146)', (t) async {
+    cas('file des prélèvements : « Prendre en charge » ne touche que les demandes encore en attente, et clôt la tâche', (t) async {
       final m = magasin(demandes: [
         dem('LAB-1', 'en_attente', plus: {'ordonnanceId': 'ORD-9'}),
         dem('LAB-2', 'en_attente', plus: {'ordonnanceId': 'ORD-9'}),
@@ -312,7 +312,7 @@ void main() {
       await choisir(t, 'analyseCode', 'L02 — ASLO');
       await toucher(t, find.widgetWithText(BoutonSigh, 'Créer'));
       final d = m.collection('demandesAnalyses').actives.first;
-      expect(d['reference'], 'LAB-00008', reason: 'le plus grand rang du registre + 1, pas un compteur de page (E142)');
+      expect(d['reference'], 'LAB-00008', reason: 'le plus grand rang du registre + 1, pas un compteur de page');
       expect(d['codeAnalyse'], '00013-2026');
       expect(d['analyse'], 'ASLO');
       expect(d['prix'], 4000);
@@ -321,9 +321,22 @@ void main() {
       expect(d['urgent'], false);
       expect(d['etatAnalyse'], 'en_attente');
       expect((d['dateHeure'] as String).startsWith('2026-10-30T00:00'), isTrue);
-      expect(find.text('Nouveau demande d’analyse créé.'), findsOneWidget);
+      expect(find.text('Nouvelle demande d’analyse créée.'), findsOneWidget);
       expect(find.text('LAB-00008'), findsWidgets);
       expect(m.collection('patients').toutes.length, 1, reason: 'aucun dossier créé');
+    });
+
+    cas('Nouveau : les RENSEIGNEMENTS CLINIQUES du prescripteur s’écrivent sur la demande, et la rubrique du compte rendu les reprend', (t) async {
+      final m = avecRegistre();
+      await ouvrir(t, m, 'm5-demandes');
+      await toucher(t, find.widgetWithText(BoutonSigh, 'Nouveau'));
+      await choisir(t, 'patientCode', 'CNT/1/26 — DOSSOU Aline');
+      await choisir(t, 'analyseCode', 'L02 — ASLO');
+      await saisir(t, 'renseignementsCliniques', 'Angine à répétition, fièvre depuis 3 jours');
+      await toucher(t, find.widgetWithText(BoutonSigh, 'Créer'));
+      final d = m.collection('demandesAnalyses').actives.first;
+      expect(d['renseignementsCliniques'], 'Angine à répétition, fièvre depuis 3 jours');
+      expect(demRenseignementsCliniques(d), 'Angine à répétition, fièvre depuis 3 jours');
     });
 
     cas('patient adressé de l\'extérieur : son dossier naît (âge déclaré daté), la demande le désigne', (t) async {
@@ -366,7 +379,7 @@ void main() {
       expect(find.widgetWithText(BoutonSigh, 'Créer'), findsOneWidget);
     });
 
-    cas('Modifier : la référence et le code d\'analyse déjà attribués sont CONSERVÉS (E149)', (t) async {
+    cas('Modifier : la référence et le code d\'analyse déjà attribués sont CONSERVÉS', (t) async {
       final m = avecRegistre();
       await ouvrir(t, m, 'm5-demandes');
       await toucher(t, find.byTooltip('Modifier'));
@@ -381,7 +394,7 @@ void main() {
       expect(find.text('Modification enregistrée.'), findsOneWidget);
     });
 
-    cas('archiver est annulable (RG-14) et le profil sans droit d\'annuler n\'a pas la commande', (t) async {
+    cas('archiver est annulable et le profil sans droit d\'annuler n\'a pas la commande', (t) async {
       final m = avecRegistre();
       await ouvrir(t, m, 'm5-demandes');
       await toucher(t, find.byTooltip('Archiver'));
@@ -408,7 +421,7 @@ void main() {
           dem('LAB-M4', 'valide', plus: {'secteurDemandeur': 'MATERNITÉ', 'statut': 'archive'}),
         ]);
 
-    cas('maternité : le service se lit dans le secteur ET dans le libellé (E145)', (t) async {
+    cas('maternité : le service se lit dans le secteur ET dans le libellé', (t) async {
       await ouvrir(t, jeu(), 'm5-demandes-maternite');
       for (final r in ['LAB-M1', 'LAB-M2', 'LAB-M3']) {
         expect(find.text(r), findsWidgets, reason: r);

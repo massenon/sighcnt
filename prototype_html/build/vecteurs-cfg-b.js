@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
-const JEU = path.resolve(ROOT, '..', 'apps', 'poste', 'assets', 'donnees', 'jeu');
+const JEU = path.resolve(ROOT, '..', 'apps', 'poste', 'test', 'fixtures', 'jeu_demo');
 const NOMS_JEU = fs.readdirSync(JEU).filter((f) => f.endsWith('.json') && f !== 'referentiels.json').map((f) => f.replace(/\.json$/, ''));
 
 (async () => {
@@ -132,7 +132,7 @@ const NOMS_JEU = fs.readdirSync(JEU).filter((f) => f.endsWith('.json') && f !== 
       SIGH.nav.invaliderModules && SIGH.nav.invaliderModules();
     }, jeu);
 
-    const sortie = { _doc: 'ENGENDRÉ par prototype_html/build/vecteurs-cfg-b.js — ne pas éditer. Horloge : 30/10/2026 10 h. Jeu : apps/poste/assets/donnees/jeu.' };
+    const sortie = { _doc: 'ENGENDRÉ par prototype_html/build/vecteurs-cfg-b.js — ne pas éditer. Horloge : 30/10/2026 10 h. Jeu : apps/poste/test/fixtures/jeu_demo.' };
     /* SIGH_SECTIONS=modules,poste : ne rejoue QUE ces sections et les FOND dans le fichier existant (les autres restent telles quelles). Sert à rattraper une
        section qui suit le manifeste (modules) sans toucher aux autres, que le domaine porte sur une version antérieure de la maquette. */
     const SECTIONS = (process.env.SIGH_SECTIONS || '').split(',').map((x) => x.trim()).filter(Boolean);

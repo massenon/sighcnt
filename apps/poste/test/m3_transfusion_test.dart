@@ -14,7 +14,7 @@ import 'parite/extracteur.dart';
 /// `m3-transfusion` : l'écran rejoue les vecteurs de la maquette (`hospitalisation.json`, groupe `transfusion`, tiré de l'écran réel piloté dans
 /// Chrome). Écart E366 : la commande « Modifier » de la maquette plante, elle est ABSENTE ici.
 final v = dico(lireVecteurs('hospitalisation.json')['transfusion']);
-final soignants = liste(jsonDecode(File('assets/donnees/jeu/soignants.json').readAsStringSync()));
+final soignants = liste(jsonDecode(File('test/fixtures/jeu_demo/soignants.json').readAsStringSync()));
 
 Magasin magasin() => Magasin({
       'surveillancesTransfusion': [for (final x in liste(v['jeu'])) {...x}],
@@ -38,7 +38,8 @@ void main() {
       expect(sans(w.valeur), sans(k['valeur']), reason: '${k['libelle']}');
       expect(w.indice, k['indice'], reason: 'indice ${k['libelle']}');
     }
-    final lignes = (dico((ecran['tableaux'] as List).single)['lignes'] as List).cast<List>();
+    // Le vecteur de la maquette porte en tête la colonne des cases de sélection (lot EXP, vide) : le tableau du poste la porte à part.
+    final lignes = [for (final l in (dico((ecran['tableaux'] as List).single)['lignes'] as List)) (l as List).sublist(1)];
     final tab = t.widget<TableauSigh>(find.byType(TableauSigh));
     expect(tab.lignes.length, lignes.length);
     for (var i = 0; i < lignes.length; i++) {
@@ -56,7 +57,7 @@ void main() {
     expect(find.text('5 / 8'), findsOneWidget);
   });
 
-  cas('transfusion : « Modifier » est ABSENT (E366 : la commande de la maquette plante), Consulter et Archiver restent', (t) async {
+  cas('transfusion : « Modifier » est ABSENT (la commande de la maquette plante), Consulter et Archiver restent', (t) async {
     await ouvrir(t, magasin(), 'm3-transfusion');
     expect(find.byTooltip('Modifier'), findsNothing);
     expect(find.byTooltip('Consulter'), findsWidgets);
@@ -97,7 +98,7 @@ void main() {
     await toucher(t, find.widgetWithText(BoutonSigh, 'Enregistrer'));
     final att = dico(dico(dico(v['creation'])['partielle'])['fiche']);
     final f = m.collection('surveillancesTransfusion').actives.first;
-    expect(f['reference'], 'TRF-0004', reason: 'série lue sur le registre (E360) : après TRF-0001 et TRF-0002 archivée ou non, jamais TRF-0001');
+    expect(f['reference'], 'TRF-0004', reason: 'série lue sur le registre : après TRF-0001 et TRF-0002 archivée ou non, jamais TRF-0001');
     expect(f['releves'], 4);
     expect(f['attendus'], 8);
     expect(f['valeurs'], att['valeurs']);

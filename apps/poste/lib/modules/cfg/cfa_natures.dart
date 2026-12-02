@@ -4,6 +4,7 @@ import 'package:sigh_domaine/sigh_domaine.dart';
 
 import '../../core/jetons_shell.dart';
 import '../../kit/kit.dart';
+import '../../kit/sigle_unique.dart';
 import '../../shell/contexte_ecran.dart';
 import 'cfa_commun.dart';
 
@@ -32,7 +33,7 @@ class EcranNaturesFacture extends StatelessWidget with EcranMaquette {
   Widget build(BuildContext context) {
     final c = ContexteEcran.of(context);
     final col = c.magasin.collection('naturesFacture');
-    final secteurs = cfaSecteursActivite(c.magasin);
+    final secteurs = cfaSecteursActivite();
     return ListenableBuilder(
         listenable: col,
         builder: (ctx, _) {
@@ -43,6 +44,7 @@ class EcranNaturesFacture extends StatelessWidget with EcranMaquette {
             const SizedBox(height: 16),
             CfaTableau(
               collection: 'naturesFacture',
+              sigle: const SigleUnique(champ: 'code', champLibelle: 'libelle', champsSens: ['secteur'], entite: 'nature de facture'),
               titre: 'Natures proposées à l’émission',
               entite: 'Nature',
               libelleNouveau: 'Nouveau',

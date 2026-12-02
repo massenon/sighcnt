@@ -31,7 +31,7 @@ List<M> fl(Object? v) => [for (final x in (v as List)) obj(x)];
 final donnees = DonneesNavigation.depuisDossier();
 final auj = DateTime(2026, 10, 30, 10);
 
-List<M> jeu(String nom) => fl(jsonDecode(File('assets/donnees/jeu/$nom.json').readAsStringSync()));
+List<M> jeu(String nom) => fl(jsonDecode(File('test/fixtures/jeu_demo/$nom.json').readAsStringSync()));
 
 M? fiche(String id) {
   final f = File('../../docs/architecture/ecrans/$id.json');
@@ -132,6 +132,9 @@ const ecartsAssumes = <String, List<String>>{
   'auth-forgot': ['cette page n’enregistre aucune demande'],
   'auth-reset': ['maquette : cette page ne modifie aucun mot de passe'],
   'auth-2fa': ['maquette non branchée'],
+  // Écart voulu (26/11/2026, Direction) : « Baseline 2025 » devient « Exercice de référence » : le plan du site n'écrit plus l'ancien libellé de la maquette.
+  // Le total d'écrans du pied se dérive du manifeste adapté par la Direction (écrans ajoutés, lien « Importation de données »).
+  'plan-du-site': ['baseline', 'écrans métier recensés au manifeste'],
 };
 
 const ecrans = ['index', 'auth-forgot', 'auth-reset', 'auth-2fa', 'auth-lock', 'error-404', 'error-403', 'plan-du-site', 'enquete-publique'];

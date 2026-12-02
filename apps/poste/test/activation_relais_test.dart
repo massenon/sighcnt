@@ -8,7 +8,7 @@ import 'package:sigh_sync/sigh_sync.dart';
 
 class _RelaisActivation implements RelaisMere {
   @override
-  Future<void> activer({required String uuid, required String etiquette, required bool remplacer}) async {}
+  Future<void> activer({required String uuid, required String etiquette, required bool remplacer, String? confirmation}) async {}
   @override
   Future<void> desactiver(String uuid) async {}
 }

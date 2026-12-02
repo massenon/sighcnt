@@ -76,8 +76,8 @@ void main() {
     }
   });
 
-  test('RG-02 : un médicament ne se vend ni au-dessus NI au-dessous de son prix d\'achat ; égal, c\'est accepté ; hors médicament le prix de vente propre est libre', () {
-    final med = cas.firstWhere((c) => c['nom'] == 'RG-02 : un médicament avec un prix de vente différent');
+  test('Un médicament ne se vend ni au-dessus NI au-dessous de son prix d\'achat ; égal, c\'est accepté ; hors médicament le prix de vente propre est libre', () {
+    final med = cas.firstWhere((c) => c['nom'] == 'Un médicament avec un prix de vente différent');
     final etat = (med['avant'] as Map).cast<String, Object?>(), code = '${med['code']}';
     final achat = (liste(etat['produits']).first['prixAchat'] as num).toInt() + 10;
     DemandeProduit d(int? vente) => DemandeProduit(code: code, prixAchat: achat, prixVente: vente, dateEffet: '2026-08-20', motif: 'x');

@@ -621,20 +621,20 @@
     }
    ],
    "boutons": [
-    "Tous les admissions6",
+    "Toutes les admissions6",
     "Archivés1",
     "Colonnes",
     "Exporter",
     "Nouveau",
+    "Cocher les 6 lignes filtrées",
+    "Exporter la sélection",
     "Imprimer la sélection",
     "Archiver",
     "Tout désélectionner",
     "Consulter",
     "Imprimer l’état",
     "Modifier",
-    "Archiver",
-    "Consulter",
-    "Imprimer l’état"
+    "Archiver"
    ],
    "filtres": [
     [
@@ -686,7 +686,7 @@
    ]
   },
   "tiroirSolde": {
-   "texte": "TCHANE Bertine H00001 Référence H00001 Patient TCHANE Bertine Dossier CNT/1/25 Lit A1 LIT1 Chambre Standard Date d’entrée 06/08/2026 Date de sortie En cours Durée 10 jour(s) Diagnostic d’entrée Diagnostic 1 Symptômes Symptômes 1 Prise en charge Plus de 8h Infirmier référent GARBA Yahouza Statut En cours RG-06 — Reste à régler : 7 500 FCFA avant finalisation de la sortie. Imprimer Modifier Archiver",
+   "texte": "TCHANE Bertine H00001 Référence H00001 Patient TCHANE Bertine Dossier CNT/1/25 Lit A1 LIT1 Chambre Standard Date d’entrée 06/08/2026 Date de sortie En cours Durée 10 jour(s) Diagnostic d’entrée Diagnostic 1 Symptômes Symptômes 1 Prise en charge Plus de 8h Infirmier référent GARBA Yahouza Statut En cours Reste à régler : 7 500 FCFA avant finalisation de la sortie. Imprimer Modifier Archiver",
    "boutons": [
     "Fermer",
     "Imprimer",
@@ -695,7 +695,7 @@
    ]
   },
   "tiroirApure": {
-   "texte": "BAKO Boukari H00002 Référence H00002 Patient BAKO Boukari Dossier CNT/2/26 Lit C1 LIT1 Chambre VIP Date d’entrée 14/08/2026 Date de sortie En cours Durée 2 jour(s) Diagnostic d’entrée Diagnostic 2 Symptômes Symptômes 2 Prise en charge Moins de 8h Infirmier référent GARBA Yahouza Statut En cours RG-06 — Situation financière apurée. Imprimer Modifier Archiver",
+   "texte": "BAKO Boukari H00002 Référence H00002 Patient BAKO Boukari Dossier CNT/2/26 Lit C1 LIT1 Chambre VIP Date d’entrée 14/08/2026 Date de sortie En cours Durée 2 jour(s) Diagnostic d’entrée Diagnostic 2 Symptômes Symptômes 2 Prise en charge Moins de 8h Infirmier référent GARBA Yahouza Statut En cours Situation financière apurée. Imprimer Modifier Archiver",
    "boutons": [
     "Fermer",
     "Imprimer",
@@ -959,12 +959,12 @@
    "cree": {
     "toasts": [
      [
-      "Nouveau admission créé.",
+      "Nouvelle admission créée.",
       "H00008"
      ]
     ],
     "fiche": {
-     "id": "ADMxmsvmvr400b6p5",
+     "id": "ADMxmsvmvr40bxqvg",
      "statut": "en_cours",
      "patientCode": "CNT/2/26",
      "lit": "A1 LIT2",
@@ -983,7 +983,7 @@
    },
    "deuxieme": {
     "fiche": {
-     "id": "ADMxmsvmvr40jnl17",
+     "id": "ADMxmsvmvr40bhwmw",
      "statut": "en_cours",
      "patientCode": "CNT/3/26",
      "lit": "B3 LIT1",
@@ -1128,7 +1128,7 @@
   },
   "etatFinal": [
    {
-    "id": "ADMxmsvmvr40jnl17",
+    "id": "ADMxmsvmvr40bhwmw",
     "statut": "en_cours",
     "patientCode": "CNT/3/26",
     "lit": "B3 LIT1",
@@ -1146,7 +1146,7 @@
     "_creeLe": "2026-08-16T10:00:00.000Z"
    },
    {
-    "id": "ADMxmsvmvr400b6p5",
+    "id": "ADMxmsvmvr40bxqvg",
     "statut": "en_cours",
     "patientCode": "CNT/2/26",
     "lit": "A1 LIT2",
@@ -1311,6 +1311,7 @@
    "tableaux": [
     {
      "entetes": [
+      "",
       "LIT",
       "CHAMBRE",
       "AILE / SERVICE",
@@ -1322,6 +1323,7 @@
      ],
      "lignes": [
       [
+       "",
        "A1 LIT1",
        "A1",
        "Aile A — Médecine",
@@ -1332,6 +1334,7 @@
        "—"
       ],
       [
+       "",
        "A1 LIT2",
        "A1",
        "Aile A — Médecine",
@@ -1342,6 +1345,7 @@
        "16/08/2026"
       ],
       [
+       "",
        "A2 LIT1",
        "A2",
        "Aile A — Médecine",
@@ -1352,6 +1356,7 @@
        "—"
       ],
       [
+       "",
        "A2 LIT2",
        "A2",
        "Aile A — Médecine",
@@ -1362,6 +1367,7 @@
        "06/08/2026"
       ],
       [
+       "",
        "A3 LIT1",
        "A3",
        "Aile A — Médecine",
@@ -1372,6 +1378,7 @@
        "—"
       ],
       [
+       "",
        "A3 LIT2",
        "A3",
        "Aile A — Médecine",
@@ -1382,6 +1389,7 @@
        "10/08/2026"
       ],
       [
+       "",
        "A4 LIT1",
        "A4",
        "Aile A — Médecine",
@@ -1392,6 +1400,7 @@
        "—"
       ],
       [
+       "",
        "A4 LIT2",
        "A4",
        "Aile A — Médecine",
@@ -1402,6 +1411,7 @@
        "—"
       ],
       [
+       "",
        "B1 LIT1",
        "B1",
        "Aile B — Maternité",
@@ -1412,6 +1422,7 @@
        "—"
       ],
       [
+       "",
        "B1 LIT2",
        "B1",
        "Aile B — Maternité",
@@ -1422,6 +1433,7 @@
        "—"
       ],
       [
+       "",
        "B2 LIT1",
        "B2",
        "Aile B — Maternité",
@@ -1432,6 +1444,7 @@
        "—"
       ],
       [
+       "",
        "B2 LIT2",
        "B2",
        "Aile B — Maternité",
@@ -1442,6 +1455,7 @@
        "—"
       ],
       [
+       "",
        "B3 LIT1",
        "B3",
        "Aile B — Maternité",
@@ -1452,6 +1466,7 @@
        "16/08/2026"
       ],
       [
+       "",
        "B3 LIT2",
        "B3",
        "Aile B — Maternité",
@@ -1462,6 +1477,7 @@
        "—"
       ],
       [
+       "",
        "C1 LIT1",
        "C1",
        "Aile C — VIP",
@@ -1472,6 +1488,7 @@
        "14/08/2026"
       ],
       [
+       "",
        "C2 LIT1",
        "C2",
        "Aile C — VIP",
@@ -1482,6 +1499,7 @@
        "—"
       ],
       [
+       "",
        "C3 LIT1",
        "C3",
        "Aile C — VIP",
@@ -1492,6 +1510,7 @@
        "—"
       ],
       [
+       "",
        "D1 LIT1",
        "D1",
        "Aile D — VVIP",
@@ -1502,6 +1521,7 @@
        "16/08/2026"
       ],
       [
+       "",
        "D2 LIT1",
        "D2",
        "Aile D — VVIP",
@@ -1521,6 +1541,9 @@
     "Colonnes",
     "Exporter",
     "Imprimer le plan",
+    "Cocher les 19 lignes filtrées",
+    "Exporter la sélection",
+    "Imprimer la sélection",
     "Tout désélectionner"
    ],
    "filtres": [
@@ -1785,7 +1808,7 @@
     ]
    },
    "tiroirLong": {
-    "texte": "N’TCHA Yacoubou CNT/3/26 — Lit A3 LIT2 Dossier CNT/3/26 Lit A3 LIT2 Chambre Standard Date d’entrée 10/08/2026 Durée de séjour 6 jour(s) Diagnostic d’entrée Diagnostic 7 Prise en charge Plus de 8h Infirmier référent GARBA Yahouza RG-06 — Solde apuré : la sortie peut être finalisée. Feuille de température Préparer la sortie",
+    "texte": "N’TCHA Yacoubou CNT/3/26 — Lit A3 LIT2 Dossier CNT/3/26 Lit A3 LIT2 Chambre Standard Date d’entrée 10/08/2026 Durée de séjour 6 jour(s) Diagnostic d’entrée Diagnostic 7 Prise en charge Plus de 8h Infirmier référent GARBA Yahouza Solde apuré : la sortie peut être finalisée. Feuille de température Préparer la sortie",
     "boutons": [
      "Fermer"
     ]
@@ -1814,7 +1837,8 @@
       {
        "heure": "2026-08-15T05:00:00.000Z",
        "temperature": "36.6",
-       "tension": "14/10",
+       "tensionSys": 14,
+       "tensionDia": 10,
        "pouls": 117,
        "spo2": 98,
        "observation": "Surveillance rapprochée",
@@ -1823,7 +1847,8 @@
       {
        "heure": "2026-08-15T09:00:00.000Z",
        "temperature": "37.5",
-       "tension": "9/9",
+       "tensionSys": 9,
+       "tensionDia": 9,
        "pouls": 73,
        "spo2": 99,
        "observation": "Sous perfusion",
@@ -1832,7 +1857,8 @@
       {
        "heure": "2026-08-15T13:00:00.000Z",
        "temperature": "37.6",
-       "tension": "10/9",
+       "tensionSys": 10,
+       "tensionDia": 9,
        "pouls": 92,
        "spo2": 96,
        "observation": "Douleur en diminution",
@@ -1841,7 +1867,8 @@
       {
        "heure": "2026-08-15T17:00:00.000Z",
        "temperature": "38.3",
-       "tension": "12/8",
+       "tensionSys": 12,
+       "tensionDia": 8,
        "pouls": 83,
        "spo2": 100,
        "observation": "Douleur en diminution",
@@ -1872,7 +1899,8 @@
       {
        "heure": "2026-08-15T15:00:00.000Z",
        "temperature": "37.4",
-       "tension": "15/8",
+       "tensionSys": 15,
+       "tensionDia": 8,
        "pouls": 111,
        "spo2": 96,
        "observation": "Patient conscient, orienté",
@@ -1881,7 +1909,8 @@
       {
        "heure": "2026-08-15T19:00:00.000Z",
        "temperature": "36.6",
-       "tension": "11/7",
+       "tensionSys": 11,
+       "tensionDia": 7,
        "pouls": 111,
        "spo2": 97,
        "observation": "Douleur en diminution",
@@ -1890,7 +1919,8 @@
       {
        "heure": "2026-08-15T23:00:00.000Z",
        "temperature": "37.2",
-       "tension": "9/10",
+       "tensionSys": 9,
+       "tensionDia": 10,
        "pouls": 118,
        "spo2": 94,
        "observation": "Patient conscient, orienté",
@@ -1921,7 +1951,8 @@
       {
        "heure": "2026-08-15T14:00:00.000Z",
        "temperature": "38.4",
-       "tension": "9/6",
+       "tensionSys": 9,
+       "tensionDia": 6,
        "pouls": 72,
        "spo2": 97,
        "observation": "Vomissements",
@@ -1930,7 +1961,8 @@
       {
        "heure": "2026-08-15T18:00:00.000Z",
        "temperature": "37.6",
-       "tension": "15/6",
+       "tensionSys": 15,
+       "tensionDia": 6,
        "pouls": 72,
        "spo2": 96,
        "observation": "Repos",
@@ -1939,7 +1971,8 @@
       {
        "heure": "2026-08-15T22:00:00.000Z",
        "temperature": "38.3",
-       "tension": "9/10",
+       "tensionSys": 9,
+       "tensionDia": 10,
        "pouls": 73,
        "spo2": 98,
        "observation": "Vomissements",
@@ -1970,7 +2003,8 @@
       {
        "heure": "2026-08-15T17:00:00.000Z",
        "temperature": "37.4",
-       "tension": "13/6",
+       "tensionSys": 13,
+       "tensionDia": 6,
        "pouls": 96,
        "spo2": 92,
        "observation": "Vomissements",
@@ -1979,7 +2013,8 @@
       {
        "heure": "2026-08-15T21:00:00.000Z",
        "temperature": "36.6",
-       "tension": "12/10",
+       "tensionSys": 12,
+       "tensionDia": 10,
        "pouls": 66,
        "spo2": 98,
        "observation": "Surveillance rapprochée",
@@ -1988,7 +2023,8 @@
       {
        "heure": "2026-08-16T01:00:00.000Z",
        "temperature": "37.7",
-       "tension": "11/5",
+       "tensionSys": 11,
+       "tensionDia": 5,
        "pouls": 81,
        "spo2": 96,
        "observation": "Repos",
@@ -2019,7 +2055,8 @@
       {
        "heure": "2026-08-16T03:00:00.000Z",
        "temperature": "38.7",
-       "tension": "11/10",
+       "tensionSys": 11,
+       "tensionDia": 10,
        "pouls": 61,
        "spo2": 97,
        "observation": "Vomissements",
@@ -2028,7 +2065,8 @@
       {
        "heure": "2026-08-16T07:00:00.000Z",
        "temperature": "37.1",
-       "tension": "12/9",
+       "tensionSys": 12,
+       "tensionDia": 9,
        "pouls": 118,
        "spo2": 93,
        "observation": "Sous perfusion",
@@ -2037,7 +2075,8 @@
       {
        "heure": "2026-08-16T11:00:00.000Z",
        "temperature": "36.5",
-       "tension": "12/10",
+       "tensionSys": 12,
+       "tensionDia": 10,
        "pouls": 86,
        "spo2": 98,
        "observation": "Surveillance rapprochée",
@@ -2068,7 +2107,8 @@
       {
        "heure": "2026-08-15T21:00:00.000Z",
        "temperature": "37.0",
-       "tension": "11/7",
+       "tensionSys": 11,
+       "tensionDia": 7,
        "pouls": 69,
        "spo2": 100,
        "observation": "Patient conscient, orienté",
@@ -2077,7 +2117,8 @@
       {
        "heure": "2026-08-16T01:00:00.000Z",
        "temperature": "37.8",
-       "tension": "11/6",
+       "tensionSys": 11,
+       "tensionDia": 6,
        "pouls": 104,
        "spo2": 97,
        "observation": "Sous perfusion",
@@ -2086,7 +2127,8 @@
       {
        "heure": "2026-08-16T05:00:00.000Z",
        "temperature": "36.9",
-       "tension": "15/6",
+       "tensionSys": 15,
+       "tensionDia": 6,
        "pouls": 96,
        "spo2": 95,
        "observation": "Sous perfusion",
@@ -2095,7 +2137,8 @@
       {
        "heure": "2026-08-16T09:00:00.000Z",
        "temperature": "37.0",
-       "tension": "14/8",
+       "tensionSys": 14,
+       "tensionDia": 8,
        "pouls": 111,
        "spo2": 97,
        "observation": "Surveillance rapprochée",
@@ -2104,7 +2147,8 @@
       {
        "heure": "2026-08-16T13:00:00.000Z",
        "temperature": "37.7",
-       "tension": "13/5",
+       "tensionSys": 13,
+       "tensionDia": 5,
        "pouls": 109,
        "spo2": 95,
        "observation": "Vomissements",
@@ -2135,7 +2179,8 @@
       {
        "heure": "2026-08-02T04:00:00.000Z",
        "temperature": "37.8",
-       "tension": "11/10",
+       "tensionSys": 11,
+       "tensionDia": 10,
        "pouls": 71,
        "spo2": 98,
        "observation": "Repos",
@@ -2144,7 +2189,8 @@
       {
        "heure": "2026-08-02T08:00:00.000Z",
        "temperature": "37.7",
-       "tension": "10/8",
+       "tensionSys": 10,
+       "tensionDia": 8,
        "pouls": 63,
        "spo2": 96,
        "observation": "Douleur en diminution",
@@ -2153,7 +2199,8 @@
       {
        "heure": "2026-08-02T12:00:00.000Z",
        "temperature": "36.7",
-       "tension": "9/6",
+       "tensionSys": 9,
+       "tensionDia": 6,
        "pouls": 91,
        "spo2": 96,
        "observation": "Repos",
@@ -2184,7 +2231,8 @@
       {
        "heure": "2026-07-26T01:00:00.000Z",
        "temperature": "37.7",
-       "tension": "15/8",
+       "tensionSys": 15,
+       "tensionDia": 8,
        "pouls": 91,
        "spo2": 98,
        "observation": "Douleur en diminution",
@@ -2193,7 +2241,8 @@
       {
        "heure": "2026-07-26T05:00:00.000Z",
        "temperature": "37.1",
-       "tension": "11/8",
+       "tensionSys": 11,
+       "tensionDia": 8,
        "pouls": 114,
        "spo2": 95,
        "observation": "Vomissements",
@@ -2224,7 +2273,8 @@
       {
        "heure": "2026-07-25T16:00:00.000Z",
        "temperature": "37.2",
-       "tension": "11/9",
+       "tensionSys": 11,
+       "tensionDia": 9,
        "pouls": 83,
        "spo2": 95,
        "observation": "Patient conscient, orienté",
@@ -2233,7 +2283,8 @@
       {
        "heure": "2026-07-25T20:00:00.000Z",
        "temperature": "37.4",
-       "tension": "10/8",
+       "tensionSys": 10,
+       "tensionDia": 8,
        "pouls": 114,
        "spo2": 96,
        "observation": "Vomissements",
@@ -2242,7 +2293,8 @@
       {
        "heure": "2026-07-26T00:00:00.000Z",
        "temperature": "37.6",
-       "tension": "14/10",
+       "tensionSys": 14,
+       "tensionDia": 10,
        "pouls": 94,
        "spo2": 96,
        "observation": "Douleur en diminution",
@@ -2251,7 +2303,8 @@
       {
        "heure": "2026-07-26T04:00:00.000Z",
        "temperature": "36.7",
-       "tension": "13/9",
+       "tensionSys": 13,
+       "tensionDia": 9,
        "pouls": 68,
        "spo2": 98,
        "observation": "Vomissements",
@@ -2260,7 +2313,8 @@
       {
        "heure": "2026-07-26T08:00:00.000Z",
        "temperature": "37.8",
-       "tension": "9/5",
+       "tensionSys": 9,
+       "tensionDia": 5,
        "pouls": 110,
        "spo2": 99,
        "observation": "Repos",
@@ -2291,7 +2345,8 @@
       {
        "heure": "2026-07-20T21:00:00.000Z",
        "temperature": "37.1",
-       "tension": "10/8",
+       "tensionSys": 10,
+       "tensionDia": 8,
        "pouls": 84,
        "spo2": 95,
        "observation": "Patient conscient, orienté",
@@ -2300,7 +2355,8 @@
       {
        "heure": "2026-07-21T01:00:00.000Z",
        "temperature": "38.3",
-       "tension": "13/8",
+       "tensionSys": 13,
+       "tensionDia": 8,
        "pouls": 114,
        "spo2": 97,
        "observation": "Douleur en diminution",
@@ -2309,7 +2365,8 @@
       {
        "heure": "2026-07-21T05:00:00.000Z",
        "temperature": "37.9",
-       "tension": "12/10",
+       "tensionSys": 12,
+       "tensionDia": 10,
        "pouls": 114,
        "spo2": 96,
        "observation": "Vomissements",
@@ -2318,7 +2375,8 @@
       {
        "heure": "2026-07-21T09:00:00.000Z",
        "temperature": "38.1",
-       "tension": "14/6",
+       "tensionSys": 14,
+       "tensionDia": 6,
        "pouls": 90,
        "spo2": 97,
        "observation": "Surveillance rapprochée",
@@ -2327,7 +2385,8 @@
       {
        "heure": "2026-07-21T13:00:00.000Z",
        "temperature": "37.9",
-       "tension": "14/9",
+       "tensionSys": 14,
+       "tensionDia": 9,
        "pouls": 74,
        "spo2": 100,
        "observation": "Patient conscient, orienté",
@@ -2358,7 +2417,8 @@
       {
        "heure": "2026-08-07T06:00:00.000Z",
        "temperature": "37.0",
-       "tension": "10/9",
+       "tensionSys": 10,
+       "tensionDia": 9,
        "pouls": 68,
        "spo2": 94,
        "observation": "Douleur en diminution",
@@ -2367,7 +2427,8 @@
       {
        "heure": "2026-08-07T10:00:00.000Z",
        "temperature": "38.5",
-       "tension": "9/8",
+       "tensionSys": 9,
+       "tensionDia": 8,
        "pouls": 81,
        "spo2": 96,
        "observation": "Surveillance rapprochée",
@@ -2376,7 +2437,8 @@
       {
        "heure": "2026-08-07T14:00:00.000Z",
        "temperature": "36.9",
-       "tension": "15/10",
+       "tensionSys": 15,
+       "tensionDia": 10,
        "pouls": 86,
        "spo2": 100,
        "observation": "Repos",
@@ -2407,7 +2469,8 @@
       {
        "heure": "2026-07-28T01:00:00.000Z",
        "temperature": "37.4",
-       "tension": "9/8",
+       "tensionSys": 9,
+       "tensionDia": 8,
        "pouls": 86,
        "spo2": 97,
        "observation": "Vomissements",
@@ -2416,7 +2479,8 @@
       {
        "heure": "2026-07-28T05:00:00.000Z",
        "temperature": "37.8",
-       "tension": "13/5",
+       "tensionSys": 13,
+       "tensionDia": 5,
        "pouls": 89,
        "spo2": 93,
        "observation": "Sous perfusion",
@@ -2425,7 +2489,8 @@
       {
        "heure": "2026-07-28T09:00:00.000Z",
        "temperature": "37.4",
-       "tension": "14/9",
+       "tensionSys": 14,
+       "tensionDia": 9,
        "pouls": 112,
        "spo2": 96,
        "observation": "Surveillance rapprochée",
@@ -2434,7 +2499,8 @@
       {
        "heure": "2026-07-28T13:00:00.000Z",
        "temperature": "38.6",
-       "tension": "13/6",
+       "tensionSys": 13,
+       "tensionDia": 6,
        "pouls": 93,
        "spo2": 95,
        "observation": "Repos",
@@ -2443,7 +2509,8 @@
       {
        "heure": "2026-07-28T17:00:00.000Z",
        "temperature": "37.7",
-       "tension": "11/5",
+       "tensionSys": 11,
+       "tensionDia": 5,
        "pouls": 88,
        "spo2": 93,
        "observation": "Surveillance rapprochée",
@@ -2474,7 +2541,8 @@
       {
        "heure": "2026-07-21T05:00:00.000Z",
        "temperature": "37.7",
-       "tension": "12/7",
+       "tensionSys": 12,
+       "tensionDia": 7,
        "pouls": 102,
        "spo2": 93,
        "observation": "Surveillance rapprochée",
@@ -2483,7 +2551,8 @@
       {
        "heure": "2026-07-21T09:00:00.000Z",
        "temperature": "37.9",
-       "tension": "12/7",
+       "tensionSys": 12,
+       "tensionDia": 7,
        "pouls": 74,
        "spo2": 98,
        "observation": "Vomissements",
@@ -2492,7 +2561,8 @@
       {
        "heure": "2026-07-21T13:00:00.000Z",
        "temperature": "36.6",
-       "tension": "9/9",
+       "tensionSys": 9,
+       "tensionDia": 9,
        "pouls": 109,
        "spo2": 93,
        "observation": "Douleur en diminution",
@@ -2501,7 +2571,8 @@
       {
        "heure": "2026-07-21T17:00:00.000Z",
        "temperature": "36.9",
-       "tension": "14/7",
+       "tensionSys": 14,
+       "tensionDia": 7,
        "pouls": 104,
        "spo2": 96,
        "observation": "Douleur en diminution",
@@ -2510,7 +2581,8 @@
       {
        "heure": "2026-07-21T21:00:00.000Z",
        "temperature": "38.4",
-       "tension": "9/9",
+       "tensionSys": 9,
+       "tensionDia": 9,
        "pouls": 74,
        "spo2": 95,
        "observation": "Douleur en diminution",
@@ -2541,7 +2613,8 @@
       {
        "heure": "2026-07-29T08:00:00.000Z",
        "temperature": "38.5",
-       "tension": "11/5",
+       "tensionSys": 11,
+       "tensionDia": 5,
        "pouls": 116,
        "spo2": 100,
        "observation": "Vomissements",
@@ -2550,7 +2623,8 @@
       {
        "heure": "2026-07-29T12:00:00.000Z",
        "temperature": "38.0",
-       "tension": "12/5",
+       "tensionSys": 12,
+       "tensionDia": 5,
        "pouls": 103,
        "spo2": 95,
        "observation": "Surveillance rapprochée",
@@ -2559,7 +2633,8 @@
       {
        "heure": "2026-07-29T16:00:00.000Z",
        "temperature": "37.5",
-       "tension": "11/10",
+       "tensionSys": 11,
+       "tensionDia": 10,
        "pouls": 74,
        "spo2": 96,
        "observation": "Repos",
@@ -2568,7 +2643,8 @@
       {
        "heure": "2026-07-29T20:00:00.000Z",
        "temperature": "36.4",
-       "tension": "13/9",
+       "tensionSys": 13,
+       "tensionDia": 9,
        "pouls": 68,
        "spo2": 92,
        "observation": "Douleur en diminution",
@@ -2577,7 +2653,8 @@
       {
        "heure": "2026-07-30T00:00:00.000Z",
        "temperature": "37.2",
-       "tension": "9/6",
+       "tensionSys": 9,
+       "tensionDia": 6,
        "pouls": 58,
        "spo2": 99,
        "observation": "Surveillance rapprochée",
@@ -2608,7 +2685,8 @@
       {
        "heure": "2026-08-14T06:00:00.000Z",
        "temperature": "38.1",
-       "tension": "15/9",
+       "tensionSys": 15,
+       "tensionDia": 9,
        "pouls": 83,
        "spo2": 94,
        "observation": "Patient conscient, orienté",
@@ -2617,7 +2695,8 @@
       {
        "heure": "2026-08-14T10:00:00.000Z",
        "temperature": "38.6",
-       "tension": "9/8",
+       "tensionSys": 9,
+       "tensionDia": 8,
        "pouls": 70,
        "spo2": 93,
        "observation": "Surveillance rapprochée",
@@ -2626,7 +2705,8 @@
       {
        "heure": "2026-08-14T14:00:00.000Z",
        "temperature": "38.3",
-       "tension": "14/7",
+       "tensionSys": 14,
+       "tensionDia": 7,
        "pouls": 84,
        "spo2": 100,
        "observation": "Douleur en diminution",
@@ -2635,7 +2715,8 @@
       {
        "heure": "2026-08-14T18:00:00.000Z",
        "temperature": "37.6",
-       "tension": "11/6",
+       "tensionSys": 11,
+       "tensionDia": 6,
        "pouls": 61,
        "spo2": 94,
        "observation": "Douleur en diminution",
@@ -2644,7 +2725,8 @@
       {
        "heure": "2026-08-14T22:00:00.000Z",
        "temperature": "37.2",
-       "tension": "15/8",
+       "tensionSys": 15,
+       "tensionDia": 8,
        "pouls": 117,
        "spo2": 98,
        "observation": "Vomissements",
@@ -2675,7 +2757,8 @@
       {
        "heure": "2026-08-01T23:00:00.000Z",
        "temperature": "37.0",
-       "tension": "11/9",
+       "tensionSys": 11,
+       "tensionDia": 9,
        "pouls": 79,
        "spo2": 94,
        "observation": "Vomissements",
@@ -2684,7 +2767,8 @@
       {
        "heure": "2026-08-02T03:00:00.000Z",
        "temperature": "37.9",
-       "tension": "11/5",
+       "tensionSys": 11,
+       "tensionDia": 5,
        "pouls": 113,
        "spo2": 95,
        "observation": "Sous perfusion",
@@ -2693,7 +2777,8 @@
       {
        "heure": "2026-08-02T07:00:00.000Z",
        "temperature": "37.4",
-       "tension": "14/10",
+       "tensionSys": 14,
+       "tensionDia": 10,
        "pouls": 93,
        "spo2": 96,
        "observation": "Sous perfusion",
@@ -2724,7 +2809,8 @@
       {
        "heure": "2026-08-12T18:00:00.000Z",
        "temperature": "37.4",
-       "tension": "11/5",
+       "tensionSys": 11,
+       "tensionDia": 5,
        "pouls": 58,
        "spo2": 97,
        "observation": "Vomissements",
@@ -2733,7 +2819,8 @@
       {
        "heure": "2026-08-12T22:00:00.000Z",
        "temperature": "38.7",
-       "tension": "12/8",
+       "tensionSys": 12,
+       "tensionDia": 8,
        "pouls": 113,
        "spo2": 93,
        "observation": "Sous perfusion",
@@ -2742,7 +2829,8 @@
       {
        "heure": "2026-08-13T02:00:00.000Z",
        "temperature": "38.3",
-       "tension": "10/5",
+       "tensionSys": 10,
+       "tensionDia": 5,
        "pouls": 59,
        "spo2": 94,
        "observation": "Douleur en diminution",
@@ -2773,7 +2861,8 @@
       {
        "heure": "2026-08-01T16:00:00.000Z",
        "temperature": "38.7",
-       "tension": "13/6",
+       "tensionSys": 13,
+       "tensionDia": 6,
        "pouls": 76,
        "spo2": 98,
        "observation": "Patient conscient, orienté",
@@ -2782,7 +2871,8 @@
       {
        "heure": "2026-08-01T20:00:00.000Z",
        "temperature": "37.0",
-       "tension": "9/7",
+       "tensionSys": 9,
+       "tensionDia": 7,
        "pouls": 99,
        "spo2": 99,
        "observation": "Surveillance rapprochée",
@@ -2823,6 +2913,7 @@
    "tableaux": [
     {
      "entetes": [
+      "",
       "UNITÉ",
       "OCCUPÉES",
       "PLACES",
@@ -2830,24 +2921,28 @@
      ],
      "lignes": [
       [
+       "",
        "Salle d’observation — urgences",
        "1",
        "4",
        "3 libre(s)"
       ],
       [
+       "",
        "Salle d’observation — médecine générale",
        "1",
        "3",
        "2 libre(s)"
       ],
       [
+       "",
        "Salle d’observation — maternité",
        "2",
        "2",
        "Complète"
       ],
       [
+       "",
        "Salle d’observation — pédiatrie",
        "2",
        "2",
@@ -2857,6 +2952,7 @@
     },
     {
      "entetes": [
+      "",
       "N°",
       "PATIENT",
       "MOTIF DE SURVEILLANCE",
@@ -2869,6 +2965,7 @@
      ],
      "lignes": [
       [
+       "",
        "OBS-2026-0005",
        "SOULE Hervé CNT/12/25",
        "Malaise",
@@ -2880,6 +2977,7 @@
        ""
       ],
       [
+       "",
        "OBS-2026-0006",
        "BASSONGUI Chabi Séko CNT900/25",
        "Malaise",
@@ -2891,6 +2989,7 @@
        ""
       ],
       [
+       "",
        "OBS-2026-0004",
        "GBEDJI Aïssatou CNT/87/26",
        "Vomissements répétés",
@@ -2902,6 +3001,7 @@
        ""
       ],
       [
+       "",
        "OBS-2026-0002",
        "BAGRI Elvyre CNT912/25",
        "Traumatisme crânien léger",
@@ -2913,6 +3013,7 @@
        ""
       ],
       [
+       "",
        "OBS-2026-0003",
        "TIGRI Séko CNT/93/25",
        "Douleur thoracique",
@@ -2924,6 +3025,7 @@
        ""
       ],
       [
+       "",
        "OBS-2026-0001",
        "YARO Bio CNT/121/25",
        "Vomissements répétés",
@@ -2958,7 +3060,8 @@
      {
       "heure": "2026-08-16T07:00:00.000Z",
       "temperature": "37.2",
-      "tension": "12/8",
+      "tensionSys": 12,
+      "tensionDia": 8,
       "pouls": 80,
       "spo2": 98,
       "observation": "Repos",
@@ -2967,7 +3070,8 @@
      {
       "heure": "2026-08-16T09:00:00.000Z",
       "temperature": "38.4",
-      "tension": "11/7",
+      "tensionSys": 11,
+      "tensionDia": 7,
       "pouls": 96,
       "spo2": 95,
       "observation": "Fièvre",
@@ -3019,7 +3123,8 @@
      {
       "heure": "2026-08-15T10:00:00.000Z",
       "temperature": "36.8",
-      "tension": "13/8",
+      "tensionSys": 13,
+      "tensionDia": 8,
       "pouls": 72,
       "spo2": 99,
       "observation": "Conscient",
@@ -3028,7 +3133,8 @@
      {
       "heure": "2026-08-15T22:00:00.000Z",
       "temperature": "37.0",
-      "tension": "12/8",
+      "tensionSys": 12,
+      "tensionDia": 8,
       "pouls": 76,
       "spo2": 98,
       "observation": "",
@@ -3037,7 +3143,8 @@
      {
       "heure": "2026-08-16T08:00:00.000Z",
       "temperature": "39.1",
-      "tension": "10/6",
+      "tensionSys": 10,
+      "tensionDia": 6,
       "pouls": 110,
       "spo2": 93,
       "observation": "Sous perfusion",
@@ -3068,7 +3175,8 @@
      {
       "heure": "2026-08-14T18:00:00.000Z",
       "temperature": "37.5",
-      "tension": "12/7",
+      "tensionSys": 12,
+      "tensionDia": 7,
       "pouls": 88,
       "spo2": 97,
       "observation": "",
@@ -3099,7 +3207,8 @@
      {
       "heure": "2026-08-14T09:00:00.000Z",
       "temperature": "37.0",
-      "tension": "12/8",
+      "tensionSys": 12,
+      "tensionDia": 8,
       "pouls": 70,
       "spo2": 99,
       "observation": "",
@@ -3186,6 +3295,7 @@
    "tableaux": [
     {
      "entetes": [
+      "",
       "UNITÉ",
       "OCCUPÉES",
       "PLACES",
@@ -3193,24 +3303,28 @@
      ],
      "lignes": [
       [
+       "",
        "Salle d’observation — urgences",
        "1",
        "4",
        "3 libre(s)"
       ],
       [
+       "",
        "Salle d’observation — médecine générale",
        "2",
        "3",
        "1 libre(s)"
       ],
       [
+       "",
        "Salle d’observation — maternité",
        "1",
        "2",
        "1 libre(s)"
       ],
       [
+       "",
        "Salle d’observation — pédiatrie",
        "0",
        "2",
@@ -3220,6 +3334,7 @@
     },
     {
      "entetes": [
+      "",
       "N°",
       "PATIENT",
       "MOTIF DE SURVEILLANCE",
@@ -3232,6 +3347,7 @@
      ],
      "lignes": [
       [
+       "",
        "OBS-2026-0001",
        "TCHANE Bertine CNT/1/25",
        "Motif 1",
@@ -3243,6 +3359,7 @@
        ""
       ],
       [
+       "",
        "OBS-2026-0002",
        "BAKO Boukari CNT/2/26",
        "Motif 2",
@@ -3254,6 +3371,7 @@
        ""
       ],
       [
+       "",
        "OBS-2026-0003",
        "N’TCHA Yacoubou CNT/3/26",
        "Motif 3",
@@ -3265,6 +3383,7 @@
        ""
       ],
       [
+       "",
        "OBS-2026-0004",
        "PARAISO Sabi CNT/4/26",
        "Motif 4",
@@ -3279,18 +3398,18 @@
     }
    ],
    "boutons": [
+    "Exporter",
     "En observation4",
     "Séjours clos2",
     "Colonnes",
     "Exporter",
+    "Cocher les 4 lignes filtrées",
+    "Exporter la sélection",
+    "Imprimer la sélection",
     "Tout désélectionner",
     "Relever les constantes",
     "Décider de l’orientation",
-    "Imprimer la feuille",
-    "Relever les constantes",
-    "Décider de l’orientation",
-    "Imprimer la feuille",
-    "Relever les constantes"
+    "Imprimer la feuille"
    ],
    "filtres": [
     [
@@ -3323,6 +3442,7 @@
    "closTableaux": [
     {
      "entetes": [
+      "",
       "UNITÉ",
       "OCCUPÉES",
       "PLACES",
@@ -3330,24 +3450,28 @@
      ],
      "lignes": [
       [
+       "",
        "Salle d’observation — urgences",
        "1",
        "4",
        "3 libre(s)"
       ],
       [
+       "",
        "Salle d’observation — médecine générale",
        "2",
        "3",
        "1 libre(s)"
       ],
       [
+       "",
        "Salle d’observation — maternité",
        "1",
        "2",
        "1 libre(s)"
       ],
       [
+       "",
        "Salle d’observation — pédiatrie",
        "0",
        "2",
@@ -3357,6 +3481,7 @@
     },
     {
      "entetes": [
+      "",
       "N°",
       "PATIENT",
       "MOTIF DE SURVEILLANCE",
@@ -3369,6 +3494,7 @@
      ],
      "lignes": [
       [
+       "",
        "OBS-2026-0005",
        "TCHANE Bertine CNT/1/25",
        "Motif 5",
@@ -3380,6 +3506,7 @@
        ""
       ],
       [
+       "",
        "OBS-2026-0006",
        "BAKO Boukari CNT/2/26",
        "Motif 6",
@@ -3394,10 +3521,14 @@
     }
    ],
    "closBoutons": [
+    "Exporter",
     "En observation4",
     "Séjours clos2",
     "Colonnes",
     "Exporter",
+    "Cocher les 2 lignes filtrées",
+    "Exporter la sélection",
+    "Imprimer la sélection",
     "Tout désélectionner",
     "Imprimer la feuille",
     "Imprimer la feuille"
@@ -3409,10 +3540,11 @@
    ]
   },
   "fiche": {
-   "texte": "OBS-2026-0003 N’TCHA Yacoubou — Salle d’observation — médecine générale Référence OBS-2026-0003 Patient N’TCHA Yacoubou Dossier CNT/3/26 Motif de surveillance Motif 3 Unité Salle d’observation — médecine générale Place place 3 Entrée 15/08/2026 à 09h00 Durée 25 h — au-delà de la référence Médecin responsable BASSONGUI Chabi Séko Infirmier de surveillance GARBA Yahouza Issue en cours Feuille de surveillance Relever les constantes HEURE T° TA POULS SPO₂ OBSERVATION RELEVÉ PAR 15/08/2026 10h00 36.8 °C 13/8 72 bpm 99 % Conscient GARBA Yahouza 15/08/2026 22h00 37.0 °C 12/8 76 bpm 98 % GARBA Yahouza 16/08/2026 08h00 39.1 °C 10/6 110 bpm 93 % Sous perfusion NKOUÉ Jean Évolution Prescrire Imprimer la feuille Décider de l’orientation",
+   "texte": "OBS-2026-0003 N’TCHA Yacoubou — Salle d’observation — médecine générale Référence OBS-2026-0003 Patient N’TCHA Yacoubou Dossier CNT/3/26 Motif de surveillance Motif 3 Unité Salle d’observation — médecine générale Place place 3 Entrée 15/08/2026 à 09h00 Durée 25 h — au-delà de la référence Médecin responsable BASSONGUI Chabi Séko Infirmier de surveillance GARBA Yahouza Issue en cours Feuille de surveillance Relever les constantes Exporter HEURE T° TA (CMHG) POULS SPO₂ OBSERVATION RELEVÉ PAR 15/08/2026 10h00 36.8 °C 13/8 72 bpm 99 % Conscient GARBA Yahouza 15/08/2026 22h00 37.0 °C 12/8 76 bpm 98 % GARBA Yahouza 16/08/2026 08h00 39.1 °C 10/6 110 bpm 93 % Sous perfusion NKOUÉ Jean Évolution Prescrire Imprimer la feuille Décider de l’orientation",
    "boutons": [
     "Fermer",
     "Relever les constantes",
+    "Exporter",
     "Prescrire",
     "Imprimer la feuille",
     "Décider de l’orientation"
@@ -3451,9 +3583,10 @@
    "tables": [
     {
      "entetes": [
+      "",
       "HEURE",
       "T°",
-      "TA",
+      "TA (CMHG)",
       "POULS",
       "SPO₂",
       "OBSERVATION",
@@ -3461,6 +3594,7 @@
      ],
      "lignes": [
       [
+       "",
        "15/08/2026 10h00",
        "36.8 °C",
        "13/8",
@@ -3470,6 +3604,7 @@
        "GARBA Yahouza"
       ],
       [
+       "",
        "15/08/2026 22h00",
        "37.0 °C",
        "12/8",
@@ -3479,6 +3614,7 @@
        "GARBA Yahouza"
       ],
       [
+       "",
        "16/08/2026 08h00",
        "39.1 °C",
        "10/6",
@@ -3548,13 +3684,13 @@
      "nom": "BASSONGUI Chabi Séko"
     }
    ],
-   "texte": "HeureTempératureTensionPoulsSpO₂ObservationRelevé par15/08/2026 10h0036.8 °C13/872 bpm99 %ConscientGARBA Yahouza15/08/2026 22h0037.0 °C12/876 bpm98 %GARBA Yahouza16/08/2026 08h0039.1 °C10/6110 bpm93 %Sous perfusionNKOUÉ Jean",
+   "texte": "HeureTempératureTension (cmHg)PoulsSpO₂ObservationRelevé par15/08/2026 10h0036.8 °C13/872 bpm99 %ConscientGARBA Yahouza15/08/2026 22h0037.0 °C12/876 bpm98 %GARBA Yahouza16/08/2026 08h0039.1 °C10/6110 bpm93 %Sous perfusionNKOUÉ Jean",
    "tableaux": [
     {
      "entetes": [
       "Heure",
       "Température",
-      "Tension",
+      "Tension (cmHg)",
       "Pouls",
       "SpO₂",
       "Observation",
@@ -3742,7 +3878,7 @@
      ]
     ],
     "fiche": {
-     "id": "OBSxmsvmvr40yrv0s",
+     "id": "OBSxmsvmvr40qx9yy",
      "statut": "actif",
      "reference": "OBS-2026-0008",
      "patientId": "PAT0004",
@@ -3769,7 +3905,8 @@
    "champs": [
     "Heure du relevé *",
     "Température (°C) *",
-    "Tension artérielle *",
+    "Tension systolique (cmHg) *",
+    "Tension diastolique (cmHg) *",
     "Pouls (bpm) *",
     "Saturation SpO₂ (%)",
     "Observation clinique",
@@ -3778,7 +3915,8 @@
    "defauts": {
     "heure": "2026-08-16T10:00",
     "temperature": "",
-    "tension": "",
+    "tensionSys": "",
+    "tensionDia": "",
     "pouls": "",
     "spo2": "",
     "observation": "",
@@ -3791,14 +3929,15 @@
     "toasts": [
      [
       "Constantes relevées à 09h45.",
-      "38.2 °C · 11/7 · 90 bpm"
+      "38.2 °C · 11/7 cmHg · 90 bpm"
      ]
     ],
     "constantes": [
      {
       "heure": "2026-08-15T10:00:00.000Z",
       "temperature": "36.8",
-      "tension": "13/8",
+      "tensionSys": 13,
+      "tensionDia": 8,
       "pouls": 72,
       "spo2": 99,
       "observation": "Conscient",
@@ -3807,7 +3946,8 @@
      {
       "heure": "2026-08-15T22:00:00.000Z",
       "temperature": "37.0",
-      "tension": "12/8",
+      "tensionSys": 12,
+      "tensionDia": 8,
       "pouls": 76,
       "spo2": 98,
       "observation": "",
@@ -3816,7 +3956,8 @@
      {
       "heure": "2026-08-16T08:00:00.000Z",
       "temperature": "39.1",
-      "tension": "10/6",
+      "tensionSys": 10,
+      "tensionDia": 6,
       "pouls": 110,
       "spo2": 93,
       "observation": "Sous perfusion",
@@ -3825,7 +3966,8 @@
      {
       "heure": "2026-08-16T09:45:00.000Z",
       "temperature": 38.2,
-      "tension": "11/7",
+      "tensionSys": 11,
+      "tensionDia": 7,
       "pouls": 90,
       "spo2": null,
       "observation": "",
@@ -3896,7 +4038,8 @@
       {
        "heure": "2026-08-15T10:00:00.000Z",
        "temperature": "36.8",
-       "tension": "13/8",
+       "tensionSys": 13,
+       "tensionDia": 8,
        "pouls": 72,
        "spo2": 99,
        "observation": "Conscient",
@@ -3905,7 +4048,8 @@
       {
        "heure": "2026-08-15T22:00:00.000Z",
        "temperature": "37.0",
-       "tension": "12/8",
+       "tensionSys": 12,
+       "tensionDia": 8,
        "pouls": 76,
        "spo2": 98,
        "observation": "",
@@ -3914,7 +4058,8 @@
       {
        "heure": "2026-08-16T08:00:00.000Z",
        "temperature": "39.1",
-       "tension": "10/6",
+       "tensionSys": 10,
+       "tensionDia": 6,
        "pouls": 110,
        "spo2": 93,
        "observation": "Sous perfusion",
@@ -3923,7 +4068,8 @@
       {
        "heure": "2026-08-16T09:45:00.000Z",
        "temperature": 38.2,
-       "tension": "11/7",
+       "tensionSys": 11,
+       "tensionDia": 7,
        "pouls": 90,
        "spo2": null,
        "observation": "",
@@ -3965,7 +4111,8 @@
       {
        "heure": "2026-08-16T07:00:00.000Z",
        "temperature": "37.2",
-       "tension": "12/8",
+       "tensionSys": 12,
+       "tensionDia": 8,
        "pouls": 80,
        "spo2": 98,
        "observation": "Repos",
@@ -3974,7 +4121,8 @@
       {
        "heure": "2026-08-16T09:00:00.000Z",
        "temperature": "38.4",
-       "tension": "11/7",
+       "tensionSys": 11,
+       "tensionDia": 7,
        "pouls": 96,
        "spo2": 95,
        "observation": "Fièvre",
@@ -3990,7 +4138,7 @@
     },
     "admissionsCreees": 1,
     "admission": {
-     "id": "ADMxmsvmvr40b0z64",
+     "id": "ADMxmsvmvr40bqh7p",
      "statut": "en_cours",
      "reference": "H00001",
      "patientId": "PAT0001",
@@ -4035,6 +4183,7 @@
    "tableaux": [
     {
      "entetes": [
+      "",
       "UNITÉ",
       "OCCUPÉES",
       "PLACES",
@@ -4042,24 +4191,28 @@
      ],
      "lignes": [
       [
+       "",
        "Salle d’observation — urgences",
        "0",
        "4",
        "4 libre(s)"
       ],
       [
+       "",
        "Salle d’observation — médecine générale",
        "1",
        "3",
        "2 libre(s)"
       ],
       [
+       "",
        "Salle d’observation — maternité",
        "1",
        "2",
        "1 libre(s)"
       ],
       [
+       "",
        "Salle d’observation — pédiatrie",
        "1",
        "2",
@@ -4069,6 +4222,7 @@
     },
     {
      "entetes": [
+      "",
       "N°",
       "PATIENT",
       "MOTIF DE SURVEILLANCE",
@@ -4081,6 +4235,7 @@
      ],
      "lignes": [
       [
+       "",
        "OBS-2026-0008",
        "PARAISO Sabi CNT/4/26",
        "Malaise",
@@ -4092,6 +4247,7 @@
        ""
       ],
       [
+       "",
        "OBS-2026-0002",
        "BAKO Boukari CNT/2/26",
        "Motif 2",
@@ -4103,6 +4259,7 @@
        ""
       ],
       [
+       "",
        "OBS-2026-0004",
        "PARAISO Sabi CNT/4/26",
        "Motif 4",
@@ -4119,7 +4276,7 @@
   },
   "finalObservations": [
    {
-    "id": "OBSxmsvmvr40yrv0s",
+    "id": "OBSxmsvmvr40qx9yy",
     "statut": "actif",
     "reference": "OBS-2026-0008",
     "patientId": "PAT0004",
@@ -4160,7 +4317,8 @@
      {
       "heure": "2026-08-16T07:00:00.000Z",
       "temperature": "37.2",
-      "tension": "12/8",
+      "tensionSys": 12,
+      "tensionDia": 8,
       "pouls": 80,
       "spo2": 98,
       "observation": "Repos",
@@ -4169,7 +4327,8 @@
      {
       "heure": "2026-08-16T09:00:00.000Z",
       "temperature": "38.4",
-      "tension": "11/7",
+      "tensionSys": 11,
+      "tensionDia": 7,
       "pouls": 96,
       "spo2": 95,
       "observation": "Fièvre",
@@ -4225,7 +4384,8 @@
      {
       "heure": "2026-08-15T10:00:00.000Z",
       "temperature": "36.8",
-      "tension": "13/8",
+      "tensionSys": 13,
+      "tensionDia": 8,
       "pouls": 72,
       "spo2": 99,
       "observation": "Conscient",
@@ -4234,7 +4394,8 @@
      {
       "heure": "2026-08-15T22:00:00.000Z",
       "temperature": "37.0",
-      "tension": "12/8",
+      "tensionSys": 12,
+      "tensionDia": 8,
       "pouls": 76,
       "spo2": 98,
       "observation": "",
@@ -4243,7 +4404,8 @@
      {
       "heure": "2026-08-16T08:00:00.000Z",
       "temperature": "39.1",
-      "tension": "10/6",
+      "tensionSys": 10,
+      "tensionDia": 6,
       "pouls": 110,
       "spo2": 93,
       "observation": "Sous perfusion",
@@ -4252,7 +4414,8 @@
      {
       "heure": "2026-08-16T09:45:00.000Z",
       "temperature": 38.2,
-      "tension": "11/7",
+      "tensionSys": 11,
+      "tensionDia": 7,
       "pouls": 90,
       "spo2": null,
       "observation": "",
@@ -4287,7 +4450,8 @@
      {
       "heure": "2026-08-14T18:00:00.000Z",
       "temperature": "37.5",
-      "tension": "12/7",
+      "tensionSys": 12,
+      "tensionDia": 7,
       "pouls": 88,
       "spo2": 97,
       "observation": "",
@@ -4318,7 +4482,8 @@
      {
       "heure": "2026-08-14T09:00:00.000Z",
       "temperature": "37.0",
-      "tension": "12/8",
+      "tensionSys": 12,
+      "tensionDia": 8,
       "pouls": 70,
       "spo2": 99,
       "observation": "",
@@ -4419,7 +4584,8 @@
     "date": "2026-08-13",
     "heure": "08:00",
     "temperature": 37.2,
-    "tension": "12/8",
+    "tensionSys": 12,
+    "tensionDia": 8,
     "fc": 80,
     "spo2": 98,
     "fr": 18,
@@ -4436,7 +4602,8 @@
     "date": "2026-08-13",
     "heure": "20:00",
     "temperature": 38.4,
-    "tension": "13/9",
+    "tensionSys": 13,
+    "tensionDia": 9,
     "fc": 96,
     "spo2": 93,
     "fr": 18,
@@ -4453,7 +4620,8 @@
     "date": "2026-08-14",
     "heure": "08:00",
     "temperature": 35.8,
-    "tension": "10/6",
+    "tensionSys": 10,
+    "tensionDia": 6,
     "fc": 62,
     "spo2": 99,
     "fr": 18,
@@ -4470,7 +4638,8 @@
     "date": "2026-08-14",
     "heure": "20:00",
     "temperature": 38,
-    "tension": "12/8",
+    "tensionSys": 12,
+    "tensionDia": 8,
     "fc": 88,
     "spo2": 94,
     "fr": 18,
@@ -4487,7 +4656,8 @@
     "date": "2026-08-15",
     "heure": "08:00",
     "temperature": 36.9,
-    "tension": "11/7",
+    "tensionSys": 11,
+    "tensionDia": 7,
     "fc": 74,
     "spo2": 97,
     "fr": 18,
@@ -4504,7 +4674,8 @@
     "date": "2026-08-15",
     "heure": "14:00",
     "temperature": 39.2,
-    "tension": "14/9",
+    "tensionSys": 14,
+    "tensionDia": 9,
     "fc": 110,
     "spo2": 90,
     "fr": 18,
@@ -4521,7 +4692,8 @@
     "date": "2026-08-16",
     "heure": "08:00",
     "temperature": 37,
-    "tension": "12/8",
+    "tensionSys": 12,
+    "tensionDia": 8,
     "fc": 78,
     "spo2": 98,
     "fr": 18,
@@ -4542,10 +4714,11 @@
    "tableaux": [
     {
      "entetes": [
+      "",
       "DATE",
       "HEURE",
       "T° (°C)",
-      "TA",
+      "TA (CMHG)",
       "FC",
       "SPO₂",
       "FR",
@@ -4557,6 +4730,7 @@
      ],
      "lignes": [
       [
+       "",
        "15/08/2026",
        "14:00",
        "39.2",
@@ -4571,6 +4745,7 @@
        ""
       ],
       [
+       "",
        "15/08/2026",
        "08:00",
        "36.9",
@@ -4585,6 +4760,7 @@
        ""
       ],
       [
+       "",
        "14/08/2026",
        "20:00",
        "38",
@@ -4599,6 +4775,7 @@
        ""
       ],
       [
+       "",
        "14/08/2026",
        "08:00",
        "35.8",
@@ -4613,6 +4790,7 @@
        ""
       ],
       [
+       "",
        "13/08/2026",
        "20:00",
        "38.4",
@@ -4627,6 +4805,7 @@
        ""
       ],
       [
+       "",
        "13/08/2026",
        "08:00",
        "37.2",
@@ -4725,18 +4904,20 @@
    "boutons": [
     "TCHANE Bertine",
     "Nouveau relevé",
+    "Importer les données",
     "Imprimer la feuille",
     "Colonnes",
     "Exporter",
+    "Cocher les 6 lignes filtrées",
+    "Exporter la sélection",
+    "Imprimer la sélection",
     "Tout désélectionner",
-    "Archiver ce relevé",
-    "Archiver ce relevé",
     "Archiver ce relevé",
     "Archiver ce relevé",
     "Archiver ce relevé",
     "Archiver ce relevé"
    ],
-   "texte": "Patient hospitalisé TCHANE Bertine Nouveau relevé Imprimer la feuille Patient Patient TCHANE Bertine Dossier CNT/1/25 Lit A1 LIT1 Chambre Standard Entrée 12/08/2026 Séjour 4 jour(s) Diagnostic Diagnostic 1 Infirmier référent GARBA Yahouza Courbe de température (°C) Fréquence cardiaque et saturation Relevés de constantes Colonnes Exporter DATE HEURE T° (°C) TA FC SPO₂ FR DIURÈSE (ML) POIDS (KG) TRAITEMENT SAISI PAR ACTIONS 15/08/2026 14:00 39.2 14/9 110 90 % 18 906 66 Traitement 6 DOSSOU Moussa 15/08/2026 08:00 36.9 11/7 74 97 % 18 905 65 Traitement 5 DOSSOU Moussa 14/08/2026 20:00 38 12/8 88 94 % 18 904 64 Traitement 4 DOSSOU Moussa 14/08/2026 08:00 35.8 10/6 62 99 % 18 903 63 Traitement 3 D",
+   "texte": "Patient hospitalisé TCHANE Bertine Nouveau relevé Importer les données Imprimer la feuille Patient Patient TCHANE Bertine Dossier CNT/1/25 Lit A1 LIT1 Chambre Standard Entrée 12/08/2026 Séjour 4 jour(s) Diagnostic Diagnostic 1 Infirmier référent GARBA Yahouza Courbe de température (°C) Fréquence cardiaque et saturation Relevés de constantes Colonnes Exporter DATE HEURE T° (°C) TA (CMHG) FC SPO₂ FR DIURÈSE (ML) POIDS (KG) TRAITEMENT SAISI PAR ACTIONS 15/08/2026 14:00 39.2 14/9 110 90 % 18 906 66 Traitement 6 DOSSOU Moussa 15/08/2026 08:00 36.9 11/7 74 97 % 18 905 65 Traitement 5 DOSSOU Moussa 14/08/2026 20:00 38 12/8 88 94 % 18 904 64 Traitement 4 DOSSOU Moussa 14/08/2026 08:00 35.8 10/6 62 9",
    "options": [
     [
      "ADM1",
@@ -4755,20 +4936,24 @@
     "Date *",
     "Heure *",
     "Température (°C) *",
-    "Tension artérielle *",
-    "Fréquence cardiaque (bpm) *",
+    "Tension systolique (cmHg) *",
+    "Tension diastolique (cmHg) *",
+    "Pouls (bpm) *",
     "Saturation SpO₂ (%) *",
     "Fréquence respiratoire",
-    "Diurèse (ml)",
+    "Diurèse (mL)",
     "Poids (kg)",
     "Taille (cm)",
-    "Traitement administré"
+    "Traitement administré",
+    "Colonne de la feuille",
+    "Nom de l’infirmier(ère)"
    ],
    "defauts": {
     "date": "2026-08-16",
     "heure": "08:00",
     "temperature": "",
-    "tension": "",
+    "tensionSys": "",
+    "tensionDia": "",
     "fc": "",
     "spo2": "",
     "fr": "",
@@ -4802,12 +4987,13 @@
      ]
     ],
     "fiche": {
-     "id": "RELxmsvmvr40syd0q",
+     "id": "RELxmsvmvr40mjdj2",
      "statut": "actif",
      "date": "2026-08-16",
      "heure": "08:00",
      "temperature": 37.8,
-     "tension": "12/8",
+     "tensionSys": 12,
+     "tensionDia": 8,
      "fc": 80,
      "spo2": 97,
      "fr": 20,
@@ -4831,10 +5017,11 @@
    "tableaux": [
     {
      "entetes": [
+      "",
       "DATE",
       "HEURE",
       "T° (°C)",
-      "TA",
+      "TA (CMHG)",
       "FC",
       "SPO₂",
       "FR",
@@ -4846,6 +5033,7 @@
      ],
      "lignes": [
       [
+       "",
        "16/08/2026",
        "08:00",
        "37.8",
@@ -4860,6 +5048,7 @@
        ""
       ],
       [
+       "",
        "15/08/2026",
        "14:00",
        "39.2",
@@ -4874,6 +5063,7 @@
        ""
       ],
       [
+       "",
        "15/08/2026",
        "08:00",
        "36.9",
@@ -4888,6 +5078,7 @@
        ""
       ],
       [
+       "",
        "14/08/2026",
        "20:00",
        "38",
@@ -4902,6 +5093,7 @@
        ""
       ],
       [
+       "",
        "14/08/2026",
        "08:00",
        "35.8",
@@ -4916,6 +5108,7 @@
        ""
       ],
       [
+       "",
        "13/08/2026",
        "20:00",
        "38.4",
@@ -4930,6 +5123,7 @@
        ""
       ],
       [
+       "",
        "13/08/2026",
        "08:00",
        "37.2",
@@ -5044,28 +5238,60 @@
    "sousTitre": "Suivi des constantes — hospitalisation",
    "cartouche": [
     [
-     "Patient",
-     "TCHANE Bertine"
+     "NOM",
+     "TCHANE"
     ],
     [
-     "Dossier",
+     "SERVICE",
+     "Hospitalisation et soins"
+    ],
+    [
+     "ANNÉE",
+     "2026"
+    ],
+    [
+     "PRÉNOMS",
+     "Bertine"
+    ],
+    [
+     "N° DOSSIER",
      "CNT/1/25"
     ],
     [
-     "Lit",
+     "MOIS",
+     "août"
+    ],
+    [
+     "ÂGE",
+     "37 ans"
+    ],
+    [
+     "SEXE",
+     "Féminin"
+    ],
+    [
+     "CHAMBRE",
+     "A1"
+    ],
+    [
+     "LIT",
      "A1 LIT1"
     ],
     [
-     "Chambre",
-     "Standard"
+     "POIDS",
+     "66 kg"
     ],
     [
-     "Date d’entrée",
-     "12/08/2026"
+     "TAILLE",
+     "170 cm"
     ],
     [
-     "Diagnostic",
-     "Diagnostic 1"
+     "IMC",
+     "22.8 kg/m²"
+    ],
+    [
+     "MÉDECIN TRAITANT",
+     ""
     ]
    ],
    "signatures": [
@@ -5077,17 +5303,221 @@
      "role": "Le Médecin"
     }
    ],
-   "texte": "DateHeureT° (°C)TAFCSpO₂FRDiurèseTraitement13/08/202608:0037.212/8809818901Traitement 113/08/202620:0038.413/9969318902Traitement 214/08/202608:0035.810/6629918903Traitement 314/08/202620:003812/8889418904Traitement 415/08/202608:0036.911/7749718905Traitement 515/08/202614:0039.214/91109018906Traitement 6",
-   "tableaux": []
+   "texte": "MMiSMMiSMMiSDATE13/0814/0815/08TA (cmHg)12/813/910/612/811/714/9POULS8096628874110T (°C)37.238.435.83836.939.2FR181818181818DIUR (mL)901902903904905906NOM DE L’INFIRMIER(ÈRE)Détail des relevésDateMomentHeureT° (°C)TA (cmHg)PoulsSpO₂FRDiurèse (mL)Poids (kg)TraitementInfirmier(ère)13/08/2026Matin08:0037.212/880981890161Traitement 113/08/2026Soir20:0038.413/996931890262Traitement 214/08/2026Matin08:0035.810/662991890363Traitement 314/08/2026Soir20:003812/888941890464Traitement 415/08/2026Matin08:0036.911/774971890565Traitement 515/08/2026Midi14:0039.214/9110901890666Traitement 6",
+   "tableaux": [
+    {
+     "entetes": [
+      "",
+      "M",
+      "Mi",
+      "S",
+      "M",
+      "Mi",
+      "S",
+      "M",
+      "Mi",
+      "S"
+     ],
+     "lignes": [
+      [
+       "DATE",
+       "13/08",
+       "",
+       "",
+       "14/08",
+       "",
+       "",
+       "15/08",
+       "",
+       ""
+      ],
+      [
+       "TA (cmHg)",
+       "12/8",
+       "",
+       "13/9",
+       "10/6",
+       "",
+       "12/8",
+       "11/7",
+       "14/9",
+       ""
+      ],
+      [
+       "POULS",
+       "80",
+       "",
+       "96",
+       "62",
+       "",
+       "88",
+       "74",
+       "110",
+       ""
+      ],
+      [
+       "T (°C)",
+       "37.2",
+       "",
+       "38.4",
+       "35.8",
+       "",
+       "38",
+       "36.9",
+       "39.2",
+       ""
+      ],
+      [
+       "FR",
+       "18",
+       "",
+       "18",
+       "18",
+       "",
+       "18",
+       "18",
+       "18",
+       ""
+      ],
+      [
+       "DIUR (mL)",
+       "901",
+       "",
+       "902",
+       "903",
+       "",
+       "904",
+       "905",
+       "906",
+       ""
+      ],
+      [
+       "NOM DE L’INFIRMIER(ÈRE)",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "entetes": [
+      "Date",
+      "Moment",
+      "Heure",
+      "T° (°C)",
+      "TA (cmHg)",
+      "Pouls",
+      "SpO₂",
+      "FR",
+      "Diurèse (mL)",
+      "Poids (kg)",
+      "Traitement",
+      "Infirmier(ère)"
+     ],
+     "lignes": [
+      [
+       "13/08/2026",
+       "Matin",
+       "08:00",
+       "37.2",
+       "12/8",
+       "80",
+       "98",
+       "18",
+       "901",
+       "61",
+       "Traitement 1",
+       ""
+      ],
+      [
+       "13/08/2026",
+       "Soir",
+       "20:00",
+       "38.4",
+       "13/9",
+       "96",
+       "93",
+       "18",
+       "902",
+       "62",
+       "Traitement 2",
+       ""
+      ],
+      [
+       "14/08/2026",
+       "Matin",
+       "08:00",
+       "35.8",
+       "10/6",
+       "62",
+       "99",
+       "18",
+       "903",
+       "63",
+       "Traitement 3",
+       ""
+      ],
+      [
+       "14/08/2026",
+       "Soir",
+       "20:00",
+       "38",
+       "12/8",
+       "88",
+       "94",
+       "18",
+       "904",
+       "64",
+       "Traitement 4",
+       ""
+      ],
+      [
+       "15/08/2026",
+       "Matin",
+       "08:00",
+       "36.9",
+       "11/7",
+       "74",
+       "97",
+       "18",
+       "905",
+       "65",
+       "Traitement 5",
+       ""
+      ],
+      [
+       "15/08/2026",
+       "Midi",
+       "14:00",
+       "39.2",
+       "14/9",
+       "110",
+       "90",
+       "18",
+       "906",
+       "66",
+       "Traitement 6",
+       ""
+      ]
+     ]
+    }
+   ]
   },
   "sansReleve": {
    "cartes": [
     "Patient"
    ],
-   "texte": "Patient hospitalisé BAKO Boukari Nouveau relevé Imprimer la feuille Patient Patient BAKO Boukari Dossier CNT/2/26 Lit C1 LIT1 Chambre VIP Entrée 15/08/2026 Séjour 1 jour(s) Diagnostic Diagnostic 2 Infirmier référent GARBA Yahouza Aucun relevé enregistré pour ce patient. Saisir le premier relevé",
+   "texte": "Patient hospitalisé BAKO Boukari Nouveau relevé Importer les données Imprimer la feuille Patient Patient BAKO Boukari Dossier CNT/2/26 Lit C1 LIT1 Chambre VIP Entrée 15/08/2026 Séjour 1 jour(s) Diagnostic Diagnostic 2 Infirmier référent GARBA Yahouza Aucun relevé enregistré pour ce patient. Saisir le premier relevé",
    "boutons": [
     "BAKO Boukari",
     "Nouveau relevé",
+    "Importer les données",
     "Imprimer la feuille",
     "Saisir le premier relevé"
    ]
@@ -5305,6 +5735,7 @@
    "tableaux": [
     {
      "entetes": [
+      "",
       "ORIGINE",
       "PATIENT",
       "À FAIRE",
@@ -5314,6 +5745,7 @@
      ],
      "lignes": [
       [
+       "",
        "ORD-T1Urgent",
        "TCHANE Bertine CNT/1/25",
        "2 acte(s) — Soin 1",
@@ -5322,6 +5754,7 @@
        ""
       ],
       [
+       "",
        "ORD-T3",
        "N’TCHA Yacoubou CNT/3/26",
        "2 acte(s) — Soin 3",
@@ -5330,6 +5763,7 @@
        ""
       ],
       [
+       "",
        "ORD-T2",
        "BAKO Boukari CNT/2/26",
        "2 acte(s) — Soin 2",
@@ -5407,6 +5841,9 @@
    "boutons": [
     "Colonnes",
     "Exporter",
+    "Cocher les 3 lignes filtrées",
+    "Exporter la sélection",
+    "Imprimer la sélection",
     "Tout désélectionner",
     "Marquer le soin fait",
     "Marquer le soin fait",
@@ -5416,12 +5853,9 @@
     "Colonnes",
     "Exporter",
     "Nouveau",
+    "Cocher les 4 lignes filtrées",
+    "Exporter la sélection",
     "Imprimer la sélection",
-    "Archiver",
-    "Tout désélectionner",
-    "Consulter",
-    "Imprimer l’état",
-    "Modifier",
     "Archiver"
    ],
    "filtres": [
@@ -5552,16 +5986,16 @@
    "boutons": [
     "Colonnes",
     "Exporter",
+    "Cocher les 2 lignes filtrées",
+    "Exporter la sélection",
+    "Imprimer la sélection",
     "Tout désélectionner",
     "Marquer le soin fait",
     "Bloquée jusqu’à l’encaissement",
     "Tous les actes de soins4",
     "Archivés1",
     "Colonnes",
-    "Exporter",
-    "Nouveau",
-    "Imprimer la sélection",
-    "Archiver"
+    "Exporter"
    ]
   },
   "bloquee": {
@@ -5772,11 +6206,11 @@
    "cree": {
     "toasts": [
      [
-      "Nouveau acte de soins créé."
+      "Nouvel acte de soins créé."
      ]
     ],
     "fiche": {
-     "id": "SOIxmsvmvr405jplu",
+     "id": "SOIxmsvmvr40ey7kf",
      "statut": "actif",
      "admissionId": "ADM2",
      "date": "2026-08-16",
@@ -5837,7 +6271,7 @@
      ]
     ],
     "fiche": {
-     "id": "SOIxmsvmvr405jplu",
+     "id": "SOIxmsvmvr40ey7kf",
      "statut": "actif",
      "admissionId": "ADM1",
      "date": "2026-08-16",
@@ -6102,7 +6536,7 @@
     "resultat": {
      "ok": true,
      "administration": {
-      "id": "ADMxmsvmvr40772m2",
+      "id": "ADMxmsvmvr40p8fgk",
       "statut": "actif",
       "reference": "ADM-00006",
       "prescriptionId": "PRS1",
@@ -6138,7 +6572,7 @@
     "resultat": {
      "ok": true,
      "administration": {
-      "id": "ADMxmsvmvr40ywf74",
+      "id": "ADMxmsvmvr40lbqfv",
       "statut": "actif",
       "reference": "ADM-00007",
       "prescriptionId": "PRS1",
@@ -6258,7 +6692,7 @@
     "resultat": {
      "ok": true,
      "administration": {
-      "id": "ADMxmsvmvr40j10ay",
+      "id": "ADMxmsvmvr40bqq2s",
       "statut": "actif",
       "reference": "ADM-00008",
       "prescriptionId": "PRS3",
@@ -6338,6 +6772,7 @@
    "tableaux": [
     {
      "entetes": [
+      "",
       "PRESCRIPTION",
       "PATIENT",
       "ACTE OU PRODUIT",
@@ -6348,6 +6783,7 @@
      ],
      "lignes": [
       [
+       "",
        "PRS-00001",
        "TCHANE Bertine — CNT/1/25",
        "Ceftriaxone 1 g",
@@ -6357,6 +6793,7 @@
        "Administrer"
       ],
       [
+       "",
        "PRS-00002",
        "BAKO Boukari — CNT/2/26",
        "Métronidazole",
@@ -6373,6 +6810,9 @@
     "Historique1",
     "Colonnes",
     "Exporter",
+    "Cocher les 2 lignes filtrées",
+    "Exporter la sélection",
+    "Imprimer la sélection",
     "Tout désélectionner",
     "Administrer",
     "Bloquée : la prescription n’est pas réglée"
@@ -6396,6 +6836,7 @@
    "tableaux": [
     {
      "entetes": [
+      "",
       "RÉFÉRENCE",
       "DATE ET HEURE",
       "PATIENT",
@@ -6406,6 +6847,7 @@
      ],
      "lignes": [
       [
+       "",
        "ADM-00004",
        "15/08/2026 à 04h00",
        "TCHANE Bertine",
@@ -6467,7 +6909,7 @@
     ]
    ],
    "fiche": {
-    "id": "ADMxmsvmvr402qjc4",
+    "id": "ADMxmsvmvr40ehbwk",
     "statut": "actif",
     "reference": "ADM-00006",
     "prescriptionId": "PRS1",
@@ -6514,6 +6956,7 @@
    "tableaux": [
     {
      "entetes": [
+      "",
       "PRESCRIPTION",
       "PATIENT",
       "ACTE OU PRODUIT",
@@ -6524,6 +6967,7 @@
      ],
      "lignes": [
       [
+       "",
        "PRS-00001",
        "TCHANE Bertine — CNT/1/25",
        "Ceftriaxone 1 g",
@@ -6533,6 +6977,7 @@
        "Administrer"
       ],
       [
+       "",
        "PRS-00002",
        "BAKO Boukari — CNT/2/26",
        "Métronidazole",
@@ -6583,11 +7028,11 @@
     "dateHeure": "2026-08-07T09:30",
     "temperature": 38.9,
     "tensionSys": 13,
-    "tension": "13/8",
+    "tensionDia": 8,
     "pouls": 118,
     "fr": 28,
     "spo2": 94,
-    "diurese": 0.5,
+    "diurese": 500,
     "releveePar": "SANNI Bibata",
     "origine": "accueil"
    },
@@ -6601,11 +7046,11 @@
     "dateHeure": "2026-08-07T15:00",
     "temperature": 39.4,
     "tensionSys": 14,
-    "tension": "14/8",
+    "tensionDia": 8,
     "pouls": 150,
     "fr": 30,
     "spo2": 92,
-    "diurese": 0.7,
+    "diurese": 700,
     "releveePar": "SANNI Bibata",
     "origine": "accueil"
    },
@@ -6619,11 +7064,11 @@
     "dateHeure": "2026-08-14T09:00",
     "temperature": 37,
     "tensionSys": 12,
-    "tension": "12/8",
+    "tensionDia": 8,
     "pouls": 80,
     "fr": 18,
     "spo2": 98,
-    "diurese": 1,
+    "diurese": 1000,
     "releveePar": "SANNI Bibata",
     "origine": "accueil"
    }
@@ -6636,7 +7081,8 @@
     "date": "2026-08-07",
     "heure": "08:00",
     "temperature": 38.2,
-    "tension": "12/8",
+    "tensionSys": 12,
+    "tensionDia": 8,
     "fc": 100,
     "spo2": 96,
     "fr": 24,
@@ -6653,7 +7099,8 @@
     "date": "2026-08-08",
     "heure": "19:00",
     "temperature": 36.5,
-    "tension": "11/7",
+    "tensionSys": 11,
+    "tensionDia": 7,
     "fc": 50,
     "spo2": 99,
     "fr": null,
@@ -6670,7 +7117,8 @@
     "date": "2026-08-09",
     "heure": "08:00",
     "temperature": 42,
-    "tension": "16/10",
+    "tensionSys": 16,
+    "tensionDia": 10,
     "fc": 180,
     "spo2": 90,
     "fr": 70,
@@ -6687,7 +7135,8 @@
     "date": "2026-08-10",
     "heure": "13:00",
     "temperature": 37.5,
-    "tension": "10/6",
+    "tensionSys": 10,
+    "tensionDia": 6,
     "fc": 140,
     "spo2": 97,
     "fr": 10,
@@ -6704,7 +7153,8 @@
     "date": "2026-08-11",
     "heure": "08:30",
     "temperature": 37,
-    "tension": "9/5",
+    "tensionSys": 9,
+    "tensionDia": 5,
     "fc": 130,
     "spo2": 98,
     "fr": 20,
@@ -6721,7 +7171,8 @@
     "date": "2026-08-12",
     "heure": "23:00",
     "temperature": 38.5,
-    "tension": "12/8",
+    "tensionSys": 12,
+    "tensionDia": 8,
     "fc": 90,
     "spo2": 95,
     "fr": 50,
@@ -6738,7 +7189,8 @@
     "date": "2026-08-13",
     "heure": "10:59",
     "temperature": 39,
-    "tension": "13/9",
+    "tensionSys": 13,
+    "tensionDia": 9,
     "fc": 110,
     "spo2": 94,
     "fr": null,
@@ -6755,7 +7207,6 @@
     "date": "2026-08-14",
     "heure": "17:00",
     "temperature": 40,
-    "tension": "",
     "fc": 120,
     "spo2": 93,
     "fr": 35,
@@ -6772,7 +7223,8 @@
     "date": "2026-08-15",
     "heure": "08:00",
     "temperature": 36,
-    "tension": "14/9",
+    "tensionSys": 14,
+    "tensionDia": 9,
     "fc": 160,
     "spo2": 97,
     "fr": 12,
@@ -6789,7 +7241,8 @@
     "date": "2026-08-16",
     "heure": "08:00",
     "temperature": 37.1,
-    "tension": "12/8",
+    "tensionSys": 12,
+    "tensionDia": 8,
     "fc": 70,
     "spo2": 99,
     "fr": 16,
@@ -6806,7 +7259,8 @@
     "date": "2026-08-15",
     "heure": "14:00",
     "temperature": 38.1,
-    "tension": "12/7",
+    "tensionSys": 12,
+    "tensionDia": 7,
     "fc": 88,
     "spo2": 97,
     "fr": 22,
@@ -6882,11 +7336,12 @@
    "tableaux": [
     {
      "entetes": [
+      "",
       "DATE",
       "HEURE",
       "MOMENT",
       "TEMPÉRATURE",
-      "TA",
+      "TA (CMHG)",
       "FR",
       "POULS",
       "DIURÈSE",
@@ -6895,6 +7350,7 @@
      ],
      "lignes": [
       [
+       "",
        "15/08/2026",
        "08:00",
        "Matin",
@@ -6902,11 +7358,12 @@
        "14/9",
        "12",
        "160",
-       "0.1 L",
+       "100 mL",
        "DOSSOU Moussa",
        "Hospitalisation"
       ],
       [
+       "",
        "14/08/2026",
        "17:00",
        "Soir",
@@ -6919,6 +7376,7 @@
        "Hospitalisation"
       ],
       [
+       "",
        "13/08/2026",
        "10:59",
        "Matin",
@@ -6926,11 +7384,12 @@
        "13/9",
        "—",
        "110",
-       "2 L",
+       "2000 mL",
        "DOSSOU Moussa",
        "Hospitalisation"
       ],
       [
+       "",
        "12/08/2026",
        "23:00",
        "Soir",
@@ -6938,11 +7397,12 @@
        "12/8",
        "50",
        "90",
-       "1.5 L",
+       "1500 mL",
        "DOSSOU Moussa",
        "Hospitalisation"
       ],
       [
+       "",
        "11/08/2026",
        "08:30",
        "Matin",
@@ -6950,11 +7410,12 @@
        "9/5",
        "20",
        "130",
-       "0.5 L",
+       "500 mL",
        "DOSSOU Moussa",
        "Hospitalisation"
       ],
       [
+       "",
        "10/08/2026",
        "13:00",
        "Midi",
@@ -6962,11 +7423,12 @@
        "10/6",
        "10",
        "140",
-       "1.25 L",
+       "1250 mL",
        "DOSSOU Moussa",
        "Hospitalisation"
       ],
       [
+       "",
        "09/08/2026",
        "08:00",
        "Matin",
@@ -6974,11 +7436,12 @@
        "16/10",
        "70",
        "180",
-       "0 L",
+       "0 mL",
        "DOSSOU Moussa",
        "Hospitalisation"
       ],
       [
+       "",
        "08/08/2026",
        "19:00",
        "Soir",
@@ -6986,11 +7449,12 @@
        "11/7",
        "—",
        "50",
-       "2.6 L",
+       "2600 mL",
        "DOSSOU Moussa",
        "Hospitalisation"
       ],
       [
+       "",
        "07/08/2026",
        "15h00",
        "Midi",
@@ -6998,11 +7462,12 @@
        "14/8",
        "30",
        "150",
-       "0.7 L",
+       "700 mL",
        "SANNI Bibata",
        "Accueil"
       ],
       [
+       "",
        "07/08/2026",
        "09h30",
        "Matin",
@@ -7010,11 +7475,12 @@
        "13/8",
        "28",
        "118",
-       "0.5 L",
+       "500 mL",
        "SANNI Bibata",
        "Accueil"
       ],
       [
+       "",
        "07/08/2026",
        "08:00",
        "Matin",
@@ -7022,7 +7488,7 @@
        "12/8",
        "24",
        "100",
-       "0.8 L",
+       "800 mL",
        "DOSSOU Moussa",
        "Hospitalisation"
       ]
@@ -7232,27 +7698,27 @@
      {
       "x": 2,
       "y": 211,
-      "t": "10 80 37 20 0.5"
+      "t": "10 80 37 20 500"
      },
      {
       "x": 2,
       "y": 159,
-      "t": "15 100 38 30 1"
+      "t": "15 100 38 30 1000"
      },
      {
       "x": 2,
       "y": 107,
-      "t": "20 120 39 40 1.5"
+      "t": "20 120 39 40 1500"
      },
      {
       "x": 2,
       "y": 55,
-      "t": "25 140 40 50 2"
+      "t": "25 140 40 50 2000"
      },
      {
       "x": 2,
       "y": 3,
-      "t": "30 180 41 60 2.5"
+      "t": "30 180 41 60 2500"
      },
      {
       "x": 77,
@@ -7580,7 +8046,7 @@
      ]
     ]
    },
-   "texteCarte": "TA (cmHg) — 5 à 30 Pouls (bpm) — 60 à 180 T° (°C) — 36 à 41 FR (/min) — 10 à 60 Diurèse (L) — 0 à 2.5 M = matin · Mi = midi · S = soir. Les cinq échelles partagent six lignes de grille, comme sur la feuille papier. L’échelle du pouls n’est pas linéaire : le dernier intervalle (140 → 180) vaut le double des précédents, et il est tracé comme tel."
+   "texteCarte": "TA (cmHg) — 5 à 30 Pouls (bpm) — 60 à 180 T° (°C) — 36 à 41 FR (/min) — 10 à 60 Diurèse (mL) — 0 à 2500 M = matin · Mi = midi · S = soir. Les cinq échelles partagent six lignes de grille, comme sur la feuille papier. L’échelle du pouls n’est pas linéaire : le dernier intervalle (140 → 180) vaut le double des précédents, et il est tracé comme tel."
   },
   "second": {
    "cartes": [
@@ -7591,11 +8057,12 @@
    "tableaux": [
     {
      "entetes": [
+      "",
       "DATE",
       "HEURE",
       "MOMENT",
       "TEMPÉRATURE",
-      "TA",
+      "TA (CMHG)",
       "FR",
       "POULS",
       "DIURÈSE",
@@ -7604,6 +8071,7 @@
      ],
      "lignes": [
       [
+       "",
        "16/08/2026",
        "08:00",
        "Matin",
@@ -7611,11 +8079,12 @@
        "12/8",
        "16",
        "70",
-       "1.2 L",
+       "1200 mL",
        "DOSSOU Moussa",
        "Hospitalisation"
       ],
       [
+       "",
        "15/08/2026",
        "14:00",
        "Midi",
@@ -7623,7 +8092,7 @@
        "12/7",
        "22",
        "88",
-       "1 L",
+       "1000 mL",
        "DOSSOU Moussa",
        "Hospitalisation"
       ]
@@ -7728,27 +8197,27 @@
      {
       "x": 2,
       "y": 211,
-      "t": "10 80 37 20 0.5"
+      "t": "10 80 37 20 500"
      },
      {
       "x": 2,
       "y": 159,
-      "t": "15 100 38 30 1"
+      "t": "15 100 38 30 1000"
      },
      {
       "x": 2,
       "y": 107,
-      "t": "20 120 39 40 1.5"
+      "t": "20 120 39 40 1500"
      },
      {
       "x": 2,
       "y": 55,
-      "t": "25 140 40 50 2"
+      "t": "25 140 40 50 2000"
      },
      {
       "x": 2,
       "y": 3,
-      "t": "30 180 41 60 2.5"
+      "t": "30 180 41 60 2500"
      },
      {
       "x": 85,
@@ -8196,6 +8665,7 @@
    "tableaux": [
     {
      "entetes": [
+      "",
       "RÉFÉRENCE",
       "DATE",
       "PATIENT",
@@ -8208,6 +8678,7 @@
      ],
      "lignes": [
       [
+       "",
        "TRF-0001",
        "15/08/2026",
        "TCHANE Bertine",
@@ -8219,6 +8690,7 @@
        ""
       ],
       [
+       "",
        "TRF-0002",
        "14/08/2026",
        "BAKO Boukari",
@@ -8236,6 +8708,9 @@
     "Colonnes",
     "Exporter",
     "Nouvelle surveillance",
+    "Cocher les 2 lignes filtrées",
+    "Exporter la sélection",
+    "Imprimer la sélection",
     "Tout désélectionner",
     "Consulter",
     "Modifier",
@@ -8251,13 +8726,15 @@
    ]
   },
   "detail": {
-   "texte": "TRF-0002 RÉFÉRENCE TRF-0002 PATIENT BAKO Boukari SERVICE Service 2 DATE 14/08/2026 RÉFÉRENCE DE LA POCHE DE PSL PSL-2 HEURE DE DÉBUT DE LA TRANSFUSION 02h15 RESPONSABLE DE LA SURVEILLANCE IDRISSOU ANIKI Baba-Toundé INCIDENT OUI — Frissons Relevés du protocole ÉLÉMENT AVANT LA POSE 15 MIN 30 MIN 60 MIN 90 MIN FIN 1 HEURE APRÈS 2 HEURES APRÈS Température 35 35 35 35 35 — — — Tension artérielle 12/8 12/8 12/8 12/8 12/8 — — — Fréquence respiratoire 35 35 35 35 35 — — — Fréquence cardiaque 35 35 35 35 35 — — — SpO₂ 35 35 35 35 35 — — — Aspect des urines claires claires claires claires claires — — — Conscience 35 35 35 35 35 — — — Autre élément surveillé — — — — — — — — Conclusion Conclusion 2",
+   "texte": "TRF-0002 RÉFÉRENCE TRF-0002 PATIENT BAKO Boukari SERVICE Service 2 DATE 14/08/2026 RÉFÉRENCE DE LA POCHE DE PSL PSL-2 HEURE DE DÉBUT DE LA TRANSFUSION 02h15 RESPONSABLE DE LA SURVEILLANCE IDRISSOU ANIKI Baba-Toundé INCIDENT OUI — Frissons Relevés du protocole Exporter ÉLÉMENT AVANT LA POSE 15 MIN 30 MIN 60 MIN 90 MIN FIN 1 HEURE APRÈS 2 HEURES APRÈS Température 35 35 35 35 35 — — — Tension artérielle 12/8 12/8 12/8 12/8 12/8 — — — Fréquence respiratoire 35 35 35 35 35 — — — Fréquence cardiaque 35 35 35 35 35 — — — SpO₂ 35 35 35 35 35 — — — Aspect des urines claires claires claires claires claires — — — Conscience 35 35 35 35 35 — — — Autre élément surveillé — — — — — — — — Conclusion Conclusion 2",
    "boutons": [
-    "Fermer"
+    "Fermer",
+    "Exporter"
    ],
    "tables": [
     {
      "entetes": [
+      "",
       "ÉLÉMENT",
       "AVANT LA POSE",
       "15 MIN",
@@ -8270,6 +8747,7 @@
      ],
      "lignes": [
       [
+       "",
        "Température",
        "35",
        "35",
@@ -8281,6 +8759,7 @@
        "—"
       ],
       [
+       "",
        "Tension artérielle",
        "12/8",
        "12/8",
@@ -8292,6 +8771,7 @@
        "—"
       ],
       [
+       "",
        "Fréquence respiratoire",
        "35",
        "35",
@@ -8303,6 +8783,7 @@
        "—"
       ],
       [
+       "",
        "Fréquence cardiaque",
        "35",
        "35",
@@ -8314,6 +8795,7 @@
        "—"
       ],
       [
+       "",
        "SpO₂",
        "35",
        "35",
@@ -8325,6 +8807,7 @@
        "—"
       ],
       [
+       "",
        "Aspect des urines",
        "claires",
        "claires",
@@ -8336,6 +8819,7 @@
        "—"
       ],
       [
+       "",
        "Conscience",
        "35",
        "35",
@@ -8347,6 +8831,7 @@
        "—"
       ],
       [
+       "",
        "Autre élément surveillé",
        "—",
        "—",
@@ -8362,7 +8847,7 @@
    ]
   },
   "detailSansIncident": {
-   "texte": "TRF-0001 RÉFÉRENCE TRF-0001 PATIENT TCHANE Bertine SERVICE Service 1 DATE 15/08/2026 RÉFÉRENCE DE LA POCHE DE PSL PSL-1 HEURE DE DÉBUT DE LA TRANSFUSION 01h15 RESPONSABLE DE LA SURVEILLANCE IDRISSOU ANIKI Baba-Toundé INCIDENT Non Relevés du protocole ÉLÉMENT AVANT LA POSE 15 MIN 30 MIN 60 MIN 90 MIN FIN 1 HEURE APRÈS 2 HEURES APRÈS Température 38 38 38 38 38 38 38 38 Tension artérielle 12/8 12/8 12/8 12/8 12/8 12/8 12/8 12/8 Fréquence respiratoire 38 38 38 38 38 38 38 38 Fréquence cardiaque 38 38 38 38 38 38 38 38 SpO₂ 38 38 38 38 38 38 38 38 Aspect des urines claires claires claires claires claires claires claires claires Conscience 38 38 38 38 38 38 38 38 Autre élément surveillé — — — — — — — — Conclusion Conclusion 1"
+   "texte": "TRF-0001 RÉFÉRENCE TRF-0001 PATIENT TCHANE Bertine SERVICE Service 1 DATE 15/08/2026 RÉFÉRENCE DE LA POCHE DE PSL PSL-1 HEURE DE DÉBUT DE LA TRANSFUSION 01h15 RESPONSABLE DE LA SURVEILLANCE IDRISSOU ANIKI Baba-Toundé INCIDENT Non Relevés du protocole Exporter ÉLÉMENT AVANT LA POSE 15 MIN 30 MIN 60 MIN 90 MIN FIN 1 HEURE APRÈS 2 HEURES APRÈS Température 38 38 38 38 38 38 38 38 Tension artérielle 12/8 12/8 12/8 12/8 12/8 12/8 12/8 12/8 Fréquence respiratoire 38 38 38 38 38 38 38 38 Fréquence cardiaque 38 38 38 38 38 38 38 38 SpO₂ 38 38 38 38 38 38 38 38 Aspect des urines claires claires claires claires claires claires claires claires Conscience 38 38 38 38 38 38 38 38 Autre élément surveillé — — — — — — — — Conclusion Conclusion 1"
   },
   "modifier": {
    "erreurs": [
@@ -8534,7 +9019,7 @@
     ],
     "alertes": [],
     "fiche": {
-     "id": "TRFxmsvmvr400ob8u",
+     "id": "TRFxmsvmvr404iuwv",
      "statut": "actif",
      "reference": "TRF-0004",
      "patientId": "PAT0002",
@@ -8655,7 +9140,7 @@
      ]
     ],
     "fiche": {
-     "id": "TRFxmsvmvr40siw7t",
+     "id": "TRFxmsvmvr40gp19d",
      "statut": "actif",
      "reference": "TRF-0005",
      "patientId": "PAT0003",
@@ -8783,6 +9268,7 @@
    "tableaux": [
     {
      "entetes": [
+      "",
       "RÉFÉRENCE",
       "DATE",
       "PATIENT",
@@ -8795,6 +9281,7 @@
      ],
      "lignes": [
       [
+       "",
        "TRF-0004",
        "16/08/2026",
        "BAKO Boukari",
@@ -8806,6 +9293,7 @@
        ""
       ],
       [
+       "",
        "TRF-0005",
        "16/08/2026",
        "N’TCHA Yacoubou",
@@ -8817,6 +9305,7 @@
        ""
       ],
       [
+       "",
        "TRF-0001",
        "15/08/2026",
        "TCHANE Bertine",
@@ -8828,6 +9317,7 @@
        ""
       ],
       [
+       "",
        "TRF-0002",
        "14/08/2026",
        "BAKO Boukari",
@@ -8843,7 +9333,7 @@
    ]
   },
   "archivage": {
-   "dialogue": "Archiver cet enregistrement ? Archivage logique (RG-14) : la donnée reste consultable et l’opération est annulable. Motif (consigné dans le journal d’audit) Annuler Archiver"
+   "dialogue": "Archiver cet enregistrement ? Archivage logique : la donnée reste consultable et l’opération est annulable. Motif (consigné dans le journal d’audit) Annuler Archiver"
   },
   "vide": {
    "kpis": [
@@ -9083,6 +9573,7 @@
    "tableaux": [
     {
      "entetes": [
+      "",
       "RÉFÉRENCE",
       "DATE ET HEURE",
       "PATIENT",
@@ -9092,6 +9583,7 @@
      ],
      "lignes": [
       [
+       "",
        "GCS-0001",
        "15/08/2026 à 11h00",
        "TCHANE Bertine — NIP CNT/1/25",
@@ -9100,6 +9592,7 @@
        ""
       ],
       [
+       "",
        "GCS-0002",
        "14/08/2026 à 12h00",
        "BAKO Boukari — NIP CNT/2/26",
@@ -9108,6 +9601,7 @@
        ""
       ],
       [
+       "",
        "GCS-0003",
        "13/08/2026 à 13h00",
        "N’TCHA Yacoubou — NIP CNT/3/26",
@@ -9116,6 +9610,7 @@
        ""
       ],
       [
+       "",
        "GCS-0004",
        "12/08/2026 à 14h00",
        "TCHANE Bertine — NIP CNT/1/25",
@@ -9124,6 +9619,7 @@
        ""
       ],
       [
+       "",
        "GCS-0006",
        "10/08/2026 à 16h00",
        "N’TCHA Yacoubou — NIP CNT/3/26",
@@ -9138,10 +9634,10 @@
     "Colonnes",
     "Exporter",
     "Nouvelle évaluation",
+    "Cocher les 5 lignes filtrées",
+    "Exporter la sélection",
+    "Imprimer la sélection",
     "Tout désélectionner",
-    "Consulter",
-    "Modifier",
-    "Archiver",
     "Consulter",
     "Modifier",
     "Archiver",
@@ -9164,29 +9660,34 @@
    ]
   },
   "detail": {
-   "texte": "GCS-0003 — 7/15 RÉFÉRENCE GCS-0003 PATIENT N’TCHA Yacoubou NIP CNT/3/26 DATE ET HEURE 13/08/2026 à 13h00 SCORE TOTAL 7 / 15 (calculé) ÉVALUÉ PAR IDRISSOU ANIKI Baba-Toundé Détail par axe AXE RÉPONSE OBSERVÉE POINTS Ouverture des yeux x 2 Réponse verbale y 2 Réponse motrice z 3",
+   "texte": "GCS-0003 — 7/15 RÉFÉRENCE GCS-0003 PATIENT N’TCHA Yacoubou NIP CNT/3/26 DATE ET HEURE 13/08/2026 à 13h00 SCORE TOTAL 7 / 15 (calculé) ÉVALUÉ PAR IDRISSOU ANIKI Baba-Toundé Détail par axe Exporter AXE RÉPONSE OBSERVÉE POINTS Ouverture des yeux x 2 Réponse verbale y 2 Réponse motrice z 3",
    "boutons": [
-    "Fermer"
+    "Fermer",
+    "Exporter"
    ],
    "tables": [
     {
      "entetes": [
+      "",
       "AXE",
       "RÉPONSE OBSERVÉE",
       "POINTS"
      ],
      "lignes": [
       [
+       "",
        "Ouverture des yeux",
        "x",
        "2"
       ],
       [
+       "",
        "Réponse verbale",
        "y",
        "2"
       ],
       [
+       "",
        "Réponse motrice",
        "z",
        "3"
@@ -9353,7 +9854,7 @@
      ]
     ],
     "fiche": {
-     "id": "GCSxmsvmvr401gi82",
+     "id": "GCSxmsvmvr403x42m",
      "statut": "actif",
      "patientCode": "CNT/2/26",
      "nip": "CNT/2/26",
@@ -9390,7 +9891,7 @@
    },
    "defautsAxes": {
     "fiche": {
-     "id": "GCSxmsvmvr40jchyz",
+     "id": "GCSxmsvmvr409cmpo",
      "statut": "actif",
      "patientCode": "CNT/1/25",
      "nip": "NIP-77",
@@ -9451,6 +9952,7 @@
    "tableaux": [
     {
      "entetes": [
+      "",
       "RÉFÉRENCE",
       "DATE ET HEURE",
       "PATIENT",
@@ -9460,6 +9962,7 @@
      ],
      "lignes": [
       [
+       "",
        "GCS-0007",
        "16/08/2026 à 09h00",
        "BAKO Boukari — NIP CNT/2/26",
@@ -9468,6 +9971,7 @@
        ""
       ],
       [
+       "",
        "GCS-0001",
        "15/08/2026 à 11h00",
        "TCHANE Bertine — NIP CNT/1/25",
@@ -9476,6 +9980,7 @@
        ""
       ],
       [
+       "",
        "GCS-0002",
        "14/08/2026 à 12h00",
        "BAKO Boukari — NIP CNT/2/26",
@@ -9484,6 +9989,7 @@
        ""
       ],
       [
+       "",
        "GCS-0003",
        "13/08/2026 à 13h00",
        "N’TCHA Yacoubou — NIP CNT/3/26",
@@ -9492,6 +9998,7 @@
        ""
       ],
       [
+       "",
        "GCS-0004",
        "12/08/2026 à 14h00",
        "TCHANE Bertine — NIP CNT/1/25",
@@ -9500,6 +10007,7 @@
        ""
       ],
       [
+       "",
        "GCS-0006",
        "10/08/2026 à 16h00",
        "N’TCHA Yacoubou — NIP CNT/3/26",

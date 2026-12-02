@@ -5,7 +5,7 @@ library;
 
 import '../format/format_fr.dart';
 import '../referentiels/regles.dart';
-import '../stock/delivrance.dart' show referenceSuivante;
+import '../numerotation/numerotation.dart' show numeroSuivant;
 
 typedef FicheDem = Map<String, Object?>;
 
@@ -46,7 +46,7 @@ String demCodeAnalyse(Object? date, Iterable<FicheDem> demandes,
 /// `C.referenceSuivante('LAB-', 5, demandes)` — la référence de la demande suit le REGISTRE, jamais un compteur de page (écart E142 : `C.nextRef`
 /// repartait à 1 à chaque chargement et émettait un `LAB-00001` déjà attribué).
 String demReferenceSuivante(Iterable<FicheDem> demandes) =>
-    referenceSuivante('LAB-', 5, demandes);
+    numeroSuivant('labo.demandes', existants: demandes);
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 // Le circuit du prélèvement
@@ -378,4 +378,15 @@ String demAgeTexte(FicheDem? rec, {required DateTime maintenant}) {
       rec['age'] != null &&
       '${rec['age']}' != '';
   return '$a an${a > 1 ? 's' : ''}${declare ? ' (âge déclaré)' : ''}';
+}
+
+/// LES RENSEIGNEMENTS CLINIQUES de la demande d'analyses : ce que le prescripteur joint à la demande (rubrique « Renseignements cliniques » du compte rendu de la
+/// clinique, présente même vide). Le champ propre `renseignementsCliniques` l'emporte ; à défaut, l'indication, puis le motif, que les demandes d'avant ce champ portaient
+/// déjà. Jamais « — » ni texte inventé : sans rien, la chaîne est vide et la rubrique s'imprime vide, comme sur le document.
+String demRenseignementsCliniques(FicheDem d) {
+  for (final cle in const ['renseignementsCliniques', 'indication', 'motif']) {
+    final v = d[cle];
+    if (v != null && '$v'.trim().isNotEmpty) return '$v'.trim();
+  }
+  return '';
 }

@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sigh_domaine/sigh_domaine.dart';
 
 import '../../core/jetons_shell.dart';
+import '../../donnees/magasin.dart' show EcritureRefusee, Magasin;
 import '../../donnees/tarifs_poste.dart';
 import '../../impression/piece.dart';
 import '../../kit/kit.dart';
@@ -402,7 +403,7 @@ class _OngletProduits extends StatelessWidget {
 
     return cfaPile([
       const NoteSigh(
-          'Lecture seule. RG-02 : un médicament se facture au prix d’achat, sans marge. Les prix affichés sont ceux de la version EN VIGUEUR aujourd’hui (jamais la fiche) ; ils se changent au référentiel des produits (« Changer le prix d’achat »).',
+          'Lecture seule. Un médicament se facture au prix d’achat, sans marge. Les prix affichés sont ceux de la version EN VIGUEUR aujourd’hui (jamais la fiche) ; ils se changent au référentiel des produits (« Changer le prix d’achat »).',
           icone: LucideIcons.pill),
       if (peutOuvrir)
         Align(
@@ -812,13 +813,63 @@ void _imprimerGrille(BuildContext ctx, ContexteEcran c, List<Map<String, Object?
     signatures: const [cfaSignDa, Signature('La Direction')]);
 
 /// La modale de proposition d'un changement de prix (ou, sans [ligne], d'une nouvelle prestation).
-void _modaleProposition(BuildContext ctx, ContexteEcran c, Map<String, Object?>? ligne) {
+/// Les spécialités actives dont la consultation n'a encore aucune prestation de prix (ni acte de consultation au répertoire, ni prestation ouverte pour elles).
+List<Map<String, Object?>> _specialitesSansTarif(Magasin m) {
+  final h = TarifsPoste.lire(m);
+  return [
+    for (final x in m.collection('specialites').actives)
+      if ('${x['acteConsultation'] ?? ''}'.isEmpty && h.parCode['${x['codePrixConsultation'] ?? ''}'] == null) x,
+  ];
+}
+
+/// Rattache la prestation [code] à la spécialité [specialite] (code) : la spécialité porte le lien, rien n'est ressaisi au répertoire.
+void _rattacherSpecialite(ContexteEcran c, String code, String specialite) {
+  if (specialite.isEmpty) return;
+  final spec = c.magasin.collection('specialites').actives.where((x) => x['code'] == specialite).firstOrNull;
+  if (spec == null) return;
+  try {
+    c.magasin.collection('specialites').mettreAJour(spec['id'], {'codePrixConsultation': code});
+  } on EcritureRefusee {
+    // Configuration tenue par la mère : le lien s'écrit là-bas.
+  }
+}
+
+/// OUVRE LA MODALE DE PRIX d'une prestation depuis un autre écran (« Tarifs de consultation », types de pièces) : celle d'un [code] existant (changement de prix), ou la CRÉATION d'une prestation
+/// pré-remplie par [creation] (`code`, `libelle`, `famille`, `secteur`, `specialite`) ; [apres] reçoit le code de la prestation créée ou modifiée quand le moteur a accepté. Même modale, même moteur,
+/// mêmes refus nommés que « Tarifs et prix » : aucun prix ne s'écrit à côté. Un [code] se résout dans les quatre espaces de codes du référentiel (code, acte, ligne de grille, analyse) ; un code qui ne
+/// se résout pas est un REFUS NOMMÉ, jamais une création silencieuse. Une création demandée depuis un autre écran s'ouvre sous le titre « Fixer le prix » (portage de SIGH-CBG, 29/11/2026).
+/// [tarifs] : le poste de prix de l'appelant (donc SES droits : « Tarifs de consultation » lit le geste « décider un prix », jamais le droit d'éditer l'écran).
+void ouvrirPrixPrestation(BuildContext ctx, ContexteEcran c, {String? code, Map<String, Object?>? creation, void Function(String code)? apres, TarifsPoste? tarifs, String? titre}) {
+  if (code != null) {
+    final p = prestationDuCode(TarifsPoste.lire(c.magasin), code);
+    if (p == null) {
+      ToastsSigh.afficher(ctx, 'Prestation de prix introuvable : « $code ».',
+          type: TypeToast.erreur,
+          detail: 'PRESTATION_INTROUVABLE : ce code n’est ni un code, ni un acte, ni une ligne de grille, ni une analyse du référentiel de prix. Vérifier le rattachement à « Tarifs et prix ».');
+      return;
+    }
+    _modaleProposition(ctx, c, {'code': '${p['code']}', 'libelle': p['libelle']}, apres: apres == null ? null : (_) => apres(code), poste: tarifs);
+  } else {
+    _modaleProposition(ctx, c, null,
+        creationInitiale: creation,
+        apres: apres,
+        poste: tarifs,
+        titre: titre ?? 'Fixer le prix',
+        sousTitre: '${creation?['libelle'] ?? ''}'.isEmpty ? null : '${creation!['libelle']}');
+  }
+}
+
+/// La prestation d'un code dans les quatre espaces du référentiel : code ou alias, acte, ligne de grille, analyse ; `null` sinon.
+Map<String, Object?>? prestationDuCode(ReferentielTarifs h, String code) => h.parCode[code] ?? h.parActe[code] ?? h.parGrille[code] ?? h.parAnalyse[code];
+
+void _modaleProposition(BuildContext ctx, ContexteEcran c, Map<String, Object?>? ligne,
+    {Map<String, Object?>? creationInitiale, void Function(String code)? apres, TarifsPoste? poste, String? titre, String? sousTitre}) {
   final h = TarifsPoste.lire(c.magasin);
   final p = ligne == null ? null : h.parCode['${ligne['code']}'];
   final s = p == null ? null : h.instantane(p, _jour(c));
-  final tarifs = _tarifs(c);
+  final tarifs = poste ?? _tarifs(c);
   final peutPassee = tarPeutDatePassee(c.role);
-  final peutValider = tarPeutDecider(c.role);
+  final peutValider = tarifs.peutDecider;
   final defs = <ChampDef>[
     if (ligne == null) ...[
       const ChampDef(nom: 'code', libelle: 'Code', requis: true),
@@ -829,6 +880,16 @@ void _modaleProposition(BuildContext ctx, ContexteEcran c, Map<String, Object?>?
         const OptionChamp('IMAGERIE', 'Imagerie médicale'),
       ]),
       const ChampDef(nom: 'secteur', libelle: 'Secteur'),
+      // « VICE VERSA » (portage de SIGH-CBG, 29/11/2026) : une prestation de consultation créée ici se rattache à sa spécialité sans double saisie ; le lien vit sur la spécialité (`codePrixConsultation`).
+      if (_specialitesSansTarif(c.magasin).isNotEmpty)
+        ChampDef(
+            nom: 'specialite',
+            libelle: 'Spécialité rattachée',
+            type: TypeChamp.select,
+            col: ColChamp.plein,
+            condition: (controle: 'famille', quand: ['CONSULTATION']),
+            aide: 'Facultatif : la consultation de cette spécialité prend ce prix, sans ressaisie dans le répertoire des spécialités.',
+            options: [const OptionChamp('', 'Aucune'), for (final x in _specialitesSansTarif(c.magasin)) OptionChamp('${x['code']}', '${x['libelle'] ?? x['code']}')]),
     ],
     const ChampDef(nom: 'prixNonAssure', libelle: 'Prix non assuré (FCFA)', type: TypeChamp.nombre, requis: true, aide: 'Un montant entier, strictement positif.'),
     const ChampDef(nom: 'etatAssure', libelle: 'Colonne assurée', type: TypeChamp.select, requis: true, options: [
@@ -855,7 +916,8 @@ void _modaleProposition(BuildContext ctx, ContexteEcran c, Map<String, Object?>?
     const ChampDef(nom: 'motif', libelle: 'Motif du changement', type: TypeChamp.textarea, requis: true, col: ColChamp.plein),
   ];
   final ctl = ControleurFormulaire(defs, {
-    'etatAssure': s?.etatAssure ?? 'montant',
+    if (ligne == null && creationInitiale != null) for (final e in creationInitiale.entries) if (e.value != null && '${e.value}'.isNotEmpty) e.key: e.value,
+    'etatAssure': s?.etatAssure ?? '${creationInitiale?['etatAssure'] ?? 'montant'}',
     'dateEffet': _jour(c),
     if (s?.na != null) 'prixNonAssure': '${s!.na}',
     if (s != null && s.etatAssure == 'montant' && s.pa != null) 'prixAssure': '${s.pa}',
@@ -889,6 +951,8 @@ void _modaleProposition(BuildContext ctx, ContexteEcran c, Map<String, Object?>?
       ToastsSigh.afficher(modale, r.refus!.motif, type: TypeToast.erreur, detail: r.refus!.geste);
       return;
     }
+    if (!r.depose && ligne == null && v['famille'] == 'CONSULTATION') _rattacherSpecialite(c, '${v['code']}'.trim(), '${v['specialite'] ?? ''}');
+    apres?.call(ligne != null ? '${ligne['code']}' : '${v['code']}'.trim());
     fermer();
     if (r.depose) {
       ToastsSigh.afficher(ctx, 'Demande déposée à la mère : elle l’applique après avoir refait les contrôles.',
@@ -904,8 +968,8 @@ void _modaleProposition(BuildContext ctx, ContexteEcran c, Map<String, Object?>?
   }
 
   afficherModale<void>(ctx,
-      titre: ligne != null ? 'Proposer un changement de prix' : 'Nouvelle prestation',
-      sousTitre: ligne != null ? '${ligne['code']} : ${ligne['libelle']}' : null,
+      titre: ligne != null ? 'Proposer un changement de prix' : (titre ?? 'Nouvelle prestation'),
+      sousTitre: ligne != null ? '${ligne['code']} : ${ligne['libelle']}' : sousTitre,
       corps: cfaPile([
         NoteSigh(ligne != null
             ? 'Prix en vigueur aujourd’hui : ${_argent(s?.na)} non assuré. Une proposition ne change rien tant que la Direction, la Directrice Administrative ou l’administrateur n’a pas répondu Oui ; les pièces déjà émises gardent leur prix.'

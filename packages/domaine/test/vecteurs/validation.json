@@ -69,6 +69,7 @@
    ],
    "roles": [
     "echographiste",
+    "responsable_radiologie",
     "dm"
    ],
    "ecran": "cfg-imagerie-catalogue",
@@ -86,6 +87,7 @@
     }
    ],
    "roles": [
+    "responsable_bloc",
     "chirurgien",
     "anesthesiste"
    ],
@@ -317,7 +319,11 @@
   "assistant_comptable": "Assistant de Direction",
   "chirurgien": "Chirurgien",
   "anesthesiste": "Anesthésiste — Réanimateur",
-  "aide_comptable": "Assistant Comptable"
+  "aide_comptable": "Assistant Comptable",
+  "responsable_radiologie": "Responsable Radiologie",
+  "sage_femme": "Responsable Maternité (sage-femme)",
+  "responsable_assurance": "Responsable Assurance",
+  "responsable_bloc": "Responsable Bloc Opératoire"
  },
  "comptes": [
   {
@@ -406,9 +412,10 @@
      ],
      "roles": [
       "echographiste",
+      "responsable_radiologie",
       "dm"
      ],
-     "profil": "Technicien d’échographie, Directeur Médical",
+     "profil": "Technicien d’échographie, Responsable Radiologie, Directeur Médical",
      "ecran": "cfg-imagerie-catalogue",
      "enAttente": null,
      "total": null,
@@ -427,10 +434,11 @@
       "valideLe"
      ],
      "roles": [
+      "responsable_bloc",
       "chirurgien",
       "anesthesiste"
      ],
-     "profil": "Chirurgien, Anesthésiste — Réanimateur",
+     "profil": "Responsable Bloc Opératoire, Chirurgien, Anesthésiste — Réanimateur",
      "ecran": "m3-bloc-checklist",
      "enAttente": 1,
      "total": 1,
@@ -790,9 +798,10 @@
      ],
      "roles": [
       "echographiste",
+      "responsable_radiologie",
       "dm"
      ],
-     "profil": "Technicien d’échographie, Directeur Médical",
+     "profil": "Technicien d’échographie, Responsable Radiologie, Directeur Médical",
      "ecran": "cfg-imagerie-catalogue",
      "enAttente": null,
      "total": null,
@@ -811,10 +820,11 @@
       "valideLe"
      ],
      "roles": [
+      "responsable_bloc",
       "chirurgien",
       "anesthesiste"
      ],
-     "profil": "Chirurgien, Anesthésiste — Réanimateur",
+     "profil": "Responsable Bloc Opératoire, Chirurgien, Anesthésiste — Réanimateur",
      "ecran": "m3-bloc-checklist",
      "enAttente": 1,
      "total": 1,
@@ -1174,9 +1184,10 @@
      ],
      "roles": [
       "echographiste",
+      "responsable_radiologie",
       "dm"
      ],
-     "profil": "Technicien d’échographie, Directeur Médical",
+     "profil": "Technicien d’échographie, Responsable Radiologie, Directeur Médical",
      "ecran": "cfg-imagerie-catalogue",
      "enAttente": null,
      "total": null,
@@ -1195,10 +1206,11 @@
       "valideLe"
      ],
      "roles": [
+      "responsable_bloc",
       "chirurgien",
       "anesthesiste"
      ],
-     "profil": "Chirurgien, Anesthésiste — Réanimateur",
+     "profil": "Responsable Bloc Opératoire, Chirurgien, Anesthésiste — Réanimateur",
      "ecran": "m3-bloc-checklist",
      "enAttente": 1,
      "total": 1,
@@ -1560,9 +1572,10 @@
      ],
      "roles": [
       "echographiste",
+      "responsable_radiologie",
       "dm"
      ],
-     "profil": "Technicien d’échographie, Directeur Médical",
+     "profil": "Technicien d’échographie, Responsable Radiologie, Directeur Médical",
      "ecran": "cfg-imagerie-catalogue",
      "enAttente": null,
      "total": null,
@@ -1581,10 +1594,11 @@
       "valideLe"
      ],
      "roles": [
+      "responsable_bloc",
       "chirurgien",
       "anesthesiste"
      ],
-     "profil": "Chirurgien, Anesthésiste — Réanimateur",
+     "profil": "Responsable Bloc Opératoire, Chirurgien, Anesthésiste — Réanimateur",
      "ecran": "m3-bloc-checklist",
      "enAttente": 1,
      "total": 1,
@@ -1956,9 +1970,10 @@
      ],
      "roles": [
       "echographiste",
+      "responsable_radiologie",
       "dm"
      ],
-     "profil": "Technicien d’échographie, Directeur Médical",
+     "profil": "Technicien d’échographie, Responsable Radiologie, Directeur Médical",
      "ecran": "cfg-imagerie-catalogue",
      "enAttente": null,
      "total": null,
@@ -1977,10 +1992,11 @@
       "valideLe"
      ],
      "roles": [
+      "responsable_bloc",
       "chirurgien",
       "anesthesiste"
      ],
-     "profil": "Chirurgien, Anesthésiste — Réanimateur",
+     "profil": "Responsable Bloc Opératoire, Chirurgien, Anesthésiste — Réanimateur",
      "ecran": "m3-bloc-checklist",
      "enAttente": 1,
      "total": 1,
@@ -2329,9 +2345,10 @@
      ],
      "roles": [
       "echographiste",
+      "responsable_radiologie",
       "dm"
      ],
-     "profil": "Technicien d’échographie, Directeur Médical",
+     "profil": "Technicien d’échographie, Responsable Radiologie, Directeur Médical",
      "ecran": "cfg-imagerie-catalogue",
      "enAttente": null,
      "total": null,
@@ -2350,10 +2367,11 @@
       "valideLe"
      ],
      "roles": [
+      "responsable_bloc",
       "chirurgien",
       "anesthesiste"
      ],
-     "profil": "Chirurgien, Anesthésiste — Réanimateur",
+     "profil": "Responsable Bloc Opératoire, Chirurgien, Anesthésiste — Réanimateur",
      "ecran": "m3-bloc-checklist",
      "enAttente": 0,
      "total": 1,
@@ -2697,9 +2715,10 @@
      ],
      "roles": [
       "echographiste",
+      "responsable_radiologie",
       "dm"
      ],
-     "profil": "Technicien d’échographie, Directeur Médical",
+     "profil": "Technicien d’échographie, Responsable Radiologie, Directeur Médical",
      "ecran": "cfg-imagerie-catalogue",
      "enAttente": null,
      "total": null,
@@ -2718,10 +2737,11 @@
       "valideLe"
      ],
      "roles": [
+      "responsable_bloc",
       "chirurgien",
       "anesthesiste"
      ],
-     "profil": "Chirurgien, Anesthésiste — Réanimateur",
+     "profil": "Responsable Bloc Opératoire, Chirurgien, Anesthésiste — Réanimateur",
      "ecran": "m3-bloc-checklist",
      "enAttente": 1,
      "total": 1,
@@ -3068,9 +3088,10 @@
      ],
      "roles": [
       "echographiste",
+      "responsable_radiologie",
       "dm"
      ],
-     "profil": "Technicien d’échographie, Directeur Médical",
+     "profil": "Technicien d’échographie, Responsable Radiologie, Directeur Médical",
      "ecran": "cfg-imagerie-catalogue",
      "enAttente": null,
      "total": null,
@@ -3089,10 +3110,11 @@
       "valideLe"
      ],
      "roles": [
+      "responsable_bloc",
       "chirurgien",
       "anesthesiste"
      ],
-     "profil": "Chirurgien, Anesthésiste — Réanimateur",
+     "profil": "Responsable Bloc Opératoire, Chirurgien, Anesthésiste — Réanimateur",
      "ecran": "m3-bloc-checklist",
      "enAttente": 1,
      "total": 1,
@@ -3405,9 +3427,10 @@
      ],
      "roles": [
       "echographiste",
+      "responsable_radiologie",
       "dm"
      ],
-     "profil": "Technicien d’échographie, Directeur Médical",
+     "profil": "Technicien d’échographie, Responsable Radiologie, Directeur Médical",
      "ecran": "cfg-imagerie-catalogue",
      "enAttente": null,
      "total": null,
@@ -3639,10 +3662,11 @@
     "validePar": null,
     "valideRole": null,
     "roles": [
+     "responsable_bloc",
      "chirurgien",
      "anesthesiste"
     ],
-    "profil": "Chirurgien, Anesthésiste — Réanimateur"
+    "profil": "Responsable Bloc Opératoire, Chirurgien, Anesthésiste — Réanimateur"
    }
   },
   {
@@ -3672,10 +3696,11 @@
     "validePar": "Praticiens du bloc",
     "valideRole": "Chirurgien",
     "roles": [
+     "responsable_bloc",
      "chirurgien",
      "anesthesiste"
     ],
-    "profil": "Chirurgien, Anesthésiste — Réanimateur"
+    "profil": "Responsable Bloc Opératoire, Chirurgien, Anesthésiste — Réanimateur"
    }
   },
   {

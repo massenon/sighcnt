@@ -150,7 +150,7 @@ class EcranValidationPaie extends StatelessWidget with EcranMaquette {
             signatures: const [
               Signature('Le Responsable RH'),
               signComptable,
-              Signature('La Direction', nom: paiNomDirection, mention: 'Bon à payer'),
+              Signature('La Direction', qualite: PaiQualite.direction, mention: 'Bon à payer'),
             ]));
   }
 

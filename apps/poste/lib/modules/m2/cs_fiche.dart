@@ -125,7 +125,7 @@ class EditeurMedicamentsCsState extends State<EditeurMedicamentsCs> {
                       onPressed: ajouter)),
             const SizedBox(height: 4),
             const Text(
-                'Catalogue de la pharmacie, au prix d’achat sans marge (RG-02). Le stock affiché est indicatif : la délivrance le contrôle (RG-03).',
+                'Catalogue de la pharmacie, au prix d’achat sans marge. Le stock affiché est indicatif : la délivrance le contrôle.',
                 style: TextStyle(color: JetonsShell.slate400, fontSize: 12)),
           ]);
 }
@@ -212,13 +212,13 @@ class _EtatFiche extends State<EcranFicheConsultation> {
       const ChampDef(
           nom: 'resumeSyndromique',
           libelle: 'Résumé syndromique',
-          type: TypeChamp.textarea,
+          type: TypeChamp.texteRiche, stockageTexte: true,
           lignes: 2,
           col: _plein),
       const ChampDef(
           nom: 'hypotheses',
           libelle: 'Hypothèses diagnostiques',
-          type: TypeChamp.textarea,
+          type: TypeChamp.texteRiche, stockageTexte: true,
           lignes: 2,
           col: _plein),
       ChampDef(
@@ -240,14 +240,14 @@ class _EtatFiche extends State<EcranFicheConsultation> {
       const ChampDef(
           nom: 'traitementEmblee',
           libelle: 'Traitement d’emblée',
-          type: TypeChamp.textarea,
+          type: TypeChamp.texteRiche, stockageTexte: true,
           lignes: 2,
           col: _plein,
           aide: 'Si nécessaire avant les résultats.'),
       const ChampDef(
           nom: 'conduite',
           libelle: 'Conduite à tenir',
-          type: TypeChamp.textarea,
+          type: TypeChamp.texteRiche, stockageTexte: true,
           lignes: 2,
           col: _plein),
     ]);
@@ -465,7 +465,9 @@ class _EtatFiche extends State<EcranFicheConsultation> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => GardeSensible(categorie: 'notes_consultation', enfant: Builder(builder: _corps));
+
+  Widget _corps(BuildContext context) {
     final c = ContexteEcran.of(context);
     final m = c.magasin;
     return ListenableBuilder(
@@ -601,10 +603,10 @@ class _EtatFiche extends State<EcranFicheConsultation> {
                 titre: 'Rappels de facturation',
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   NoteSigh(
-                      'RG-02 — Les médicaments sont facturés au prix d’achat, sans marge.'),
+                      'Les médicaments sont facturés au prix d’achat, sans marge.'),
                   SizedBox(height: 12),
                   NoteSigh(
-                      'RG-09 — La prise en charge n’est appliquée que si la carte est valide à la date de facturation.',
+                      'La prise en charge n’est appliquée que si la carte est valide à la date de facturation.',
                       ton: TonSigh.attention,
                       icone: LucideIcons.shieldAlert),
                 ])),

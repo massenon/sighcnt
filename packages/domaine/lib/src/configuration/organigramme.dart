@@ -192,7 +192,7 @@ bool _archive(FichePoste p) => p['statut'] == 'archive';
 RefusRh orgRefusDroit({bool archivage = false}) => _refus(
     'ORGANIGRAMME_RESERVE',
     archivage
-        ? 'L’archivage d’un poste est réservé aux profils qui annulent à l’écran « Organisation & organigramme » (RG-14).'
+        ? 'L’archivage d’un poste est réservé aux profils qui annulent à l’écran « Organisation & organigramme ».'
         : 'La modification de l’organigramme est réservée aux profils qui écrivent à l’écran « Organisation & organigramme ».',
     'Demander à l’administrateur ou à la Directrice Administrative.');
 
@@ -202,7 +202,7 @@ RefusRh? orgControlerRattachement(String? posteId, String? parentId, Iterable<Fi
   final parent = _poste(parentId, postes);
   if (parent == null) return _refus('PARENT_INTROUVABLE', 'Le poste de rattachement demandé n’existe pas.', 'Choisir un poste de la liste.');
   if (_archive(parent)) {
-    return _refus('PARENT_ARCHIVE', 'Le poste « ${parent['poste']} » est archivé : on ne rattache rien à un poste archivé (RG-14).',
+    return _refus('PARENT_ARCHIVE', 'Le poste « ${parent['poste']} » est archivé : on ne rattache rien à un poste archivé.',
         'Restaurer ce poste depuis la corbeille, ou choisir un poste actif.');
   }
   if (_vrai(posteId) && (parentId == posteId || orgDescendants(posteId!, [for (final p in postes) if (!_archive(p)) p]).contains(parentId))) {
@@ -460,7 +460,7 @@ OrgApercuArchivage orgApercuArchivage(String posteId, String? cibleId, Iterable<
   }
   if (_archive(cible)) {
     return OrgApercuArchivage(
-        refus: _refus('CIBLE_ARCHIVEE', 'Le poste « ${cible['poste']} » est archivé : on ne rattache rien à un poste archivé (RG-14).',
+        refus: _refus('CIBLE_ARCHIVEE', 'Le poste « ${cible['poste']} » est archivé : on ne rattache rien à un poste archivé.',
             'Restaurer ce poste depuis la corbeille, ou choisir un poste actif.', {'cibleId': visee}),
         poste: moi,
         portes: portes,

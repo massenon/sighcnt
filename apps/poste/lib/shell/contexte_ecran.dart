@@ -55,6 +55,14 @@ class ContexteEcran extends InheritedWidget {
   final DateTime Function()? horloge;
   DateTime get aujourdhui => (horloge ?? DateTime.now)();
 
+  /// Le contexte d'écran au-dessus de [origine] (instantané pris à l'OUVERTURE d'une modale ou d'un tiroir, comme `InheritedTheme.capture`) ; `null` sans écran au-dessus
+  /// (écran autonome, test de widget nu).
+  static ContexteEcran? capturer(BuildContext origine) => origine.mounted ? origine.getInheritedWidgetOfExactType<ContexteEcran>() : null;
+
+  /// Le sous-arbre [enfant] sous une copie de [capture] (rendu tel quel si `null`) : les modales et les tiroirs se montent dans l'overlay, HORS de l'arbre de l'écran, et tout
+  /// widget qui y lit `ContexteEcran.of(context)` levait « ContexteEcran absent ». Le relais se fait UNE fois, dans `afficherModale` et `afficherTiroir`.
+  static Widget relayer(ContexteEcran? capture, Widget enfant) => capture == null ? enfant : capture.enveloppe(enfant);
+
   /// Le MÊME contexte autour d'un autre enfant : une fenêtre ouverte depuis l'écran (modale, tiroir) vit sous le navigateur, hors de l'arbre de l'écran, et doit
   /// retrouver ses droits, son magasin et son agent (la fenêtre du bouton « Importer les données »).
   Widget enveloppe(Widget child) => ContexteEcran(
@@ -105,6 +113,13 @@ mixin EcranMaquette on Widget {
   /// La règle d'en-tête lue dans le contexte de l'écran (une valeur de paramètre en vigueur, par exemple) : par défaut [regle].
   String? regleDe(BuildContext context) => regle;
   List<Widget> actionsEntete(BuildContext context) => const [];
+
+  /// La commande de CRÉATION de l'écran (« Nouvelle pièce »), que le héros propose en tête de page : `null` quand l'écran n'en a pas, ou quand le profil n'a pas le droit d'écrire
+  /// (le bouton est alors ABSENT, jamais grisé). Parité CBG (29/11/2026).
+  VoidCallback? commandeNouveau(BuildContext context) => null;
+
+  /// Le libellé du bouton du héros pour [commandeNouveau].
+  String get libelleCommandeNouveau => 'Nouveau';
 }
 
 /// `<strong>…</strong>` et consorts de la maquette → texte brut.

@@ -51,7 +51,7 @@ class CarteSauvegardeFichiers extends StatelessWidget {
                       ? 'Aucune passe depuis le démarrage'
                       : '${r.copies} copié${r.copies > 1 ? 's' : ''}, ${r.dejaCopies} déjà à la destination${r.restants > 0 ? ', ${r.restants} à la passe suivante' : ''}${r.alteres.isNotEmpty ? ', ${r.alteres.length} ALTÉRÉ${r.alteres.length > 1 ? 'S' : ''} à la source' : ''}')
             ),
-            ('Conservation', 'Illimitée : la sauvegarde ne supprime ni ne remplace jamais une copie (RG-14).'),
+            ('Conservation', 'Illimitée : la sauvegarde ne supprime ni ne remplace jamais une copie.'),
           ]),
           const SizedBox(height: 8),
           NoteSigh(disque, key: const Key('sauvfic:disque'), ton: s.memeDisque == MemeDisque.sansDestination || s.memeDisque == MemeDisque.certain ? TonSigh.attention : TonSigh.info, icone: LucideIcons.hardDrive),

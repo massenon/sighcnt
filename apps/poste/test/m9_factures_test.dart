@@ -122,7 +122,7 @@ void main() {
       }
     });
 
-    cas('une compagnie sans pièce : « Aucune pièce », émission ABSENTE, et le message de la maquette (E502)', (t) async {
+    cas('une compagnie sans pièce : « Aucune pièce », émission ABSENTE, et le message de la maquette', (t) async {
       await ouvrir(t, magasin(), 'm9-facture-mere');
       await choisir(t, 'compagnie', 'ASK ASSURANCE BENIN');
       expect(kpis(t), ['0', '0', '0 FCFA', 'Aucune pièce']);
@@ -165,7 +165,7 @@ void main() {
       expect(find.textContaining('Les trois montants coïncident.'), findsOneWidget);
     });
 
-    cas('l’émission annulée archive la pièce (jamais supprimée, RG-14)', (t) async {
+    cas('l’émission annulée archive la pièce (jamais supprimée)', (t) async {
       final m = magasin();
       await ouvrir(t, m, 'm9-facture-mere');
       await toucher(t, find.text('Émettre la facture mère'));

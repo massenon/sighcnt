@@ -2,11 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../../core/config_poste.dart';
 import '../../mere/client_mere.dart';
+import 'mrd_cle_restauration.dart';
+import 'mrb_synchronisation.dart';
+import 'synchro_fileul_ecran.dart';
+import 'mrd_demandes_acces.dart';
+import 'mrd_reprise_poste.dart';
 import 'mra_exploitation.dart';
 import 'mra_source.dart';
 import 'mra_supervision.dart';
 import 'mrb_cle.dart';
 import 'mrb_indicateurs.dart';
+import 'mrb_sms.dart';
 import 'mrb_integrite.dart';
 import 'mrb_journal.dart';
 import 'mrb_reinit.dart';
@@ -23,7 +29,12 @@ typedef ConstruireEcran = Widget Function(BuildContext contexte, ConfigPoste con
 /// réinitialisation, relais, indicateurs (ils lisent le service par `mrbClientMere`, posé par `ecransPortes`).
 final Map<String, ConstruireEcran> ecransMERE = {
   'mere-supervision': (c, cfg) => const EcranMraSupervision(),
+  // Décision U 12 (23/11/2026) : l'écran « Synchronisation », côté mère puis côté fileul.
+  'mere-synchronisation': (c, cfg) => const EcranMrbSynchronisation(),
+  'cfg-synchronisation': (c, cfg) => const EcranSynchronisationFileul(),
   'mere-appareils': (c, cfg) => const EcranMraAppareils(),
+  'mere-demandes-acces': (c, cfg) => const EcranDemandesAcces(),
+  'mere-reprise-poste': (c, cfg) => const EcranReprisePoste(),
   'mere-conflits': (c, cfg) => const EcranMraConflits(),
   'mere-a-traiter': (c, cfg) => const EcranMraATraiter(),
   'mere-journal-operations': (c, cfg) => const EcranMraJournalOperations(),
@@ -32,10 +43,13 @@ final Map<String, ConstruireEcran> ecransMERE = {
   'mere-journal-technique': (c, cfg) => const EcranJournalTechnique(),
   'mere-sauvegardes': (c, cfg) => const EcranSauvegardesMere(),
   'mere-cle-clinique': (c, cfg) => const EcranCleClinique(),
+  'mere-cle-restauration': (c, cfg) => const EcranCleRestauration(),
   'mere-integrite': (c, cfg) => const EcranIntegrite(),
   'mere-reinit': (c, cfg) => const EcranReinitialisation(),
   'mere-relais': (c, cfg) => const EcranRelais(),
   'mere-indicateurs': (c, cfg) => const EcranIndicateursPublies(),
+  'mere-sms-passerelle': (c, cfg) => const EcranSmsPasserelle(),
+  'mere-sms-journal': (c, cfg) => const EcranSmsJournal(),
   'mere-service': (c, cfg) => EcranMereService(config: cfg),
   'mere-base': (c, cfg) => const EcranMereBase(),
   'mere-reseau': (c, cfg) => const EcranMereReseau(),
@@ -51,7 +65,11 @@ Map<String, ConstruireEcran> ecransMEREPour(ClientMere client) {
   final source = SourceMraClient(client);
   return {
     'mere-supervision': (c, cfg) => EcranMraSupervision(source: source),
+    'mere-synchronisation': (c, cfg) => const EcranMrbSynchronisation(),
+    'cfg-synchronisation': (c, cfg) => const EcranSynchronisationFileul(),
     'mere-appareils': (c, cfg) => EcranMraAppareils(source: source),
+    'mere-demandes-acces': (c, cfg) => EcranDemandesAcces(source: source),
+    'mere-reprise-poste': (c, cfg) => const EcranReprisePoste(),
     'mere-conflits': (c, cfg) => EcranMraConflits(source: source),
     'mere-a-traiter': (c, cfg) => EcranMraATraiter(source: source),
     'mere-journal-operations': (c, cfg) => EcranMraJournalOperations(source: source),
@@ -60,10 +78,13 @@ Map<String, ConstruireEcran> ecransMEREPour(ClientMere client) {
   'mere-journal-technique': (c, cfg) => const EcranJournalTechnique(),
   'mere-sauvegardes': (c, cfg) => const EcranSauvegardesMere(),
   'mere-cle-clinique': (c, cfg) => const EcranCleClinique(),
+  'mere-cle-restauration': (c, cfg) => const EcranCleRestauration(),
   'mere-integrite': (c, cfg) => const EcranIntegrite(),
   'mere-reinit': (c, cfg) => const EcranReinitialisation(),
   'mere-relais': (c, cfg) => const EcranRelais(),
   'mere-indicateurs': (c, cfg) => const EcranIndicateursPublies(),
+  'mere-sms-passerelle': (c, cfg) => const EcranSmsPasserelle(),
+  'mere-sms-journal': (c, cfg) => const EcranSmsJournal(),
   'mere-service': (c, cfg) => EcranMereService(config: cfg),
   'mere-base': (c, cfg) => const EcranMereBase(),
   'mere-reseau': (c, cfg) => const EcranMereReseau(),

@@ -127,7 +127,7 @@ class RegistreFormulaire extends StatefulWidget {
     this.taillePage = 12,
     this.archivable = true,
     this.messageArchivage =
-        'Archivage logique (RG-14) : la donnée reste consultable et l’opération est annulable.',
+        'Archivage logique : la donnée reste consultable et l’opération est annulable.',
     this.actionsLigneSupp,
     this.piedFiche = false,
     this.apresCreation,
@@ -320,12 +320,6 @@ class _EtatRegistre extends State<RegistreFormulaire> {
       ],
       actionsGroupe: widget.groupe
           ? (context, sel, effacer) => [
-                BoutonSigh(
-                    libelle: 'Imprimer la sélection',
-                    icone: LucideIcons.printer,
-                    taille: TailleBouton.sm,
-                    variante: VarianteBouton.secondaire,
-                    onPressed: () {}),
                 if (c.droit.annuler)
                   BoutonSigh(
                       libelle: 'Archiver',

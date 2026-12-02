@@ -180,7 +180,7 @@
   }
 
   /* L'échéancier d'un prêt, calculé et jamais saisi : le total des échéances doit valoir exactement le montant accordé, au franc près.
-     Hissé au module : le calcul de la paie (E689) et l'écran des prêts lisent LA MÊME fonction. */
+     Hissé au module : le calcul de la paie et l'écran des prêts lisent LA MÊME fonction. */
   function echeancierPret(p2) {
     var n = Number(p2.nbEcheances) || 1;
     var base = Math.floor((Number(p2.montant) || 0) / n);
@@ -1287,7 +1287,7 @@
     var credit = C.sum(lignes.filter(function (l) { return l.sens === 'credit'; }), 'montant');
     if (debit !== credit) {
       S.log('Écriture de paie refusée, déséquilibre', 'M12', 'Ecriture', pieceId, null, { debit: debit, credit: credit });
-      return { ok: false, motif: 'L’écriture de paie de ' + periode + ' n’est pas équilibrée (RG-10) : débit ' + C.money(debit) + ', crédit ' + C.money(credit)
+      return { ok: false, motif: 'L’écriture de paie de ' + periode + ' n’est pas équilibrée : débit ' + C.money(debit) + ', crédit ' + C.money(credit)
         + ', écart ' + C.money(Math.abs(debit - credit)) + '. Vérifier les bulletins du lot avant de valider.' };
     }
     var date = C.iso(C.aujourdhui());
@@ -1321,7 +1321,7 @@
       contrôle) n'est pas contestée : on ne devine pas son auteur. */
   function controleSeparation(bulletinsLot, validateur) {
     var v = normaliserNom(validateur);
-    if (!v) return 'Validation refusée : l’agent connecté n’est pas identifié (RG-12).';
+    if (!v) return 'Validation refusée : l’agent connecté n’est pas identifié.';
     var meme = bulletinsLot.filter(function (b) { return normaliserNom(b.genereePar) === v; })[0];
     if (!meme) return null;
     return 'Séparation des tâches : la paie de ' + meme.periode + ' a été générée par ' + meme.genereePar

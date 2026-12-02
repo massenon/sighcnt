@@ -130,7 +130,7 @@
     "valideePar": "TAKI Alimatou",
     "dateValidation": "2026-10-30"
    },
-   "message": "Valider la commande BC-2098-0112 ?En application de la règle RG-04, cette validation autorise la transmission au fournisseur CAME — Centrale d'Achat des Médicaments Essentiels pour un montant de 6 500 FCFA. L’opération est journalisée.AnnulerValider la commande",
+   "message": "Valider la commande BC-2098-0112 ?Cette validation autorise la transmission au fournisseur CAME — Centrale d'Achat des Médicaments Essentiels pour un montant de 6 500 FCFA. L’opération est journalisée.AnnulerValider la commande",
    "toasts": [
     {
      "message": "Commande validée par TAKI Alimatou.",
@@ -476,7 +476,7 @@
    ]
   },
   {
-   "nom": "« Transmise » choisie à la saisie : le validateur est posé d'office (E72, RG-04)",
+   "nom": "« Transmise » choisie à la saisie : le validateur est posé d'office (E72)",
    "defauts": {
     "date": "2026-10-30",
     "fournisseur": "SOBAPS",
@@ -500,7 +500,7 @@
    "ouverte": true,
    "toasts": [
     {
-     "message": "Statut refusé (COMMANDE_NON_VALIDEE) : « Transmise au fournisseur » ne se choisit pas au formulaire, la commande doit d’abord être validée par le geste « Valider une commande de stock gros » (Directrice de l’Administration et des Finances (DAF), RG-04). Choisir « En attente de validation ».",
+     "message": "Statut refusé (COMMANDE_NON_VALIDEE) : « Transmise au fournisseur » ne se choisit pas au formulaire, la commande doit d’abord être validée par le geste « Valider une commande de stock gros » (Directrice de l’Administration et des Finances (DAF)). Choisir « En attente de validation ».",
      "type": "error",
      "detail": null
     }
@@ -531,7 +531,7 @@
    "ouverte": true,
    "toasts": [
     {
-     "message": "Statut refusé (COMMANDE_NON_VALIDEE) : « Soldée » ne se choisit pas au formulaire, la commande doit d’abord être validée par le geste « Valider une commande de stock gros » (Directrice de l’Administration et des Finances (DAF), RG-04). Choisir « En attente de validation ».",
+     "message": "Statut refusé (COMMANDE_NON_VALIDEE) : « Soldée » ne se choisit pas au formulaire, la commande doit d’abord être validée par le geste « Valider une commande de stock gros » (Directrice de l’Administration et des Finances (DAF)). Choisir « En attente de validation ».",
      "type": "error",
      "detail": null
     }
@@ -803,7 +803,7 @@
    },
    "toasts": [
     {
-     "message": "Statut refusé (COMMANDE_NON_VALIDEE) : « Validée » ne se choisit pas au formulaire, la commande doit d’abord être validée par le geste « Valider une commande de stock gros » (Directrice de l’Administration et des Finances (DAF), RG-04). Choisir « En attente de validation ».",
+     "message": "Statut refusé (COMMANDE_NON_VALIDEE) : « Validée » ne se choisit pas au formulaire, la commande doit d’abord être validée par le geste « Valider une commande de stock gros » (Directrice de l’Administration et des Finances (DAF)). Choisir « En attente de validation ».",
      "type": "error",
      "detail": null
     }

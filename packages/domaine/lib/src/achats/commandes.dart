@@ -69,7 +69,7 @@ bool _validee(_Commande? c) =>
 
 /// Le refus de la maquette quand on choisit un statut validé sans validation (même texte, dit à l'agent).
 String messageStatutCommandeNonValide(String statut, String valideurs) =>
-    'Statut refusé (COMMANDE_NON_VALIDEE) : « ${libelleCommande(statut)} » ne se choisit pas au formulaire, la commande doit d’abord être validée par le geste « Valider une commande de stock gros » ($valideurs, RG-04). Choisir « En attente de validation ».';
+    'Statut refusé (COMMANDE_NON_VALIDEE) : « ${libelleCommande(statut)} » ne se choisit pas au formulaire, la commande doit d’abord être validée par le geste « Valider une commande de stock gros » ($valideurs). Choisir « En attente de validation ».';
 
 /// Le geste de validation (RG-04) : la commande devient « Validée » et elle peut alors être transmise. Rend le correctif à écrire ou lève le refus NOMMÉ
 /// (droit absent : le moteur refuse aussi, un bouton masqué ne protège rien ; commande introuvable, déjà validée, pas en attente).
@@ -83,7 +83,7 @@ _Commande validationCommande(
     required String valideurs}) {
   if (!gesteAccorde) {
     throw RefusAchat(
-        'Validation refusée (VALIDATION_COMMANDE_RESERVEE) : Valider une commande de stock gros (RG-04) est un droit réservé de la fiche du rôle (« Valider une commande de stock gros ») : « $libelleRole » ne l’a pas. Demander la validation à : $valideurs.');
+        'Validation refusée (VALIDATION_COMMANDE_RESERVEE) : Valider une commande de stock gros est un droit réservé de la fiche du rôle (« Valider une commande de stock gros ») : « $libelleRole » ne l’a pas. Demander la validation à : $valideurs.');
   }
   if (commande == null || commande['statut'] == 'archive') {
     throw const RefusAchat('Validation refusée (COMMANDE_INCONNUE) : La commande est introuvable ou archivée. Rafraîchir l’écran.');
@@ -114,7 +114,7 @@ String? gardeCommandeRg04(String operation, Map<String, Object?> apres, Map<Stri
   }
   final geste = operation == 'modifier' && avant != null && avant['statutCommande'] == 'attente_validation' && apres['statutCommande'] == 'validee' && aValideur;
   if ((valide || aValideur) && !geste && !(operation == 'inserer' && valide && aValideur)) {
-    return 'COMMANDE_NON_VALIDEE : un statut « validée », « transmise », « livrée » ou « soldée » (ou un validateur) ne se pose que par le geste « Valider une commande de stock gros » (RG-04), jamais par le formulaire.';
+    return 'COMMANDE_NON_VALIDEE : un statut « validée », « transmise », « livrée » ou « soldée » (ou un validateur) ne se pose que par le geste « Valider une commande de stock gros », jamais par le formulaire.';
   }
   return null;
 }

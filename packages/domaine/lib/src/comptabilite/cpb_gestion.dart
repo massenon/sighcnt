@@ -9,8 +9,10 @@ library;
 
 import '../format/format_fr.dart';
 import '../format/js.dart';
+import '../parametres/listes_reference.dart' show ListesReference;
 import 'cpa_plan.dart' show cpaPlanComptable;
 import 'cpa_referentiels.dart';
+import '../numerotation/numerotation_compat.dart';
 
 double _n(Object? v) => nombreOuZero(v);
 double _som(Iterable<CpaFiche> l, String k) => l.fold<double>(0, (a, x) => a + _n(x[k]));
@@ -18,6 +20,8 @@ double _som(Iterable<CpaFiche> l, String k) => l.fold<double>(0, (a, x) => a + _
 /// `C.referenceSuivante(prefixe, largeur, fiches)` : le plus grand rang déjà écrit pour ce préfixe, plus un — lu sur les fiches EXISTANTES, jamais sur un
 /// compteur de page (écart E772, corrigé dans la maquette d'abord).
 String cpbReferenceSuivante(String prefixe, int largeur, Iterable<CpaFiche> fiches) {
+  final auto = numeroParTete(prefixe, largeur, fiches);
+  if (auto != null) return auto;
   var max = 0;
   for (final f in fiches) {
     final r = '${f['reference'] ?? ''}';
@@ -74,6 +78,11 @@ int cpbConsommation(double prevu, double realise) => prevu != 0 ? arrondiJs(real
 const int cpbMoisSemestre = 6;
 
 DateTime? _jour(Object? d) => DateTime.tryParse('${d ?? ''}');
+
+/// Les catégories d'une immobilisation et les natures budgétaires : des RÉGLAGES datés (`listes.m12.*`), UNE liste lue par l'écran ET par le jeu d'import (une liste écrite des deux côtés
+/// divergerait au premier ajout : l'écran proposerait une catégorie que le fichier refuserait).
+List<String> get cpbCategoriesImmobilisation => ListesReference.valeurs('listes.m12.categoriesImmobilisation');
+List<String> get cpbNaturesBudget => ListesReference.valeurs('listes.m12.naturesBudget');
 
 /// Les comptes d'immobilisation proposés à la saisie : ceux de la classe 2 du plan STATIQUE (`D.PLAN_COMPTABLE`), (numéro, intitulé).
 List<(String, String)> cpbComptesImmobilisation() => [

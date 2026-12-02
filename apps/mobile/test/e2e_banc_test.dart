@@ -79,7 +79,7 @@ void main() {
     procs.add(await Process.start('node', ['--no-warnings', '$banc/relais.js', '--port=$portRelais', '--db=${tmp.path}/relais.sqlite', '--banc=1'], mode: ProcessStartMode.normal));
     final argsMere = ['--port=$portMere', '--db=${tmp.path}/mere.sqlite', '--admin=admin-banc', '--relais=http://127.0.0.1:$portRelais', '--secret-relais=secret-mere'];
     if (mereDart) {
-      final exe = '$_racine/packages/sync_dart/build/mere_bundle/bundle/bin/mere';
+      final exe = '$_racine/packages/sync_dart/build/mere_bundle/bundle/bin/mere${Platform.isWindows ? '.exe' : ''}';
       expect(File(exe).existsSync(), isTrue, reason: 'exécutable Dart de la mère absent : lancer packages/sync_dart/construire.sh mere');
       procs.add(await Process.start(exe, argsMere));
     } else {

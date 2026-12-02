@@ -35,7 +35,7 @@ void main() {
     expect(v2['id'], 'IDL002');
     expect(v2['creePar'], cfbActeurMigrationIdentite);
     final lignes = [for (final a in audit(m)) if ('${a['action']}'.startsWith('Identité : migration automatique vers la version 2')) a];
-    expect(lignes, hasLength(1), reason: 'RG-12 : une ligne de journal nomme la migration');
+    expect(lignes, hasLength(1), reason: 'Une ligne de journal nomme la migration');
     expect(lignes.single['poste'], isNotNull);
     expect((lignes.single['apres'] as Map)['signePar'], cfbActeurMigrationIdentite);
     expect(cfbIdentiteALaDate(versions(m), DateTime(2026, 11, 15))!['rccm'], 'RB/NAT/2016-B-268');

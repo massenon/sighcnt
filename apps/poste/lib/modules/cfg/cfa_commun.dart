@@ -7,6 +7,7 @@ import '../../core/jetons_shell.dart';
 import '../../donnees/magasin.dart';
 import '../../impression/piece.dart';
 import '../../kit/kit.dart';
+import '../../kit/sigle_unique.dart';
 import '../../kit/validation_poste.dart';
 import '../../shell/contexte_ecran.dart';
 import '../m14/commun_m14.dart' show rolesDe, surchargesRbac;
@@ -16,8 +17,8 @@ import '../m4/mat_commun.dart';
 /// saisie en modale, archivage annulable (RG-14). Les RÈGLES sont dans `packages/domaine/lib/src/configuration/cfa_regles.dart`, rejouées sur les
 /// vecteurs de la maquette ; ces fichiers ne font que les mettre en page.
 
-const cfaSignDa = Signature('La Directrice Administrative', nom: 'TAKI Alimatou');
-const cfaSignDm = Signature('Le Directeur Médical', nom: 'BASSONGUI Chabi Séko');
+const cfaSignDa = Signature('La Direction', qualite: PaiQualite.daf);
+const cfaSignDm = Signature('Le Directeur Médical', qualite: PaiQualite.directeurMedical);
 
 IconData cfaIcone(String nom) => switch (nom) {
       'layers' => LucideIcons.layers,
@@ -115,7 +116,9 @@ void cfaSaisir(BuildContext ctx,
     String prefixeId = 'ID',
     bool Function(BuildContext ctx, Map<String, Object?> saisie, Fiche? existante)? avant,
     void Function(Fiche creee)? apres,
-    ValidationCrud? validation}) {
+    void Function(Fiche existante, Fiche saisie)? apresModification,
+    ValidationCrud? validation,
+    SigleUnique? sigle}) {
   final c = ContexteEcran.of(ctx);
   final ctl = ControleurFormulaire(champs, existante != null ? {for (final e in (preparer?.call(existante) ?? existante).entries) e.key: e.value is num ? '${e.value}' : e.value} : initiales);
   afficherModale<void>(ctx,
@@ -140,7 +143,13 @@ void cfaSaisir(BuildContext ctx,
                     return;
                   }
                   if (avant != null && !avant(ctx, saisie, existante)) return;
-                  final f = fiche(saisie, existante);
+                  var f = fiche(saisie, existante);
+                  // Règle « sigle unique » (domaine) : doublon refusé et nommé, collision signalée et sigle suivant libre attribué.
+                  if (sigle != null) {
+                    final s = appliquerSigleUnique(ctx, sigle, col, f, existante);
+                    if (s == null) return;
+                    f = s;
+                  }
                   if (validation != null) {
                     // Lot L1 : la famille qui enregistre VALIDE (une ligne de journal, état inclus) ; hors famille l'élément repasse « à valider ».
                     final r = await ValidationPoste(c).enregistrer(ctx, validation, col,
@@ -172,6 +181,7 @@ void cfaSaisir(BuildContext ctx,
                     apres?.call(r.fiche);
                   } else {
                     final annuler = col.mettreAJour(existante['id'], f);
+                    apresModification?.call(existante, f);
                     ToastsSigh.afficher(ctx, 'Modifications enregistrées.', type: TypeToast.succes, annuler: annuler);
                   }
                 }),
@@ -182,7 +192,7 @@ void cfaSaisir(BuildContext ctx,
 void cfaArchiver(BuildContext ctx, CollectionMagasin col, Fiche f) async {
   final motif = await confirmerAvecMotif(ctx,
       titre: 'Archiver cet enregistrement ?',
-      message: 'Archivage logique (RG-14) : la donnée reste consultable et l’opération est annulable.',
+      message: 'Archivage logique : la donnée reste consultable et l’opération est annulable.',
       libelleOk: 'Archiver',
       dangereux: true);
   if (motif == null || !ctx.mounted) return;
@@ -225,8 +235,10 @@ class CfaTableau extends StatelessWidget {
     this.taille = TailleModale.lg,
     this.creer = true,
     this.apres,
+    this.apresModification,
     this.largeurTiroir = 672,
     this.validation,
+    this.sigle,
   });
 
   final String collection;
@@ -265,10 +277,16 @@ class CfaTableau extends StatelessWidget {
   final TailleModale taille;
   final bool creer;
   final void Function(Fiche)? apres;
+
+  /// Après l'enregistrement d'une MODIFICATION : la fiche d'avant et la fiche écrite (ex. le texte en vigueur d'un type, posé comme nouvelle version).
+  final void Function(Fiche existante, Fiche saisie)? apresModification;
   final double largeurTiroir;
 
   /// `validation: { famille, cible?, siChange? }` de `K.actionsLigne` : bouton Valider par ligne (moteur commun), et modifier remet « à valider ».
   final ValidationCrud? validation;
+
+  /// Le champ qui porte un sigle ou un code court UNIQUE : la règle [sigleUnique] du domaine s'applique à l'enregistrement.
+  final SigleUnique? sigle;
 
   Fiche _fiche(Map<String, Object?> s, Fiche? e) => fiche != null ? fiche!(s, e) : {...s};
 
@@ -306,6 +324,7 @@ class CfaTableau extends StatelessWidget {
                         taille: taille,
                         prefixeId: prefixeId,
                         avant: avant,
+                        sigle: sigle,
                         apres: apres)),
               ...actions,
             ],
@@ -325,7 +344,7 @@ class CfaTableau extends StatelessWidget {
                 BoutonIcone(
                     icone: LucideIcons.pencil,
                     libelle: 'Modifier',
-                    onPressed: () => cfaSaisir(ctx2, col: col, champs: champs(f), fiche: _fiche, existante: f, titreCreation: titreCreation, entite: entite, taille: taille, avant: avant, preparer: preparer, validation: validation)),
+                    onPressed: () => cfaSaisir(ctx2, col: col, champs: champs(f), fiche: _fiche, existante: f, titreCreation: titreCreation, entite: entite, taille: taille, avant: avant, preparer: preparer, validation: validation, sigle: sigle, apresModification: apresModification)),
               if (archivable && c.droit.annuler) BoutonIcone(icone: LucideIcons.archive, libelle: 'Archiver', onPressed: () => cfaArchiver(ctx2, col, f)),
               ...?actionsLigneApres?.call(ctx2, f),
             ],
@@ -352,8 +371,8 @@ Widget cfaSection(String titre, Widget contenu) => Column(crossAxisAlignment: Cr
       contenu,
     ]);
 
-/// `D.SECTEURS_ACTIVITE` : un référentiel STATIQUE du jeu (liste de chaînes, pas de fiches).
-List<String> cfaSecteursActivite(Magasin m) => [for (final s in (m.referentiels['secteursActivite'] as List? ?? const [])) '$s'];
+/// `D.SECTEURS_ACTIVITE` : le réglage `listes.cfg.secteursActivite` (daté), lu aussi par l’import des natures de facture et la facturation : une seule source.
+List<String> cfaSecteursActivite() => ListesReference.valeurs('listes.cfg.secteursActivite');
 
 /// `modulesRole(role)` : les codes des rangées du manifeste dont le rôle voit au moins un écran — droits d'ÉCRAN, surcharges comprises (l'écran
 /// l'emporte sur son module, un écran universel s'ouvre à tous).

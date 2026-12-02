@@ -9,14 +9,20 @@ library;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:cryptography/cryptography.dart';
-import 'package:sigh_domaine/sigh_domaine.dart' show Parametres, codeFiscalInterditAuMobile, codeGestionInterditeAuMobile, collectionsFiscalesJamaisMobile, collectionsGestionJamaisMobile, collectionsAchatsJamaisMobile, codeAchatsInterditsAuMobile, collectionsIdentiteJamaisMobile, qualCodeInterditAuMobile, qualCollectionsJamaisMobile, mobPeutPrescrire, parCollectionParametres, synchroAssainirFileuls, synchroFileulPublie;
+import 'package:sigh_domaine/sigh_domaine.dart' show anneeDeSerie, lireCodePatient, mobProfilDirection, CodeMaj, jugerEcartVersion, appEvtAppareilAppaire, appEvtEchec, appEvtAppareilSilencieux, appEvtAppareilDeRetour, cleFenetreRelaisFileul, cleTrancheRelaisFileul, Parametres, codeFiscalInterditAuMobile, codeGestionInterditeAuMobile, collectionsFiscalesJamaisMobile, collectionsGestionJamaisMobile, collectionsAchatsJamaisMobile, codeAchatsInterditsAuMobile, collectionsIdentiteJamaisMobile, qualCodeInterditAuMobile, qualCollectionsJamaisMobile, mobPeutPrescrire, parCollectionParametres, synchroAssainirFileuls, synchroFileulPublie;
 
 import 'commun.dart';
 import 'depot.dart';
 import 'mere.dart';
 import 'copie_mere.dart';
+import 'indicateurs_clinique.dart';
+import 'reglages_mere.dart' show seuilMere;
+import 'synchro_sante.dart';
+
+part 'pont_fileuls.dart';
 
 /// Chiffrement des enveloppes : même format que le banc Node (`crypto.js`) — nonce de 12 octets, `ct = chiffré ‖ tag`,
 /// métadonnées authentifiées (AAD = `id|appareil|dir|n`). Une enveloppe déplacée, rejouée sous un autre rang ou altérée
@@ -66,6 +72,9 @@ class Pont {
 
   String get cleBase64 => base64.encode(_cleOctets);
   bool get actif => mere.cfg.relais.isNotEmpty;
+
+  /// Les indicateurs agrégés de la clinique (port de CBG) : publiés au relais, interrupteur et intervalle en base de la mère.
+  late final PublicationIndicateurs indicateurs = PublicationIndicateurs(mere);
   Depot get base => mere.base;
 
   /// Lit ou fabrique la clé de clinique. Elle est conservée dans la base de la mère DANS CE BANC ; en production :
@@ -82,11 +91,91 @@ class Pont {
     mere.evenementAsync('alerte', 'relais', 'Alerte ${a['type']} (appareil ${a['appareil'] ?? '—'})');
   }
 
-  Future<Map<String, Object?>> rel(String methode, String chemin, [Map<String, Object?>? corps]) async {
+  /// Les appels au relais passent UN PAR UN : un seul appel de la mère en vol laisse toujours sa place aux autres (téléphones, postes). Le dernier échec est gardé, nommé.
+  Future<void> _fileRelais = Future<void>.value();
+
+  /// `signer` : joint l'en-tête `x-signature` (HMAC-SHA256 du corps exact, clé = secret de la mère) ; réservé aux dépôts en clair (indicateurs agrégés de la clinique).
+  Future<Map<String, Object?>> rel(String methode, String chemin, [Map<String, Object?>? corps, bool signer = false]) async {
+    final precedent = _fileRelais;
+    final fini = Completer<void>();
+    _fileRelais = fini.future;
+    try {
+      await precedent;
+      final j = await _relReel(methode, chemin, corps, signer);
+      dernierEchecRelais = null;
+      return j;
+    } on Err catch (e) {
+      dernierEchecRelais = {'quand': maintenantMs(), 'code': e.code, 'motif': e.motif.isEmpty ? 'Le relais a refusé la demande (${e.statut}).' : e.motif};
+      rethrow;
+    } on TimeoutException {
+      dernierEchecRelais = {'quand': maintenantMs(), 'code': 'relais_ne_repond_pas', 'motif': 'Le relais n’a pas répondu à temps.'};
+      rethrow;
+    } catch (e) {
+      dernierEchecRelais = {'quand': maintenantMs(), 'code': 'relais_injoignable', 'motif': 'Le relais est injoignable depuis ce poste.'};
+      rethrow;
+    } finally {
+      fini.complete();
+    }
+  }
+
+  /// Le dernier échec d'un échange avec le relais (code nommé et motif en français courant), ou `null` : le dernier échange a abouti. Lu par la barre supérieure du poste mère.
+  Map<String, Object?>? dernierEchecRelais;
+
+  /// L'instant (ms) du dernier échange RÉUSSI avec le relais (battement, dépôt, relève) ; 0 : aucun depuis le démarrage.
+  int get dernierEchangeRelaisMs => _dernierOk;
+
+  bool _manuelEnCours = false;
+
+  /// « Envoyer » de la barre supérieure : pousse maintenant ce qui attend vers le relais (diffusion, dépôts pour les téléphones, journal). Refus nommé si le relais n'est pas configuré,
+  /// s'il ne répond pas, ou si un envoi manuel est déjà en cours. Rend ce qui reste à répliquer.
+  Future<Map<String, Object?>> envoyerMaintenant() => _manuel(() async {
+        await rel('POST', '/mere/battement', {}); // éprouve la liaison même quand rien n'attend : un relais muet ne doit jamais répondre « envoyé »
+        await diffuser();
+        await diffuserFileuls();
+        await expedier();
+        await repliquer();
+        final reste = await _sous(() async => await mere.seqMax() - await base.metaInt('rep_seq'));
+        return {'ok': true, 'reste': reste < 0 ? 0 : reste};
+      });
+
+  /// « Recevoir » : relève maintenant ce que les téléphones ont déposé au relais.
+  Future<Map<String, Object?>> recevoirMaintenant() => _manuel(() async {
+        await relever(); // interroge toujours le relais (liste des appareils) : un relais muet lève
+        return {'ok': true};
+      });
+
+  Future<Map<String, Object?>> _manuel(Future<Map<String, Object?>> Function() f) async {
+    if (!actif) {
+      throw Err(409, 'relais_non_configure', 'Aucun relais n’est configuré sur ce poste : rien ne part ni ne vient.', {'geste': 'Renseigner l’adresse du relais à l’activation de la mère'});
+    }
+    if (_manuelEnCours) throw Err(409, 'deja_en_cours', 'Un échange demandé à la main est déjà en cours.', {'geste': 'Attendre quelques secondes puis actualiser'});
+    _manuelEnCours = true;
+    try {
+      return await f();
+    } on Err catch (e) {
+      // Le relais REFUSE le secret de la mère (`mere_requise`, sans motif) : le refus se nomme comme à l'activation (`secret_invalide`), avec son geste.
+      if (e.code == 'mere_requise') {
+        throw Err(502, 'secret_invalide', 'Le relais refuse le secret de la mère.', {'geste': 'Vérifier que le secret de la mère est le même que RELAIS_SECRET_MERE du relais, puis réessayer'});
+      }
+      rethrow;
+    } on TimeoutException {
+      throw Err(503, 'relais_ne_repond_pas', 'Le relais n’a pas répondu à temps.', {'geste': 'Vérifier que le relais est démarré et joignable, puis réessayer'});
+    } catch (_) {
+      throw Err(503, 'relais_injoignable', 'Le relais est injoignable depuis ce poste.', {'geste': 'Vérifier la connexion et l’adresse du relais, puis réessayer'});
+    } finally {
+      _manuelEnCours = false;
+    }
+  }
+
+  Future<Map<String, Object?>> _relReel(String methode, String chemin, [Map<String, Object?>? corps, bool signer = false]) async {
     final req = await _http.openUrl(methode, Uri.parse('${mere.cfg.relais}$chemin')).timeout(_delai);
     req.headers.contentType = ContentType.json;
     req.headers.set('x-mere', mere.cfg.secretRelais);
-    if (corps != null) req.add(utf8.encode(enJson(corps)));
+    if (corps != null) {
+      final octets = utf8.encode(enJson(corps));
+      if (signer) req.headers.set('x-signature', 'sha256=${PublicationIndicateurs.signer(mere.cfg.secretRelais, octets)}');
+      req.add(octets);
+    }
     final rep = await req.close().timeout(_delai);
     final texte = await utf8.decoder.bind(rep).join().timeout(_delai);
     final j = texte.isEmpty ? <String, Object?>{} : (jsonDecode(texte) as Map).cast<String, Object?>();
@@ -143,6 +232,10 @@ class Pont {
       if (qualCollectionsJamaisMobile.contains(col)) {
         throw Err(422, qualCodeInterditAuMobile, 'la collection « $col » ne va jamais vers un téléphone (RG-13) : la satisfaction se lit depuis un poste');
       }
+      // Parite CBG : ni l'instantane du stock dans un lot de tournee.
+      if (collectionsInstantanesJamaisMobile.contains(col)) {
+        throw Err(422, 'instantane_interdit_au_mobile', 'la collection « $col » ne va jamais vers un telephone : le stock date se consulte depuis un poste');
+      }
       // Lot CMD : ni la commande de stock gros (prix d'achat, fournisseur) dans un lot de tournée (RG-13).
       if (collectionsAchatsJamaisMobile.contains(col)) {
         throw Err(422, codeAchatsInterditsAuMobile, 'la collection « $col » ne va jamais vers un téléphone (RG-13) : les achats se consultent depuis un poste');
@@ -164,8 +257,56 @@ class Pont {
       await base.exec('INSERT INTO portee(appareil,collection,fiche) VALUES(?,?,?) ON CONFLICT DO NOTHING', [b['uuid'], f['collection'], f['id']]);
       fiches.add({'collection': f['collection'], 'id': f['id'], 'data': x.data, 'fieldseq': x.fieldseq, 'archive': x.archive});
     }
-    await publier('${b['uuid']}', {'type': 'lot', 'expire': maintenantMs() + (nb(b['ttl_ms']) == 0 ? 48 * 3600 * 1000 : nb(b['ttl_ms']).toInt()), 'fiches': fiches});
+    // `le` et `seq` (parité CBG, 24/11/2026) : la date du dépôt et la séquence du journal à cet instant, pour que la console dise depuis quand le lot est sur le terrain et ce que le téléphone a
+    // fait remonter depuis (`GET /admin/lots`). Le téléphone les ignore.
+    await publier('${b['uuid']}', {
+      'type': 'lot',
+      'expire': maintenantMs() + (nb(b['ttl_ms']) == 0 ? 48 * 3600 * 1000 : nb(b['ttl_ms']).toInt()),
+      'le': maintenantMs(),
+      'seq': await mere.seqMax(),
+      'fiches': fiches,
+    });
     return {'fiches': fiches.length};
+  }
+
+  /// L'ALERTE DE SILENCE PAR POSTE (parité CBG, lot G du plan ADR-0010). Le relais (tâche planifiée) tient les silences ouverts par appareil (délai daté par type, réglé au panneau) ;
+  /// la mère les relève (`GET /mere/silences`) et écrit au journal d'appairage un événement « appareil silencieux » à l'ouverture et « appareil de retour » à la fermeture : la cloche
+  /// des rôles qui gèrent l'appairage les reçoit (le poste efface la notification de silence au retour). Le tableau d'appairage lit la liste en cours (`GET /admin/etat`, `silences`).
+  /// La ligne de la mère elle-même n'est pas notifiée ici (la mère qui la lit est revenue). Un relais sans cette route : rien (refus avalé par le tour).
+  Future<void> releverSilences() async {
+    final j = await rel('GET', '/mere/silences');
+    final liste = [
+      for (final s in ((j['silences'] ?? const []) as List))
+        if (s is Map && '${s['type']}' != 'mere') s.cast<String, Object?>()
+    ];
+    await _sous(() async {
+      final avant = [for (final s in (jsonDecode(await base.meta('silences_relais') ?? '[]') as List)) (s as Map).cast<String, Object?>()];
+      final idsAvant = {for (final s in avant) '${s['appareil']}'};
+      final idsMaintenant = {for (final s in liste) '${s['appareil']}'};
+      Future<void> noter(Map<String, Object?> s, String type) async {
+        final uuid = '${s['appareil']}';
+        final a = await base.select('SELECT etiquette, role, utilisateur, utilisateur_libelle, profil FROM appareils WHERE uuid=?', [uuid]);
+        final ligne = a.isEmpty ? const <String, Object?>{} : a.first;
+        final dernier = s['dernier_signe'];
+        final depuisMin = dernier is int ? ((maintenantMs() - dernier) ~/ 60000) : null;
+        await mere.journalAppairage(type,
+            appareil: uuid,
+            etiquette: ligne['etiquette'] ?? uuid,
+            role: ligne['role'] ?? (s['type'] == 'poste' ? 'fileul' : 'mobile'),
+            utilisateur: ligne['utilisateur'],
+            utilisateurLibelle: ligne['utilisateur_libelle'],
+            profil: ligne['profil'],
+            motif: type == appEvtAppareilSilencieux ? 'dernier signe il y a ${depuisMin ?? '?'} min, délai ${s['seuil_min']} min' : null);
+      }
+
+      for (final s in liste) {
+        if (!idsAvant.contains('${s['appareil']}')) await noter(s, appEvtAppareilSilencieux);
+      }
+      for (final s in avant) {
+        if (!idsMaintenant.contains('${s['appareil']}')) await noter(s, appEvtAppareilDeRetour);
+      }
+      await base.poserMeta('silences_relais', enJson(liste));
+    });
   }
 
   // --- tours de boucle : le dépôt sous verrou, le réseau HORS verrou ------------------------------------------------
@@ -177,7 +318,8 @@ class Pont {
       final uuid = r['appareil'] as String;
       final n = r['n'] as int;
       final charge = (jsonDecode(r['charge'] as String) as Map).cast<String, Object?>();
-      await rel('POST', '/depot', {'enveloppe': await env.chiffrer(charge, id: 'm-$uuid-$n', appareil: uuid, dir: 'vers_mobile', n: n)});
+      final cle = await _sous(() => envSortie(uuid, n));
+      await rel('POST', '/depot', {'enveloppe': await cle.chiffrer(charge, id: 'm-$uuid-$n', appareil: uuid, dir: 'vers_mobile', n: n)});
       await _sous(() => base.exec('UPDATE sortie SET depose=1 WHERE appareil=? AND n=?', [uuid, n]));
     }
   }
@@ -207,17 +349,60 @@ class Pont {
     });
   }
 
-  /// Ce que la mère publie aux mobiles : les opérations des fiches de LEUR portée. Sous le verrou, sans réseau.
+  /// LES DROITS (10/11/2026) : la fiche de droits d'un rôle (`rbac`) et les activités fermées (`modulesActifs`) sont de la configuration que la mère seule écrit. Un mobile
+  /// les reçoit, hors de toute portée de tournée, pour ÉVALUER la matrice comme le poste (il n'a pas d'autre source) : un instantané complet à la première diffusion (un
+  /// téléphone appairé AVANT cette règle le reçoit aussi), puis chaque opération de ces deux collections. Aucune donnée de santé n'y figure.
+  static const collectionsDroits = {'rbac', 'modulesActifs'};
+
+  Future<List<Map<String, Object?>>> _fichesDroits() async {
+    final fiches = <Map<String, Object?>>[];
+    for (final x in await base.select("SELECT collection,id FROM fiches WHERE collection IN ('rbac','modulesActifs') ORDER BY collection,id")) {
+      final f = await mere.lire('${x['collection']}', '${x['id']}');
+      if (f != null) fiches.add({'collection': x['collection'], 'id': x['id'], 'data': f.data, 'fieldseq': f.fieldseq, 'archive': f.archive});
+    }
+    return fiches;
+  }
+
+  /// LES RÉGLAGES MOBILES : seules les versions de la LISTE BLANCHE (déclarées `mobile`, non sensibles, famille non réservée : `Parametres.autoriseMobile`) partent.
+  Future<List<Map<String, Object?>>> _fichesParametresMobile() async {
+    final fiches = <Map<String, Object?>>[];
+    for (final x in await base.select('SELECT id FROM fiches WHERE collection=? ORDER BY id', [parCollectionParametres])) {
+      final f = await mere.lire(parCollectionParametres, '${x['id']}');
+      if (f != null && !f.archive && Parametres.autoriseMobile(f.data.cast<String, Object?>())) {
+        fiches.add({'collection': parCollectionParametres, 'id': x['id'], 'data': f.data, 'fieldseq': f.fieldseq, 'archive': f.archive});
+      }
+    }
+    return fiches;
+  }
+
+  /// Ce que la mère publie aux mobiles : les opérations des fiches de LEUR portée, plus les droits. Sous le verrou, sans réseau.
   Future<void> diffuser() => _sous(() async {
-        for (final a in await base.select("SELECT uuid FROM appareils WHERE role='mobile' AND etat='actif'")) {
+        final publicationOuverte = await indicateurs.publicationOuverte();
+        for (final a in await base.select("SELECT uuid, profil FROM appareils WHERE role='mobile' AND etat='actif'")) {
           final uuid = a['uuid'] as String;
+          // Le canal chiffré des téléphones de la Direction SUIT l'interrupteur de publication : coupé, rien ne leur est diffusé (ni droits, ni acquittement de validation) ;
+          // le curseur n'avance pas, tout part à la reprise. Les téléphones de soins ne sont pas concernés.
+          if (a['profil'] == mobProfilDirection && !publicationOuverte) continue;
           final brut = await base.meta('sortie_seq:$uuid');
           if (brut == null) continue;
+          // L'instantané de CONFIGURATION (message `droits`) porte aussi les réglages de la LISTE BLANCHE (bornes de saisie du téléphone) : même message, même fusion côté téléphone.
+          // Un téléphone appairé AVANT leur existence les reçoit à la première diffusion qui suit (drapeau `parametres_ok`).
+          final droitsFaits = await base.meta('droits_ok:$uuid') == '1';
+          final parametresFaits = await base.meta('parametres_ok:$uuid') == '1';
+          if (!droitsFaits || !parametresFaits) {
+            await publier(uuid, {'type': 'droits', 'fiches': [if (!droitsFaits) ...await _fichesDroits(), ...await _fichesParametresMobile()]});
+            await base.poserMeta('droits_ok:$uuid', 1);
+            await base.poserMeta('parametres_ok:$uuid', 1);
+          }
           final ops = await base.select('SELECT seq,id,appareil,collection,fiche,type,champs FROM operations WHERE seq>? ORDER BY seq LIMIT 100', [int.parse(brut)]);
           if (ops.isEmpty) continue;
           final siennes = <Map<String, Object?>>[];
           for (final o in ops) {
             final champs = jsonDecode(o['champs'] as String);
+            if (collectionsDroits.contains(o['collection'])) {
+              siennes.add({...o, 'champs': champs});
+              continue;
+            }
             // L0 : de la configuration, un mobile ne reçoit que les paramètres de la LISTE BLANCHE (déclarés `mobile`, non sensibles, famille non réservée : RG-13).
             if (o['collection'] == parCollectionParametres) {
               if (Parametres.autoriseMobile((champs as Map).cast<String, Object?>())) siennes.add({...o, 'champs': champs});
@@ -233,6 +418,7 @@ class Pont {
             if (collectionsIdentiteJamaisMobile.contains(o['collection'])) continue;
             // Lot SAT : ni réponse de satisfaction ni lien de collecte vers un téléphone, même dans sa portée (RG-13).
             if (qualCollectionsJamaisMobile.contains(o['collection'])) continue;
+            if (collectionsInstantanesJamaisMobile.contains(o['collection'])) continue;
             // Lot CMD : ni la commande de stock gros vers un téléphone, même dans sa portée (RG-13).
             if (collectionsAchatsJamaisMobile.contains(o['collection'])) continue;
             final dans = await base.select('SELECT 1 FROM portee WHERE appareil=? AND collection=? AND fiche=?', [uuid, o['collection'], o['fiche']]);
@@ -244,31 +430,52 @@ class Pont {
       });
 
   /// Sous le verrou ET dans une transaction (appelée depuis `relever`).
-  Future<void> traiterEnveloppe(String uuid, Map<String, Object?> p) async {
+  Future<void> traiterEnveloppe(String uuid, Map<String, Object?> p, {String? cleCode}) async {
     if (p['type'] == 'hello') {
       if ((await base.select('SELECT 1 FROM appareils WHERE uuid=?', [uuid])).isNotEmpty) return;
       final r = await base.select('SELECT * FROM codes WHERE code=?', ['${p['code'] ?? ''}']);
       final c = r.isEmpty ? null : r.first;
+      // ADR-0010 : un POSTE qui s'appaire par le relais seul (hors du bâtiment). Son `hello` est ouvert par la clé d'appairage de son code.
+      if (cleCode != null || p['role'] == 'fileul') {
+        await helloPoste(uuid, p, c, cleCode);
+        return;
+      }
       if (c == null || c['role'] != 'mobile' || (c['utilise'] as int) != 0 || maintenantMs() > (c['expire'] as int)) {
         alerter({'type': 'appareil_inconnu', 'appareil': uuid});
         await base.poserMeta('bloque:$uuid', 'inconnu');
         return;
       }
-      await base.exec('UPDATE codes SET utilise=1 WHERE code=?', [c['code']]);
+      await base.exec('UPDATE codes SET utilise=1, appareil=? WHERE code=?', [uuid, c['code']]);
       // Le profil et la fonction viennent du CODE (table de la mère), jamais du `hello` : un profil déclaré différent est signalé.
       if (p['profil'] != null && p['profil'] != c['profil']) alerter({'type': 'profil_declare_different', 'appareil': uuid, 'declare': '${p['profil']}', 'code': c['profil']});
-      await base.exec("INSERT INTO appareils(uuid,etiquette,role,etat,profil,fonction) VALUES(?,?,'mobile','actif',?,?)", [uuid, c['etiquette'], c['profil'] ?? 'soignant', c['fonction']]);
-      final debut = await base.metaInt('next_patient');
+      // L'UTILISATEUR ATTRIBUÉ (24/11/2026) : l'appareil garde l'utilisateur du code (sa fiche de compte, jamais une empreinte).
+      await base.exec(
+          "INSERT INTO appareils(uuid,etiquette,role,etat,profil,fonction,service,appaire_le,utilisateur,utilisateur_libelle,code_ref) VALUES(?,?,'mobile','actif',?,?,?,?,?,?,?)",
+          [uuid, c['etiquette'], c['profil'] ?? 'soignant', c['fonction'], c['service'], maintenantMs(), c['utilisateur'], c['utilisateur_libelle'], c['ref']]);
+      await mere.journalAppairage(appEvtAppareilAppaire,
+          ref: c['ref'] as String?, appareil: uuid, etiquette: c['etiquette'], role: 'mobile', utilisateur: c['utilisateur'], utilisateurLibelle: c['utilisateur_libelle'], profil: c['profil']);
+      // La plage du téléphone est de l'année en cours (séries annuelles, E3830) : elle ne code que les dossiers créés cette année-là.
+      final annee = DateTime.now().year;
+      final debut = await mere.reserverRangsPatients(annee, 20, 0);
       final fin = debut + 19;
-      await base.poserMeta('next_patient', fin + 1);
-      await base.exec('INSERT INTO plages(appareil,nom,debut,fin) VALUES(?,?,?,?)', [uuid, 'patients', debut, fin]);
+      await base.exec('INSERT INTO plages(appareil,nom,debut,fin,annee) VALUES(?,?,?,?,?)', [uuid, 'patients', debut, fin, annee]);
       await base.poserMeta('sortie_seq:$uuid', await mere.seqMax());
-      await publier(uuid, {'type': 'bienvenue', 'epoch': await base.metaInt('epoch'), 'plage': {'debut': debut, 'fin': fin}, 'profil': c['profil'] ?? 'soignant', 'fonction': c['fonction']});
+      // L'UTILISATEUR ATTRIBUÉ (24/11/2026) : la bienvenue porte l'identité attribuée (nom, rôle, agent rattaché, fonction ; jamais une empreinte) que le téléphone affiche et sous laquelle
+      // il signe ses gestes. Un code non attribué n'en porte aucune (le téléphone garde le nom saisi et son code PIN).
+      final identite = await mere.identiteAttribuee(c['utilisateur'] as String?, c['utilisateur_libelle'] as String?);
+      await publier(uuid, {'type': 'bienvenue', 'epoch': await base.metaInt('epoch'), 'plage': {'debut': debut, 'fin': fin, 'annee': annee}, 'profil': c['profil'] ?? 'soignant', 'fonction': c['fonction'], 'service': c['service'], 'utilisateur': ?identite});
       return;
     }
     final r = await base.select('SELECT * FROM appareils WHERE uuid=?', [uuid]);
     if (r.isEmpty || r.first['etat'] == 'revoque') return;
-    final app = Appareil(uuid, r.first['role'] as String, r.first['profil'] as String?, r.first['fonction'] as String?);
+    final app = Appareil(uuid, r.first['role'] as String, r.first['profil'] as String?, r.first['fonction'] as String?, r.first['utilisateur'] as String?, r.first['service'] as String?);
+    // La PREMIÈRE CONNEXION de l'utilisateur attribué sur son téléphone (code d'appairage consommé, mot de passe local défini) : datée et notifiée à la mère, sans aucun secret
+    // (le message ne porte que sa date ; le mot de passe du téléphone ne le quitte jamais).
+    if (p['type'] == 'premiere_connexion') {
+      await mere.noterPremiereConnexion(uuid);
+      return;
+    }
+    if (app.role == 'fileul' && await traiterEnveloppeFileul(app, p)) return;
     if (p['type'] == 'push') {
       try {
         await publier(uuid, {'type': 'accuse', 'resultats': (await mere.pousser(app, p))['resultats']});
@@ -284,7 +491,15 @@ class Pont {
       final uuid = (a as Map)['uuid'] as String;
       final (bloque, dernier) = await _sous(() async => ((await base.meta('bloque:$uuid')) ?? '', await base.metaInt('recu_n:$uuid')));
       if (bloque.isNotEmpty || (a['max_n'] as int) <= dernier) continue;
-      final envs = (await rel('GET', '/releve?dir=vers_mere&appareil=$uuid&depuis_n=$dernier&limite=50'))['env'] as List;
+      final rep = await rel('GET', '/releve?dir=vers_mere&appareil=$uuid&depuis_n=$dernier&limite=50');
+      final envs = rep['env'] as List;
+      // ADR-0010 : sous le PLANCHER que le relais annonce, les enveloppes ont été accusées par la mère puis nettoyées : ce n'est pas un trou (une mère restaurée repart de là).
+      final plancher = rep['plancher_n'] is int ? rep['plancher_n'] as int : 0;
+      if (plancher > dernier) {
+        await _sous(() async {
+          if (plancher > await base.metaInt('recu_n:$uuid')) await base.poserMeta('recu_n:$uuid', plancher);
+        });
+      }
       for (final e in envs) {
         final enveloppe = e as Map;
         final n = enveloppe['n'] as int;
@@ -296,16 +511,18 @@ class Pont {
           break;
         }
         Map<String, Object?> p;
+        String? origine;
         try {
-          p = await env.dechiffrer(enveloppe);
+          (p, origine) = await dechiffrerDe(uuid, enveloppe);
         } catch (_) {
           alerter({'type': 'authentification', 'appareil': uuid, 'n': n});
           await _sous(() => base.poserMeta('bloque:$uuid', 'auth'));
           break;
         }
         await _sous(() => base.tx(() async {
-              await traiterEnveloppe(uuid, p);
+              await traiterEnveloppe(uuid, p, cleCode: origine);
               await base.poserMeta('recu_n:$uuid', n);
+              await base.exec('UPDATE appareils SET dernier_contact=? WHERE uuid=?', [maintenantMs(), uuid]);
             }));
       }
     }
@@ -365,11 +582,20 @@ class Pont {
                 if ((op['epoch'] as int) > maxEpoch) maxEpoch = op['epoch'] as int;
               }
             }
-            final nums = (await base.select("SELECT ${base.champJson('data', 'code')} AS c FROM fiches WHERE collection='patients'"))
-                .map((r) => int.tryParse(RegExp(r'^CNT/(\d+)/26$').firstMatch('${r['c'] ?? ''}')?.group(1) ?? '') ?? 0)
-                .toList();
-            final plusGrand = nums.fold<int>(1000, (a, b) => a > b ? a : b);
-            await base.poserMeta('next_patient', plusGrand + 1);
+            // Les séries ANNUELLES se reconstruisent depuis les codes rejoués : chaque année reprend au-dessus de son plus grand rang (E3830) ; l'année courante garde le plancher d'une base
+            // neuve ([rangInitialSeriePatients]).
+            final aujourdhui = DateTime.now();
+            final series = <int, int>{aujourdhui.year: rangInitialSeriePatients};
+            for (final r in await base.select("SELECT ${base.champJson('data', 'code')} AS c FROM fiches WHERE collection='patients'")) {
+              final c = lireCodePatient(r['c']);
+              if (c == null) continue;
+              final a = anneeDeSerie(c.annee, aujourdhui);
+              if (c.rang > (series[a] ?? 0)) series[a] = c.rang;
+            }
+            await base.exec("DELETE FROM meta WHERE k LIKE 'next_patient%'");
+            for (final e in series.entries) {
+              await base.poserMeta(Mere.cleSeriePatients(e.key), e.value + 1);
+            }
             await base.poserMeta('rep_seq', maxSeq);
             await base.poserMeta('rep_n', n);
             await base.poserMeta('epoch', maxEpoch + 1);
@@ -402,12 +628,28 @@ class Pont {
     tour(() async => await _sous(() => base.meta('restauration')) == 'en_cours' ? null : await relever(), 250);
     tour(() async {
       await diffuser();
+      await diffuserFileuls();
       await expedier();
+      await accuserAuRelais();
     }, 250);
     tour(repliquer, 250);
     tour(() => mere.pair.tour(), 250);
     final copie = CopieMere(mere);
     tour(copie.tour, 500);
+    // Indicateurs agrégés non nominatifs de la clinique : le tour ne fait rien quand l'interrupteur est fermé ou sans relais configuré.
+    tour(indicateurs.tour, 5000);
+    // Le tableau de la Direction (canal chiffré des téléphones de profil « pilotage »), au même intervalle et sous le même interrupteur que la publication (parité CBG).
+    tour(() async {
+      await indicateurs.diffuserTableauDirection();
+    }, 5000);
+    // La DEMANDE D'ACCÈS par le relais : publier la clé du canal, relever les dépôts des postes non rattachés, publier les réponses et les décisions.
+    tour(mere.acces.tourRelais, 1000);
+    // ALERTE DE SILENCE PAR POSTE (parité CBG, lot G) : les silences calculés par la tâche planifiée du relais, relevés pour la cloche et le tableau d'appairage.
+    tour(releverSilences, 5000);
+    // L'historique de l'écran « Synchronisation » : un relevé par intervalle réglé (10 min par défaut), les changements d'état seuls sont inscrits.
+    tour(() async {
+      await releverSynchronisation(mere);
+    }, 5000);
     tour(() async {
       await mere.verrou.executer(() => base.poserMeta('relais_dernier_ok', _dernierOk));
       await rel('POST', '/mere/battement', {});
@@ -419,7 +661,7 @@ class Pont {
       // Lot RLS-SYNC : l'état de synchronisation des fileuls (compteurs et horodatages seulement). Illisible, il est OMIS : le relais dit alors « non publié », jamais une liste vide.
       final fileuls = await fileulsPublies();
       await rel('POST', '/mere/indicateurs', {
-        'indicateurs': {'patients_actifs': patients, 'seq_max': seq, 'retard_replication': seq - repSeq, 'fileuls': ?fileuls},
+        'indicateurs': {'patients_actifs': patients, 'seq_max': seq, 'retard_replication': seq - repSeq, 'protocole': versionProtocole, 'fileuls': ?fileuls},
       });
     }, 300);
   }

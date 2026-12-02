@@ -23,7 +23,7 @@ class EcranPrimes extends StatelessWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'Grille de la note $rhbNs132Reference, en vigueur depuis le ${dateFR(DateTime.parse(rhbNs132DateEffet))}. RG-11 — les primes de garde et de permanence sont calculées automatiquement à partir du planning validé.';
+      'Grille de la note $rhbNs132Reference, en vigueur depuis le ${dateFR(DateTime.parse(rhbNs132DateEffet))}. Les primes de garde et de permanence sont calculées automatiquement à partir du planning validé.';
 
   @override
   Widget build(BuildContext context) =>
@@ -72,7 +72,7 @@ class _Grille extends StatelessWidget {
         child: MiniTableauSigh(colonnes: [
           ColonneMini('Prime', (p) => '', rendu: (p) => Text('${p['label']}', style: rhbCorps)),
           ColonneMini('Mode', (p) => '', rendu: (p) => BadgeSigh(p['mode'] == 'fixe' ? 'Forfait mensuel' : 'Par occurrence', ton: p['mode'] == 'fixe' ? TonSigh.navy : TonSigh.info)),
-          for (final f in rhbColonnesPrimes)
+          for (final f in rhbColonnesDeGrille(grille))
             ColonneMini(rhbFonctionLabel(f).toUpperCase(), (p) => '', droite: true, rendu: (p) {
               final v = (p['montants'] as Map?)?[f];
               return v is num && v != 0
@@ -113,8 +113,10 @@ class _Grille extends StatelessWidget {
 
   void _editer(BuildContext ctx, ContexteEcran c, Fiche? prime) {
     final creation = prime == null;
+    // Toutes les fonctions actives de la clinique (et celles déjà portées par une prime) : une fonction créée après coup peut recevoir une prime (Direction, 26/11/2026).
+    final fonctionsPrime = rhbFonctionsDePrime([...rhbActives(c, 'grillePrimes'), ...rhbActives(c, 'historiquePrimes')]);
     final ctl = ControleurFormulaire([
-      const ChampDef(nom: 'label', libelle: 'Intitulé de la prime', requis: true, col: ColChamp.plein),
+      ChampDef(nom: 'label', libelle: 'Intitulé de la prime', requis: true, col: ColChamp.plein, aide: creation ? 'Une prime créée hors note de service doit être couverte par un avenant.' : null),
       const ChampDef(
           nom: 'mode',
           libelle: 'Mode de calcul',
@@ -122,7 +124,7 @@ class _Grille extends StatelessWidget {
           requis: true,
           options: [OptionChamp('fixe', 'Forfait mensuel'), OptionChamp('occurrence', 'Par occurrence')],
           aide: 'Le forfait s’applique chaque mois ; l’occurrence se multiplie par le nombre relevé au planning.'),
-      for (final f in rhbColonnesPrimes)
+      for (final f in fonctionsPrime)
         ChampDef(
             nom: 'm_$f',
             libelle: rhbFonctionLabel(f),
@@ -134,18 +136,13 @@ class _Grille extends StatelessWidget {
         : {
             'label': prime['label'],
             'mode': prime['mode'],
-            for (final f in rhbColonnesPrimes) 'm_$f': '${((prime['montants'] as Map?)?[f]) ?? ''}',
+            for (final f in fonctionsPrime) 'm_$f': '${((prime['montants'] as Map?)?[f]) ?? ''}',
           });
     afficherModale<void>(ctx,
         titre: creation ? 'Nouvelle prime' : 'Modifier « ${prime['label']} »',
         sousTitre: rhbNs132Reference,
         taille: TailleModale.lg,
         corps: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-          NoteSigh(
-              'RG-11 — les primes de garde et de permanence sont calculées à partir du planning validé ; ce que l’on règle ici, c’est le montant unitaire par fonction. ${creation ? 'Une prime créée hors note de service devra être couverte par un avenant.' : 'La portée de la modification vous sera demandée à l’enregistrement.'}',
-              ton: TonSigh.attention,
-              icone: LucideIcons.shieldAlert),
-          const SizedBox(height: 12),
           FormulaireSigh(controleur: ctl),
         ]),
         pied: (fermer) => [
@@ -157,7 +154,7 @@ class _Grille extends StatelessWidget {
                     final v = ctl.valider();
                     if (v == null) return;
                     final montants = <String, int>{};
-                    for (final f in rhbColonnesPrimes) {
+                    for (final f in fonctionsPrime) {
                       final n = num.tryParse('${v['m_$f'] ?? ''}'.replaceAll(',', '.')) ?? 0;
                       if (n > 0) montants[f] = n.toInt();
                     }
@@ -187,7 +184,7 @@ class _Grille extends StatelessWidget {
     final avantM = (prime['montants'] as Map?) ?? const {};
     final apresM = (valeurs['montants'] as Map).cast<String, Object?>();
     final ecarts = [
-      for (final f in rhbColonnesPrimes)
+      for (final f in rhbFonctionsDePrime([prime, {'montants': apresM}]))
         if (((apresM[f] as num?) ?? 0) - ((avantM[f] as num?) ?? 0) != 0)
           {'label': rhbFonctionLabel(f), 'avant': (avantM[f] as num?) ?? 0, 'apres': (apresM[f] as num?) ?? 0, 'delta': ((apresM[f] as num?) ?? 0) - ((avantM[f] as num?) ?? 0)}
     ];
@@ -270,7 +267,7 @@ class _Grille extends StatelessWidget {
         taille: TailleModale.lg,
         corps: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
           const NoteSigh(
-              'Attention. Cette prime cesse d’être calculée après sa date de fin. Les bulletins déjà édités ne changent pas : les versions antérieures de la grille restent consultables. Conformément à RG-14, la prime est archivée et non supprimée : elle reste restaurable depuis la corbeille. Une prime instituée par note de service ne peut être retirée que par une note qui l’abroge.',
+              'Attention. Cette prime cesse d’être calculée après sa date de fin. Les bulletins déjà édités ne changent pas : les versions antérieures de la grille restent consultables. La prime est archivée et non supprimée : elle reste restaurable depuis la corbeille. Une prime instituée par note de service ne peut être retirée que par une note qui l’abroge.',
               ton: TonSigh.attention,
               icone: LucideIcons.shieldAlert),
           const SizedBox(height: 12),
@@ -308,7 +305,7 @@ class _Grille extends StatelessWidget {
                     final annuler = c.magasin.collection('grillePrimes').archiver(prime['id']);
                     ToastsSigh.afficher(ctx, 'Prime retirée de la grille.',
                         type: TypeToast.succes,
-                        detail: 'Dernier jour : ${dateFR(DateTime.parse(dateFin))}. Archivage logique (RG-14), restaurable depuis la corbeille.',
+                        detail: 'Dernier jour : ${dateFR(DateTime.parse(dateFin))}. Archivage logique, restaurable depuis la corbeille.',
                         annuler: annuler);
                   }),
             ]);
@@ -416,6 +413,10 @@ class _Grille extends StatelessWidget {
   }
 
   void _imprimerNote(BuildContext ctx, ContexteEcran c) {
+    // La grille imprimée est LUE EN BASE (collections datées), jamais d'un tableau écrit dans le code : une prime modifiée à l'écran s'imprime modifiée.
+    final grille = rhbActives(c, 'grillePrimes'), histo = rhbActives(c, 'historiquePrimes');
+    final colonnes = rhbColonnesDeGrille(grille);
+    final aujourdhui = iso(c.aujourdhui);
     afficherApercu(
         ctx,
         rhbPiece(c,
@@ -434,15 +435,19 @@ class _Grille extends StatelessWidget {
                   'Le Directeur Médical de la Clinique NASSIERA TOO informe le personnel que les diverses primes attribuées se présentent comme ci-après. Cette note de service, qui abroge toute disposition antérieure contraire, sera appliquée à compter de sa date de signature.'),
               BlocTableau(TableauEtat(colonnes: [
                 ColonneEtat(libelle: 'PRIMES DIVERSES', valeur: (p) => p['label']),
-                for (final f in rhbColonnesPrimes)
+                for (final f in colonnes)
                   ColonneEtat(libelle: rhbFonctionLabel(f).toUpperCase(), droite: true, valeur: (p) => ((p['montants'] as Map)[f] ?? 0) != 0 ? nombre((p['montants'] as Map)[f]) : ''),
               ], lignes: [
-                for (final p in rhbPrimesOrigine) {'label': p.label, 'montants': p.montants}
+                for (final p in rhbPrimesALaDate(grille, histo))
+                  {
+                    'label': '${p.mode == 'fixe' ? '✱' : '*'} ${p.label}',
+                    'montants': {for (final f in colonnes) f: rhbMontantPrime(grille, histo, p.id, f, aujourdhui)}
+                  }
               ])),
-              const BlocTexte('* Pour les primes qui varient en fonction du nombre — ✱ pour les primes fixes.'),
+              const BlocTexte('* Pour les primes qui varient en fonction du nombre. ✱ Pour les primes fixes.'),
               const BlocTexte('Reçu par : $rhbNs132RecuPar'),
             ],
-            signatures: const [Signature('Le Directeur Médical', nom: rhbNs132Signataire)]));
+            signatures: const [Signature('Le Directeur Médical', qualite: PaiQualite.directeurMedical)]));
   }
 }
 

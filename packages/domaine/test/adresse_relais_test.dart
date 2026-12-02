@@ -12,15 +12,15 @@ void main() {
     for (final a in ['http://localhost:9000', 'http://127.0.0.1:9000', 'http://127.0.0.2:9000', 'http://[::1]:9000']) {
       final r = juger(a);
       expect(r, isNotNull, reason: a);
-      expect(r!.code, 'RELAIS_EST_CE_POSTE');
-      expect(r.motif, contains('ce poste'));
+      expect(r!.code, 'relais_adresse_de_la_mere');
+      expect(r.motif, contains('celle de la mère'));
       expect(r.geste, contains('adresse du site du relais web'));
     }
   });
 
   test('l’adresse d’une interface réseau de la machine (192.168.8.101:9000, la capture de la Direction) : refus', () {
-    expect(juger('http://192.168.8.101:9000')?.code, 'RELAIS_EST_CE_POSTE');
-    expect(juger('192.168.8.101:9000')?.code, 'RELAIS_EST_CE_POSTE', reason: 'sans schéma, comme on la tape');
+    expect(juger('http://192.168.8.101:9000')?.code, 'relais_adresse_de_la_mere');
+    expect(juger('192.168.8.101:9000')?.code, 'relais_adresse_de_la_mere', reason: 'sans schéma, comme on la tape');
   });
 
   test('une adresse distante, ou un autre port (relais local d’essai), n’est pas touchée', () {
@@ -31,13 +31,13 @@ void main() {
   });
 
   test('le port de la mère est lu du paramètre : 9100 refuse 9100 et laisse 9000', () {
-    expect(juger('http://127.0.0.1:9100', port: 9100)?.code, 'RELAIS_EST_CE_POSTE');
+    expect(juger('http://127.0.0.1:9100', port: 9100)?.code, 'relais_adresse_de_la_mere');
     expect(juger('http://127.0.0.1:9000', port: 9100), isNull);
   });
 
   test('un relais sans port explicite vaut 80 ou 443 : jamais le port de la mère', () {
     expect(juger('https://127.0.0.1'), isNull);
-    expect(juger('http://localhost', port: 80)?.code, 'RELAIS_EST_CE_POSTE');
+    expect(juger('http://localhost', port: 80)?.code, 'relais_adresse_de_la_mere');
   });
 
   test('une adresse illisible n’est pas jugée ici (le contrôle de forme existe ailleurs)', () {

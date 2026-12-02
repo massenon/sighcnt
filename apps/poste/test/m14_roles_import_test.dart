@@ -89,7 +89,7 @@ void main() {
     final apres = analyseSous(m, 'agentadmin');
     expect(apres.droitRefuse, isFalse, reason: 'après : le droit en force est celui de la fiche');
     expect(apres.accepte, isTrue, reason: '${[for (final p in apres.problemes) p.code]}');
-    expect(m.collection('audit').toutes.any((a) => '${a['action']}'.contains('Réglage des droits d’importation')), isTrue, reason: 'journalisé (RG-12)');
+    expect(m.collection('audit').toutes.any((a) => '${a['action']}'.contains('Réglage des droits d’importation')), isTrue, reason: 'journalisé');
     sem.dispose();
   });
 

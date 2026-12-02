@@ -31,18 +31,18 @@ class MrcValeur<T> {
 // Assistant de première mise en service (M-20)
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 
+/// Les états d'une étape (Direction de CNT, 30/11/2026 : « PLUS DE STATUT (À faire, non vérifié), tout est à corriger et mettre le statut sur Vérifié »). Chaque étape est CONTRÔLÉE
+/// sur l'état réel du poste : « Vérifié » quand le contrôle passe, jamais sur une promesse. Une étape dont le contrôle échoue n'est ni « à faire » ni « non vérifiée » : elle est
+/// « À corriger », avec sa cause dite à l'écran.
 enum MrcEtatEtape {
-  /// Constaté fait (par une lecture de l'état réel, ou par une confirmation nommée consignée).
-  fait,
+  /// Le contrôle de l'état réel passe.
+  verifiee,
 
-  /// Constaté pas fait.
-  aFaire,
+  /// Le contrôle échoue : la cause est nommée, le geste de correction aussi.
+  aCorriger,
 
-  /// Un prérequis n'est pas fait : l'étape ne s'ouvre pas.
+  /// Un prérequis n'est pas vérifié : l'étape ne s'ouvre pas.
   bloquee,
-
-  /// Aucune source ne permet de dire si elle est faite : « non vérifié » ne rassure jamais.
-  nonVerifiee,
 }
 
 /// Une étape du parcours. [prealables] : identifiants d'étapes à faire avant. [phrase] : la confirmation NOMMÉE à saisir avant le geste
@@ -62,8 +62,7 @@ class MrcEtape {
 const mrcEtapes = <MrcEtape>[
   MrcEtape(1, 'identite', 'Identité de la clinique', 'Dénomination, en-tête légal et devise imprimés sur chaque pièce.'),
   MrcEtape(2, 'administrateur', 'Premier administrateur', 'Un compte administrateur muni d’un mot de passe défini, changé à la première connexion.'),
-  MrcEtape(3, 'jeu_depart', 'Jeu de départ', 'Garder le jeu de démonstration, ou ne conserver que les essentiels (référentiels, comptes, droits, tarifs).',
-      phrase: 'VIDER L’ACTIVITÉ'),
+  MrcEtape(3, 'jeu_depart', 'Jeu de départ', 'Les référentiels et les données de la clinique (identité, tarifs, rôles et droits, plan comptable) sont en place ; aucune donnée de démonstration n’est livrée avec le poste.'),
   MrcEtape(4, 'activation', 'Activation du mode mère', 'Démarre le service de synchronisation de ce serveur et déclare la mère au relais.'),
   MrcEtape(5, 'appairage', 'Premier appairage', 'Générer le code d’appairage d’un premier poste ou mobile.', prealables: ['activation']),
 ];
@@ -75,19 +74,37 @@ MrcEtape? mrcEtape(String id) {
   return null;
 }
 
-/// États des étapes à partir des CONSTATS : `true` fait, `false` pas fait, absent ou `null` non vérifiable. Un constat « fait » prime ; sinon un prérequis
-/// non fait BLOQUE l'étape. Le parcours est reprenable par construction : l'état se relit toujours sur le constat, il ne dépend d'aucune progression mémorisée.
+/// États des étapes à partir des CONSTATS : `true` le contrôle passe, `false` ou absent il échoue (un constat qu'on ne sait pas faire n'est jamais « vérifié »). Un constat qui passe
+/// prime ; sinon un prérequis non vérifié BLOQUE l'étape. Le parcours est reprenable par construction : l'état se relit toujours sur le contrôle, il ne dépend d'aucune progression mémorisée.
 Map<String, MrcEtatEtape> mrcEtatsEtapes(Map<String, bool?> constats) {
   final fait = {for (final e in mrcEtapes) e.id: constats[e.id] == true};
   return {
     for (final e in mrcEtapes)
       e.id: fait[e.id]!
-          ? MrcEtatEtape.fait
-          : (e.prealables.any((p) => fait[p] != true)
-              ? MrcEtatEtape.bloquee
-              : (constats[e.id] == false ? MrcEtatEtape.aFaire : MrcEtatEtape.nonVerifiee)),
+          ? MrcEtatEtape.verifiee
+          : (e.prealables.any((p) => fait[p] != true) ? MrcEtatEtape.bloquee : MrcEtatEtape.aCorriger),
   };
 }
+
+/// CONTRÔLE de l'étape « Identité de la clinique » (Direction de CNT, 30/11/2026) : la version de `identiteLegale` EN FORCE à la date du jour porte une dénomination, un IFU de
+/// 13 chiffres, un RCCM et une devise. [versions] : les fiches actives de la collection ; une version est en force quand son début (s'il y en a un) n'est pas après [date] et que sa
+/// fin (s'il y en a une) n'est pas avant. La plus récente l'emporte. Aucune version en force : le contrôle échoue (jamais « vérifié »).
+bool identiteCompleteALaDate(Iterable<Map<String, Object?>> versions, DateTime date) {
+  final j = '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+  String t(Object? v) => '${v ?? ''}'.trim();
+  final enForce = versions.where((v) => (t(v['debut']).isEmpty || t(v['debut']).compareTo(j) <= 0) && (t(v['fin']).isEmpty || t(v['fin']).compareTo(j) >= 0)).toList()
+    ..sort((a, b) => ((a['version'] as num?) ?? 0).compareTo((b['version'] as num?) ?? 0));
+  if (enForce.isEmpty) return false;
+  final v = enForce.last;
+  return t(v['nom']).isNotEmpty && RegExp(r'^\d{13}$').hasMatch(t(v['ifu'])) && t(v['rccm']).isNotEmpty && t(v['devise']).isNotEmpty;
+}
+
+/// Les référentiels que le jeu de départ livre avec le poste : identité, tarifs (versions datées), rôles et fiches de droits, plan comptable.
+const miseEnServiceReferentiels = ['identiteLegale', 'versionsTarif', 'rolesBase', 'rbac', 'comptes'];
+
+/// CONTRÔLE de l'étape « Jeu de départ » : chaque référentiel de [miseEnServiceReferentiels] a au moins une fiche active ([nombres] : fiches actives par collection ; une collection
+/// absente compte zéro). Le jeu livré ne porte aucune donnée de démonstration (Direction de CNT, 30/11/2026) : il n'y a rien à vider, seulement des référentiels à trouver en place.
+bool jeuDeDepartEnPlace(Map<String, int> nombres) => miseEnServiceReferentiels.every((n) => (nombres[n] ?? 0) > 0);
 
 /// Peut-on ouvrir l'étape ? Seule une étape bloquée par un prérequis ne s'ouvre pas.
 bool mrcEtapeOuvrable(String id, Map<String, MrcEtatEtape> etats) => etats[id] != MrcEtatEtape.bloquee;
@@ -98,13 +115,13 @@ List<MrcEtape> mrcPrealablesManquants(String id, Map<String, MrcEtatEtape> etats
   if (e == null) return const [];
   return [
     for (final p in e.prealables)
-      if (etats[p] != MrcEtatEtape.fait) mrcEtape(p)!
+      if (etats[p] != MrcEtatEtape.verifiee) mrcEtape(p)!
   ];
 }
 
-/// « 2 sur 5 » : nombre d'étapes constatées faites.
+/// « 2 sur 5 » : nombre d'étapes vérifiées.
 ({int faites, int total}) mrcProgression(Map<String, MrcEtatEtape> etats) =>
-    (faites: etats.values.where((x) => x == MrcEtatEtape.fait).length, total: mrcEtapes.length);
+    (faites: etats.values.where((x) => x == MrcEtatEtape.verifiee).length, total: mrcEtapes.length);
 
 /// La confirmation nommée est-elle exacte ? Comparaison insensible à la casse et aux espaces superflus, jamais à moitié.
 bool mrcConfirmationExacte(MrcEtape e, String saisie) => e.phrase == null || mrcPhraseExacte(e.phrase!, saisie);
@@ -116,10 +133,9 @@ bool mrcPhraseExacte(String attendue, String saisie) {
 }
 
 String mrcLibelleEtat(MrcEtatEtape e) => switch (e) {
-      MrcEtatEtape.fait => 'Fait',
-      MrcEtatEtape.aFaire => 'À faire',
+      MrcEtatEtape.verifiee => 'Vérifié',
+      MrcEtatEtape.aCorriger => 'À corriger',
       MrcEtatEtape.bloquee => 'Bloquée',
-      MrcEtatEtape.nonVerifiee => 'Non vérifié',
     };
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -347,7 +363,7 @@ MrcAnalyse mrcAnalyserImport(String texte, MrcProfilImport profil, {Set<String> 
     if (q == null) {
       refuser('quantite', 'quantité non numérique');
     } else if (q < 0) {
-      refuser('quantite', 'quantité négative : le stock ne peut jamais devenir négatif (RG-03)');
+      refuser('quantite', 'quantité négative : le stock ne peut jamais devenir négatif');
     } else if (q != q.roundToDouble()) {
       refuser('quantite', 'quantité non entière');
     }

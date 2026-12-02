@@ -136,7 +136,12 @@ Widget detailCR(Magasin m, Fiche r) {
         const SizedBox(height: 16),
         SectionSigh(
             titre: lib.label,
-            child: texte('${r[lib.code]}', fort: lib.code == 'conclusion')),
+            // Une rubrique rédigée à l'éditeur riche (25/11/2026) se relit avec sa mise en forme ; une rubrique d'avant, en texte brut.
+            child: texteRicheVide('${r['${lib.code}Riche'] ?? ''}')
+                ? texte('${r[lib.code]}', fort: lib.code == 'conclusion')
+                : Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: EditeurTexteRiche(valeur: '${r['${lib.code}Riche']}', lectureSeule: true, hauteur: 320, libelle: lib.label))),
       ],
     if (anciennes != null) ...[
       const SizedBox(height: 16),
@@ -232,7 +237,7 @@ Future<void> archiverCR(BuildContext ctx, Fiche r) async {
   final motif = await confirmerAvecMotif(ctx,
       titre: 'Archiver cet enregistrement ?',
       message:
-          'Archivage logique (RG-14) : la donnée reste consultable et l’opération est annulable.',
+          'Archivage logique : la donnée reste consultable et l’opération est annulable.',
       libelleOk: 'Archiver',
       dangereux: true);
   if (motif == null || !ctx.mounted) return;

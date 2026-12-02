@@ -170,7 +170,7 @@ void _marquerLits(EtatPair e) {
 void _emettre(EtatPair e, OperationPair op, Map<String, Object?> f, String k) {
   final numero = op.champs.containsKey('numero') ? op.champs['numero'] : null;
   if (f['archive'] == true) {
-    e.refusees.add(RefusPair(op.id, op.appareil, 'fiche_archivee', 'Restaurer d’abord (RG-14).'));
+    e.refusees.add(RefusPair(op.id, op.appareil, 'fiche_archivee', 'Restaurer d’abord.'));
     return;
   }
   if (f['emise'] == true) {
@@ -180,7 +180,7 @@ void _emettre(EtatPair e, OperationPair op, Map<String, Object?> f, String k) {
     return;
   }
   if (op.collection == 'ecritures' && !_equilibree((f['data']! as Map<String, Object?>)['lignes'])) {
-    e.refusees.add(RefusPair(op.id, op.appareil, 'ecriture_desequilibree', 'Débit et crédit doivent s’égaler (RG-10) avant l’émission.'));
+    e.refusees.add(RefusPair(op.id, op.appareil, 'ecriture_desequilibree', 'Débit et crédit doivent s’égaler avant l’émission.'));
     return;
   }
   f['emise'] = true;
@@ -250,7 +250,7 @@ EtatPair etatPair(Iterable<OperationPair> ops, {DroitsOperation? droits}) {
       continue;
     }
     if (op.type == 'supprimer') {
-      e.refusees.add(RefusPair(op.id, op.appareil, 'suppression_interdite', 'Aucune suppression physique (RG-14).'));
+      e.refusees.add(RefusPair(op.id, op.appareil, 'suppression_interdite', 'Aucune suppression physique.'));
       continue;
     }
     if (droits != null && !droits(op)) {
@@ -281,7 +281,7 @@ EtatPair etatPair(Iterable<OperationPair> ops, {DroitsOperation? droits}) {
       }
       // RG-03 : toute sortie de stock est rattachée à un justificatif
       if (op.collection == 'mouvements' && op.champs['sens'] == 'sortie' && !_vrai(op.champs['justificatif'])) {
-        e.refusees.add(RefusPair(op.id, op.appareil, 'justificatif_manquant', 'Toute sortie de stock porte son justificatif (RG-03).'));
+        e.refusees.add(RefusPair(op.id, op.appareil, 'justificatif_manquant', 'Toute sortie de stock porte son justificatif.'));
         continue;
       }
       e.fiches[k] = {
@@ -323,7 +323,7 @@ EtatPair etatPair(Iterable<OperationPair> ops, {DroitsOperation? droits}) {
     // Un conflit qui naît APRÈS cette décision dans l'ordre total reste marqué : on ne tranche que ce qui a été vu.
     if (op.type == 'trancher') {
       if (f['archive'] == true) {
-        e.refusees.add(RefusPair(op.id, op.appareil, 'fiche_archivee', 'Restaurer d’abord (RG-14).'));
+        e.refusees.add(RefusPair(op.id, op.appareil, 'fiche_archivee', 'Restaurer d’abord.'));
         continue;
       }
       if (fam == 'C' && f['emise'] == true) {
@@ -343,7 +343,7 @@ EtatPair etatPair(Iterable<OperationPair> ops, {DroitsOperation? droits}) {
     }
     if (op.type == 'modifier') {
       if (f['archive'] == true) {
-        e.refusees.add(RefusPair(op.id, op.appareil, 'fiche_archivee', 'Restaurer d’abord (RG-14).'));
+        e.refusees.add(RefusPair(op.id, op.appareil, 'fiche_archivee', 'Restaurer d’abord.'));
         continue;
       }
       if (fam == 'C' && f['emise'] == true) {
@@ -415,7 +415,7 @@ void _stock(EtatPair e, OperationPair op) {
   if (op.type == 'sortie') {
     final reste = ((parts[op.appareil] as num?) ?? 0) - ((sorties[op.appareil] as num?) ?? 0);
     if (q > reste || q > qte()) {
-      e.refusees.add(RefusPair(op.id, op.appareil, 'hors_part', 'Sortie de $q hors de la part de ${op.appareil} (reste $reste) : RG-03.'));
+      e.refusees.add(RefusPair(op.id, op.appareil, 'hors_part', 'Sortie de $q hors de la part de ${op.appareil} (reste $reste).'));
       return;
     }
     sorties[op.appareil] = ((sorties[op.appareil] as num?) ?? 0) + q;

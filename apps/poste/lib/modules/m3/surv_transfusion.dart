@@ -66,7 +66,7 @@ class EcranTransfusion extends StatelessWidget with EcranMaquette {
         const ChampDef(
             nom: 'conclusion',
             libelle: 'Conclusion',
-            type: TypeChamp.textarea,
+            type: TypeChamp.texteRiche, stockageTexte: true,
             requis: true,
             col: ColChamp.plein),
       ];
@@ -93,11 +93,16 @@ class EcranTransfusion extends StatelessWidget with EcranMaquette {
       'incident': v['incident'] == true,
       'natureIncident': v['natureIncident'],
       'conclusion': v['conclusion'],
+      // La conclusion est un texte rédigé (éditeur riche, 25/11/2026) : le texte brut sous `conclusion`, la mise en forme à côté.
+      if ('${v['conclusionRiche'] ?? ''}'.isNotEmpty) 'conclusionRiche': v['conclusionRiche'],
     };
   }
 
+  // Tout l'écran porte des données d'hospitalisation d'un patient : refusée la catégorie, il le dit au lieu de s'ouvrir (point unique `GardeSensible`).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => GardeSensible(categorie: 'hospitalisation_soins', enfant: Builder(builder: _corps));
+
+  Widget _corps(BuildContext context) {
     final c = ContexteEcran.of(context);
     final col = c.magasin.collection('surveillancesTransfusion');
     return ListenableBuilder(

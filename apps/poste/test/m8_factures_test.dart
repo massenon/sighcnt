@@ -80,7 +80,7 @@ void main() {
   });
 
   testWidgets(
-      'archiver est confirmé, visible et ANNULABLE ; la fiche reste au magasin (RG-14)',
+      'archiver est confirmé, visible et ANNULABLE ; la fiche reste au magasin',
       (t) async {
     final m = await magasin();
     await ouvrir(t, m);
@@ -142,14 +142,14 @@ void main() {
 
   testWidgets('un magasin vide affiche l’état vide, pas une erreur', (t) async {
     await ouvrir(t, Magasin());
-    expect(find.text('Aucun facture enregistré.'), findsOneWidget);
+    expect(find.text('Aucune facture enregistrée.'), findsOneWidget);
     expect(find.text('Affichage'), findsNothing);
   });
 
   test('le jeu de démonstration est celui de la maquette (engendré, non édité)',
       () {
     final f =
-        jsonDecode(File('assets/donnees/jeu/factures.json').readAsStringSync())
+        jsonDecode(File('test/fixtures/jeu_demo/factures.json').readAsStringSync())
             as List;
     expect(f.length, greaterThan(100));
     expect((f.first as Map).containsKey('numero'), isTrue);

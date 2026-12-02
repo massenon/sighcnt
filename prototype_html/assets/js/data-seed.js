@@ -2945,7 +2945,7 @@
       }
 
       /* --- Traçabilité : une mise à jour réelle du dossier, datée et signée
-             par le magasin (RG-12) — la personne à prévenir confirmée à
+             par le magasin — la personne à prévenir confirmée à
              l’accueil lors de la dernière venue. -------------------------- */
       st.collection('patients').update(p.id, {
         personneAPrevenir: p.personneAPrevenir || 'Conjoint(e) — à confirmer',
@@ -3182,7 +3182,7 @@
     /* ON VALIDE UNE PIÈCE, JAMAIS UNE LIGNE : la validation ligne à ligne
        coupait une écriture en deux au hasard de la découpe — une moitié
        validée, l'autre en brouillon — et la balance sortait boiteuse sans
-       que rien ne le signale (RG-10). */
+       que rien ne le signale. */
     var brouillons = st.collection('ecritures').active()
       .filter(function (e) { return e.statut === 'brouillon'; })
       .sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });

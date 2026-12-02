@@ -118,7 +118,7 @@ ResultatNormalisation normaliserVente(
     // Aucun numéro à poser sans l'appareil : l'adaptateur configuré émettra (asynchrone, lot M3) ; sinon la vente RESTE en attente de certification.
     final ad = adaptateur ?? adaptateurDuPoste(m, maintenant);
     if (ad.configure) {
-      throw StateError('Adaptateur MECeF configuré : l’émission est asynchrone (lot M3), normaliserVente doit le devenir.');
+      throw StateError('Adaptateur MECeF configuré : l’émission est asynchrone, normaliserVente doit le devenir.');
     }
     final refus = ad.refus!;
     annulations.add(col.mettreAJour(factureId, d.champsEnAttenteCertification(refus, ad.mode)));

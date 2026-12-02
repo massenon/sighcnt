@@ -80,6 +80,7 @@ PieceA4 pieceFactureTiers(Fiche f, Fiche? version, {required String utilisateur,
     cartouche: [
       ('N° facture', '${f['numero']}'),
       ('Date', dateDe(f['date'])),
+      if ('${f['tiersCode'] ?? ''}'.isNotEmpty) ('Code client', '${f['tiersCode']}'),
       ('Acheteur', '${f['nomAcheteur']}'),
       ('IFU de l’acheteur', '${f['ifuAcheteur']}'),
       ('Adresse', '${version?['adresse'] ?? f['tiersAdresse'] ?? 'Non renseignée'}'),
@@ -105,7 +106,7 @@ PieceA4 pieceFactureTiers(Fiche f, Fiche? version, {required String utilisateur,
       ])),
       BlocTexte('La part restante du patient (${m(f['partPatientRestante'] ?? 0)}) est facturée séparément à la caisse.', italique: true),
     ],
-    signatures: const [Signature('Le Comptable'), Signature('La Directrice de l’Administration et des Finances')],
+    signatures: const [Signature('Le Comptable'), Signature('La Direction')],
   );
 }
 
@@ -220,7 +221,7 @@ class EcranFacturesTiers extends StatelessWidget with EcranMaquette {
         if (f['statut'] == 'emise') BoutonIcone(icone: LucideIcons.printer, libelle: 'Imprimer la facture (A4)', onPressed: () => imprimerFactureTiers(x, f)),
         if (f['statut'] == 'brouillon' && t.peutDeciderAib) BoutonIcone(icone: LucideIcons.scale, libelle: 'Décider de l’AIB', onPressed: () => _decider(x, c, t, f)),
         if (f['statut'] == 'brouillon' && t.peutEmettre) BoutonIcone(icone: LucideIcons.send, libelle: 'Émettre la facture', onPressed: () => _emettre(x, t, f)),
-        if (f['statut'] == 'brouillon' && t.peutEmettre) BoutonIcone(icone: LucideIcons.archive, libelle: 'Abandonner le brouillon', onPressed: () => _motif(x, 'Abandonner le brouillon', 'Le brouillon est archivé avec son motif (RG-14) ; les lignes redeviennent facturables.', (mo) => t.abandonner(f['id'], mo))),
+        if (f['statut'] == 'brouillon' && t.peutEmettre) BoutonIcone(icone: LucideIcons.archive, libelle: 'Abandonner le brouillon', onPressed: () => _motif(x, 'Abandonner le brouillon', 'Le brouillon est archivé avec son motif ; les lignes redeviennent facturables.', (mo) => t.abandonner(f['id'], mo))),
         if (f['statut'] == 'emise' && t.avoirDe(f['id']) == null && t.peutCorriger)
           BoutonIcone(icone: LucideIcons.fileMinus2, libelle: 'Émettre un avoir', onPressed: () => _motif(x, 'Avoir total de ${f['numero']}', 'Une pièce émise ne se réécrit jamais : un avoir total annule la facture (${m(f['net'])}).', (mo) => t.avoir(f['id'], mo))),
       ],
@@ -470,7 +471,7 @@ class EcranFacturesTiers extends StatelessWidget with EcranMaquette {
           ColonneTableau(cle: 'montant', libelle: 'Montant lettré', droite: true, texte: (x) => m(x['montant'])),
           const ColonneTableau(cle: 'lettrePar', libelle: 'Par'),
         ],
-        actionsLigne: (x, l) => [if (t.peutCorriger) BoutonIcone(icone: LucideIcons.unlink, libelle: 'Délettrer', onPressed: () => _motif(x, 'Défaire le lettrage', 'Le lettrage est archivé avec son motif (RG-14) ; la facture redevient due.', (mo) => t.delettrer(l['id'], mo)))],
+        actionsLigne: (x, l) => [if (t.peutCorriger) BoutonIcone(icone: LucideIcons.unlink, libelle: 'Délettrer', onPressed: () => _motif(x, 'Défaire le lettrage', 'Le lettrage est archivé avec son motif ; la facture redevient due.', (mo) => t.delettrer(l['id'], mo)))],
       ),
     ]);
   }

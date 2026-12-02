@@ -18,7 +18,7 @@
   "Pharmacie & Stocks"
  ],
  "regle": [
-  "51 produit(s) sous le seuil d’alerte — établir un bon de commande (validation Direction requise, RG-04).",
+  "51 produit(s) sous le seuil d’alerte — établir un bon de commande (validation Direction requise).",
   "17 lot(s) périmé(s) — retour aux fournisseurs habilités (CAME, SoBAPS) et valorisation de la perte."
  ],
  "onglets": [],

@@ -19,6 +19,8 @@ import 'cpc_bfr.dart';
 import 'cpc_cloture.dart';
 import 'cpc_cout_activite.dart';
 import 'cpc_etats.dart';
+import '../cfg/cfg_bareme_aib.dart' show EcranBaremeAib;
+import 'cpe_liasse_import.dart';
 import 'cpc_calendrier_fiscal.dart';
 import 'cpc_echeances.dart';
 import 'cpc_ouverture.dart';
@@ -47,6 +49,9 @@ final Map<String, ConstruireEcran> ecransM12 = {
   'm12-echeances': (c, cfg) => const EcranEcheances(),
   'm12-calendrier-fiscal': (c, cfg) => const EcranCalendrierFiscal(),
   'm12-baseline-2025': (c, cfg) => const EcranBaseline2025(),
+  'm12-liasse-import': (c, cfg) => const EcranLiasseImport(),
+  // Parité CBG : l'AIB à la comptabilité, MÊME écran que `cfg-bareme-aib` (une seule source), sous les droits de M12.
+  'm12-aib': (c, cfg) => const EcranBaremeAib(),
   'm12-bfr': (c, cfg) => const EcranBfr(),
   'm12-etats-financiers': (c, cfg) => const EcranEtatsFinanciers(),
   'm12-cout-activite': (c, cfg) => const EcranCoutActivite(),

@@ -51,6 +51,9 @@ const MAGASIN = {
     { id: 'ACT001', code: 'MG01', libelle: 'Consultation généraliste', secteur: 'Médecine générale', statut: 'actif' },
     { id: 'ACT002', code: 'CH01', libelle: 'Petite chirurgie', secteur: 'Chirurgie', statut: 'actif' },
   ],
+  /* Lot FEUILLE DE TEMPERATURE : un patient hospitalisé (ADM0001, entré le 20/10/2026) dont la case du matin du 25/10 est déjà relevée, un patient sorti (ADM0002). */
+  admissions: [{ id: 'ADM0001', statut: 'en_cours', patientId: 'PAT0001', patient: 'TCHANE Bertine', patientCode: 'CNT/1/25', lit: 'A1 LIT1', dateEntree: '2026-10-20' }, { id: 'ADM0002', statut: 'sortie', patientId: 'PAT0003', patient: 'KOUASSI Ama', patientCode: 'CNT/3/26', lit: 'A1 LIT2', dateEntree: '2026-09-01', dateSortie: '2026-09-04' }],
+  releves: [{ id: 'REL0001', statut: 'actif', admissionId: 'ADM0001', date: '2026-10-25', heure: '08:00', temperature: 37.2, tensionSys: 12, tensionDia: 8, fc: 78, saisiPar: 'TAKI Alimatou' }],
   examensLabo: [{ id: 'EXA01', code: 'NFS', designation: 'NFS complète (hémogramme)', section: 'hematologie', statut: 'actif' }],
   assureurs: [
     { id: 'ASS01', code: 'AFR', nom: 'AFRICAINE DES ASSURANCES', convention: 'Signée', statut: 'actif' },
@@ -137,6 +140,7 @@ const SC = (o) => Object.assign({ nom: null, police: null, assureur: null, categ
 const PC = (o) => Object.assign({ num: null, libelle: null, journal: null }, o);
 const NA = (o) => Object.assign({ code: null, libelle: null, secteur: null, source: null }, o);
 const CE = (o) => Object.assign({ code: null, libelle: null, type: 'Centre d’exploitation', responsable: null, source: null }, o);
+const RT = (o) => Object.assign({ patientCode: 'CNT/1/25', date: '2026-10-26', moment: 'Matin', heure: null, temperature: null, tensionSys: null, tensionDia: null, fc: null, fr: null, diurese: null, poids: null, spo2: null, infirmier: null }, o);
 const UN = (o) => Object.assign({ symbole: null, libelle: null, domaine: null }, o);
 const PS = (o) => Object.assign({ nom: null, specialite: null, telephone: null, tarifActe: null, ifu: null, factureNormalisee: null }, o);
 const EM = (o) => Object.assign({ code: null, libelle: null, zone: null, temperature: null, capacite: null, observation: null }, o);
@@ -252,6 +256,18 @@ const CAS = [
   ['em-zone-inconnue', 'emplacements', [EM({ code: 'Z9', libelle: 'Zone inconnue', zone: 'Cave' })]],
   ['em-capacite-negative', 'emplacements', [EM({ code: 'N1', libelle: 'Capacité négative', capacite: -3 })]],
   /* Lot 8, groupe STOCK : le stock détail initial, le bon de transfert et le comptage d'inventaire. */
+  /* Lot FEUILLE DE TEMPERATURE : une ligne par date et par moment, les refus nommés du jeu. */
+  ['rt-valide', 'releves-temperature', [RT({ moment: 'Matin', temperature: 37.5, tensionSys: 13, tensionDia: 8, fc: 80, fr: 20, diurese: 1500, infirmier: 'TAKI Alimatou' }), RT({ moment: 'Midi', heure: '13:00', temperature: 38.1, fc: 96 }), RT({ moment: 'Soir', temperature: 37.8, tensionSys: 12, tensionDia: 7, diurese: 400, poids: 71.5 })]],
+  ['rt-dossier-inconnu', 'releves-temperature', [RT({ patientCode: 'CNT/999/26', temperature: 37 })]],
+  ['rt-sans-admission-en-cours', 'releves-temperature', [RT({ patientCode: 'CNT/3/26', date: '2026-09-02', temperature: 37 })]],
+  ['rt-date-avant-entree', 'releves-temperature', [RT({ date: '2026-10-19', temperature: 37 })]],
+  ['rt-date-future', 'releves-temperature', [RT({ date: '2026-12-01', temperature: 37 })]],
+  ['rt-tension-incomplete', 'releves-temperature', [RT({ temperature: 37, tensionSys: 13 })]],
+  ['rt-releve-vide', 'releves-temperature', [RT({ infirmier: 'TAKI Alimatou' })]],
+  ['rt-case-deja-relevee', 'releves-temperature', [RT({ date: '2026-10-25', moment: 'Matin', temperature: 37 })]],
+  ['rt-doublon-fichier', 'releves-temperature', [RT({ temperature: 37 }), RT({ temperature: 38 })]],
+  ['rt-temperature-hors-bornes', 'releves-temperature', [RT({ temperature: 50 })]],
+  ['rt-moment-inconnu', 'releves-temperature', [RT({ moment: 'Nuit', temperature: 37 })]],
   ['sd-valide', 'stock-detail-initial', [SD({ code: 'DOLIP', lot: 'D1', peremption: '2028-03-31', quantite: 25 }), SD({ code: 'DOLIP', lot: 'D2', peremption: '2029-01-31', quantite: 15 })]],
   ['sd-deja-mouvemente', 'stock-detail-initial', [SD({ code: 'ABA', quantite: 1 })]],
   ['sd-deja-en-stock', 'stock-detail-initial', [SD({ code: 'SIROP', lot: 'X1', peremption: '2028-01-01', quantite: 3 })]],

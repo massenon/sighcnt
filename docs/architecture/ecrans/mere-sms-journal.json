@@ -1,0 +1,52 @@
+{
+ "id": "mere-sms-journal",
+ "module": "MERE",
+ "domaine": "Poste mère",
+ "libelleManifeste": "Journal des SMS manuels",
+ "acces": "ouvert",
+ "titre": "Journal des SMS manuels",
+ "description": "Les SMS composés à la main et déposés au relais par la mère : numéro masqué, longueur, modèle et statut suivi jusqu’à l’envoi.",
+ "fil": [
+  "Accueil",
+  "Poste mère",
+  "Liaison avec le relais",
+  "Journal des SMS manuels"
+ ],
+ "actions": [
+  "Supervision",
+  "Appareils et appairage",
+  "Exploitation de la synchronisation"
+ ],
+ "regle": [
+  "Prototype de la cible : ce module n’existe que sur le poste mère (serveur local). Données de démonstration.",
+  "Le journal ne garde ni le texte ni le numéro en clair : numéro masqué, longueur, modèle, auteur, statut. Le consentement du patient est relu à son dossier à chaque envoi et n’est jamais présumé."
+ ],
+ "onglets": [],
+ "kpis": [
+  "Déposés",
+  "Envoyés",
+  "En attente",
+  "Échecs, refus ou expirés"
+ ],
+ "cartes": [
+  "Envois"
+ ],
+ "tableaux": [
+  [
+   "Déposé le",
+   "Numéro (masqué)",
+   "Modèle",
+   "Caractères",
+   "Statut",
+   "Tentatives",
+   "Refus"
+  ]
+ ],
+ "commandes": [
+  "Composer un SMS",
+  "Relever les statuts"
+ ],
+ "champs": [],
+ "nbTableaux": 1,
+ "nbKpis": 4
+}

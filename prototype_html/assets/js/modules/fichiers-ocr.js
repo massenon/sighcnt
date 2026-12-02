@@ -410,7 +410,7 @@
   function refusDroitCorrection(ctx) {
     var s = S.session() || {};
     if (!ctx || !ctx.peutDeposer) return refus(CODES.CORRECTION_RESERVEE, 'votre profil n’écrit pas sur l’écran de cette pièce (ou la pièce est d’une zone qu’il ne lit pas) : il ne peut pas corriger son texte');
-    if (ctx.famille === 'patient' && global.SIGH.parcours && !global.SIGH.parcours.peutVoirDocument(ctx.type).autorise) return refus(CODES.CORRECTION_RESERVEE, 'cette pièce médicale est d’une zone que votre profil ne lit pas (RG-13)');
+    if (ctx.famille === 'patient' && global.SIGH.parcours && !global.SIGH.parcours.peutVoirDocument(ctx.type).autorise) return refus(CODES.CORRECTION_RESERVEE, 'cette pièce médicale est d’une zone que votre profil ne lit pas');
     if (!global.SIGH.nav.droitGeste(s.role, GESTE_CORRECTION)) return refus(CODES.CORRECTION_RESERVEE, 'le droit « Corriger le texte lu par machine » n’est pas accordé à votre rôle');
     return null;
   }

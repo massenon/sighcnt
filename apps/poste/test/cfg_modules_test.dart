@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sigh_domaine/sigh_domaine.dart';
+import 'package:sigh_poste/donnees/magasin.dart';
 import 'package:sigh_poste/kit/kit.dart';
 
 import 'aide_polices.dart';
@@ -8,14 +10,19 @@ import 'm14_aide.dart';
 /// cfg-modules : les règles (fermetures, écrans retirés, noyau, code d'activité) sont rejouées sur les vecteurs de la maquette
 /// (packages/domaine/test/cfb_regles_test.dart) ; ici, l'ÉCRAN — la bascule d'un module (motif obligatoire, journal avant / après), le refus nommé du
 /// noyau, la fiche archivée qui ne ferme plus rien, et la commande ABSENTE sans le droit.
+/// Le nombre d'écrans au périmètre est LU du manifeste du jeu (il bouge à chaque écran ajouté à la navigation), jamais écrit en dur : les autres
+/// compteurs de l'écran s'en déduisent (2 retirés d'origine : banque de sang et transfusion).
+int ecransAuPerimetre(Magasin m) => cfbTousEcrans(m.collection('modulesManifeste').toutes).length;
+
 void main() {
   setUpAll(chargerPolices);
   tearDown(ToastsSigh.viderPourTests);
 
-  casM14('ouverture : 311 écrans au périmètre, 2 activités fermées (banque de sang, transfusion), 2 écrans retirés, 23 modules pilotables', (t) async {
+  casM14('ouverture : N écrans au périmètre (lus du manifeste), 2 activités fermées (banque de sang, transfusion), 2 écrans retirés, 23 modules pilotables', (t) async {
     final m = magasinM14();
+    final total = ecransAuPerimetre(m);
     await ouvrirM14(t, m, 'cfg-modules');
-    for (final k in ['Écrans au périmètre', 'Activités fermées', 'Écrans retirés du menu', 'Écrans ouverts', '311', '309']) {
+    for (final k in ['Écrans au périmètre', 'Activités fermées', 'Écrans retirés du menu', 'Écrans ouverts', '$total', '${total - 2}']) {
       expect(find.text(k), findsWidgets, reason: k);
     }
     expect(find.text('Banque de sang'), findsWidgets);
@@ -32,6 +39,7 @@ void main() {
 
   casM14('fermer M7 : le motif est exigé ; fermé, 9 écrans quittent le menu (11 retirés), la fiche et le journal disent avant / après', (t) async {
     final m = magasinM14();
+    final total = ecransAuPerimetre(m);
     await ouvrirM14(t, m, 'cfg-modules');
     await toucherM14(t, find.byTooltip('Fermer le module M7'));
     expect(find.textContaining('Le module M7 entier disparaîtra du méga-menu'), findsOneWidget);
@@ -46,16 +54,17 @@ void main() {
     expect([f['code'], f['actif'], f['motif'], f['fermeLe'], f['fermePar']], ['MODULE-M7', false, 'Pas de service d’achats pour le test', '2026-10-30', 'Administrateur système']);
     expect(find.text('Activité fermée.'), findsOneWidget);
     expect(find.text('11'), findsWidgets, reason: 'écrans retirés du menu : 2 + 9');
-    expect(find.text('300'), findsWidgets);
+    expect(find.text('${total - 11}'), findsWidgets);
     expect(find.text('Bons de commande'), findsWidgets, reason: 'la liste des écrans retirés le montre');
     final j = m.collection('audit').toutes.firstWhere((a) => a['action'] == 'Fermeture d’une activité');
     expect([j['module'], j['entite'], j['reference']], ['CFG', 'Activité', 'MODULE-M7']);
     expect(j['avant'], {'actif': true});
-    expect(j['apres'], {'actif': false}, reason: 'la maquette écrivait la même valeur avant et après (E881)');
+    expect(j['apres'], {'actif': false}, reason: 'la maquette écrivait la même valeur avant et après');
   });
 
   casM14('rouvrir M7 : aucune donnée n’a bougé, la fiche garde son motif, la réouverture est datée, signée et journalisée', (t) async {
     final m = magasinM14();
+    final total = ecransAuPerimetre(m);
     await ouvrirM14(t, m, 'cfg-modules');
     await toucherM14(t, find.byTooltip('Fermer le module M7'));
     await t.enterText(find.byType(TextField).last, 'Essai');
@@ -68,7 +77,7 @@ void main() {
     final f = m.collection('modulesActifs').actives.firstWhere((x) => x['module'] == 'M7');
     expect([f['actif'], f['motif'], f['fermeLe'], f['rouvertLe'], f['rouvertPar']], [true, 'Essai', null, '2026-10-30', 'Administrateur système']);
     expect(find.text('Activité rouverte.'), findsOneWidget);
-    expect(find.text('309'), findsWidgets);
+    expect(find.text('${total - 2}'), findsWidgets);
     expect(m.collection('modulesActifs').toutes.length, 3, reason: 'la fiche reste : fermer et rouvrir ne supprime rien');
   });
 
@@ -96,12 +105,13 @@ void main() {
     expect(m.collection('modulesActifs').actives.firstWhere((x) => x['module'] == 'CFG')['actif'], true);
   });
 
-  casM14('une fiche ARCHIVÉE ne ferme plus rien (RG-14) : un seul écran reste retiré du menu', (t) async {
+  casM14('une fiche ARCHIVÉE ne ferme plus rien : un seul écran reste retiré du menu', (t) async {
     final m = magasinM14();
     m.collection('modulesActifs').archiver('MOD01');
+    final total = ecransAuPerimetre(m);
     await ouvrirM14(t, m, 'cfg-modules');
     expect(find.text('Banque de sang'), findsNothing, reason: 'la fiche archivée n’est plus montrée par l’écran de pilotage');
-    expect(find.text('310'), findsWidgets);
+    expect(find.text('${total - 1}'), findsWidgets);
     expect(find.text('Donneurs & transfusions'), findsWidgets);
   });
 

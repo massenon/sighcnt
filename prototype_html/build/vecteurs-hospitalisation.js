@@ -229,7 +229,7 @@ const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
       const p = (i) => ({ patientId: pats[i].id, patient: pats[i].nom + ' ' + pats[i].prenom, patientCode: pats[i].code });
       const U = D.UNITES_OBSERVATION;
       const il = (h) => new Date(new Date(2026, 7, 16, 10, 0, 0).getTime() - h * 3600000).toISOString();
-      const cst = (h, t, ta, pouls, spo2, obs, par) => ({ heure: il(h), temperature: t, tension: ta, pouls, spo2, observation: obs, par });
+      const cst = (h, t, ta, pouls, spo2, obs, par) => ({ heure: il(h), temperature: t, ...((s) => { const p = String(s).split('/'); return p.length < 2 ? {} : { tensionSys: Number(p[0]), tensionDia: Number(p[1]) }; })(ta), pouls, spo2, observation: obs, par });
       const obs = (n, i, unite, hEntree, hSortie, statutObs, orient, constantes, extra) => Object.assign({
         id: 'OBS' + String(n).padStart(4, '0'), statut: 'actif', reference: 'OBS-2026-' + String(n).padStart(4, '0'), ...p(i),
         unite: U[unite].id, uniteLabel: U[unite].label, place: 'place ' + n, motif: 'Motif ' + n, dateEntree: il(hEntree), dateSortie: hSortie == null ? null : il(hSortie),
@@ -283,10 +283,10 @@ const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
       /* relevé */
       H.icone(lig('OBS-2026-0003'), 'Relever les constantes').click(); await H.dormir(250);
       out.releve = { champs: H.champs(), defauts: {} };
-      for (const n of ['heure', 'temperature', 'tension', 'pouls', 'spo2', 'observation', 'par']) { const e = document.getElementById('f_' + n); out.releve.defauts[n] = e ? e.value : '(absent)'; }
+      for (const n of ['heure', 'temperature', 'tensionSys', 'tensionDia', 'pouls', 'spo2', 'observation', 'par']) { const e = document.getElementById('f_' + n); out.releve.defauts[n] = e ? e.value : '(absent)'; }
       H.viderToasts(); H.cliquer('Enregistrer le relevé'); await H.dormir(200);
       out.releve.refusVide = { toasts: H.toasts() };
-      H.poser('temperature', '38.2'); H.poser('tension', '11/7'); H.poser('pouls', '90'); H.poser('heure', '2026-08-16T09:45');
+      H.poser('temperature', '38.2'); H.poser('tensionSys', '11'); H.poser('tensionDia', '7'); H.poser('pouls', '90'); H.poser('heure', '2026-08-16T09:45');
       H.viderToasts(); H.cliquer('Enregistrer le relevé'); await H.dormir(300);
       out.releve.enregistre = { toasts: H.toasts(), constantes: H.propre(colObs.all().find((o) => o.id === 'OBS0003').constantes) };
       /* orientation : retour à domicile */
@@ -325,7 +325,7 @@ const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
         patientCode: pats[i].code, chambre: lit.split(' ')[0], lit, typeChambre: type, dateEntree: J(entree), dateSortie: null, diagnosticEntree: 'Diagnostic ' + n, symptomes: '', priseEnCharge: 'plus_8h', infirmier: 'GARBA Yahouza' });
       const jeuAdm = [adm(1, 0, 'A1 LIT1', 'standard', -4), adm(2, 1, 'C1 LIT1', 'vip', -1)];
       jeuAdm.forEach((x) => colAdm.all().push(x));
-      const rel = (n, date, heure, t, ta, fc, spo2, extra) => Object.assign({ id: 'REL' + n, statut: 'actif', admissionId: 'ADM1', date, heure, temperature: t, tension: ta, fc, spo2, fr: 18, diurese: 900 + n, poids: 60 + n, taille: 170, traitement: 'Traitement ' + n, saisiPar: 'DOSSOU Moussa' }, extra || {});
+      const rel = (n, date, heure, t, ta, fc, spo2, extra) => Object.assign({ id: 'REL' + n, statut: 'actif', admissionId: 'ADM1', date, heure, temperature: t, ...((s) => { const p = String(s).split('/'); return p.length < 2 ? {} : { tensionSys: Number(p[0]), tensionDia: Number(p[1]) }; })(ta), fc, spo2, fr: 18, diurese: 900 + n, poids: 60 + n, taille: 170, traitement: 'Traitement ' + n, saisiPar: 'DOSSOU Moussa' }, extra || {});
       const jeuRel = [
         rel(1, J(-3), '08:00', 37.2, '12/8', 80, 98), rel(2, J(-3), '20:00', 38.4, '13/9', 96, 93), rel(3, J(-2), '08:00', 35.8, '10/6', 62, 99),
         rel(4, J(-2), '20:00', 38.0, '12/8', 88, 94), rel(5, J(-1), '08:00', 36.9, '11/7', 74, 97), rel(6, J(-1), '14:00', 39.2, '14/9', 110, 90),
@@ -340,10 +340,10 @@ const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
       /* création */
       H.bouton(racine, 'Nouveau relevé').click(); await H.dormir(250);
       out.saisie = { champs: H.champs(), defauts: {} };
-      for (const n of ['date', 'heure', 'temperature', 'tension', 'fc', 'spo2', 'fr', 'diurese', 'poids', 'taille', 'traitement']) { const e = document.getElementById('f_' + n); out.saisie.defauts[n] = e ? e.value : '(absent)'; }
+      for (const n of ['date', 'heure', 'temperature', 'tensionSys', 'tensionDia', 'fc', 'spo2', 'fr', 'diurese', 'poids', 'taille', 'traitement']) { const e = document.getElementById('f_' + n); out.saisie.defauts[n] = e ? e.value : '(absent)'; }
       H.viderToasts(); H.cliquer('Enregistrer'); await H.dormir(200);
       out.saisie.refusVide = { toasts: H.toasts() };
-      H.poser('temperature', '50'); H.poser('tension', '12/8'); H.poser('fc', '80'); H.poser('spo2', '97');
+      H.poser('temperature', '50'); H.poser('tensionSys', '12'); H.poser('tensionDia', '8'); H.poser('fc', '80'); H.poser('spo2', '97');
       H.viderToasts(); H.cliquer('Enregistrer'); await H.dormir(200);
       out.saisie.refusPlage = { toasts: H.toasts(), erreurs: [...document.querySelectorAll('[role=dialog] .field-error, [role=dialog] .text-danger-600')].map((e) => H.norm(e.textContent)).filter(Boolean), total: colRel.all().length };
       H.poser('temperature', '37.8'); H.poser('fr', '20'); H.poser('diurese', '1200'); H.poser('traitement', 'Paracétamol');
@@ -530,9 +530,9 @@ const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
       const adm = (n, i) => ({ id: 'ADM' + n, statut: 'en_cours', reference: 'H' + String(n).padStart(5, '0'), patientId: pats[i].id, patient: pats[i].nom + ' ' + pats[i].prenom, patientCode: pats[i].code, chambre: 'A1', lit: 'A1 LIT' + n, typeChambre: 'standard', dateEntree: J(-9), dateSortie: null, diagnosticEntree: 'D', symptomes: '', priseEnCharge: 'plus_8h', infirmier: 'GARBA Yahouza' });
       [adm(1, 0), adm(2, 1)].forEach((x) => colAdm.all().push(x));
       const cst = (n, i, jour, heure, t, sys, pouls, fr, spo2, diurese) => ({ id: 'CST' + n, statut: 'actif', reference: 'CST-0000' + n, patientId: pats[i].id, patientCode: pats[i].code, patient: pats[i].nom + ' ' + pats[i].prenom,
-        dateHeure: J(jour) + 'T' + heure, temperature: t, tensionSys: sys, tension: sys == null ? null : sys + '/8', pouls, fr, spo2, diurese, releveePar: 'SANNI Bibata', origine: 'accueil' });
-      const rel = (n, adId, jour, heure, t, ta, fc, fr, spo2, diurese) => ({ id: 'REL' + n, statut: 'actif', admissionId: adId, date: J(jour), heure, temperature: t, tension: ta, fc, spo2, fr, diurese, poids: 60, taille: 170, traitement: '', saisiPar: 'DOSSOU Moussa' });
-      const jeuCst = [cst(1, 0, -9, '09:30', 38.9, 13, 118, 28, 94, 0.5), cst(2, 0, -9, '15:00', 39.4, 14, 150, 30, 92, 0.7), cst(3, 2, -2, '09:00', 37, 12, 80, 18, 98, 1)];
+        dateHeure: J(jour) + 'T' + heure, temperature: t, tensionSys: sys, tensionDia: sys == null ? null : 8, pouls, fr, spo2, diurese, releveePar: 'SANNI Bibata', origine: 'accueil' });
+      const rel = (n, adId, jour, heure, t, ta, fc, fr, spo2, diurese) => ({ id: 'REL' + n, statut: 'actif', admissionId: adId, date: J(jour), heure, temperature: t, ...((s) => { const p = String(s).split('/'); return p.length < 2 ? {} : { tensionSys: Number(p[0]), tensionDia: Number(p[1]) }; })(ta), fc, spo2, fr, diurese, poids: 60, taille: 170, traitement: '', saisiPar: 'DOSSOU Moussa' });
+      const jeuCst = [cst(1, 0, -9, '09:30', 38.9, 13, 118, 28, 94, 500), cst(2, 0, -9, '15:00', 39.4, 14, 150, 30, 92, 700), cst(3, 2, -2, '09:00', 37, 12, 80, 18, 98, 1000)];
       const jeuRel = [
         rel(1, 'ADM1', -9, '08:00', 38.2, '12/8', 100, 24, 96, 800), rel(2, 'ADM1', -8, '19:00', 36.5, '11/7', 50, null, 99, 2600), rel(3, 'ADM1', -7, '08:00', 42, '16/10', 180, 70, 90, 0),
         rel(4, 'ADM1', -6, '13:00', 37.5, '10/6', 140, 10, 97, 1250), rel(5, 'ADM1', -5, '08:30', 37, '9/5', 130, 20, 98, 500), rel(6, 'ADM1', -4, '23:00', 38.5, '12/8', 90, 50, 95, 1500),

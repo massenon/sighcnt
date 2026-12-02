@@ -8,6 +8,7 @@ import 'package:sigh_domaine/sigh_domaine.dart';
 import 'package:test/test.dart';
 
 import 'aide_vecteurs.dart';
+import 'aide_documents_fiscaux.dart';
 
 /// La matrice d'import ENGENDRÉE par la maquette (`rbac.json`) : le moteur lit le droit, la sensibilité et le mode de doublon de la DÉCLARATION du manifeste, jamais d'un
 /// nom de rôle ni d'une constante du port.
@@ -90,6 +91,7 @@ Map<String, Object?> _net(Map<String, Object?> f, Map<Object?, String> idVersCod
 }
 
 void main() {
+  brancherDocumentsFiscauxDeTest();
   final V = lireVecteurs('import');
   final magasinInitial = (V['magasin'] as Map).cast<String, Object?>();
 
@@ -263,7 +265,7 @@ void main() {
       expect([for (final p in a.problemes.where((p) => p.estRefus)) p.code], rejeu['codes']);
     });
 
-    test('annulation : refusée sous un mouvement de stock postérieur (RG-03), puis réussie par archivage (RG-14)', () {
+    test('annulation : refusée sous un mouvement de stock postérieur, puis réussie par archivage', () {
       final annulations = liste(V['annulations']);
       final prod = port.toutes('produits').firstWhere((p) => p['code'] == 'MED1');
       port.inserer('mouvements', {'reference': 'M000050', 'date': '2026-11-01', 'produitId': prod['id'], 'produit': prod['designation'], 'type': 'sortie', 'typeLabel': 'Sortie', 'quantite': 3});
@@ -307,7 +309,7 @@ void main() {
       return r.lot!;
     }
 
-    test('LOT 8, stock détail initial : posé, puis annulation refusée détail dispensé (RG-03), puis sous un mouvement postérieur, puis réussie', () {
+    test('LOT 8, stock détail initial : posé, puis annulation refusée détail dispensé, puis sous un mouvement postérieur, puis réussie', () {
       final S = (V['stock'] as Map).cast<String, Object?>();
       final lot = poser('sd-valide');
       memes(stocks(['DOLIP']), S['detailPose'], 'detailPose');
@@ -464,7 +466,7 @@ void main() {
     });
   });
 
-  group('le droit d\'import tenu par le moteur (lot IMP-C)', () {
+  group('le droit d\'import tenu par le moteur', () {
     final D = (V['droits'] as Map).cast<String, Object?>();
     List<List<Object?>> lignesDuCas(String id) {
       final c = liste(V['cas']).firstWhere((x) => x['id'] == id);
@@ -474,6 +476,20 @@ void main() {
     }
 
     String sansRef(Object? m) => '$m'.replaceAll(RegExp(r'IMP-\d{4}-\d{3}'), 'IMP-REF');
+
+    test('un numéro de téléphone de compagnie est du TEXTE LIBRE : neuf chiffres (GAB, tel que sur la liste de la clinique) ou tout autre format passent, aucun refus de longueur (Direction de CNT, 30/11/2026)', () {
+      final lignes = lignesDuCas('as-valide');
+      final tel = [for (final x in lignes.first) '$x'].indexWhere((x) => x.startsWith('Téléphone'));
+      expect(tel, isNonNegative);
+      for (final saisie in ['0196100720 / 0 69550000', '0 69550000', '12345', '+229 01 96 10 07 20 poste 4']) {
+        final port = MagasinMemoire(magasinInitial);
+        final avec = [for (final l in lignes) [...l]];
+        avec[1][tel] = saisie;
+        final a = analyserLignes(jeuAssureurs, avec, 'as-tel-libre.xlsx', port);
+        expect([for (final p in a.problemes) if (p.colonne.startsWith('Téléphone')) p.code], isEmpty, reason: 'aucune validation de format sur « $saisie »');
+        expect(a.accepte, isTrue, reason: saisie);
+      }
+    });
 
     test('l\'analyse sans le droit d\'importer est REFUSÉE en nommant, et rien n\'est consigné', () {
       final att = (D['analyseSansDroit'] as Map).cast<String, Object?>();
@@ -568,7 +584,7 @@ void main() {
       final brut = (jsonDecode(File('../rbac/data/rbac.json').readAsStringSync()) as Map).cast<String, Object?>();
       final base = MatriceDroits.depuisJson(brut);
       final manifeste = Manifeste.depuisJson((jsonDecode(File('../referentiels/data/manifeste.json').readAsStringSync()) as Map).cast<String, Object?>());
-      final jeuRbac = [for (final f in jsonDecode(File('../../apps/poste/assets/donnees/jeu/rbac.json').readAsStringSync()) as List) (f as Map).cast<String, Object?>()];
+      final jeuRbac = [for (final f in jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/rbac.json').readAsStringSync()) as List) (f as Map).cast<String, Object?>()];
       final m = superposerDroits(base, manifeste, rbac: [
         ...jeuRbac,
         {'role': 'agentadmin', 'statut': 'actif', 'droitsImport': {'personnel': {'voir': true, 'importer': true, 'annuler': false}}}

@@ -157,6 +157,15 @@ class EcranDemandesAnalyses extends StatelessWidget with EcranMaquette {
             libelle: 'Laborantin',
             type: TypeChamp.select,
             options: laborantins(m)),
+        // Les renseignements cliniques que le prescripteur joint à la demande : ils s'impriment sur le compte rendu (rubrique « Renseignements cliniques »).
+        const ChampDef(
+            nom: 'renseignementsCliniques',
+            libelle: 'Renseignements cliniques',
+            type: TypeChamp.textarea,
+            lignes: 2,
+            col: ColChamp.plein,
+            aide:
+                'Ce que le prescripteur joint à la demande d’analyses : il s’imprime sur le compte rendu, sous « Renseignements cliniques ».'),
         const ChampDef(
             nom: 'urgent', libelle: 'Analyse urgente', type: TypeChamp.case_),
         const ChampDef(

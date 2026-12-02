@@ -203,7 +203,7 @@
       prix d'achat en vigueur à la DATE DE RÉCEPTION, une PROPOSITION de changement du prix d'achat s'ouvre par `proposerTarif` (famille PRODUIT, date d'effet = date de réception, motif « prix
       constaté à la réception n° … »), soumise à l'alerte et au Oui ou Non du circuit existant. Elle NE BLOQUE JAMAIS la réception : le CUMP, le stock et le mouvement sont écrits avant, par le
       geste de l'écran, et un refus du moteur (date antérieure réservée, pièce déjà émise depuis cette date, droit) se dit sans rien défaire. UNE SEULE proposition ouverte par produit : si l'une
-      attend déjà son Oui ou son Non, la réception le dit et n'en ouvre pas une seconde. Un prix identique ne propose rien. Le prix en vigueur, le prix de vente dérivé d'un médicament (RG-02)
+      attend déjà son Oui ou son Non, la réception le dit et n'en ouvre pas une seconde. Un prix identique ne propose rien. Le prix en vigueur, le prix de vente dérivé d'un médicament
       et les pièces émises ne bougent QU'AU OUI : une proposition ne change rien. Rend `{ etat: 'ouverte' | 'identique' | 'deja_ouverte' | 'refusee' | 'sans_objet', ... }`. */
   function proposerPrixReception(o) {
     o = o || {};
@@ -422,7 +422,7 @@
     if (vente != null && !entierPositif(vente)) return refusTarif('PRIX_INVALIDE', 'Le prix de vente doit être un nombre entier de francs, strictement positif.', 'Corriger le prix de vente, ou le laisser vide (il vaut alors le prix d’achat).');
     var med = pr.categorie === D.TARIFS.CATEGORIE_SANS_MARGE;
     var sActuel = !creation && p ? D.TARIFS.instantane(h, p, o.dateEffet) : null;
-    if (med && vente != null && (absent || vente !== achat)) return refusTarif('RG02_MARGE', 'RG-02 : un médicament se facture au prix d’achat, sans marge : son prix de vente (' + C.num(vente) + ') ne peut pas différer de son prix d’achat' + (absent ? ' (absent)' : ' (' + C.num(achat) + ')') + '.',
+    if (med && vente != null && (absent || vente !== achat)) return refusTarif('RG02_MARGE', 'Un médicament se facture au prix d’achat, sans marge : son prix de vente (' + C.num(vente) + ') ne peut pas différer de son prix d’achat' + (absent ? ' (absent)' : ' (' + C.num(achat) + ')') + '.',
       'Laisser le prix de vente vide : le prix de vente d’un médicament est son prix d’achat, il se dérive. Une exception se valide par la Direction.');
     if (!creation && !String(o.motif || '').trim()) return refusTarif('MOTIF_REQUIS', 'Un changement de prix se motive : sans motif, la Direction ne peut pas décider.', 'Saisir le motif du changement.');
     /* La CRÉATION n'a pas de date d'effet : la version 1 vaut « depuis l'origine » (aucun prix antérieur à protéger ; une pièce saisie après coup, ou une reprise de stock, se tarife à partir d'elle). */
@@ -746,7 +746,7 @@
       var ecart = nouveau != null ? (nouveau - ancien) * q : 0;
       ecartTotal += ecart;
       return { id: l.id, designation: l.designation, code: code, quantite: q, ancien: ancien, nouveau: nouveau, retenu: retenu, ecart: ecart,
-        sansTarif: nouveau == null ? (code ? 'prix du jour absent du référentiel' : 'ligne sans prestation tarifée (médicament au prix d’achat, RG-02)') : null };
+        sansTarif: nouveau == null ? (code ? 'prix du jour absent du référentiel' : 'ligne sans prestation tarifée (médicament au prix d’achat)') : null };
     });
     return { ok: true, factureId: f.id, numero: f.numero, jourProforma: jourPro, jourConversion: conv, ageJours: age, validiteJours: validite, regle: regle, assure: assure, lignes: lignes, ecartTotal: ecartTotal };
   }
@@ -759,7 +759,7 @@
    * ======================================================================== */
   /** Rang suivant d'une SÉRIE ANNUELLE de pièces de caisse (`FN-2026-`, `PRO-2026-`, `FP-2026-`) : le plus grand rang déjà porté
       par les factures du même préfixe, plus un. Les deux volets d'une même émission (-A, -B) portent deux rangs consécutifs. Les archivées comptent
-      (une pièce archivée garde son numéro, RG-14). Écart E6, corrigé le 31/10/2026 : le rang était le nombre TOTAL de factures. */
+      (une pièce archivée garde son numéro). Écart E6, corrigé le 31/10/2026 : le rang était le nombre TOTAL de factures. */
   function rangSerieFactures(prefixe) {
     var max = 0;
     col('factures').all().forEach(function (f) {
@@ -869,7 +869,7 @@
     return { ok: true, prixUnitaire: r.montant, montant: r.montant * (l.quantite != null ? Number(l.quantite) : 1), version: r.version };
   }
   /** VALORISE les lignes en attente d'une pièce dont le prix est désormais en vigueur à SA date. Écrit la pièce (lignes, totaux), les copies de prix des demandes
-      et de l'ordonnance, journalise (RG-12). Une ligne réglée ou une pièce normalisée n'est jamais touchée. Rend { valorisees, restantes }. */
+      et de l'ordonnance, journalise. Une ligne réglée ou une pièce normalisée n'est jamais touchée. Rend { valorisees, restantes }. */
   function valoriserFacture(factureId) {
     var fac = col('factures').get(factureId);
     if (!fac || fac.statut === 'archive' || !(fac.lignes || []).some(ligneSansPrix)) return { valorisees: [], restantes: [] };
@@ -1296,7 +1296,7 @@
         demande[prod.id] = (demande[prod.id] || 0) + q;
         var dispo = prod.stockDetail != null ? prod.stockDetail : prod.stock;
         if (demande[prod.id] > dispo) {
-          throw refusMobile('STOCK_INSUFFISANT', 'Stock insuffisant pour « ' + prod.designation + ' » : disponible : ' + dispo + ' ; demandé : ' + demande[prod.id] + ' (RG-03).', 'Corriger la quantité ou demander un transfert du gros.');
+          throw refusMobile('STOCK_INSUFFISANT', 'Stock insuffisant pour « ' + prod.designation + ' » : disponible : ' + dispo + ' ; demandé : ' + demande[prod.id] + '.', 'Corriger la quantité ou demander un transfert du gros.');
         }
         medicaments.push({ produitId: prod.id, quantite: q, posologie: l.posologie || '', duree: l.dureeJours != null ? l.dureeJours + (Number(l.dureeJours) > 1 ? ' jours' : ' jour') : '' });
       });
@@ -3088,7 +3088,7 @@
     var debit = C.sum(ecritures, 'debit'), credit = C.sum(ecritures, 'credit');
     if (debit !== credit) {
       col('avoirs').archive(rec.id);
-      return { erreur: 'RG-10 — contre-passation déséquilibrée (débit ' + C.money(debit)
+      return { erreur: 'Contre-passation déséquilibrée (débit ' + C.money(debit)
         + ', crédit ' + C.money(credit) + ') : rien n’est écrit.' };
     }
     var ids = ecritures.map(function (l) { return col('ecritures').insert(l).record.id; });
@@ -3480,7 +3480,7 @@
       return { ok: false, motif: 'La date d’effet est obligatoire : sans elle, la nouvelle couverture ne pourrait pas se distinguer de l’ancienne sur les pièces déjà émises.' };
     }
     if (!v.motif) {
-      return { ok: false, motif: 'Le motif du changement est obligatoire (RG-12) — c’est lui qu’on relit quand une compagnie conteste une prise en charge.' };
+      return { ok: false, motif: 'Le motif du changement est obligatoire — c’est lui qu’on relit quand une compagnie conteste une prise en charge.' };
     }
     var col = colCouvertures();
     var hist = historiqueCouverture(patient);
@@ -3598,7 +3598,7 @@
       }
       if (!valide) {
         /* RG-09 — carte invalide à la date de facturation : facturation intégrale. */
-        return Object.assign(base, { motif: 'Carte non valide à la date de facturation (RG-09)' });
+        return Object.assign(base, { motif: 'Carte non valide à la date de facturation' });
       }
       if (!sous) {
         return Object.assign(base, { motif: 'Assuré non rattaché à un souscripteur' });
@@ -3793,7 +3793,7 @@
     var zone = D.DOCUMENTS.zoneDe(type);
     if (zone < 2) return { autorise: true, zone: zone, motif: 'Pièce administrative (zone 1) : lisible de tout profil qui ouvre l’écran' };
     if (D.DOCUMENTS.ROLES_ZONE_2.indexOf(s.role) >= 0) return { autorise: true, zone: zone, motif: 'Profil clinique : les pièces médicales (zone 2) lui sont ouvertes' };
-    return { autorise: false, zone: zone, motif: 'Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)' };
+    return { autorise: false, zone: zone, motif: 'Pièce médicale (zone 2) : seuls les profils cliniques la lisent' };
   }
 
   function peutPrescrire(nature, session) {
@@ -4133,7 +4133,7 @@
     return {
       fiche: out,
       masques: masques,
-      motif: 'RG-13 — l’accueil accède aux données administratives et à la couverture d’assurance. '
+      motif: 'L’accueil accède aux données administratives et à la couverture d’assurance. '
         + 'Les données cliniques (diagnostic, antécédents, résultats, traitement) lui sont fermées.',
     };
   }
@@ -4754,7 +4754,7 @@
         .filter(function (v, i, a) { return a.indexOf(v) === i; }).join(', ') + '.' : '' });
     var d = C.sum(validees, 'debit'), c = C.sum(validees, 'credit');
     controles.push({ id: 'equilibre', bloquant: true, ok: Math.abs(d - c) < 1,
-      libelle: 'Journal équilibré (RG-10)', ecran: 'm12-balance',
+      libelle: 'Journal équilibré', ecran: 'm12-balance',
       detail: Math.abs(d - c) < 1 ? '' : 'Écart de ' + C.money(Math.abs(d - c)) + ' entre débit et crédit.' });
     var pieces = {};
     validees.forEach(function (e) { var p = pieces[e.numero] || (pieces[e.numero] = { d: 0, c: 0 }); p.d += Number(e.debit) || 0; p.c += Number(e.credit) || 0; });
@@ -5040,7 +5040,7 @@
         }
       });
       var dCL = C.sum(lignesCL, 'debit'), cCL = C.sum(lignesCL, 'credit');
-      if (Math.abs(dCL - cCL) >= 1) throw new Error('Pièce de clôture déséquilibrée (' + C.money(Math.abs(dCL - cCL)) + ') : clôture refusée (RG-10).');
+      if (Math.abs(dCL - cCL) >= 1) throw new Error('Pièce de clôture déséquilibrée (' + C.money(Math.abs(dCL - cCL)) + ') : clôture refusée.');
       lignesCL.forEach(poser);
 
       /* (2) PIÈCE D'À-NOUVEAUX, journal AN, au 01/01/N+1 : soldes des classes 1 à 5, résultat compris (calculés APRÈS la pièce CL). */
@@ -6530,7 +6530,7 @@
   });
   S.garder('adoptionsPlan', function (op, rec) {
     if (op === 'modifier') return 'ADOPTION_FIGEE : une adoption ne se réécrit pas ; le contenu du plan évolue par version datée.';
-    if (op === 'archiver') return 'ADOPTION_FIGEE : une adoption ne s’annule pas (RG-14) ; réviser les actions par version datée.';
+    if (op === 'archiver') return 'ADOPTION_FIGEE : une adoption ne s’annule pas ; réviser les actions par version datée.';
     return null;
   });
   /** Le numéro d'une action : `PA-<année de l'exercice>-NNN`, rang suivant lu sur les fiches existantes (fabrique unique). */
@@ -6705,7 +6705,7 @@
     return n.length > 1 ? n.slice(0, -1).join(', ') + ' ou ' + n[n.length - 1] : (n[0] || 'aucun rôle');
   }
   function refusValidationCommande() {
-    return refusCfg('VALIDATION_COMMANDE_RESERVEE', 'Valider une commande de stock gros (RG-04) est un droit réservé de la fiche du rôle (« Valider une commande de stock gros ») : « ' + libelleRole(roleCourant()) + ' » ne l’a pas.',
+    return refusCfg('VALIDATION_COMMANDE_RESERVEE', 'Valider une commande de stock gros est un droit réservé de la fiche du rôle (« Valider une commande de stock gros ») : « ' + libelleRole(roleCourant()) + ' » ne l’a pas.',
       'Demander la validation à : ' + libellesValidentCommandeStock() + '.', { droit: GESTE_VALIDER_COMMANDE_STOCK });
   }
   /** Valider la commande `id` (état « en attente de validation » seulement). Rend { ok, id, valideePar, dateValidation, undo } ou le refus nommé. */
@@ -6723,7 +6723,7 @@
     enValidationCommande = true;
     try {
       res = colCommandesStock().update(id, { statutCommande: 'validee', valideePar: acteur(), dateValidation: aujIso() },
-        { journal: { action: 'Commande de stock gros validée (RG-04)', module: 'M7', entite: 'BonCommande', avant: { statutCommande: c.statutCommande }, apres: { statutCommande: 'validee', valideePar: acteur(), dateValidation: aujIso() } } });
+        { journal: { action: 'Commande de stock gros validée', module: 'M7', entite: 'BonCommande', avant: { statutCommande: c.statutCommande }, apres: { statutCommande: 'validee', valideePar: acteur(), dateValidation: aujIso() } } });
     } finally { enValidationCommande = false; }
     if (!res) return refusCfg('COMMANDE_ECRITURE_REFUSEE', 'Le magasin a refusé l’écriture de la validation.', 'Relire le journal.');
     return { ok: true, id: id, valideePar: acteur(), dateValidation: aujIso(), undo: res.undo };
@@ -6740,7 +6740,7 @@
       return null;
     }
     if (valide || rec.valideePar) {
-      return 'COMMANDE_NON_VALIDEE : un statut « validée », « transmise », « livrée » ou « soldée » (ou un validateur) ne se pose que par le geste « Valider une commande de stock gros » (RG-04), jamais par le formulaire.';
+      return 'COMMANDE_NON_VALIDEE : un statut « validée », « transmise », « livrée » ou « soldée » (ou un validateur) ne se pose que par le geste « Valider une commande de stock gros », jamais par le formulaire.';
     }
     return null;
   });
@@ -7957,7 +7957,7 @@
   /* --- L'IMPRIMANTE DE CAISSE (lot MECEF-M, 16/11/2026) ----------------------------------------------------------------------------
      Un RÉGLAGE de clinique daté, en base (`reglages.imprimanteCaisse`, liste de versions), jamais une constante lue par un écran : le défaut SEMÉ est
      la Xprinter XP-Q800 (thermique, rouleau 80 mm), liaison « à vérifier à l'arrière de l'appareil » (la liaison réelle n'est pas connue : rien n'est
-     supposé). Régler pose une NOUVELLE version datée (jamais une réécriture), motivée, journalisée (RG-12), par le geste réservé de la fiche RBAC
+     supposé). Régler pose une NOUVELLE version datée (jamais une réécriture), motivée, journalisée, par le geste réservé de la fiche RBAC
      `regler_imprimante_caisse` ; un fileul est en lecture seule (le réglage est tenu par la mère). Cette imprimante ne parle pas au boîtier fiscal. */
   var IMPRIMANTE_SEMEE = { modele: 'Xprinter XP-Q800', type: 'thermique', largeurMm: 80, liaison: 'a_verifier', nom: 'Imprimante de caisse' };
   var LIAISONS_IMPRIMANTE = [
@@ -9136,7 +9136,7 @@
     var a = agentDeMes();
     if (!a.ok) return a;
     var e = a.agent;
-    if (o.agentId && String(o.agentId) !== String(e.id)) return refusRh('COPIE_PAIE_AUTRE_AGENT', 'Une copie de fiche de paie ne se délivre qu’à l’agent concerné : celle d’un autre agent n’est jamais descendue (RG-13).', 'L’agent demande sa propre copie depuis son compte.');
+    if (o.agentId && String(o.agentId) !== String(e.id)) return refusRh('COPIE_PAIE_AUTRE_AGENT', 'Une copie de fiche de paie ne se délivre qu’à l’agent concerné : celle d’un autre agent n’est jamais descendue.', 'L’agent demande sa propre copie depuis son compte.');
     var pieces = S.collection('bulletins').active().filter(function (b) { return String(b.employeId) === String(e.id) && b.statutBulletin === 'diffuse'; });
     return { ok: true, agentId: e.id, ids: pieces.map(function (b) { return b.id; }), references: pieces.map(function (b) { return b.reference; }), total: pieces.length, chiffree: true, recalculee: false };
   }
@@ -9215,7 +9215,7 @@
   function droitEcritureOrg() { return droitOrg('editer'); }
   function refusDroitOrg(archivage) {
     return refusOrg('ORGANIGRAMME_RESERVE', archivage
-      ? 'L’archivage d’un poste est réservé aux profils qui annulent à l’écran « Organisation & organigramme » (RG-14).'
+      ? 'L’archivage d’un poste est réservé aux profils qui annulent à l’écran « Organisation & organigramme ».'
       : 'La modification de l’organigramme est réservée aux profils qui écrivent à l’écran « Organisation & organigramme ».',
     'Demander à l’administrateur ou à la Directrice Administrative.');
   }
@@ -9246,7 +9246,7 @@
     var parent = colPostesOrg().get(parentId);
     if (!parent) return refusOrg('PARENT_INTROUVABLE', 'Le poste de rattachement demandé n’existe pas.', 'Choisir un poste de la liste.');
     if (parent.statut === 'archive') {
-      return refusOrg('PARENT_ARCHIVE', 'Le poste « ' + parent.poste + ' » est archivé : on ne rattache rien à un poste archivé (RG-14).',
+      return refusOrg('PARENT_ARCHIVE', 'Le poste « ' + parent.poste + ' » est archivé : on ne rattache rien à un poste archivé.',
         'Restaurer ce poste depuis la corbeille, ou choisir un poste actif.');
     }
     if (posteId && (parentId === posteId || descendantsOrganigramme(posteId).indexOf(parentId) >= 0)) {
@@ -9391,7 +9391,7 @@
     var cible = col.get(visee);
     if (!cible) return refusOrg('CIBLE_INTROUVABLE', 'Le poste d’accueil demandé n’existe pas.', 'Choisir un poste de la liste.', { cibleId: visee });
     if (cible.statut === 'archive') {
-      return refusOrg('CIBLE_ARCHIVEE', 'Le poste « ' + cible.poste + ' » est archivé : on ne rattache rien à un poste archivé (RG-14).', 'Restaurer ce poste depuis la corbeille, ou choisir un poste actif.', { cibleId: visee });
+      return refusOrg('CIBLE_ARCHIVEE', 'Le poste « ' + cible.poste + ' » est archivé : on ne rattache rien à un poste archivé.', 'Restaurer ce poste depuis la corbeille, ou choisir un poste actif.', { cibleId: visee });
     }
     if (interdits.indexOf(visee) >= 0) {
       return refusOrg('CIBLE_CYCLE', visee === posteId
@@ -9597,7 +9597,7 @@
     /* RG-03, ligne par ligne, en NOMMANT l'article ; le disponible tient compte de ce qui est déjà posé sur le bon. */
     if (q > dispo) {
       return refusStock('RG03_STOCK_INSUFFISANT',
-        'RG-03 : « ' + pr.designation + ' » : ' + C.num(Math.max(0, dispo)) + ' ' + (pr.unite || '') + ' encore disponible(s) au magasin' + (deja ? ' (déjà ' + C.num(deja) + ' sur ce bon)' : '') + ', ' + C.num(q) + ' demandé(s)',
+        '« ' + pr.designation + ' » : ' + C.num(Math.max(0, dispo)) + ' ' + (pr.unite || '') + ' encore disponible(s) au magasin' + (deja ? ' (déjà ' + C.num(deja) + ' sur ce bon)' : '') + ', ' + C.num(q) + ' demandé(s)',
         'Réduire la quantité, ou attendre une réception fournisseur : le stock du magasin ne peut jamais devenir négatif.', { ligne: i, produit: pr.designation, disponible: Math.max(0, dispo) });
     }
     return null;
@@ -9685,7 +9685,7 @@
           return refusStock('REGULARISATION_PERIMEE', 'le stock ' + (magasin === 'detail' ? 'détail' : 'gros') + ' de « ' + pr0.designation + ' » a bougé depuis le comptage (théorique ' + ecarts[i].theorique + ', aujourd’hui ' + (pr0[champ] || 0) + ')',
             'Recompter cet article et importer une nouvelle feuille : un écart calculé sur un théorique périmé ne se régularise pas.', { article: pr0.designation });
         }
-        if ((pr0[champ] || 0) + ecarts[i].ecart < 0) return refusStock('RG03_STOCK_NEGATIF', 'RG-03 : la régularisation de « ' + pr0.designation + ' » rendrait le stock négatif', 'Corriger le comptage.', { article: pr0.designation });
+        if ((pr0[champ] || 0) + ecarts[i].ecart < 0) return refusStock('RG03_STOCK_NEGATIF', 'La régularisation de « ' + pr0.designation + ' » rendrait le stock négatif', 'Corriger le comptage.', { article: pr0.designation });
       }
     }
     var annulations = [], mouvs = [];

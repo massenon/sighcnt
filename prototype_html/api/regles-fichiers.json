@@ -68,7 +68,8 @@
   "Facture": 2,
   "Pièce d’identité": 1,
   "Carte d’assurance": 1,
-  "Certificat médical": 2
+  "Certificat médical": 2,
+  "Autres": 2
  },
  "formats": [
   {

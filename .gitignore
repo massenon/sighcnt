@@ -55,3 +55,13 @@ packages/sync_dart/build/
 # Essai de l'OCR sur de VRAIS scans de la clinique (lot OCR-prep) : jamais versionnés
 packages/domaine/essai-ocr/
 rapport-ocr/
+
+# Manuels PDF de livraison (couverture neutre, régénérables)
+livraison/
+
+# Moteur OCR local (Tesseract) : jamais versionne, recupere par tools/ocr/telecharger-tesseract.mjs
+tools/ocr/.cache/
+apps/poste/installer/ocr/
+
+# Assemblage privé du manuel de configuration (données du serveur de la clinique)
+docs/manuels/src/.configuration-prive/

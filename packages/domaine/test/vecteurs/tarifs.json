@@ -1074,7 +1074,7 @@
     "geste": null
    }
   ],
-  "_doc": "Circuit Oui/Non des prix (lot T3) : contrôle d’usage tarif_deja_utilise (proposition et Oui rejoué), cas limites de 5.6, date passée réservée à la DAF et à la Direction, Valider en un geste, alerte et retour à l’auteur, famille du centre des validations, pro-forma à la conversion.",
+  "_doc": "Circuit Oui/Non des prix : contrôle d’usage tarif_deja_utilise (proposition et Oui rejoué), cas limites de 5.6, date passée réservée à la DAF et à la Direction, Valider en un geste, alerte et retour à l’auteur, famille du centre des validations, pro-forma à la conversion.",
   "memeJour": {
    "vigueur": 8200,
    "attendu": 8200,

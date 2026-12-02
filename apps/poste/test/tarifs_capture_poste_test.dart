@@ -20,7 +20,7 @@ void main() {
     final m = Magasin.depuisDossier(Magasin.collectionsDuJeu);
     final s = StockMagasin(m, () => maintenant);
     const session = SessionCs(role: 'admin', fonction: 'direction');
-    final ref = (jsonDecode(File('assets/donnees/jeu/referentiels.json').readAsStringSync()) as Map).cast<String, Object?>();
+    final ref = (jsonDecode(File('test/fixtures/jeu_demo/referentiels.json').readAsStringSync()) as Map).cast<String, Object?>();
     final grille = [for (final t in m.collection('catalogueTarifs').toutes) '${t['code']}'];
     final actes = [for (final a in m.collection('actes').toutes) '${a['code']}'];
     final analyses = [for (final a in (ref['analyses'] as List)) '${(a as Map)['code']}'];

@@ -83,7 +83,7 @@ void main() {
     late Map<String, Object?> lotA, lotB;
     final refs = <String, String>{};
 
-    test('A. l\'administrateur applique : versions VALIDÉES d\'emblée, identité de la prestation créée, journal de chaque transition (RG-12)', () {
+    test('A. l\'administrateur applique : versions VALIDÉES d\'emblée, identité de la prestation créée, journal de chaque transition', () {
       final r = enRole(port, 'admin', 'ADMIN TEST', () => appliquer(jeuTarifs, analyser(port, 'ta-valide'), port));
       expect(r.ok, isTrue, reason: '${r.motif}');
       lotA = r.lot!;
@@ -113,7 +113,7 @@ void main() {
       expect(port.toutes('versionsTarif').length, avant);
     });
 
-    test('B. qui ne décide pas PROPOSE (le Oui vaut proposition), puis retire ses propositions avec son lot : elles restent lisibles, rien n\'est supprimé (RG-14)', () {
+    test('B. qui ne décide pas PROPOSE (le Oui vaut proposition), puis retire ses propositions avec son lot : elles restent lisibles, rien n\'est supprimé', () {
       final r = enRole(port, 'stock', 'STOCK TEST', () => appliquer(jeuTarifs, analyser(port, 'ta-proposition'), port));
       expect(r.ok, isTrue, reason: '${r.motif}');
       lotB = r.lot!;
@@ -145,7 +145,7 @@ void main() {
   });
 
   group('catalogue de l\'imagerie', () {
-    test('un examen importé naît « à valider », porte l\'icône de sa modalité, et s\'annule par archivage (RG-14) tant qu\'aucune demande ne s\'appuie sur lui', () {
+    test('un examen importé naît « à valider », porte l\'icône de sa modalité, et s\'annule par archivage tant qu\'aucune demande ne s\'appuie sur lui', () {
       final port = MagasinMemoire(initial);
       final jeu = jeuCatalogueImagerie;
       final a = analyserLignes(jeu, lignesDe('ci-valide'), 'ci-valide.xlsx', port);

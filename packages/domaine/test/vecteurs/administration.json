@@ -207,7 +207,7 @@
      "label": "Circoncision",
      "mode": "occurrence",
      "montants": {
-      "sage_femme": 1000
+      "infirmier": 1000
      }
     }
    ]
@@ -398,7 +398,7 @@
       [
        "Circoncision",
        "Par occurrence",
-       "Sage-femme"
+       "Infirmier(ère)"
       ]
      ]
     }
@@ -509,7 +509,7 @@
     [
      "Circoncision",
      "Par occurrence",
-     "Sage-femme"
+     "Infirmier(ère)"
     ]
    ]
   ],
@@ -3121,7 +3121,7 @@
     }
    ],
    "onglets": [
-    "Tous les interventions7",
+    "Toutes les interventions7",
     "Archivés0"
    ],
    "cartes": [],
@@ -3245,7 +3245,7 @@
    ],
    "notes": [],
    "boutons": [
-    "Tous les interventions7",
+    "Toutes les interventions7",
     "Archivés0",
     "Colonnes",
     "Exporter",
@@ -3485,7 +3485,7 @@
    ]
   },
   "creation": {
-   "modale": "Nouveau intervention Les champs marqués d’un astérisque sont obligatoires. Patient * CNT/1/25 — TCHANE Bertine Date et heure * Motif * Urgence médicale Transfer",
+   "modale": "Nouvelle intervention Les champs marqués d’un astérisque sont obligatoires. Patient * CNT/1/25 — TCHANE Bertine Date et heure * Motif * Urgence médicale Transfer",
    "champs": [
     "Patient *",
     "Date et heure *",
@@ -3593,7 +3593,7 @@
    "tarifCalcule": {
     "toasts": [
      [
-      "Nouveau intervention créé.",
+      "Nouvelle intervention créée.",
       "AM-2026-0008"
      ]
     ],

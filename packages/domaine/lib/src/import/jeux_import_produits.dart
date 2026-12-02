@@ -197,7 +197,7 @@ final JeuImport jeuTarifsProduits = JeuImport(
   description: 'Prix d’achat des articles du référentiel produits, avec une date d’effet et la décision Oui ou Non : chaque ligne qui change devient une version datée, jamais un écrasement de la fiche.',
   source: 'Fiche du référentiel produits (écran « Référentiel produits ») et inventaire initial (reprise) « Grand Stock » (docs/) ; les prix du fichier font foi, aucun n’est complété par le logiciel.',
   limite: 'Ce jeu ne change jamais le prix en vigueur par lui-même : la ligne devient une proposition soumise à l’alerte Oui/Non de la Directrice Administrative ou de la Direction, sauf si votre profil détient le droit de décider ET que la ligne dit Oui. '
-      'RG-02 : le prix de vente d’un médicament est son prix d’achat, il suit sans marge. Une pièce déjà émise garde le prix de sa date. Jamais de quantité : le stock se reprend par le jeu « Importation Grand Stock ». '
+      'Le prix de vente d’un médicament est son prix d’achat, il suit sans marge. Une pièce déjà émise garde le prix de sa date. Jamais de quantité : le stock se reprend par le jeu « Importation Grand Stock ». '
       'Un tiret n’est pas un zéro : une ligne sans prix d’achat est refusée.',
   cibles: const ['tarifs', 'versionsTarif'],
   fichierModele: 'modele-import-prix-achat',
@@ -206,7 +206,7 @@ final JeuImport jeuTarifsProduits = JeuImport(
     ColonneRetiree('N° de lot', 'ce jeu ne porte jamais de lot : les lots se reprennent par le jeu « Importation Grand Stock »'),
     ColonneRetiree('Stock gros', 'ce jeu ne porte jamais de stock : il se reprend par le jeu « Importation Grand Stock »'),
     ColonneRetiree('Stock détail', 'ce jeu ne porte jamais de stock : le détail se pose par le jeu « Importation du stock détail initial »'),
-    ColonneRetiree('Prix de vente', 'le prix de vente d’un médicament est son prix d’achat (RG-02) et se dérive ; hors médicament il se change au « Référentiel produits »'),
+    ColonneRetiree('Prix de vente', 'le prix de vente d’un médicament est son prix d’achat et se dérive ; hors médicament il se change au « Référentiel produits »'),
   ],
   colonnes: [
     _oblig('code', 'Code article', 'texte',
@@ -291,7 +291,7 @@ final JeuImport jeuProduitsReferentiel = JeuImport(
   description: 'Articles de la clinique : code, désignation, catégorie, unité, prix d’achat, seuil d’alerte. Jamais de quantité ni de lot.',
   source: 'Fiche du référentiel produits (écran « Référentiel produits ») et inventaire initial (reprise) « Grand Stock » (docs/).',
   limite: 'Ce jeu crée des fiches NEUVES, sans stock : les quantités et les lots se reprennent par « Importation Grand Stock », et un fichier qui porte une colonne de quantité ou de lot est refusé. '
-      'Il ne modifie jamais un article déjà tenu (RG-02 : le prix de vente d’un médicament est son prix d’achat). Un article sans seuil est signalé « sans seuil », jamais compté à zéro. Un article sans prix d’achat est REFUSÉ (lot T5b) : le seul cas où un article naît sans prix est la reprise d’un stock qui existe déjà (« Importation Grand Stock »).',
+      'Il ne modifie jamais un article déjà tenu (le prix de vente d’un médicament est son prix d’achat). Un article sans seuil est signalé « sans seuil », jamais compté à zéro. Un article sans prix d’achat est REFUSÉ : le seul cas où un article naît sans prix est la reprise d’un stock qui existe déjà (« Importation Grand Stock »).',
   cibles: const ['produits'],
   fichierModele: 'modele-import-referentiel-produits',
   gesteExiste: 'Retirez la ligne : un import ne modifie jamais un article tenu. Corrigez-le à l’écran Référentiel produits.',
@@ -310,7 +310,7 @@ final JeuImport jeuProduitsReferentiel = JeuImport(
     _col('prixAchat', 'Prix d’achat', 'tarif',
         exemple: 350,
         aide:
-            'Obligatoire (la ligne sans prix est refusée en nommant l’article) : montant entier strictement positif en FCFA. Une ligne sans prix d’achat (cellule vide, tiret ou zéro) est REFUSÉE en nommant l’article : un tiret n’est pas un zéro. Si le stock de l’article existe déjà, passez par « Importation Grand Stock », qui le crée « à valoriser ». Un médicament se facture à ce prix, sans marge (RG-02).'),
+            'Obligatoire (la ligne sans prix est refusée en nommant l’article) : montant entier strictement positif en FCFA. Une ligne sans prix d’achat (cellule vide, tiret ou zéro) est REFUSÉE en nommant l’article : un tiret n’est pas un zéro. Si le stock de l’article existe déjà, passez par « Importation Grand Stock », qui le crée « à valoriser ». Un médicament se facture à ce prix, sans marge.'),
     _col('prixVente', 'Prix de vente', 'entier',
         min: 0, aide: 'Hors médicament seulement. Vide : égal au prix d’achat. Un médicament n’a pas de prix de vente libre : renseigner un prix différent du prix d’achat est refusé.'),
     _col('seuil', 'Seuil d’alerte', 'entier', min: 0, exemple: 20, aide: 'Vide : l’article est signalé « sans seuil », jamais compté à zéro (aucune alerte n’est possible sans seuil).'),
@@ -346,7 +346,7 @@ final JeuImport jeuProduitsReferentiel = JeuImport(
     }
     final pv = v['prixVente'] as num?;
     if (med && pv != null && achat != null && pv != achat) {
-      pb.add(_p('Prix de vente', pv, 'RG02_PRIX_DE_VENTE', importRefus, 'RG-02 : un médicament se facture au prix d’achat, sans marge : son prix de vente ne peut pas être libre',
+      pb.add(_p('Prix de vente', pv, 'RG02_PRIX_DE_VENTE', importRefus, 'Un médicament se facture au prix d’achat, sans marge : son prix de vente ne peut pas être libre',
           'Laissez la colonne « Prix de vente » vide : le prix de vente d’un médicament est son prix d’achat. Une exception se valide par la Direction, à l’écran.'));
     }
     if (v['seuil'] == null) {

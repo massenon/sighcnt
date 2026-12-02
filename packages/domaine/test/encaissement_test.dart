@@ -144,7 +144,7 @@ void main() {
         // RG-10, sur CHAQUE écriture produite.
         final d = r.ecritures.fold(0.0, (a, e) => a + (e['debit']! as num));
         final cr = r.ecritures.fold(0.0, (a, e) => a + (e['credit']! as num));
-        expect(d, cr, reason: '$raison : débit = crédit (RG-10)');
+        expect(d, cr, reason: '$raison : débit = crédit');
 
         facture = r.deja ? facture : r.facture;
       }
@@ -251,7 +251,7 @@ void testsCorrections() {
         reason: 'millésime de la date, plus 2026 en dur');
   });
 
-  group('fenêtre « Facture normalisée » à l\'encaissement (E2299)', () {
+  group('fenêtre « Facture normalisée » à l\'encaissement', () {
     Map<String, Object?> piece() => {
           'id': 'F20',
           'numero': 'FC-2026-00020',

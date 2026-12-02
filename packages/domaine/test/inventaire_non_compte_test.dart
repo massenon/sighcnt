@@ -26,7 +26,7 @@ void main() {
     expect(v.inventaire['nbNonComptes'], 3);
     expect(v.inventaire['nbEcarts'], 0);
     expect(v.mouvements, isEmpty);
-    expect(v.produits, isEmpty, reason: 'RG-03 : aucun stock modifié pour un non compté');
+    expect(v.produits, isEmpty, reason: 'Aucun stock modifié pour un non compté');
     for (final l in lignes(v)) {
       expect(l['nonCompte'], true);
       expect(l.containsKey('physique'), isFalse, reason: 'un non compté ne porte aucun physique (jamais le théorique recopié)');

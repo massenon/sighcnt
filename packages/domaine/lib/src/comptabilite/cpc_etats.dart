@@ -4,19 +4,17 @@
 /// L'écran reproduit les CINQ feuillets de la liasse remise à la DGI le 15/05/2026 (code BK505416) : bilan, compte de résultat, flux de trésorerie, note 11
 /// « Disponibilités », note 34 « Fiche de synthèse ». Mêmes références (AD, AI, XB, ZA…), mêmes libellés, même ordre, mêmes sous-totaux : un comptable doit
 /// retrouver SES lignes, à LEUR place, pour rapprocher l'écran du dépôt. DEUX COLONNES DE NATURES DIFFÉRENTES, QUI NE SE MÉLANGENT JAMAIS :
-///  * « déposé » (N et N-1) CITE le document — des faits, qui ne se recalculent pas ; la liasse est ENGENDRÉE (`cpc_liasse.dart`), jamais recopiée ;
+///  * « déposé » (N et N-1) CITE le document — des faits, qui ne se recalculent pas ; la liasse est IMPORTÉE EN BASE (`documents_fiscaux.dart`), jamais écrite dans le code ;
 ///  * « exercice en cours » est CALCULÉE depuis les écritures VALIDÉES du journal, par les préfixes de comptes SYSCOHADA que chaque ligne déclare — et reste
 ///    VIDE là où le journal ne porte rien : un zéro y ferait croire à un solde nul.
 /// UN COMPTE DE TIERS CHANGE DE CÔTÉ SELON SON SENS : le plan SYSCOHADA emploie les mêmes comptes de classe 4 pour les créances et pour les dettes ; solde
 /// débiteur → actif, créditeur → passif. Les SIX ÉCARTS INTERNES du document déposé sont CONSERVÉS et signalés, jamais arbitrés.
 library;
 
-import 'dart:convert';
-
 import '../format/js.dart';
 import 'cpa_referentiels.dart' show CpaFiche;
 import 'cpc_exercice.dart';
-import 'cpc_liasse.dart';
+import 'documents_fiscaux.dart';
 
 double _n(Object? v) => nombreOuZero(v);
 
@@ -65,7 +63,17 @@ class CpcLiasseDonnees {
 }
 
 CpcLiasseDonnees? _d;
-CpcLiasseDonnees get cpcLiasseDonnees => _d ??= CpcLiasseDonnees((jsonDecode(cpcLiasseJson) as Map).cast<String, Object?>());
+Object? _dSource;
+
+/// La liasse déposée typée, lue de la base ([DocumentsFiscaux]) et mémorisée tant que la liasse en force est la même ; vide quand aucune n'est importée.
+CpcLiasseDonnees get cpcLiasseDonnees {
+  final l = DocumentsFiscaux.liasse;
+  if (!identical(l, _dSource) || _d == null) {
+    _dSource = l;
+    _d = CpcLiasseDonnees(l);
+  }
+  return _d!;
+}
 
 /// `soldeDesComptes(prefixes, sens, source)` : le solde des écritures dont le compte commence par l'un des préfixes — `null` si la ligne ne déclare aucun
 /// préfixe ou si le journal ne porte rien (jamais un zéro). `sens: 'credit'` lit le passif et les produits, sinon l'actif et les charges.

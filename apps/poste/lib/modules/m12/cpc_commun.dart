@@ -8,6 +8,12 @@ import '../../shell/contexte_ecran.dart';
 import '../m7/besoins_commun.dart' show notifierPoste;
 export 'cpa_commun.dart';
 
+/// Aucun document fiscal déposé n'est importé en base : l'écran le DIT au lieu de montrer des zéros qui se liraient comme des soldes (la liasse déposée et le classeur de l'exercice de référence
+/// sont des données importées et datées, plus des constantes du code). [quoi] : « liasse déposée » ou « classeur de l'exercice de référence ».
+Widget noteSansDocumentFiscal(String quoi) => NoteSigh(
+    '${quoi.startsWith('classeur') ? 'Aucun $quoi n’est encore importé.' : 'Aucune $quoi n’est encore importée.'} Il s’importe depuis « Import de la liasse fiscale » ; sans lui, aucun chiffre n’est affiché.',
+    ton: TonSigh.attention);
+
 /// Briques communes à la tranche M12 « synthèse, exercices, pilotage » (états financiers, baseline 2025, échéances, clôture, ouverture, BFR, coût à
 /// l'activité). Les règles chiffrées vivent dans `packages/domaine/lib/src/comptabilite/cpc_*.dart`.
 

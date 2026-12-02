@@ -7,6 +7,7 @@
 import 'package:sigh_domaine/sigh_domaine.dart' as d;
 
 import 'magasin.dart';
+import 'session_caisse_poste.dart';
 
 /// Les fiches (toutes versions, sans les archives de la collection) des types, modalités et opérateurs.
 List<Fiche> modalitesVersementPoste(Magasin m) => m.collection('modalitesVersement').actives;
@@ -197,7 +198,7 @@ Fiche? versementHeritagePoste(Magasin m, Fiche facture, num montant, String mode
     'resteApres': d.resteDuPiece(facture),
     'ecritureIds': const <String>[],
   };
-  return m.collection('versementsCaisse').inserer(fiche, prefixe: 'VRS').fiche;
+  return m.collection('versementsCaisse').inserer(SessionCaissePoste.rattacher(m, fiche), prefixe: 'VRS').fiche;
 }
 
 
@@ -258,4 +259,22 @@ Fiche pointerMobileMoneyPoste(Magasin m, {required bool peut, required String ro
       {'etat': d.etatRapprochement(pointagesMobileMoneyPoste(m).where((p) => p['id'] != ins.fiche['id']).toList(), versementId, versement: v)['code']},
       {'versement': versementId, 'reference': v['referenceTransaction'], 'version': fiche['version'], 'releve': fiche['releveMontant'], 'ecart': fiche['ecart'], 'signePar': fiche['signePar']});
   return ins.fiche;
+}
+
+/// IMPORT DU RELEVÉ D'OPÉRATEUR (parité CBG) : le comptable COLLE le relevé ; chaque ligne qui égale un versement de mobile money (par sa référence) est pointée « rapprochée » par le pointage manuel
+/// (mêmes refus, même signature, même journal) ; les autres lignes sont refusées en les nommant et RIEN n'est écrit pour elles. Lève `RAPPROCHEMENT_RESERVE` sans le geste. Rend les issues, dans l'ordre du relevé.
+List<({d.IssueReleve issue, Fiche? pointage})> importerReleveMobileMoneyPoste(Magasin m, {required bool peut, required String role, required String texte}) {
+  if (!peut) {
+    throw const RefusRapprochement('RAPPROCHEMENT_RESERVE', 'Rapprocher un versement de mobile money est un droit réservé de la fiche du rôle.',
+        'Demander à un rôle qui détient le droit « Rapprocher le mobile money » (matrice des droits).');
+  }
+  final jour = d.iso(m.horloge());
+  final issues = d.rapprocherReleveOperateur(d.lireReleveOperateur(texte), m.collection('versementsCaisse').actives, pointagesMobileMoneyPoste(m), jourDefaut: jour, jourMax: jour);
+  return [
+    for (final i in issues)
+      (
+        issue: i,
+        pointage: i.ok ? pointerMobileMoneyPoste(m, peut: peut, role: role, versementId: i.versement!['id'], saisie: i.saisie!) : null,
+      )
+  ];
 }

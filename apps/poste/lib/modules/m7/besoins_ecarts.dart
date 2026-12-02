@@ -42,8 +42,8 @@ PieceA4 pieceEcarts(List<Fiche> rows,
       ], lignes: rows)),
     ],
     signatures: const [
-      Signature('Le Gestionnaire de Stock', nom: 'MAMAN Zoukanéri'),
-      Signature('La Directrice Administrative', nom: directriceAdministrative),
+      Signature('Le Gestionnaire de Stock', qualite: PaiQualite.gestionnaireStock),
+      Signature('La Direction', qualite: PaiQualite.daf),
     ],
   );
 }

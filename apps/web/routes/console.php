@@ -13,6 +13,9 @@ Illuminate\Support\Facades\Schedule::command('relais:purger --oui')->dailyAt('03
 /* Surveillance chaque minute : marque le passage du cron (écran Hébergement) et lève ou résout les alertes. */
 Illuminate\Support\Facades\Schedule::command('relais:surveiller')->everyMinute();
 
+/* ADR-0010 : nettoyage quotidien des BOÎTES d'appareil accusées par la mère (jamais le journal de la mère) et des demandes d'accès échues. */
+Illuminate\Support\Facades\Schedule::command('relais:nettoyer --oui')->dailyAt('03:20');
+
 /* Export quotidien de la base du relais. */
 Illuminate\Support\Facades\Schedule::command('relais:exporter')->dailyAt('03:00');
 

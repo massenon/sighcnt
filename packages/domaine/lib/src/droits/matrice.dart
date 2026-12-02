@@ -109,6 +109,81 @@ class MatriceDroits {
     );
   }
 
+  /// La même matrice avec des écrans DÉRIVÉS (portage de SIGH-CBG, 29/11/2026) : chaque écran de [modeles] (`nouvel écran → écran modèle`) reçoit, pour chaque rôle, EXACTEMENT les
+  /// droits que ce rôle a sur son modèle. Un écran que des données engendrent (une spécialité) n'a ainsi aucun droit propre à écrire ni à oublier : il suit celui d'un écran du
+  /// manifeste, surcharges et fermetures de module comprises. Un rôle sans droit sur le modèle n'en a pas sur le dérivé.
+  MatriceDroits avecDroitsDerives(Map<String, String> modeles) {
+    final parRole = <String, Map<String, Droit>>{};
+    _parRole.forEach((role, ecrans) {
+      final nouveau = {...ecrans};
+      modeles.forEach((derive, modele) {
+        final d = ecrans[modele];
+        if (d != null && d.voir) {
+          nouveau[derive] = d;
+        } else {
+          // Un rôle qui perd le droit sur le modèle (décision à chaud) perd aussi l'écran dérivé : jamais un droit resté d'une dérivation précédente.
+          nouveau.remove(derive);
+        }
+      });
+      parRole[role] = nouveau;
+    });
+    return MatriceDroits._(parRole, _archives, _libelles, _accueils, rolesBruts, fermetures, matriceImport, matriceGestes);
+  }
+
+  /// Un écran DÉRIVÉ de PLUSIEURS écrans modèles (par ordre de priorité) : pour chaque rôle, les droits du PREMIER modèle qu'il voit ; un rôle qui n'en voit aucun n'a pas le dérivé. C'est l'union
+  /// des lectures (« Consultations » ou « Tarifs et prix ») : [avecDroitsDerives] appelé deux fois retirerait au second passage ce que le premier a accordé (portage de SIGH-CBG).
+  MatriceDroits avecDroitDeriveDeModeles(String derive, List<String> modeles) {
+    final parRole = <String, Map<String, Droit>>{};
+    _parRole.forEach((role, ecrans) {
+      final nouveau = {...ecrans};
+      nouveau.remove(derive);
+      for (final modele in modeles) {
+        final d = ecrans[modele];
+        if (d != null && d.voir) {
+          nouveau[derive] = d;
+          break;
+        }
+      }
+      parRole[role] = nouveau;
+    });
+    return MatriceDroits._(parRole, _archives, _libelles, _accueils, rolesBruts, fermetures, matriceImport, matriceGestes);
+  }
+
+  /// Les rôles de [roles] gardent la LECTURE de [ecran] mais perdent l'écriture et l'annulation (un écran dérivé qui se consulte sans se modifier). Un rôle qui ne voit pas l'écran reste sans droit.
+  MatriceDroits avecLectureSeule(String ecran, Iterable<String> roles) {
+    final sel = roles.toSet();
+    final parRole = <String, Map<String, Droit>>{};
+    _parRole.forEach((role, ecrans) {
+      final nouveau = {...ecrans};
+      final d = ecrans[ecran];
+      if (sel.contains(role) && d != null && d.voir) nouveau[ecran] = const Droit(voir: true, editer: false, annuler: false);
+      parRole[role] = nouveau;
+    });
+    return MatriceDroits._(parRole, _archives, _libelles, _accueils, rolesBruts, fermetures, matriceImport, matriceGestes);
+  }
+
+  /// La matrice BORNÉE au profil d'un poste (24/11/2026) : un poste appairé à un profil n'ouvre que les écrans que la matrice accorde à ce rôle, quel que soit l'agent connecté. Chaque rôle
+  /// garde l'INTERSECTION de ses droits et de ceux du profil (voir, éditer, annuler). Un profil inconnu ou sans aucun écran (rôle archivé) ne borne rien : un poste ne devient jamais inutilisable
+  /// par un profil que la matrice a vidé ; l'appairage à un rôle archivé est refusé en amont.
+  MatriceDroits borneeAuProfil(String profil) {
+    final p = _parRole[profil];
+    if (p == null || p.values.every((d) => !d.voir)) return this;
+    final parRole = <String, Map<String, Droit>>{};
+    _parRole.forEach((role, ecrans) {
+      final nouveau = <String, Droit>{};
+      ecrans.forEach((ecran, d) {
+        final lim = p[ecran];
+        if (lim == null || !lim.voir) return;
+        nouveau[ecran] = Droit(voir: d.voir, editer: d.editer && lim.editer, annuler: d.annuler && lim.annuler);
+      });
+      parRole[role] = nouveau;
+    });
+    return MatriceDroits._(parRole, _archives, _libelles, _accueils, rolesBruts, fermetures, matriceImport, matriceGestes);
+  }
+
+  /// Les rôles que la matrice connaît (identifiants), dans l'ordre de ses fiches.
+  Iterable<String> get roles => _parRole.keys;
+
   /// Un rôle archivé n'ouvre aucune session (RG-14) : il n'a jamais d'écran.
   bool estArchive(String role) => _archives.contains(role);
 

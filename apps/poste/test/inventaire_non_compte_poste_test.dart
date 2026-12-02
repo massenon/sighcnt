@@ -69,4 +69,37 @@ void main() {
     expect(find.textContaining('(stock inchangé)'), findsWidgets);
     await t.pump(const Duration(seconds: 15)); // le message de validation (12 s) se referme
   });
+  cas('la CASE « Non compté » (parité CBG) : cochée, elle prime sur une quantité saisie ; le champ se verrouille, aucun écart, stock inchangé ; décochée, la quantité compte de nouveau', (t) async {
+    final m = magasin();
+    await ouvrir(t, m, 'm6-inventaire');
+    await toucher(t, find.widgetWithText(BoutonSigh, 'Lancer un inventaire'));
+    await choisir(t, 'magasin', 'Stock gros (magasin central)');
+    await toucher(t, find.widgetWithText(BoutonSigh, 'Ouvrir la feuille de saisie'));
+    await t.pump(const Duration(milliseconds: 400));
+    final cible = ciblesInventaire(m.collection('produits').actives, 'Tous les articles');
+    final a = cible[0], b = cible[1];
+    final thA = stockTheorique(a, 'gros'), thB = stockTheorique(b, 'gros');
+    final stockA = m.collection('produits').parId(a['id'])!['stockGros'];
+    expect(find.byKey(Key('inv:ncc:${a['code']}')), findsOneWidget);
+    await t.enterText(find.byKey(Key('inv:${a['code']}')), '${thA.toInt() + 7}');
+    await t.enterText(find.byKey(Key('inv:${b['code']}')), '${thB.toInt() + 1}');
+    await t.pump(const Duration(milliseconds: 200));
+    // Cochée : A est déclaré non compté malgré sa saisie ; son champ est verrouillé.
+    await toucher(t, find.byKey(Key('inv:ncc:${a['code']}')));
+    expect(find.byKey(Key('inv:nc:${a['code']}')), findsOneWidget);
+    expect(t.widget<TextField>(find.byKey(Key('inv:${a['code']}'))).enabled, isFalse);
+    // Décochée puis recochée : la case est réversible.
+    await toucher(t, find.byKey(Key('inv:ncc:${a['code']}')));
+    expect(find.byKey(Key('inv:nc:${a['code']}')), findsNothing);
+    await toucher(t, find.byKey(Key('inv:ncc:${a['code']}')));
+    await toucher(t, find.widgetWithText(BoutonSigh, 'Valider l’inventaire').last);
+    final inv = m.collection('inventaires').actives.single;
+    final lignes = {for (final l in (inv['lignes'] as List)) (l as Map)['code']: l.cast<String, Object?>()};
+    expect(lignes[a['code']]!['nonCompte'], true, reason: 'la case prime sur la quantité saisie');
+    expect(lignes[a['code']]!.containsKey('ecart'), isFalse);
+    expect(lignes[b['code']]!['ecart'], 1, reason: 'B saisi et non coché : compté');
+    expect(m.collection('produits').parId(a['id'])!['stockGros'], stockA, reason: "Le stock d'un article non compté n'est jamais touché");
+    expect(m.collection('mouvements').actives.where((x) => x['produitId'] == a['id'] && x['type'] == 'inventaire'), isEmpty);
+    await t.pump(const Duration(seconds: 15));
+  });
 }

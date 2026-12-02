@@ -52,7 +52,7 @@ class EcranInventaireFeuille extends StatefulWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'Le comptage porte sur un magasin nommé : le stock théorique, l’écart et la régularisation ne concernent que lui. La validation écrit un mouvement de régularisation par écart (RG-03, justificatif = référence de l’inventaire) — le stock ne se corrige jamais sans laisser de trace, et jamais en dessous de zéro.';
+      'Le comptage porte sur un magasin nommé : le stock théorique, l’écart et la régularisation ne concernent que lui. La validation écrit un mouvement de régularisation par écart (justificatif = référence de l’inventaire) — le stock ne se corrige jamais sans laisser de trace, et jamais en dessous de zéro.';
 
   /// « Valider l'inventaire » dans l'en-tête de la page : un raccourci vers la même fonction que le bouton du pied.
   @override
@@ -78,6 +78,9 @@ class _EtatFeuille extends State<EcranInventaireFeuille> {
   List<Fiche> _cible = const [];
   final Map<String, TextEditingController> _saisies = {};
   final Map<String, String> _edites = {};
+
+  /// Les articles que l'agent déclare explicitement « NON COMPTÉS » (case à cocher, parité CBG Q12) : en plus de la case laissée vide, qui l'est déjà (Direction AP). Ligne enregistrée comme telle, ni écart ni régularisation.
+  final Set<String> _nonComptes = {};
   String _filtre = '';
   Fiche? _valide;
   bool _pret = false;
@@ -105,7 +108,7 @@ class _EtatFeuille extends State<EcranInventaireFeuille> {
 
   /// LOT INVENT-NC (décision 12) : la case part VIDE. Un article dont rien n'est saisi (ou dont la saisie est vidée) est NON COMPTÉ, jamais « compté, écart
   /// zéro » : la feuille ne recopie plus le théorique dans le physique. Saisir 0 est un comptage (rien en rayon).
-  Fiche _ligne(Fiche p) => comptageVide(_edites['${p['id']}']) ? ligneNonComptee(p, _magasin) : ligneComptage(p, _magasin, _edites['${p['id']}']);
+  Fiche _ligne(Fiche p) => _nonComptes.contains('${p['id']}') || comptageVide(_edites['${p['id']}']) ? ligneNonComptee(p, _magasin) : ligneComptage(p, _magasin, _edites['${p['id']}']);
 
   TextEditingController _ctl(Fiche p) => _saisies.putIfAbsent('${p['id']}', () => TextEditingController());
 
@@ -120,7 +123,7 @@ class _EtatFeuille extends State<EcranInventaireFeuille> {
     final v = validerInventaire(
       entete: {'magasin': _magasin, 'type': _entete.type, 'date': _date, 'perimetre': _entete.perimetre, 'operateur': _operateur},
       cible: _cible,
-      physiques: {for (final e in _edites.entries) e.key: comptageVide(e.value) ? '' : n(e.value)},
+      physiques: {for (final e in _edites.entries) e.key: comptageVide(e.value) || _nonComptes.contains(e.key) ? '' : n(e.value), for (final id in _nonComptes) id: ''},
       inventaires: inventaires.toutes,
       mouvements: mouvements.toutes,
     );
@@ -213,7 +216,7 @@ class _EtatFeuille extends State<EcranInventaireFeuille> {
       CarteSigh(
           titre: 'Ce que la validation écrit',
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: const [
-            NoteSigh('RG-03 — chaque écart engendre un mouvement de stock portant la référence de l’inventaire en justificatif. Le stock ne peut pas devenir négatif.',
+            NoteSigh('Chaque écart engendre un mouvement de stock portant la référence de l’inventaire en justificatif. Le stock ne peut pas devenir négatif.',
                 icone: LucideIcons.shieldCheck),
             SizedBox(height: 12),
             NoteSigh('La régularisation porte sur le magasin compté et sur lui seul.', ton: TonSigh.attention, icone: LucideIcons.package),
@@ -272,7 +275,7 @@ class _EtatFeuille extends State<EcranInventaireFeuille> {
       titre: 'Comptage — ${_entete.perimetre}',
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         NoteSigh(
-            'Saisir le stock physique compté pour chaque article. Les écarts avec le stock théorique du $_label sont calculés en direct et valorisés au CUMP. Une case laissée vide est un article non compté : il est enregistré comme tel, son stock reste inchangé (RG-03), et la validation reste possible.',
+            'Saisir le stock physique compté pour chaque article. Les écarts avec le stock théorique du $_label sont calculés en direct et valorisés au CUMP. Une case laissée vide est un article non compté : il est enregistré comme tel, son stock reste inchangé, et la validation reste possible.',
             icone: LucideIcons.clipboardList),
         const SizedBox(height: 12),
         TextField(
@@ -291,6 +294,7 @@ class _EtatFeuille extends State<EcranInventaireFeuille> {
                   entete('Article', flex: 4),
                   entete('Théorique', droite: true),
                   entete('Physique', droite: true, flex: 2),
+                  entete('Non compté', droite: true),
                   entete('Écart', droite: true),
                   entete('Valeur', droite: true, flex: 2),
                 ])),
@@ -331,6 +335,7 @@ class _EtatFeuille extends State<EcranInventaireFeuille> {
                   child: TextField(
                     key: Key('inv:${pr['code']}'),
                     controller: _ctl(pr),
+                    enabled: !_nonComptes.contains('${pr['id']}'),
                     textAlign: TextAlign.right,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     style: styleSaisie,
@@ -338,6 +343,19 @@ class _EtatFeuille extends State<EcranInventaireFeuille> {
                     onChanged: (v) => setState(() => _edites['${pr['id']}'] = v),
                   )),
             )),
+        Expanded(
+            child: Align(
+                alignment: Alignment.centerRight,
+                child: Checkbox(
+                    key: Key('inv:ncc:${pr['code']}'),
+                    value: _nonComptes.contains('${pr['id']}'),
+                    onChanged: (v) => setState(() {
+                          if (v == true) {
+                            _nonComptes.add('${pr['id']}');
+                          } else {
+                            _nonComptes.remove('${pr['id']}');
+                          }
+                        })))),
         Expanded(
             child: nonCompte
                 ? Text('non compté', key: Key('inv:nc:${pr['code']}'), textAlign: TextAlign.right, style: const TextStyle(color: JetonsShell.slate400, fontSize: 12))
@@ -371,7 +389,7 @@ class _EtatFeuille extends State<EcranInventaireFeuille> {
           ]),
           const SizedBox(height: 12),
           const NoteSigh(
-              'Les mouvements de régularisation sont écrits (RG-03). Tant que le message est affiché, « Annuler » revient sur l’opération entière — stocks et mouvements compris.',
+              'Les mouvements de régularisation sont écrits. Tant que le message est affiché, « Annuler » revient sur l’opération entière — stocks et mouvements compris.',
               icone: LucideIcons.undo2),
           const SizedBox(height: 12),
           Align(

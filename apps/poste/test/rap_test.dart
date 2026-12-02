@@ -7,9 +7,11 @@ import 'package:sigh_domaine/sigh_domaine.dart';
 import 'package:sigh_poste/donnees/magasin.dart';
 import 'package:sigh_poste/impression/apercu.dart';
 import 'package:sigh_poste/kit/kit.dart';
+import 'package:sigh_poste/modules/rap/rap_historique.dart';
 
 import 'aide_polices.dart';
 import 'm14_aide.dart';
+import 'aide_signataires.dart';
 
 /// RAP — les quatre écrans de rapports, d'impression et d'états officiels, contre les vecteurs tirés des écrans RÉELS de la maquette
 /// (`prototype_html/build/vecteurs-rapports.js`) : catalogue et écrans producteurs, point de la Direction (période × axe), générateur et ses modèles,
@@ -258,7 +260,7 @@ void main() {
     });
 
     casM14(
-        '« Éditer l\'état » : cartouche, filtres en force, tableau et CUMUL GLOBAL calculé, deux signatures — puis « Archiver » au journal (RG-12)',
+        '« Éditer l\'état » : cartouche, filtres en force, tableau et CUMUL GLOBAL calculé, deux signatures — puis « Archiver » au journal',
         (t) async {
       final m = _m();
       await _ouvrir(t, m, 'rapports-direction');
@@ -269,8 +271,8 @@ void main() {
       expect(find.text('${et['sousTitre']}'), findsOneWidget);
       expect(find.text('CUMUL GLOBAL'), findsOneWidget);
       expect(find.text('La Directrice Administrative'), findsOneWidget);
-      expect(find.text('Le Comptable'), findsOneWidget);
-      expect(find.text('KASSA Augustin'), findsOneWidget);
+      expect(find.text(intituleSigne(m, PaiQualite.comptable, 'Le Comptable')), findsOneWidget);
+      expect(find.text(titulaire(PaiQualite.comptable)!), findsOneWidget);
       expect(find.byKey(const Key('impression:filtres')), findsOneWidget);
       expect(find.textContaining('Périodicité : Mensuel', findRichText: true),
           findsWidgets);
@@ -350,7 +352,7 @@ void main() {
       expect(find.text('FINANCIER'), findsOneWidget);
       expect(find.text('Le Rédacteur'), findsOneWidget);
       expect(find.text('La Directrice Administrative'), findsOneWidget);
-      expect(find.text('Le Directeur Médical'), findsOneWidget);
+      expect(find.text(intituleSigne(_m(), PaiQualite.directeurMedical, 'Le Directeur Médical')), findsOneWidget);
       expect(
           find.textContaining('Destinataire : Usage interne',
               findRichText: true),
@@ -359,7 +361,7 @@ void main() {
     });
 
     casM14(
-        'un modèle enregistré charge titre et sections, annonce le chargement — son destinataire hors liste vide la liste (E1040)',
+        'un modèle enregistré charge titre et sections, annonce le chargement — son destinataire hors liste vide la liste',
         (t) async {
       await _ouvrir(t, _m(), 'rapports-generateur');
       await toucherM14(t, find.byKey(const Key('rap:modele:1')));
@@ -416,6 +418,9 @@ void main() {
   });
 
   group('rapports-historique', () {
+    // Ces épreuves comparent l'écran à la maquette, qui complète l'historique par soixante éditions de démonstration : le complément n'existe que pour elles.
+    setUp(() => EcranRapHistorique.complementDemoPourTests = true);
+    tearDown(() => EcranRapHistorique.complementDemoPourTests = false);
     casM14(
         '60 éditions de démonstration (graine 3221) : indicateurs, colonnes, graphiques — comme la maquette',
         (t) async {
@@ -442,7 +447,7 @@ void main() {
       expect(find.text('États les plus édités'), findsOneWidget);
       expect(
           find.textContaining(
-              'conformément à l’exigence de traçabilité (RG-12)'),
+              'conformément à l’exigence de traçabilité'),
           findsOneWidget);
       // La première ligne est la plus récente du vecteur.
       expect(
@@ -464,7 +469,8 @@ void main() {
             for (final p in m.collection('personnel').actives)
               '${p['nomComplet']}'
           ],
-          DateTime(2026, 10, 30, 10));
+          DateTime(2026, 10, 30, 10),
+          complementDemo: true);
       expect(rows.length, 60);
       expect(rows.where((r) => r['reference'] == 'CNT-20261030-0042'),
           hasLength(1));
@@ -483,7 +489,7 @@ void main() {
     });
 
     casM14(
-        'de bout en bout : imprimer un état, l\'archiver, le retrouver à l\'historique (RG-12)',
+        'de bout en bout : imprimer un état, l\'archiver, le retrouver à l\'historique',
         (t) async {
       final m = _m();
       await _ouvrir(t, m, 'rapports-generateur');
@@ -501,7 +507,8 @@ void main() {
             for (final p in m.collection('personnel').actives)
               '${p['nomComplet']}'
           ],
-          _aout);
+          _aout,
+          complementDemo: true);
       expect(
           rows.any((r) =>
               r['reference'] == ref &&
@@ -512,7 +519,7 @@ void main() {
     });
 
     // Lot R27 (reprise sighcbg) : « Télécharger le PDF du modèle » sur chaque carte, et l'erreur d'enregistrement n'est jamais avalée.
-    group('téléchargement des modèles (R27)', () {
+    group('téléchargement des modèles', () {
       final ancien = ImpressionPoste.telecharger;
       final ancienEnreg = ImpressionPoste.enregistrer;
       tearDown(() {

@@ -156,4 +156,25 @@ void main() {
       expect(rangSerieFactures('FN-2026-', const []), 1);
     });
   });
+
+  group('modèle de facture : référence de ligne et vendeur', () {
+    test('la référence et le vendeur ne sont posés seulement quand ils sont connus', () {
+      final avec = ligneSaisie(nature: 'acte', designation: 'Consultation', quantite: 1, prixUnitaire: 5000, reference: 'CS01');
+      final sans = ligneSaisie(nature: 'acte', designation: 'Consultation', quantite: 1, prixUnitaire: 5000);
+      expect(avec['reference'], 'CS01');
+      expect(sans.containsKey('reference'), isFalse);
+      final r = emettreFacture(patient: {'id': 'P1', 'nom': 'A', 'prenom': 'B', 'code': 'CNT/1/26'}, lignes: [avec], dateRepartition: '2026-11-01', dateFacture: '2026-11-01', type: 'Consultation', mode: 'especes', rangDebut: 0, vendeur: 'Caissier Test');
+      expect(r.pieces.first['vendeur'], 'Caissier Test');
+      expect(((r.pieces.first['lignes']! as List).first as Map)['reference'], 'CS01');
+      final r2 = emettreFacture(patient: {'id': 'P1', 'nom': 'A', 'prenom': 'B'}, lignes: [sans], dateRepartition: '2026-11-01', dateFacture: '2026-11-01', type: 'Consultation', mode: 'especes', rangDebut: 0);
+      expect(r2.pieces.first.containsKey('vendeur'), isFalse);
+    });
+    test('la facture normalisée imprime la colonne Référence seulement si une ligne en porte', () {
+      Map<String, Object?> f(List<Map<String, Object?>> ls) => {'montantTTC': 5000, 'lignes': ls, 'type': 'x', 'numero': 'FN-1'};
+      final a = factureNormalisee(f([{'designation': 'Consultation', 'quantite': 1, 'prixUnitaire': 5000, 'reference': 'CS01'}]), const ParamFiscal());
+      final b = factureNormalisee(f([{'designation': 'Consultation', 'quantite': 1, 'prixUnitaire': 5000}]), const ParamFiscal());
+      expect(a.lignes.colonnes.first.libelle, 'Référence');
+      expect(b.lignes.colonnes.first.libelle, 'Désignation');
+    });
+  });
 }

@@ -43,9 +43,11 @@ void main() {
       await cliquer(t, find.widgetWithText(BoutonSigh, 'Nouveau').first);
       final ctl = formulaire(t);
       final defauts = obj(obj(p['creation'])['defauts']);
-      for (final k in ['sexe', 'fonction', 'service', 'categorie', 'dateEmbauche', 'salaireBase']) {
+      for (final k in ['sexe', 'service', 'categorie', 'dateEmbauche', 'salaireBase']) {
         expect('${ctl[k]}', '${defauts[k]}', reason: 'défaut $k');
       }
+      // Écart voulu (26/11/2026) : la fonction par défaut est la première des fonctions de la clinique (les fonctions sont administrables), plus celle de la maquette.
+      expect('${ctl['fonction']}', FonctionsClinique.en().first.key, reason: 'défaut fonction');
       await t.tap(find.widgetWithText(BoutonSigh, 'Créer'));
       await t.pump(const Duration(milliseconds: 300));
       expect(find.text('Le formulaire comporte des erreurs.'), findsWidgets);
@@ -55,12 +57,12 @@ void main() {
       await t.pump(const Duration(milliseconds: 400));
       expect(col.toutes.length, n0 + 1);
       fichesEgales(col.toutes.first, obj(obj(p['creation'])['creee'])['fiche'] as M, ignores: consentementSms);
-      expect(find.text('Nouveau agent créé.'), findsWidgets, reason: 'le message de la maquette');
+      expect(find.text('Nouvel agent créé.'), findsWidgets, reason: 'le message de la maquette');
       kpisIdentiques(t, obj(obj(p['creation'])['apres'])['kpis']);
       await t.pump(const Duration(seconds: 10));
     });
 
-    testWidgets('modification : le nom complet suit le prénom ; archivage : motif exigé, fiche archivée (RG-14), effectif revenu à 44', (t) async {
+    testWidgets('modification : le nom complet suit le prénom ; archivage : motif exigé, fiche archivée, effectif revenu à 44', (t) async {
       final m = poste({});
       await ouvrir(t, m, 'm10-personnel');
       final col = m.collection('personnel');
@@ -155,7 +157,7 @@ void main() {
       await t.pump(const Duration(seconds: 10));
     });
 
-    testWidgets('création : référence CT-0045 (série du registre, E620), valeurs par défaut, refus nommé, KPI ; modification qui GARDE la référence', (t) async {
+    testWidgets('création : référence CT-0045 (série du registre), valeurs par défaut, refus nommé, KPI ; modification qui GARDE la référence', (t) async {
       final m = poste({'contrats': jeu('contrats')});
       await ouvrir(t, m, 'm10-contrats');
       final col = m.collection('contrats');
@@ -201,7 +203,7 @@ void main() {
       await t.pump(const Duration(seconds: 10));
     });
 
-    testWidgets('archivage d’une ligne : fiche archivée (RG-14), jamais supprimée', (t) async {
+    testWidgets('archivage d’une ligne : fiche archivée, jamais supprimée', (t) async {
       final m = poste({'contrats': jeu('contrats')});
       await ouvrir(t, m, 'm10-contrats');
       await chercher(t, 'CT-0003');
@@ -271,7 +273,7 @@ void main() {
       await t.pump(const Duration(seconds: 10));
     });
 
-    testWidgets('le circuit (lot L5) : Valider accorde (confirmation nommée, étape et circuit consignés) ; Refuser exige son motif et l\'écrit', (t) async {
+    testWidgets('le circuit : Valider accorde (confirmation nommée, étape et circuit consignés) ; Refuser exige son motif et l\'écrit', (t) async {
       final m = poste({'conges': jeu('conges')});
       await ouvrir(t, m, 'm10-conges');
       final col = m.collection('conges');
@@ -428,7 +430,7 @@ void main() {
       await chercher(t, 'Infirmier Général');
       await cliquer(t, find.byTooltip('Consulter').first);
       await t.pump(const Duration(seconds: 1));
-      for (final x in ['213/10/CNT/DA/2023', '26/10/2023', 'Mission 1 — Contrôler le personnel', '95 % des retards constatés et notifiés', 'Mission 5 — Représenter la clinique et faire le planning du personnel paramédical', 'Au moins 12 staffs cliniques par an']) {
+      for (final x in ['213/10/CNT/DA/2023', '26/10/2023', 'Mission 1 — Contrôler le personnel', '95 % des retards constatés et notifiés', 'Mission 5 — Représenter la clinique au besoin aux différentes réunions avec la DDS', 'Au moins 12 staffs cliniques effectués/an', 'Activité 20 : Signaler les pannes', 'Activité 8 : Faire la visite des patients']) {
         expect(texteAffiche(t).contains(sansEspaces(x).toLowerCase()), isTrue, reason: x);
       }
       expect(find.text('Aucun indicateur chiffré au document.'), findsWidgets);
@@ -473,25 +475,183 @@ void main() {
       await t.tap(find.widgetWithText(BoutonSigh, 'Enregistrer'));
       await t.pump(const Duration(milliseconds: 400));
       final comptable = col.toutes.firstWhere((x) => x['intitule'] == 'Comptable');
-      fichesEgales(comptable, obj(obj(obj(f['modification'])['enregistre'])['fiche']), ignores: {'id'});
+      fichesEgales(comptable, obj(obj(obj(f['modification'])['enregistre'])['fiche']), ignores: {'id', 'resumeRiche'});
       // archivage
       await chercher(t, 'Responsable qualité');
       await archiverLigne(t, 'Doublon');
       expect(col.toutes.firstWhere((x) => x['intitule'] == 'Responsable qualité')['statut'], 'archive');
-      expect(col.toutes.length, n0 + 1, reason: 'jamais supprimée (RG-14)');
+      expect(col.toutes.length, n0 + 1, reason: 'jamais supprimée');
       await chercher(t, '');
       kpisIdentiques(t, obj(f['archivage'])['kpis']);
       await t.pump(const Duration(seconds: 10));
     });
 
-    testWidgets('impression : la description de poste en quatre parties', (t) async {
+    testWidgets('impression : la description de poste en quatre parties, mise en page du modèle papier', (t) async {
       final m = poste({'fichesPoste': jeu('fichesPoste')});
       await ouvrir(t, m, 'm10-fiches-poste');
       await chercher(t, 'Infirmier Général');
       await cliquer(t, find.byTooltip('Imprimer la fiche de poste').first);
       expect(find.text('DESCRIPTION DE POSTE'), findsWidgets);
-      for (final x in ['I — Identification du poste', 'II — Missions, activités et tâches', 'III — Relations fonctionnelles et environnement de travail', 'IV — Compétences et qualifications requises', 'Mission 1 : Contrôler le personnel']) {
+      for (final x in [
+        'I- IDENTIFICATION DU POSTE',
+        'II- MISSIONS, ACTIVITES ET TACHES',
+        'III- RELATIONS FONCTIONNELLES ET ENVIRONNEMENT DE TRAVAIL',
+        'IV- COMPETENCES ET QUALIFICATIONS REQUISES',
+        'ELABORATION',
+        'MISE A JOUR',
+        'INTITULE DU POSTE',
+        'NUMERO D’ARCHIVAGE',
+        'INFIRMIER GÉNÉRAL (IG)',
+        '213/10/CNT/DA/2023',
+        'STRUCTURE DE RATTACHEMENT',
+        'NIVEAU HIERARCHIQUE',
+        'STATUT DU TITULAIRE',
+        'TEXTES REGLEMENTAIRES LIES AU POSTE',
+        'Résumé succinct du poste',
+        'MISSIONS',
+        'ACTIVITES ET TACHES',
+        'RESULTATS ATTENDUS',
+        'Mission 1 :',
+        'Contrôler le personnel',
+        'Activité 8 : Surveiller l’utilisation de portable durant le service',
+        'AU PLAN INTERNE',
+        'AU PLAN EXTERNE',
+        'POSTE ET ENTITES',
+        'MOYENS DE CONTACT',
+        '2- ENVIRONNEMENT ET MOYENS DE TRAVAIL',
+        'DIPLOMES ATTENDUS',
+        'COMPETENCES TECHNIQUES (SAVOIR-FAIRE)',
+        'SAVOIR-ETRE'
+      ]) {
         expect(find.textContaining(x), findsWidgets, reason: x);
+      }
+      await t.pump(const Duration(seconds: 10));
+    });
+
+    testWidgets('impression de la fiche du document « Directrice Administrative » : numéros du document gardés (29 en double, mission 6 sans activité), aucune signature inventée', (t) async {
+      final m = poste({'fichesPoste': jeu('fichesPoste')});
+      await ouvrir(t, m, 'm10-fiches-poste');
+      await chercher(t, 'Assistant(e) de Direction');
+      await cliquer(t, find.byTooltip('Imprimer la fiche de poste').first);
+      expect(find.text('DESCRIPTION DE POSTE'), findsWidgets);
+      for (final x in [
+        'Mission 1 :',
+        'Mission 5 :',
+        'Mission 6 :',
+        'Accomplir toutes tâches conviées par la hiérarchie',
+        'Activité 29 : Faire les petites commandes et les petites dépenses urgentes sur avis de la DA',
+        'Activité 28 : Assurer l’intérim de la DA',
+        'Activité 29 : Être le porte-parole de la clinique',
+        '245',
+        '01/12/2023',
+        'Décideur',
+        'DAF',
+        'Bac G2',
+        'Licence en comptabilité',
+        'SYSCOHADA',
+      ]) {
+        expect(find.textContaining(x), findsWidgets, reason: x);
+      }
+      expect(find.text('Mission 4 :'), findsNothing, reason: 'le document saute la mission 4 : le logiciel ne la crée pas');
+      expect(find.textContaining('Signature'), findsNothing, reason: 'le modèle papier ne porte aucune signature');
+      await t.pump(const Duration(seconds: 10));
+    });
+
+    testWidgets('impression d’une fiche à rédiger : les rubriques sont dites « À renseigner », jamais inventées', (t) async {
+      final m = poste({'fichesPoste': jeu('fichesPoste')});
+      await ouvrir(t, m, 'm10-fiches-poste');
+      await chercher(t, 'Comptable');
+      await cliquer(t, find.byTooltip('Imprimer la fiche de poste').first);
+      expect(find.textContaining('À renseigner'), findsWidgets);
+      expect(find.textContaining('Mission 1'), findsNothing);
+      expect(find.textContaining('IV- COMPETENCES ET QUALIFICATIONS REQUISES'), findsWidgets);
+      await t.pump(const Duration(seconds: 10));
+    });
+
+    testWidgets('création : les rubriques du formulaire suivent le modèle papier, dans le même ordre, et le texte des missions devient des missions', (t) async {
+      final m = poste({'fichesPoste': jeu('fichesPoste')});
+      await ouvrir(t, m, 'm10-fiches-poste');
+      final col = m.collection('fichesPoste');
+      await cliquer(t, find.widgetWithText(BoutonSigh, 'Nouvelle fiche de poste').first);
+      final ordre = [
+        'I. Identification du poste',
+        'Date d’élaboration',
+        'Date de mise à jour',
+        'Intitulé du poste',
+        'Numéro d’archivage',
+        'Structure de rattachement',
+        'Niveau hiérarchique : N',
+        'Niveau hiérarchique : N+1',
+        'Niveau hiérarchique : N−1',
+        'Statut du titulaire',
+        'Textes réglementaires liés au poste',
+        'Résumé succinct du poste',
+        'II. Missions, activités et tâches',
+        'Missions, activités et résultats attendus',
+        'III. Relations fonctionnelles et environnement de travail',
+        'Au plan interne : poste et entités',
+        'Au plan interne : moyens de contact',
+        'Au plan externe : entités',
+        'Au plan externe : moyens de contact',
+        'Environnement de travail : lieux',
+        'Environnement et moyens de travail',
+        'IV. Compétences et qualifications requises',
+        'Diplômes attendus',
+        'Compétences techniques (savoir-faire)',
+        'Savoir-être',
+      ];
+      final ys = <double>[];
+      for (final l in ordre) {
+        final f = find.textContaining(RegExp(r'^[IV]+\. ').hasMatch(l) ? l.toUpperCase() : l, findRichText: true);
+        expect(f, findsWidgets, reason: l);
+        ys.add(t.getTopLeft(f.first).dy);
+      }
+      // l'ordre vertical (par rangée de la grille) ne recule jamais d'une rubrique à la suivante
+      for (var i = 1; i < ys.length; i++) {
+        expect(ys[i] >= ys[i - 1] - 0.5, isTrue, reason: '${ordre[i]} doit suivre ${ordre[i - 1]}');
+      }
+      // un texte de missions qui n'est pas du modèle est REFUSÉ en le nommant : rien n'est écrit
+      final n0 = col.toutes.length;
+      poser(t, {'intitule': 'Responsable qualité', 'rattachement': 'Direction', 'resume': 'Suivre la qualité.', 'missionsTexte': 'Activité 1 : saluer'});
+      await t.tap(find.widgetWithText(BoutonSigh, 'Créer'));
+      await t.pump(const Duration(milliseconds: 300));
+      expect(find.text('Le formulaire comporte des erreurs.'), findsWidgets);
+      expect(find.textContaining('FICHE_POSTE_ACTIVITE_SANS_MISSION'), findsWidgets);
+      expect(col.toutes.length, n0);
+      poser(t, {'missionsTexte': 'Mission 1 : Suivre la qualité\nActivité 1 : relever les indicateurs\nActivité 2 : rendre compte\nRésultat attendu : 100 % des relevés faits'});
+      await t.tap(find.widgetWithText(BoutonSigh, 'Créer'));
+      await t.pump(const Duration(milliseconds: 400));
+      expect(col.toutes.length, n0 + 1);
+      final nouvelle = col.toutes.first;
+      expect(nouvelle.containsKey('missionsTexte'), isFalse, reason: 'le texte du formulaire n’est jamais enregistré');
+      final ms = rhaMissionsDeFiche(nouvelle);
+      expect(ms.length, 1);
+      expect(ms.first['mission'], 'Suivre la qualité');
+      expect(ms.first['activites'], ['relever les indicateurs', 'rendre compte']);
+      expect(ms.first['indicateurs'], ['100 % des relevés faits']);
+      await t.pump(const Duration(seconds: 10));
+    });
+
+    testWidgets('modification : le formulaire reprend les missions de la fiche et les réenregistre sans perte (numéros du document compris)', (t) async {
+      final m = poste({'fichesPoste': jeu('fichesPoste')});
+      await ouvrir(t, m, 'm10-fiches-poste');
+      final col = m.collection('fichesPoste');
+      final avant = col.toutes.firstWhere((x) => x['intitule'] == 'Assistant(e) de Direction');
+      final missionsAvant = [for (final x in rhaMissionsDeFiche(avant)) {...x}];
+      await chercher(t, 'Assistant(e) de Direction');
+      await cliquer(t, find.byTooltip('Modifier').first);
+      await t.tap(find.widgetWithText(BoutonSigh, 'Enregistrer'));
+      await t.pump(const Duration(milliseconds: 400));
+      final apres = col.toutes.firstWhere((x) => x['intitule'] == 'Assistant(e) de Direction');
+      expect(apres.containsKey('missionsTexte'), isFalse);
+      final missionsApres = rhaMissionsDeFiche(apres);
+      expect(missionsApres.length, missionsAvant.length);
+      final na = fdpNumerosActivites(missionsAvant), nb = fdpNumerosActivites(missionsApres);
+      for (var i = 0; i < missionsAvant.length; i++) {
+        expect(missionsApres[i]['mission'], missionsAvant[i]['mission']);
+        expect(missionsApres[i]['activites'], missionsAvant[i]['activites']);
+        expect(missionsApres[i]['indicateurs'], missionsAvant[i]['indicateurs']);
+        expect(nb[i], na[i]);
       }
       await t.pump(const Duration(seconds: 10));
     });
@@ -696,7 +856,9 @@ void main() {
       }
       for (final l in (obj((obj(d['ecran'])['tableaux'] as List).first)['lignes'] as List).cast<List>()) {
         for (final cel in l) {
-          expect(find.textContaining('$cel'), findsWidgets, reason: 'règle : $cel');
+          // La maquette écrit le NOM du signataire de la note de service ; le poste n'écrit que sa qualité (le nom se lit au dossier du personnel).
+          final texte = '$cel'.replaceAll('BASSONGUI C. Séko Y., Directeur Médical', 'Directeur Médical').replaceAll('BASSONGUI Chabi Séko, Directeur Médical', 'Directeur Médical');
+          expect(find.textContaining(texte), findsWidgets, reason: 'règle : $cel');
         }
       }
       // le classement par fonction : ordre de la maquette
@@ -782,7 +944,7 @@ void main() {
       });
     }
 
-    testWidgets('onglet Congés : « Type » et « Jours » sont lus sous les bons noms (E621), pas « — » partout', (t) async {
+    testWidgets('onglet Congés : « Type » et « Jours » sont lus sous les bons noms, pas « — » partout', (t) async {
       await ouvrir(t, complet(), 'm10-employe-profil', horloge: aout);
       await choisir(t, 'EMP18');
       await cliquer(t, find.text('Présences & congés').last);

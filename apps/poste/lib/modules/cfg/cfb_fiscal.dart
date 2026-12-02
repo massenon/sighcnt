@@ -10,6 +10,7 @@ import '../../shell/contexte_ecran.dart';
 import 'cfa_commun.dart';
 import 'cfb_commun.dart';
 import 'cfb_configuration_fiscale.dart';
+import 'cfb_numerotation.dart';
 
 const _mono = 'LiberationMono';
 
@@ -46,14 +47,14 @@ class EcranFiscalite extends StatefulWidget with EcranMaquette {
   String get description => 'Identité fiscale de l’établissement (vérifiée et validée), numérotation des documents et calendrier des obligations.';
   @override
   String get regle =>
-      'L’identité légale se vérifie et se valide à la première configuration, puis se modifie par versions datées : une pièce émise garde l’en-tête de sa date. La validation appartient à la Direction ou à l’administrateur système ; elle est journalisée (RG-12) et ne modifie aucune valeur.';
+      'L’identité légale se vérifie et se valide à la première configuration, puis se modifie par versions datées : une pièce émise garde l’en-tête de sa date. La validation appartient à la Direction ou à l’administrateur système ; elle est journalisée et ne modifie aucune valeur.';
 
   @override
   State<EcranFiscalite> createState() => _EtatFiscalite();
 }
 
 /// Les champs que `cfg-fiscalite` écrit (`CHAMPS_FISCAUX`).
-const List<String> champsFiscaux = ['forme', 'ifu', 'rccm', 'autorisation', 'bp', 'devise', 'codeDevise', 'regimeTva'];
+const List<String> champsFiscaux = ['forme', 'ifu', 'rccm', 'autorisation', 'bp', 'devise', 'codeDevise', 'regimeTva', 'coordonneesBancaires'];
 
 class _EtatFiscalite extends State<EcranFiscalite> {
   ControleurFormulaire? _f;
@@ -93,17 +94,23 @@ class _EtatFiscalite extends State<EcranFiscalite> {
           nom: 'regimeTva',
           libelle: 'Régime de TVA',
           col: ColChamp.tiers,
-          aide: 'Porté tel qu’affiché ; le MECeF applique l’exonération relevée sur la facture de référence (divergence signalée, E2272).'),
+          aide: 'Porté tel qu’affiché ; le MECeF applique l’exonération relevée sur la facture de référence.'),
+      const ChampDef(
+          nom: 'coordonneesBancaires',
+          libelle: 'Coordonnées bancaires (facultatif)',
+          col: ColChamp.plein,
+          aide: 'Banque, guichet, numéro de compte, clé RIB et domiciliation, tels que sur le relevé d’identité bancaire de la clinique. Vide par défaut ; imprimé en pied de la facture normalisée s’il est renseigné.'),
     ], {
       'nom': i.nom,
       'forme': i.forme,
       'ifu': i.ifu,
       'rccm': i.rccm,
-      'autorisation': i.autorisation,
+      'autorisation': i.autorisationOuverture,
       'bp': i.bp,
       'devise': i.devise,
       'codeDevise': i.codeDevise,
       'regimeTva': i.regimeTva,
+      'coordonneesBancaires': i.coordonneesBancaires ?? '',
     });
   }
 
@@ -192,16 +199,8 @@ class _EtatFiscalite extends State<EcranFiscalite> {
                   ]),
                 ])),
             CarteSigh(titre: 'Versions de l’identité légale', child: _tableVersions(cf)),
-            CarteSigh(
-                titre: 'Numérotation des documents',
-                child: MiniTableauSigh(colonnes: [
-                  ColonneMini('Type de document', (x) => '${x['type']}'),
-                  ColonneMini('Préfixe', (x) => '${x['prefixe']}', rendu: (x) => _mono12('${x['prefixe']}')),
-                  ColonneMini('Format', (x) => '${x['format']}'),
-                  ColonneMini('Séquence', (x) => '${x['sequence']}'),
-                ], lignes: [
-                  for (final n in cfbNumerotation(c.aujourdhui.year)) {'type': n.$1, 'prefixe': n.$2, 'format': n.$3, 'sequence': n.$4}
-                ])),
+            // Parité SIGH-CBG (29/11/2026) : le référentiel de numérotation UNIQUE, administrable sous geste réservé, remplace le tableau figé de la maquette.
+            CarteNumerotation(c: c),
             CarteSigh(
                 titre: 'Obligations déclaratives (dérivées des obligations en vigueur)',
                 child: MiniTableauSigh(colonnes: [
@@ -570,7 +569,7 @@ class _EtatComptabilite extends State<EcranComptabilite> {
         titre: 'Confirmer : ${o['libelle']}',
         taille: TailleModale.md,
         corps: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-          const NoteSigh('La confirmation est signée (votre compte, la date et l’heure), journalisée (RG-12) et versionnée par date : la version « à confirmer » part à l’historique, elle n’est pas réécrite.',
+          const NoteSigh('La confirmation est signée (votre compte, la date et l’heure), journalisée et versionnée par date : la version « à confirmer » part à l’historique, elle n’est pas réécrite.',
               icone: LucideIcons.shieldCheck),
           const SizedBox(height: 12),
           FormulaireSigh(controleur: f),
@@ -818,10 +817,10 @@ class _EtatComptabilite extends State<EcranComptabilite> {
                   ('Report d’échéance', 'Une échéance tombant un samedi ou un dimanche est reportée au jour ouvrable suivant.'),
                   ('Déclaration préalable', '${nombre(cal.where((e) => e['declaration'] != null).length)} obligations exigent une déclaration avant paiement : elle est signalée à l’échéance.'),
                   ('Versions datées', 'Une obligation modifiée ou retirée garde sa version antérieure à l’historique ; les échéances payées ne bougent jamais.'),
-                  ('Équilibre des écritures', 'RG-10 : aucune écriture ne se valide si le débit ne balance pas le crédit.'),
+                  ('Équilibre des écritures', 'Aucune écriture ne se valide si le débit ne balance pas le crédit.'),
                   ('Continuité de l’exercice', 'Le logiciel ne se clôture pas en fin d’année : verrouiller une période empêche d’y saisir, pas d’y lire.'),
                   ('Valorisation des sorties', 'Paramétrable, prix de vente par défaut, conformément à l’annotation du 30/12/2024.'),
-                  ('Journalisation', 'RG-12 : chaque paiement validé, chaque version et chaque validation porte son auteur et sa date.'),
+                  ('Journalisation', 'Chaque paiement validé, chaque version et chaque validation porte son auteur et sa date.'),
                 ])),
             cfaSource(
                 'Précisions du comptable de la clinique (réunion du 19 août 2026), validation et versions datées en base.'),

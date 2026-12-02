@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sigh_domaine/sigh_domaine.dart';
 
+import '../../core/service_parametres.dart' show seuilClinique;
 import '../../donnees/magasin.dart';
 import '../../donnees/parametres_clinique_poste.dart';
 import '../../impression/apercu.dart';
@@ -41,7 +42,7 @@ class EcranLotsStock extends StatelessWidget with EcranMaquette {
   }
 
   static String _regle(String delai) =>
-      'RG-05 — le rangement applique le principe FEFO (premier périmé, premier sorti). Les alertes sont déclenchées automatiquement $delai avant échéance (paramètre de clinique daté, écran « Règles métier versionnées »). Les produits périmés sont retournés aux fournisseurs habilités (CAME, SoBAPS) et la perte est valorisée en comptabilité.';
+      'Le rangement applique le principe FEFO (premier périmé, premier sorti). Les alertes sont déclenchées automatiquement $delai avant échéance (paramètre de clinique daté, écran « Règles métier versionnées »). Les produits périmés sont retournés aux fournisseurs habilités (CAME, SoBAPS) et la perte est valorisée en comptabilité.';
 
   @override
   List<Widget> actionsEntete(BuildContext context) => [
@@ -95,10 +96,10 @@ class EcranLotsStock extends StatelessWidget with EcranMaquette {
               ], lignes: perimes)),
             ],
             signatures: const [
-              Signature('Le Pharmacien', nom: pharmacien),
-              Signature('Le Gestionnaire de Stock', nom: gestionnaireStock),
-              Signature('La Directrice Administrative',
-                  nom: directriceAdministrativeStock),
+              Signature('Le Pharmacien', qualite: PaiQualite.pharmacien),
+              Signature('Le Gestionnaire de Stock', qualite: PaiQualite.gestionnaireStock),
+              Signature('La Direction',
+                  qualite: PaiQualite.daf),
             ],
             reference:
                 PieceA4.reference_(auj, ImpressionPoste.prochainNumero()),
@@ -134,8 +135,8 @@ class EcranLotsStock extends StatelessWidget with EcranMaquette {
                   : 'Ce lot doit être servi selon le principe FEFO (premier périmé, premier sorti).'),
             ],
             signatures: const [
-              Signature('Le Pharmacien', nom: pharmacien),
-              Signature('Le Gestionnaire de Stock', nom: gestionnaireStock),
+              Signature('Le Pharmacien', qualite: PaiQualite.pharmacien),
+              Signature('Le Gestionnaire de Stock', qualite: PaiQualite.gestionnaireStock),
             ],
             reference:
                 PieceA4.reference_(auj, ImpressionPoste.prochainNumero()),
@@ -198,7 +199,7 @@ class EcranLotsStock extends StatelessWidget with EcranMaquette {
               rendu: (_, l) {
                 final j = joursAvantPeremption(auj, l['datePeremption']);
                 final preavis = preavisPeremptionPoste(c.magasin, auj);
-                return badgeEcheance(j, texteEcheance(j, preavis: preavis), preavis: preavis);
+                return badgeEcheance(j, texteEcheance(j, preavis: preavis), preavis: preavis, urgent: seuilClinique(c.magasin, 'stock.delaiEcheanceUrgenteJours', auj));
               }),
           ColonneTableau(
               cle: 'quantiteRestante',
@@ -214,7 +215,7 @@ class EcranLotsStock extends StatelessWidget with EcranMaquette {
               texte: (l) => _libellesStatutLot[statutDuLot(c.magasin, l, auj)]!,
               rendu: (_, l) {
                 final s = statutDuLot(c.magasin, l, auj);
-                return statutBadge(s == 'actif' ? 'normal' : s);
+                return badgeEtat(s == 'actif' ? 'normal' : s);
               }),
         ],
         filtres: [

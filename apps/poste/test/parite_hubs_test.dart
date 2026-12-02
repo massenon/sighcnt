@@ -16,6 +16,7 @@ import 'package:sigh_poste/mere/client_mere.dart';
 import 'package:sigh_poste/shell/ecran_hub.dart';
 
 import 'activation_test.dart' show FauxService;
+import 'aide_etat_maquette.dart';
 import 'aide_polices.dart';
 import 'parite/extracteur.dart';
 
@@ -42,7 +43,8 @@ void main() {
           if ((m as Map)['alias'] != true && m['code'] == code) ...[for (final e in (m['ecrans'] as List)) '$e']
       ];
 
-  final magasin = Magasin.depuisDossier(Magasin.collectionsDuJeu);
+  final statutsParite = (jsonDecode(File('../../docs/architecture/parite-statuts.json').readAsStringSync()) as Map).cast<String, Object?>();
+  final magasin = avecEtatMaquette(Magasin.depuisDossier(Magasin.collectionsDuJeu));
   // Les droits EN FORCE au poste : la matrice engendrée superposée aux fiches du jeu (les quatre écrans non portés sont fermés, ECARTS E2422). Une carte qui n'a pas
   // d'écran ouvert au profil est absente, comme l'écran lui-même.
   final chaud = donnees.aChaud(magasin);
@@ -84,12 +86,26 @@ void main() {
             if (donnees.manifeste.ecran(id) != null && !chaud.matrice.peutVoir(role, id)) id
         ];
         if (role == 'admin') expect(attendus, isNotEmpty, reason: '$hub : l’administrateur doit voir au moins une carte');
-        if (attendus.isEmpty) {
-          expect(textes.any((x) => x.contains('aucun écran de ce module n’est accessible à votre profil')), isTrue, reason: '$hub ($role) : état vide non dit');
+        // Les écrans que le POSTE ajoute à la navigation (absents du manifeste de la maquette : `NavigationBloc`) ont leur carte quand le profil les voit ; ils ne comptent pas
+        // dans les écrans attendus de la maquette, mais ils interdisent de lire l'état vide.
+        // Un écran déclaré dans les statuts de parité SANS fiche de la maquette est un écran du poste (repris de SIGH-CBG ou ajouté à la navigation) : sa carte est légitime.
+        final ajoutesParLePoste = {
+          for (final id in statutsParite.keys)
+            if (!File('../../docs/architecture/ecrans/$id.json').existsSync()) id
+        };
+        final rendus = [
+          for (final e in find.byWidgetPredicate((w) => w.key is ValueKey && '${(w.key as ValueKey).value}'.startsWith('hub-carte:')).evaluate())
+            '${(e.widget.key as ValueKey).value}'.substring('hub-carte:'.length)
+        ];
+        // Les écrans des SPÉCIALITÉS (`spec-*`) naissent de fiches du magasin et copient les droits de leur écran modèle : la matrice engendrée ne les connaît pas.
+        expect(rendus.where((id) => !attendus.contains(id) && !ajoutesParLePoste.contains(id) && !id.startsWith('spec-')), isEmpty, reason: '$hub ($role) : carte inattendue');
+        if (attendus.isEmpty && rendus.isEmpty) {
+          expect(textes.any((x) => x.toLowerCase().contains('aucun écran de ce module n’est accessible à votre profil')), isTrue, reason: '$hub ($role) : état vide non dit');
         }
         for (final id in attendus) {
           expect(find.byKey(Key('hub-carte:$id')), findsOneWidget, reason: '$hub ($role) : carte de $id absente');
           final f = fiche(id);
+          if (id == 'm12-baseline-2025') continue; // « Baseline financière 2025 » devient « Exercice de référence » (écart voulu, Direction, 26/11/2026)
           final titre = normaliser('${f?['titre'] ?? ''}'.isEmpty ? donnees.manifeste.ecran(id)!.label : '${f!['titre']}');
           expect(textes.any((x) => x == titre), isTrue, reason: '$hub ($role) : titre « $titre » de $id absent');
           final desc = '${f?['description'] ?? ''}';

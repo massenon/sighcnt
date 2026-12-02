@@ -39,9 +39,22 @@ class PanneauCompletTest extends TestCase
         }
     }
 
+    public function test_la_page_des_comptes_porte_la_carte_sms_du_relais_sans_numero_ni_texte(): void
+    {
+        // Manuel de configuration, 3.16 : « la carte SMS du relais compte les SMS en file puis envoyés, sans jamais montrer un numéro ni un texte ».
+        DB::table('relais_sms')->insert(['id' => 'sms-1', 'type' => 'rappel', 'etat' => 'planifie', 'heure_envoi' => 1, 'numero' => '+22900000001', 'texte' => 'TEXTE-SECRET-A-NE-JAMAIS-MONTRER', 'numero_masque' => '+229 ** ** 00 01', 'longueur' => 40, 'tentatives' => 0, 'jour' => '2026-11-29', 'cree' => 1, 'maj' => 1]);
+        $u = $this->admin();
+        $this->actingAs($u)->get(route('panneau.superadmin'))
+            ->assertOk()
+            ->assertSee('SMS du relais')
+            ->assertSee('En file d’attente')
+            ->assertSee('1 planifié(s)')
+            ->assertDontSee('TEXTE-SECRET-A-NE-JAMAIS-MONTRER')
+            ->assertDontSee('+22900000001');
+    }
+
     public function test_la_surveillance_leve_puis_resout_une_alerte_et_la_journalise(): void
     {
-        config(['relais.seuil_battement_ms' => 60000]);
         Surveillance::evaluer();
         $this->assertDatabaseHas('relais_alertes', ['type' => 'battement', 'fin' => null]);
         $this->assertDatabaseHas('relais_audit', ['acteur' => 'système', 'action' => 'alerte_battement']);

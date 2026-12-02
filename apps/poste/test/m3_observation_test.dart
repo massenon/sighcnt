@@ -16,6 +16,9 @@ import 'parite/extracteur.dart';
 /// a affiché ou écrit.
 Map<String, Object?> obs() => carte(vecteurs['observation']);
 
+/// Les lignes d'un tableau du vecteur de la maquette SANS la colonne des cases de sélection (lot EXP : vide, en tête) ; le tableau du poste la porte à part.
+List<List> sansCase(Object? lignes) => [for (final l in (lignes as List)) (l as List).sublist(1)];
+
 Magasin magasinEssai() {
   final a = carte(vecteurs['admissions']);
   return Magasin({
@@ -47,7 +50,7 @@ void main() {
     }
     expect(affiche(t, (e['notes'] as List).single as String), isTrue, reason: 'le dépassement des 24 h est SIGNALÉ');
     final tableaux = liste(e['tableaux']);
-    for (final l in (tableaux[0]['lignes'] as List)) {
+    for (final l in sansCase(tableaux[0]['lignes'])) {
       final cellules = (l as List).cast<String>();
       final bande = sansEspaces(ligneDe(t, cellules[0]).join('|'));
       for (final x in cellules) {
@@ -55,7 +58,7 @@ void main() {
       }
     }
     final vues = <String, int>{};
-    for (final l in (tableaux[1]['lignes'] as List)) {
+    for (final l in sansCase(tableaux[1]['lignes'])) {
       final cellules = (l as List).cast<String>();
       final ref = cellules[0];
       final bande = sansEspaces(ligneDe(t, ref, rang: vues[ref] ?? 0).join('|')).replaceAll('|', '');
@@ -64,7 +67,7 @@ void main() {
       }
     }
     // l'ordre : entrée décroissante
-    final ys = [for (final l in (tableaux[1]['lignes'] as List)) t.getTopLeft(find.text((l as List)[0] as String)).dy];
+    final ys = [for (final l in sansCase(tableaux[1]['lignes'])) t.getTopLeft(find.text((l as List)[0] as String)).dy];
     expect(ys, orderedEquals([...ys]..sort()));
     expect(find.text('OBS-2026-0007'), findsNothing, reason: 'l\'observation archivée n\'est pas au registre');
     for (final o in (e['onglets'] as List).cast<String>()) {
@@ -75,7 +78,7 @@ void main() {
   cas('l\'onglet « Séjours clos » porte l\'issue de chaque séjour (badge de l\'orientation)', (t) async {
     await ouvrir(t, magasinEssai(), 'm3-observation');
     await toucher(t, find.text('Séjours clos').last);
-    final clos = (liste(carte(obs()['ecran'])['closTableaux'])[1]['lignes'] as List);
+    final clos = sansCase(liste(carte(obs()['ecran'])['closTableaux'])[1]['lignes']);
     for (final l in clos) {
       final cellules = (l as List).cast<String>();
       final bande = sansEspaces(ligneDe(t, cellules[0]).join('|')).replaceAll('|', '');
@@ -104,7 +107,7 @@ void main() {
     for (final lib in ['Relever les constantes', 'Prescrire', 'Imprimer la feuille', 'Décider de l’orientation']) {
       expect(find.widgetWithText(BoutonSigh, lib), findsOneWidget, reason: lib);
     }
-    final tab = ((f['tables'] as List).single as Map)['lignes'] as List;
+    final tab = sansCase(((f['tables'] as List).single as Map)['lignes']);
     for (final l in tab) {
       final cellules = (l as List).cast<String>();
       final bande = sansEspaces(ligneDe(t, cellules[0]).join('|'));
@@ -200,14 +203,15 @@ void main() {
     expect((col.parId('OBS0003')!['constantes'] as List).length, 3, reason: 'champs obligatoires vides : rien n\'est écrit');
     await saisir(t, 'heure', '09:45');
     await saisir(t, 'temperature', '38.2');
-    await saisir(t, 'tension', '11/7');
+    await saisir(t, 'tensionSys', '11');
+    await saisir(t, 'tensionDia', '7');
     await saisir(t, 'pouls', '90');
     await toucher(t, find.widgetWithText(BoutonSigh, 'Enregistrer le relevé'));
     final cs = (col.parId('OBS0003')!['constantes'] as List).cast<Map>();
     expect(cs.length, 4);
     final att = ((carte(r['enregistre'])['constantes'] as List).last as Map);
     final n = cs.last;
-    for (final k in ['heure', 'temperature', 'tension', 'pouls', 'spo2', 'observation']) {
+    for (final k in ['heure', 'temperature', 'tensionSys', 'tensionDia', 'pouls', 'spo2', 'observation']) {
       expect(n[k], att[k], reason: k);
     }
     for (final ligne in ((carte(r['enregistre'])['toasts'] as List).single as List).cast<String>()) {
@@ -245,7 +249,7 @@ void main() {
     expect(m.collection('admissions').toutes, isEmpty);
     expect(find.text('Orientation enregistrée — Sortie définitive — retour à domicile.'), findsOneWidget);
     expect(m.collection('audit').actives.any((l) => l['action'] == 'Orientation d’observation' && l['reference'] == 'OBS-2026-0003'), isTrue,
-        reason: 'RG-12 : la décision est journalisée');
+        reason: 'La décision est journalisée');
   });
 
   cas('orientation « hospitalisation complète » : une admission s\'ouvre (origine = l\'observation), les deux restent distinctes ; annuler défait les deux', (t) async {
@@ -274,7 +278,7 @@ void main() {
     }
     await toucher(t, find.text('Annuler'));
     expect(col.parId('OBS0001')!['statutObservation'], 'en_cours');
-    expect(adm.actives, isEmpty, reason: 'l\'annulation archive l\'admission ouverte (RG-14)');
+    expect(adm.actives, isEmpty, reason: 'l\'annulation archive l\'admission ouverte');
   });
 
   cas('prescription pendant l\'observation : l\'ordonnance, la demande d\'analyse (secteur = l\'unité) et la facture naissent d\'un geste ; rien de choisi → refus dit', (t) async {
@@ -308,7 +312,7 @@ void main() {
     expect(find.textContaining('transmise.'), findsOneWidget);
   });
 
-  cas('droits : un profil en lecture voit la surveillance mais n\'a ni « Mettre en observation », ni relevé, ni orientation (E372)', (t) async {
+  cas('droits : un profil en lecture voit la surveillance mais n\'a ni « Mettre en observation », ni relevé, ni orientation', (t) async {
     await ouvrir(t, magasinEssai(), 'm3-observation', role: 'reception');
     expect(affiche(t, 'Occupation des unités d’observation'), isTrue);
     expect(find.widgetWithText(BoutonSigh, 'Mettre en observation'), findsNothing);

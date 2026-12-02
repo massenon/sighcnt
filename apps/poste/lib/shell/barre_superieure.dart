@@ -1,13 +1,40 @@
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:sigh_domaine/sigh_domaine.dart' show IdentiteClinique, daTexteRappel;
 
 import '../core/config_poste.dart';
 import '../core/jetons_shell.dart';
 import '../sync/etat_sync.dart';
+import 'modal_synchronisation.dart' show iconeVoyant;
 import 'centre_notifications.dart';
 import 'logo_clinique.dart';
 import 'menus_barre.dart' show initialesDe;
+
+/// L'invite de la recherche n'est jamais coupée : la phrase entière quand elle tient (mesurée dans la police de la barre), sinon sa forme courte « Rechercher… ».
+const String inviteRechercheLongue = 'Rechercher un patient, un produit, un employé, un écran…';
+const String inviteRechercheCourte = 'Rechercher…';
+const TextStyle _styleInvite = TextStyle(color: JetonsShell.navy200, fontSize: 14);
+
+/// L'invite pour une case de recherche de [largeur] (intérieur de la case) : loupe (16), écart (8), « Ctrl K » (environ 44) déduits.
+String inviteRecherche(double largeur, {TextStyle style = _styleInvite}) {
+  final p = TextPainter(text: TextSpan(text: inviteRechercheLongue, style: style), textDirection: TextDirection.ltr, maxLines: 1)..layout();
+  final tient = p.width <= largeur - 16 - 8 - 48;
+  p.dispose();
+  return tient ? inviteRechercheLongue : inviteRechercheCourte;
+}
+
+/// La largeur maximale du nom et du rôle dans le bloc du profil.
+const double largeurNomProfil = 160;
+
+/// Sous cette largeur de BARRE (téléphone, petite tablette), la marque ne garde que son logo, le profil que son avatar et la recherche que sa loupe : le texte n'y tient pas.
+const double largeurBarreCompacte = 900;
+
+/// Sous cette largeur de barre, « Actions » ne garde que son icône (infobulle « Actions rapides ») et la marque se resserre.
+const double largeurBarreEtroite = 1440;
+
+/// Sous cette largeur de case, la recherche ne montre que sa loupe.
+const double _largeurRechercheComplete = 80;
 
 /// Barre supérieure de la maquette (`#app-topbar`, 56 px, fond navy-950) : marque, recherche globale (Ctrl K), Actions, plein écran, pastille d'état,
 /// cloche, profil. Même ordre, mêmes gabarits. Chaque bouton AGIT : la barre ne décide de rien, elle appelle ce que la coque lui donne (recherche,
@@ -27,11 +54,15 @@ class BarreSuperieure extends StatelessWidget {
       this.surPleinEcran,
       this.pleinEcran,
       this.surNotifications,
+      this.surSynchro,
       this.surProfil,
       this.installation,
       this.surInstallation,
+      this.demandesAcces,
+      this.surDemandesAcces,
       this.selecteurExercice,
-      this.decisions});
+      this.decisions,
+      this.boutonCaisse});
   final ConfigPoste config;
   final SourceEtatSync etatSync;
   final String nomRole;
@@ -47,12 +78,23 @@ class BarreSuperieure extends StatelessWidget {
   final CentreNotifications? centre;
   final VoidCallback? surRecherche, surActions, surPleinEcran, surNotifications, surProfil;
 
+  /// L'icône de synchronisation, à côté de la cloche : ouvre la fenêtre « Synchronisation ». Absente : l'icône n'est pas posée.
+  final VoidCallback? surSynchro;
+
   /// L'assistant de première installation : tant qu'il est en cours, une pastille « Configurations à faire » rouvre sa modale (administrateur seulement).
   final ValueListenable<bool>? installation;
   final VoidCallback? surInstallation;
 
+  /// Le nombre de demandes d'accès en attente (poste mère) : un bouton (icône et pastille) ouvre l'écran « Demandes d'accès ». La coque ne le pose qu'à qui détient le geste « Gérer l'appairage » ;
+  /// il est absent quand aucune demande n'attend (une commande interdite ou sans objet est absente, pas grisée).
+  final ValueListenable<int>? demandesAcces;
+  final VoidCallback? surDemandesAcces;
+
   /// Le sélecteur d'exercice, posé SEULEMENT sur les écrans qui ont une notion d'année (règle `cpcAExercice`).
   final Widget? selecteurExercice;
+
+  /// Le bouton « Ouvrir la caisse » / « Clôturer la caisse » (Direction, 30/11/2026), posé par la coque aux profils qui tiennent une caisse.
+  final Widget? boutonCaisse;
 
   /// Lot CONT : la pastille « N décisions en attente de la mère » (absente quand rien n'attend).
   final Widget? decisions;
@@ -68,9 +110,17 @@ class BarreSuperieure extends StatelessWidget {
       height: 56,
       color: JetonsShell.navy950,
       padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: Row(children: [
+      child: LayoutBuilder(builder: (_, cs) => _rangee(cs.maxWidth, nom)),
+    );
+  }
+
+  /// La rangée de la barre pour une largeur donnée (la place qui manque se rend à la recherche, au nom de la marque et au profil, jamais en débordement).
+  Widget _rangee(double largeur, String nom) {
+    final compacte = largeur < largeurBarreCompacte;
+    final etroite = largeur < largeurBarreEtroite;
+    return Row(children: [
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 270),
+          constraints: BoxConstraints(maxWidth: compacte ? 60 : (etroite ? 220 : 270)),
           child: InkWell(
             key: const Key('barre-marque'),
             onTap: surAccueil,
@@ -86,24 +136,31 @@ class BarreSuperieure extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
                   child: const LogoClinique(largeur: 46, hauteur: 32),
                 ),
+                if (!compacte) ...[
                 const SizedBox(width: 10),
                 Flexible(
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Text('NASSIERA TOO',
+                    // Le nom court de la clinique, lu de l'identité (jamais écrit en dur dans la barre).
+                    const Text(IdentiteClinique.nomBarre,
+                        key: Key('barre-nom-clinique'),
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600, height: 1.2)),
                     Text(config.estMere ? 'SIGH — poste mère' : 'SIGH — Gestion hospitalière',
                         overflow: TextOverflow.ellipsis, style: const TextStyle(color: JetonsShell.navy300, fontSize: 11, height: 1.2)),
                   ]),
                 ),
+                ],
               ]),
             ),
           ),
         ),
         const SizedBox(width: 12),
-        Flexible(
+        Expanded(
+          child: Align(
+          alignment: Alignment.centerLeft,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 448),
+            // 448 px (maquette) ; sur un grand écran, la place qui reste permet la phrase entière de l'invite.
+            constraints: BoxConstraints(maxWidth: largeur >= 1700 ? 500 : 448),
             child: Semantics(
               button: true,
               label: 'Recherche globale',
@@ -116,26 +173,39 @@ class BarreSuperieure extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   decoration: BoxDecoration(
                       color: const Color(0x1AFFFFFF), border: Border.all(color: const Color(0x26FFFFFF)), borderRadius: BorderRadius.circular(8)),
-                  child: Row(children: [
-                    const Icon(LucideIcons.search, size: 16, color: JetonsShell.navy200),
-                    const SizedBox(width: 8),
-                    const Expanded(
-                        child: Text('Rechercher un patient, un produit, un employé, un écran…',
-                            overflow: TextOverflow.ellipsis, style: TextStyle(color: JetonsShell.navy200, fontSize: 14))),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                      decoration: BoxDecoration(border: Border.all(color: const Color(0x33FFFFFF)), borderRadius: BorderRadius.circular(4)),
-                      child: const Text('Ctrl K', style: TextStyle(color: JetonsShell.navy200, fontSize: 10, fontWeight: FontWeight.w500)),
-                    ),
-                  ]),
+                  // Trop étroit pour la phrase : la loupe seule reste, la recherche s'ouvre toujours d'un geste.
+                  child: LayoutBuilder(
+                    builder: (ctx, cs) => cs.maxWidth < _largeurRechercheComplete
+                        ? const Align(alignment: Alignment.centerLeft, child: Icon(LucideIcons.search, size: 16, color: JetonsShell.navy200))
+                        : Row(children: [
+                            const Icon(LucideIcons.search, size: 16, color: JetonsShell.navy200),
+                            const SizedBox(width: 8),
+                            Expanded(
+                                child: Text(inviteRecherche(cs.maxWidth, style: DefaultTextStyle.of(ctx).style.merge(_styleInvite)),
+                                    key: const Key('recherche-invite'),
+                                    maxLines: 1,
+                                    softWrap: false,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: _styleInvite)),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                              decoration: BoxDecoration(border: Border.all(color: const Color(0x33FFFFFF)), borderRadius: BorderRadius.circular(4)),
+                              child: const Text('Ctrl K', style: TextStyle(color: JetonsShell.navy200, fontSize: 10, fontWeight: FontWeight.w500)),
+                            ),
+                          ]),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        const Spacer(),
+        )),
+        const SizedBox(width: 8),
+        if (demandesAcces != null && surDemandesAcces != null)
+          ValueListenableBuilder<int>(
+              valueListenable: demandesAcces!,
+              builder: (_, n, __) => n <= 0 ? const SizedBox.shrink() : _BoutonDemandesAcces(nombre: n, surTap: surDemandesAcces)),
         if (selecteurExercice != null) selecteurExercice!,
-        _Outil(cle: 'barre-actions', icone: LucideIcons.zap, libelle: 'Actions', info: 'Actions rapides', surTap: surActions),
+        _Outil(cle: 'barre-actions', icone: LucideIcons.zap, libelle: etroite ? null : 'Actions', info: 'Actions rapides', surTap: surActions),
         if (pleinEcran != null)
           ValueListenableBuilder<bool>(
               valueListenable: pleinEcran!,
@@ -155,9 +225,11 @@ class BarreSuperieure extends StatelessWidget {
                       padding: const EdgeInsets.only(right: 6),
                       child: _Outil(cle: 'barre-installation', icone: LucideIcons.listChecks, info: 'Configurations à faire avant l’utilisation', surTap: surInstallation))
                   : const SizedBox.shrink()),
+        if (boutonCaisse != null) boutonCaisse!,
         if (decisions != null) decisions!,
         PastilleSync(source: etatSync),
         const SizedBox(width: 6),
+        if (surSynchro != null) _IconeSynchro(source: etatSync, surTap: surSynchro),
         _Cloche(centre: centre, repli: nombreAlertes, surTap: surNotifications),
         const SizedBox(width: 8),
         Tooltip(
@@ -168,7 +240,13 @@ class BarreSuperieure extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
-              child: Row(children: [
+              // Trop étroit pour le nom, le rôle et le chevron : l'avatar seul, le menu du profil s'ouvre toujours.
+              child: compacte
+                  ? CircleAvatar(
+                      radius: 17,
+                      backgroundColor: JetonsShell.navy700,
+                      child: Text(initialesDe(nom), style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700)))
+                  : Row(mainAxisSize: MainAxisSize.min, children: [
                 CircleAvatar(
                     radius: 17,
                     backgroundColor: JetonsShell.navy700,
@@ -176,12 +254,14 @@ class BarreSuperieure extends StatelessWidget {
                 const SizedBox(width: 8),
                 Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
                   ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 160),
+                      constraints: const BoxConstraints(maxWidth: largeurNomProfil),
                       child: Text(nom,
                           key: const Key('nom-courant'),
+                          maxLines: 1,
+                          softWrap: false,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600, height: 1.2))),
-                  Text(nomRole, key: const Key('role-courant'), style: const TextStyle(color: JetonsShell.navy300, fontSize: 10.5, height: 1.2)),
+                  Text(nomRole, key: const Key('role-courant'), maxLines: 1, softWrap: false, overflow: TextOverflow.ellipsis, style: const TextStyle(color: JetonsShell.navy300, fontSize: 10.5, height: 1.2)),
                 ]),
                 const SizedBox(width: 4),
                 const Icon(LucideIcons.chevronDown, size: 14, color: JetonsShell.navy300),
@@ -189,9 +269,71 @@ class BarreSuperieure extends StatelessWidget {
             ),
           ),
         ),
-      ]),
-    );
+      ]);
   }
+}
+
+/// L'ICÔNE DE SYNCHRONISATION (Direction, 24/11/2026) : sa couleur et son point disent l'état en un coup d'œil (à jour, envoi en cours, échec, hors ligne), son libellé l'énonce aux lecteurs d'écran ;
+/// un clic (ou Entrée, ou Espace) ouvre la fenêtre « Synchronisation ». Elle lit l'état de la liaison, elle n'en décide pas.
+class _IconeSynchro extends StatelessWidget {
+  const _IconeSynchro({required this.source, required this.surTap});
+  final SourceEtatSync source;
+  final VoidCallback? surTap;
+
+  Color _couleur(VoyantSync v) => switch (v) {
+        VoyantSync.aJour => JetonsShell.success400,
+        VoyantSync.envoi => JetonsShell.info400,
+        VoyantSync.echec => JetonsShell.danger400,
+        VoyantSync.retard => JetonsShell.warning400,
+        VoyantSync.horsLigne => JetonsShell.warning400,
+        VoyantSync.autonome => JetonsShell.navy200,
+        VoyantSync.premierEchange => JetonsShell.slate300,
+      };
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<EtatSync>(
+        valueListenable: source,
+        builder: (_, e, __) {
+          final v = voyantDe(e);
+          final info = 'Synchronisation : ${libelleVoyant(v)}';
+          return Stack(clipBehavior: Clip.none, children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2),
+              child: Tooltip(
+                message: info,
+                child: Semantics(
+                  button: true,
+                  label: info,
+                  excludeSemantics: true,
+                  onTap: surTap,
+                  child: InkWell(
+                    key: const Key('barre-synchro'),
+                    onTap: surTap,
+                    borderRadius: BorderRadius.circular(8),
+                    hoverColor: const Color(0x1AFFFFFF),
+                    child: Container(
+                        height: 36,
+                        constraints: const BoxConstraints(minWidth: 36),
+                        alignment: Alignment.center,
+                        child: Icon(v == VoyantSync.aJour || v == VoyantSync.autonome ? LucideIcons.refreshCw : iconeVoyant(v), size: 20, color: _couleur(v))),
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              right: 4,
+              top: 4,
+              child: IgnorePointer(
+                child: Container(
+                    key: Key('synchro-point-${v.name}'),
+                    width: 9,
+                    height: 9,
+                    decoration: BoxDecoration(color: _couleur(v), shape: BoxShape.circle, border: Border.all(color: JetonsShell.navy950, width: 1.5))),
+              ),
+            ),
+          ]);
+        },
+      );
 }
 
 /// La cloche : le badge est le compte RÉEL des alertes non acquittées routées pour le rôle (jamais un chiffre écrit en dur : un badge qui compte ce qu'on ne
@@ -219,7 +361,7 @@ class _Cloche extends StatelessWidget {
                     key: const Key('cloche-badge'),
                     constraints: const BoxConstraints(minWidth: 16),
                     padding: const EdgeInsets.symmetric(horizontal: 4),
-                    decoration: BoxDecoration(color: const Color(0xFFEF4444), borderRadius: BorderRadius.circular(8)),
+                    decoration: BoxDecoration(color: JetonsShell.danger500, borderRadius: BorderRadius.circular(8)),
                     child: Text(n > 99 ? '99+' : '$n',
                         textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700))),
               ),
@@ -229,6 +371,30 @@ class _Cloche extends StatelessWidget {
     if (c == null) return corps(repli);
     return ListenableBuilder(listenable: c, builder: (_, __) => corps(c.enAttente().length));
   }
+}
+
+class _BoutonDemandesAcces extends StatelessWidget {
+  const _BoutonDemandesAcces({required this.nombre, required this.surTap});
+  final int nombre;
+  final VoidCallback? surTap;
+
+  @override
+  Widget build(BuildContext context) => Stack(clipBehavior: Clip.none, children: [
+        _Outil(cle: 'barre-demandes-acces', icone: LucideIcons.userPlus, info: daTexteRappel(nombre), surTap: surTap),
+        Positioned(
+          right: 2,
+          top: 2,
+          child: IgnorePointer(
+            child: Container(
+                key: const Key('demandes-acces-badge'),
+                constraints: const BoxConstraints(minWidth: 16),
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                decoration: BoxDecoration(color: JetonsShell.warning500, borderRadius: BorderRadius.circular(8)),
+                child: Text(nombre > 99 ? '99+' : '$nombre',
+                    textAlign: TextAlign.center, style: const TextStyle(color: JetonsShell.navy950, fontSize: 10, fontWeight: FontWeight.w700))),
+          ),
+        ),
+      ]);
 }
 
 class _Outil extends StatelessWidget {
@@ -263,6 +429,40 @@ class _Outil extends StatelessWidget {
                   if (libelle != null) ...[const SizedBox(width: 8), Text(libelle!, style: const TextStyle(color: JetonsShell.navy100, fontSize: 14))],
                 ]),
               ),
+            ),
+          ),
+        ),
+      );
+}
+
+/// Le bouton de caisse de la barre : une pastille avec cadenas et libellé ; ambre quand la caisse est fermée (à ouvrir), claire quand elle est ouverte (à clôturer).
+class BoutonCaisseBarre extends StatelessWidget {
+  const BoutonCaisseBarre({super.key, required this.ouverte, required this.surTap});
+  final bool ouverte;
+  final VoidCallback surTap;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(right: 8),
+        child: Tooltip(
+          message: ouverte ? 'Clôturer ma caisse' : 'Ouvrir ma caisse',
+          child: InkWell(
+            key: const Key('barre-caisse'),
+            borderRadius: BorderRadius.circular(8),
+            onTap: surTap,
+            child: Container(
+              height: 36,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(
+                  color: ouverte ? Colors.white.withValues(alpha: 0.08) : JetonsShell.warning500,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: ouverte ? JetonsShell.navy200 : JetonsShell.warning500)),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(ouverte ? LucideIcons.lock : LucideIcons.lockOpen, size: 16, color: ouverte ? Colors.white : JetonsShell.navy950),
+                const SizedBox(width: 8),
+                Text(ouverte ? 'Clôturer la caisse' : 'Ouvrir la caisse',
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: ouverte ? Colors.white : JetonsShell.navy950)),
+              ]),
             ),
           ),
         ),

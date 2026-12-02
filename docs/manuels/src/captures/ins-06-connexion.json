@@ -1,0 +1,113 @@
+{
+ "nom": "ins-06-connexion",
+ "ecran": null,
+ "role": "reception",
+ "taille": [
+  1440.0,
+  900.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Se connecter",
+   "rect": [
+    816.0,
+    500.5,
+    384.0,
+    44.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "autonome|index": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "acces:scene": [
+   144.0,
+   115.5,
+   1152.0,
+   640.0
+  ],
+  "logo-clinique": [
+   190.0,
+   161.5,
+   36.0,
+   36.0
+  ],
+  "acces:carte": [
+   784.0,
+   196.5,
+   448.0,
+   478.0
+  ],
+  "acces:identifiant": [
+   816.0,
+   352.5,
+   384.0,
+   38.0
+  ],
+  "acces:motdepasse": [
+   816.0,
+   428.5,
+   384.0,
+   40.0
+  ],
+  "acces:oeil": [
+   1160.0,
+   428.5,
+   40.0,
+   40.0
+  ],
+  "acces:securite": [
+   816.0,
+   592.5,
+   384.0,
+   50.0
+  ],
+  "kit:note": [
+   816.0,
+   592.5,
+   384.0,
+   50.0
+  ],
+  "pied-legal": [
+   0.0,
+   871.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   878.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Afficher le mot de passe",
+   "rect": [
+    1164.0,
+    432.5,
+    32.0,
+    32.0
+   ]
+  }
+ ],
+ "onglets": []
+}

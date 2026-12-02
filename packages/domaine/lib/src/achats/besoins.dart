@@ -12,11 +12,14 @@
 ///   · E74 ✅ modifier un bon déjà validé écrasait le validateur ; E75 ✅ modifier un bon le RENUMÉROTAIT ;
 ///   · E73 porté fidèlement : qui pilote le circuit peut poser l'étape « Validation Direction » ou « Quantité accordée » à la saisie, et la DAF est alors portée
 ///     validatrice sans avoir arbitré ;
-///   · E77 porté fidèlement : « DAF » = 'TAKI Alimatou', écrit en dur (validateur, signatures) quel que soit l'agent connecté.
+///   · E77 : « DAF » est une QUALITÉ (`directriceAdministrative`), jamais un nom d'agent écrit dans le code ; sur la pièce imprimée, le nom se lit au dossier du personnel.
 library;
 
+import '../parametres/listes_reference.dart' show ListesReference;
 import '../format/format_fr.dart';
 import 'nombres.dart';
+import '../numerotation/numerotation_compat.dart';
+import '../numerotation/numerotation.dart' show numeroSuivant;
 
 /// Un refus NOMMÉ : le motif est le texte affiché à l'agent, rien n'a été écrit.
 class RefusAchat implements Exception {
@@ -27,7 +30,7 @@ class RefusAchat implements Exception {
 }
 
 /// L'agent qui valide pour la Directrice Administrative dans la maquette (E77 : écrit en dur).
-const directriceAdministrative = 'TAKI Alimatou';
+const directriceAdministrative = 'Directrice administrative';
 
 class EtatBesoin {
   const EtatBesoin(this.id, this.libelle, this.ton);
@@ -73,13 +76,7 @@ const servicesDemandeurs = [
 ];
 
 /// Les familles nommées par la Direction ; un besoin qui n'entre dans aucune se dit « Autre » et se décrit.
-const categoriesBesoin = [
-  'Produits d’entretien (nettoyage, désinfection)',
-  'Produits administratifs (stylos, cahiers, classeurs, cartouches, papier RAM)',
-  'Matériel technique léger',
-  'Consommables médicaux',
-  'Autre — à préciser',
-];
+List<String> get categoriesBesoin => ListesReference.valeurs('listes.m7.categoriesBesoin');
 
 /// Les gestes réservés de la fiche RBAC (lot CLO-3, Direction du 15/11/2026, section AH point 4) : qui ARBITRE un bon de besoins (valider, rejeter, demander un complément) et qui
 /// TRAITE un besoin accordé (reçoit la tâche « besoin accordé »). Défauts semés = les listes d'avant le lot ; jamais une liste de rôles dans le moteur.
@@ -198,6 +195,8 @@ _Bon nouvelleLigneBesoin(
 /// Équivalent de `C.referenceSuivante` (E70/E8).
 String referenceAchatSuivante(
     String prefixe, int largeur, Iterable<Map<String, Object?>> fiches) {
+  final auto = numeroParTete(prefixe, largeur, fiches);
+  if (auto != null) return auto;
   var max = 0;
   for (final f in fiches) {
     final r = '${f['reference'] ?? ''}';
@@ -222,7 +221,8 @@ _Bon bonEnregistre(
     {required _Bon saisie,
     required List<_Bon> lignes,
     _Bon? existant,
-    required Iterable<_Bon> bons}) {
+    required Iterable<_Bon> bons,
+    String? jour}) {
   if (lignes.isEmpty) throw const RefusAchat('Ajouter au moins un article.');
   final v = {...saisie};
   v['lignes'] = lignes;
@@ -233,7 +233,8 @@ _Bon bonEnregistre(
   v['montantEstime'] = montantEstimeLignes(lignes);
   // E75 : la référence est posée à la création, jamais à la modification.
   if (existant == null) {
-    v['reference'] = referenceAchatSuivante('BEB-2026-', 4, bons);
+    // Lot numérotation (29/11/2026) : l'année est celle de la DATE DE LA PIÈCE (le bon), jamais une année écrite dans le code (règle MIL) ; le format vient de la série `achats.besoins`.
+    v['reference'] = numeroSuivant('achats.besoins', date: jour ?? saisie['date'], existants: bons);
   }
   // E74 : un validateur déjà connu n'est jamais écrasé. E73/E77 : sinon la DAF est portée validatrice.
   const validantes = ['validation_da', 'accorde', 'prepare', 'livre', 'cloture'];

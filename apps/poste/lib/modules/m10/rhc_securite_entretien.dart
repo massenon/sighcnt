@@ -202,7 +202,7 @@ class EcranSecuriteEntretien extends StatelessWidget with EcranMaquette {
                       final ok = await confirmerSigh(ctx,
                           titre: 'Retirer cette vacation ?',
                           message:
-                              'La vacation est archivée, pas supprimée (RG-14) : elle reste consultable et l’opération est annulable. Le poste redevient vacant sur la rotation.',
+                              'La vacation est archivée, pas supprimée : elle reste consultable et l’opération est annulable. Le poste redevient vacant sur la rotation.',
                           libelleOk: 'Retirer',
                           dangereux: true);
                       if (!ok || !ctx.mounted) return;
@@ -398,6 +398,6 @@ class EcranSecuriteEntretien extends StatelessWidget with EcranMaquette {
                 for (final (i, j) in jours.indexed) ColonneEtat(libelle: '${_jour2(j)} ${j.day}', valeur: (r) => r['j$i']),
               ], lignes: lignes)),
             ],
-            signatures: const [Signature('Le Chef de service', nom: 'OURTCHA TEREYAMA'), rhbSignDaf]));
+            signatures: const [Signature('Le Chef de service'), rhbSignDaf]));
   }
 }

@@ -105,7 +105,7 @@ void main() {
       final evt = col.toutes.first;
       fichesEgales(evt, obj(ok['fiche']), ignores: {'beneficiaire'});
       expect(evt['beneficiaire'], 'YENI M’PO Florent');
-      expect(evt['reference'], 'EVT-0010', reason: 'la série SUIT le registre (E743)');
+      expect(evt['reference'], 'EVT-0010', reason: 'la série SUIT le registre');
       final nouvelles = parts.toutes.take(parts.toutes.length - p0).toList();
       expect(nouvelles.length, ok['nbParticipations']);
       expect([for (final p in nouvelles) p['employeId']], ok['agents']);
@@ -189,7 +189,7 @@ void main() {
       expect(find.text('41 participation(s) non réglée(s) archivée(s).'), findsOneWidget);
       expect(evts.archivees.length, 1);
       expect(parts.archivees.length, 41);
-      expect(parts.toutes.length, 387, reason: 'RG-14 : rien n’est supprimé');
+      expect(parts.toutes.length, 387, reason: 'Rien n’est supprimé');
       expect(m.collection('audit').toutes.any((a) => a['action'] == 'Motif d’archivage' && (a['apres'] as Map)['motif'] == 'Doublon'), isTrue);
       // L'annulation est visible et restitue TOUT.
       await t.tap(find.text('Annuler').last);
@@ -370,7 +370,7 @@ void main() {
       expect(find.text('Règlement annulé.'), findsOneWidget);
       final j = m.collection('audit').toutes.firstWhere((a) => a['action'] == 'Annulation d’un règlement de participation');
       expect(j['apres'], {'statut': 'du', 'motif': 'Erreur de caisse'});
-      expect(col.toutes.length, 387, reason: 'RG-14 : rien n’est supprimé');
+      expect(col.toutes.length, 387, reason: 'Rien n’est supprimé');
       await fermerToasts(t);
     });
 
@@ -563,7 +563,7 @@ void main() {
       await ouvrirCase(t, 'EMP38', DateTime(2026, 10, 27));
       await t.tap(find.widgetWithText(BoutonSigh, 'Retirer'));
       await t.pump(const Duration(milliseconds: 300));
-      expect(find.textContaining('La vacation est archivée, pas supprimée (RG-14)'), findsOneWidget);
+      expect(find.textContaining('La vacation est archivée, pas supprimée'), findsOneWidget);
       await t.tap(find.widgetWithText(BoutonSigh, 'Retirer').last);
       await t.pump(const Duration(milliseconds: 400));
       expect(plan.parId(cree['id'])!['statut'], 'archive');
@@ -597,7 +597,7 @@ void main() {
       await fermerToasts(t);
     });
 
-    testWidgets('nouvel agent : refus sans nom, matricule SE-001 puis SE-002 EN SÉRIE, rattaché à la Direction, poste par défaut ; l’indicateur et la grille suivent (E749) ; modifier ; archiver avec motif', (t) async {
+    testWidgets('nouvel agent : refus sans nom, matricule SE-001 puis SE-002 EN SÉRIE, rattaché à la Direction, poste par défaut ; l’indicateur et la grille suivent ; modifier ; archiver avec motif', (t) async {
       final m = posteRhc();
       await ouvrir(t, m, 'm10-securite-entretien');
       final col = m.collection('personnel');
@@ -655,7 +655,8 @@ void main() {
       expect(find.text('Planning des agents de sécurité et d’entretien'.toUpperCase()), findsOneWidget);
       expect(find.text('Du 27/10/2026 au 09/11/2026'), findsOneWidget);
       expect(find.text('Le Chef de service'), findsOneWidget);
-      expect(find.text('OURTCHA TEREYAMA'), findsOneWidget);
+      // Le chef de service n'a pas de qualité à lire : sa ligne reste à signer à la main (aucun nom écrit dans le code).
+      expect(find.text('OURTCHA TEREYAMA'), findsNothing);
       presentes(t, [for (final h in (obj((p['tableaux'] as List).first)['entetes'] as List)) h]);
       await t.tap(find.widgetWithText(BoutonSigh, 'Fermer').last);
       await t.pump(const Duration(milliseconds: 300));

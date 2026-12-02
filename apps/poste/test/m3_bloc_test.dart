@@ -13,6 +13,7 @@ import 'package:sigh_poste/main.dart';
 import 'package:sigh_poste/modules/m3/bloc_cro.dart';
 
 import 'aide_polices.dart';
+import 'aide_texte_riche.dart';
 import 'parite/extracteur.dart';
 
 /// Le bloc, l'anesthésie, la fiche de demande d'examen du service, les bons de pansement et les sorties (M3) : huit écrans. Les règles sont rejouées
@@ -25,7 +26,7 @@ List<Fiche> liste(Object? v) => [for (final x in (v as List)) (x as Map).cast<St
 String _s(Object? v) => '${v ?? ''}'.replaceAll(RegExp(r'[\s  ]'), '');
 final aujourdhui = DateTime(2026, 8, 16, 10);
 
-List<Fiche> jeuJson(String nom) => liste(jsonDecode(File('assets/donnees/jeu/$nom.json').readAsStringSync()));
+List<Fiche> jeuJson(String nom) => liste(jsonDecode(File('test/fixtures/jeu_demo/$nom.json').readAsStringSync()));
 
 /// Les huit premiers dossiers du jeu de la maquette, tels que les vecteurs les nomment (PAT0001 … PAT0008).
 List<Fiche> patients() => [
@@ -62,7 +63,7 @@ Magasin magasin(Map<String, List<Fiche>> plus) => Magasin({
       'versionsTarif': jeuJson('versionsTarif'),
       'audit': const <Fiche>[],
       for (final e in plus.entries) e.key: [for (final f in e.value) {...f}],
-    }, 'POSTE', {...(jsonDecode(File('assets/donnees/jeu/referentiels.json').readAsStringSync()) as Map).cast<String, Object?>()});
+    }, 'POSTE', {...(jsonDecode(File('test/fixtures/jeu_demo/referentiels.json').readAsStringSync()) as Map).cast<String, Object?>()});
 
 Future<void> ouvrir(WidgetTester t, Magasin m, String ecran, {String role = 'admin'}) async {
   t.view.physicalSize = const Size(1600, 1100);
@@ -88,6 +89,7 @@ Future<void> toucher(WidgetTester t, Finder f) async {
 }
 
 Future<void> saisir(WidgetTester t, String champ, String valeur) async {
+  if (await poserSiRiche(t, champ, valeur)) return;
   await t.enterText(find.descendant(of: find.byKey(Key('kit:champ:$champ')), matching: find.byType(TextField)), valeur);
   await t.pump();
 }
@@ -350,7 +352,7 @@ void main() {
       expect(kpi(t, 'Sans aide-opérateur'), '6');
     });
 
-    cas('modifier l\'opérateur : le NOM porté par la pièce de preuve suit l\'identifiant (E411)', (t) async {
+    cas('modifier l\'opérateur : le NOM porté par la pièce de preuve suit l\'identifiant', (t) async {
       final m = base();
       await ouvrir(t, m, 'm3-bloc-cro');
       await toucher(t, find.byTooltip('Modifier').at(3));
@@ -487,7 +489,7 @@ void main() {
     // Les check-listes sont arrêtées par une validation ÉCRITE (fiche `VRF-checklist-bloc` du jeu) : l'état se lit au moteur de validation, plus dans une constante.
     Magasin base() => magasin({
       'checklistsBloc': liste(c['jeu']),
-      'validationsReferentiels': liste(jsonDecode(File('assets/donnees/jeu/validationsReferentiels.json').readAsStringSync())),
+      'validationsReferentiels': liste(jsonDecode(File('test/fixtures/jeu_demo/validationsReferentiels.json').readAsStringSync())),
     });
     Finder onglet(String libelle) =>
         find.descendant(of: find.byKey(const Key('kit:onglets-barre')), matching: find.textContaining(libelle));
@@ -567,7 +569,7 @@ void main() {
       expect(kpi(t, 'Incomplètes'), '2');
     });
 
-    cas('consulter montre chaque point (Oui / NON) ; « Modifier » est absent (E421), « Archiver » demande un motif', (t) async {
+    cas('consulter montre chaque point (Oui / NON) ; « Modifier » est absent, « Archiver » demande un motif', (t) async {
       final m = base();
       await ouvrir(t, m, 'm3-bloc-checklist');
       expect(find.byTooltip('Modifier'), findsNothing);
@@ -688,7 +690,7 @@ void main() {
       expect([d['analyseCode'], d['urgent'], d['serviceDemandeur'], d['secteurDemandeur']], [attendu['analyseCode'], attendu['urgent'], attendu['serviceDemandeur'], attendu['secteurDemandeur']]);
     });
 
-    cas('prescripteur extérieur : son NOM est enregistré, jamais la valeur « EXTERNE » (E412)', (t) async {
+    cas('prescripteur extérieur : son NOM est enregistré, jamais la valeur « EXTERNE »', (t) async {
       final m = base();
       await ouvrir(t, m, 'm3-demande-examen');
       await toucher(t, find.widgetWithText(BoutonSigh, 'Nouvelle fiche de demande'));
@@ -869,13 +871,13 @@ void main() {
       await parite(t, 'm3-sorties');
     });
 
-    cas('la fiche de sortie annonce le solde dû (RG-06) et propose les cinq états', (t) async {
+    cas('la fiche de sortie annonce le solde dû et propose les cinq états', (t) async {
       await ouvrir(t, base(), 'm3-sorties');
       await preparer(t, 0);
       expect(find.text('Sortie d’hospitalisation'), findsWidgets);
-      expect(find.textContaining('RG-06 — vérification financière non satisfaite'), findsOneWidget);
+      expect(find.textContaining('Vérification financière non satisfaite'), findsOneWidget);
       expect(find.textContaining('Solde restant dû'), findsWidgets);
-      expect(find.text('Signatures et constat (RG-07)'.toUpperCase()), findsOneWidget);
+      expect(find.text('Signatures et constat'.toUpperCase()), findsOneWidget);
     });
 
     cas('RG-07 d\'abord, puis RG-06 : chaque refus est NOMMÉ et rien n\'est écrit', (t) async {
@@ -884,23 +886,23 @@ void main() {
       await preparer(t, 0);
       Future<void> finaliser() => toucher(t, find.widgetWithText(BoutonSigh, 'Finaliser la sortie'));
       await finaliser();
-      expect(find.text('RG-07 — les trois signatures sont obligatoires.'), findsOneWidget);
+      expect(find.text('Les trois signatures sont obligatoires.'), findsOneWidget);
       expect(find.text('Patient, infirmier traitant et constat du gardien.'), findsOneWidget);
       await cocher(t, 'sigPatient');
       await cocher(t, 'sigInfirmier');
       await finaliser();
-      expect(find.text('RG-07 — les trois signatures sont obligatoires.'), findsWidgets, reason: 'deux signatures ne suffisent pas');
+      expect(find.text('Les trois signatures sont obligatoires.'), findsWidgets, reason: 'deux signatures ne suffisent pas');
       await cocher(t, 'constatGardien');
       await finaliser();
-      expect(find.text('RG-06 — solde non apuré : une dérogation motivée est requise.'), findsOneWidget);
+      expect(find.text('Solde non apuré : une dérogation motivée est requise.'), findsOneWidget);
       await saisir(t, 'derogation', '   ');
       await finaliser();
-      expect(find.text('RG-06 — solde non apuré : une dérogation motivée est requise.'), findsWidgets, reason: 'une dérogation blanche ne vaut rien');
+      expect(find.text('Solde non apuré : une dérogation motivée est requise.'), findsWidgets, reason: 'une dérogation blanche ne vaut rien');
       expect(adm(m, 'ADM1')['statut'], 'en_cours');
       expect(adm(m, 'ADM1').containsKey('etatSortie'), isFalse);
     });
 
-    cas('dérogation motivée : la sortie est finalisée, le lit libéré, les indicateurs suivent, le geste s\'annule (E415)', (t) async {
+    cas('dérogation motivée : la sortie est finalisée, le lit libéré, les indicateurs suivent, le geste s\'annule', (t) async {
       final m = base();
       await ouvrir(t, m, 'm3-sorties');
       await preparer(t, 0);
@@ -926,7 +928,7 @@ void main() {
       final m = base();
       await ouvrir(t, m, 'm3-sorties');
       await preparer(t, 1);
-      expect(find.text('RG-06 — Vérification financière satisfaite : le solde du patient est apuré.'), findsOneWidget);
+      expect(find.text('Vérification financière satisfaite : le solde du patient est apuré.'), findsOneWidget);
       for (final n in ['sigPatient', 'sigInfirmier', 'constatGardien']) {
         await cocher(t, n);
       }
@@ -989,7 +991,7 @@ void main() {
       expect(adm(m, 'ADM1')['statut'], 'en_cours');
     });
 
-    cas('consigner : le patient, son dossier et son lit sont recopiés ; l\'admission sort ; la liste des hospitalisés suit (E418)', (t) async {
+    cas('consigner : le patient, son dossier et son lit sont recopiés ; l\'admission sort ; la liste des hospitalisés suit', (t) async {
       final m = base();
       await ouvrir(t, m, 'm3-sortie-avis-medical');
       expect(kpi(t, 'Patients hospitalisés'), '3');
@@ -1017,7 +1019,7 @@ void main() {
       expect(kpi(t, 'Patients hospitalisés'), '3');
     });
 
-    cas('modifier une procédure déjà consignée : l\'admission d\'origine reste proposée, le patient ne change pas (E419)', (t) async {
+    cas('modifier une procédure déjà consignée : l\'admission d\'origine reste proposée, le patient ne change pas', (t) async {
       final m = base();
       await ouvrir(t, m, 'm3-sortie-avis-medical');
       // La procédure SAM0002 vise une admission qui n'est plus « en cours » : sans l'E419, le champ retombait sur le premier hospitalisé.

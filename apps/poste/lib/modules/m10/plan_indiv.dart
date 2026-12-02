@@ -37,7 +37,7 @@ void _confirmer(BuildContext ctx, ContexteEcran c, Fiche e, String cle) {
       sousTitre: '${e['nomComplet']} · ${e['matricule']}',
       taille: TailleModale.md,
       corps: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-        const NoteSigh('La valeur est gardée telle quelle et ne porte plus la mention « valeur d’attente ». Le geste est journalisé (RG-12).'),
+        const NoteSigh('La valeur est gardée telle quelle et ne porte plus la mention « valeur d’attente ». Le geste est journalisé.'),
         const SizedBox(height: 12),
         FormulaireSigh(controleur: ctl),
       ]),
@@ -89,7 +89,7 @@ Widget planOngletPlanningPerso(BuildContext ctx, ContexteEcran c, Fiche e) => Li
             padding: const EdgeInsets.only(top: 16),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               const NoteSigh(
-                  'Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent (RG-11). « Appliquer à une période » pose des vacations, jamais sur un jour occupé.'),
+                  'Le planning personnalisé est un modèle (une semaine type ou un mois type). Il ne compte pour aucune prime : seules les vacations validées du planning comptent. « Appliquer à une période » pose des vacations, jamais sur un jour occupé.'),
               if (peutDefinir || peutAppliquer) ...[
                 const SizedBox(height: 12),
                 Wrap(spacing: 8, runSpacing: 8, children: [

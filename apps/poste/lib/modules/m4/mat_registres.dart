@@ -283,7 +283,7 @@ class EcranAccouchements extends StatelessWidget with EcranMaquette {
             nom: 'complications',
             libelle: 'Complications',
             type: TypeChamp.select,
-            options: _opts(const ['Aucune', 'Hémorragie de la délivrance', 'Souffrance fœtale', 'Dystocie', 'Éclampsie'])),
+            options: _opts(ListesReference.valeurs('listes.m4.complicationsAccouchement'))),
         ChampDef(nom: 'issue', libelle: 'Issue', type: TypeChamp.select, requis: true, options: _opts(const ['Favorable', 'Défavorable'])),
         const ChampDef(nom: 'observations', libelle: 'Observations', type: TypeChamp.textarea, lignes: 2, col: ColChamp.plein),
       ],
@@ -507,7 +507,7 @@ class EcranNaissances extends StatelessWidget with EcranMaquette {
               ('État', matVrai(r['vivant']) ? 'Né vivant' : 'Mort-né'),
             ],
             blocs: [
-              const BlocTexte('La direction de la CLINIQUE NASSIERA TOO SARL atteste que l’enfant désigné ci-après est né dans ses services :'),
+              BlocTexte('La direction de la ${IdentiteClinique.nom} atteste que l’enfant désigné ci-après est né dans ses services :'),
               matBlocRubriques([
                 ('Date et heure de naissance', matDateHeure(r['dateHeure'])),
                 ('Sexe', r['sexe'] == 'M' ? 'Masculin' : 'Féminin'),
@@ -524,7 +524,7 @@ class EcranNaissances extends StatelessWidget with EcranMaquette {
               const BlocTexte('La présente attestation est délivrée pour servir et valoir ce que de droit, en vue de la déclaration à l’état civil.',
                   italique: true),
             ],
-            signatures: const [Signature('La Sage-femme'), Signature('Le Directeur Médical', nom: 'BASSONGUI Chabi Séko')]);
+            signatures: const [Signature('La Sage-femme'), Signature('Le Directeur Médical', qualite: PaiQualite.directeurMedical)]);
       },
     );
   }
@@ -650,7 +650,7 @@ class EcranDeces extends StatelessWidget with EcranMaquette {
   @override
   String get description => 'Enregistrement des décès survenus dans l’établissement : date, heure, cause et déclaration.';
 
-  static const lieux = ['Hospitalisation', 'Urgences', 'Bloc opératoire', 'Maternité', 'Domicile'];
+  static List<String> get lieux => ListesReference.valeurs('listes.m4.lieuxDeSurvenue');
 
   @override
   Widget build(BuildContext context) {
@@ -726,7 +726,7 @@ class EcranDeces extends StatelessWidget with EcranMaquette {
           ],
           signatures: [
             Signature('Le Médecin constatant', nom: '${r['medecin'] ?? ''}', mention: 'Signature et cachet'),
-            const Signature('Le Directeur Médical', nom: 'BASSONGUI Chabi Séko')
+            const Signature('Le Directeur Médical', qualite: PaiQualite.directeurMedical)
           ]),
     );
   }

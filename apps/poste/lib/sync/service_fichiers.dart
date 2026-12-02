@@ -235,7 +235,7 @@ class ServiceFichiers extends ChangeNotifier implements EtatTransfertFichiers {
         if (x == null) continue;
         final sha = '${x['sha256']}';
         final type = famille == 'patient' ? '${f['type']}' : null;
-        if (fichierRefusDroit(role: role, famille: famille, geste: 'voir', type: type, droitEcran: droitDe(role, ecran)) != null) continue;
+        if (fichierRefusDroit(role: role, famille: famille, geste: 'voir', type: type, droitEcran: droitDe(role, ecran), peutLire: fichiers.peutLireType) != null) continue;
         final etat = await stockage.etat(sha);
         if (etat == EtatLocalFichier.present) continue;
         if (!vus.add('$famille/$sha')) continue;

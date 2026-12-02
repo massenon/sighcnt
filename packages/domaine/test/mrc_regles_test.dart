@@ -24,15 +24,42 @@ void main() {
       expect(mrcEtapes.map((e) => e.id), ['identite', 'administrateur', 'jeu_depart', 'activation', 'appairage']);
     });
 
-    test('l’état se lit sur les constats : fait, à faire, non vérifié ; le premier appairage est bloqué tant que la mère n’est pas active', () {
+    test('l’état se lit sur les constats : vérifié ou à corriger, jamais « à faire » ni « non vérifié » ; le premier appairage est bloqué tant que la mère n’est pas active', () {
       final e = mrcEtatsEtapes({'identite': null, 'administrateur': true, 'jeu_depart': false, 'activation': false, 'appairage': false});
-      expect(e['identite'], MrcEtatEtape.nonVerifiee, reason: 'sans source, jamais « fait »');
-      expect(e['administrateur'], MrcEtatEtape.fait);
-      expect(e['jeu_depart'], MrcEtatEtape.aFaire);
+      expect(e['identite'], MrcEtatEtape.aCorriger, reason: 'un contrôle qu’on ne sait pas faire n’est jamais « vérifié »');
+      expect(e['administrateur'], MrcEtatEtape.verifiee);
+      expect(e['jeu_depart'], MrcEtatEtape.aCorriger);
+      expect(mrcLibelleEtat(MrcEtatEtape.verifiee), 'Vérifié');
+      expect({for (final x in MrcEtatEtape.values) mrcLibelleEtat(x)}, {'Vérifié', 'À corriger', 'Bloquée'}, reason: 'les statuts « À faire » et « Non vérifié » n’existent plus (Direction, 30/11/2026)');
       expect(e['appairage'], MrcEtatEtape.bloquee);
       expect(mrcEtapeOuvrable('appairage', e), isFalse);
       expect(mrcPrealablesManquants('appairage', e).map((x) => x.libelle), ['Activation du mode mère']);
       expect(mrcEtapeOuvrable('activation', e), isTrue);
+    });
+
+    test('contrôle de l’identité : la version en force à la date porte nom, IFU de 13 chiffres, RCCM et devise ; sinon l’étape est à corriger', () {
+      Map<String, Object?> v(int n, {String? debut, String? fin, String ifu = '3201642748214', String rccm = 'NAT/2021/M02-020', String nom = 'CLINIQUE NASSIERA TOO SARL', String devise = 'FCFA'}) =>
+          {'version': n, if (debut != null) 'debut': debut, if (fin != null) 'fin': fin, 'nom': nom, 'ifu': ifu, 'rccm': rccm, 'devise': devise};
+      final jour = DateTime(2026, 11, 30);
+      expect(identiteCompleteALaDate([v(1, fin: '2026-11-15'), v(2, debut: '2026-11-16')], jour), isTrue);
+      expect(identiteCompleteALaDate(const [], jour), isFalse, reason: 'aucune version : jamais « vérifié »');
+      expect(identiteCompleteALaDate([v(1, fin: '2026-11-15')], jour), isFalse, reason: 'la seule version est close');
+      expect(identiteCompleteALaDate([v(2, debut: '2026-12-01')], jour), isFalse, reason: 'la version n’est pas encore en force');
+      expect(identiteCompleteALaDate([v(2, debut: '2026-11-16', ifu: '32016427482')], jour), isFalse, reason: 'IFU de 11 chiffres');
+      expect(identiteCompleteALaDate([v(2, debut: '2026-11-16', rccm: ' ')], jour), isFalse);
+      expect(identiteCompleteALaDate([v(2, debut: '2026-11-16', nom: '')], jour), isFalse);
+      expect(identiteCompleteALaDate([v(2, debut: '2026-11-16', devise: '')], jour), isFalse);
+      expect(identiteCompleteALaDate([v(1, fin: '2026-11-15', ifu: ''), v(2, debut: '2026-11-16')], DateTime(2026, 11, 1)), isFalse, reason: 'à la date d’une pièce ancienne, c’est la version 1 qui compte');
+    });
+
+    test('contrôle du jeu de départ : les cinq référentiels livrés sont en place (jamais de démonstration à vider)', () {
+      final tous = {for (final n in miseEnServiceReferentiels) n: 3};
+      expect(jeuDeDepartEnPlace(tous), isTrue);
+      for (final n in miseEnServiceReferentiels) {
+        expect(jeuDeDepartEnPlace({...tous, n: 0}), isFalse, reason: n);
+        expect(jeuDeDepartEnPlace({...tous}..remove(n)), isFalse, reason: n);
+      }
+      expect(miseEnServiceReferentiels, containsAll(['identiteLegale', 'versionsTarif', 'rolesBase', 'rbac', 'comptes']));
     });
 
     test('reprenable : la progression ne dépend que des constats', () {
@@ -42,18 +69,21 @@ void main() {
       expect(mrcEtapeOuvrable('appairage', a), isTrue);
     });
 
-    test('un constat « fait » prime sur un prérequis non fait (on ne contredit pas un fait constaté)', () {
+    test('un constat qui passe prime sur un prérequis non vérifié (on ne contredit pas un fait constaté)', () {
       final e = mrcEtatsEtapes({'activation': false, 'appairage': true});
-      expect(e['appairage'], MrcEtatEtape.fait);
+      expect(e['appairage'], MrcEtatEtape.verifiee);
     });
 
-    test('la confirmation nommée est exacte ou refusée, jamais approchée', () {
-      final jeu = mrcEtape('jeu_depart')!;
-      expect(mrcConfirmationExacte(jeu, 'vider l’activité'), isTrue);
-      expect(mrcConfirmationExacte(jeu, '  VIDER   L’ACTIVITÉ '), isTrue);
-      expect(mrcConfirmationExacte(jeu, 'vider'), isFalse);
-      expect(mrcConfirmationExacte(jeu, ''), isFalse);
-      expect(mrcConfirmationExacte(mrcEtape('identite')!, ''), isTrue, reason: 'une étape sans phrase n’en exige pas');
+    test('la confirmation nommée est exacte ou refusée, jamais approchée ; aucune étape du parcours n’en exige plus (le jeu de départ ne vide plus rien)', () {
+      const vider = MrcEtape(0, 'x', 'x', 'x', phrase: 'VIDER L’ACTIVITÉ');
+      expect(mrcConfirmationExacte(vider, 'vider l’activité'), isTrue);
+      expect(mrcConfirmationExacte(vider, '  VIDER   L’ACTIVITÉ '), isTrue);
+      expect(mrcConfirmationExacte(vider, 'vider'), isFalse);
+      expect(mrcConfirmationExacte(vider, ''), isFalse);
+      for (final e in mrcEtapes) {
+        expect(e.phrase, isNull, reason: 'étape ${e.numero}');
+        expect(mrcConfirmationExacte(e, ''), isTrue);
+      }
     });
   });
 
@@ -116,7 +146,7 @@ void main() {
       expect(a.lignes.fold<int>(0, (s, l) => s + (l['quantite'] as int)), 12080);
     });
 
-    test('les fiches portent source, lot et validateur ; le prix de vente est le prix d’achat (RG-02) ; aucun seuil inventé', () {
+    test('les fiches portent source, lot et validateur ; le prix de vente est le prix d’achat ; aucun seuil inventé', () {
       final a = mrcAnalyserImport(csvSage(), mrcProfilSage);
       final f = mrcFichesProduits(a, lot: 'IMPORT-SAGE-20261031', date: '2026-10-31', validePar: 'TAKI Alimatou');
       expect(f.length, 184);
@@ -137,7 +167,7 @@ void main() {
       expect(a.accepte, isFalse);
       expect(a.lignes, isEmpty, reason: 'tout ou rien');
       expect(a.refus.map((r) => (r.ligne, r.colonne)), [(3, 'quantite'), (4, 'pr_unitaire')]);
-      expect(a.refus.first.motif, contains('RG-03'));
+      expect(a.refus.first.motif, contains('stock ne peut jamais devenir négatif'));
       expect(a.refus.first.toString(), contains('Ligne 3'));
     });
 

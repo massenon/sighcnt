@@ -19,12 +19,15 @@ final horloge = DateTime.parse(v['horloge'] as String);
 
 Magasin magasinDeLaSonde() {
   final jeu = m_(v['jeu']);
-  final ref = m_(jsonDecode(File('assets/donnees/jeu/referentiels.json').readAsStringSync()));
+  final ref = m_(jsonDecode(File('test/fixtures/jeu_demo/referentiels.json').readAsStringSync()));
   // Le prix se lit au RÉFÉRENTIEL (lot T6) : la sonde de la maquette porte ses actes et les propositions de prix de la grille ; le référentiel de ses prix EN VIGUEUR est la
   // migration de ces actes et des analyses du jeu livré, sans changer un prix (c'est sa règle), puis les propositions de la sonde.
   final migration = tarMigrer(actes: l_(jeu['actes']), grille: const [], analyses: l_(ref['analyses']));
   return Magasin({
     for (final e in jeu.entries) e.key: l_(e.value),
+    // La maquette lit le nom d'une compagnie dans sa table `ASSUREURS` (code vers nom) ; le poste le lit dans la collection `assureurs` par son `code` (aucune table en dur) : la sonde,
+    // qui porte le sigle, est donnée au poste sous le champ `code` de la collection.
+    'assureurs': [for (final a in l_(jeu['assureurs'])) {...a, 'code': a['code'] ?? a['sigle']}],
     'tarifs': migration.tarifs,
     'versionsTarif': [...migration.versions, ...l_(jeu['versionsTarif'])],
   }, 'POSTE', ref);

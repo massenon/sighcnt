@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sigh_domaine/sigh_domaine.dart';
 
+import '../../donnees/tarifs_poste.dart';
 import '../../impression/apercu.dart';
 import '../../impression/piece.dart';
 import '../../kit/kit.dart';
@@ -328,7 +329,7 @@ class _EtatStatsHospitalisations extends State<EcranStatsHospitalisations> {
                 'La durée moyenne ne porte que sur les séjours TERMINÉS : un séjour en cours est toujours plus court que ce qu’il sera. Le produit théorique applique le prix de journée aux journées constatées — il ne remplace pas la facturation réelle.',
                 italique: true),
           ],
-          signatures: const [Signature('Le Directeur Médical'), Signature('La Directrice de l’Administration et des Finances')],
+          signatures: const [Signature('Le Directeur Médical'), Signature('La Direction')],
         ));
   }
 
@@ -338,7 +339,7 @@ class _EtatStatsHospitalisations extends State<EcranStatsHospitalisations> {
     return ListenableBuilder(
       listenable: Listenable.merge([pilEcoute(c, ['admissions']), _f]),
       builder: (context, _) {
-        final h = pilStatsHospitalisations(pilActives(c, 'admissions'), pilBorne(_f, 'du'), pilBorne(_f, 'au'), c.aujourdhui, refMois: c.aujourdhui);
+        final h = pilStatsHospitalisations(pilActives(c, 'admissions'), pilBorne(_f, 'du'), pilBorne(_f, 'au'), c.aujourdhui, refMois: c.aujourdhui, tarifsJournee: TarifsPoste.tarifsJournee(c.magasin, aujourdhui: c.aujourdhui));
         final v = h.vue;
         return pilPile([
           pilBandeauPlage(_f),

@@ -1,5 +1,5 @@
 {
-  "_doc": "Catalogue d'intentions de l'assistant, MESURE du lot AST-0 (14/11/2026). Source UNIQUE du tableau de couverture (docs/architecture/ASSISTANT-couverture-des-intentions.md, bloc engendré par `dart run tool/mesure_assistant.dart --tableau`), de la reconnaissance (tool/src/assistant_comprehension.dart) et des vecteurs de droits (assistant_droits.json). Rien n'est livré au poste. Chaque source est un fichier et une fonction LUS dans le code. statut: calculable (la donnée ET la règle existent, la réponse est une lecture ou un filtre de champs existants), petit_lot (la donnée existe mais l'agrégation, la vue ou la définition manque), non_disponible (la donnée ou le contenu n'existe pas). Les codes de refus autres que LECTURE_NON_AUTORISEE et INTENTION_INCONNUE (PRD) sont des PROPOSITIONS à valider.",
+  "_doc": "Catalogue d'intentions de l'assistant, MESURE du lot AST-0 (14/11/2026). Source UNIQUE du tableau de couverture (docs/architecture/ASSISTANT-couverture-des-intentions.md, bloc engendré par `dart run tool/mesure_assistant.dart --tableau`), de la reconnaissance (tool/src/assistant_comprehension.dart) et des vecteurs de droits (assistant_droits.json). Rien n'est livré au poste. Chaque source est un fichier et une fonction LUS dans le code. statut: calculable (la donnée ET la règle existent, la réponse est une lecture ou un filtre de champs existants), petit_lot (la donnée existe mais l'agrégation, la vue ou la définition manque), non_disponible (la donnée ou le contenu n'existe pas). Les codes de refus autres que LECTURE_NON_AUTORISEE et INTENTION_INCONNUE sont des PROPOSITIONS à valider.",
   "aujourdhui": "2026-11-14",
   "profils": {
     "reception": ["reception"],
@@ -71,7 +71,7 @@
     {
       "id": "I02", "groupe": "Patients (M1)", "libelle": "Validité de l'assurance à la date du jour ou à une date",
       "ecransLecture": ["m1-patients", "m9-assures", "m8-facturation"],
-      "sources": ["packages/domaine/lib/src/caisse/prise_en_charge.dart : carteValide, couvertureALaDate, souscripteurDe, garantiesDe, repartir (RG-09)", "packages/domaine/lib/src/patients/pat_patients.dart : patCarteValide"],
+      "sources": ["packages/domaine/lib/src/caisse/prise_en_charge.dart : carteValide, couvertureALaDate, souscripteurDe, garantiesDe, repartir", "packages/domaine/lib/src/patients/pat_patients.dart : patCarteValide"],
       "statut": "calculable",
       "raison": "RG-09 se lit à la date par le moteur de la caisse (couverture datée) ; la compagnie, le numéro et les garanties viennent des mêmes fonctions.",
       "limites": ["une carte absente se dit « aucune carte », jamais « invalide » ni zéro"],
@@ -103,7 +103,7 @@
       "ecransLecture": ["cfg-tarifs", "m8-facturation"],
       "sources": ["packages/domaine/lib/src/tarifs/tarifs.dart : ReferentielTarifs.prixGrille, aLaDate, enVigueur, instantane, ResolutionTarif (absent, reserveSos)"],
       "statut": "calculable",
-      "raison": "Le référentiel unique porte deux prix (non assuré, assuré) versionnés par date ; une prestation sans version valide à la date est dite absente, jamais zéro. Les médicaments n'ont pas de grille : leur prix est le prix d'achat (RG-02), lu sur la fiche produit, sans version ni double prix.",
+      "raison": "Le référentiel unique porte deux prix (non assuré, assuré) versionnés par date ; une prestation sans version valide à la date est dite absente, jamais zéro. Les médicaments n'ont pas de grille : leur prix est le prix d'achat, lu sur la fiche produit, sans version ni double prix.",
       "limites": ["produit : prix d'achat, un seul prix, non versionné", "écran source : la caisse lit les prix par m8-facturation, pas par cfg-tarifs (le catalogue accepte l'un ou l'autre)"],
       "refus": ["LECTURE_NON_AUTORISEE", "PRECISION_REQUISE", "AUCUN_RESULTAT"],
       "requis": ["acte"], "futurOk": false, "historique": true, "controles": []
@@ -123,7 +123,7 @@
       "ecransLecture": ["m6-produits", "m6-stock-gros", "m6-stock-detail", "m6-lots"],
       "sources": ["packages/domaine/lib/src/stock/stock.dart : etatStock, sousSeuil, ordreFefo, statutLot, joursAvantPeremption", "packages/domaine/lib/src/stock/emplacements.dart : prochainLot, articlesRanges, planDesRayons"],
       "statut": "calculable",
-      "raison": "Le stock se lit sur `stockGros` et `stockDetail`, les lots sur `lots` (FEFO par `ordreFefo`, RG-05). Un article sans lot se dit sans lot.",
+      "raison": "Le stock se lit sur `stockGros` et `stockDetail`, les lots sur `lots` (FEFO par `ordreFefo`). Un article sans lot se dit sans lot.",
       "limites": ["stock à une date passée (question 99) : non disponible, voir la couverture", "« stock du laboratoire » n'est pas un stock : un article ne porte que stockGros et stockDetail"],
       "refus": ["LECTURE_NON_AUTORISEE", "PRECISION_REQUISE", "AUCUN_RESULTAT", "NON_CALCULABLE_HISTORIQUE"],
       "requis": [], "futurOk": false, "historique": false, "controles": []
@@ -179,7 +179,7 @@
       "requis": ["fournisseur"], "futurOk": false, "historique": true, "controles": []
     },
     {
-      "id": "I13", "groupe": "Fournisseurs et achats (M7)", "libelle": "Commandes en attente de validation (RG-04) et validateur",
+      "id": "I13", "groupe": "Fournisseurs et achats (M7)", "libelle": "Commandes en attente de validation et validateur",
       "ecransLecture": ["m7-commandes"],
       "sources": ["packages/domaine/lib/src/achats/commandes.dart : commandesEnAttente (statut attente_validation), validationCommande, constante directriceAdministrative"],
       "statut": "calculable",
@@ -248,7 +248,7 @@
       "limites": ["fonction et secteur : hors rbac.json, session propre au laboratoire", "aucune interprétation clinique, jamais"],
       "refus": ["LECTURE_NON_AUTORISEE", "AUCUN_RESULTAT", "AVIS_MEDICAL_REFUSE"],
       "requis": [], "futurOk": false, "historique": true,
-      "controles": ["zone médicale (RG-13) et habilitation du résultat par fonction et secteur"]
+      "controles": ["zone médicale et habilitation du résultat par fonction et secteur"]
     },
     {
       "id": "I20", "groupe": "Personnel et planning (M10, M11)", "libelle": "Qui est de garde ou de permanence à une date",
@@ -276,7 +276,7 @@
       "sources": ["packages/domaine/lib/src/mere/mra_regles.dart : mraRetard, mraAJour", "packages/domaine/lib/src/mere/mrb_regles.dart : mrbCompterAlterations", "packages/domaine/lib/src/mere/synchro_fileuls.dart : synchroFileulPublie (compteurs et horodatages seulement)", "apps/poste/lib/modules/mere/mra_supervision.dart"],
       "statut": "calculable",
       "raison": "À la mère, retard du journal, conflits et alertes se calculent. Au fileul, l'état de SA connexion à la mère vit dans le client de synchronisation de apps/poste, hors du domaine.",
-      "limites": ["fileul : état de sa connexion hors domaine (petit lot pour l'exposer à l'assistant)", "jamais un identifiant de patient (compteurs seulement, E2558)"],
+      "limites": ["fileul : état de sa connexion hors domaine (petit lot pour l'exposer à l'assistant)", "jamais un identifiant de patient (compteurs seulement)"],
       "refus": ["LECTURE_NON_AUTORISEE"],
       "requis": [], "futurOk": false, "historique": false, "controles": []
     },
@@ -303,7 +303,7 @@
     {
       "id": "I25", "groupe": "Aide et procédures", "libelle": "Glossaire et règles de gestion",
       "ecransLecture": [],
-      "sources": ["docs/guides/GLOSSAIRE.md : FEFO, CUMP et Avoir y figurent", "CLAUDE.md : RG-01 à RG-14"],
+      "sources": ["docs/guides/GLOSSAIRE.md : FEFO, CUMP et Avoir y figurent", "CLAUDE.md : Toutes les règles en vigueur"],
       "statut": "non_disponible",
       "raison": "Même cause que l'intention 24 : le glossaire existe en Markdown mais aucune fiche n'est validée par la Direction et aucune collection ne les porte. Les trois termes de la mesure (FEFO, CUMP, avoir) ont une entrée source.",
       "limites": ["0 fiche validée"],

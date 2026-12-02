@@ -1,0 +1,156 @@
+{
+  "_doc": "CONFIGURATION des manuels par profil (docs/manuels/generer-profils.mjs). Une SEULE table profil vers rôle(s) : les écrans et les droits sont LUS de apps/poste/assets/donnees/rbac.json et manifeste.json, aucun identifiant de rôle n'est écrit dans le générateur. `roles` : identifiants de rôle (rbac.json) dont le profil réunit les droits. `modules` (facultatif) : ne retenir que les écrans de ces modules. Les rôles Sage-femme (Responsable Maternité), Responsable Radiologie, Responsable Assurance et Responsable Bloc Opératoire existent au poste (parité du 29/11/2026) et ont leur manuel ; CNT garde en plus ses rôles Chirurgien, Anesthésiste, Infirmier et Technicien d'échographie.",
+  "profils": [
+    {
+      "id": "comptable",
+      "titre": "Comptable",
+      "fichier": "Manuel-Comptable-SIGH-CNT.pdf",
+      "roles": [
+        "comptable"
+      ],
+      "resume": "Comptabilité, facturation, assurances, paie et fiscalité, selon les écrans ouverts au rôle Comptable."
+    },
+    {
+      "id": "stock",
+      "titre": "Gestionnaire de stock",
+      "fichier": "Manuel-Gestionnaire-de-stock-SIGH-CNT.pdf",
+      "roles": [
+        "stock"
+      ],
+      "resume": "Pharmacie, stocks, achats et fournisseurs."
+    },
+    {
+      "id": "rh",
+      "titre": "Ressources humaines",
+      "fichier": "Manuel-RH-SIGH-CNT.pdf",
+      "roles": [
+        "da"
+      ],
+      "modules": [
+        "M10",
+        "M11",
+        "DASH",
+        "RAP"
+      ],
+      "resume": "Personnel, planning, paie et primes. Le rôle Responsable RH est fermé (archivé) au poste : ces écrans sont ceux que la Directrice de l’Administration et des Finances ouvre dans les modules RH."
+    },
+    {
+      "id": "direction",
+      "titre": "Direction",
+      "fichier": "Manuel-Direction-SIGH-CNT.pdf",
+      "roles": [
+        "direction"
+      ],
+      "resume": "Pilotage, validations, rapports et configuration."
+    },
+    {
+      "id": "accueil",
+      "titre": "Accueil",
+      "fichier": "Manuel-Accueil-SIGH-CNT.pdf",
+      "roles": [
+        "reception"
+      ],
+      "resume": "Réception, patients, rendez-vous et file d’attente."
+    },
+    {
+      "id": "caisse",
+      "titre": "Caisse-Pharmacie",
+      "fichier": "Manuel-Caisse-Pharmacie-SIGH-CNT.pdf",
+      "roles": [
+        "caissier"
+      ],
+      "resume": "Caisse, dispensation et facture normalisée (MECeF)."
+    },
+    {
+      "id": "laboratoire",
+      "titre": "Biologiste médical",
+      "fichier": "Manuel-Laboratoire-SIGH-CNT.pdf",
+      "roles": [
+        "laborantin"
+      ],
+      "resume": "Laboratoire : analyses, résultats et valeurs de référence."
+    },
+    {
+      "id": "medecin",
+      "titre": "Médecin",
+      "fichier": "Manuel-Medecin-SIGH-CNT.pdf",
+      "roles": [
+        "medecin"
+      ],
+      "resume": "Consultations, prescriptions, hospitalisation et maternité."
+    },
+    {
+      "id": "sagefemme",
+      "titre": "Sage-femme (maternité)",
+      "fichier": "Manuel-Sage-femme-SIGH-CNT.pdf",
+      "roles": [
+        "sage_femme"
+      ],
+      "resume": "Maternité : grossesses, consultations prénatales et postnatales, accouchements, naissances, selon les écrans ouverts au rôle Sage-femme (Responsable Maternité)."
+    },
+    {
+      "id": "infirmier",
+      "titre": "Infirmier / Sage-femme",
+      "fichier": "Manuel-Infirmier-SIGH-CNT.pdf",
+      "roles": [
+        "infirmier"
+      ],
+      "resume": "Soins, hospitalisation et maternité."
+    },
+    {
+      "id": "administration",
+      "titre": "Agent administratif",
+      "fichier": "Manuel-Administration-SIGH-CNT.pdf",
+      "roles": [
+        "agentadmin"
+      ],
+      "resume": "Courriers, documents et validations."
+    },
+    {
+      "id": "radiologie",
+      "titre": "Radiologie et échographie",
+      "fichier": "Manuel-Responsable-Radiologie-SIGH-CNT.pdf",
+      "roles": [
+        "responsable_radiologie",
+        "echographiste"
+      ],
+      "resume": "Imagerie : demandes, examens et comptes rendus, pour le Responsable Radiologie et le Technicien d’échographie."
+    },
+    {
+      "id": "chirurgien",
+      "titre": "Chirurgien",
+      "fichier": "Manuel-Chirurgien-SIGH-CNT.pdf",
+      "roles": [
+        "chirurgien"
+      ],
+      "resume": "Consultations, hospitalisation et activité opératoire."
+    },
+    {
+      "id": "anesthesiste",
+      "titre": "Anesthésiste réanimateur",
+      "fichier": "Manuel-Anesthesiste-SIGH-CNT.pdf",
+      "roles": [
+        "anesthesiste"
+      ],
+      "resume": "Anesthésie, réanimation et hospitalisation."
+    },
+    {
+      "id": "assurance",
+      "titre": "Responsable Assurance",
+      "fichier": "Manuel-Responsable-Assurance-SIGH-CNT.pdf",
+      "roles": [
+        "responsable_assurance"
+      ],
+      "resume": "Compagnies, couvertures, prises en charge et créances d’assurance."
+    },
+    {
+      "id": "bloc",
+      "titre": "Responsable Bloc Opératoire",
+      "fichier": "Manuel-Responsable-Bloc-Operatoire-SIGH-CNT.pdf",
+      "roles": [
+        "responsable_bloc"
+      ],
+      "resume": "Bloc opératoire : programme, check-lists, comptes rendus opératoires."
+    }
+  ]
+}

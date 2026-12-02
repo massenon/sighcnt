@@ -113,8 +113,8 @@ String _prioriteDePoste(Fiche n) {
 
 /// Libellés des lignes groupées : [intitulé après le nombre, détail].
 const _libellesGroupe = <String, (String, String)>{
-  'stock_seuil': ('article(s) sous leur seuil d’alerte', 'Établir un bon de commande, validation de la Direction requise (RG-04).'),
-  'lots_peremption': ('lot(s) périmés ou proches de la péremption', 'Appliquer le principe FEFO (RG-05) et déclarer les pertes constatées.'),
+  'stock_seuil': ('article(s) sous leur seuil d’alerte', 'Établir un bon de commande, validation de la Direction requise.'),
+  'lots_peremption': ('lot(s) périmés ou proches de la péremption', 'Appliquer le principe FEFO et déclarer les pertes constatées.'),
   'mecef_rejet': ('facture(s) rejetée(s) par la MECeF', 'Corriger puis réémettre auprès de l’administration fiscale.'),
   'echeance_fiscale': ('échéance(s) fiscale(s) dépassée(s)', 'Une pénalité court sur chacune. Déclarer et payer.'),
   'creance_agee': ('créance(s) assureur en souffrance', 'Relancer chaque compagnie : ces créances pèsent sur le besoin en fonds de roulement.'),
@@ -122,7 +122,7 @@ const _libellesGroupe = <String, (String, String)>{
   'labo_a_saisir': ('échantillon(s) reçu(s), résultat à saisir', 'Le prescripteur ne verra rien tant que le résultat n’est pas validé.'),
   'a_valider_besoins': ('bon(s) de besoins à valider', 'Arbitrer chaque bon : validé, complément demandé ou rejeté avec son motif.'),
   'prix_a_valider': ('lot(s) de changements de prix à valider', 'Décider chaque changement (Oui ou Non) à « Tarifs et prix », onglet Alertes.'),
-  'a_valider_ecritures': ('pièce(s) comptable(s) en brouillon', 'Contrôler l’équilibre (RG-10) puis valider.'),
+  'a_valider_ecritures': ('pièce(s) comptable(s) en brouillon', 'Contrôler l’équilibre puis valider.'),
   'pair_conflits': ('champ(s) modifié(s) en même temps sur deux postes', 'Deux valeurs coexistent, la plus récente est retenue provisoirement : la personne habilitée tranche.'),
   'poste': ('notification(s) de poste', 'À consulter dans les écrans concernés.'),
   'plan_retard': ('action(s) du plan annuel en retard', 'Réaliser chaque action ou la replanifier : l’alerte retombe d’elle-même.'),
@@ -206,7 +206,7 @@ final List<_Source> _sources = [
                 'stock:${p['id']}',
                 (_num(p['stock']) ?? 0) <= 0 ? 'critique' : 'important',
                 '${p['designation']} : ${nombre(p['stock'])} en stock',
-                'Seuil d’alerte fixé à ${nombre(p['seuilAlerte'])}. Établir un bon de commande, validation de la Direction requise (RG-04).',
+                'Seuil d’alerte fixé à ${nombre(p['seuilAlerte'])}. Établir un bon de commande, validation de la Direction requise.',
                 'm6-alertes',
                 ['stock', 'da', ..._postePharmacie(), ..._posteCaisse()]),
       ]),
@@ -218,7 +218,7 @@ final List<_Source> _sources = [
                 'lot:${l['id']}',
                 statutLotPoste(m, l, auj) == 'perime' ? 'critique' : 'important',
                 statutLotPoste(m, l, auj) == 'perime' ? 'Lot périmé : ${_ou(l['produit'], l['numero'])}' : 'Péremption proche : ${_ou(l['produit'], l['numero'])}',
-                statutLotPoste(m, l, auj) == 'perime' ? 'À sortir du rayon et à déclarer en perte.' : 'Appliquer le principe FEFO (RG-05).',
+                statutLotPoste(m, l, auj) == 'perime' ? 'À sortir du rayon et à déclarer en perte.' : 'Appliquer le principe FEFO.',
                 'm6-lots',
                 ['stock', 'laborantin', ..._postePharmacie(), ..._posteCaisse()]),
       ]),
@@ -246,7 +246,7 @@ final List<_Source> _sources = [
         _Ligne(
             'creance:${a.assureur}',
             a.jours > a.seuil * 1.5 ? 'critique' : 'important',
-            '${_nomAssureur(a.assureur)} : ${money(a.montant, avecDevise: false)} en souffrance',
+            '${_nomAssureur(m, a.assureur)} : ${money(a.montant, avecDevise: false)} en souffrance',
             '${nombre(a.nb)} facture(s), jusqu’à ${a.jours} jours d’ancienneté (seuil retenu : ${_entier(a.seuil)} jours). Cette créance pèse sur le besoin en fonds de roulement.',
             'm9-relances',
             const ['da', 'comptable', 'direction', 'assistant_comptable', 'aide_comptable']),
@@ -323,13 +323,18 @@ final List<_Source> _sources = [
         ];
     String ou(Object? a, Object? b) => '${a ?? b ?? ''}';
     return [
-      ...par('patients', 'codeEnDoublon', 'dbl-pat', 'Dossier en doublon', 'Deux dossiers portent le même code CNT. Le code n’est jamais renuméroté (RG-01) : la Direction décide du dossier à conserver ou à fusionner.', 'm1-patients', (f) => ou(f['code'], f['id'])),
+      ...par('patients', 'codeEnDoublon', 'dbl-pat', 'Dossier en doublon', 'Deux dossiers portent le même code CNT. Le code n’est jamais renuméroté : la Direction décide du dossier à conserver ou à fusionner.', 'm1-patients', (f) => ou(f['code'], f['id'])),
       ...par('factures', 'numeroEnDoublon', 'dbl-fac', 'Facture au numéro en double', 'Une pièce émise ne se réécrit pas : régler par avoir et réémission, ou justifier par écrit.', 'm8-factures', (f) => ou(f['numero'], f['id'])),
       ...par('factures', 'encaissementEnDoublon', 'dbl-enc', 'Encaissement en double', 'La même ligne a été encaissée par deux guichets : vérifier la caisse et rembourser par avoir si besoin.', 'm8-factures', (f) => ou(f['numero'], f['id']), 'critique'),
       ...par('avoirs', 'numeroEnDoublon', 'dbl-avo', 'Avoir au numéro en double', 'Une pièce émise ne se réécrit pas : la Direction tranche.', 'm8-facture-avoir', (f) => ou(f['numero'], f['id'])),
       ...par('ecritures', 'numeroEnDoublon', 'dbl-ecr', 'Écriture au numéro en double', 'Une pièce comptable ne se renumérote pas : le comptable tranche.', 'm12-ecritures', (f) => ou(f['numero'], f['id'])),
+      // 16/11/2026 : deux couvertures OUVERTES pour un même patient (deux fileuls hors ligne). La Direction arbitre (clore l'une des deux, avec motif) ; en attendant, la prise en charge lit celle dont le début est le plus récent.
+      for (final g in assCouverturesEnConflit([for (final f in m.collection('couverturesAssurance').actives) if (f['couvertureEnConflit'] == true) f]))
+        _Ligne('dbl-cov:${g.first['patientId']}', 'important', 'Conflit de couverture à arbitrer : ${ou(g.first['patientCode'], g.first['patient'])}',
+            'Deux couvertures sont ouvertes pour le même patient (${assLibelleConflitCouverture(g)}). La plus récente s’applique en attendant ; la Direction clôt l’une des deux, avec un motif, au centre des validations.',
+            'adm-validations', postes),
       ...par('admissions', 'litEnConflit', 'dbl-lit', 'Lit en conflit', 'Deux admissions actives sur le même lit : transférer l’un des patients.', 'm3-admissions', (f) => ou(f['lit'], f['id']), 'critique'),
-      ...par('produits', 'stockNegatifDetecte', 'dbl-stk', 'Stock négatif détecté', 'Deux postes ont sorti le dernier exemplaire hors ligne (RG-03) : régulariser par un inventaire.', 'm6-stock-detail', (f) => ou(f['designation'], f['id']), 'critique'),
+      ...par('produits', 'stockNegatifDetecte', 'dbl-stk', 'Stock négatif détecté', 'Deux postes ont sorti le dernier exemplaire hors ligne : régulariser par un inventaire.', 'm6-stock-detail', (f) => ou(f['designation'], f['id']), 'critique'),
     ];
   }),
   // LOT CONT (exigence de la Direction du 14/11/2026) : une décision de validation signée sur un fileul qui attend la mère au-delà du délai RÉGLABLE EN BASE est une ALERTE adressée au profil de
@@ -386,9 +391,9 @@ String _dateFr(Object? v) {
   return d == null ? '$v' : dateFR(d);
 }
 
-String _nomAssureur(String code) {
-  for (final a in patAssureurs) {
-    if (a.$1 == code) return a.$2;
+String _nomAssureur(Magasin m, String code) {
+  for (final a in m.collection('assureurs').toutes) {
+    if ('${a['code']}' == code) return '${a['nom']}';
   }
   return code;
 }

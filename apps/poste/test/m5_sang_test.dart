@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sigh_poste/core/config_poste.dart';
 import 'package:sigh_poste/core/donnees_navigation.dart';
+import 'package:sigh_poste/core/service_parametres.dart';
 import 'package:sigh_poste/donnees/magasin.dart';
 import 'package:sigh_poste/impression/apercu.dart';
 import 'package:sigh_poste/kit/kit.dart';
@@ -315,6 +316,27 @@ void main() {
       expect(find.text('DON-0009'), findsNothing, reason: 'un donneur archivé n\'est pas au registre');
     });
 
+    cas('PARITÉ SIGH-CBG : le délai entre deux dons est un paramètre de clinique daté (défaut semé 90), lu à la date par le registre, jamais un 90 écrit dans l’écran', (t) async {
+      final don = {'id': 'DON-P1', 'reference': 'DON-0099', 'nom': 'ESSAI Delai', 'groupe': 'O+', 'telephone': '', 'type': 'Bénévole', 'nbDons': 1, 'eligible': true, 'statut': 'actif',
+        'dernierDon': '${aujourdhui.subtract(const Duration(days: 77)).toIso8601String().substring(0, 10)}'};
+      // 1. défaut semé : 77 jours écoulés sur 90, il reste 13 jours.
+      var m = magasin(donneurs: [don]);
+      serviceParametres(m, auteur: () => 'semis', horloge: () => aujourdhui).semerDefauts();
+      await ouvrir(t, m, 'm5-donneurs');
+      expect(find.text('Délai 13 j'), findsWidgets);
+      expect(kpi(t, 'Éligibles'), '0');
+      // 2. la clinique règle 60 jours (version datée d’aujourd’hui) : le même donneur est éligible, sans toucher au code.
+      m = magasin(donneurs: [don]);
+      final p = serviceParametres(m, auteur: () => 'Biologiste', horloge: () => aujourdhui);
+      p.semerDefauts();
+      final r = p.regler('laboratoire.delaiEntreDonsSangJours', 60, '2026-08-16', motif: 'norme de collecte du biologiste');
+      expect(r.ok, isTrue, reason: '${r.refus}');
+      await ouvrir(t, m, 'm5-donneurs');
+      expect(find.text('Éligible'), findsWidgets);
+      expect(find.text('Délai 13 j'), findsNothing);
+      expect(kpi(t, 'Éligibles'), '1');
+    });
+
     cas('la fiche en tiroir porte les huit rubriques de la maquette', (t) async {
       await ouvrir(t, jeu(), 'm5-donneurs');
       await toucher(t, find.text('DON-0003'));
@@ -433,6 +455,21 @@ void main() {
       for (final id in ['m5-banque-sang', 'm5-donneurs']) {
         for (final role in ['admin', 'laborantin', 'medecin']) {
           expect(donneesTelles.matrice.peutVoir(role, id), isFalse, reason: '$id / $role');
+        }
+      }
+    });
+    cas('PARITÉ SIGH-CBG : le jeu livré ne ferme plus la banque de sang ni les donneurs, la coque les ouvre aux rôles du laboratoire avec leurs commandes', (t) async {
+      // La matrice engendrée est superposée aux fiches du jeu livré (vide) face à la RÉFÉRENCE (MOD01 et MOD02 fermées) : l'activité est rouverte.
+      final chaud = donneesTelles.aChaud(Magasin.depuisDossier(['rbac', 'modulesActifs']));
+      for (final id in ['m5-banque-sang', 'm5-donneurs']) {
+        for (final role in ['admin', 'laborantin', 'medecin', 'dm', 'direction']) {
+          expect(chaud.matrice.peutVoir(role, id), isTrue, reason: '$id / $role ouvre l\'écran');
+        }
+        for (final role in ['admin', 'laborantin']) {
+          expect(chaud.matrice.peutEditer(role, id), isTrue, reason: '$id / $role écrit (commandes présentes)');
+        }
+        for (final role in ['caissier', 'reception']) {
+          expect(chaud.matrice.peutVoir(role, id), isFalse, reason: '$id / $role n\'a pas le module M5');
         }
       }
     });

@@ -1,5 +1,5 @@
 {
- "_doc": "ENGENDRÉ par prototype_html/build/vecteurs-organigramme.js : organigramme (lot ORG2) et verrou d’un poste de secours (P3), tirés des moteurs de la maquette. Ne pas éditer à la main.",
+ "_doc": "ENGENDRÉ par prototype_html/build/vecteurs-organigramme.js : organigramme et verrou d’un poste de secours (P3), tirés des moteurs de la maquette. Ne pas éditer à la main.",
  "semence": [
   {
    "id": "PST001",
@@ -965,7 +965,7 @@
    "attendu": {
     "ok": false,
     "code": "PARENT_ARCHIVE",
-    "motif": "Le poste « Ancien service » est archivé : on ne rattache rien à un poste archivé (RG-14).",
+    "motif": "Le poste « Ancien service » est archivé : on ne rattache rien à un poste archivé.",
     "geste": "Restaurer ce poste depuis la corbeille, ou choisir un poste actif.",
     "postesChanges": [],
     "nouveaux": [],
@@ -1691,7 +1691,7 @@
    "attendu": {
     "ok": false,
     "code": "PARENT_ARCHIVE",
-    "motif": "Le poste « Ancien service » est archivé : on ne rattache rien à un poste archivé (RG-14).",
+    "motif": "Le poste « Ancien service » est archivé : on ne rattache rien à un poste archivé.",
     "geste": "Restaurer ce poste depuis la corbeille, ou choisir un poste actif.",
     "postesChanges": [],
     "nouveaux": [],
@@ -2282,7 +2282,7 @@
    "attendu": {
     "ok": false,
     "code": "CIBLE_ARCHIVEE",
-    "motif": "Le poste « Ancien service » est archivé : on ne rattache rien à un poste archivé (RG-14).",
+    "motif": "Le poste « Ancien service » est archivé : on ne rattache rien à un poste archivé.",
     "geste": "Restaurer ce poste depuis la corbeille, ou choisir un poste actif.",
     "postesChanges": [],
     "nouveaux": [],
@@ -2603,7 +2603,7 @@
    "attendu": {
     "ok": false,
     "code": "ORGANIGRAMME_RESERVE",
-    "motif": "L’archivage d’un poste est réservé aux profils qui annulent à l’écran « Organisation & organigramme » (RG-14).",
+    "motif": "L’archivage d’un poste est réservé aux profils qui annulent à l’écran « Organisation & organigramme ».",
     "geste": "Demander à l’administrateur ou à la Directrice Administrative.",
     "postesChanges": [],
     "nouveaux": [],
@@ -2661,7 +2661,7 @@
    "attendu": {
     "ok": false,
     "code": "ORGANIGRAMME_RESERVE",
-    "motif": "L’archivage d’un poste est réservé aux profils qui annulent à l’écran « Organisation & organigramme » (RG-14).",
+    "motif": "L’archivage d’un poste est réservé aux profils qui annulent à l’écran « Organisation & organigramme ».",
     "geste": "Demander à l’administrateur ou à la Directrice Administrative.",
     "postesChanges": [],
     "nouveaux": [],
@@ -2804,7 +2804,7 @@
    "attendu": {
     "ok": false,
     "code": "ORGANIGRAMME_RESERVE",
-    "motif": "L’archivage d’un poste est réservé aux profils qui annulent à l’écran « Organisation & organigramme » (RG-14).",
+    "motif": "L’archivage d’un poste est réservé aux profils qui annulent à l’écran « Organisation & organigramme ».",
     "geste": "Demander à l’administrateur ou à la Directrice Administrative.",
     "postesChanges": [],
     "nouveaux": [],
@@ -2863,7 +2863,7 @@
    "attendu": {
     "ok": false,
     "code": "PARENT_ARCHIVE",
-    "motif": "Le poste « Ancien service » est archivé : on ne rattache rien à un poste archivé (RG-14).",
+    "motif": "Le poste « Ancien service » est archivé : on ne rattache rien à un poste archivé.",
     "geste": "Restaurer ce poste depuis la corbeille, ou choisir un poste actif."
    }
   },
@@ -3915,7 +3915,7 @@
     "annulation": {
      "ok": false,
      "code": "ORGANIGRAMME_RESERVE",
-     "motif": "L’archivage d’un poste est réservé aux profils qui annulent à l’écran « Organisation & organigramme » (RG-14).",
+     "motif": "L’archivage d’un poste est réservé aux profils qui annulent à l’écran « Organisation & organigramme ».",
      "geste": "Demander à l’administrateur ou à la Directrice Administrative."
     },
     "postes": [

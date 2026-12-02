@@ -10,7 +10,7 @@ import 'aide_vecteurs.dart';
 
 typedef M = Map<String, Object?>;
 
-const jeu = '../../apps/poste/assets/donnees/jeu';
+const jeu = '../../apps/poste/test/fixtures/jeu_demo';
 List<M> charger(String nom) =>
     liste(jsonDecode(File('$jeu/$nom.json').readAsStringSync()));
 
@@ -177,7 +177,7 @@ void main() {
       }
     });
 
-    test('la colonne « Validité (RG-09) » : Expirée / Expire dans N j / Valide', () {
+    test('la colonne « Validité » : Expirée / Expire dans N j / Valide', () {
       for (final l in lignesTable(e)) {
         final c = cellules(l);
         final p = assures.firstWhere((x) => x['code'] == c[0]);
@@ -651,7 +651,7 @@ void main() {
 
   group('m9-relances', () {
     final e = ecran('m9-relances');
-    test('référence suivante : le plus grand numéro du registre + 1 (E500)', () {
+    test('référence suivante : le plus grand numéro du registre + 1', () {
       expect(assReferenceRelance(const []), 'REL-0001');
       expect(assReferenceRelance([{'reference': 'REL-0007'}, {'reference': 'REL-0002'}, {'reference': 'autre'}]), 'REL-0008');
     });

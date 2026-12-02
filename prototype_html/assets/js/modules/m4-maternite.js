@@ -1567,7 +1567,7 @@
       + 'syphilis), <strong>2</strong> protocole et allaitement, <strong>3</strong> enfants exposés '
       + '(PCR-1 à 6 semaines, PCR-2 à 9 mois, sérologie à 18 mois), <strong>4</strong> dispensation '
       + 'mensuelle des ARV. Données parmi les plus <strong>sensibles</strong> du dossier — le '
-      + 'cloisonnement RBAC de M4 s’applique pleinement (RG-13).',
+      + 'cloisonnement RBAC de M4 s’applique pleinement.',
     render: K.crud({
       collection: 'ptme', entite: 'fiche PTME', entiteP: 'fiches PTME', module: 'M4',
       defaultSort: 'reference', formSize: 'lg',
@@ -1861,20 +1861,6 @@
         { title: 'Accouchement et nouveau-né', detail: 'Délivrance, placenta, Apgar 1-5-10, PC/PT (M4)', date: 'Étape 4', tone: 'warning' },
         { title: 'Surveillance et CPoN', detail: 'Fiche intégrée mère-bébé, puis les trois consultations post-natales', date: 'Étape 5', tone: 'neutral' },
       ],
-      rappels: [{
-        titre: 'Ce que le cahier engage',
-        notes: [
-          { texte: 'Le <strong>risque se déduit du CUMUL</strong> des facteurs cochés, jamais d’un '
-            + 'facteur isolé. Cocher, c’est classer la grossesse à risque et la faire remonter au '
-            + 'tableau de bord de la maternité.', tone: 'warning', icon: 'alert-triangle' },
-          { texte: 'La <strong>date probable ne se saisit pas</strong> : elle vient de la DDR, à '
-            + '280 jours. C’est la règle que la sage-femme applique de tête, et la tenir à un seul '
-            + 'endroit évite deux termes qui ne se recoupent pas.', tone: 'info', icon: 'calendar-clock' },
-          { texte: 'Le <strong>numéro suit le registre papier</strong> (NNNNN/AA) : le renuméroter '
-            + 'romprait la correspondance avec les cahiers tenus depuis des années.',
-          tone: 'neutral', icon: 'hash' },
-        ],
-      }],
     }),
     actions: K.actionsPageFormulaire('M4', 'Ouvrir le dossier'),
   });

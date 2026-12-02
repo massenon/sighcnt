@@ -244,7 +244,7 @@
   function marquerNonHonore(r, apres) {
     U.confirm({
       title: 'Marquer ce rendez-vous non honoré ?',
-      message: 'Le rendez-vous reste dans l’agenda, signalé comme non honoré : c’est ce qui permet de rappeler le patient et de mesurer l’absentéisme. Le motif est conservé (RG-12).',
+      message: 'Le rendez-vous reste dans l’agenda, signalé comme non honoré : c’est ce qui permet de rappeler le patient et de mesurer l’absentéisme. Le motif est conservé.',
       confirmLabel: 'Marquer non honoré', requireMotif: true,
     }).then(function (res) {
       if (!res) return;
@@ -343,7 +343,7 @@
     ])));
     if (p && p.assureur) {
       wrap.appendChild(K.note('Patient couvert par <strong>' + p.assureurNom + '</strong> à hauteur de ' + p.tauxPriseEnCharge
-        + ' %. La facturation appliquera la répartition patient / assureur (RG-09).', { tone: 'info', icon: 'shield-check' }));
+        + ' %. La facturation appliquera la répartition patient / assureur.', { tone: 'info', icon: 'shield-check' }));
     }
     return wrap;
   }
@@ -647,7 +647,7 @@
                         t.close();
                         U.confirm({
                           title: 'Annuler ce rendez-vous ?',
-                          message: 'Le rendez-vous est archivé (RG-14), pas supprimé : il reste consultable et l’opération est annulable.',
+                          message: 'Le rendez-vous est archivé, pas supprimé : il reste consultable et l’opération est annulable.',
                           confirmLabel: 'Annuler le rendez-vous', danger: true, requireMotif: true,
                         }).then(function (r) {
                           if (!r) return;
@@ -851,7 +851,7 @@
         K.note('Deux voies, et une seule à la fois : <strong>sélectionner un patient</strong> du '
           + 'répertoire, <strong>ou</strong> renseigner nom, prénom, quartier et téléphone d’une '
           + 'personne non enregistrée. Cette seconde voie <strong>n’ouvre aucun dossier médical</strong> '
-          + 'et ne consomme aucun code CNT (RG-01).', { tone: 'info', icon: 'user-plus' }),
+          + 'et ne consomme aucun code CNT.', { tone: 'info', icon: 'user-plus' }),
         f,
       ]),
       footer: [
@@ -912,7 +912,7 @@
       /* L’AGENDA EST APURÉ : la liste ne porte que ce qui reste à faire —
          à venir, reportés, non honorés. Les honorés basculent dans leur
          propre onglet ; ils ne sont ni supprimés ni archivés, parce qu’un
-         rendez-vous honoré EST la consultation (RG-14). */
+         rendez-vous honoré EST la consultation. */
       tabLabel: 'Agenda — à venir, reportés, non honorés',
       filtreBase: function (r) { return !estApure(r); },
       extraTabs: function () {
@@ -1878,7 +1878,7 @@
     regle: 'Le <strong>dossier</strong> s’enregistre AVANT la <strong>fiche de consultation</strong> : la fiche en fait le '
       + 'récapitulatif, et c’est elle SEULE qui prescrit (médicaments, analyses, imagerie) vers la caisse. Les constantes '
       + 'sont celles de l’<strong>accueil</strong>, lues et non ressaisies. Le cycle est ordonné — EN ATTENTE → EN '
-      + 'CONSULTATION → EN ATTENTE LABO → CLÔTURÉ — et les sauts sont refusés. L’accueil n’y accède pas (RG-13).',
+      + 'CONSULTATION → EN ATTENTE LABO → CLÔTURÉ — et les sauts sont refusés. L’accueil n’y accède pas.',
     render: function (root) {
       var vue = el('div.space-y-4');
       root.appendChild(vue);
@@ -2154,7 +2154,7 @@
          prescrire (aide-soignante, surveillant, échographiste) — l'audit RBAC
          l'a relevée comme promesse tant qu'elle était un simple bouton. */
       K.commande('Ajouter un médicament', { size: 'sm', icon: 'plus', onclick: function (e) { if (e) e.preventDefault(); ajouter(); } }),
-      el('p.text-xs.text-slate-400', { text: 'Catalogue de la pharmacie, au prix d’achat sans marge (RG-02). Le stock affiché est indicatif : la délivrance le contrôle (RG-03).' }),
+      el('p.text-xs.text-slate-400', { text: 'Catalogue de la pharmacie, au prix d’achat sans marge. Le stock affiché est indicatif : la délivrance le contrôle.' }),
     ]);
     function ajouter() {
       var ligne = el('div.grid.grid-cols-1.gap-2.rounded-lg.border.border-slate-200.p-2.sm\\:grid-cols-12');
@@ -2427,8 +2427,8 @@
         { title: 'Caisse', detail: 'Facture globale, part assureur / patient ; l’aval se débloque au règlement (M8)', date: 'Étape 5', tone: 'warning' },
       ])));
       aside.appendChild(U.card('Rappels de facturation', el('div.space-y-3', null, [
-        K.note('<strong>RG-02</strong> — Les médicaments sont facturés au <strong>prix d’achat, sans marge</strong>.', { tone: 'info' }),
-        K.note('<strong>RG-09</strong> — La prise en charge n’est appliquée que si la carte est valide à la date de facturation.', { tone: 'warning', icon: 'shield-alert' }),
+        K.note('Les médicaments sont facturés au <strong>prix d’achat, sans marge</strong>.', { tone: 'info' }),
+        K.note('La prise en charge n’est appliquée que si la carte est valide à la date de facturation.', { tone: 'warning', icon: 'shield-alert' }),
       ])));
       host.appendChild(aside);
       root.appendChild(host);
@@ -2699,7 +2699,7 @@
     description: 'Prescriptions émises, suivi de leur dispensation en pharmacie et réédition.',
     regle: 'Prescrire engage <strong>quatre services d’un seul geste</strong> : la demande d’analyse part au laboratoire, '
       + 'les médicaments sont annoncés à la pharmacie, la facture attend à la caisse. '
-      + 'Rien n’est délivré ni prélevé avant l’encaissement. <strong>RG-02</strong> — médicaments au prix d’achat, sans marge.',
+      + 'Rien n’est délivré ni prélevé avant l’encaissement. Médicaments au prix d’achat, sans marge.',
     actions: function () {
       return [
         K.btn('File d’attente caisse', { icon: 'coins', onclick: function () { global.SIGH.app.go('m8-caisse'); } }),
@@ -2742,7 +2742,7 @@
             value: C.num(rows.filter(function (r) { return r.statutDispensation === 'en_attente'; }).length),
             icon: 'pill', tone: 'info',
           },
-          { label: 'Valeur prescrite', value: C.money(C.sum(rows, 'montant')), icon: 'coins', tone: 'success', hint: 'Au prix d’achat (RG-02)' },
+          { label: 'Valeur prescrite', value: C.money(C.sum(rows, 'montant')), icon: 'coins', tone: 'success', hint: 'Au prix d’achat' },
         ]));
 
         host.appendChild(U.dataTable({
@@ -2890,7 +2890,7 @@
             titre: o.statutDispensation === 'servie' ? 'Médicaments délivrés' : 'Délivrance en attente',
             detail: o.statutDispensation === 'servie'
               ? d.mouvements.length + ' sortie(s) de stock — justificatif ' + o.numero
-              : 'La pharmacie ne peut servir qu’après encaissement (RG-03)',
+              : 'La pharmacie ne peut servir qu’après encaissement',
             tone: o.statutDispensation === 'servie' ? 'success' : 'warning',
           });
         }
@@ -3017,12 +3017,12 @@
     description: 'Médicaments, analyses et actes d’une même ordonnance — transmise d’un seul geste à la caisse, à la pharmacie et au laboratoire.',
     regle: 'La prescription passe par le <strong>moteur du parcours</strong> : elle engendre l’ordonnance, les '
       + '<strong>demandes d’analyses</strong>, la <strong>facture</strong> et les files d’attente des postes concernés. '
-      + 'Les tâches d’aval naissent <strong>bloquées</strong> — l’encaissement seul les libère (RG-03).',
+      + 'Les tâches d’aval naissent <strong>bloquées</strong> — l’encaissement seul les libère.',
     render: function (root) {
       var retour = C.params().retour || 'm2-ordonnances';
       if (!K.droits('M2').editer) {
         root.appendChild(K.note('Votre profil consulte les ordonnances sans en établir. La prescription appartient '
-          + 'au médecin et à la sage-femme (RG-13).', { tone: 'warning', icon: 'lock' }));
+          + 'au médecin et à la sage-femme.', { tone: 'warning', icon: 'lock' }));
         root.appendChild(el('div.mt-3', null, K.btn('Revenir au registre', {
           icon: 'arrow-left', onclick: function () { global.SIGH.app.go(retour); } })));
         return;
@@ -3043,11 +3043,11 @@
         { title: 'Résultats', detail: 'Rendus au prescripteur après validation biologique', date: 'Étape 5', tone: 'neutral' },
       ])));
       aside.appendChild(U.card('Rappels de facturation', el('div.space-y-3', null, [
-        K.note('<strong>RG-02</strong> — les médicaments sont facturés au <strong>prix d’achat, '
+        K.note('Les médicaments sont facturés au <strong>prix d’achat, '
           + 'sans marge</strong>.', { tone: 'info' }),
-        K.note('<strong>RG-03</strong> — les tâches d’aval naissent <strong>bloquées</strong> : '
+        K.note('Les tâches d’aval naissent <strong>bloquées</strong> : '
           + 'seul l’encaissement les libère, ligne par ligne.', { tone: 'warning', icon: 'lock' }),
-        K.note('<strong>RG-09</strong> — la prise en charge ne s’applique que si la carte est valide '
+        K.note('La prise en charge ne s’applique que si la carte est valide '
           + 'à la date de facturation.', { tone: 'warning', icon: 'shield-alert' }),
       ])));
 
@@ -4561,7 +4561,7 @@
         var creee = colImagerie().insert(ficheDepuisEntete(entetePose)).record;
         if (!corps.enregistrer(creee)) {
           /* La saisie est refusée : on retire la fiche qu’on venait d’ouvrir,
-             sinon un brouillon vide resterait au registre (RG-14 : archivage). */
+             sinon un brouillon vide resterait au registre (archivage). */
           colImagerie().archive(creee.id);
           return;
         }
@@ -5179,7 +5179,7 @@
     regle: 'Un cliché se rattache à un <strong>patient</strong> et, si possible, à son compte rendu : une '
       + 'image orpheline ne se retrouve plus. Conservation locale, <strong>mêmes précautions de taille '
       + 'que les documents du dossier</strong> — au-delà de deux mégaoctets, le stockage du navigateur '
-      + 'sature vite. L’archivage est logique (RG-14) : rien ne s’efface.',
+      + 'sature vite. L’archivage est logique : rien ne s’efface.',
     render: function (root) {
       var vue = el('div.space-y-4');
       root.appendChild(vue);
@@ -5232,7 +5232,7 @@
                 K.commandeIcone('archive', 'Archiver le cliché', function () {
                   U.confirm({
                     title: 'Archiver ce cliché ?',
-                    message: 'Archivage logique (RG-14) : le cliché reste restaurable depuis la Corbeille.',
+                    message: 'Archivage logique : le cliché reste restaurable depuis la Corbeille.',
                     confirmLabel: 'Archiver', danger: true,
                   }).then(function (ok) {
                     if (!ok) return;
@@ -5581,7 +5581,7 @@
         ], { priorite: r.priorite });
         var m = U.modal({
           title: 'Modifier la priorité — ' + r.patient,
-          subtitle: 'Le rang se recalcule ; le changement est journalisé (RG-12).',
+          subtitle: 'Le rang se recalcule ; le changement est journalisé.',
           body: f,
           footer: [
             K.btn('Annuler', { onclick: function () { m.close(); } }),

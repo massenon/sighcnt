@@ -127,9 +127,9 @@
     "ref_h": 86,
     "dart_h": 86.0,
     "ref_l": 458,
-    "dart_l": 458.0,
+    "dart_l": 457.99,
     "ecart_h": 0.0,
-    "ecart_l": 0.0
+    "ecart_l": -0.01
    },
    "libelle": {
     "ref_h": 16,
@@ -350,20 +350,20 @@
  "visuel": {
   "seuil": 0.12,
   "ecart_pixels": {
-   "boutons": 0.0325,
-   "carte": 0.0091,
-   "kpi": 0.0182,
-   "note": 0.0194,
-   "onglets": 0.0375,
-   "vide": 0.0043
+   "boutons": 0.033,
+   "carte": 0.01,
+   "kpi": 0.0184,
+   "note": 0.0205,
+   "onglets": 0.0381,
+   "vide": 0.0044
   }
  },
  "graphiques": {
   "seuil": 0.1,
   "ecart_pixels": {
-   "barres": 0.0419,
-   "ligne": 0.025,
-   "anneau": 0.0334,
+   "barres": 0.0429,
+   "ligne": 0.0262,
+   "anneau": 0.0341,
    "sparkline": 0.0355
   }
  }

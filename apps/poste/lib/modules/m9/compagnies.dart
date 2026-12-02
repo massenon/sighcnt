@@ -8,6 +8,7 @@ import '../../donnees/parametres_clinique_poste.dart';
 import '../../impression/apercu.dart';
 import '../../impression/piece.dart';
 import '../../kit/kit.dart';
+import '../../kit/sigle_unique.dart';
 import '../../shell/contexte_ecran.dart';
 import '../m7/pv_crud.dart';
 import 'commun.dart';
@@ -32,6 +33,9 @@ final champsCompagnie = <ChampDef>[
       lignes: 2,
       col: ColChamp.plein),
 ];
+
+/// La fiche d'une compagnie (coordonnées, assurés, factures avec prise en charge, créance) : celle du tiroir de `m9-compagnies`, servie aussi par la FICHE `m9-compagnie-fiche`.
+Widget detailCompagnie(ContexteEcran c, Fiche a) => EcranCompagnies._detail(c, a, assAssures(actives(c, 'patients')), assFacturesAssurance(actives(c, 'factures')));
 
 /// `m9-compagnies` — « Compagnies d’assurance partenaires » : référentiel, convention, assurés et créances (calculés, jamais saisis).
 class EcranCompagnies extends StatelessWidget with EcranMaquette {
@@ -66,6 +70,7 @@ class EcranCompagnies extends StatelessWidget with EcranMaquette {
             tranches: tranchesCreancesPoste(c.magasin, auj));
 
         return CrudFormulaireSigh(
+          sigle: const SigleUnique(champ: 'code', champLibelle: 'nom', entite: 'compagnie'),
           collection: c.magasin.collection('assureurs'),
           entite: 'compagnie',
           entiteP: 'compagnies',

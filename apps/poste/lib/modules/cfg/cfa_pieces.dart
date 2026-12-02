@@ -7,8 +7,10 @@ import '../../donnees/magasin.dart';
 import '../../donnees/tarifs_poste.dart';
 import '../../impression/piece.dart';
 import '../../kit/kit.dart';
+import '../../kit/sigle_unique.dart';
 import '../../shell/contexte_ecran.dart';
 import 'cfa_commun.dart';
+import 'cfa_texte_vigueur.dart';
 
 /// Un acte de la GRILLE par son code (`D.tarif(code)`), au prix du RÉFÉRENTIEL en vigueur à [date] (PRD-TARIFS, lot T6).
 Fiche? _tarif(Magasin m, Object? code, DateTime date) => TarifsPoste.entreeGrille(m, code, aujourdhui: date);
@@ -38,10 +40,15 @@ class EcranTypesPiece extends StatelessWidget with EcranMaquette {
     final catalogue = c.magasin.collection('versionsTarif');
     final pieces = c.magasin.collection('pieces');
     return ListenableBuilder(
-        listenable: Listenable.merge([col, catalogue, pieces]),
+        listenable: Listenable.merge([col, catalogue, pieces, c.magasin.collection('rbac'), c.magasin.collection(colModelesCertificat)]),
         builder: (ctx, _) {
           final rows = col.actives;
-          final collisions = rows.where((r) => cfaVrai(r['collision'])).length;
+          // Les collisions se CALCULENT sur les fiches actives (même sigle porté par plusieurs types), jamais d'un drapeau semé.
+          final enCollision = cfaSiglesEnCollision(rows);
+          final collisions = rows.where((r) => enCollision.containsKey(cfaSigle(r['sigle']))).length;
+          // Le texte en vigueur saisi à la CRÉATION d'un type (écrit comme première version par `apres`) et celui changé à la MODIFICATION (`apresModification`) : contrôlés par `avant`, jamais gardés sur le type.
+          String? texteInitial;
+          ({String corps, String motif})? texteModifie;
           final tarifs = TarifsPoste.grille(c.magasin, aujourdhui: c.aujourdhui, famille: 'CERTIFICAT');
           return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             cfaLectureSeule(c),
@@ -56,21 +63,33 @@ class EcranTypesPiece extends StatelessWidget with EcranMaquette {
             const SizedBox(height: 16),
             CfaTableau(
               collection: 'typesPiece',
+              sigle: const SigleUnique(champ: 'sigle', champLibelle: 'libelle', champsSens: ['direction'], entite: 'type de pièce'),
               entite: 'Type de pièce',
               libelleNouveau: 'Nouveau type de pièce',
               titreCreation: 'Type de pièce certifiante',
               prefixeId: 'TPC',
               messageVide: 'Aucun type de pièce enregistré.',
               nomExport: 'types-piece',
+              actions: [
+                // Réservé à qui peut écrire sur l'écran (jamais grisé : ABSENT sinon) ; absent aussi quand il n'y a plus de collision.
+                if (c.droit.editer && enCollision.isNotEmpty)
+                  BoutonSigh(
+                      key: const Key('cfa:resoudre-collisions'),
+                      libelle: 'Résoudre les collisions',
+                      icone: LucideIcons.triangleAlert,
+                      variante: VarianteBouton.secondaire,
+                      taille: TailleBouton.sm,
+                      onPressed: () => _resoudreCollisions(ctx, c, col, pieces)),
+              ],
               lignes: (a) => trierPar(a, (r) => r['libelle']),
               colonnes: [
                 ColonneTableau(
                     cle: 'sigle',
                     libelle: 'Sigle',
-                    texte: (r) => '${r['sigle'] ?? ''}${cfaVrai(r['collision']) ? ' collision' : ''}',
+                    texte: (r) => '${r['sigle'] ?? ''}${enCollision.containsKey(cfaSigle(r['sigle'])) ? ' collision' : ''}',
                     rendu: (_, r) => Row(mainAxisSize: MainAxisSize.min, children: [
                           cfaCode(r['sigle']),
-                          if (cfaVrai(r['collision'])) ...[const SizedBox(width: 8), const BadgeSigh('collision', ton: TonSigh.attention)],
+                          if (enCollision.containsKey(cfaSigle(r['sigle']))) ...[const SizedBox(width: 8), const BadgeSigh('collision', ton: TonSigh.attention)],
                         ])),
                 const ColonneTableau(cle: 'libelle', libelle: 'Pièce'),
                 const ColonneTableau(cle: 'direction', libelle: 'Direction'),
@@ -91,6 +110,98 @@ class EcranTypesPiece extends StatelessWidget with EcranMaquette {
                   const OptionChamp('', '— non tarifé —'),
                   for (final t in tarifs) OptionChamp('${t['code']}', '${t['libelle']} — ${cfaMoney(t['prixNonAssure'], devise: true)}'),
                 ]),
+                const ChampDef(nom: 'exigeSignataire', libelle: 'Exige un médecin signataire', type: TypeChamp.case_, aide: 'Décoché : la pièce se délivre sans signataire et s’imprime sans bloc de signature.'),
+                const ChampDef(nom: 'delaiValiditeJours', libelle: 'Délai de validité (jours)', type: TypeChamp.nombre, aide: 'Facultatif : vide, la pièce n’expire pas. Sinon la pièce porte « Valable jusqu’au … ».'),
+                // Le texte en vigueur, en ÉDITEUR RICHE, à la création ET à la modification. Il n'est jamais gardé sur le type : c'est une version datée de `modelesCertificat`. À la modification, le
+                // changer pose une NOUVELLE VERSION datée du jour (motif obligatoire, l'ancienne est conservée) ; sans le geste réservé, il se lit sans se modifier.
+                ChampDef(
+                    nom: 'texteVigueur',
+                    libelle: 'Texte en vigueur',
+                    type: TypeChamp.texteRiche,
+                    lignes: 8,
+                    col: ColChamp.plein,
+                    variables: variablesInsertables(),
+                    panneauVariables: true,
+                    lectureSeule: e != null && !peutReglerTexteVigueur(c),
+                    aide: e == null
+                        ? 'Facultatif. Insérer une variable avec le bouton de la barre d’outils : elle est remplacée par la valeur réelle à la délivrance. Le texte est propre à la clinique : à valider par le médecin responsable et la Direction.'
+                        : (peutReglerTexteVigueur(c)
+                            ? 'Modifier le texte pose une nouvelle version, en vigueur dès aujourd’hui ; l’ancienne est conservée et aucun certificat délivré ne change.'
+                            : 'Lecture seule : régler le texte des certificats est un geste réservé.')),
+                if (e != null && peutReglerTexteVigueur(c))
+                  ChampDef(
+                      nom: 'motifTexte',
+                      libelle: 'Motif de la modification du texte',
+                      type: TypeChamp.textarea,
+                      lignes: 2,
+                      col: ColChamp.plein,
+                      requisSi: (v) => '${v['texteVigueur'] ?? ''}' != _texteEnVigueur(c, e)),
+              ],
+              valeursInitiales: () => const {'exigeSignataire': true},
+              preparer: (f) => {...f, if (f['exigeSignataire'] == null) 'exigeSignataire': true, 'texteVigueur': _texteEnVigueur(c, f)},
+              avant: (ctx2, s, e) {
+                void refuser(String detail) => ToastsSigh.afficher(ctx2, 'Type de pièce refusé.', type: TypeToast.erreur, detail: detail, duree: const Duration(seconds: 10));
+                final refus = patRefusTypePiece(s);
+                if (refus != null) {
+                  refuser('${refus.code} : ${refus.motif} ${refus.geste}');
+                  return false;
+                }
+                final texte = '${s['texteVigueur'] ?? ''}';
+                texteModifie = null;
+                texteInitial = null;
+                if (e != null && s.containsKey('motifTexte') && texte != _texteEnVigueur(c, e)) {
+                  // Le texte modifié : une nouvelle version, mêmes refus que « Texte en vigueur » (geste relu, variable inconnue, texte vide ou illisible), AVANT toute écriture.
+                  if (!peutReglerTexteVigueur(c)) {
+                    refuser('$codeGesteReserve : le droit a été retiré à ce rôle. Demander à la Direction de le rétablir (fiche de droits).');
+                    return false;
+                  }
+                  final r = patRefusModeleRiche(trameId: null, corps: texte, motif: '${s['motifTexte'] ?? ''}', dateEffet: iso(c.aujourdhui), aujourdhui: iso(c.aujourdhui));
+                  if (r != null) {
+                    refuser('${r.code} : ${r.motif} ${r.geste}');
+                    return false;
+                  }
+                  texteModifie = (corps: texte, motif: '${s['motifTexte']}');
+                }
+                if (e == null && !texteRicheVide(texte)) {
+                  // Le texte posé à la création est une version comme une autre : date d'effet aujourd'hui, mêmes refus ; le geste réservé s'applique aussi.
+                  if (!peutReglerTexteVigueur(c)) {
+                    refuser('$codeGesteReserve : poser le texte en vigueur d’un certificat est réservé (« Régler les modèles de texte des certificats »). Créer le type sans texte, ou demander ce droit à la Direction.');
+                    return false;
+                  }
+                  final r = patRefusModeleRiche(trameId: null, corps: texte, motif: 'Texte initial', dateEffet: iso(c.aujourdhui), aujourdhui: iso(c.aujourdhui));
+                  if (r != null) {
+                    refuser('${r.code} : ${r.motif} ${r.geste}');
+                    return false;
+                  }
+                  texteInitial = texte;
+                }
+                return true;
+              },
+              fiche: (s, e) {
+                final delai = int.tryParse('${s['delaiValiditeJours'] ?? ''}'.trim());
+                return {
+                  for (final k in s.entries)
+                    if (k.key != 'texteVigueur' && k.key != 'motifTexte') k.key: k.value,
+                  'exigeSignataire': s['exigeSignataire'] != false,
+                  'delaiValiditeJours': delai,
+                };
+              },
+              apres: (creee) {
+                final t = texteInitial;
+                texteInitial = null;
+                if (t == null) return;
+                poserVersionTexte(c, '${creee['id']}', corps: t, motif: 'Texte initial à la création du type', dateEffet: iso(c.aujourdhui));
+              },
+              apresModification: (existante, _) {
+                final t = texteModifie;
+                texteModifie = null;
+                if (t == null) return;
+                poserVersionTexte(c, '${existante['id']}', corps: t.corps, motif: t.motif, dateEffet: iso(c.aujourdhui));
+              },
+              // LE TEXTE EN VIGUEUR, pour tout type : réservé à qui écrit l'écran ET détient le geste `certificat_modeles_regler` ; ABSENT sinon (jamais grisé).
+              actionsLigneSup: (ctx2, r) => [
+                if (peutReglerTexteVigueur(c))
+                  BoutonIcone(key: Key('cfa:modele:${r['id']}'), icone: LucideIcons.fileText, libelle: 'Texte en vigueur', onPressed: () => ouvrirTexteVigueur(ctx2, c, r)),
               ],
               detail: (ctx2, r) {
                 final t = cfaVrai(r['tarifCode']) ? _tarif(c.magasin, r['tarifCode'], c.aujourdhui) : null;
@@ -103,11 +214,16 @@ class EcranTypesPiece extends StatelessWidget with EcranMaquette {
                     ('Numérotation', cfaNumerotationPiece(r, c.aujourdhui.year)),
                     ('Tarif', t != null ? cfaMoney(t['prixNonAssure'], devise: true) : 'non tarifé'),
                     ('Couverture', t != null ? (t['assurable'] == 'sos' ? 'SOS seule' : 'aucune') : '—'),
+                    ('Signataire', patExigeSignataire(r) ? 'Un médecin signataire est exigé' : 'Aucun signataire exigé'),
+                    ('Validité', patDelaiValiditeJours(r) == null ? 'Sans limite' : '${patDelaiValiditeJours(r)} jour(s) à compter de la délivrance'),
                   ]),
-                  if (cfaVrai(r['collision'])) ...[
+                  ...detailTexteVigueur(c, '${r['id']}'),
+                  if (enCollision.containsKey(cfaSigle(r['sigle']))) ...[
                     const SizedBox(height: 16),
-                    NoteSigh('${r['collision']} Le sigle est conservé tel quel : la correspondance avec les registres papier prime sur la cohérence apparente.',
-                        ton: TonSigh.attention, icone: LucideIcons.triangleAlert),
+                    NoteSigh(
+                        'Le sigle ${r['sigle']} est aussi celui de : ${[for (final x in enCollision[cfaSigle(r['sigle'])]!) if (x['id'] != r['id']) '${x['libelle']}'].join(', ')}. Le sigle libre suivant est ${sigleSuivantLibre('${r['sigle']}'.trim(), col.toutes.map((x) => '${x['sigle'] ?? ''}'))} : modifiez ce type pour le prendre, ou utilisez « Résoudre les collisions » (les types déjà utilisés par des pièces délivrées gardent leur sigle).',
+                        ton: TonSigh.attention,
+                        icone: LucideIcons.triangleAlert),
                   ],
                   if (examens != null) ...[
                     const SizedBox(height: 16),
@@ -141,7 +257,7 @@ class EcranCertificats extends StatelessWidget with EcranMaquette {
   String get description => 'Génération, numérotation et archivage des certificats délivrés par la clinique.';
   @override
   String get regle =>
-      'Un certificat est un acte engageant : il porte l’en-tête officielle, le nom du praticien signataire, un numéro unique et reste archivé au dossier du patient. Le modèle fournit la trame — le praticien la complète et la signe. RG-14 — un certificat délivré s’annule par archivage motivé, il ne s’efface pas.';
+      'Un certificat est un acte engageant : il porte l’en-tête officielle, le nom du praticien signataire, un numéro unique et reste archivé au dossier du patient. Le modèle fournit la trame — le praticien la complète et la signe. Un certificat délivré s’annule par archivage motivé, il ne s’efface pas.';
 
   @override
   Widget build(BuildContext context) {
@@ -239,7 +355,7 @@ class EcranCertificats extends StatelessWidget with EcranMaquette {
     final motif = await confirmerAvecMotif(ctx,
         titre: 'Annuler le certificat ${r['numero']} ?',
         message:
-            'Le certificat est archivé, non supprimé (RG-14) : il reste au registre et restaurable. Un certificat déjà remis au patient garde sa valeur — l’annulation doit être motivée.',
+            'Le certificat est archivé, non supprimé : il reste au registre et restaurable. Un certificat déjà remis au patient garde sa valeur — l’annulation doit être motivée.',
         libelleOk: 'Annuler le certificat',
         dangereux: true);
     if (motif == null || !ctx.mounted) return;
@@ -313,7 +429,7 @@ class EcranCertificats extends StatelessWidget with EcranMaquette {
                   decoration: BoxDecoration(color: JetonsShell.slate50, borderRadius: BorderRadius.circular(8), border: Border.all(color: JetonsShell.slate200)),
                   child: Text(cfaComposerCertificat(t.trame, valeurs()), style: const TextStyle(fontSize: 14, height: 1.625, color: JetonsShell.slate700)))),
           const SizedBox(height: 12),
-          const NoteSigh('Le certificat sera numéroté, archivé au dossier du patient et journalisé (RG-12). Il porte l’en-tête officielle et la signature du praticien.'),
+          const NoteSigh('Le certificat sera numéroté, archivé au dossier du patient et journalisé. Il porte l’en-tête officielle et la signature du praticien.'),
         ]),
         pied: (fermer) => [
               BoutonSigh(libelle: 'Annuler', variante: VarianteBouton.secondaire, onPressed: fermer),
@@ -363,4 +479,63 @@ class EcranCertificats extends StatelessWidget with EcranMaquette {
         lignes: d.lignes ?? 3,
         col: d.plein ? ColChamp.plein : ColChamp.demi);
   }
+}
+
+/// Un type de pièce est UTILISÉ quand une pièce délivrée (archivée comprise) porte son sigle et son intitulé, ou le désigne par son identifiant : son sigle ne se touche plus jamais.
+bool _typeUtilise(Iterable<Fiche> pieces, Fiche t) =>
+    pieces.any((p) => (p['typeId'] != null && p['typeId'] == t['id']) || (cfaSigle(p['sigle']) == cfaSigle(t['sigle']) && '${p['libelle']}' == '${t['libelle']}'));
+
+/// « Résoudre les collisions » : le plan vient de la règle du domaine ([sigleResoudre]) ; les types NON utilisés reçoivent le sigle suivant libre (CMA-1...), les types
+/// déjà utilisés par des pièces délivrées gardent le leur et l'utilisateur en est informé. Une confirmation d'abord, un journal par sigle, annulable ; jamais de renumérotation d'une pièce.
+Future<void> _resoudreCollisions(BuildContext ctx, ContexteEcran c, CollectionMagasin col, CollectionMagasin pieces) async {
+  // Seconde porte : le droit d'écrire est relu au moment d'agir ; refus nommé, rien n'est écrit.
+  if (!c.droit.editer) {
+    ToastsSigh.afficher(ctx, 'Résoudre les collisions de sigles est réservé.', type: TypeToast.erreur, detail: 'DROIT_ECRITURE_REQUIS : ce profil ne peut pas écrire sur cet écran.');
+    return;
+  }
+  final plan = sigleResoudre(actifs: col.actives, tous: col.toutes, estUtilise: (t) => _typeUtilise(pieces.toutes, t));
+  final gardes = plan.conserves.isEmpty ? '' : ' Déjà utilisés par des pièces délivrées, ces types gardent leur sigle partagé : ${plan.conserves.map((x) => '« ${x.libelle} » (${x.sigle})').join(', ')}.';
+  if (plan.changements.isEmpty) {
+    ToastsSigh.afficher(ctx, 'Aucun sigle à ré-attribuer.',
+        type: TypeToast.attention,
+        detail: 'Les types en collision sont tous déjà utilisés par des pièces délivrées : leur sigle ne se renumérote jamais.$gardes',
+        duree: const Duration(seconds: 10));
+    return;
+  }
+  final ok = await confirmerSigh(ctx,
+      titre: 'Résoudre les collisions de sigles ?',
+      message: '${plan.changements.map((x) => '« ${x.libelle} » : ${x.ancien} devient ${x.nouveau}').join(' ; ')}.$gardes Aucune pièce déjà délivrée n’est renumérotée ; l’opération est journalisée et annulable.',
+      libelleOk: 'Ré-attribuer les sigles');
+  if (!ok || !ctx.mounted) return;
+  final annulations = [for (final x in plan.changements) col.mettreAJour(x.id, {'sigle': x.nouveau, 'ancienSigle': x.ancien})];
+  c.magasin.journaliser('Résolution des collisions de sigles', 'CFG', col.entite ?? col.nom, '${plan.changements.length} sigle(s)', null,
+      {for (final x in plan.changements) '${x.id}': '${x.ancien} -> ${x.nouveau}'});
+  ToastsSigh.afficher(ctx, '${plan.changements.length} sigle(s) ré-attribué(s).',
+      type: TypeToast.succes,
+      detail: '${plan.changements.map((x) => '${x.ancien} devient ${x.nouveau}').join(' ; ')}.$gardes',
+      annuler: () {
+        for (final u in annulations) {
+          u();
+        }
+      },
+      messageAnnulation: 'Sigles restitués.',
+      duree: const Duration(seconds: 12));
+}
+
+/// Le texte en vigueur AUJOURD'HUI du type [type], tel que l'éditeur riche l'ouvre (une ancienne version en texte simple est convertie sans perte) ; vide sans texte.
+String _texteEnVigueur(ContexteEcran c, Fiche type) =>
+    patCorpsPourEditeur(cleTexteType(c.magasin, '${type['id']}'), c.magasin.collection(colModelesCertificat).actives, iso(c.aujourdhui));
+
+/// Le sigle comparé : sans espaces ni casse (« cma » et « CMA » sont le même sigle).
+String cfaSigle(Object? s) => '${s ?? ''}'.trim().toUpperCase();
+
+/// Les sigles portés par plusieurs types actifs : sigle normalisé vers ses types. Vide quand aucun sigle n'est partagé.
+Map<String, List<Fiche>> cfaSiglesEnCollision(Iterable<Fiche> actives) {
+  final par = <String, List<Fiche>>{};
+  for (final r in actives) {
+    final s = cfaSigle(r['sigle']);
+    if (s.isNotEmpty) par.putIfAbsent(s, () => []).add(r);
+  }
+  par.removeWhere((_, v) => v.length < 2);
+  return par;
 }

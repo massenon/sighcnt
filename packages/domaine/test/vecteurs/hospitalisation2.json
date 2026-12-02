@@ -197,7 +197,7 @@
     }
    ],
    "boutons": [
-    "Tous les visites4",
+    "Toutes les visites4",
     "Archivés1",
     "Colonnes",
     "Exporter",
@@ -215,7 +215,7 @@
     "Modifier"
    ],
    "notes": [],
-   "texte": "Visites enregistrées 4 Visites familiales 2 Visites du personnel 2 Patients visités 2 Tous les visites4 Archivés1 Type de visite Famille Personnel traitant Colonnes Exporter Nouveau DATE HEURE LIT PATIENT TYPE VISITEUR OBSERVATION ACTIONS 16/08/2026 10:00 C1 LIT1 BAKO Boukari Famille Sœur de la patiente — 15/08/2026 09:00 A1 LIT1 TCHANE Bertine Famille Accompagnant déclaré Apport de repas 14/08/2026 14:30 A1 LIT1 TCHANE Bertine Personnel traitant GARBA Yahouza Visite médicale 13/08/2026 08:00 C1 LIT1 BAKO Boukari Personnel traitant GARBA Yahouza Contrôle des constantes Affichage de 1 à 4 sur 4 enregistrements Source : Registre des visites tenu à l’accueil du service.",
+   "texte": "Visites enregistrées 4 Visites familiales 2 Visites du personnel 2 Patients visités 2 Toutes les visites4 Archivés1 Type de visite Famille Personnel traitant Colonnes Exporter Nouveau DATE HEURE LIT PATIENT TYPE VISITEUR OBSERVATION ACTIONS 16/08/2026 10:00 C1 LIT1 BAKO Boukari Famille Sœur de la patiente — 15/08/2026 09:00 A1 LIT1 TCHANE Bertine Famille Accompagnant déclaré Apport de repas 14/08/2026 14:30 A1 LIT1 TCHANE Bertine Personnel traitant GARBA Yahouza Visite médicale 13/08/2026 08:00 C1 LIT1 BAKO Boukari Personnel traitant GARBA Yahouza Contrôle des constantes Affichage de 1 à 4 sur 4 enregistrements Source : Registre des visites tenu à l’accueil du service.",
    "boutonsLigne": [
     "Consulter",
     "Modifier",
@@ -281,7 +281,7 @@
    "tables": []
   },
   "creation": {
-   "titre": "Nouveau visite Les champs marqués d’un astérisque sont obligatoires. Patient hos",
+   "titre": "Nouvelle visite Les champs marqués d’un astérisque sont obligatoires. Patient hos",
    "champs": [
     "Patient hospitalisé *",
     "Date *",
@@ -334,7 +334,7 @@
    "cree": {
     "toasts": [
      [
-      "Nouveau visite créé."
+      "Nouvelle visite créée."
      ]
     ],
     "fiche": {
@@ -568,7 +568,7 @@
      "indice": null
     }
    ],
-   "texte": "Visites enregistrées 4 Visites familiales 4 Visites du personnel 0 Patients visités 2 Tous les visites4 Archivés0 Type de visite Famille Personnel traitant Colonnes Exporter Nouveau DATE HEURE LIT PATIENT TYPE VISITEUR OBSERVATION ACTIONS 16/08/2026 11:00 C1 LIT1 BAKO Boukari Famille Accompagnant déclaré Accompagnement 15/08/2026 14:00 C1 LIT1 BAKO Boukari Famille Accompagnant déclaré Apport de repas 13/08/2026 19:00 A1 LIT1 TCHANE Bertine Famille Accompagnant déclaré Visite de courtoisie 13/08/2026 10:00 C1 LIT1 BAKO Boukari Famille Accompagnant déclaré Apport de repas Affichage de 1 à 4 sur 4 enregistrements Source : Registre des visites tenu à l’accueil du service."
+   "texte": "Visites enregistrées 4 Visites familiales 4 Visites du personnel 0 Patients visités 2 Toutes les visites4 Archivés0 Type de visite Famille Personnel traitant Colonnes Exporter Nouveau DATE HEURE LIT PATIENT TYPE VISITEUR OBSERVATION ACTIONS 16/08/2026 11:00 C1 LIT1 BAKO Boukari Famille Accompagnant déclaré Accompagnement 15/08/2026 14:00 C1 LIT1 BAKO Boukari Famille Accompagnant déclaré Apport de repas 13/08/2026 19:00 A1 LIT1 TCHANE Bertine Famille Accompagnant déclaré Visite de courtoisie 13/08/2026 10:00 C1 LIT1 BAKO Boukari Famille Accompagnant déclaré Apport de repas Affichage de 1 à 4 sur 4 enregistrements Source : Registre des visites tenu à l’accueil du service."
   }
  },
  "rapport": {
@@ -1159,7 +1159,7 @@
    }
   },
   "archivage": {
-   "dialogue": "Archiver cet enregistrement ? Archivage logique (RG-14) : la donnée reste consultable et l’opération est annulable. Motif (consigné dans le journal d’audit) Annuler Archiver",
+   "dialogue": "Archiver cet enregistrement ? Archivage logique : la donnée reste consultable et l’opération est annulable. Motif (consigné dans le journal d’audit) Annuler Archiver",
    "fait": {
     "toasts": [
      [

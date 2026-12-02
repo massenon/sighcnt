@@ -132,6 +132,10 @@
    {
     "libelle": "Certificat médical",
     "zone": 2
+   },
+   {
+    "libelle": "Autres",
+    "zone": 2
    }
   ],
   "ROLES_ZONE_2": [
@@ -1482,7 +1486,7 @@
     "direction": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "dm": {
      "autorise": true,
@@ -1492,7 +1496,7 @@
     "da": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "medecin": {
      "autorise": true,
@@ -1507,67 +1511,67 @@
     "pharmacien": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "laborantin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "stock": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "caissier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "rh": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "reception": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "agentadmin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "ambulancier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "aide_soignant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "echographiste": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "surveillant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "assistant_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "chirurgien": {
      "autorise": true,
@@ -1582,7 +1586,7 @@
     "aide_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     }
    }
   },
@@ -1598,7 +1602,7 @@
     "direction": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "dm": {
      "autorise": true,
@@ -1608,7 +1612,7 @@
     "da": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "medecin": {
      "autorise": true,
@@ -1623,67 +1627,67 @@
     "pharmacien": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "laborantin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "stock": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "caissier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "rh": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "reception": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "agentadmin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "ambulancier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "aide_soignant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "echographiste": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "surveillant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "assistant_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "chirurgien": {
      "autorise": true,
@@ -1698,7 +1702,7 @@
     "aide_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     }
    }
   },
@@ -1714,7 +1718,7 @@
     "direction": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "dm": {
      "autorise": true,
@@ -1724,7 +1728,7 @@
     "da": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "medecin": {
      "autorise": true,
@@ -1739,67 +1743,67 @@
     "pharmacien": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "laborantin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "stock": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "caissier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "rh": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "reception": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "agentadmin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "ambulancier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "aide_soignant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "echographiste": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "surveillant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "assistant_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "chirurgien": {
      "autorise": true,
@@ -1814,7 +1818,7 @@
     "aide_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     }
    }
   },
@@ -1830,7 +1834,7 @@
     "direction": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "dm": {
      "autorise": true,
@@ -1840,7 +1844,7 @@
     "da": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "medecin": {
      "autorise": true,
@@ -1855,67 +1859,67 @@
     "pharmacien": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "laborantin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "stock": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "caissier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "rh": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "reception": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "agentadmin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "ambulancier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "aide_soignant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "echographiste": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "surveillant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "assistant_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "chirurgien": {
      "autorise": true,
@@ -1930,7 +1934,7 @@
     "aide_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     }
    }
   },
@@ -1946,7 +1950,7 @@
     "direction": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "dm": {
      "autorise": true,
@@ -1956,7 +1960,7 @@
     "da": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "medecin": {
      "autorise": true,
@@ -1971,67 +1975,67 @@
     "pharmacien": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "laborantin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "stock": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "caissier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "rh": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "reception": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "agentadmin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "ambulancier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "aide_soignant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "echographiste": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "surveillant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "assistant_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "chirurgien": {
      "autorise": true,
@@ -2046,7 +2050,7 @@
     "aide_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     }
    }
   },
@@ -2062,7 +2066,7 @@
     "direction": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "dm": {
      "autorise": true,
@@ -2072,7 +2076,7 @@
     "da": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "medecin": {
      "autorise": true,
@@ -2087,67 +2091,67 @@
     "pharmacien": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "laborantin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "stock": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "caissier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "rh": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "reception": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "agentadmin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "ambulancier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "aide_soignant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "echographiste": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "surveillant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "assistant_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "chirurgien": {
      "autorise": true,
@@ -2162,7 +2166,7 @@
     "aide_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     }
    }
   },
@@ -2178,7 +2182,7 @@
     "direction": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "dm": {
      "autorise": true,
@@ -2188,7 +2192,7 @@
     "da": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "medecin": {
      "autorise": true,
@@ -2203,67 +2207,67 @@
     "pharmacien": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "laborantin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "stock": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "caissier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "rh": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "reception": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "agentadmin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "ambulancier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "aide_soignant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "echographiste": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "surveillant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "assistant_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "chirurgien": {
      "autorise": true,
@@ -2278,7 +2282,7 @@
     "aide_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     }
    }
   },
@@ -2526,7 +2530,7 @@
     "direction": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "dm": {
      "autorise": true,
@@ -2536,7 +2540,7 @@
     "da": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "medecin": {
      "autorise": true,
@@ -2551,67 +2555,67 @@
     "pharmacien": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "laborantin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "stock": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "caissier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "rh": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "reception": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "agentadmin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "ambulancier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "aide_soignant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "echographiste": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "surveillant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "assistant_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "chirurgien": {
      "autorise": true,
@@ -2626,7 +2630,123 @@
     "aide_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
+    }
+   }
+  },
+  {
+   "type": "Autres",
+   "zone": 2,
+   "roles": {
+    "admin": {
+     "autorise": true,
+     "zone": 2,
+     "motif": "Profil clinique : les pièces médicales (zone 2) lui sont ouvertes"
+    },
+    "direction": {
+     "autorise": false,
+     "zone": 2,
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
+    },
+    "dm": {
+     "autorise": true,
+     "zone": 2,
+     "motif": "Profil clinique : les pièces médicales (zone 2) lui sont ouvertes"
+    },
+    "da": {
+     "autorise": false,
+     "zone": 2,
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
+    },
+    "medecin": {
+     "autorise": true,
+     "zone": 2,
+     "motif": "Profil clinique : les pièces médicales (zone 2) lui sont ouvertes"
+    },
+    "infirmier": {
+     "autorise": true,
+     "zone": 2,
+     "motif": "Profil clinique : les pièces médicales (zone 2) lui sont ouvertes"
+    },
+    "pharmacien": {
+     "autorise": false,
+     "zone": 2,
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
+    },
+    "laborantin": {
+     "autorise": false,
+     "zone": 2,
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
+    },
+    "stock": {
+     "autorise": false,
+     "zone": 2,
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
+    },
+    "caissier": {
+     "autorise": false,
+     "zone": 2,
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
+    },
+    "comptable": {
+     "autorise": false,
+     "zone": 2,
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
+    },
+    "rh": {
+     "autorise": false,
+     "zone": 2,
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
+    },
+    "reception": {
+     "autorise": false,
+     "zone": 2,
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
+    },
+    "agentadmin": {
+     "autorise": false,
+     "zone": 2,
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
+    },
+    "ambulancier": {
+     "autorise": false,
+     "zone": 2,
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
+    },
+    "aide_soignant": {
+     "autorise": false,
+     "zone": 2,
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
+    },
+    "echographiste": {
+     "autorise": false,
+     "zone": 2,
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
+    },
+    "surveillant": {
+     "autorise": false,
+     "zone": 2,
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
+    },
+    "assistant_comptable": {
+     "autorise": false,
+     "zone": 2,
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
+    },
+    "chirurgien": {
+     "autorise": true,
+     "zone": 2,
+     "motif": "Profil clinique : les pièces médicales (zone 2) lui sont ouvertes"
+    },
+    "anesthesiste": {
+     "autorise": true,
+     "zone": 2,
+     "motif": "Profil clinique : les pièces médicales (zone 2) lui sont ouvertes"
+    },
+    "aide_comptable": {
+     "autorise": false,
+     "zone": 2,
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     }
    }
   },
@@ -2642,7 +2762,7 @@
     "direction": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "dm": {
      "autorise": true,
@@ -2652,7 +2772,7 @@
     "da": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "medecin": {
      "autorise": true,
@@ -2667,67 +2787,67 @@
     "pharmacien": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "laborantin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "stock": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "caissier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "rh": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "reception": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "agentadmin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "ambulancier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "aide_soignant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "echographiste": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "surveillant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "assistant_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "chirurgien": {
      "autorise": true,
@@ -2742,7 +2862,7 @@
     "aide_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     }
    }
   },
@@ -2758,7 +2878,7 @@
     "direction": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "dm": {
      "autorise": true,
@@ -2768,7 +2888,7 @@
     "da": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "medecin": {
      "autorise": true,
@@ -2783,67 +2903,67 @@
     "pharmacien": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "laborantin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "stock": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "caissier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "rh": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "reception": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "agentadmin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "ambulancier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "aide_soignant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "echographiste": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "surveillant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "assistant_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "chirurgien": {
      "autorise": true,
@@ -2858,7 +2978,7 @@
     "aide_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     }
    }
   },
@@ -2874,7 +2994,7 @@
     "direction": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "dm": {
      "autorise": true,
@@ -2884,7 +3004,7 @@
     "da": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "medecin": {
      "autorise": true,
@@ -2899,67 +3019,67 @@
     "pharmacien": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "laborantin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "stock": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "caissier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "rh": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "reception": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "agentadmin": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "ambulancier": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "aide_soignant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "echographiste": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "surveillant": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "assistant_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     },
     "chirurgien": {
      "autorise": true,
@@ -2974,7 +3094,7 @@
     "aide_comptable": {
      "autorise": false,
      "zone": 2,
-     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent (RG-13)"
+     "motif": "Pièce médicale (zone 2) : seuls les profils cliniques la lisent"
     }
    }
   }
@@ -4333,7 +4453,8 @@
    "Facture": 2,
    "Pièce d’identité": 1,
    "Carte d’assurance": 1,
-   "Certificat médical": 2
+   "Certificat médical": 2,
+   "Autres": 2
   },
   "formats": [
    {
@@ -4543,7 +4664,8 @@
    "Facture": 2,
    "Pièce d’identité": 1,
    "Carte d’assurance": 1,
-   "Certificat médical": 2
+   "Certificat médical": 2,
+   "Autres": 2
   },
   "formats": [
    {
@@ -4846,7 +4968,7 @@
     "statut": 403,
     "ok": false,
     "code": "ZONE_REFUSEE",
-    "motif": "le profil « da » ne lit ni ne dépose les pièces médicales du dossier patient (RG-13)",
+    "motif": "le profil « da » ne lit ni ne dépose les pièces médicales du dossier patient",
     "geste": "Seuls les profils cliniques traitent ce type de pièce ; l’accueil dépose la pièce d’identité et la carte d’assurance.",
     "sha256": null
    },
@@ -4857,7 +4979,7 @@
     "statut": 403,
     "ok": false,
     "code": "ZONE_REFUSEE",
-    "motif": "le profil « da » ne lit ni ne dépose les pièces médicales du dossier patient (RG-13)",
+    "motif": "le profil « da » ne lit ni ne dépose les pièces médicales du dossier patient",
     "geste": "Seuls les profils cliniques traitent ce type de pièce ; l’accueil dépose la pièce d’identité et la carte d’assurance.",
     "sha256": null
    },
@@ -4890,7 +5012,7 @@
     "statut": 403,
     "ok": false,
     "code": "ZONE_REFUSEE",
-    "motif": "le profil « da » ne lit ni ne dépose les pièces médicales du dossier patient (RG-13)",
+    "motif": "le profil « da » ne lit ni ne dépose les pièces médicales du dossier patient",
     "geste": "Seuls les profils cliniques traitent ce type de pièce ; l’accueil dépose la pièce d’identité et la carte d’assurance.",
     "sha256": null
    },
@@ -4901,7 +5023,7 @@
     "statut": 403,
     "ok": false,
     "code": "ZONE_REFUSEE",
-    "motif": "le profil « da » ne lit ni ne dépose les pièces médicales du dossier patient (RG-13)",
+    "motif": "le profil « da » ne lit ni ne dépose les pièces médicales du dossier patient",
     "geste": "Seuls les profils cliniques traitent ce type de pièce ; l’accueil dépose la pièce d’identité et la carte d’assurance.",
     "sha256": null
    },
@@ -5539,7 +5661,7 @@
     "statut": 403,
     "ok": false,
     "code": "ZONE_REFUSEE",
-    "motif": "le profil « reception » ne lit ni ne dépose les pièces médicales du dossier patient (RG-13)",
+    "motif": "le profil « reception » ne lit ni ne dépose les pièces médicales du dossier patient",
     "geste": "Seuls les profils cliniques traitent ce type de pièce ; l’accueil dépose la pièce d’identité et la carte d’assurance.",
     "sha256": null
    },
@@ -5550,7 +5672,7 @@
     "statut": 403,
     "ok": false,
     "code": "ZONE_REFUSEE",
-    "motif": "le profil « reception » ne lit ni ne dépose les pièces médicales du dossier patient (RG-13)",
+    "motif": "le profil « reception » ne lit ni ne dépose les pièces médicales du dossier patient",
     "geste": "Seuls les profils cliniques traitent ce type de pièce ; l’accueil dépose la pièce d’identité et la carte d’assurance.",
     "sha256": null
    },
@@ -5583,7 +5705,7 @@
     "statut": 403,
     "ok": false,
     "code": "ZONE_REFUSEE",
-    "motif": "le profil « reception » ne lit ni ne dépose les pièces médicales du dossier patient (RG-13)",
+    "motif": "le profil « reception » ne lit ni ne dépose les pièces médicales du dossier patient",
     "geste": "Seuls les profils cliniques traitent ce type de pièce ; l’accueil dépose la pièce d’identité et la carte d’assurance.",
     "sha256": null
    },
@@ -5594,7 +5716,7 @@
     "statut": 403,
     "ok": false,
     "code": "ZONE_REFUSEE",
-    "motif": "le profil « reception » ne lit ni ne dépose les pièces médicales du dossier patient (RG-13)",
+    "motif": "le profil « reception » ne lit ni ne dépose les pièces médicales du dossier patient",
     "geste": "Seuls les profils cliniques traitent ce type de pièce ; l’accueil dépose la pièce d’identité et la carte d’assurance.",
     "sha256": null
    },
@@ -6340,7 +6462,7 @@
     "statut": 403,
     "ok": false,
     "code": "ZONE_REFUSEE",
-    "motif": "le profil « direction » ne lit ni ne dépose les pièces médicales du dossier patient (RG-13)",
+    "motif": "le profil « direction » ne lit ni ne dépose les pièces médicales du dossier patient",
     "geste": "Seuls les profils cliniques traitent ce type de pièce ; l’accueil dépose la pièce d’identité et la carte d’assurance."
    },
    {
@@ -6420,7 +6542,7 @@
     "statut": 403,
     "ok": false,
     "code": "ZONE_REFUSEE",
-    "motif": "le profil « da » ne lit ni ne dépose les pièces médicales du dossier patient (RG-13)",
+    "motif": "le profil « da » ne lit ni ne dépose les pièces médicales du dossier patient",
     "geste": "Seuls les profils cliniques traitent ce type de pièce ; l’accueil dépose la pièce d’identité et la carte d’assurance."
    },
    {
@@ -6780,7 +6902,7 @@
     "statut": 403,
     "ok": false,
     "code": "ZONE_REFUSEE",
-    "motif": "le profil « reception » ne lit ni ne dépose les pièces médicales du dossier patient (RG-13)",
+    "motif": "le profil « reception » ne lit ni ne dépose les pièces médicales du dossier patient",
     "geste": "Seuls les profils cliniques traitent ce type de pièce ; l’accueil dépose la pièce d’identité et la carte d’assurance."
    },
    {
@@ -7180,7 +7302,7 @@
     "statut": 401,
     "code": "SESSION_REQUISE",
     "motif": "aucune session de poste ouverte",
-    "geste": "Ouvrir une session (api/auth.php) avant de déposer ou de lire un fichier (RG-12)."
+    "geste": "Ouvrir une session (api/auth.php) avant de déposer ou de lire un fichier."
    },
    {
     "cas": "famille-inconnue",

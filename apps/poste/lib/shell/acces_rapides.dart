@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sigh_domaine/sigh_domaine.dart';
 
 import '../core/icones.dart';
@@ -16,25 +17,35 @@ List<Widget> accesRapides({
   required List<DomaineRuban> ruban,
   required List<Widget> declarees,
   required void Function(String id) aller,
+  VoidCallback? Function()? commandeNouveau,
+  String libelleNouveau = 'Nouveau',
 }) {
   if (ecran.standalone || ecran.module == 'AUTH') return const [];
-  final max = (3 - declarees.length).clamp(0, 3);
+  var max = (3 - declarees.length).clamp(0, 3);
   if (max == 0) return const [];
   final deja = {
     for (final b in declarees.whereType<BoutonSigh>()) _norm(b.libelle)
   };
+  // La commande de création de l'écran (« Nouvelle pièce ») passe en PREMIER : absente sans le droit d'écrire, jamais reproposée sous un libellé déjà déclaré.
+  final sorties = <Widget>[];
+  final creer = commandeNouveau?.call();
+  if (creer != null && !deja.contains(_norm(libelleNouveau))) {
+    deja.add(_norm(libelleNouveau));
+    sorties.add(BoutonSigh(key: Key('heros:${ecran.id}:nouveau'), libelle: libelleNouveau, icone: LucideIcons.plus, variante: VarianteBouton.secondaire, onPressed: creer));
+    max -= 1;
+  }
+  if (max == 0) return sorties;
   final rangees = [
     for (final d in ruban)
       for (final r in d.rangees)
         if (r.code == ecran.module) r
   ];
-  if (rangees.isEmpty) return const [];
+  if (rangees.isEmpty) return sorties;
   final voisins = [
     for (final r in rangees)
       for (final e in r.ecrans)
         if (e.id != ecran.id && !deja.contains(_norm(e.label))) (e, r)
   ];
-  final sorties = <Widget>[];
   for (final (e, r) in voisins.take(max - (max > 1 ? 1 : 0))) {
     sorties.add(BoutonSigh(
         libelle: e.label,

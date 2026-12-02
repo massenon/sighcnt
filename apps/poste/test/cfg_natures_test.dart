@@ -30,7 +30,7 @@ void main() {
     expect(find.text('Restaurables depuis la corbeille'), findsOneWidget);
   });
 
-  casM14('création sans code : quatre lettres du libellé en majuscules, rang 15, toast nommé, annulation = archivage', (t) async {
+  casM14('création sans code : quatre lettres du libellé, SOIN déjà pris donc SOIN-1 (règle du sigle unique), rang 15, toast nommé, annulation = archivage', (t) async {
     final m = magasinM14();
     await ouvrirM14(t, m, 'cfg-natures-facture');
     await toucherM14(t, find.widgetWithText(BoutonSigh, 'Nouveau'));
@@ -38,7 +38,8 @@ void main() {
     await toucherM14(t, find.widgetWithText(BoutonSigh, 'Créer'));
     final f = m.collection('naturesFacture').toutes.first;
     expect(f['libelle'], 'Soins externes test');
-    expect(f['code'], 'SOIN');
+    expect(f['code'], 'SOIN-1', reason: 'SOIN appartient déjà à une autre nature : le sigle suivant libre est attribué, l’utilisateur en est informé');
+    expect(find.text('Sigle déjà utilisé : « SOIN-1 » attribué.'), findsOneWidget);
     expect(f['ordre'], 15);
     expect(f['source'], 'Décision de la Direction');
     expect(find.text('Nature créé.'), findsOneWidget);

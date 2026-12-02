@@ -8,26 +8,13 @@
    "role == 'admin'": 1
   },
   "packages/domaine/lib/src/achats/besoins.dart": {
-   "{ 'comptable', 'stock', 'da', 'direction', 'admin', 'aide_comptable' }": 1,
-   "nom TAKI": 1
-  },
-  "packages/domaine/lib/src/achats/pv_reception.dart": {
-   "nom MAMAN": 1,
-   "nom TAKI": 1
-  },
-  "packages/domaine/lib/src/administration/adm_notes_donnees.dart": {
-   "nom BASSONGUI": 2
+   "{ 'comptable', 'stock', 'da', 'direction', 'admin', 'aide_comptable' }": 1
   },
   "packages/domaine/lib/src/comptabilite/aib.dart": {
    "['comptable', 'admin', 'da']": 1
   },
-  "packages/domaine/lib/src/configuration/cfa_regles.dart": {
-   "nom TAKI": 1,
-   "nom BASSONGUI": 1
-  },
   "packages/domaine/lib/src/configuration/cfb_fiscal_date.dart": {
-   "['direction', 'da', 'admin']": 1,
-   "nom KASSA": 1
+   "['direction', 'da', 'admin']": 1
   },
   "packages/domaine/lib/src/configuration/cfb_regles.dart": {
    "['admin', 'direction', 'dm', 'da']": 1
@@ -94,9 +81,7 @@
   "packages/domaine/lib/src/rh/rhb_regles.dart": {
    "['medecin']": 1,
    "['infirmier']": 1,
-   "['aide_soignant']": 1,
-   "nom BASSONGUI": 2,
-   "nom KASSA": 1
+   "['aide_soignant']": 1
   },
   "packages/domaine/lib/src/sauvegarde/sauvegarde_horssite.dart": {
    "['admin', 'da']": 1
@@ -122,52 +107,17 @@
    "['direction', 'da', 'admin']": 10,
    "['laborantin']": 1,
    "['dm', 'medecin']": 1,
-   "['echographiste', 'dm']": 1,
-   "['chirurgien', 'anesthesiste']": 1,
+   "['echographiste', 'responsable_radiologie', 'dm']": 1,
+   "['responsable_bloc', 'chirurgien', 'anesthesiste']": 1,
    "['comptable', 'direction', 'da', 'admin']": 1,
    "['direction', 'da', 'admin', 'comptable']": 1
   },
-  "apps/poste/lib/modules/cfg/cfa_commun.dart": {
-   "nom TAKI": 1,
-   "nom BASSONGUI": 1
-  },
-  "apps/poste/lib/modules/cfg/cfa_identite.dart": {
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/cfg/cfa_organisation.dart": {
-   "nom TAKI": 1,
-   "nom BASSONGUI": 1
-  },
-  "apps/poste/lib/modules/ged/ged_commun.dart": {
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m1/documents.dart": {
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m1/fiche_impression.dart": {
-   "nom BASSONGUI": 1
-  },
-  "apps/poste/lib/modules/m10/rha_commun.dart": {
-   "nom TAKI": 1
-  },
   "apps/poste/lib/modules/m10/rha_missions.dart": {
-   "['surveillant', 'da', 'admin']": 1,
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m10/rha_prestataires.dart": {
-   "nom KASSA": 1
+   "['surveillant', 'da', 'admin']": 1
   },
   "apps/poste/lib/modules/m10/rhb_circuit.dart": {
    ".role == 'admin'": 1,
    ".role == 'da'": 1
-  },
-  "apps/poste/lib/modules/m10/rhb_commun.dart": {
-   "nom TAKI": 2,
-   "nom BASSONGUI": 1
-  },
-  "apps/poste/lib/modules/m10/rhb_evaluations.dart": {
-   "nom TAKI": 1,
-   "nom BASSONGUI": 1
   },
   "apps/poste/lib/modules/m10/rhb_planning.dart": {
    "['admin', 'da', 'surveillant']": 1
@@ -186,177 +136,14 @@
    ".role == 'admin'": 1,
    ".role == 'da'": 1
   },
-  "apps/poste/lib/modules/m11/pai_commun.dart": {
-   "nom KASSA": 1,
-   "nom BASSONGUI": 1
-  },
-  "apps/poste/lib/modules/m12/cpa_commun.dart": {
-   "nom KASSA": 1,
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m12/cpa_depenses.dart": {
-   "nom TAKI": 2
-  },
-  "apps/poste/lib/modules/m12/cpb_analytique.dart": {
-   "nom BASSONGUI": 1
-  },
-  "apps/poste/lib/modules/m12/cpb_commun.dart": {
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m12/cpc_baseline.dart": {
-   "nom BASSONGUI": 1
-  },
-  "apps/poste/lib/modules/m12/cpc_echeances.dart": {
-   "nom KASSA": 1
-  },
-  "apps/poste/lib/modules/m12/cpc_etats.dart": {
-   "nom TAKI": 1,
-   "nom BASSONGUI": 1
-  },
-  "apps/poste/lib/modules/m12/cpc_ouverture.dart": {
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m13/adm_registres.dart": {
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m14/audit.dart": {
-   "nom BASSONGUI": 1
-  },
-  "apps/poste/lib/modules/m14/roles.dart": {
-   "nom TAKI": 1,
-   "nom BASSONGUI": 1
-  },
-  "apps/poste/lib/modules/m14/sauvegardes.dart": {
-   "nom TAKI": 1
-  },
   "apps/poste/lib/modules/m2/cs_dossiers.dart": {
    ".role == 'chirurgien'": 1
-  },
-  "apps/poste/lib/modules/m2/cs_pathologies.dart": {
-   "nom BASSONGUI": 1,
-   "nom TAKI": 1
   },
   "apps/poste/lib/modules/m2/img_demandes.dart": {
    ".role != 'echographiste'": 1
   },
-  "apps/poste/lib/modules/m4/mat_registres.dart": {
-   "nom BASSONGUI": 2
-  },
-  "apps/poste/lib/modules/m5/cat_commun.dart": {
-   "nom KINNOU": 1,
-   "nom TAKI": 1,
-   "nom MAMAN": 1,
-   "nom BASSONGUI": 1
-  },
-  "apps/poste/lib/modules/m5/dem_commun.dart": {
-   "nom KINNOU": 1
-  },
-  "apps/poste/lib/modules/m5/res_commun.dart": {
-   "nom KINNOU": 1
-  },
-  "apps/poste/lib/modules/m5/res_stats.dart": {
-   "nom BASSONGUI": 1
-  },
-  "apps/poste/lib/modules/m5/sang_banque.dart": {
-   "nom KINNOU": 1
-  },
-  "apps/poste/lib/modules/m5/sang_donneurs.dart": {
-   "nom KINNOU": 1
-  },
-  "apps/poste/lib/modules/m6/flux_reprise.dart": {
-   "nom MAMAN": 1,
-   "nom DIEYABIDI": 1,
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m6/mvt_inventaire.dart": {
-   "nom MAMAN": 1,
-   "nom DIEYABIDI": 1,
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m6/mvt_pertes.dart": {
-   "nom MAMAN": 1,
-   "nom KASSA": 1,
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m6/mvt_transferts.dart": {
-   "nom MAMAN": 1
-  },
-  "apps/poste/lib/modules/m6/points_commun.dart": {
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m6/stock_commun.dart": {
-   "nom MAMAN": 1,
-   "nom TAKI": 1,
-   "nom DIEYABIDI": 1
-  },
-  "apps/poste/lib/modules/m7/besoins_commandes.dart": {
-   "nom MAMAN": 1
-  },
-  "apps/poste/lib/modules/m7/besoins_ecarts.dart": {
-   "nom MAMAN": 1
-  },
-  "apps/poste/lib/modules/m7/besoins_expression.dart": {
-   "nom MAMAN": 1
-  },
-  "apps/poste/lib/modules/m7/besoins_livraisons.dart": {
-   "nom MAMAN": 1
-  },
-  "apps/poste/lib/modules/m7/besoins_receptions.dart": {
-   "nom MAMAN": 1,
-   "nom DIEYABIDI": 1
-  },
-  "apps/poste/lib/modules/m7/pv_fournisseurs.dart": {
-   "nom MAMAN": 1
-  },
-  "apps/poste/lib/modules/m8/avoirs.dart": {
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m8/caisse.dart": {
-   "nom KASSA": 1,
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m8/operations.dart": {
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m8/recettes.dart": {
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m8/remboursements.dart": {
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m9/commun.dart": {
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m9/creances.dart": {
-   "nom KASSA": 1
-  },
-  "apps/poste/lib/modules/m9/relances.dart": {
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/m9/releve.dart": {
-   "nom BASSONGUI": 1
-  },
-  "apps/poste/lib/modules/mecef/ecrans.dart": {
-   "nom KASSA": 1,
-   "nom TAKI": 1
-  },
   "apps/poste/lib/modules/mere/mrc_sources.dart": {
    "['role'] == 'admin'": 1
-  },
-  "apps/poste/lib/modules/pil/pil_direction.dart": {
-   "nom BASSONGUI": 1,
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/pil/pil_gestion.dart": {
-   "nom TAKI": 1
-  },
-  "apps/poste/lib/modules/rap/rap_direction.dart": {
-   "nom TAKI": 1,
-   "nom KASSA": 1
-  },
-  "apps/poste/lib/modules/rap/rap_generateur.dart": {
-   "nom TAKI": 1,
-   "nom BASSONGUI": 1
   },
   "apps/poste/lib/modules/registre.dart": {
    "{'admin', 'da'}": 1

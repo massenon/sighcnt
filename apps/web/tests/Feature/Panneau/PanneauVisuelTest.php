@@ -48,7 +48,7 @@ class PanneauVisuelTest extends TestCase
             $this->assertStringNotContainsString('<header class="entete"', $html);
         }
         $html = $this->actingAs($u)->get(route('panneau.tableau'))->getContent();
-        $this->assertSame(15, substr_count($html, '<li><a href='), 'les quinze pages sont dans la barre');
+        $this->assertSame(16, substr_count($html, '<li><a href='), 'les seize pages sont dans la barre');
     }
 
     public function test_un_compte_non_superadmin_ne_voit_aucune_entree(): void

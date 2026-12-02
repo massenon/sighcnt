@@ -50,7 +50,7 @@ class CfaNs145 {
   static const objet = 'Répartition des secteurs de la clinique et désignation des responsables';
   static const dateSignature = '2026-08-06';
   static const dateEffet = '2026-08-07';
-  static const signataire = 'TAKI Alimatou épse BASSONGUI, Directrice Administrative';
+  static const signataire = 'Directrice Administrative';
   static const source = 'DOC — Note de service NS 145/08/DA/CNT/2026';
 }
 

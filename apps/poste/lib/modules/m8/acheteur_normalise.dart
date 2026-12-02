@@ -13,7 +13,7 @@ void annoncerNormalisation(BuildContext ctx, ResultatNormalisation? n) {
   if (n.ok) {
     ToastsSigh.afficher(ctx, 'Vente normalisée : ${n.numero}.',
         type: TypeToast.succes,
-        detail: 'Numéro déjà porté par la pièce : il n’est jamais réécrit (lot L3 : le poste ne fabrique aucun numéro).');
+        detail: 'Numéro déjà porté par la pièce : il n’est jamais réécrit (le poste ne fabrique aucun numéro).');
     return;
   }
   ToastsSigh.afficher(ctx,

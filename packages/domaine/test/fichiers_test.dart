@@ -274,7 +274,7 @@ void main() {
     });
   });
 
-  group('rattachement, retrait (RG-14), annulation, registre par empreinte', () {
+  group('rattachement, retrait, annulation, registre par empreinte', () {
     final r = obj(v['rattachement']);
     final depot = obj(r['depot']);
     test('l’objet fichier de la fiche = celui du rattachement de la maquette', () {

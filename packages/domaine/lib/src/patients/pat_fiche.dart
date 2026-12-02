@@ -3,15 +3,11 @@
 library;
 
 import '../labo/res_habilitations.dart' show SessionLabo, capacites, libelleSecteur;
+import '../parametres/enumerations.dart' show enumTempsExamen;
 import 'pat_patients.dart';
 
 /// `D.TEMPS_EXAMEN` : l'examen physique suit ses quatre temps, DANS L'ORDRE.
-const patTempsExamen = [
-  ('inspection', 'Inspection'),
-  ('palpation', 'Palpation'),
-  ('percussion', 'Percussion'),
-  ('auscultation', 'Auscultation'),
-];
+List<(String, String)> get patTempsExamen => enumTempsExamen.paires;
 
 /// `D.APPAREILS_EXAMEN` : (code, libellé, porte la menstruation ?).
 const patAppareilsExamen = <(String, String, bool)>[
@@ -103,22 +99,15 @@ const patCategoriesAntecedent = [
 /// `porteeImagerie()` : `tous` · `secteur` · `aucun`. Le poste d'imagerie PRODUIT les comptes rendus : il les lit tous.
 String patPorteeImagerie(SessionLabo session) {
   if (session.role == 'echographiste') return 'tous';
-  switch (capacites(session).fonction) {
-    case 'medecin':
-    case 'chirurgien':
-    case 'direction':
-      return 'tous';
-    case 'sage_femme':
-      return 'secteur';
-  }
-  return 'aucun';
+  // La portée vient de la MATRICE des fonctions (`CapaciteLabo.voirImagerie`) : aucune fonction n'est nommée ici.
+  return capacites(session).voirImagerie;
 }
 
 /// `peutLireCR(dem, cr)` : (autorisé, motif). Seul un compte rendu RENDU au prescripteur se lit ; le contenu obéit aux droits du profil.
 ({bool ok, String? motif}) patPeutLireCR(FichePat? dem, FichePat? cr, SessionLabo session) {
   final portee = patPorteeImagerie(session);
   if (portee == 'aucun') {
-    return (ok: false, motif: 'Votre profil ne lit pas les comptes rendus d’imagerie (RG-13).');
+    return (ok: false, motif: 'Votre profil ne lit pas les comptes rendus d’imagerie.');
   }
   final rendu = (cr != null && cr['statut'] == 'rendu') || (dem != null && dem['statut'] == 'validee');
   if (!rendu && session.role != 'echographiste') {

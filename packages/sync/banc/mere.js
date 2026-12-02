@@ -62,6 +62,8 @@ const FAMILLES = {
   planningsPersonnalises: 'A',
   /* Lot PTA : le plan annuel de travail et son adoption (A, identité par le contenu, jamais vers un téléphone). */
   planAnnuel: 'A', adoptionsPlan: 'A',
+  /* L'HOSPITALISATION DES FILEULS : miroir de mere.dart. Soins, ordres (`taches` de type `acte`), administrations en famille A ; les prescriptions (C) reçoivent aussi celles des postes. La mère applique `decider` de `hos-fusion.js`. */
+  soins: 'A', taches: 'A', administrations: 'A',
   /* Lot TIERS : la facture à un tiers payeur, ses avoirs, règlements et lettrages (A, identité par le contenu, jamais vers un téléphone ; une pièce émise ne se réécrit jamais au rejeu). */
   tiersPayeurs: 'A', facturesTiers: 'A', avoirsTiers: 'A', reglementsTiers: 'A', lettragesTiers: 'A',
   /* Lot PAIE-V : le versement de caisse d'une pièce (A, identité par le contenu, jamais vers un téléphone ; la mère refuse au rejeu un versement qui ferait dépasser le dû de la part du patient). */
@@ -71,10 +73,19 @@ const FAMILLES = {
   /* Lot CMD (AQ point 1) : la commande de stock gros voyage (A : champ à champ), identité commune par le contenu posée par le poste (`identiteSyncCommande` du domaine), référence provisoire par poste
      que la mère remplace par le rang définitif à l'adoption (`referenceCommandeDefinitive`), validation jamais écrite directement par un autre poste. Jamais vers un téléphone (RG-13). */
   commandes: 'A',
+  /* Parité CBG : versions de modèles de rapports et fiches d'aide de l'assistant (A, identité par le contenu, jamais vers un téléphone ; la VALIDATION d'une fiche ne s'écrit qu'à la mère). */
+  modelesRapports: 'A', fichesAide: 'A',
+  sallesBloc: 'A', interventionsBloc: 'A', consentementsBloc: 'A', textesConsentementBloc: 'A',
+  /* La liasse fiscale importée (R : la mère seule écrit, les fileuls reçoivent ; une donnée financière ne part jamais vers un téléphone, RG-13). Miroir de `mere.dart`. */
+  documentsFiscaux: 'R',
+  /* Lot numérotation (parité CBG, 29/11/2026) : les versions datées des séries de numérotation (R : la mère seule écrit). */
+  seriesNumerotation: 'R',
 };
+/* Programmation du bloc opératoire : salles, textes de consentement, interventions programmées, consentements signés (A, miroir de `sync_dart/lib/src/mere.dart`, jamais vers un téléphone : donnée médicale nominative, RG-13). */
+const BLOC = ['sallesBloc', 'interventionsBloc', 'consentementsBloc', 'textesConsentementBloc'];
 const FICHIERS_JAMAIS_MOBILE = new Set(['courriers', 'documentsPatient', 'fichiers', 'lecturesOcr']);
 /* Lot SYNC-CFG : les collections de gestion (identité commune par le contenu, jamais vers un téléphone). */
-const GESTION = new Set(['budgets', 'immobilisations', 'couverturesAssurance', 'planningsPersonnalises', 'planAnnuel', 'adoptionsPlan', 'tiersPayeurs', 'facturesTiers', 'avoirsTiers', 'reglementsTiers', 'lettragesTiers', 'versementsCaisse', 'pointagesMobileMoney']);
+const GESTION = new Set(['budgets', 'immobilisations', 'couverturesAssurance', 'planningsPersonnalises', 'planAnnuel', 'adoptionsPlan', 'tiersPayeurs', 'facturesTiers', 'avoirsTiers', 'reglementsTiers', 'lettragesTiers', 'versementsCaisse', 'pointagesMobileMoney', 'modelesRapports', 'fichesAide']);
 /* Lot TIERS : les champs d'une facture à un tiers payeur qui ne se réécrivent plus une fois la pièce émise (mêmes champs que `tiersChampsFiges` du domaine, dont celle-ci est la copie de référence). */
 const TIERS_FIGES = ['tiersCode', 'tiersVersionId', 'tiersVersion', 'tiersNom', 'ifuAcheteur', 'nomAcheteur', 'tiersAdresse', 'delaiPaiementJours', 'patientId', 'patientNom', 'patientCode', 'date', 'lignes', 'base', 'ht', 'tva', 'numero', 'aibDecision', 'aibTaux', 'aibMontant', 'net', 'partPatientRestante', 'sourcesCle'];
 /* Lot CMD : la commande de stock gros (jamais vers un téléphone ; mêmes règles que `commande_synchronisee.dart`, dont celle-ci est la copie de référence). */
@@ -103,6 +114,7 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS acks (marque TEXT, appareil TEXT, PRIMARY KEY (marque, appareil));
   CREATE TABLE IF NOT EXISTS portee (appareil TEXT, collection TEXT, fiche TEXT, PRIMARY KEY (appareil, collection, fiche));
   CREATE TABLE IF NOT EXISTS sortie (appareil TEXT, n INTEGER, enveloppe TEXT, depose INTEGER DEFAULT 0, PRIMARY KEY (appareil, n));
+  CREATE TABLE IF NOT EXISTS evenements (id INTEGER PRIMARY KEY AUTOINCREMENT, quand INTEGER, niveau TEXT, source TEXT, message TEXT);
 `);
 /* Migration (E1600) : une base d'avant la fonction authentifiée reçoit les colonnes ; un appareil déjà appairé garde `fonction` NULL,
    et la mère refuse alors ses prescriptions en le disant (nouvel appairage). */
@@ -112,7 +124,48 @@ for (const [t, c] of [['codes', 'profil'], ['codes', 'fonction'], ['appareils', 
 const meta = (k, d) => { const r = db.prepare('SELECT v FROM meta WHERE k=?').get(k); return r ? r.v : d; };
 const setMeta = (k, v) => db.prepare('INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').run(k, String(v));
 if (meta('epoch') === undefined) setMeta('epoch', 1);
-if (meta('next_patient') === undefined) setMeta('next_patient', 1000);
+/* SÉRIES ANNUELLES DES CODES DE DOSSIER (parité SIGH-CBG, E3830) : miroir de `migrerSeriesPatients` (mere.dart) : un compteur PAR ANNÉE (`next_patient_<AAAA>`), des plages qui portent leur année.
+   L'ancien compteur unique devient celui de l'année courante ; une base neuve ouvre l'année à 1000 ; les années suivantes repartent à 1. */
+try { db.exec('ALTER TABLE plages ADD COLUMN annee INTEGER'); } catch (e) { /* déjà présente */ }
+const cleSerie = (annee) => 'next_patient_' + annee;
+if (meta('series_patients_depuis') === undefined) {
+  const an = new Date().getFullYear();
+  const herite = meta('next_patient');
+  if (meta(cleSerie(an)) === undefined) setMeta(cleSerie(an), herite === undefined ? 1000 : +herite);
+  /* Les plages sans année sont rattachées à l'année que leurs codes DÉJÀ attribués désignent (miroir de `rattacherPlagesAnciennes`, domaine) ; sans code attribué, l'année courante comme avant. Aucun code réécrit. */
+  const codesAvant = db.prepare("SELECT json_extract(data,'$.code') AS c FROM fiches WHERE collection='patients'").all().map((r) => /^[A-Z]{2,6}\/?(\d+)\/(\d{2})$/.exec(r.c || '')).filter(Boolean);
+  for (const p of db.prepare("SELECT appareil, debut, fin FROM plages WHERE nom='patients' AND annee IS NULL").all()) {
+    const annees = new Set(codesAvant.filter((m) => +m[1] >= p.debut && +m[1] <= p.fin).map((m) => Math.floor(an / 100) * 100 + +m[2]));
+    db.prepare("UPDATE plages SET annee=? WHERE nom='patients' AND annee IS NULL AND appareil=? AND debut=? AND fin=?").run(annees.size === 1 ? [...annees][0] : an, p.appareil, p.debut, p.fin);
+  }
+  db.prepare("DELETE FROM meta WHERE k='next_patient'").run();
+  setMeta('series_patients_depuis', an);
+}
+/* L'année d'un code de dossier est celle de la CRÉATION du dossier (`dateCreation`, sinon l'horloge du geste en heure locale), jamais celle de la synchronisation. */
+const anneeCreation = (dateCreation, hlc) => { const m = /^(\d{4})-\d{2}-\d{2}/.exec(String(dateCreation || '').trim()); return m ? +m[1] : new Date(+hlc || Date.now()).getFullYear(); };
+const codePatientDe = (n, annee) => `CNT/${n}/${String(annee).slice(-2)}`; // le sigle de la Clinique Nassiera Too
+/* Le premier rang libre d'une série : son compteur, sinon au-dessus des codes de l'année détenus et des plages de l'année allouées (donc 1 pour une année neuve). */
+function debutSerie(annee) {
+  const v = meta(cleSerie(annee)); if (v !== undefined) return +v;
+  let max = 0;
+  for (const r of db.prepare("SELECT json_extract(data,'$.code') AS c FROM fiches WHERE collection='patients'").all()) {
+    const m = /^[A-Z]{2,6}\/?(\d+)\/(\d{2})$/.exec(r.c || ''); if (m && +m[2] === annee % 100 && +m[1] > max) max = +m[1];
+  }
+  const f = +db.prepare("SELECT COALESCE(MAX(fin),0) AS f FROM plages WHERE nom='patients' AND annee=?").get(annee).f;
+  return Math.max(f, max) + 1;
+}
+function reserverRangs(annee, taille, minimum) { const debut = Math.max(debutSerie(annee), +minimum || 0); setMeta(cleSerie(annee), debut + taille); return debut; }
+const anneePlage = (a) => { const n = parseInt(String(a ?? ''), 10); return n >= 2000 && n <= 2099 ? n : new Date().getFullYear(); };
+/* Une plage ne se superpose jamais à une autre de la même série et de la même année (miroir de `refusChevauchementPlage`, domaine) : refus NOMMÉ, la plage et son poste dits. */
+function verifierPlage(nom, annee, debut, fin) {
+  const memeAnnee = annee == null ? 'annee IS NULL' : 'annee=?';
+  const args = annee == null ? [nom, fin, debut] : [nom, annee, fin, debut];
+  const p = db.prepare(`SELECT appareil, debut, fin FROM plages WHERE nom=? AND ${memeAnnee} AND debut<=? AND fin>=?`).get(...args);
+  if (!p) return;
+  const reprise = +db.prepare(`SELECT COALESCE(MAX(fin),0) AS f FROM plages WHERE nom=? AND ${memeAnnee}`).get(...(annee == null ? [nom] : [nom, annee])).f + 1;
+  throw new Err(409, 'plage_chevauchement', `La plage ${debut} à ${fin} de la série « ${nom} »${annee == null ? '' : ` (${annee})`} chevauche la plage ${p.debut} à ${p.fin} déjà attribuée au poste ${p.appareil} : deux postes pourraient produire le même numéro.`,
+    { geste: `Reprendre au rang ${reprise} (le plus grand rang attribué + 1) ou demander une nouvelle plage`, plage: { debut: p.debut, fin: p.fin, appareil: p.appareil } });
+}
 if (meta('reinit_ouverte') === undefined) setMeta('reinit_ouverte', 0);
 
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
@@ -141,6 +194,51 @@ function journaliser(op, champs, appareil) {
 }
 const reserve = (article) => db.prepare('SELECT COALESCE(SUM(reste),0) AS s FROM baux WHERE article=?').get(article).s;
 
+const HOS = require('./hos-fusion.js');
+function traiterHospitalisation(op, app, f) {
+  const refus = (code, motif, geste) => ({ id: op.id, statut: 'refusee', code, motif, geste });
+  const champs = op.champs || (op.champs = {});
+  if (app.role !== 'mere') {
+    const rbac = db.prepare("SELECT data FROM fiches WHERE collection='rbac' AND archive=0").all().map((r) => JSON.parse(r.data));
+    const d = HOS.refusDroit(op.collection, op.type, champs, rbac);
+    if (d) return refus(d[0], d[1], d[2]);
+  }
+  delete champs[HOS.CHAMP_ROLE];
+  const maintenant = new Date().toISOString();
+  let prescription = null; let administrations = [];
+  if (op.collection === 'administrations' || op.collection === 'prescriptions') {
+    const pid = op.collection === 'prescriptions' ? op.fiche : String(champs.prescriptionId || '');
+    if (op.collection === 'administrations') {
+      const p = lire('prescriptions', pid);
+      if (p) prescription = Object.assign({}, p.data, { id: pid }, p.archive ? { statut: 'archive' } : {});
+    }
+    administrations = db.prepare("SELECT data FROM fiches WHERE collection='administrations' AND archive=0 AND json_extract(data,'$.prescriptionId')=?").all(pid).map((r) => JSON.parse(r.data));
+  }
+  const actuel = f ? Object.assign({}, f.data, { id: op.fiche }, f.archive ? { statut: 'archive' } : {}) : null;
+  const fusion = !!f && op.type === 'creer' && op.collection !== 'administrations';
+  const dec = HOS.decider({ collection: op.collection, type: fusion ? 'modifier' : op.type, champs, actuel, maintenant, prescription, administrations });
+  const alertes = dec.alertes.map((a) => Object.assign({}, a, { le: maintenant }));
+  for (const a of dec.alertes) db.prepare('INSERT INTO evenements(quand,niveau,source,message) VALUES(?,?,?,?)').run(Date.now(), 'alerte', 'hospitalisation', a.code + ' : fiche ' + op.fiche + ' (' + op.collection + ')');
+  if (!f) {
+    if (dec.refus) return refus(dec.refus[0], dec.refus[1], dec.refus[2]);
+    Object.assign(champs, dec.ecrire);
+    if (alertes.length) champs.alertesHospitalisation = alertes;
+    return null;
+  }
+  if (op.type === 'archiver') return dec.refus ? refus(dec.refus[0], dec.refus[1], dec.refus[2]) : null;
+  if (op.collection === 'administrations' && op.type === 'creer') return null;
+  const ecrit = Object.assign({}, dec.ecrire);
+  if (alertes.length) ecrit.alertesHospitalisation = [...(Array.isArray(f.data.alertesHospitalisation) ? f.data.alertesHospitalisation : []), ...alertes];
+  let seq = null;
+  if (Object.keys(ecrit).length) {
+    seq = journaliser(op, ecrit, app.uuid);
+    for (const [k, v] of Object.entries(ecrit)) { f.data[k] = v; f.fieldseq[k] = seq; }
+    ecrire(op.collection, op.fiche, f);
+  }
+  if (dec.refus) return refus(dec.refus[0], dec.refus[1], dec.refus[2]);
+  return Object.assign({ id: op.id, statut: 'acceptee', seq: seq === null ? Number(db.prepare('SELECT COALESCE(MAX(seq),0) AS s FROM operations').get().s) : seq }, seq === null ? { rejeu: true } : {}, fusion ? { fusion: true } : {});
+}
+
 /* --- le cœur : une opération → un résultat NOMMÉ ----------------------------- */
 function traiter(op, app) {
   const fam = FAMILLES[op.collection];
@@ -150,6 +248,12 @@ function traiter(op, app) {
   if (fam === 'R' && app.role !== 'mere') return refus('droit_refuse', 'Un référentiel ne se modifie qu’à la console de la mère.', 'Demander la modification à l’administrateur');
 
   const f = lire(op.collection, op.fiche);
+
+  /* L'HOSPITALISATION D'UN POSTE : la mère relit le droit puis applique les règles du domaine (miroir : hos-fusion.js, mêmes vecteurs que le Dart). */
+  if (HOS.concerne(op.collection, op.champs || {}, f && f.data) && app.role !== 'mobile' && ['creer', 'modifier', 'archiver'].includes(op.type)) {
+    const r = traiterHospitalisation(op, app, f);
+    if (r) return r;
+  }
 
   /* L0 : une version de paramètre est une fiche IMMUABLE. La mère REFAIT le contrôle du poste (même fonction que l'émission) : version croissante, type, date d'effet,
      valeur déjà utilisée par une pièce (usages relevés des postes), téléphone interdit pour un paramètre réservé. Un refus est nommé, jamais avalé. */
@@ -211,6 +315,16 @@ function traiter(op, app) {
     } else if (STATUTS_VALIDES.includes(apres.statutCommande) || apres.valideePar) {
       return refus('COMMANDE_VALIDATION_DIRECTE', `Commande ${ref} : une validation écrite directement sur la fiche par un autre poste est REFUSÉE au rejeu (RG-04).`, 'Passer par le geste « Valider une commande de stock gros » (décision signée déposée à la mère)');
     }
+  }
+
+  /* Parité CBG : la VALIDATION d'une fiche d'aide ne s'écrit qu'à la mère, une fiche validée ne se réécrit pas, une version de modèle de rapport est figée (miroir de `refusEcritureFicheAide` du domaine). */
+  if (op.collection === 'fichesAide' && app.role !== 'mere' && ((op.type === 'creer' && !f) || op.type === 'modifier')) {
+    const champs = op.champs || {}; const avant = f ? f.data : null;
+    const change = (k) => champs[k] !== undefined && champs[k] !== null && String(champs[k]) !== String(avant ? avant[k] : undefined);
+    const VALIDATION = ['validateurId', 'validePar', 'valideLe', 'professionnel', 'professionnelLe']; const CONTENU = ['type', 'titre', 'motsCles', 'roles', 'ecrans', 'etapes', 'definition', 'domainePro', 'questionAttendue', 'remplace'];
+    if (VALIDATION.some(change) || (champs.statut === 'validee' && (!avant || avant.statut !== 'validee'))) return refus('validation_reservee_mere', 'La validation d’une fiche d’aide ne s’écrit pas depuis un poste rattaché : elle se dépose, et la mère la rejoue.', 'Utiliser « Valider » : la demande est transmise à la mère.');
+    if (op.type === 'creer' && champs.statut && champs.statut !== 'proposee') return refus('validation_reservee_mere', 'Une fiche naît « proposée » : seule la mère l’écrit validée.', 'Écrire la fiche, puis demander sa validation.');
+    if (avant && avant.statut === 'validee' && CONTENU.some(change)) return refus('fiche_validee', 'Une fiche validée ne se réécrit pas.', 'La réviser : une fiche nouvelle la remplacera quand elle sera validée à son tour.');
   }
 
   /* Lot TIERS : une facture à un tiers payeur ÉMISE ne se réécrit jamais (refus nommé au rejeu, comme `refusRejeuFactureTiers` du domaine). */
@@ -278,15 +392,19 @@ function traiter(op, app) {
       }
     }
     if (op.collection === 'patients') {
-      const m = /^CNT\/(\d+)\/26$/.exec(String(champs.code || ''));
+      const m = /^[A-Z]{2,6}\/?(\d+)\/(\d{2})$/.exec(String(champs.code || '')); // tout sigle se relit (un code déjà attribué reste compté)
       if (!champs.code || String(champs.code).startsWith('PROV-')) {
-        const n = +meta('next_patient'); setMeta('next_patient', n + 1);
-        champs.code = `CNT/${n}/26`; numero = champs.code;
+        /* L'année est celle de la CRÉATION du dossier, pas celle de la synchronisation (E3830) ; un rang déjà pris n'entraîne jamais de refus. */
+        const annee = anneeCreation(champs.dateCreation, op.hlc);
+        let n = reserverRangs(annee, 1, 0);
+        while (db.prepare("SELECT 1 FROM fiches WHERE collection='patients' AND json_extract(data,'$.code')=?").get(codePatientDe(n, annee))) n = reserverRangs(annee, 1, n + 1);
+        champs.code = codePatientDe(n, annee); numero = champs.code;
       } else if (!m) {
         return refus('numero_invalide', 'Code patient mal formé : ' + champs.code, 'Laisser le poste attribuer le code');
       } else {
         const n = +m[1];
-        const ok = db.prepare('SELECT 1 FROM plages WHERE appareil=? AND nom=? AND debut<=? AND fin>=?').get(app.uuid, 'patients', n, n);
+        /* La plage doit être de la MÊME ANNÉE que le code. */
+        const ok = app.role === 'mere' || db.prepare('SELECT 1 FROM plages WHERE appareil=? AND nom=? AND debut<=? AND fin>=? AND annee % 100 = ?').get(app.uuid, 'patients', n, n, +m[2]);
         if (!ok) return refus('numero_hors_plage', `Le code ${champs.code} n’appartient pas à la plage de ce poste.`, 'Demander une nouvelle plage');
       }
       const dup = db.prepare("SELECT 1 FROM fiches WHERE collection='patients' AND json_extract(data,'$.code')=?").get(champs.code);
@@ -474,8 +592,10 @@ const routes = {
     if (+q.epoch !== +meta('epoch')) throw new Err(409, 'epoch_inconnue', 'Époque inconnue de la mère.', { epoch_mere: +meta('epoch') });
     const depuis = +q.depuis || 0; const limite = Math.min(+q.limite || 500, 500);
     /* Lot SYNC-CFG : un mobile qui tire directement de la mère ne reçoit ni budget, ni immobilisation, ni couverture d'assurance (RG-13), comme la mère Dart. */
-    const exclues = app.role === 'mobile' ? [...GESTION, ...ACHATS] : [];
-    const ops = db.prepare(`SELECT seq,id,appareil,collection,fiche,type,champs FROM operations WHERE seq>?${exclues.length ? ` AND collection NOT IN (${exclues.map(() => '?').join(',')})` : ''} ORDER BY seq LIMIT ?`).all(depuis, ...exclues, limite)
+    const exclues = app.role === 'mobile' ? [...GESTION, ...ACHATS, ...BLOC, 'documentsFiscaux', 'soins', 'taches', 'administrations'] : [];
+    /* Un mobile ne voit, parmi les prescriptions, que celles créées par un appareil mobile (jamais celles des postes : hospitalisation, RG-13). */
+    const prescMobile = app.role === 'mobile' ? " AND NOT (collection='prescriptions' AND fiche NOT IN (SELECT o.fiche FROM operations o JOIN appareils a ON a.uuid=o.appareil WHERE o.collection='prescriptions' AND o.type='creer' AND a.role='mobile'))" : '';
+    const ops = db.prepare(`SELECT seq,id,appareil,collection,fiche,type,champs FROM operations WHERE seq>?${exclues.length ? ` AND collection NOT IN (${exclues.map(() => '?').join(',')})` : ''}${prescMobile} ORDER BY seq LIMIT ?`).all(depuis, ...exclues, limite)
       .map((o) => Object.assign({}, o, { champs: JSON.parse(o.champs) }));
     db.prepare('UPDATE appareils SET dernier_seq=MAX(dernier_seq,?) WHERE uuid=?').run(depuis, app.uuid);
     return { ops, fin: ops.length < limite, epoch: +meta('epoch'), resync: meta('resync') || null };
@@ -484,9 +604,25 @@ const routes = {
     const app = auth(req);
     const taille = Math.max(1, Math.min(+b.taille || 50, 1000));
     return tx(() => {
-      const debut = +meta('next_patient'); const fin = debut + taille - 1; setMeta('next_patient', fin + 1);
-      db.prepare('INSERT INTO plages(appareil,nom,debut,fin) VALUES(?,?,?,?)').run(app.uuid, b.nom || 'patients', debut, fin);
-      return { debut, fin };
+      const nom = b.nom || 'patients';
+      if (nom === 'patients') {
+        /* Une plage de dossiers appartient à UNE année (celle demandée, l'année courante à défaut) : séries annuelles, E3830. */
+        const annee = anneePlage(b.annee); const debut = reserverRangs(annee, taille, b.minimum); const fin = debut + taille - 1;
+        verifierPlage(nom, annee, debut, fin);
+        db.prepare('INSERT INTO plages(appareil,nom,debut,fin,annee) VALUES(?,?,?,?,?)').run(app.uuid, nom, debut, fin, annee);
+        return { debut, fin, annee };
+      }
+      /* Une série nommée à remise annuelle demande sa plage POUR UNE ANNÉE : un carnet par nom ET par année, la plage porte son année. Sans année demandée, un carnet par nom. */
+      const an = b.annee == null ? null : anneePlage(b.annee);
+      const cle = an == null ? 'next_plage_' + nom : `next_plage_${nom}_${an}`;
+      let debut = +meta(cle) || 0;
+      if (debut < 1) debut = +db.prepare(`SELECT COALESCE(MAX(fin),0) AS f FROM plages WHERE nom=? AND ${an == null ? 'annee IS NULL' : 'annee=?'}`).get(...(an == null ? [nom] : [nom, an])).f + 1;
+      debut = Math.max(1, debut, +b.minimum || 0); const fin = debut + taille - 1;
+      verifierPlage(nom, an, debut, fin);
+      setMeta(cle, fin + 1);
+      if (an == null) { db.prepare('INSERT INTO plages(appareil,nom,debut,fin) VALUES(?,?,?,?)').run(app.uuid, nom, debut, fin); return { debut, fin }; }
+      db.prepare('INSERT INTO plages(appareil,nom,debut,fin,annee) VALUES(?,?,?,?,?)').run(app.uuid, nom, debut, fin, an);
+      return { debut, fin, annee: an };
     });
   },
   'POST /sync/bail': (req, b) => {
@@ -620,7 +756,7 @@ const routes = {
                DELETE FROM fiches WHERE collection NOT IN (${liste});
                DELETE FROM resultats; DELETE FROM conflits; DELETE FROM plages; DELETE FROM baux; DELETE FROM acks;`);
       db.exec('DELETE FROM portee;');
-      setMeta('epoch', +meta('epoch') + 1); setMeta('reinit_ouverte', 0); setMeta('next_patient', 1000); setMeta('marqueur_epoch', 1);
+      setMeta('epoch', +meta('epoch') + 1); setMeta('reinit_ouverte', 0); db.prepare("DELETE FROM meta WHERE k LIKE 'next_patient%'").run(); setMeta(cleSerie(new Date().getFullYear()), 1000); setMeta('marqueur_epoch', 1);
     });
     return { sauvegarde, epoch: +meta('epoch') };
   },
@@ -689,10 +825,10 @@ function traiterEnveloppe(uuid, p) {
     // Le profil et la fonction viennent du CODE (table de la mère), jamais du `hello` : un profil déclaré différent est signalé.
     if (p.profil && p.profil !== c.profil) alerter({ type: 'profil_declare_different', appareil: uuid, declare: String(p.profil), code: c.profil });
     db.prepare("INSERT INTO appareils(uuid,etiquette,role,etat,profil,fonction) VALUES(?,?,'mobile','actif',?,?)").run(uuid, c.etiquette, c.profil || 'soignant', c.fonction || null);
-    const debut = +meta('next_patient'); const fin = debut + 19; setMeta('next_patient', fin + 1);
-    db.prepare('INSERT INTO plages(appareil,nom,debut,fin) VALUES(?,?,?,?)').run(uuid, 'patients', debut, fin);
+    const annee = new Date().getFullYear(); const debut = reserverRangs(annee, 20, 0); const fin = debut + 19;
+    db.prepare('INSERT INTO plages(appareil,nom,debut,fin,annee) VALUES(?,?,?,?,?)').run(uuid, 'patients', debut, fin, annee);
     setMeta('sortie_seq:' + uuid, Number(db.prepare('SELECT COALESCE(MAX(seq),0) AS s FROM operations').get().s));
-    publier(uuid, { type: 'bienvenue', epoch: +meta('epoch'), plage: { debut, fin }, profil: c.profil || 'soignant', fonction: c.fonction || null });
+    publier(uuid, { type: 'bienvenue', epoch: +meta('epoch'), plage: { debut, fin, annee }, profil: c.profil || 'soignant', fonction: c.fonction || null });
     return;
   }
   const app = db.prepare('SELECT * FROM appareils WHERE uuid=?').get(uuid);
@@ -748,8 +884,14 @@ async function restaurer() {
           maxSeq = Math.max(maxSeq, op.seq); maxEpoch = Math.max(maxEpoch, op.epoch);
         }
       }
-      const nums = db.prepare("SELECT json_extract(data,'$.code') AS c FROM fiches WHERE collection='patients'").all().map((r) => +((/^CNT\/(\d+)\/26$/.exec(r.c || '') || [])[1] || 0));
-      setMeta('next_patient', Math.max(1000, ...nums) + 1);
+      /* Les séries annuelles se reconstruisent depuis les codes rejoués ; l'année courante garde le plancher de 1000. */
+      const an = new Date().getFullYear(); const series = { [an]: 1000 };
+      for (const r of db.prepare("SELECT json_extract(data,'$.code') AS c FROM fiches WHERE collection='patients'").all()) {
+        const m = /^[A-Z]{2,6}\/?(\d+)\/(\d{2})$/.exec(r.c || ''); if (!m) continue;
+        const a = Math.floor(an / 100) * 100 + +m[2]; series[a] = Math.max(series[a] || 0, +m[1]);
+      }
+      db.prepare("DELETE FROM meta WHERE k LIKE 'next_patient%'").run();
+      for (const [a, r] of Object.entries(series)) setMeta(cleSerie(a), r + 1);
       setMeta('rep_seq', maxSeq); setMeta('rep_n', n); setMeta('epoch', maxEpoch + 1);
       db.exec(`INSERT OR REPLACE INTO sqlite_sequence(name,seq) VALUES('operations',${maxSeq})`);
     });

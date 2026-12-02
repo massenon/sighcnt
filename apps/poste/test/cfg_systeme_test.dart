@@ -189,7 +189,7 @@ void main() {
     final archivees = cfbNomsCollections().where((n) => !gardees.contains(n)).fold<int>(0, (a, n) => a + m.collection(n).archivees.length);
     expect(archivees, greaterThan(0));
     final comptesAvant = m.collection('utilisateurs').toutes.length;
-    final plan = cfbPlanVidage({for (final n in cfbNomsCollections()) n: m.collection(n).toutes.length}, {...cfbEssentielles, ...cfbCollectionsTechniques});
+    final plan = cfbPlanVidage({for (final n in cfbNomsCollections()) n: m.collection(n).toutes.length}, cfbCollectionsConservees());
     final effectif = m.collection('personnel').toutes.length;
     final fiches = m.collection('fichesPoste').toutes.length;
     var valeursDeTest = 0;
@@ -226,7 +226,7 @@ void main() {
     expect(m.collection('echeancesFiscales').toutes.any((e) => e['paye'] == true), isFalse);
     expect(cfbCorbeille(m).where((l) => !gardees.contains(l.collection)), isEmpty, reason: 'la corbeille est vidée avec les jeux de test');
     expect(cfbNomsCollections().where((n) => !gardees.contains(n)).fold<int>(0, (a, n) => a + m.collection(n).archivees.length), 0);
-    expect(m.collection('audit').toutes.length, 1, reason: 'le journal est vidé ; seule reste l’entrée qui dit le vidage (RG-12)');
+    expect(m.collection('audit').toutes.length, 1, reason: 'le journal est vidé ; seule reste l’entrée qui dit le vidage');
     final j = m.collection('audit').toutes.first;
     expect([j['action'], j['module'], j['entite'], j['reference']], ['Réinitialisation des jeux de test', 'CFG', 'Base', 'vidage']);
     final apres = (j['apres'] as Map).cast<String, Object?>();

@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sigh_domaine/sigh_domaine.dart';
 
 import '../core/jetons_shell.dart';
+import '../impression/piece.dart';
 import 'badge.dart';
 import 'bouton.dart';
 import 'carte.dart';
@@ -72,6 +73,7 @@ class TableauSigh extends StatefulWidget {
     this.actionsLigne,
     this.alClicLigne,
     this.messageVide = 'Aucun enregistrement.',
+    this.proposerImport = true,
     this.indiceVide,
     this.triInitial,
     this.sensInitial = 'asc',
@@ -83,6 +85,10 @@ class TableauSigh extends StatefulWidget {
     this.rechercheExtra,
     this.indiceRecherche,
     this.noteRecherche,
+    this.colonnesMasquees = const [],
+    this.alChangerColonnes,
+    this.documentLigne,
+    this.imprimerSelectionTableau,
   });
 
   /// `searchExtra` de `U.dataTable` : ce que la recherche lit EN PLUS des colonnes (observations, nom d'un fichier, texte extrait d'un PDF : lot D5). Sans accent ni casse, comme les colonnes.
@@ -95,6 +101,11 @@ class TableauSigh extends StatefulWidget {
   final String? Function(String recherche, List<Ligne> lignes)? noteRecherche;
 
   final List<ColonneTableau> colonnes;
+
+  /// Les colonnes MASQUÉES à l'ouverture (colonnes secondaires, toujours rendues par le menu « Colonnes »). `alChangerColonnes` rend la liste des colonnes masquées à chaque choix du menu : l'écran
+  /// qui se reconstruit (actualisation) les redonne, le choix de l'agent survit.
+  final List<String> colonnesMasquees;
+  final void Function(List<String> masquees)? alChangerColonnes;
   final List<Ligne> lignes;
   final String? titre;
   final int taillePage;
@@ -104,11 +115,22 @@ class TableauSigh extends StatefulWidget {
   /// Lot EXP : les cases sont posées PAR DÉFAUT (Direction, 15/11/2026) ; `false` se déclare (aucun écran ne le fait aujourd'hui).
   final bool selectionnable;
 
+  /// La PIÈCE COMPLÈTE d'une ligne (une facture, un bon, une ordonnance, un certificat) quand elle existe déjà : « Imprimer la sélection » propose alors une pièce par ligne, chacune sur sa
+  /// page, identique à celle qu'imprime la ligne seule (limite d'états : paramètre de clinique `securite.limiteEtatsParLigne`).
+  final PieceA4 Function(BuildContext, Ligne)? documentLigne;
+
+  /// Le tableau unique PROPRE à l'écran pour « Imprimer la sélection » (sa pièce, ses colonnes) : appelé après le geste réservé et le journal. Sans lui, le tableau générique des colonnes affichées.
+  /// Jamais un second bouton « Imprimer la sélection » dans [actionsGroupe].
+  final void Function(BuildContext, List<Ligne>)? imprimerSelectionTableau;
+
   /// La clé de sélection d'une ligne : à défaut `id`, puis `code`, puis une empreinte du contenu (stable d'un rendu à l'autre).
   final String Function(Ligne)? cleLigne;
   final List<Widget> Function(BuildContext, Ligne)? actionsLigne;
   final void Function(Ligne)? alClicLigne;
   final String messageVide;
+
+  /// Un tableau vide propose « Importer » quand l'écran déclare un jeu d'import ; jamais pour une liste d'archives ni pour une recherche sans résultat.
+  final bool proposerImport;
   final String? indiceVide;
   final String? triInitial;
   final String sensInitial;
@@ -157,6 +179,7 @@ class TableauSighState extends State<TableauSigh> {
     super.initState();
     _tri = widget.triInitial;
     _sens = widget.sensInitial;
+    _caches.addAll(widget.colonnesMasquees);
   }
 
   List<ColonneTableau> get _visibles =>
@@ -211,9 +234,56 @@ class TableauSighState extends State<TableauSigh> {
       perimetre: perimetre,
       alExporterCsv: widget.alExporter);
 
+  Future<bool?> _choisirModeImpression(int n) {
+    bool? choix;
+    final limite = contexteSortie(context).limiteEtats;
+    final refus = tabRefusEtatsParLigne(n, limite);
+    return afficherModale<void>(context,
+        titre: 'Imprimer la sélection',
+        taille: TailleModale.sm,
+        corps: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+          Text(
+              '$n ligne${n > 1 ? 's' : ''} cochée${n > 1 ? 's' : ''}. Un seul tableau les réunit au gabarit d’impression ; pour ce tableau, chaque ligne a aussi sa pièce complète : une pièce par ligne, chacune sur sa page.',
+              style: const TextStyle(color: JetonsShell.slate600, fontSize: 14, height: 20 / 14)),
+          if (refus != null) ...[
+            const SizedBox(height: 8),
+            NoteSigh('Un état par ligne est limité à $limite états par impression : ici ${refus.motif}.', ton: TonSigh.attention, icone: LucideIcons.triangleAlert),
+          ],
+        ]),
+        pied: (fermer) => [
+              BoutonSigh(libelle: 'Fermer', variante: VarianteBouton.fantome, onPressed: fermer),
+              BoutonSigh(
+                  key: const Key('impression:etats'),
+                  libelle: 'Une pièce par ligne',
+                  icone: LucideIcons.files,
+                  variante: VarianteBouton.secondaire,
+                  onPressed: () {
+                    choix = true;
+                    fermer();
+                  }),
+              BoutonSigh(
+                  key: const Key('impression:tableau'),
+                  libelle: 'Un seul tableau',
+                  icone: LucideIcons.table,
+                  onPressed: () {
+                    choix = false;
+                    fermer();
+                  }),
+            ]).then((_) => choix);
+  }
+
   Future<void> _imprimerSelection() async {
+    if (widget.documentLigne != null) {
+      final choix = await _choisirModeImpression(lignesCochees.length);
+      if (choix == null || !mounted) return;
+      if (choix) {
+        final r = await imprimerEtatsParLigne(context, lignes: lignesCochees, documentLigne: widget.documentLigne!, nom: widget.nomExport, cle: _cle);
+        if (mounted) direSortie(context, r);
+        return;
+      }
+    }
     final r = await sortirLignesPoste(context,
-        format: 'impression', colonnes: _visibles, lignes: lignesCochees, perimetre: tabPerimetreSelection, nom: widget.nomExport, titre: widget.titre ?? widget.nomExport, cle: _cle);
+        format: 'impression', colonnes: _visibles, lignes: lignesCochees, perimetre: tabPerimetreSelection, nom: widget.nomExport, titre: widget.titre ?? widget.nomExport, cle: _cle, apercuPropre: widget.imprimerSelectionTableau);
     if (mounted) direSortie(context, r);
   }
 
@@ -233,6 +303,7 @@ class TableauSighState extends State<TableauSigh> {
                         setState(() => _caches.contains(c.cle)
                             ? _caches.remove(c.cle)
                             : _caches.add(c.cle));
+                        widget.alChangerColonnes?.call([..._caches]);
                         maj(() {});
                       },
                       child: Padding(
@@ -297,7 +368,8 @@ class TableauSighState extends State<TableauSigh> {
                     _filtreActif
                         ? 'Aucun résultat pour cette recherche.'
                         : widget.messageVide,
-                    indice: _filtreActif && widget.indiceRecherche != null ? (widget.indiceRecherche!(_q) ?? widget.indiceVide) : widget.indiceVide)
+                    indice: _filtreActif && widget.indiceRecherche != null ? (widget.indiceRecherche!(_q) ?? widget.indiceVide) : widget.indiceVide,
+                    proposerImport: !_filtreActif && widget.proposerImport && !RegExp('archiv', caseSensitive: false).hasMatch(widget.messageVide))
               else
                 _table(cols, page),
               _pied(toutes.length, debut, pages),
@@ -306,77 +378,86 @@ class TableauSighState extends State<TableauSigh> {
     );
   }
 
-  Widget _barre() => Container(
-        key: const Key('kit:tableau-barre'),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: const BoxDecoration(
-            border: Border(bottom: BorderSide(color: JetonsShell.slate200))),
-        child: Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              if (widget.titre != null)
-                Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: Text(widget.titre!,
-                        style: const TextStyle(
-                            color: JetonsShell.slate900,
-                            fontSize: 14,
-                            height: 20 / 14,
-                            fontWeight: FontWeight.w600))),
-              if (widget.recherche)
-                ConstrainedBox(
-                  constraints: BoxConstraints(
-                      minWidth: 224,
-                      maxWidth: widget.titre != null ? 320 : 480),
-                  child: SizedBox(
-                    width: 320,
-                    child: Semantics(
-                      textField: true,
-                      label: 'Rechercher',
-                      child: TextField(
-                        key: const Key('kit:tableau-recherche'),
-                        style: styleSaisie,
-                        decoration: decorationChamp(
-                            indicatif: widget.libelleRecherche,
-                            prefixe: const Padding(
-                                padding: EdgeInsets.only(left: 10, right: 6),
-                                child: Icon(LucideIcons.search,
-                                    size: 16, color: JetonsShell.slate400))),
-                        onChanged: (v) => setState(() {
-                          _q = v;
-                          _page = 1;
-                        }),
-                      ),
-                    ),
-                  ),
-                ),
-              for (final f in widget.filtres)
-                _FiltreListe(
-                    f,
-                    _filtres[f.nom] ?? '',
-                    (v) => setState(() {
-                          _filtres[f.nom] = v;
-                          _page = 1;
-                        })),
-              BoutonSigh(
-                  libelle: 'Colonnes',
-                  icone: LucideIcons.columns3,
-                  taille: TailleBouton.sm,
-                  variante: VarianteBouton.secondaire,
-                  onPressed: _colonnes),
-              if (_peutSortir)
-                BoutonSigh(
-                    key: const Key('kit:tableau-exporter'),
-                    libelle: 'Exporter',
-                    icone: LucideIcons.download,
-                    taille: TailleBouton.sm,
-                    variante: VarianteBouton.secondaire,
-                    onPressed: _exporter),
-              ...widget.actions,
-            ]),
-      );
+  /// LA BARRE D'OUTILS (Direction, 26/11/2026) : recherche et filtres à gauche, commandes (« Colonnes », « Exporter », puis « Nouveau » ou « Ajouter » de l'écran) à droite, SUR LA MÊME LIGNE :
+  /// quand la place manque, ce sont la recherche et les filtres qui passent à la ligne, jamais le bouton de création. Sous une largeur étroite, l'ancien retour à la ligne général s'applique.
+  Widget _barre() {
+    final gauche = <Widget>[
+      if (widget.titre != null)
+        Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Text(widget.titre!,
+                style: const TextStyle(color: JetonsShell.slate900, fontSize: 14, height: 20 / 14, fontWeight: FontWeight.w600))),
+      if (widget.recherche)
+        ConstrainedBox(
+          constraints: BoxConstraints(minWidth: 160, maxWidth: widget.titre != null ? 320 : 480),
+          child: SizedBox(
+            width: 320,
+            child: Semantics(
+              textField: true,
+              label: 'Rechercher',
+              child: TextField(
+                key: const Key('kit:tableau-recherche'),
+                style: styleSaisie,
+                decoration: decorationChamp(
+                    indicatif: widget.libelleRecherche,
+                    prefixe: const Padding(
+                        padding: EdgeInsets.only(left: 10, right: 6), child: Icon(LucideIcons.search, size: 16, color: JetonsShell.slate400))),
+                onChanged: (v) => setState(() {
+                  _q = v;
+                  _page = 1;
+                }),
+              ),
+            ),
+          ),
+        ),
+      for (final f in widget.filtres)
+        _FiltreListe(
+            f,
+            _filtres[f.nom] ?? '',
+            (v) => setState(() {
+                  _filtres[f.nom] = v;
+                  _page = 1;
+                })),
+    ];
+    final droite = <Widget>[
+      BoutonSigh(libelle: 'Colonnes', icone: LucideIcons.columns3, taille: TailleBouton.sm, variante: VarianteBouton.secondaire, onPressed: _colonnes),
+      if (_peutSortir)
+        BoutonSigh(
+            key: const Key('kit:tableau-exporter'),
+            libelle: 'Exporter',
+            icone: LucideIcons.download,
+            taille: TailleBouton.sm,
+            variante: VarianteBouton.secondaire,
+            onPressed: _exporter),
+      ...widget.actions,
+    ];
+    return Container(
+      key: const Key('kit:tableau-barre'),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: JetonsShell.slate200))),
+      child: LayoutBuilder(builder: (context, k) {
+        // Tout sur UNE ligne quand la place suffit : la recherche se RÉTRÉCIT (jusqu'à 160 px) avant que le bouton de création ne passe à la ligne. La place nécessaire est
+        // estimée par excès (filtres mesurés, commandes à 150 px) : dans le doute, l'ancien retour à la ligne s'applique, jamais un débordement.
+        final filtres = [for (final f in widget.filtres) _FiltreListe(f, '', (_) {})._largeur(context)];
+        final besoin = (widget.titre != null ? 240.0 : 0.0) +
+            (widget.recherche ? 160.0 : 0.0) +
+            filtres.fold<double>(0, (a, b) => a + b) +
+            112 +
+            (_peutSortir ? 104 : 0) +
+            widget.actions.length * 150 +
+            8.0 * (filtres.length + widget.actions.length + 4);
+        if (k.maxWidth < 640 || besoin > k.maxWidth) {
+          return Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [...gauche, ...droite]);
+        }
+        Widget souple(Widget w) => w is Padding || w is! ConstrainedBox ? w : Flexible(child: w);
+        return Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+          for (final w in gauche) ...[souple(w), const SizedBox(width: 8)],
+          const Spacer(),
+          for (var i = 0; i < droite.length; i++) ...[if (i > 0) const SizedBox(width: 8), droite[i]],
+        ]);
+      }),
+    );
+  }
 
   Widget _barreSelection() {
     final coches = lignesCochees, filtrees = lignesFiltrees;
@@ -434,13 +515,16 @@ class TableauSighState extends State<TableauSigh> {
   }
 
   Widget _table(List<ColonneTableau> cols, List<Ligne> page) {
+    // La colonne « Actions » n'existe que si au moins une ligne de la page porte une commande : une colonne vide ne dit rien (Direction, 26/11/2026).
+    final actions = <List<Widget>>[if (widget.actionsLigne != null) for (final l in page) widget.actionsLigne!(context, l)];
+    final avecActions = actions.any((a) => a.isNotEmpty);
     final colonnes = <int, TableColumnWidth>{};
     var i = 0;
     if (widget.selectionnable) colonnes[i++] = const FixedColumnWidth(40);
     for (var k = 0; k < cols.length; k++) {
       colonnes[i++] = const IntrinsicColumnWidth(flex: 1);
     }
-    if (widget.actionsLigne != null) {
+    if (avecActions) {
       colonnes[i++] = const IntrinsicColumnWidth();
     }
     return LayoutBuilder(
@@ -485,14 +569,14 @@ class TableauSighState extends State<TableauSigh> {
                                 cle: i == 0
                                     ? const Key('kit:tableau-entete')
                                     : null),
-                          if (widget.actionsLigne != null)
+                          if (avecActions)
                             _cellule(
                                 const Align(
                                     alignment: Alignment.centerRight,
                                     child: Text('ACTIONS', style: _styleTete)),
                                 tete: true),
                         ]),
-                    for (final r in page)
+                    for (final (ri, r) in page.indexed)
                       TableRow(
                           decoration: BoxDecoration(
                               color: _selection.contains(_cle(r))
@@ -513,7 +597,7 @@ class TableauSighState extends State<TableauSigh> {
                             for (final (i, col) in cols.indexed)
                               _cellule(
                                   cle: i == 0 &&
-                                          widget.actionsLigne == null &&
+                                          !avecActions &&
                                           identical(r, page.first)
                                       ? const Key('kit:tableau-ligne')
                                       : null,
@@ -543,7 +627,7 @@ class TableauSighState extends State<TableauSigh> {
                                                                   .tabularFigures()
                                                             ]
                                                           : null)))))),
-                            if (widget.actionsLigne != null)
+                            if (avecActions)
                               _cellule(
                                   cle: identical(r, page.first)
                                       ? const Key('kit:tableau-ligne')
@@ -556,8 +640,7 @@ class TableauSighState extends State<TableauSigh> {
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        for (final a
-                                            in widget.actionsLigne!(context, r))
+                                        for (final a in actions[ri])
                                           Padding(
                                               padding: const EdgeInsets.only(
                                                   left: 4),

@@ -212,8 +212,9 @@ Future<List<({String collection, String fiche})>> collectionsRecuesParUnMobile(i
   }
 
   try {
-    final c = (await appel('POST', '/admin/code', corps: {'etiquette': 'mobile', 'role': 'mobile', 'profil': 'soignant', 'fonction': 'infirmier'}, entetes: {'x-admin': 'secret-test'}))['code'];
+    final c = (await appel('POST', '/admin/code', corps: {'etiquette': 'mobile', 'role': 'mobile', 'profil': 'soignant', 'fonction': 'medecin'}, entetes: {'x-admin': 'secret-test'}))['code'];
     final jetons = await appel('POST', '/appairage', corps: {'code': c, 'uuid': 'dev-mobile-$port-${DateTime.now().microsecondsSinceEpoch}', 'plateforme': 'test'});
+    if (jetons['jeton'] == null) fail('appairage du mobile : code=$c reponse=$jetons');
     final noms = <({String collection, String fiche})>[];
     var depuis = 0;
     while (true) {

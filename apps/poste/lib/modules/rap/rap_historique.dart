@@ -12,10 +12,13 @@ import 'rap_commun.dart';
 /// l'édition (RG-12). Écran en LECTURE SEULE : l'historique retrace ce qui a été imprimé, il constitue une preuve et ne peut être retouché — aucune
 /// commande d'écriture.
 ///
-/// Les éditions sont celles que le journal d'audit a retenues (action « Impression », écrite par « Archiver » à l'aperçu), complétées par un jeu de
-/// démonstration jusqu'à soixante lignes (`rapEditions`, graine 3221 — comme la maquette). L'écran PRODUIT une trace : fermé aux rôles qui n'écrivent pas.
+/// Les éditions sont celles que le journal d'audit a retenues (action « Impression », écrite par « Archiver » à l'aperçu), SEULES les éditions
+/// réellement journalisées figurent (le complément de démonstration de la maquette, soixante lignes de graine 3221, n'existe que pour les tests : `complementDemoPourTests`). L'écran PRODUIT une trace : fermé aux rôles qui n'écrivent pas.
 class EcranRapHistorique extends StatelessWidget with EcranMaquette {
   const EcranRapHistorique({super.key});
+
+  /// POUR LES TESTS SEULEMENT : le complément de démonstration de la maquette (soixante lignes). Le poste livré ne l'écrit jamais (Direction de CNT, 30/11/2026).
+  static bool complementDemoPourTests = false;
 
   @override
   String get titre => 'Historique des éditions';
@@ -39,7 +42,8 @@ class EcranRapHistorique extends StatelessWidget with EcranMaquette {
           final rows = rapEditions(
               audit.toutes,
               [for (final p in personnel.actives) '${p['nomComplet']}'],
-              c.aujourdhui);
+              c.aujourdhui,
+              complementDemo: complementDemoPourTests);
           final st = rapStatsHistorique(rows, c.aujourdhui);
           final parModule = rapGrouper(rows, 'module');
           final modules = parModule.keys.toList()..sort();
@@ -70,7 +74,7 @@ class EcranRapHistorique extends StatelessWidget with EcranMaquette {
                 ]),
                 const SizedBox(height: 16),
                 const NoteSigh(
-                    'Chaque édition est journalisée avec son identifiant unique de document, l’utilisateur générateur et l’horodatage, conformément à l’exigence de traçabilité (RG-12).'),
+                    'Chaque édition est journalisée avec son identifiant unique de document, l’utilisateur générateur et l’horodatage, conformément à l’exigence de traçabilité.'),
                 const SizedBox(height: 16),
                 TableauSigh(
                   titre: 'Journal des éditions',

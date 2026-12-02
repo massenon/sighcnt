@@ -353,7 +353,7 @@ class EcranReprise extends StatelessWidget with EcranMaquette {
       ]),
       const SizedBox(height: 12),
       const NoteSigh(
-          'Le catalogue « Tarifs des médicaments et accessoires » recense les articles vendables ; l’inventaire initial recense les articles détenus. Le rapprochement ci-dessous permet d’attribuer un prix à chaque désignation du catalogue à partir du CMUP relevé (RG-02 — vente au prix d’achat), et de repérer les articles du catalogue absents du stock.',
+          'Le catalogue « Tarifs des médicaments et accessoires » recense les articles vendables ; l’inventaire initial recense les articles détenus. Le rapprochement ci-dessous permet d’attribuer un prix à chaque désignation du catalogue à partir du CMUP relevé (vente au prix d’achat), et de repérer les articles du catalogue absents du stock.',
           ton: TonSigh.info),
       const SizedBox(height: 12),
       TableauSigh(
@@ -502,9 +502,9 @@ class EcranReprise extends StatelessWidget with EcranMaquette {
         ),
       ],
       signatures: const [
-        Signature('Le Gestionnaire de Stock', nom: 'MAMAN Zoukanéri', mention: 'Contrôle physique'),
-        Signature('Le Pharmacien', nom: 'DIEYABIDI Aïssatou'),
-        Signature('La Directrice Administrative', nom: 'TAKI Alimatou', mention: 'Validation de la reprise'),
+        Signature('Le Gestionnaire de Stock', qualite: PaiQualite.gestionnaireStock, mention: 'Contrôle physique'),
+        Signature('Le Pharmacien', qualite: PaiQualite.pharmacien),
+        Signature('La Direction', qualite: PaiQualite.daf, mention: 'Validation de la reprise'),
       ],
     );
   }
@@ -537,7 +537,7 @@ class EcranReprise extends StatelessWidget with EcranMaquette {
               type: TypeChamp.nombre,
               requis: true,
               col: ColChamp.plein,
-              aide: 'RG-02 — les médicaments se facturent au prix d’achat, sans marge.'),
+              aide: 'Les médicaments se facturent au prix d’achat, sans marge.'),
           ChampDef(
               nom: 'source',
               libelle: 'Origine de la valeur',

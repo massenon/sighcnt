@@ -7,6 +7,8 @@
 /// solde apuré (RG-06) et les trois signatures (RG-07) ; la sortie contre avis médical est motivée (RG-08).
 library;
 
+import '../parametres/enumerations.dart' show enumServicesDemandeurs;
+import '../parametres/listes_reference.dart' show ListesReference;
 import '../caisse/mecef.dart' show tirage;
 import '../format/js.dart';
 import '../format/format_fr.dart' show iso;
@@ -48,13 +50,7 @@ const blocMallampati = [
   BlocOption('III', 'Mallampati III — seul le voile est visible'),
   BlocOption('IV', 'Mallampati IV — voile non visible'),
 ];
-const blocTechniques = [
-  'Anesthésie générale',
-  'Rachianesthésie',
-  'Péridurale',
-  'Anesthésie locale',
-  'Sédation',
-];
+List<String> get blocTechniques => ListesReference.valeurs('listes.m3.techniquesAnesthesie');
 const blocConclusionsCpa = [
   'Apte à l’anesthésie',
   'Apte avec réserves',
@@ -67,39 +63,12 @@ const blocDecisionsReveil = [
 ];
 
 /// `D.CHECKLIST_BLOC` : DEUX listes séparées (avant l'incision / avant la sortie de salle), arrêtées par les praticiens du bloc le 01/09/2026.
-const blocChecklistEntree = [
-  'Identité du patient confirmée par le patient lui-même',
-  'Intervention et site opératoire confirmés',
-  'Consentement opératoire signé et présent au dossier',
-  'Site opératoire marqué',
-  'Jeûne préopératoire respecté',
-  'Allergies connues vérifiées et signalées à l’équipe',
-  'Voie veineuse posée et perméable',
-  'Groupe sanguin et rhésus disponibles au dossier',
-  'Matériel d’anesthésie vérifié et fonctionnel',
-  'Risque hémorragique évalué',
-  'Antibioprophylaxie administrée si indiquée',
-  'Équipe au complet, chacun s’étant présenté par son nom et sa fonction',
-];
-const blocChecklistSortie = [
-  'Nature de l’intervention réellement pratiquée énoncée à voix haute',
-  'Comptage des compresses, aiguilles et instruments exact',
-  'Étiquetage des prélèvements vérifié (nom du patient, nature)',
-  'Incidents ou difficultés per-opératoires signalés et consignés',
-  'Drains et sondes en place recensés',
-  'Prescriptions post-opératoires rédigées',
-  'Surveillance post-opératoire prescrite et transmise au service',
-  'Compte rendu opératoire rédigé et signé',
-  'Dysfonctionnement matériel éventuel signalé',
-];
+List<String> get blocChecklistEntree => ListesReference.valeurs('listes.m3.checklistBlocEntree');
+List<String> get blocChecklistSortie => ListesReference.valeurs('listes.m3.checklistBlocSortie');
 const blocChecklistArreteLe = '2026-09-01';
 
 /// `L.SERVICES_DEMANDEURS` et `L.NIVEAUX_URGENCE` (fiche de demande d'examen du service).
-const blocServicesDemandeurs = [
-  BlocOption('maternite', 'Maternité'),
-  BlocOption('medecine', 'Médecine'),
-  BlocOption('specialite', 'Médecine et spécialité'),
-];
+List<BlocOption> get blocServicesDemandeurs => [for (final (c, l) in enumServicesDemandeurs.paires) BlocOption(c, l)];
 const blocNiveauxUrgence = [
   BlocOption('aucune', 'Examen courant'),
   BlocOption('examen', 'Un examen urgent'),
@@ -372,14 +341,48 @@ num blocSoldePatient(Iterable<BlocFiche> facturesActives, Object? patientId) {
   );
 }
 
+/// LA PART D'UN TIERS À LA SORTIE (Direction, 23/11/2026). La pièce du tiers (facture à un tiers) réduit la part du patient (`partPatient`, `reliquat`) et porte la part du tiers (`partTiers`) : le
+/// solde de RG-06 ([blocSoldePatient]) ne compte donc QUE ce que le patient doit, et la part du tiers ne bloque pas la sortie, elle est versée en créance du tiers par sa pièce. RG-06 n'est pas
+/// contournée : un reliquat du patient exige toujours l'apurement ou la dérogation motivée. Ce qui est refusé : une part de tiers ANNONCÉE sans pièce de tiers (`partTiers` > 0 sans numéro dans
+/// `piecesTiers`, ou numéro d'une pièce qui n'est pas émise) : la créance du tiers n'existerait nulle part. [piecesEmises] : les numéros des factures à un tiers émises (non archivées) ; `null` : ne pas les
+/// recouper (seule la présence d'un numéro est exigée).
+({num creanceTiers, List<String> sansPiece}) blocPartTiersPatient(Iterable<BlocFiche> facturesActives, Object? patientId, {Set<String>? piecesEmises}) {
+  num creance = 0;
+  final sans = <String>[];
+  for (final f in facturesActives) {
+    if (f['patientId'] != patientId) continue;
+    final part = nombreOuZero(f['partTiers']);
+    if (part <= 0) continue;
+    final pieces = [for (final p in (f['piecesTiers'] as List? ?? const [])) _s(p)].where((p) => p.isNotEmpty);
+    final valides = piecesEmises == null ? pieces : pieces.where(piecesEmises.contains);
+    if (valides.isEmpty) {
+      sans.add(_s(f['numero']).isEmpty ? _s(f['id']) : _s(f['numero']));
+    } else {
+      creance += part;
+    }
+  }
+  return (creanceTiers: creance, sansPiece: sans);
+}
+
+/// Refus NOMMÉ de la sortie quand une part de tiers est annoncée sans pièce de tiers ; `null` sinon (la part d'un tiers pourvu de sa pièce ne bloque rien). À appeler EN PLUS de [blocRefusSortie].
+({String code, String motif, String geste})? blocRefusSortiePartTiers(Iterable<BlocFiche> facturesActives, Object? patientId, {Set<String>? piecesEmises}) {
+  final r = blocPartTiersPatient(facturesActives, patientId, piecesEmises: piecesEmises);
+  if (r.sansPiece.isEmpty) return null;
+  return (
+    code: 'SORTIE_PART_TIERS_SANS_PIECE',
+    motif: 'Une part à la charge d’un tiers est annoncée sur ${r.sansPiece.length > 1 ? 'les factures' : 'la facture'} ${r.sansPiece.join(', ')} sans pièce de tiers émise : sa créance n’existerait nulle part.',
+    geste: 'Émettre la facture à un tiers (écran « Factures à un tiers ») avant la sortie, ou rétablir la part du patient par un avoir total.',
+  );
+}
+
 /// RG-07 d'abord (les trois signatures), puis RG-06 (solde non apuré → dérogation motivée, non blanche).
 BlocRefus? blocRefusSortie(Map<String, Object?> v, num solde) {
   if (!_vrai(v['sigPatient']) || !_vrai(v['sigInfirmier']) || !_vrai(v['constatGardien'])) {
-    return const BlocRefus('RG-07 — les trois signatures sont obligatoires.',
+    return const BlocRefus('Les trois signatures sont obligatoires.',
         'Patient, infirmier traitant et constat du gardien.');
   }
   if (solde > 0 && _s(v['derogation']).trim().isEmpty) {
-    return const BlocRefus('RG-06 — solde non apuré : une dérogation motivée est requise.',
+    return const BlocRefus('Solde non apuré : une dérogation motivée est requise.',
         'Encaisser le solde à la caisse ou saisir la dérogation de la Direction.');
   }
   return null;

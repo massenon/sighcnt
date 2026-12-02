@@ -15,7 +15,7 @@ import '../../donnees/mecef_caisse_poste.dart';
 import '../../donnees/mecef_poste.dart';
 import '../m14/commun_m14.dart' show libelleRole;
 import '../../donnees/normalisation_mecef.dart';
-import '../m8/commun.dart' show ecrireAvoirEmis, idAvoirSuivant;
+import '../m8/commun.dart' show ecrireAvoirEmis, idAvoirSuivant, naturesFactureListe;
 import 'commun.dart';
 
 // =====================================================================================================================
@@ -276,13 +276,7 @@ class EcranMecefFactures extends StatelessWidget with EcranMaquette {
                       nom: 'statutMecef',
                       libelle: 'Statut fiscal',
                       options: optionsStatutMecef),
-                  const FiltreTableau(nom: 'type', libelle: 'Nature', options: [
-                    OptionChamp('Consultation'),
-                    OptionChamp('Hospitalisation'),
-                    OptionChamp('Laboratoire'),
-                    OptionChamp('Pharmacie'),
-                    OptionChamp('Soins à domicile'),
-                  ]),
+                  FiltreTableau(nom: 'type', libelle: 'Nature', options: [for (final x in naturesFactureListe) OptionChamp(x)]),
                 ],
                 colonnes: [
                   colFacture(),
@@ -890,8 +884,8 @@ class EcranMecefAvoirs extends StatelessWidget with EcranMaquette {
                 italique: true),
           ],
           signatures: const [
-            Signature('Le Comptable', nom: 'KASSA Augustin'),
-            Signature('La Directrice Administrative', nom: 'TAKI Alimatou'),
+            Signature('Le Comptable', qualite: PaiQualite.comptable),
+            Signature('La Direction', qualite: PaiQualite.daf),
           ],
         ));
   }
@@ -1490,58 +1484,54 @@ class _EtatConfig extends State<EcranMecefConfig> {
       _pret = true;
       _f = ControleurFormulaire([
         const ChampDef.section('Identification légale de l’émetteur'),
-        const ChampDef(
+        const ChampDef(lectureSeule: true,
             nom: 'raisonSociale',
             libelle: 'Raison sociale',
             requis: true,
             col: ColChamp.plein),
-        const ChampDef(nom: 'ifu', libelle: 'IFU', requis: true),
-        const ChampDef(nom: 'rccm', libelle: 'RCCM', requis: true),
-        const ChampDef(
+        const ChampDef(lectureSeule: true, nom: 'ifu', libelle: 'IFU', requis: true),
+        const ChampDef(lectureSeule: true, nom: 'rccm', libelle: 'RCCM', requis: true),
+        const ChampDef(lectureSeule: true,
             nom: 'autorisation',
             libelle: 'N° d’autorisation d’ouverture',
             col: ColChamp.plein),
-        const ChampDef(nom: 'adresse', libelle: 'Adresse', col: ColChamp.plein),
-        const ChampDef(nom: 'telephone', libelle: 'Téléphones'),
-        const ChampDef(nom: 'email', libelle: 'Adresse électronique'),
+        const ChampDef(lectureSeule: true, nom: 'adresse', libelle: 'Adresse', col: ColChamp.plein),
+        const ChampDef(lectureSeule: true, nom: 'telephone', libelle: 'Téléphones'),
+        const ChampDef(lectureSeule: true, nom: 'email', libelle: 'Adresse électronique'),
         const ChampDef.section('Paramètres d’émission'),
-        const ChampDef(
+        const ChampDef(lectureSeule: true,
             nom: 'prefixeFacture',
             libelle: 'Préfixe des factures',
             aide: 'La numérotation doit rester strictement séquentielle.'),
-        const ChampDef(nom: 'prefixeAvoir', libelle: 'Préfixe des avoirs'),
-        const ChampDef(nom: 'prefixeProforma', libelle: 'Préfixe des pro-forma'),
-        const ChampDef(
+        const ChampDef(lectureSeule: true, nom: 'prefixeAvoir', libelle: 'Préfixe des avoirs'),
+        const ChampDef(lectureSeule: true, nom: 'prefixeProforma', libelle: 'Préfixe des pro-forma'),
+        const ChampDef(lectureSeule: true,
             nom: 'prochainNumero',
             libelle: 'Prochain numéro',
             type: TypeChamp.nombre),
-        ChampDef(
+        ChampDef(lectureSeule: true,
             nom: 'regimeTva',
             libelle: 'Régime de TVA',
             type: TypeChamp.select,
             requis: true,
             options: [for (final r in p.regimes) OptionChamp(r.id, r.libelle)]),
-        const ChampDef(
+        const ChampDef(lectureSeule: true,
             nom: 'tauxAib',
             libelle: 'Taux d’AIB (%)',
             type: TypeChamp.nombre,
             aide: 'Acompte sur impôt assis sur les bénéfices, prélevé à la source.'),
-        const ChampDef(nom: 'devise', libelle: 'Devise'),
+        const ChampDef(lectureSeule: true, nom: 'devise', libelle: 'Devise'),
         const ChampDef.section('Transmission'),
-        const ChampDef(
+        ChampDef(lectureSeule: true,
             nom: 'modeTransmission',
             libelle: 'Mode de transmission',
             type: TypeChamp.select,
-            options: [
-              OptionChamp('Automatique à l’émission'),
-              OptionChamp('Manuelle groupée'),
-              OptionChamp('Différée en fin de journée'),
-            ]),
-        const ChampDef(
+            options: [for (final m in ListesReference.valeurs('listes.mecef.modesTransmission')) OptionChamp(m)]),
+        const ChampDef(lectureSeule: true,
             nom: 'delaiRetransmission',
             libelle: 'Délai avant nouvelle tentative (minutes)',
             type: TypeChamp.nombre),
-        const ChampDef(
+        const ChampDef(lectureSeule: true,
             nom: 'archivageAuto',
             libelle: 'Archivage automatique des factures transmises',
             type: TypeChamp.case_,
@@ -1582,33 +1572,15 @@ class _EtatConfig extends State<EcranMecefConfig> {
       final carteConfig = CarteSigh(
         titre: 'Paramètres fiscaux',
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const NoteSigh(
-              'Lecture seule. Ces valeurs sont celles des référentiels du logiciel : les modifier ici ne conserverait rien. L’identité légale se règle à « Identité & papier à en-tête ».'),
-          const SizedBox(height: 12),
           FormulaireSigh(controleur: _f!),
           const SizedBox(height: 16),
           Wrap(spacing: 8, runSpacing: 8, children: [
             // La configuration fiscale commande TOUTES les factures normalisées à venir : elle ne se règle pas depuis un profil qui ne fait que consulter.
-            if (c.droit.editer)
-              BoutonSigh(
-                  libelle: 'Enregistrer les paramètres',
-                  icone: LucideIcons.save,
-                  onPressed: () {
-                    final v = _f!.valider();
-                    if (v == null) {
-                      ToastsSigh.afficher(
-                          context, 'Le formulaire comporte des erreurs.',
-                          type: TypeToast.erreur);
-                      return;
-                    }
-                    mag.journaliser('Modification', 'MECEF',
-                        'ConfigurationFiscale', 'CONFIG', null, v);
-                    // Aucune collection n'est écrite (écart E13) : le toast ne promet donc pas d'effet sur les factures à venir.
-                    ToastsSigh.afficher(context, 'Saisie journalisée, non appliquée.',
-                        type: TypeToast.attention,
-                        detail:
-                            'Simulation (E13) : les paramètres fiscaux ne sont pas conservés et les factures normalisées continuent d’utiliser les valeurs de référence.');
-                  }),
+            // Ces valeurs ne se saisissent pas ici : l'identité fiscale se règle à « Paramètres fiscaux (IFU / RCCM) » (Direction, 26/11/2026 : plus de saisie « journalisée, non appliquée »).
+            BoutonSigh(
+                libelle: 'Modifier les paramètres fiscaux',
+                icone: LucideIcons.pencil,
+                onPressed: () => c.aller('cfg-fiscalite')),
             // Lot MECEF-CAISSE : « Tester le boîtier » est un geste réservé (commande ABSENTE sans lui) ; le test n'annonce jamais une connexion qu'aucun appareil n'a établie.
             _boutonTester(context, c),
           ]),

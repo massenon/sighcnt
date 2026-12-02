@@ -9,6 +9,7 @@ import '../../kit/kit.dart';
 import '../../shell/contexte_ecran.dart';
 import '../m6/points_commun.dart' show champUnique, commande;
 import 'cpb_commun.dart';
+import 'cpc_commun.dart' show noteSansDocumentFiscal;
 
 /// `m12-compte-resultat` (feuillet 7/51) et `m12-flux-tresorerie` (feuillet 8/51) — la liasse déposée à la DGI, déposée OU calculée.
 ///
@@ -449,6 +450,7 @@ class _EtatFeuillet extends State<_EcranFeuillet> {
     return ListenableBuilder(
       listenable: ecouteCompta(c),
       builder: (context, _) {
+        if (!DocumentsFiscaux.importee(docFiscalLiasse)) return noteSansDocumentFiscal('liasse déposée');
         final cc = _colonnes(c);
         final n = cc[0], n1 = cc[1];
         final depose = '${_exercice!['exercice']}' == 'depose';
@@ -568,7 +570,7 @@ class _EtatFeuillet extends State<_EcranFeuillet> {
                   titre: 'Lecture du formulaire',
                   child: pile(const [
                     NoteSigh(
-                        'MARGE COMMERCIALE (XA) — RG-02 facture les médicaments au prix d’achat, sans marge : ce solde doit être nul ou quasi nul, et il l’est à la liasse déposée. S’il cessait de l’être, ce serait un signal, pas une bonne nouvelle.',
+                        'MARGE COMMERCIALE (XA) — la clinique facture les médicaments au prix d’achat, sans marge : ce solde doit être nul ou quasi nul, et il l’est à la liasse déposée. S’il cessait de l’être, ce serait un signal, pas une bonne nouvelle.',
                         ton: TonSigh.succes,
                         icone: LucideIcons.circleCheck),
                     NoteSigh(

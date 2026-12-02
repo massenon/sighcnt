@@ -320,7 +320,7 @@ Future<void> _annulerLot(BuildContext contexte, ContexteEcran c, Fiche lot, Void
   final ok = await confirmerSigh(contexte,
       titre: 'Annuler le lot ${lot['reference']} ?',
       message:
-          'Les $nb fiches écrites par ce lot seront archivées (RG-14), jamais supprimées. L’annulation est refusée si un acte s’appuie déjà sur elles.${direct ? ' La demande envoyée à la mère est retirée : elle ne la traitera plus.' : ''}',
+          'Les $nb fiches écrites par ce lot seront archivées, jamais supprimées. L’annulation est refusée si un acte s’appuie déjà sur elles.${direct ? ' La demande envoyée à la mère est retirée : elle ne la traitera plus.' : ''}',
       libelleOk: 'Annuler le lot',
       dangereux: true);
   if (!ok || !contexte.mounted) return;
@@ -358,7 +358,7 @@ class EcranImportJeu extends StatefulWidget with EcranMaquette {
 
   @override
   String? get regle =>
-      'Source : ${jeu.source} Le fichier est analysé en entier avant toute écriture ; chaque fiche écrite porte source, lot d’import et validé par (RG-12).';
+      'Source : ${jeu.source} Le fichier est analysé en entier avant toute écriture ; chaque fiche écrite porte source, lot d’import et validé par.';
 
   @override
   State<EcranImportJeu> createState() => _EtatEcranImportJeu();
@@ -421,7 +421,7 @@ class _EtatEcranImportJeu extends State<EcranImportJeu> {
       _lotRefuse = null;
       _resultatOk = r.ok;
       _resultat = r.ok
-          ? 'Lot ${r.lot!['reference']} appliqué. ${r.ecrits} fiche(s) écrite(s), journalisées (RG-12).'
+          ? 'Lot ${r.lot!['reference']} appliqué. ${r.ecrits} fiche(s) écrite(s), journalisées.'
           : 'Importation refusée. ${r.motif}. ${r.geste}';
     });
     if (r.ok) {
@@ -439,7 +439,7 @@ class _EtatEcranImportJeu extends State<EcranImportJeu> {
         titre: 'Écrire chez vous et prévenir la mère ?',
         message:
             '${a.aEcrire} ligne(s) du fichier « ${a.fichier} » vont s’écrire CHEZ VOUS maintenant, au nom de ${c.agent.nom} (validé par). Une demande part automatiquement à la mère, qui rejoue la vérification sous votre profil puis confirme ou refuse. '
-            'Tant qu’elle n’a pas répondu, ces fiches portent le marquage « en attente de la mère »${_jeu.cibles.contains('lots') ? ' et ce stock n’est vu que de votre poste' : ''}. Si elle refuse, elles sont restituées (archivées, RG-14${_jeu.cibles.contains('lots') ? ' ; chaque entrée est contre-passée par un mouvement inverse nommé, un article déjà sorti reste en place' : ''}) et vous lisez le motif sur votre demande. Vous pouvez annuler le lot tant qu’elle n’a pas statué.',
+            'Tant qu’elle n’a pas répondu, ces fiches portent le marquage « en attente de la mère »${_jeu.cibles.contains('lots') ? ' et ce stock n’est vu que de votre poste' : ''}. Si elle refuse, elles sont restituées (archivées${_jeu.cibles.contains('lots') ? ' ; chaque entrée est contre-passée par un mouvement inverse nommé, un article déjà sorti reste en place' : ''}) et vous lisez le motif sur votre demande. Vous pouvez annuler le lot tant qu’elle n’a pas statué.',
         libelleOk: 'Écrire chez moi et envoyer la demande');
     if (!ok || !mounted) return;
     setState(() => _occupe = true);
@@ -730,7 +730,7 @@ class _EtatEcranImportJeu extends State<EcranImportJeu> {
           if (profil.restreint(j.id)) ...[
             const SizedBox(height: 16),
             const NoteSigh(
-                'Jeu restreint (RG-13). Le fichier est lu et contrôlé ici, mais aucune valeur de cellule n’est recopiée dans l’historique ni dans le rapport : chaque constat porte la ligne, la colonne, le code et le geste de correction. Les lots ne sont visibles que de leur auteur et des profils qui supervisent les importations.',
+                'Jeu restreint. Le fichier est lu et contrôlé ici, mais aucune valeur de cellule n’est recopiée dans l’historique ni dans le rapport : chaque constat porte la ligne, la colonne, le code et le geste de correction. Les lots ne sont visibles que de leur auteur et des profils qui supervisent les importations.',
                 icone: LucideIcons.shieldCheck),
           ],
           if (mode == 'ignorer') ...[
@@ -827,7 +827,7 @@ class EcranImportAccueil extends StatelessWidget with EcranMaquette {
 
   @override
   String? get regle =>
-      'Un import n’invente rien : il écrit ce que le fichier porte, après une analyse ligne par ligne. Un refus se nomme (ligne, colonne, valeur, motif, geste). Un fichier refusé est consigné et n’écrit rien. Un lot s’annule en archivant ses fiches (RG-14). '
+      'Un import n’invente rien : il écrit ce que le fichier porte, après une analyse ligne par ligne. Un refus se nomme (ligne, colonne, valeur, motif, geste). Un fichier refusé est consigné et n’écrit rien. Un lot s’annule en archivant ses fiches. '
       'Le droit d’importer est propre à chaque jeu (voir, importer, annuler) ; chacun lit ses lots, les profils qui supervisent lisent tous les lots.';
 
   /// Régler la taille maximale d'un fichier pour un jeu (réservé à qui SUPERVISE) : le réglage `importBornes` est écrit en base, motivé et journalisé.
@@ -900,12 +900,12 @@ class EcranImportAccueil extends StatelessWidget with EcranMaquette {
             OngletDef(
                 id: 'jeux',
                 libelle: 'Jeux d’import',
-                construire: (_) => Wrap(spacing: 12, runSpacing: 12, children: [
-                      for (final d in visibles)
-                        SizedBox(
-                            width: 360,
-                            child: CarteSigh(child: _carteJeu(c, vp, d, [for (final l in tous) if (_jeuDeLot(l) == d.id) l]))),
-                    ])),
+                // Les cartes d'accès communes (modèle des hubs) : pastille, titre, description sur deux lignes, flèche. Ni « Source », ni « Écrit dans », ni dernier lot
+                // (ils sont dans l'écran du jeu et dans l'historique).
+                construire: (_) => LayoutBuilder(
+                    builder: (_, w) => RangeesEgalesSigh(colonnes: w.maxWidth >= 1280 ? 3 : (w.maxWidth >= 640 ? 2 : 1), enfants: [
+                          for (final d in visibles) _carteAccesJeu(c, vp, d),
+                        ]))),
             OngletDef(
                 id: 'historique',
                 libelle: 'Historique des lots',
@@ -947,47 +947,29 @@ class EcranImportAccueil extends StatelessWidget with EcranMaquette {
   }
 
   /// La carte d'un jeu : un jeu porté se décrit et s'ouvre ; un jeu que le poste ne porte pas encore le DIT (la page existe à la maquette), sans bouton.
-  static Widget _carteJeu(ContexteEcran c, ValidationPoste vp, DeclarationImport d, List<Fiche> siens) {
+  /// La carte d'accès d'un jeu : le composant commun [CarteAccesSigh]. Un jeu que le poste ne porte pas le dit (badge) ; la page d'un jeu fermé au profil ne s'ouvre pas.
+  static Widget _carteAccesJeu(ContexteEcran c, ValidationPoste vp, DeclarationImport d) {
     final j = jeuImportParId(d.id);
     if (j == null) {
-      return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: Text(d.libelle, style: const TextStyle(fontWeight: FontWeight.w600, color: JetonsShell.navy900))),
-          const BadgeSigh('Non porté au poste', ton: TonSigh.neutre),
-        ]),
-        const SizedBox(height: 8),
-        const Text('Ce jeu existe à la maquette : le poste ne le porte pas encore (lot IMP-C, à porter). Aucun bouton « Importer les données » ne le propose.',
-            style: TextStyle(fontSize: 14, color: JetonsShell.slate600)),
-        const SizedBox(height: 4),
-        Text('Écrit dans : ${d.collections.join(', ')}.', style: const TextStyle(fontSize: 12, color: JetonsShell.slate500)),
-      ]);
+      return CarteAccesSigh(
+          cleCarte: Key('imp-jeu:${d.id}'),
+          titre: d.libelle,
+          description: 'Ce jeu existe à la maquette : le poste ne le porte pas encore. Aucun bouton « Importer les données » ne le propose.',
+          icone: LucideIcons.fileUp,
+          badge: const BadgeSigh('Non porté au poste', ton: TonSigh.neutre),
+          surClic: () {});
     }
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Expanded(child: Text(j.libelle, style: const TextStyle(fontWeight: FontWeight.w600, color: JetonsShell.navy900))),
-        j.supporte
+    final ouvert = c.ouvre == null || c.ouvre!(j.ecran);
+    return CarteAccesSigh(
+        cleCarte: Key('imp-jeu:${j.id}'),
+        titre: j.libelle,
+        description: ouvert ? j.description : 'La page de ce jeu n’est pas ouverte à votre profil.',
+        icone: LucideIcons.fileUp,
+        badge: j.supporte
             ? const BadgeSigh('Supporté', ton: TonSigh.succes)
             : (vp.etat('jeux_import', j.ecran)?.enAttente == false
                 ? (vp.badge('jeux_import', j.ecran) ?? const BadgeSigh('Validé', ton: TonSigh.succes))
                 : const BadgeSigh('Proposition à valider', ton: TonSigh.attention)),
-      ]),
-      const SizedBox(height: 8),
-      Text(j.description, style: const TextStyle(fontSize: 14, color: JetonsShell.slate600)),
-      const SizedBox(height: 8),
-      Text('Source : ${j.source}', style: const TextStyle(fontSize: 12, color: JetonsShell.slate500)),
-      const SizedBox(height: 4),
-      Text('Écrit dans : ${j.cibles.join(', ')}. ${_dernier(siens)}', style: const TextStyle(fontSize: 12, color: JetonsShell.slate500)),
-      const SizedBox(height: 12),
-      if (c.ouvre == null || c.ouvre!(j.ecran))
-        BoutonSigh(libelle: 'Ouvrir', icone: LucideIcons.arrowRight, onPressed: () => c.aller(j.ecran))
-      else
-        const Text('La page de ce jeu n’est pas ouverte à votre profil.', style: TextStyle(fontSize: 12, color: JetonsShell.slate400)),
-    ]);
-  }
-
-  static String _dernier(List<Fiche> siens) {
-    final l = siens.firstOrNull;
-    if (l == null) return 'Aucun lot à ce jour.';
-    return 'Dernier lot : ${l['reference']} (${_tonsEtat[l['etat']]?.$1 ?? l['etat']}).';
+        surClic: ouvert ? () => c.aller(j.ecran) : () {});
   }
 }

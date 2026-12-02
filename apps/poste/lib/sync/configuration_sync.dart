@@ -26,12 +26,16 @@ import 'transcription_mobile.dart' show PieceSync;
 /// Les PARAMÈTRES (lot L0) en font partie : une fiche par version datée, famille R. Ils partent de la mère par le même canal, chiffrés de bout en bout vers le relais
 /// (qui n'en lit rien), et un fileul les reçoit sans pouvoir les écrire (garde « réglé sur la mère »). La liste blanche du téléphone est tenue par la mère
 /// (`Pont.diffuser`), pas ici.
+/// Une collection que le fileul ÉCRIT par le pont d'activité (gestion synchronisée, commandes) n'est jamais de la configuration de la mère, même si le catalogue la liste.
 Set<String> collectionsConfiguration() =>
-    {...cfbEssentielles, 'utilisateurs', valCollectionValidations, parCollectionParametres, idCollectionOptions, ...tarCollectionsReferentiel, ...paCollectionsConfiguration}.difference({'rolesBase', 'modulesManifeste', 'reglages', 'audit'});
+    {...cfbEssentielles, 'utilisateurs', valCollectionValidations, parCollectionParametres, idCollectionOptions, ...tarCollectionsReferentiel, ...paCollectionsConfiguration}.difference({'rolesBase', 'modulesManifeste', 'reglages', 'audit', ...collectionsGestionSynchronisees, ...collectionsAchatsSynchronisees});
 
 /// Les collections qu'un fileul continue d'ÉCRIRE lui-même : un agent s'y connecte, change son mot de passe, voit son compteur d'échecs monter. Elles ne sont
 /// pas protégées par la garde « réglé sur la mère ».
 const Set<String> collectionsLocalesDuFileul = {'utilisateurs'};
+
+/// Les champs d'un compte que le FILEUL tient lui-même (ils changent à chaque connexion) : une fiche de compte reçue de la mère ne les remplace pas.
+const Set<String> champsLocauxDuCompte = {'echecs', 'dernierAcces', 'reinitialisationDemandeeLe'};
 
 String _empreinte(Fiche f) => jsonEncode(f);
 
@@ -83,7 +87,7 @@ class PublicateurConfiguration {
     var n = 0;
     try {
       for (final nom in collections) {
-        for (final f in magasin.collection(nom).toutes) {
+        for (final f in magasin.collection(nom).toutesAvecSupprimees) {
           final id = '${f['id'] ?? ''}';
           if (id.isEmpty) continue;
           final cle = '$nom/$id';
@@ -182,7 +186,13 @@ class ApplicateurConfiguration {
         for (final p in await liste(nom)) {
           final f = <String, Object?>{...p.data, 'id': p.data['id'] ?? p.id, if (p.archive) 'statut': 'archive'};
           final local = col.parId(f['id']);
-          if (nom == 'utilisateurs' && local != null) continue;
+          // UN COMPTE MODIFIÉ PAR LA MÈRE SE SYNCHRONISE (Direction, 24/11/2026) : la fiche reçue remplace la locale, sauf les champs que ce poste tient lui-même (compteur
+          // d'échecs, dernier accès, demande de réinitialisation). Avant ce lot, un compte n'était jamais écrasé : un rôle ou un nom changé à la mère n'arrivait pas.
+          if (nom == 'utilisateurs' && local != null) {
+            final fusion = <String, Object?>{...f, for (final k in champsLocauxDuCompte) if (local.containsKey(k)) k: local[k]};
+            if (col.appliquerDistante(fusion)) n++;
+            continue;
+          }
           if (nom == 'identifiants' && local != null) {
             final distant = DateTime.tryParse('${f['definiLe'] ?? ''}');
             final ici = DateTime.tryParse('${local['definiLe'] ?? ''}');

@@ -88,7 +88,7 @@ void main() {
     late Map<String, Object?> lotA, lotB;
     final refs = <String, String>{};
 
-    test('A. l\'administrateur applique : versions VALIDÉES d\'emblée, l\'article sans prestation reçoit sa reprise AVANT sa proposition, journal de chaque transition (RG-12)', () {
+    test('A. l\'administrateur applique : versions VALIDÉES d\'emblée, l\'article sans prestation reçoit sa reprise AVANT sa proposition, journal de chaque transition', () {
       final r = enRole(port, 'admin', 'ADMIN TEST', () => appliquer(jeuTarifsProduits, analyser(port, 'tp-valide'), port));
       expect(r.ok, isTrue, reason: '${r.motif}');
       lotA = r.lot!;
@@ -127,7 +127,7 @@ void main() {
       expect(port.toutes('versionsTarif').length, avant);
     });
 
-    test('B. qui ne décide pas PROPOSE, puis retire ses propositions avec son lot : elles restent lisibles, rien n\'est supprimé (RG-14)', () {
+    test('B. qui ne décide pas PROPOSE, puis retire ses propositions avec son lot : elles restent lisibles, rien n\'est supprimé', () {
       final r = enRole(port, 'stock', 'STOCK TEST', () => appliquer(jeuTarifsProduits, analyser(port, 'tp-proposition'), port));
       expect(r.ok, isTrue, reason: '${r.motif}');
       lotB = r.lot!;

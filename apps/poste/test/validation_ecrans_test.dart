@@ -49,7 +49,12 @@ void main() {
         final m = magasinDe({for (final e in entree.entries) e.key: fl(e.value)});
         await ouvrirM14(t, m, 'adm-validations', role: '${c['role']}');
         // Les cartes, dans l'ordre (les files de poste et les arbitrages dépendent du jeu : seuls leurs titres se comparent).
-        final titres = [for (final w in t.widgetList<CarteSigh>(find.byType(CarteSigh))) if (w.titre != null) w.titre!];
+        // La carte « Seuils de variation à valider » (porteur du geste réservé, lot B) est ajoutée par le poste : le vecteur de la maquette tirée avant elle ne la porte pas ;
+        // écart voulu, déclaré ici (elle a son propre test dans m5_anteriorites_test.dart).
+        final titres = [
+          for (final w in t.widgetList<CarteSigh>(find.byType(CarteSigh)))
+            if (w.titre != null && !w.titre!.startsWith('Seuils de variation à valider')) w.titre!
+        ];
         expect(titres, [for (final x in (c['cartes'] as List)) '$x'], reason: 'cartes');
         // Les indicateurs des familles : comptes relus au magasin.
         final kpis = {for (final k in t.widgetList<KpiSigh>(find.byType(KpiSigh))) k.libelle: k.valeur};
@@ -153,7 +158,7 @@ void main() {
         expect(f['validePar'], isNotEmpty);
         expect(f['valideRole'], isNotEmpty);
         expect(col.actives.where((x) => x['aValider'] == true || x['tarifProvisoire'] == true).length, avantMarques - 1, reason: 'UN seul élément validé');
-        expect(m.collection('audit').toutes.length, avantJournal + 1, reason: 'UNE ligne de journal (RG-12)');
+        expect(m.collection('audit').toutes.length, avantJournal + 1, reason: 'UNE ligne de journal');
         final j = m.collection('audit').toutes.first;
         expect([j['action'], j['reference']], ['Validation', id]);
       });
@@ -211,7 +216,7 @@ void main() {
       await toucherM14(t, find.byTooltip('Modifier').first);
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Enregistrer'));
       expect(col.actives.where((f) => f['aValider'] == true), isEmpty, reason: 'aucune pathologie ne repasse « à valider »');
-      expect(m.collection('audit').toutes.length, avant + 1, reason: 'UNE ligne de journal (RG-12)');
+      expect(m.collection('audit').toutes.length, avant + 1, reason: 'UNE ligne de journal');
       final j = m.collection('audit').toutes.first;
       expect(j['action'], 'Modification');
       expect('${j['apres']}', contains('validé'));

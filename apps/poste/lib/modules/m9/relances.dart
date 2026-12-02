@@ -123,8 +123,8 @@ class EcranRelances extends StatelessWidget with EcranMaquette {
                       BlocTexte(p, italique: p == '${r['observations']}')
                   ],
                   signatures: const [
-                    Signature('La Directrice Administrative',
-                        nom: 'TAKI Alimatou', mention: 'Signature et cachet')
+                    Signature('La Direction',
+                        qualite: PaiQualite.daf, mention: 'Signature et cachet')
                   ]));
         }
 

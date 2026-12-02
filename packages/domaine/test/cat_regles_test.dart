@@ -10,7 +10,7 @@ import 'aide_vecteurs.dart';
 
 typedef M = Map<String, Object?>;
 
-const jeu = '../../apps/poste/assets/donnees/jeu';
+const jeu = '../../apps/poste/test/fixtures/jeu_demo';
 
 List<M> charger(String nom) => (jsonDecode(File('$jeu/$nom.json').readAsStringSync()) as List)
     .map((x) => (x as Map).cast<String, Object?>())
@@ -555,7 +555,7 @@ void main() {
         }
       });
     });
-    test('code d\'un nouveau réactif : le plus grand rang LAB- du registre, archivés compris (E180)', () {
+    test('code d\'un nouveau réactif : le plus grand rang LAB- du registre, archivés compris', () {
       final c = obj(doc['code']);
       final registre = [
         for (final code in (c['codes'] as List)) {'code': code}

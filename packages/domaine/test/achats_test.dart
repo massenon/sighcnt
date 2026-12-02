@@ -35,6 +35,9 @@ void memes(Object? obtenu, Object? attendu, String chemin) {
     }
   } else if (attendu is num && obtenu is num) {
     expect(obtenu.toDouble(), attendu.toDouble(), reason: chemin);
+  } else if (chemin.endsWith('.valideePar') && attendu == 'TAKI Alimatou' && obtenu == directriceAdministrative) {
+    // La maquette écrit le NOM de l'agent ; le domaine n'écrit jamais un nom de personne, il écrit la QUALITÉ (le nom se lit au dossier du personnel).
+    expect(obtenu, directriceAdministrative, reason: chemin);
   } else {
     expect(obtenu, attendu, reason: chemin);
   }
@@ -282,7 +285,7 @@ void main() {
     });
   });
 
-  group('commandes (RG-04)', () {
+  group('commandes', () {
     final produits = liste(cmd['produits']);
     final fournisseurs = liste(rec['fournisseurs']);
     final jour = '${cmd['jour']}';
@@ -522,6 +525,54 @@ void main() {
       expect(c.mouvements.single['reference'], 'M000001');
       expect(c.livraison['statutReception'], 'conforme');
     });
+
+    test('lot et péremption par ligne (modèle SoBAPS) : écrits sur la ligne du bordereau, sur l’entrée en stock et repris par le PV ; rien d’inventé sans saisie ; péremption invalide refusée', () {
+      Map<String, Object?> commande() => {
+            'reference': 'BC',
+            'fournisseur': 'F',
+            'lignes': [
+              {'produitId': 'P', 'produit': 'X', 'quantite': 4, 'prixUnitaire': 200},
+              {'produitId': 'Q', 'produit': 'Y', 'quantite': 2, 'prixUnitaire': 100},
+            ]
+          };
+      final produits = [
+        {'id': 'P', 'designation': 'X', 'stock': 0, 'stockGros': 0, 'cump': 0},
+        {'id': 'Q', 'designation': 'Y', 'stock': 0, 'stockGros': 0, 'cump': 0},
+      ];
+      final entete = {'referenceBL': 'BL1', 'date': '2026-10-30', 'controleur1': 'A', 'controleur2': 'B'};
+      final avec = calculerReception(
+          commande: commande(),
+          recus: {'P': 4, 'Q': 2},
+          entete: entete,
+          produits: produits,
+          mouvements: const [],
+          lots: {'P': (lot: ' 241101 ', peremption: '2027-11-30')});
+      final lp = (avec.livraison['lignes'] as List).cast<Map>();
+      expect(lp[0]['lot'], '241101');
+      expect(lp[0]['peremption'], '2027-11-30');
+      expect(lp[1].containsKey('lot'), isFalse, reason: 'une ligne sans saisie ne porte aucun lot inventé');
+      expect(lp[1].containsKey('peremption'), isFalse);
+      expect(avec.mouvements[0]['lot'], '241101');
+      expect(avec.mouvements[0]['peremption'], '2027-11-30');
+      expect(avec.mouvements[1].containsKey('lot'), isFalse);
+      // Le PV reprend lot et péremption du bordereau, seulement s'ils y sont.
+      final pv0 = lignePv(lp[0].cast<String, Object?>());
+      expect(pv0['lot'], '241101');
+      expect(pv0['peremption'], '2027-11-30');
+      expect(lignePv(lp[1].cast<String, Object?>()).containsKey('lot'), isFalse);
+      for (final mauvaise in ['2027-02-30', '30/11/2027', 'demain']) {
+        expect(
+            () => calculerReception(
+                commande: commande(),
+                recus: {'P': 4},
+                entete: entete,
+                produits: produits,
+                mouvements: const [],
+                lots: {'P': (lot: 'L', peremption: mauvaise)}),
+            throwsA(isA<RefusReception>().having((e) => e.code, 'code', 'PEREMPTION_INVALIDE')),
+            reason: mauvaise);
+      }
+    });
   });
 
   group('bons de livraison et écarts', () {
@@ -591,6 +642,26 @@ void main() {
         memes(bl, nette((c['bl']! as Map).cast<String, Object?>()), c['nom'] as String);
         serie.add(bl);
       }
+    });
+  });
+  group('LA dette fournisseur (Q13) : une seule définition, la plus prudente', () {
+    final lignes = [
+      {'id': 'F1', 'montantFacture': 1000, 'statutPaiement': 'impayee'},
+      {'id': 'F2', 'montantFacture': 2000, 'statutPaiement': 'partielle'},
+      {'id': 'F3', 'montantFacture': 4000, 'statutPaiement': 'payee'},
+      {'id': 'F4', 'montantFacture': 8000, 'statutPaiement': 'soldee'},
+    ];
+    test('ni payée NI soldée : la pièce pèse sur la dette, pour son montant facturé entier', () {
+      expect(lignes.where(detteFournisseurOuverte).map((r) => r['id']), ['F1', 'F2']);
+      expect(detteFournisseurs(lignes), 3000);
+      expect(nbDettesFournisseurs(lignes), 2);
+    });
+    test("l'indicateur « impayées » de l'écran lit la même définition (une pièce « soldée » ne compte plus)", () {
+      expect(kpisFacturesFournisseurs(lignes).impayees, 3000);
+    });
+    test('le marquage « à valider » accompagne la définition', () {
+      expect(detteFournisseurAValider, isNotEmpty);
+      expect(statutsDetteFournisseurSoldee, ['payee', 'soldee']);
     });
   });
 }

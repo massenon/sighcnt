@@ -111,9 +111,20 @@ void main() {
   setUp(() {
     tmp = Directory.systemTemp.createTempSync('sigh-ocr-ecr-');
   });
-  tearDown(() {
+  tearDown(() async {
     SelecteursFichiers.reinitialiser();
-    tmp.deleteSync(recursive: true);
+    // Nettoyage du dossier temporaire du test, au mieux. Sous Windows, un scan image rangé reste tenu ouvert par le système après la fin du test (poignée d'origine non identifiée
+    // (le code du poste ne garde aucun fichier ouvert), vue à l'exécution isolée, `errno = 32`) : on réessaie quelques secondes, puis le dossier reste au nettoyage du système.
+    // Aucune assertion n'est concernée : seul le ménage du dossier temporaire est tolérant.
+    for (var essai = 1;; essai++) {
+      try {
+        tmp.deleteSync(recursive: true);
+        break;
+      } on FileSystemException {
+        if (essai >= 10) break;
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      }
+    }
   });
 
   (FichiersPoste, OcrPoste) brancher(Magasin m, String Function() role, {bool fileul = false}) {

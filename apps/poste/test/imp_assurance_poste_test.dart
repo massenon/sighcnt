@@ -96,7 +96,7 @@ void main() {
     });
   });
 
-  group('RG-09 : une version datée ne change pas ce que dit une pièce émise', () {
+  group('Une version datée ne change pas ce que dit une pièce émise', () {
     testWidgets('GARANTIES : la version du 2027-01-01 (70 %) est lue à partir de sa date ; avant, la pièce garde 80 % ; le fichier rejoué est « inchangé »', (t) async {
       final m = magasin();
       await ouvrir(t, m, 'imp-garanties', role: 'da');

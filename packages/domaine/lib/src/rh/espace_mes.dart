@@ -86,6 +86,12 @@ String _jour10(Object? v) {
   return s.length >= 10 ? s.substring(0, 10) : s;
 }
 
+/// Les CODES des natures de prestation prises en charge pour le personnel : ce que la ligne porte et ce que la logique compare. Le LIBELLÉ et le ton d'affichage sont un réglage
+/// (`listes.m10.naturesPrestationPersonnel`) : renommer « Consultation » ne change aucun compte.
+const natureAssuranceConsultation = 'consultation';
+const natureAssuranceAnalyse = 'analyse';
+const natureAssuranceHospitalisation = 'hospitalisation';
+
 class LigneAssurance {
   const LigneAssurance(this.id, this.nature, this.date, this.valeur);
   final String id, nature, date;
@@ -113,16 +119,16 @@ AssuranceMes assuranceDeLAgent({
   ];
   final lignes = <LigneAssurance>[];
   for (final c in consultations) {
-    if (pids.contains(c['patientId'])) lignes.add(LigneAssurance('${c['id']}', 'Consultation', _jour10(c['date']), montantPorte(c['tarif'])));
+    if (pids.contains(c['patientId'])) lignes.add(LigneAssurance('${c['id']}', natureAssuranceConsultation, _jour10(c['date']), montantPorte(c['tarif'])));
   }
   for (final a in demandesAnalyses) {
     if (pids.contains(a['patientId'])) {
       final montant = a['montant'] != null && a['montant'] != '' ? a['montant'] : a['prix'];
-      lignes.add(LigneAssurance('${a['id']}', 'Analyse', _jour10(a['date'] ?? a['dateDemande'] ?? a['dateHeure']), montantPorte(montant)));
+      lignes.add(LigneAssurance('${a['id']}', natureAssuranceAnalyse, _jour10(a['date'] ?? a['dateDemande'] ?? a['dateHeure']), montantPorte(montant)));
     }
   }
   for (final h in admissions) {
-    if (pids.contains(h['patientId'])) lignes.add(LigneAssurance('${h['id']}', 'Hospitalisation', _jour10(h['dateEntree']), montantPorte(h['montant'])));
+    if (pids.contains(h['patientId'])) lignes.add(LigneAssurance('${h['id']}', natureAssuranceHospitalisation, _jour10(h['dateEntree']), montantPorte(h['montant'])));
   }
   num total = 0;
   var sans = 0;
@@ -244,7 +250,7 @@ CopiePaie copiePaieAgent({
   final e = a.agent!;
   if (agentIdDemande != null && agentIdDemande != '' && '$agentIdDemande' != '${e['id']}') {
     return const CopiePaie(
-        refus: RefusRh('COPIE_PAIE_AUTRE_AGENT', 'Une copie de fiche de paie ne se délivre qu’à l’agent concerné : celle d’un autre agent n’est jamais descendue (RG-13).', 'L’agent demande sa propre copie depuis son compte.'));
+        refus: RefusRh('COPIE_PAIE_AUTRE_AGENT', 'Une copie de fiche de paie ne se délivre qu’à l’agent concerné : celle d’un autre agent n’est jamais descendue.', 'L’agent demande sa propre copie depuis son compte.'));
   }
   final pieces = [
     for (final b in bulletins)

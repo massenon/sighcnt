@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sigh_domaine/sigh_domaine.dart';
 
 import '../../core/jetons_shell.dart';
+import '../../core/service_parametres.dart' show seuilClinique;
 import '../../donnees/magasin.dart';
 import '../../donnees/parametres_clinique_poste.dart';
 import '../../kit/kit.dart';
@@ -194,10 +195,13 @@ class EcranAlertesStock extends StatelessWidget with EcranMaquette {
                                 rendu: (_, l) {
                                   final j = joursAvantPeremption(
                                       auj, l['datePeremption']);
+                                  // Icône + libellé, jamais la couleur seule ; l'urgence se lit au paramètre daté.
+                                  final urgent = seuilClinique(c.magasin, 'stock.delaiEcheanceUrgenteJours', auj);
                                   return BadgeSigh(texteEcheanceAlerte(j),
-                                      ton: j != null && (j < 0 || j <= 30)
+                                      ton: j != null && (j < 0 || j <= urgent)
                                           ? TonSigh.danger
-                                          : TonSigh.attention);
+                                          : TonSigh.attention,
+                                      icone: j != null && j < 0 ? LucideIcons.calendarX : LucideIcons.clock);
                                 }),
                             ColonneTableau(
                                 cle: 'quantiteRestante',
@@ -211,7 +215,7 @@ class EcranAlertesStock extends StatelessWidget with EcranMaquette {
               ]),
               const SizedBox(height: 16),
               NoteSigh(
-                  'Le seuil d’alerte est paramétrable par article dans le référentiel produits. Le délai de préavis de péremption est de ${preavisPeremptionPoste(c.magasin, auj)} jours : un paramètre de clinique daté, réglé à l’écran « Règles métier versionnées » (RG-05).'),
+                  'Le seuil d’alerte est paramétrable par article dans le référentiel produits. Le délai de préavis de péremption est de ${preavisPeremptionPoste(c.magasin, auj)} jours : un paramètre de clinique daté, réglé à l’écran « Règles métier versionnées ».'),
             ]);
       },
     );

@@ -27,7 +27,7 @@ class EcranMes extends StatefulWidget with EcranMaquette {
       'Mes informations d’agent, en lecture : poste, paie, contrat, planning, présences, congés, missions, primes, événements, assurance, notes de service, agenda.';
   @override
   String get regle =>
-      'Cet espace montre vos données et celles d’aucun autre agent (RG-13). Il se lit, il ne se saisit pas : chaque demande reste à son écran. Sur un poste partagé, ouvrez votre propre session ; le compte d’un poste n’a pas d’espace « Mes ». À la déconnexion, l’affichage est vidé ; au verrou, seule la rubrique ouverte est gardée. La fiche de paie est la pièce émise, jamais recalculée.';
+      'Cet espace montre vos données et celles d’aucun autre agent. Il se lit, il ne se saisit pas : chaque demande reste à son écran. Sur un poste partagé, ouvrez votre propre session ; le compte d’un poste n’a pas d’espace « Mes ». À la déconnexion, l’affichage est vidé ; au verrou, seule la rubrique ouverte est gardée. La fiche de paie est la pièce émise, jamais recalculée.';
 
   @override
   State<EcranMes> createState() => _EtatMes();
@@ -174,7 +174,7 @@ class _EtatMes extends State<EcranMes> {
                 ColonneMini('Date', (l) => rhcDate(l['date'])),
                 ColonneMini('Nature', (l) => '${l['nature']}'),
                 ColonneMini('Valeur', (l) => l['valeur'] == null ? 'Non renseigné' : rhcMontant(l['valeur'])),
-              ], lignes: <Fiche>[for (final l in tri) {'date': l.date, 'nature': l.nature, 'valeur': l.valeur}]));
+              ], lignes: <Fiche>[for (final l in tri) {'date': l.date, 'nature': ListesReference.libelleDe('listes.m10.naturesPrestationPersonnel', l.nature), 'valeur': l.valeur}]));
       default:
         final cols = _colonnes[r.id] ?? const [];
         final fiches = e.fiches(r, lu);

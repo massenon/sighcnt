@@ -69,7 +69,7 @@
     {
       code: 'ordonnance', label: 'Prescription d’ordonnance', icone: 'scroll-text',
       aval: 'Pharmacie — délivrance sur stock, puis administration',
-      note: 'Des médicaments à délivrer. Consomme le stock (RG-03).',
+      note: 'Des médicaments à délivrer. Consomme le stock.',
     },
     {
       code: 'soins', label: 'Prescription de soins', icone: 'hand-heart',

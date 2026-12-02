@@ -101,7 +101,7 @@ void main() {
       final ecr = m.collection('ecritures').actives;
       for (final v in vs) {
         final siennes = [for (final e in ecr) if ((v['ecritureIds'] as List).contains(e['id'])) e];
-        expect(siennes.fold<num>(0, (a, e) => a + (e['debit'] as num)), siennes.fold<num>(0, (a, e) => a + (e['credit'] as num)), reason: 'RG-10 : équilibrée par versement');
+        expect(siennes.fold<num>(0, (a, e) => a + (e['debit'] as num)), siennes.fold<num>(0, (a, e) => a + (e['credit'] as num)), reason: 'Équilibrée par versement');
         expect(siennes.map((e) => e['compte']).toSet(), v['modalite'] == 'mobile_money' ? {'521000', '706000'} : {'571000', '706000'});
       }
       expect(ecr.length, 4);

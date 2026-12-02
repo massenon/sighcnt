@@ -153,3 +153,9 @@ label:has(> input[type="checkbox"]) { display: flex; align-items: center; min-he
 .oeil-mdp .oeil-barre { display: none; }
 .oeil-mdp[aria-pressed="true"] .oeil-ouvert { display: none; }
 .oeil-mdp[aria-pressed="true"] .oeil-barre { display: inline-block; }
+
+/* Filtres des tableaux du panneau (Codes, Boîtes) : une rangée de listes, étiquette au-dessus. */
+.filtres { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; align-items: end; }
+.filtres .champ, .filtres label { display: block; margin: 0; }
+.filtres .champ > span { display: block; font-weight: 600; margin-bottom: 4px; }
+.filtres select { display: block; }

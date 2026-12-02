@@ -21,7 +21,7 @@ import 'aide_polices.dart';
 
 /// PLAN étapes 3 et 4, côté ÉCRAN : l'accueil à deux choix, la création du premier compte, le code de secours et la récupération.
 typedef M = Map<String, Object?>;
-List<M> jeu(String nom) => [for (final x in (jsonDecode(File('assets/donnees/jeu/$nom.json').readAsStringSync()) as List)) (x as Map).cast<String, Object?>()];
+List<M> jeu(String nom) => [for (final x in (jsonDecode(File('test/fixtures/jeu_demo/$nom.json').readAsStringSync()) as List)) (x as Map).cast<String, Object?>()];
 
 final donnees = DonneesNavigation.depuisDossier();
 final auj = DateTime(2026, 11, 2, 9);
@@ -379,6 +379,51 @@ void mainRejoindre() {
       await toucher(t, find.byKey(const Key('ins:vers-connexion')));
       expect(find.byKey(const Key('acces:identifiant')), findsOneWidget, reason: 'la connexion, avec les comptes de la clinique');
       expect(appels, 4);
+      await fin(t);
+    });
+
+    testWidgets('PAR LE RELAIS : le choix « Par le relais » demande la clé d\'appairage ; mère éteinte, l\'écran ATTEND (note, bouton « Vérifier de nouveau ») ; validé, le poste est rattaché sans avoir joint la mère', (t) async {
+      final m = await posteNeuf(t);
+      final service = ServiceInstallation.de(m);
+      var localAppele = false;
+      service.rattacherMoteur = ({required adresse, required code}) async => localAppele = true;
+      final recu = <String>[];
+      var valide = false;
+      service.rattacherParRelaisMoteur = ({required adresse, required code, required cle}) async {
+        recu.add('$adresse|$code|$cle');
+        if (code == 'REFUSE23') throw StateError('code_annule — annulé');
+        return valide;
+      };
+      final s = SessionPoste(exigeConnexion: true, horloge: () => auj);
+      await monter(t, m, s);
+      await toucher(t, find.byKey(const Key('ins:rejoindre')));
+      expect(find.byKey(const Key('rej:cle')), findsNothing, reason: 'au réseau de la clinique, aucune clé d\'appairage');
+      await toucher(t, find.text('Par le relais (Internet)'));
+      expect(find.byKey(const Key('rej:cle')), findsOneWidget);
+      expect(find.text('Adresse du relais'), findsOneWidget);
+
+      await saisir(t, 'rej:adresse', 'https://relais.exemple.test');
+      await saisir(t, 'rej:code', 'REFUSE23');
+      await saisir(t, 'rej:cle', 'Q0xFLUQtQVBQQUlSQUdF');
+      await toucher(t, find.byKey(const Key('rej:valider')));
+      await calculer(t);
+      expect(find.textContaining('a été annulé sur la mère'), findsOneWidget, reason: 'le refus du moteur est nommé');
+      expect(service.rattache, isFalse);
+
+      await saisir(t, 'rej:code', 'appr2345');
+      await toucher(t, find.byKey(const Key('rej:valider')));
+      await calculer(t);
+      expect(find.byKey(const Key('rej:attente-mere')), findsOneWidget, reason: 'mère éteinte : une attente, pas un refus');
+      expect(find.text('Vérifier de nouveau'), findsOneWidget);
+      expect(service.rattache, isFalse);
+      expect(recu.last, 'https://relais.exemple.test|APPR2345|Q0xFLUQtQVBQQUlSQUdF');
+
+      valide = true;
+      await toucher(t, find.byKey(const Key('rej:valider')));
+      await calculer(t);
+      expect(service.rattache, isTrue);
+      expect(localAppele, isFalse, reason: 'jamais le réseau local à la place du relais');
+      expect(find.text('Réception de la configuration'), findsOneWidget);
       await fin(t);
     });
   });

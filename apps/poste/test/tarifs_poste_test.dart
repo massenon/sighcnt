@@ -29,7 +29,7 @@ DemandeProposition prop(String code, num prix, {String? date, bool valider = fal
 
 void main() {
   group('le jeu livré porte le référentiel', () {
-    test('202 prestations, 241 versions (CERT-CA, lot TARIF-FIX) ; l\'accesseur lit les trois espaces de codes', () {
+    test('202 prestations, 241 versions (CERT-CA) ; l\'accesseur lit les trois espaces de codes', () {
       final m = jeu();
       final h = TarifsPoste.lire(m);
       expect([h.tarifs.length, h.versions.length], [202, 241]);
@@ -106,7 +106,7 @@ void main() {
       final id = col.toutes.firstWhere((v) => v['statut'] == 'propose')['id'];
       expect(() => col.mettreAJour(id, {'statut': 'refuse', 'motifDecision': 'x'}), returnsNormally, reason: 'seule une proposition se décide');
       expect(() => col.mettreAJour(id, {'statut': 'valide'}), throwsA(isA<EcritureRefusee>()), reason: 'une version refusée ne redevient pas valide');
-      expect(m.collection('audit').toutes.where((a) => a['action'] == 'Écriture refusée').length, greaterThanOrEqualTo(5), reason: 'RG-12 : chaque refus est journalisé');
+      expect(m.collection('audit').toutes.where((a) => a['action'] == 'Écriture refusée').length, greaterThanOrEqualTo(5), reason: 'Chaque refus est journalisé');
     });
 
     test('`actes`, `analyses` et `catalogueTarifs` ne s\'éditent plus pour un prix ; le libellé reste libre', () {

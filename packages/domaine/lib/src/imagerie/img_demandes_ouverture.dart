@@ -14,6 +14,7 @@ import '../referentiels/regles.dart';
 import '../caisse/prise_en_charge.dart' show carteValide;
 import 'img_demandes_etats.dart';
 import 'img_demandes_poste.dart' show FicheImg;
+import '../numerotation/numerotation_compat.dart';
 
 
 /// Refus NOMMÉ : [message] s'affiche tel quel. En cas de refus de tarif, les demandes déjà créées sont rendues [archivees] : la maquette les
@@ -59,6 +60,8 @@ String _pad(int n, int l) => n.toString().padLeft(l, '0');
 
 /// Référence suivante d'une série, lue sur les fiches EXISTANTES (archivées comprises) — jamais sur un compteur de page (écart E100).
 String referenceSerie(String prefixe, int largeur, Iterable<FicheImg> fiches) {
+  final auto = numeroParTete(prefixe, largeur, fiches);
+  if (auto != null) return auto;
   var max = 0;
   for (final f in fiches) {
     final r = '${f['reference'] ?? ''}';

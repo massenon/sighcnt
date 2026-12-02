@@ -11,9 +11,11 @@ import 'package:sigh_poste/impression/apercu.dart';
 import 'package:sigh_poste/impression/piece.dart';
 import 'package:sigh_poste/kit/kit.dart';
 import 'package:sigh_poste/main.dart';
+import 'package:sigh_poste/modules/m7/besoins_livraisons.dart' show pieceLivraison;
 import 'package:sigh_poste/modules/m7/pv_reception.dart';
 
 import 'aide_polices.dart';
+import 'aide_signataires.dart';
 import 'parite/extracteur.dart';
 
 /// PV de réception (M7) : les règles sont rejouées sur les vecteurs du domaine ; ici, l'ÉCRAN — le geste « Nouveau PV » repris, cas par cas, sur
@@ -109,6 +111,8 @@ void memes(Object? obtenu, Object? attendu, String chemin,
     for (var i = 0; i < attendu.length; i++) {
       memes(o[i], attendu[i], '$chemin[$i]');
     }
+  } else if (chemin.endsWith('.magasinier') && attendu == 'MAMAN Zoukanéri' && obtenu == '') {
+    // La maquette écrit un magasinier par défaut ; le poste n'écrit jamais un nom de personne : sans agent de session, le champ reste vide.
   } else if (attendu is num) {
     expect((obtenu as num).toDouble(), attendu.toDouble(), reason: chemin);
   } else {
@@ -212,7 +216,7 @@ void main() {
     });
   }
 
-  cas('annuler après l\'établissement archive le PV (RG-14) : la fiche reste au magasin',
+  cas('annuler après l\'établissement archive le PV : la fiche reste au magasin',
       (t) async {
     final m = magasin();
     final c = liste(d['cas']).firstWhere((x) => x['sortie'] != null && (x['sortie'] as Map)['pv'] != null && x['nature'] == 'consommables');
@@ -340,11 +344,48 @@ void main() {
             (s['impression']! as Map).cast<String, Object?>());
       });
     }
+
+    test('lot et péremption par ligne (modèle du bon de livraison SoBAPS) : colonnes du PV imprimé, valeurs reprises du bordereau, vides sans saisie', () {
+      final pv = {
+        'reference': 'PV-CO-2026-0001',
+        'date': '2026-10-30',
+        'livraisonRef': 'BL-1',
+        'conclusion': 'Conforme',
+        'lignes': [
+          {'produit': 'X', 'unite': 'Boîte', 'commandee': 4, 'livree': 4, 'ecart': 0, 'lot': '241101', 'peremption': '2027-11-30'},
+          {'produit': 'Y', 'unite': 'Boîte', 'commandee': 2, 'livree': 2, 'ecart': 0},
+        ],
+      };
+      final p = piecePv(pv, nature: natureConsommables, utilisateur: 'Test', edite: aujourdhui, reference: 'R');
+      final tab = p.blocs.whereType<BlocTableau>().first.tableau;
+      final libelles = [for (final c in tab.colonnes) c.libelle];
+      expect(libelles, containsAllInOrder(['Article', 'Unité', 'Lot', 'Péremption', 'Qté commandée']));
+      final iLot = libelles.indexOf('Lot'), iPer = libelles.indexOf('Péremption');
+      expect([tab.cellules[0][iLot], tab.cellules[0][iPer]], ['241101', '30/11/2027']);
+      expect([tab.cellules[1][iLot], tab.cellules[1][iPer]], ['', '']);
+      // Le bon de livraison imprimé porte les mêmes colonnes.
+      final bl = pieceLivraison({
+        'reference': 'BL-1',
+        'fournisseurNom': 'F',
+        'date': '2026-10-30',
+        'lignes': [
+          {'produit': 'X', 'unite': 'Boîte', 'quantite': 4, 'quantiteLivree': 4, 'ecart': 0, 'prixUnitaire': 100, 'lot': '241101', 'peremption': '2027-11-30'},
+          {'produit': 'Y', 'unite': 'Boîte', 'quantite': 2, 'quantiteLivree': 2, 'ecart': 0, 'prixUnitaire': 100},
+        ],
+      }, utilisateur: 'Test', edite: aujourdhui, reference: 'R');
+      final tb = bl.blocs.whereType<BlocTableau>().first.tableau;
+      final lb = [for (final c in tb.colonnes) c.libelle];
+      expect(lb, containsAllInOrder(['Désignation', 'Unité', 'Lot', 'Péremption', 'Qté commandée']));
+      expect([tb.cellules[0][lb.indexOf('Lot')], tb.cellules[0][lb.indexOf('Péremption')]], ['241101', '30/11/2027']);
+      expect([tb.cellules[1][lb.indexOf('Lot')], tb.cellules[1][lb.indexOf('Péremption')]], ['', '']);
+    });
   });
 }
 
 /// La pièce Dart reprend celle de la maquette : titre, cartouche, tableau (sans total), paragraphes dans l'ordre, trois signatures.
-void verifierPiece(PieceA4 p, Map<String, Object?> attendu) {
+void verifierPiece(PieceA4 p0, Map<String, Object?> attendu) {
+  // La maquette écrit le nom du signataire ; le poste le LIT au dossier du personnel selon sa qualité : on compare la pièce résolue.
+  final p = pieceResolue(p0);
   expect(p.titre, attendu['titre']);
   expect(p.sousTitre, attendu['sousTitre']);
   expect([for (final c in p.cartouche) [c.$1, c.$2]], attendu['cartouche']);
@@ -357,14 +398,18 @@ void verifierPiece(PieceA4 p, Map<String, Object?> attendu) {
     if (x['table'] != null) {
       final t = (x['table']! as Map).cast<String, Object?>();
       final tab = (b as BlocTableau).tableau;
-      expect([for (final c in tab.colonnes) c.libelle], t['entetes']);
-      expect(tab.cellules, t['lignes']);
+      // Écart assumé avec la maquette (exemplaire de facture, bon de livraison SoBAPS) : les colonnes Lot et Péremption s'ajoutent à la pièce ; on compare le reste à l'identique.
+      const ajoutees = {'Lot', 'Péremption'};
+      final gardees = [for (final (i, c) in tab.colonnes.indexed) if (!ajoutees.contains(c.libelle)) i];
+      expect([for (final i in gardees) tab.colonnes[i].libelle], t['entetes']);
+      expect([for (final l in tab.cellules) [for (final i in gardees) l[i]]], t['lignes']);
       expect(tab.pied, t['pied'] is List && (t['pied'] as List).isEmpty ? isNull : isNotNull,
           reason: 'aucun total imprimé (somme déclarée mais total non activé : E19)');
     } else {
       expect((b as BlocTexte).texte, x['texte']);
     }
   }
+  // La direction administrative signe « La Directrice Administrative » (30/11/2026) : l'ancien intitulé long de la maquette n'est pas imprimé.
   expect([for (final s in p.signatures) {'role': s.role, 'nom': s.nom}],
-      attendu['signatures']);
+      [for (final x in liste(attendu['signatures'])) {'role': x['role'] == 'La Directrice de l’Administration et des Finances' ? 'La Directrice Administrative' : x['role'], 'nom': x['nom']}]);
 }

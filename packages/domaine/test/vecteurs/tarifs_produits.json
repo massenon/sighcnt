@@ -5,7 +5,7 @@
  "auteur": "VECTEURS",
  "cas": [
   {
-   "nom": "RG-02 : un médicament avec un prix de vente différent",
+   "nom": "Un médicament avec un prix de vente différent",
    "code": "ACE",
    "demande": {
     "code": "ACE",
@@ -54,7 +54,7 @@
    "ok": false,
    "refus": {
     "code": "RG02_MARGE",
-    "motif": "RG-02 : un médicament se facture au prix d’achat, sans marge : son prix de vente (290) ne peut pas différer de son prix d’achat (260).",
+    "motif": "Un médicament se facture au prix d’achat, sans marge : son prix de vente (290) ne peut pas différer de son prix d’achat (260).",
     "geste": "Laisser le prix de vente vide : le prix de vente d’un médicament est son prix d’achat, il se dérive. Une exception se valide par la Direction."
    }
   },

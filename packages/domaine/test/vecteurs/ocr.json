@@ -7495,7 +7495,7 @@
     ],
     "ok": false,
     "code": "CORRECTION_RESERVEE",
-    "motif": "cette pièce médicale est d’une zone que votre profil ne lit pas (RG-13)",
+    "motif": "cette pièce médicale est d’une zone que votre profil ne lit pas",
     "nouvelle": null,
     "id": null
    },

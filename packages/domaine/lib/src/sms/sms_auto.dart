@@ -12,6 +12,7 @@
 // Le texte médical ne quitte jamais la clinique : un modèle qui contient un mot de la liste médicale (proposition à valider par un médecin nommé) est refusé à l'enregistrement.
 library;
 
+import '../mere/sms_consentement.dart' show SmsConsentement, smsConsentementDe;
 import '../parametres/parametres.dart' show ResolutionParametre;
 
 /// La famille de paramètres, réservée à la mère (jamais un téléphone) et réglée à son propre écran.
@@ -235,7 +236,7 @@ DateTime? _anniversaireEn(DateTime naissance, int annee) {
 ///  - RAPPEL DU MATIN (Direction, 16/11/2026) : un rendez-vous encore à venir dont l'heure d'envoi de la veille est PASSÉE et dont la clé de la veille n'a JAMAIS été déposée ([dejaDeposes]) part le
 ///    matin du rendez-vous à `rappelHeureMatin` (heure RENSEIGNÉE ; vide : tout de suite ; après les heures calmes si elles sont réglées), jamais à l'heure du rendez-vous ni après (`MATIN_APRES_LE_RENDEZ_VOUS`), avec le modèle du matin (le prénom,
 ///    jamais le médecin, le service ni le motif). Clé `rappel_rdv_matin:<id>:<jour>` ; même type `rappel_rdv` ; le plafond du jour reste celui du relais (200).
-///  - ANNIVERSAIRE : un patient (consentement `consentementSms != false`, ACTIVÉ par défaut), un agent (consentement `== true`, DÉCOCHÉ par défaut), à `anniversaireHeure` le jour même ; un patient
+///  - ANNIVERSAIRE : un patient (consentement `consentementSms` ACCEPTÉ : trois états, jamais présumé, parité CBG 29/11/2026), un agent (consentement `== true`, DÉCOCHÉ par défaut), à `anniversaireHeure` le jour même ; un patient
 ///    décédé n'en reçoit pas.
 ///  - sans consentement ou sans numéro valide : écarté et NOMMÉ ; jamais d'envoi.
 ///  - heure passée de plus de `toleranceMinutes` : écarté (`HEURE_PASSEE`) ; dans les heures calmes : reporté à leur fin ; texte > 320 ou mot médical : écarté.
@@ -294,8 +295,9 @@ PlanSms smsPlanifier({
       ecartes.add(SmsEcarte(cle, 'PATIENT_INCONNU'));
       continue;
     }
-    if (p['consentementSms'] == false) {
-      ecartes.add(SmsEcarte(cle, 'CONSENTEMENT_RETIRE'));
+    final consentement = _raisonConsentementPatient(p);
+    if (consentement != null) {
+      ecartes.add(SmsEcarte(cle, consentement));
       continue;
     }
     // Lot R49 : heure du matin VIDE : le rappel part tout de suite (le rendez-vous est à venir, vérifié par rappelDuMatin).
@@ -323,8 +325,9 @@ PlanSms smsPlanifier({
         ecartes.add(SmsEcarte(cle, 'PATIENT_INCONNU'));
         continue;
       }
-      if (p['consentementSms'] == false) {
-        ecartes.add(SmsEcarte(cle, 'CONSENTEMENT_RETIRE'));
+      final consentement = _raisonConsentementPatient(p);
+      if (consentement != null) {
+        ecartes.add(SmsEcarte(cle, consentement));
         continue;
       }
       final texte = smsComposer(reglage.modeleRappel, {'nom': '${p['prenom'] ?? ''}'.trim(), 'date': _dateFr(quand), 'heure': '${_p2(quand.hour)}h${_p2(quand.minute)}', 'clinique': clinique, 'telephone': telephone});
@@ -349,8 +352,9 @@ PlanSms smsPlanifier({
         ecartes.add(SmsEcarte(cle, 'PATIENT_INCONNU'));
         continue;
       }
-      if (p['consentementSms'] == false) {
-        ecartes.add(SmsEcarte(cle, 'CONSENTEMENT_RETIRE'));
+      final consentement = _raisonConsentementPatient(p);
+      if (consentement != null) {
+        ecartes.add(SmsEcarte(cle, consentement));
         continue;
       }
       final texte = smsComposer(reglage.modeleRappel, {'nom': '${p['prenom'] ?? ''}'.trim(), 'date': _dateFr(quand), 'heure': '${_p2(quand.hour)}h${_p2(quand.minute)}', 'clinique': clinique, 'telephone': telephone});
@@ -368,8 +372,9 @@ PlanSms smsPlanifier({
         ecartes.add(SmsEcarte(cle, 'PATIENT_DECEDE'));
         continue;
       }
-      if (p['consentementSms'] == false) {
-        ecartes.add(SmsEcarte(cle, 'CONSENTEMENT_RETIRE'));
+      final consentement = _raisonConsentementPatient(p);
+      if (consentement != null) {
+        ecartes.add(SmsEcarte(cle, consentement));
         continue;
       }
       final texte = smsComposer(reglage.modeleAnniversairePatient, {'nom': '${p['prenom'] ?? ''}'.trim(), 'date': _dateFr(jourEnvoi), 'heure': '', 'clinique': clinique, 'telephone': telephone});
@@ -411,6 +416,15 @@ RefusSms? smsVerifierReglage(ReglageSmsAuto r) {
   }
   return null;
 }
+
+/// Pourquoi un PATIENT est écarté des envois automatiques ; `null` : il a accepté. TROIS états (E5201, parité CBG, 29/11/2026) : « non renseigné » (jamais interrogé, dossier d'avant le champ) n'est
+/// JAMAIS présumé consentant : aucun SMS automatique ne part (`CONSENTEMENT_NON_RENSEIGNE`), jamais confondu avec un refus (`CONSENTEMENT_RETIRE`). Remplace le consentement présumé du lot SMS-R :
+/// décision à faire valider par la Direction de CNT.
+String? _raisonConsentementPatient(Map<String, Object?> p) => switch (smsConsentementDe(p)) {
+      SmsConsentement.accepte => null,
+      SmsConsentement.refuse => 'CONSENTEMENT_RETIRE',
+      SmsConsentement.nonRenseigne => 'CONSENTEMENT_NON_RENSEIGNE',
+    };
 
 /// Le consentement SMS d'une FICHE (dossier patient, fiche du personnel), tracé à l'enregistrement : valeur booléenne, date et auteur posés à la création et à chaque CHANGEMENT (RG-12 : l'ancienne
 /// valeur reste lisible au journal d'audit). `defautActif` : le patient est consentant PAR DÉFAUT (décision de la Direction, retirable) ; le personnel NE L'EST PAS (décoché par défaut, validé le 16/11/2026).

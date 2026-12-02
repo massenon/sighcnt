@@ -123,7 +123,7 @@ void main() {
         await toucherM14(t, find.widgetWithText(BoutonSigh, res ? 'Imprimer le compte de résultat' : 'Imprimer le tableau des flux'));
         expect(find.text(res ? 'Compte de résultat' : 'Tableau des flux de trésorerie'), findsWidgets);
         expect(find.textContaining('Colonne N-1'), findsWidgets);
-        expect(find.textContaining('La Directrice de l’Administration et des Finances'), findsWidgets);
+        expect(find.textContaining('La Directrice Administrative'), findsWidgets);
       });
 
       casM14('aucune commande d\'écriture n\'existe : le feuillet se lit et s\'imprime', (t) async {
@@ -137,10 +137,10 @@ void main() {
   }
 
   group('m12-compte-resultat : la lecture du formulaire et les contrôles', () {
-    casM14('la marge commerciale (RG-02), l\'EBE et le résultat financier sont expliqués', (t) async {
+    casM14('la marge commerciale, l\'EBE et le résultat financier sont expliqués', (t) async {
       final m = magasinComplet();
       await ouvrir(t, m, 'm12-compte-resultat');
-      expect(find.textContaining('MARGE COMMERCIALE (XA) — RG-02'), findsOneWidget);
+      expect(find.textContaining('MARGE COMMERCIALE (XA) — la clinique facture'), findsOneWidget);
       expect(find.textContaining('EXCÉDENT BRUT D’EXPLOITATION (XD)'), findsOneWidget);
       expect(find.textContaining('RÉSULTAT FINANCIER (XF)'), findsOneWidget);
     });
@@ -203,7 +203,7 @@ void main() {
       expect(find.textContaining('Le seuil n’est pas atteint sur la période retenue.'), findsOneWidget);
     });
 
-    casM14('basculer un compte : le seuil se recalcule, la décision est écrite au magasin ET journalisée (RG-12)', (t) async {
+    casM14('basculer un compte : le seuil se recalcule, la décision est écrite au magasin ET journalisée', (t) async {
       final m = magasinComplet();
       await ouvrir(t, m, 'm12-seuil-rentabilite');
       final avant = cpbSeuilRentabilite(m.collection('ecritures').actives, bornes('annee', DateTime(2026, 10, 30)), libelleCompte: cpaCompteLibelle);
@@ -223,7 +223,7 @@ void main() {
       // Lot L1 : la correction VALIDE la pièce « repartition-fixe-variable » (le comptable est de la famille), ce qui écrit une ligne de journal APRÈS celle du réglage :
       // la dernière entrée est donc la validation, et celle du réglage est la précédente.
       final journal = m.collection('audit').toutes;
-      expect(journal.first['reference'], 'repartition-fixe-variable', reason: 'la validation suit la correction (lot L1)');
+      expect(journal.first['reference'], 'repartition-fixe-variable', reason: 'la validation suit la correction');
       final reglage = journal.firstWhere((e) => e['reference'] == 'naturesCharges');
       expect(reglage['action'], 'Création', reason: 'la première correction crée la fiche de réglage ; les suivantes la modifient');
     });
@@ -333,7 +333,7 @@ void main() {
       expect(find.text(money(-11831000, avecDevise: false)), findsOneWidget);
     });
 
-    casM14('créer un budget : référence lue sur les budgets EXISTANTS (E772), centre nommé, statut actif, journalisé', (t) async {
+    casM14('créer un budget : référence lue sur les budgets EXISTANTS, centre nommé, statut actif, journalisé', (t) async {
       final m = magasinComplet();
       await ouvrir(t, m, 'm12-budgets');
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Nouveau'));
@@ -384,7 +384,7 @@ void main() {
       expect(find.text('Modifications enregistrées.'), findsOneWidget);
     });
 
-    casM14('archiver : motif obligatoire, annulable, jamais supprimé (RG-14)', (t) async {
+    casM14('archiver : motif obligatoire, annulable, jamais supprimé', (t) async {
       final m = magasinComplet();
       await ouvrir(t, m, 'm12-budgets');
       await toucherM14(t, find.byTooltip('Archiver').first);
@@ -481,7 +481,7 @@ void main() {
       expect(find.text('Fiche d’immobilisation & plan d’amortissement'), findsWidgets);
     });
 
-    casM14('créer un bien : référence lue sur les biens existants (IM-011, E772), amortissement calculé à la ligne, journalisé', (t) async {
+    casM14('créer un bien : référence lue sur les biens existants (IM-011), amortissement calculé à la ligne, journalisé', (t) async {
       final m = magasinComplet();
       await ouvrir(t, m, 'm12-immobilisations');
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Nouveau'));
@@ -524,7 +524,7 @@ void main() {
       expect(f['fournisseur'], 'Nouveau fournisseur');
     });
 
-    casM14('archiver : motif obligatoire, annulable, jamais supprimé (RG-14)', (t) async {
+    casM14('archiver : motif obligatoire, annulable, jamais supprimé', (t) async {
       final m = magasinComplet();
       await ouvrir(t, m, 'm12-immobilisations');
       await toucherM14(t, find.byTooltip('Archiver').first);
@@ -607,7 +607,7 @@ void main() {
       expect(find.text('Clôturé'), findsWidgets);
     });
 
-    casM14('archiver un compte : motif obligatoire consigné au journal, jamais supprimé (RG-14)', (t) async {
+    casM14('archiver un compte : motif obligatoire consigné au journal, jamais supprimé', (t) async {
       final m = magasinComplet();
       await ouvrir(t, m, 'm12-banques');
       await toucherM14(t, find.byTooltip('Archiver').first);

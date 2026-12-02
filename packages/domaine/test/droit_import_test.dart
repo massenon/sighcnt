@@ -14,8 +14,8 @@ void main() {
   final brut = (jsonDecode(File('../rbac/data/rbac.json').readAsStringSync()) as Map).cast<String, Object?>();
   final base = MatriceDroits.depuisJson(brut);
   final manifeste = Manifeste.depuisJson((jsonDecode(File('../referentiels/data/manifeste.json').readAsStringSync()) as Map).cast<String, Object?>());
-  final jeuRbac = _lire('../../apps/poste/assets/donnees/jeu/rbac.json');
-  final fichierModules = _lire('../../apps/poste/assets/donnees/jeu/modulesActifs.json');
+  final jeuRbac = _lire('../../apps/poste/test/fixtures/jeu_demo/rbac.json');
+  final fichierModules = _lire('../../apps/poste/test/fixtures/jeu_demo/modulesActifs.json');
   final jeuModules = [for (final f in fichierModules) if (f['proprePoste'] != true) f];
   final imp = (brut['import'] as Map).cast<String, Object?>();
   final attendu = (imp['parRole'] as Map).cast<String, Object?>();
@@ -27,10 +27,10 @@ void main() {
   String d3(MatriceDroits m, String role, String jeu) => t(m.droitImport(role, jeu)).join();
   Fiche fiche(String role, Map<String, Object?> droitsImport) => {'role': role, 'statut': 'actif', 'droitsImport': droitsImport};
 
-  test('la section import de rbac.json porte 22 rôles et 26 jeux, chacun avec ses hôtes, sa sensibilité, son doublon et sa matrice d\'origine', () {
+  test('la section import de rbac.json porte 26 rôles (dont les quatre responsables) et 27 jeux (le 27e, releves-temperature, est le jeu d import des relevés de température, porté avec imp-releves-temperature), chacun avec ses hôtes, sa sensibilité, son doublon et sa matrice d\'origine', () {
     final jeux = ((imp['jeux'] as List).cast<Map>());
-    expect(jeux.length, 26);
-    expect(attendu.length, 22);
+    expect(jeux.length, 27);
+    expect(attendu.length, 26);
     for (final j in jeux) {
       expect(j['defaut'], isA<Map>(), reason: '${j['id']} : la matrice d\'origine est exportée (la superposition à chaud en a besoin)');
       expect(['courante', 'restreinte'], contains(j['sensibilite']));
@@ -49,10 +49,10 @@ void main() {
         n++;
       });
     });
-    expect(n, 22 * 26);
+    expect(n, 26 * 27);
   });
 
-  test('PARITÉ À CHAUD : recalculée depuis les fiches RBAC et les activités fermées, la matrice d\'import égale celle que la maquette a extraite (22 rôles, 26 jeux)', () {
+  test('PARITÉ À CHAUD : recalculée depuis les fiches RBAC et les activités fermées, la matrice d\'import égale celle que la maquette a extraite (26 rôles, 27 jeux)', () {
     for (final m in [calc(), recalcule()]) {
       attendu.forEach((role, jeux) {
         (jeux as Map).forEach((jeu, c) {

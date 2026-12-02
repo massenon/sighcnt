@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/jetons_shell.dart';
+import '../shell/contexte_ecran.dart';
 import 'bouton.dart';
 
 enum TailleModale {
@@ -96,8 +97,10 @@ Future<T?> afficherModale<T>(
   required Widget corps,
   ConstruirePied? pied,
   bool fermetureParFond = true,
-}) =>
-    showGeneralDialog<T>(
+}) {
+  // La modale est une route du navigateur racine, hors de l'arbre de l'écran : on y relaie le contexte d'écran (capturé à l'OUVERTURE, voir `ContexteEcran.relayer`).
+  final origine = ContexteEcran.capturer(context);
+  return showGeneralDialog<T>(
       context: context,
       barrierDismissible: fermetureParFond,
       barrierLabel: 'Fermer la fenêtre',
@@ -150,7 +153,7 @@ Future<T?> afficherModale<T>(
                                         key: const Key('kit:modale-corps'),
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 20, vertical: 16),
-                                        child: corps)),
+                                        child: ContexteEcran.relayer(origine, corps))),
                                 if (pied != null) _Pied(pied(fermer)),
                               ]),
                         ),
@@ -164,6 +167,7 @@ Future<T?> afficherModale<T>(
         );
       },
     );
+}
 
 /// `U.confirm` : modale `sm` à deux boutons ; renvoie `true` sur confirmation, `false` sinon (Échap, fond, annulation).
 /// Le message est un TEXTE (jamais interprété) — pas d'injection par un nom de patient.
@@ -203,8 +207,10 @@ Future<T?> afficherTiroir<T>(
   double largeurMax = 576,
   required Widget corps,
   ConstruirePied? pied,
-}) =>
-    showGeneralDialog<T>(
+}) {
+  // Le tiroir est lui aussi une route du navigateur racine : même relais du contexte d'écran que la modale.
+  final origine = ContexteEcran.capturer(context);
+  return showGeneralDialog<T>(
       context: context,
       barrierDismissible: true,
       barrierLabel: 'Fermer le panneau',
@@ -246,7 +252,7 @@ Future<T?> afficherTiroir<T>(
                                   key: const Key('kit:tiroir-corps'),
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 20, vertical: 16),
-                                  child: corps)),
+                                  child: ContexteEcran.relayer(origine, corps))),
                           if (pied != null) _Pied(pied(fermer)),
                         ]),
                   ),
@@ -257,6 +263,7 @@ Future<T?> afficherTiroir<T>(
         );
       },
     );
+}
 
 /// `U.confirm({requireMotif: true})` : confirmation qui EXIGE un motif (journalisé, RG-12). Renvoie le motif, ou `null` si annulée.
 ///

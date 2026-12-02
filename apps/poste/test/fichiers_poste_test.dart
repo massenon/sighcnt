@@ -128,13 +128,13 @@ void main() {
       expect((await b.deposerCourrier('C2', 'gros.pdf', octets: gros)).ok, isTrue);
     });
 
-    test('DROITS : le caissier ne dépose pas de courrier, l’accueil dépose un courrier et une pièce d’identité mais pas un compte rendu (RG-13)', () async {
+    test('DROITS : le caissier ne dépose pas de courrier, l’accueil dépose un courrier et une pièce d’identité mais pas un compte rendu', () async {
       expect((await b.deposerCourrier('C1', 'scan.png', role: 'caissier')).refus!.code, 'DROIT_REFUSE');
       expect((await b.deposerCourrier('C1', 'scan.png', role: 'reception')).ok, isTrue);
       expect((await b.deposerDoc('D2', 'scan.png', role: 'reception')).ok, isTrue);
       final r = await b.deposerDoc('D1', 'scan.jpg', role: 'reception');
       expect(r.refus!.code, 'ZONE_REFUSEE');
-      expect(r.refus!.motif, contains('RG-13'));
+      expect(r.refus!.motif, contains('ne lit ni ne dépose les pièces médicales'));
       expect(fichierDe(b.magasin.collection('documentsPatient').parId('D1')), isNull);
       expect((await b.deposerDoc('D1', 'scan.jpg', role: 'medecin')).ok, isTrue);
     });
@@ -175,7 +175,7 @@ void main() {
       expect(hist.length, 1);
       expect((hist.single as Map)['sha256'], sha256Octets(fx('scan.png')));
       expect((hist.single as Map)['motif'], 'Remplacée par un autre fichier');
-      expect(await b.stockage.existe(sha256Octets(fx('scan.png'))), isTrue, reason: 'RG-14 : l’ancien fichier reste sur le disque');
+      expect(await b.stockage.existe(sha256Octets(fx('scan.png'))), isTrue, reason: 'L’ancien fichier reste sur le disque');
       // annuler le remplacement remet la première pièce
       r.annuler!();
       final apres = b.magasin.collection('courriers').parId('C1')!;
@@ -183,7 +183,7 @@ void main() {
     });
   });
 
-  group('retrait (RG-14)', () {
+  group('retrait', () {
     test('le retrait n’efface RIEN : fichier au disque, empreinte à l’historique de la fiche et au journal, droit d’ANNULER requis, annulable', () async {
       await b.deposerCourrier('C1', 'scan.png');
       final sha = sha256Octets(fx('scan.png'));
@@ -234,7 +234,7 @@ void main() {
       expect(await fraiche.fp.etat(famille: 'courrier', fiche: fiche, role: 'admin'), EtatFichierPoste.altere);
     });
 
-    test('RG-13 : l’accueil ne LIT pas un compte rendu ; le caissier ne lit pas le registre des courriers', () async {
+    test('L’accueil ne LIT pas un compte rendu ; le caissier ne lit pas le registre des courriers', () async {
       await b.deposerDoc('D1', 'scan.png', role: 'medecin');
       final d1 = b.magasin.collection('documentsPatient').parId('D1')!;
       final r = await b.fp.lire(famille: 'patient', fiche: d1, role: 'reception', droit: droit('reception', 'm1-documents'));

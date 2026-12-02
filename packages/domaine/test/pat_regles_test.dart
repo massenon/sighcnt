@@ -1,15 +1,33 @@
 // Rejoue les vecteurs M1 (prototype_html/build/vecteurs-m1.js) : écrans RÉELS pilotés dans Chrome.
 import 'package:sigh_domaine/sigh_domaine.dart';
 import 'package:test/test.dart';
+import 'aide_types_piece.dart';
 
 import 'aide_vecteurs.dart';
 
 String nn(Object? x) => '$x'.replaceAll(RegExp('[\u00A0\u202F]'), ' ');
 
+/// Le référentiel `assureurs` semé (code, nom) : la base le porte, le domaine ne le connaît plus.
+const _assureurs = <Map<String, Object?>>[
+  {'code': 'AFR', 'nom': 'AFRICAINE DES ASSURANCES'},
+  {'code': 'NSIA', 'nom': 'NSIA ASSURANCE'},
+  {'code': 'OLEA', 'nom': 'OLEA ASSURANCE'},
+  {'code': 'SANLAM', 'nom': 'SANLAM ASSURANCE'},
+  {'code': 'TRANSVIE', 'nom': 'TRANSVIE ASSURANCE'},
+  {'code': 'SUNU', 'nom': 'SUNU ASSURANCE'},
+  {'code': 'DAYO', 'nom': 'DAYO ASSURANCE'},
+  {'code': 'SOS', 'nom': 'SOS ASSURANCE'},
+  {'code': 'GAB', 'nom': 'GAB ASSURANCE'},
+  {'code': 'BECOTRA', 'nom': 'BECOTRA ASSURANCE'},
+  {'code': 'NOBILA', 'nom': 'NOBILA ASSURANCE'},
+  {'code': 'ASCOMA', 'nom': 'ASCOMA ASSURANCE'},
+  {'code': 'ASK', 'nom': 'ASK ASSURANCE BENIN'},
+];
+
 void main() {
   final maintenant = DateTime(2026, 10, 30, 12);
 
-  group('RG-01 — prochain code patient', () {
+  group('Prochain code patient', () {
     final doc = lireVecteurs('pat_patients');
     for (final c in liste((doc['prochainCode'] as Map)['cas'])) {
       test('${c['nom']}', () {
@@ -33,7 +51,7 @@ void main() {
       if (crees.isEmpty) continue;
       test('${c['nom']}', () {
         final saisie = {...(c['saisie'] as Map).cast<String, Object?>()};
-        final v = patTransformerPatient(saisie, null, maintenant);
+        final v = patTransformerPatient(saisie, null, maintenant, assureurs: _assureurs);
         final attendu = crees.first;
         for (final k in ['assureurNom', 'dateNaissance', 'age', 'ageReferenceLe']) {
           final a = attendu[k];
@@ -89,7 +107,7 @@ void main() {
       expect([k.renseignes, k.allergies, k.risque, k.sansAntecedent].map((e) => '$e').toList(),
           (d['kpis'] as List).map((e) => (e as List)[1]).toList());
     });
-    test('filtres : la valeur se cherche DANS la liste (E305)', () {
+    test('filtres : la valeur se cherche DANS la liste', () {
       for (final f in liste(d['filtres'])) {
         final allergie = f['filtre'] == 'Allergie';
         final codes = [
@@ -140,7 +158,7 @@ void main() {
         }
       });
     }
-    test('la correction recalcule (E303)', () {
+    test('la correction recalcule', () {
       final m = (d['modification'] as Map).cast<String, Object?>();
       final avant = (m['avant'] as Map).cast<String, Object?>();
       final patch = (m['patch'] as Map).cast<String, Object?>();
@@ -186,7 +204,7 @@ void main() {
         expect(v[k], a[k], reason: k);
       }
     });
-    test('pourcentages (E306)', () {
+    test('pourcentages', () {
       final k = patKpisContreReference([
         {'concordance': true, 'justifiee': true},
         {'concordance': false, 'justifiee': false, 'evolution': 'Décédé(e)'}
@@ -228,7 +246,7 @@ void main() {
       expect(nn(money(k.aEncaisser)), (v[3] as List)[1]);
       expect(k.sansPiece, 3);
     });
-    final types = {for (final t in patTypesPiece) t.id: t};
+    final types = {for (final t in typesPieceDeLaMaquette) t.id: t};
     var n = 0;
     for (final c in liste(d['delivrances'])) {
       final pieces = liste(c['pieces']);
@@ -351,7 +369,7 @@ void main() {
   });
 
   group('fiche', () {
-    test('synthèse IPPOA : elle reçoit les examens (E316)', () {
+    test('synthèse IPPOA : elle reçoit les examens', () {
       final s = patSyntheseExamen({
         'cardio_vasculaire': {'inspection': 'RAS', 'palpation': 'RAS'},
         'pleuro_pulmonaire': {'inspection': 'RAS', 'auscultation': 'Sibilants bilatéraux'},

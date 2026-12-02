@@ -28,7 +28,7 @@ import 'm14_aide.dart';
 /// ici, le GESTE dans l'écran, ce qui s'écrit au magasin (journal, trace d'écran) et ce qui s'imprime.
 typedef M = Map<String, Object?>;
 List<M> fl(Object? v) => [for (final x in (v as List)) (x as Map).cast<String, Object?>()];
-List<M> jeu(String nom) => fl(jsonDecode(File('assets/donnees/jeu/$nom.json').readAsStringSync()));
+List<M> jeu(String nom) => fl(jsonDecode(File('test/fixtures/jeu_demo/$nom.json').readAsStringSync()));
 
 void main() {
   setUpAll(chargerPolices);
@@ -116,13 +116,13 @@ void main() {
       final nAudit = m.collection('audit').toutes.length;
       expect(o.reaffecter('PST002', 'PST004').refus!.code, 'RATTACHEMENT_CYCLE');
       expect(o.reaffecter('PST002', 'PST002').refus!.code, 'RATTACHEMENT_CYCLE');
-      expect(o.archiver('PST001').refus!.code, 'CIBLE_REQUISE', reason: 'le sommet qui porte des postes exige un poste d\'accueil (l\'ancien refus POSTE_PORTE_DES_POSTES est remplacé, lot ORG3)');
+      expect(o.archiver('PST001').refus!.code, 'CIBLE_REQUISE', reason: 'le sommet qui porte des postes exige un poste d\'accueil (l\'ancien refus POSTE_PORTE_DES_POSTES est remplacé)');
       expect(o.archiver('PST001').refus!.motif, contains('Infirmiers'));
       expect(o.poserTitre('PST013', 'XX').refus!.code, 'AGENT_INTROUVABLE');
       expect(o.poserTitre('PST015', 'SF').refus!.code, 'POSTE_VACANT');
       expect(o.poserTitre('PST012', 'TITRE BEAUCOUP TROP LONG').refus!.code, 'TITRE_TROP_LONG');
       expect(org(m, editer: false).reaffecter('PST015', 'PST001').refus!.code, 'ORGANIGRAMME_RESERVE');
-      expect(org(m, annuler: false).archiver('PST015').refus!.code, 'ORGANIGRAMME_RESERVE', reason: 'écrire sans annuler : on ne peut pas archiver (RG-14)');
+      expect(org(m, annuler: false).archiver('PST015').refus!.code, 'ORGANIGRAMME_RESERVE', reason: 'écrire sans annuler : on ne peut pas archiver');
       expect(jsonEncode(m.collection('postes').toutes), avant);
       expect(m.collection('audit').toutes.length, nAudit, reason: 'un refus n\'écrit pas au journal');
       // Archiver une feuille, puis rattacher à ce poste archivé : refusé.
@@ -324,7 +324,7 @@ void main() {
   group('l\'écran « Organisation & organigramme » : les gestes et l\'impression paysage', () {
     Future<void> ouvrirOrganigramme(WidgetTester t, Magasin m, {String role = 'admin'}) async {
       await ouvrirM14(t, m, 'cfg-organisation', role: role);
-      await toucherM14(t, find.text('Organigramme').first);
+      await toucherM14(t, find.text('Postes (organigramme)').first);
     }
 
     int rang(Magasin m, String id) => m.collection('postes').actives.indexWhere((p) => p['id'] == id);
@@ -444,7 +444,7 @@ void main() {
     casM14('lecture seule : ni « Modifier » ni « Archiver » (absentes, jamais grisées), « Imprimer l\'organigramme » reste ouverte', (t) async {
       final m = magasinM14();
       await ouvrirM14(t, m, 'cfg-organisation', role: 'admin', donnees: donneesLectureSeule('admin', 'cfg-organisation'));
-      await toucherM14(t, find.text('Organigramme').first);
+      await toucherM14(t, find.text('Postes (organigramme)').first);
       expect(find.byTooltip('Modifier'), findsNothing);
       expect(find.byTooltip('Archiver'), findsNothing);
       expect(find.widgetWithText(BoutonSigh, 'Imprimer l’organigramme'), findsOneWidget);
@@ -475,9 +475,10 @@ void main() {
     try {
       final r = await t.runAsync(() => Process.run('pdftotext', ['-raw', fichier.path, '-']));
       if (r != null && r.exitCode == 0) {
-        final lu = '${r.stdout}'.replaceAll(RegExp(r'\s+'), ' ');
+        // pdftotext rend l'apostrophe typographique (’) en apostrophe droite selon la police et la version : on compare à apostrophe égale.
+        final lu = '${r.stdout}'.replaceAll(RegExp(r'\s+'), ' ').replaceAll('’', "'");
         for (final a in ['ORGANIGRAMME DE LA CLINIQUE NASSIERA TOO', 'GARBA Yahouza (SG)', 'Directrice Administrative (DA) (01)', 'Aide-Soignante (08)', 'Agents d’Entretiens (03)']) {
-          expect(lu, contains(a));
+          expect(lu, contains(a.replaceAll('’', "'")));
         }
         expect(lu, isNot(contains('★')));
       }

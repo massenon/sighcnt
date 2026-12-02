@@ -54,25 +54,25 @@
     {
       q: 'Comment est attribué le numéro de dossier d’un patient ?',
       r: 'Automatiquement, au format <code>CNT/[n° d’ordre]/[année]</code> — par exemple <code>CNT/530/25</code>. '
-        + 'Le champ est verrouillé à la saisie : il ne peut être ni choisi ni modifié après création (règle RG-01). '
+        + 'Le champ est verrouillé à la saisie : il ne peut être ni choisi ni modifié après création. '
         + 'C’est cette unicité qui permet de retrouver un dossier partout dans l’application.',
     },
     {
       q: 'Pourquoi le prix de vente d’un médicament est-il égal à son prix d’achat ?',
-      r: 'C’est la règle RG-02 arrêtée par la clinique : les médicaments sont facturés au prix d’achat, sans marge. '
+      r: 'C’est la règle arrêtée par la clinique : les médicaments sont facturés au prix d’achat, sans marge. '
         + 'Toute exception doit être validée par la Direction et reste tracée. Le référentiel tarifaire signale '
         + 'immédiatement une ligne dont le prix de vente s’écarterait du prix d’achat.',
     },
     {
       q: 'Un patient présente une carte d’assurance expirée : que fait le système ?',
-      r: 'La prise en charge n’est pas appliquée et la facturation devient intégrale au patient (règle RG-09). '
+      r: 'La prise en charge n’est pas appliquée et la facturation devient intégrale au patient. '
         + 'L’écran de facturation affiche un bandeau rouge rappelant la date d’expiration ; il suffit de mettre à jour '
         + 'la validité dans le dossier du patient pour rétablir la couverture.',
     },
     {
       q: 'Pourquoi une sortie de stock est-elle refusée ?',
       r: 'Parce que la quantité demandée dépasse le stock disponible : le stock ne peut jamais devenir négatif '
-        + '(règle RG-03). Vérifier l’état réel du rayon, puis régulariser par un inventaire ou une réception.',
+        + '. Vérifier l’état réel du rayon, puis régulariser par un inventaire ou une réception.',
     },
     {
       q: 'Comment obtenir un document en PDF ?',
@@ -83,7 +83,7 @@
     },
     {
       q: 'J’ai supprimé un enregistrement par erreur : est-il perdu ?',
-      r: 'Non. La suppression physique n’existe pas (règle RG-14) : l’enregistrement est <strong>archivé</strong>. '
+      r: 'Non. La suppression physique n’existe pas : l’enregistrement est <strong>archivé</strong>. '
         + 'Il reste consultable dans l’onglet « Archivés » de son écran et peut être restauré. Juste après '
         + 'l’opération, le message de confirmation propose d’ailleurs « Annuler ».',
     },
@@ -95,9 +95,9 @@
     },
     {
       q: 'Qui a accès à quoi ?',
-      r: 'Le périmètre dépend du profil de connexion (règle RG-13) : le médical est réservé aux soignants habilités, '
+      r: 'Le périmètre dépend du profil de connexion : le médical est réservé aux soignants habilités, '
         + 'le financier et les ressources humaines aux profils comptables et RH. Le menu lui-même est filtré : un '
-        + 'écran interdit n’apparaît pas. Toute action reste journalisée avec son auteur (RG-12).',
+        + 'écran interdit n’apparaît pas. Toute action reste journalisée avec son auteur.',
     },
     {
       q: 'Mes saisies disparaissent après un rechargement de la page.',

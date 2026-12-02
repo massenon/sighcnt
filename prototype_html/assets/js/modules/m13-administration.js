@@ -698,7 +698,7 @@
               });
             }));
             if (!figee) actes.push(ic('archive', 'Archiver', function () {
-              demandeMotif('Archiver cette action ?', 'Archivage logique (RG-14) : la donnée reste consultable et l’opération est annulable.', 'Archiver').then(function (rep) {
+              demandeMotif('Archiver cette action ?', 'Archivage logique : la donnée reste consultable et l’opération est annulable.', 'Archiver').then(function (rep) {
                 if (!rep) return;
                 var res = col.archive(r.id, rep.motif);
                 if (res) { U.toast('Action archivée.', { type: 'success', undo: function () { res.undo(); peindre(); } }); peindre(); }
@@ -2429,7 +2429,7 @@
             : null,
           nonAmorce: !S.collection('besoins').all().length,
           ecran: 'm7-besoins', icone: 'clipboard-list' },
-        { libelle: 'Commandes fournisseur \u00e0 valider (RG-04)', poste: 'Directrice Administrative',
+        { libelle: 'Commandes fournisseur \u00e0 valider', poste: 'Directrice Administrative',
           compte: S.collection('commandes').all().length
             ? c('commandes').filter(function (x) { return x.statutCommande === 'attente_validation'; }).length
             : null,

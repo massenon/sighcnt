@@ -17,6 +17,7 @@ library;
 
 import '../format/js.dart';
 import 'prise_en_charge.dart';
+import '../numerotation/numerotation.dart' show numeroFormate, racineNumero;
 
 /// Refus NOMMÉ d'une saisie ou d'une émission : `motif` s'affiche tel quel (RG-03, lignes manquantes…).
 class RefusEmission implements Exception {
@@ -33,6 +34,9 @@ double _n(Object? v) => nombreOuZero(v);
 /// `categorieDe(nature, designation, article)` : la catégorie de garantie décide du taux appliqué.
 String categorieLigne(String nature, String? designation, {String? secteur}) {
   final d = designation ?? '';
+  // Un CONSOMMABLE a sa PROPRE catégorie (PRD Q6, Direction, 23/11/2026) : son taux de couverture se règle séparément, par assureur, dans la garantie de catégorie « consommable » ; sans garantie
+  // saisie, il n'est pas couvert et la ligne le dit (« Aucune garantie pour la catégorie »).
+  if (nature == 'consommable') return 'consommable';
   if (nature == 'analyse') return 'analyse';
   if (nature == 'hospitalisation') return 'hospitalisation';
   if (nature == 'medicament') {
@@ -70,6 +74,7 @@ Map<String, Object?> ligneSaisie({
   required num prixUnitaire,
   String? produitId,
   String? secteur,
+  String? reference,
   num remise = 0,
   String typeRemise = 'pct',
   String? motifRemise,
@@ -86,7 +91,7 @@ Map<String, Object?> ligneSaisie({
   }
   if (produitId != null && stockDetail != null && q + dejaSurLaFacture > stockDetail) {
     throw RefusEmission('RG03_STOCK',
-        'RG-03 — stock insuffisant en pharmacie (${_texte(stockDetail)} disponibles).');
+        'Stock insuffisant en pharmacie (${_texte(stockDetail)} disponibles).');
   }
   final rem = _n(remise);
   final pct = typeRemise == 'pct';
@@ -99,6 +104,8 @@ Map<String, Object?> ligneSaisie({
     'quantite': q,
     'prixUnitaire': prix,
     'produitId': produitId,
+    // Référence du modèle de facture (code de la prestation tarifée ou du produit) : posée seulement si connue, jamais inventée.
+    if (_vrai(reference)) 'reference': reference,
     'remisePct': pct ? (rem < 100 ? rem : 100) : null,
     'remiseUnitaire': remiseMontant,
     'motifRemise': _vrai(motifRemise) ? motifRemise : null,
@@ -185,7 +192,7 @@ class ResultatEmission {
 /// Le préfixe de la SÉRIE ANNUELLE d'une pièce de caisse : `FN-AAAA-` (`PRO-AAAA-` en pro-forma), le millésime étant celui de la DATE de la pièce.
 /// Écart E6, corrigé dans la maquette le 31/10/2026 : il était écrit en dur (`FN-2026-`).
 String prefixeSerieFacture({required bool proforma, required String dateFacture}) =>
-    '${proforma ? 'PRO-' : 'FN-'}${dateFacture.substring(0, 4)}-';
+    racineNumero(proforma ? 'caisse.proformas' : 'caisse.factures', date: dateFacture);
 
 /// Rang suivant d'une série annuelle (`PR.rangSerieFactures`) : le plus grand rang déjà porté par les factures du même [prefixe]
 /// (archivées comprises : une pièce archivée garde son numéro, RG-14), plus un. Les volets `-A` / `-B` d'une même émission portent deux rangs consécutifs (E6b).
@@ -216,6 +223,7 @@ ResultatEmission emettreFacture({
   num? reglement,
   bool proforma = false,
   bool dissocier = false,
+  String? vendeur,
   List<Map<String, Object?>> couvertures = const [],
   List<Map<String, Object?>> souscripteurs = const [],
   List<Map<String, Object?>> garanties = const [],
@@ -300,12 +308,14 @@ ResultatEmission emettreFacture({
     final anormaliser = !proforma && patPiece > 0 && statutPiece == 'soldee';
     pieces.add({
       'numero':
-          '${prefixeSerieFacture(proforma: proforma, dateFacture: dateFacture)}${(rangDebut + 1 + rang).toString().padLeft(5, '0')}$suffixe',
+          '${numeroFormate(proforma ? 'caisse.proformas' : 'caisse.factures', date: dateFacture, rang: rangDebut + 1 + rang)}$suffixe',
       'mecef': anormaliser,
       'baseMecef': proforma ? 0.0 : reglePiece,
       'patientId': patient['id'],
       'patient': '${patient['nom']} ${patient['prenom']}',
       'patientCode': dissocier ? null : patient['code'],
+      // Le vendeur du modèle : l'agent caissier de la session, posé à l'émission (champ absent s'il n'est pas connu).
+      if (_vrai(vendeur)) 'vendeur': vendeur,
       'operationDissociee': dissocier,
       'date': dateFacture,
       'type': type,

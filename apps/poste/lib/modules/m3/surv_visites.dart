@@ -4,6 +4,7 @@ import 'package:sigh_domaine/sigh_domaine.dart';
 
 import '../../donnees/magasin.dart';
 import '../../kit/kit.dart';
+import '../../kit/suppression_definitive.dart';
 import '../../shell/contexte_ecran.dart';
 import 'surv_commun.dart';
 
@@ -79,8 +80,11 @@ class EcranVisitesPatients extends StatelessWidget with EcranMaquette {
     };
   }
 
+  // Tout l'écran porte des données d'hospitalisation d'un patient : refusée la catégorie, il le dit au lieu de s'ouvrir (point unique `GardeSensible`).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => GardeSensible(categorie: 'hospitalisation_soins', enfant: Builder(builder: _corps));
+
+  Widget _corps(BuildContext context) {
     final c = ContexteEcran.of(context);
     final col = c.magasin.collection('visitesHospi');
     return ListenableBuilder(
@@ -110,23 +114,23 @@ class EcranVisitesPatients extends StatelessWidget with EcranMaquette {
           OngletsSigh(onglets: [
             OngletDef(
                 id: 'liste',
-                libelle: 'Tous les visites',
+                libelle: 'Toutes les visites',
                 compte: rows.length,
                 construire: (ctx) => RegistreFormulaire(
                       collection: col,
                       lignes: trierPar(rows, (r) => r['date'], descendant: true),
                       prefixe: 'VIS',
                       nomExport: 'visitesHospi',
-                      messageVide: 'Aucun visite enregistré.',
-                      libelleRecherche: 'Rechercher un visite…',
+                      messageVide: 'Aucune visite enregistrée.',
+                      libelleRecherche: 'Rechercher une visite…',
                       taillePage: 15,
                       triInitial: 'date',
                       sensInitial: 'desc',
                       groupe: true,
                       piedFiche: true,
                       libelleNouveau: 'Nouveau',
-                      titreCreation: 'Nouveau visite',
-                      toastCreation: 'Nouveau visite créé.',
+                      titreCreation: 'Nouvelle visite',
+                      toastCreation: 'Nouvelle visite créée.',
                       messageArchivage:
                           'L’enregistrement ne sera pas supprimé : il est archivé et reste consultable dans l’onglet « Archivés ». L’opération est journalisée et peut être annulée.',
                       filtres: [
@@ -166,8 +170,10 @@ class EcranVisitesPatients extends StatelessWidget with EcranMaquette {
                       nomExport: 'visitesHospi',
                       triInitial: 'date',
                       sensInitial: 'desc',
-                      libelleRecherche: 'Rechercher un visite…',
+                      libelleRecherche: 'Rechercher une visite…',
                       messageVide: 'Aucun enregistrement archivé.',
+                      selectionnable: peutSuppressionDefinitive(c),
+                      actionsGroupe: actionsGroupeSuppressionDefinitive(ctx, c, col),
                       actionsLigne: (_, f) => [
                         if (c.droit.annuler)
                           BoutonIcone(
@@ -177,6 +183,7 @@ class EcranVisitesPatients extends StatelessWidget with EcranMaquette {
                                 col.restaurer(f['id']);
                                 ToastsSigh.afficher(context, 'Enregistrement restauré.', type: TypeToast.succes);
                               }),
+                        if (peutSuppressionDefinitive(c)) boutonLigneSuppressionDefinitive(ctx, col, f),
                       ],
                     )),
           ]),

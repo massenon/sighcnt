@@ -14,7 +14,7 @@ void main() {
   casM14('ouverture : quatre indicateurs, sept familles rangées par groupe, 15 documents sources et 14 règles de gestion', (t) async {
     final m = magasinM14();
     await ouvrirM14(t, m, 'cfg-regles');
-    for (final k in ['Documents sources', 'Intégrés au système', 'À importer', 'Règles de gestion', 'RG-01 à RG-14']) {
+    for (final k in ['Documents sources', 'Intégrés au système', 'À importer', 'Règles de gestion', 'Toutes les règles en vigueur']) {
       expect(find.text(k), findsWidgets, reason: k);
     }
     expect(find.text('Pharmacie et consommables de soins'), findsWidgets);

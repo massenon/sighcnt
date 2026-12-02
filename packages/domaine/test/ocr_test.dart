@@ -324,7 +324,7 @@ void main() {
     });
   });
 
-  group('la correction signée du texte lu (lot C), vecteurs tirés du module réel de la maquette', () {
+  group('la correction signée du texte lu, vecteurs tirés du module réel de la maquette', () {
     final c = obj(v['corrections']);
     test('l’identifiant d’une correction est déterministe : empreinte, version de départ, texte sans blancs superflus', () {
       for (final x in liste(c['ids'])) {

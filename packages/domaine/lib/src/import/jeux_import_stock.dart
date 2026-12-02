@@ -1,3 +1,4 @@
+
 // LOT 8, GROUPE STOCK : le stock détail initial, le bon de transfert et le comptage d'inventaire.
 //
 // Port de `prototype_html/assets/js/modules/import.js` (jeux 13 à 15) ; les vecteurs (`test/vecteurs/import.json`, section `stock`) sont tirés de l'écran réel de la maquette par
@@ -61,6 +62,8 @@ List<Object?> _distincts(List<LigneImport> lignes, String cle) {
 
 /// Le plus grand rang d'une série `PREFIXE` + chiffres, plus un (`C.referenceSuivante`), archivés compris.
 String _serie(String prefixe, int largeur, Iterable<_Fiche> fiches) {
+  final auto = numeroParTete(prefixe, largeur, fiches);
+  if (auto != null) return auto;
   var max = 0;
   for (final f in fiches) {
     final r = _s(f['reference']);
@@ -83,7 +86,7 @@ final JeuImport jeuStockDetailInitial = JeuImport(
   description:
       'Situation initiale de la pharmacie d’urgence : quantité de chaque article, avec son lot et sa péremption pour un médicament ou un réactif.',
   source:
-      'Comptage de la pharmacie d’urgence à la mise en service (décision de la Direction du 11/11/2026 : un stock détail initial est légitime, UNE SEULE FOIS).',
+      'Comptage de la pharmacie d’urgence à la mise en service (décision de la Direction : un stock détail initial est légitime, UNE SEULE FOIS).',
   limite:
       'Un stock détail initial ne se pose qu’UNE FOIS par article, tant qu’aucun mouvement n’existe pour lui (comme le Grand Stock) : ensuite le détail naît d’un transfert du magasin central. '
       'Il est refusé si l’article porte déjà du stock détail ou si ses stocks gros et détail ne s’additionnent pas déjà au stock total.',
@@ -99,15 +102,15 @@ final JeuImport jeuStockDetailInitial = JeuImport(
         longueurMax: 40,
         exemple: 'L2026-014',
         aide:
-            'Obligatoire pour les médicaments et réactifs (rangement FEFO, RG-05).'),
+            'Obligatoire pour les médicaments et réactifs (rangement FEFO).'),
     _col('peremption', 'Date de péremption', 'date', exemple: '2028-06-30'),
     _oblig('quantite', 'Quantité', 'entier',
         min: 0,
         exemple: 40,
-        aide: 'Quantité de CE lot, au détail. Jamais négative (RG-03).',
+        aide: 'Quantité de CE lot, au détail. Jamais négative.',
         sousMin: const SousMinImport(
             'RG03_STOCK_NEGATIF',
-            'quantité négative : le stock ne peut jamais être négatif (RG-03)',
+            'quantité négative : le stock ne peut jamais être négatif',
             'Saisissez la quantité réellement comptée, zéro ou plus.')),
   ],
   contexte: _contexteStock,
@@ -151,7 +154,7 @@ final JeuImport jeuStockDetailInitial = JeuImport(
           '',
           'LOT_OBLIGATOIRE',
           importRefus,
-          'un ${p['categorie'] == 'reactif' ? 'réactif' : 'médicament'} sans lot ni péremption ne peut pas se ranger en FEFO (RG-05)',
+          'un ${p['categorie'] == 'reactif' ? 'réactif' : 'médicament'} sans lot ni péremption ne peut pas se ranger en FEFO',
           'Renseignez le numéro de lot ET la date de péremption relevés sur la boîte.'));
     } else if ((lot != null && per == null) || (lot == null && per != null)) {
       pb.add(_p(
@@ -268,7 +271,7 @@ final JeuImport jeuStockDetailInitial = JeuImport(
     return DependanceImport(
         'MOUVEMENT_POSTERIEUR',
         'l’article « ${autre['produit']} » a déjà un mouvement de stock postérieur (${autre['reference']}, ${autre['typeLabel']})',
-        'Annulez d’abord ce mouvement, ou régularisez le stock détail par un inventaire : le lot ne peut pas être retiré sous un stock vivant (RG-03).');
+        'Annulez d’abord ce mouvement, ou régularisez le stock détail par un inventaire : le lot ne peut pas être retiré sous un stock vivant.');
   },
   // L'ANNULATION ARCHIVE les lots et les mouvements du lot (RG-14) et RESTITUE les compteurs ; le détail ne peut jamais redescendre sous zéro (RG-03).
   annuler: (lot, motif, port) {
@@ -286,7 +289,7 @@ final JeuImport jeuStockDetailInitial = JeuImport(
       if (p == null || _num(p['stockDetail']) < qte[id]!) {
         return ResultatAnnulationImport.refus(
             'DETAIL_DEJA_DISPENSE',
-            'l’article « ${p != null ? p['designation'] : id} » n’a plus assez de stock détail pour retirer le stock initial (RG-03)',
+            'l’article « ${p != null ? p['designation'] : id} » n’a plus assez de stock détail pour retirer le stock initial',
             'Régularisez le stock détail par un inventaire.');
       }
     }
@@ -336,7 +339,7 @@ num _max0(num x) => x < 0 ? 0 : x;
     return (
       code: 'RG03_STOCK_INSUFFISANT',
       motif:
-          'RG-03 : « ${pr['designation']} » : ${nombre(dispo < 0 ? 0 : dispo)} ${_s(pr['unite'])} encore disponible(s) au magasin${deja != 0 ? ' (déjà ${nombre(deja)} sur ce bon)' : ''}, ${nombre(q)} demandé(s)',
+          '« ${pr['designation']} » : ${nombre(dispo < 0 ? 0 : dispo)} ${_s(pr['unite'])} encore disponible(s) au magasin${deja != 0 ? ' (déjà ${nombre(deja)} sur ce bon)' : ''}, ${nombre(q)} demandé(s)',
       geste:
           'Réduire la quantité, ou attendre une réception fournisseur : le stock du magasin ne peut jamais devenir négatif.'
     );
@@ -372,7 +375,7 @@ final JeuImport jeuTransfertLignes = JeuImport(
       'Bon de transfert de l’écran « Transferts gros → détail » : même numérotation, mêmes mouvements, mêmes stocks.',
   limite:
       'Une feuille crée UN bon neuf, par la MÊME fabrique que le geste de l’écran : un bon numéroté APRÈS la vérification, deux mouvements symétriques par ligne, stocks gros et détail. '
-      'RG-03 se contrôle ligne par ligne en nommant l’article, en tenant compte des lignes déjà posées sur le bon ; le lot est celui qui part en premier (FEFO, RG-05) : un lot précisé qui n’est pas le premier est refusé. '
+      'Le stock suffisant se contrôle ligne par ligne en nommant l’article, en tenant compte des lignes déjà posées sur le bon ; le lot est celui qui part en premier (FEFO) : un lot précisé qui n’est pas le premier est refusé. '
       'Le service, la date et le motif sont uniques pour tout le fichier.',
   cibles: const ['transferts', 'mouvements', 'produits'],
   fichierModele: 'modele-import-transfert-lignes',
@@ -391,10 +394,10 @@ final JeuImport jeuTransfertLignes = JeuImport(
         min: 0,
         exemple: 20,
         aide:
-            'Quantité transférée au détail, au plus ce que le magasin central détient (RG-03).',
+            'Quantité transférée au détail, au plus ce que le magasin central détient.',
         sousMin: const SousMinImport(
             'RG03_STOCK_NEGATIF',
-            'quantité négative : un transfert ne peut pas retirer du stock au détail (RG-03)',
+            'quantité négative : un transfert ne peut pas retirer du stock au détail',
             'Saisissez une quantité entière supérieure à zéro.')),
     _col('destination', 'Service destinataire', 'liste',
         liste: _fixe(importDestinationsTransfert),
@@ -471,7 +474,7 @@ final JeuImport jeuTransfertLignes = JeuImport(
             lotCell,
             'LOT_NON_FEFO',
             importRefus,
-            'le lot « $lotCell » n’est pas le premier à sortir : le lot « ${fefo['numeroLot']} » (péremption ${fefo['datePeremption']}) part avant lui (FEFO, RG-05)',
+            'le lot « $lotCell » n’est pas le premier à sortir : le lot « ${fefo['numeroLot']} » (péremption ${fefo['datePeremption']}) part avant lui (FEFO)',
             'Laissez la colonne « N° de lot » vide pour retenir le lot FEFO, ou précisez-le.'));
       } else {
         retenu = l;
@@ -659,7 +662,7 @@ final JeuImport jeuTransfertLignes = JeuImport(
       if (p == null || _num(p['stockDetail']) < rendre[id]!) {
         return ResultatAnnulationImport.refus(
             'TRANSFERT_DEJA_DISPENSE',
-            'l’article « ${p != null ? p['designation'] : id} » n’a plus assez de stock détail pour rendre ce transfert (${nombre(rendre[id])} à rendre, ${nombre(p != null ? _num(p['stockDetail']) : 0)} au détail) : une partie a déjà été dispensée (RG-03)',
+            'l’article « ${p != null ? p['designation'] : id} » n’a plus assez de stock détail pour rendre ce transfert (${nombre(rendre[id])} à rendre, ${nombre(p != null ? _num(p['stockDetail']) : 0)} au détail) : une partie a déjà été dispensée',
             'Régularisez le stock détail par un inventaire, ou annulez d’abord les dispensations.');
       }
     }
@@ -710,7 +713,7 @@ final JeuImport jeuInventaireComptage = JeuImport(
   source:
       'Feuille d’inventaire de l’écran « Inventaires » : même magasin nommé, même écart calculé du stock théorique de CE magasin.',
   limite:
-      'L’import crée une feuille d’inventaire « comptage importé » et NE TOUCHE À AUCUN STOCK : la régularisation reste un geste humain, au registre des inventaires (un mouvement par écart, RG-03). '
+      'L’import crée une feuille d’inventaire « comptage importé » et NE TOUCHE À AUCUN STOCK : la régularisation reste un geste humain, au registre des inventaires (un mouvement par écart). '
       'Les deux magasins se comptent séparément : une feuille par magasin nommé. Si le stock a bougé entre le comptage et la régularisation, celle-ci est refusée.',
   cibles: const ['inventaires'],
   fichierModele: 'modele-import-inventaire-comptage',
@@ -727,13 +730,13 @@ final JeuImport jeuInventaireComptage = JeuImport(
         min: 0,
         exemple: 118,
         aide:
-            'Le stock physique compté dans CE magasin. Jamais négative (RG-03).',
+            'Le stock physique compté dans CE magasin. Jamais négative.',
         sousMin: const SousMinImport(
             'RG03_STOCK_NEGATIF',
-            'quantité comptée négative : un stock physique ne peut pas être négatif (RG-03)',
+            'quantité comptée négative : un stock physique ne peut pas être négatif',
             'Saisissez la quantité réellement comptée, zéro ou plus.')),
     _col('type', 'Type d’inventaire', 'liste',
-        liste: _fixe(importTypesInventaire),
+        liste: (_) => [for (final v in ListesReference.valeurs('listes.m6.typesInventaire')) ValeurListe(v)],
         exemple: 'Ponctuel',
         aide: 'Vide : Ponctuel. Le même pour toutes les lignes d’un magasin.'),
     _col('date', 'Date du comptage', 'date',
@@ -856,6 +859,6 @@ final JeuImport jeuInventaireComptage = JeuImport(
     return DependanceImport(
         'INVENTAIRE_REGULARISE',
         'la feuille ${regularisee['reference']} a été régularisée : des mouvements de stock s’appuient sur elle',
-        'Annulez d’abord la régularisation par un inventaire inverse : un lot ne peut pas être retiré sous un stock régularisé (RG-03).');
+        'Annulez d’abord la régularisation par un inventaire inverse : un lot ne peut pas être retiré sous un stock régularisé.');
   },
 );

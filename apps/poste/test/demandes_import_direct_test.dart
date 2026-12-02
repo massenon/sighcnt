@@ -47,7 +47,7 @@ AnalyseImport verifier(Magasin m, String jeu, String cas, {String role = 'stock'
 }
 
 void main() {
-  test('LA VOIE sur le poste : les référentiels de configuration seuls s\'écrivent chez le fileul ET partent en demande ; le Grand Stock aussi (lot IMP-E) ; le personnel à la mère ; hors fileul tout est direct', () {
+  test('LA VOIE sur le poste : les référentiels de configuration seuls s\'écrivent chez le fileul ET partent en demande ; le Grand Stock aussi ; le personnel à la mère ; hors fileul tout est direct', () {
     VoieImportFileul voie(String jeu, {bool fileul = true}) => DemandesImportPoste.voie(fileulRattache: fileul, declaration: donnees.matrice.matriceImport.declaration(jeu));
     for (final j in ['fournisseurs', 'assureurs', 'souscripteurs', 'plan-comptable', 'analyses-modele', 'natures-facture', 'centres-couts', 'unites-labo', 'emplacements', 'grand-stock']) {
       expect(voie(j), VoieImportFileul.directeEtDemande, reason: j);
@@ -92,18 +92,18 @@ void main() {
     final fiches = m.collection('fournisseurs').actives.where((f) => f['lotImport'] == r.resultat.lot!['reference']).toList();
     expect(fiches.map((f) => f['code']).toSet(), {'CAME', 'LOCAL'});
     expect(m.collection('fournisseurs').toutes.length, avant + 2);
-    expect(fiches.every((f) => f['validePar'] == 'LE GESTIONNAIRE' && f['_creePar'] == 'LE GESTIONNAIRE'), isTrue, reason: 'RG-12 : au nom de l\'agent');
+    expect(fiches.every((f) => f['validePar'] == 'LE GESTIONNAIRE' && f['_creePar'] == 'LE GESTIONNAIRE'), isTrue, reason: 'Au nom de l\'agent');
     final d = r.demande!;
     expect([d['etat'], d['ecritureDirecte'], d['jeu'], d['demandeRole'], d['lotLocal']], [demandeImportEnAttente, true, 'fournisseurs', 'stock', r.resultat.lot!['reference']]);
     expect(fiches.every((f) => f[champEnAttenteMere] == d['id']), isTrue, reason: 'le marquage porte l\'identifiant de la demande');
-    expect(fiches.map((f) => f['id']).toSet(), {'FOU-${d['serieIdentifiants']}-1', 'FOU-${d['serieIdentifiants']}-2'}, reason: 'la série des identifiants dérive du contenu du fichier (lot IDEM), le marquage reste celui de la demande');
+    expect(fiches.map((f) => f['id']).toSet(), {'FOU-${d['serieIdentifiants']}-1', 'FOU-${d['serieIdentifiants']}-2'}, reason: 'la série des identifiants dérive du contenu du fichier, le marquage reste celui de la demande');
     expect(d['identiteLot'], matches(RegExp(r'^[0-9a-f]{64}$')));
     expect(d['serieIdentifiants'], 'IMP${(d['identiteLot'] as String).substring(0, 20)}');
     expect(m.collection(demandesImportCollection).toutes.single['id'], d['id']);
     expect(p.demandeDuLot(r.resultat.lot!['id'])!['id'], d['id']);
     expect(m.collection(collectionLots).toutes.single['etat'], 'applique');
     final miens = [for (final l in m.collection('audit').toutes) if ('${l['action']}'.startsWith('Import écrit chez le fileul')) l];
-    expect(miens, hasLength(1), reason: 'RG-12 : le geste est journalisé');
+    expect(miens, hasLength(1), reason: 'Le geste est journalisé');
     expect(jsonEncode(miens), isNot(contains('CAME')), reason: 'la ligne de journal du geste ne recopie aucune valeur de cellule');
     // Un fichier refusé par le moteur n'écrit rien ET ne dépose rien (rien n'est parti, rien n'est resté).
     final m2 = fileulGarde();
@@ -166,7 +166,7 @@ void main() {
       'lignes': <Object?>[],
     });
     expect(p.traiterVerdicts(), 1);
-    expect(m.collection('fournisseurs').toutes.length, total, reason: 'jamais une suppression physique (RG-14)');
+    expect(m.collection('fournisseurs').toutes.length, total, reason: 'jamais une suppression physique');
     expect(m.collection('fournisseurs').actives.where((f) => f['code'] == 'CAME' || f['code'] == 'LOCAL'), isEmpty);
     final d = m.collection(demandesImportCollection).parId(id)!;
     expect([d['restitution'], d['restitutionArchives']], [restitutionFaite, 2]);

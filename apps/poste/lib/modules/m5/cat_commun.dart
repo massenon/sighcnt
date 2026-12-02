@@ -11,11 +11,7 @@ import '../../shell/contexte_ecran.dart';
 /// réactifs. Les RÈGLES (références, plages par lot, provenances, seuils, bon de demande) sont dans `packages/domaine/lib/src/labo/cat_regles.dart`,
 /// rejouées sur les vecteurs de la maquette ; ces fichiers ne font que les mettre en page.
 
-/// Le Laborantin chef et la Directrice Administrative signent les états du catalogue et du bon de réactifs, comme dans `m5-laboratoire.js`.
-const laborantinChef = 'KINNOU Addoul Ganiou';
-const directriceAdministrativeLabo = 'TAKI Alimatou';
-const gestionnaireStockLabo = 'MAMAN Zoukanéri';
-const directeurMedicalLabo = 'BASSONGUI Chabi Séko';
+/// Les signataires des états du laboratoire se lisent au dossier du personnel par leur qualité (`Signature.qualite`), jamais dans le code.
 
 /// Source du paramétrage (`L.source`), citée au pied des écrans qui en tirent leurs valeurs.
 const sourceParametrageLabo =

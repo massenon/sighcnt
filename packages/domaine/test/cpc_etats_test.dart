@@ -5,13 +5,14 @@ import 'dart:io';
 
 import 'package:sigh_domaine/sigh_domaine.dart';
 import 'package:test/test.dart';
+import 'aide_documents_fiscaux.dart';
 
 typedef F = Map<String, Object?>;
 
 List<F> liste(Object? v) => ((v ?? const []) as List).map((x) => (x as Map).cast<String, Object?>()).toList();
 F carte(Object? v) => (v as Map).cast<String, Object?>();
 String nt(Object? s) => '$s'.replaceAll(RegExp(r'[\s  ]+'), ' ').trim();
-List<F> jeu(String nom) => liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/$nom.json').readAsStringSync()));
+List<F> jeu(String nom) => liste(jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/$nom.json').readAsStringSync()));
 List<F> actives(List<F> l) => [for (final x in l) if (x['statut'] != 'archive') x];
 List<List<String>> lignes(Object? t) => [for (final l in (t as List)) [for (final c in (l as List)) nt(c)]];
 
@@ -19,6 +20,7 @@ List<List<String>> lignes(Object? t) => [for (final l in (t as List)) [for (fina
 String cellule(double? v, {bool total = false}) => total ? '' : (v == null ? '—' : nt(money(v, avecDevise: false)));
 
 void main() {
+  brancherDocumentsFiscauxDeTest();
   final f = File('test/vecteurs/etats.json');
   if (!f.existsSync()) fail('vecteurs absents : lancer `node prototype_html/build/vecteurs-m12-etats.js`');
   final v = carte(jsonDecode(f.readAsStringSync()));

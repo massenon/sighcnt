@@ -631,7 +631,7 @@
               var p = produits().filter(function (pp) { return pp.id === produitId; })[0];
               var deja = C.sum(lignes.filter(function (l) { return l.produitId === produitId; }), 'quantite');
               if (p && q + deja > p.stockDetail) {
-                U.toast('RG-03 — stock insuffisant en pharmacie (' + p.stockDetail + ' disponibles).', { type: 'error' });
+                U.toast('Stock insuffisant en pharmacie (' + p.stockDetail + ' disponibles).', { type: 'error' });
                 return;
               }
             }
@@ -729,7 +729,7 @@
 
       /* La répartition n'est plus un taux unique appliqué au total : le moteur
          de prise en charge traite chaque ligne selon sa catégorie, son plafond,
-         les exclusions de la convention et la validité de la carte (RG-09). */
+         les exclusions de la convention et la validité de la carte. */
       function totaux() {
         var base = lignes.map(function (l) {
           return {
@@ -946,8 +946,8 @@
           creees.push(res.record);
           annulations.push(res.undo);
           /* LE COMPTABLE EST INFORMÉ DÈS L'ÉMISSION (E2260) : « Enregistrer et encaisser » n'écrivait RIEN au journal. L'écriture est celle du moteur
-             d'encaissement (débit 571 de ce que le patient verse, débit 411 de la part assureur, crédit 706 du total), équilibrée (RG-10) et en
-             brouillon. Une pro-forma n'est pas une pièce comptable. Annuler l'émission archive ses écritures (RG-14). */
+             d'encaissement (débit 571 de ce que le patient verse, débit 411 de la part assureur, crédit 706 du total), équilibrée et en
+             brouillon. Une pro-forma n'est pas une pièce comptable. Annuler l'émission archive ses écritures. */
           if (!proforma) {
             var posees = PR.ecrireEncaissement(res.record, reglePiece);
             annulations.push(function () { posees.forEach(function (e) { S.collection('ecritures').archive(e.id); }); });
@@ -1179,7 +1179,7 @@
                 var ecart = v.compte - theorique;
                 m.close();
                 /* L'ARRÊTÉ EST CONSERVÉ avant d'être imprimé (RG-12) : sans fiche on ne pouvait ni relire un inventaire passé
-                   ni retrouver un écart expliqué. L'insertion journalise ; la fiche ne se supprime pas (RG-14). */
+                   ni retrouver un écart expliqué. L'insertion journalise ; la fiche ne se supprime pas. */
                 S.collection('inventairesCaisse', { module: 'M8', entite: 'InventaireCaisse' }).insert({
                   periodicite: selPeriode.value, debut: C.iso(b.debut), fin: C.iso(b.fin),
                   operations: ops.length, theorique: theorique, compte: v.compte, ecart: ecart,
@@ -1574,7 +1574,7 @@
     title: 'Modalités de versement',
     description: 'Types de versement, modalités (espèces, mobile money, TPE) et opérateurs de mobile money de la caisse : paramètres de clinique datés.',
     regle: 'Un réglage de <strong>clinique</strong> : chaque changement est une <strong>version datée</strong> (jamais une réécriture), avec son motif ; un code archivé n’est plus proposé à la saisie mais reste lisible sur les pièces passées '
-      + '(rien ne se supprime, RG-14). La dernière modalité proposée ne s’archive pas. Réservé au droit « Régler les modalités de versement de la caisse » ; un poste fileul ne règle pas (réglage posé à la mère).',
+      + '(rien ne se supprime). La dernière modalité proposée ne s’archive pas. Réservé au droit « Régler les modalités de versement de la caisse » ; un poste fileul ne règle pas (réglage posé à la mère).',
     render: function (root) {
       var host = el('div.space-y-4');
       function carteModalitesVersement() {
@@ -1825,7 +1825,7 @@
     description: 'Encaissements par espèces, terminal de paiement électronique, MTN Mobile Money et Moov Money.',
     regle: 'Écran de travail de la caisse : il ne crée pas de facture mais <strong>encaisse</strong> celles '
       + 'qui sont dues. Une facture se corrige depuis l’émission ou par un avoir — jamais par retouche '
-      + 'd’un règlement déjà passé (RG-12).',
+      + 'd’un règlement déjà passé.',
     render: function (root) {
       var col = S.collection('factures', { module: 'M8', entite: 'Paiement' });
       var host = el('div.space-y-4');
@@ -2242,13 +2242,13 @@
       }
 
       /* Faute de règlement, la créance bascule en client insolvable : elle
-         reste due et tracée — RG-14, rien n'est effacé. */
+         reste due et tracée, rien n'est effacé. */
       function insolvable(f) {
         U.confirm({
           title: 'Déclarer ' + f.patient + ' insolvable ?',
           message: 'La créance de ' + C.money(f.reliquat) + ' reste inscrite et due : la déclaration ne l’efface pas. '
             + 'Elle signale que le recouvrement amiable a échoué et que le dossier passe au traitement contentieux. '
-            + 'L’opération est journalisée (RG-12).',
+            + 'L’opération est journalisée.',
           confirmLabel: 'Déclarer insolvable', danger: true, requireMotif: true,
         }).then(function (r) {
           if (!r) return;
@@ -2270,7 +2270,7 @@
   global.SIGH.screen('m8-remboursements', {
     title: 'Remboursements & annulations',
     description: 'Traitement des remboursements de trop-perçus et des annulations de factures, avec motif obligatoire.',
-    regle: 'Toute annulation ou tout remboursement est <strong>motivé et journalisé</strong> (RG-12). L’annulation d’une facture normalisée déclenche l’émission d’un avoir MECeF.',
+    regle: 'Toute annulation ou tout remboursement est <strong>motivé et journalisé</strong>. L’annulation d’une facture normalisée déclenche l’émission d’un avoir MECeF.',
     render: function (root) {
       var col = S.collection('remboursements', { module: 'M8', entite: 'Remboursement' });
       var host = el('div.space-y-4');
@@ -2341,7 +2341,7 @@
           },
           { name: 'date', label: 'Date', type: 'date', required: true, value: C.iso(AUJ) },
           { name: 'montant', label: 'Montant (FCFA)', type: 'money', required: true, min: 1 },
-          { name: 'motif', label: 'Motif', type: 'textarea', rows: 2, required: true, col: 'full', help: 'Obligatoire — consigné au journal d’audit (RG-12).' },
+          { name: 'motif', label: 'Motif', type: 'textarea', rows: 2, required: true, col: 'full', help: 'Obligatoire — consigné au journal d’audit.' },
           { name: 'autorisePar', label: 'Autorisé par', required: true, value: S.currentUser() },
         ], {});
 
@@ -2987,7 +2987,7 @@
     regle: 'Une pièce émise <strong>ne se modifie ni ne se supprime</strong> — depuis la phase 5, la '
       + 'caisse n\u2019annule plus (matrice cible) : la correction passe par l\u2019<strong>avoir</strong>, '
       + 'pièce numérotée qui nomme ses lignes, contre-passe la recette <strong>en brouillon</strong> '
-      + '(RG-10) et alimente le registre MECeF. Une facture <strong>consolidée dans une mère émise</strong> '
+      + ' et alimente le registre MECeF. Une facture <strong>consolidée dans une mère émise</strong> '
       + 'est figée : l\u2019avoir est refusé en nommant la mère.',
     render: function (root) {
       var vue = el('div.space-y-4');
@@ -3346,7 +3346,7 @@
         dessiner();
       }
       function abandonner(f) {
-        U.confirm({ title: 'Abandonner le brouillon', message: 'Le brouillon est archivé avec son motif (RG-14) ; les lignes redeviennent facturables.', confirmLabel: 'Abandonner', requireMotif: true }).then(function (rep) {
+        U.confirm({ title: 'Abandonner le brouillon', message: 'Le brouillon est archivé avec son motif ; les lignes redeviennent facturables.', confirmLabel: 'Abandonner', requireMotif: true }).then(function (rep) {
           if (!rep || !String(rep.motif || '').trim()) return;
           var r = T.abandonner(f.id, rep.motif); if (!r.ok) { refuser(r); return; } dessiner();
         });
@@ -3496,7 +3496,7 @@
         } })] });
       }
       function delettrer(l) {
-        U.confirm({ title: 'Défaire le lettrage', message: 'Le lettrage est archivé avec son motif (RG-14) ; la facture redevient due.', confirmLabel: 'Délettrer', requireMotif: true }).then(function (rep) {
+        U.confirm({ title: 'Défaire le lettrage', message: 'Le lettrage est archivé avec son motif ; la facture redevient due.', confirmLabel: 'Délettrer', requireMotif: true }).then(function (rep) {
           if (!rep || !String(rep.motif || '').trim()) return;
           var r = T.delettrer(l.id, rep.motif); if (!r.ok) { refuser(r); return; } dessiner();
         });
@@ -3505,6 +3505,38 @@
       /* ---------------- Créances ---------------- */
       function ongletCreances() { return K.tiersCreances(); }
     },
+  });
+
+  /* ==========================================================================
+   * LA CAISSE PAR SESSIONS (lot SESS-CAISSE, Direction, 23/11/2026, section BK ; PRD EX-01 à EX-30)
+   * --------------------------------------------------------------------------
+   * Trois écrans : « Sessions de caisse » (ouvrir avec billetage, clôturer avec écart, valider), « Bons de retour et remboursements » (bon validé, versement d'origine, file à effectuer,
+   * alimentation depuis le coffre) et « Paramètres de caisse » (coupures du franc, seuils, comptes). Le moteur de la session est écrit UNE FOIS, au domaine Dart (`session_caisse.dart`), et vit
+   * au poste : la maquette n'en tient pas de copie JavaScript (une règle écrite en deux exemplaires diverge). Ces trois pages servent à poser les écrans au manifeste, aux droits et aux liens.
+   * ======================================================================== */
+  function ecranSessionPoste(titre, texte) {
+    return function (root) {
+      root.appendChild(U.card(titre, el('div.p-4.text-sm.text-slate-700', null, texte)));
+      return null;
+    };
+  }
+  global.SIGH.screen('m8-sessions-caisse', {
+    title: 'Sessions de caisse',
+    description: 'Ouvrir et clôturer sa caisse par billetage, voir le brouillard par mode et par catégorie, valider les clôtures.',
+    regle: 'Sans <strong>session ouverte</strong> à son nom et à son poste, la facturation et l’encaissement sont verrouillés (<code>SESSION_CAISSE_ABSENTE</code>, commandes absentes). Le caissier déclare le <strong>fond de caisse reporté</strong> par billetage, clôture seul par un comptage (écart motivé), la clôture est validée ensuite par la DAF ou le comptable, jamais par l’agent de la session. L’écart repose au compte d’attente jusqu’à sa qualification par le comptable.',
+    render: ecranSessionPoste('Sessions de caisse', 'Écran tenu au poste Flutter : le moteur de la session de caisse est au domaine Dart.'),
+  });
+  global.SIGH.screen('m8-remboursements-caisse', {
+    title: 'Bons de retour et remboursements',
+    description: 'Proposer, valider et payer les remboursements (retour de médicament, erreur de facturation, prise en charge tardive) ; alimenter la caisse depuis le coffre.',
+    regle: 'Un remboursement exige un <strong>bon validé</strong> (geste réservé « Valider un remboursement »), rattaché à un avoir et au <strong>versement d’origine</strong> : le cumul des remboursements d’un versement ne dépasse jamais ce versement. Il sort des espèces de la session, ou de la modalité d’origine pour le mobile money et le TPE. L’alimentation depuis le coffre est un mouvement interne tracé et signé. Un trop-perçu se rend ou reste au crédit du patient, au choix tracé du caissier.',
+    render: ecranSessionPoste('Bons de retour et remboursements', 'Écran tenu au poste Flutter : le moteur des remboursements est au domaine Dart.'),
+  });
+  global.SIGH.screen('m8-parametres-caisse', {
+    title: 'Paramètres de caisse',
+    description: 'Coupures du franc CFA, fond fixe, seuils d’écart et de liquidité, comptes de la caisse, sessions obligatoires.',
+    regle: 'Tout est enregistré en base avec un défaut semé : les <strong>coupures</strong> (billets de 10 000 à 500, pièces de 500 à 5, créer, modifier, archiver), les seuils d’écart d’ouverture et de clôture et de liquidité (0 : non évalué), le compte du coffre et les comptes d’écart. Réservé au droit « Régler les coupures et les seuils de la caisse ».',
+    render: ecranSessionPoste('Paramètres de caisse', 'Écran tenu au poste Flutter : les réglages sont des paramètres datés en base.'),
   });
 
 })(window);

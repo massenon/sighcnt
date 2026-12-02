@@ -126,7 +126,7 @@ void main() {
     expect(rv.refus, isNull);
     expect(rv.fiche!['version'], 2);
     expect(rv.fiche!['reference'], a['reference'], reason: 'la référence ne change pas, la version si');
-    expect(m.collection('planAnnuel').parId(a['id'])!['statut'], 'archive', reason: 'l\'ancienne version est archivée (RG-14)');
+    expect(m.collection('planAnnuel').parId(a['id'])!['statut'], 'archive', reason: 'l\'ancienne version est archivée');
     expect(actionsPlan(m, 2026).where((x) => x['reference'] == a['reference']).length, 1);
     expect(reviserActionPlan(m, a['id'], {'trimestreFin': 4}, 'Encore').refus?.code, 'ACTION_INCONNUE', reason: 'on révise la version courante, pas l\'ancienne');
   });

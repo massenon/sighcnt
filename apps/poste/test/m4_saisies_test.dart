@@ -136,12 +136,16 @@ void main() {
         for (final k in {...att.keys, ...f.keys}) {
           if (ignores.contains(k)) continue;
           if (k == 'patientId' || k == 'mereId') continue;
+          // La mise en forme d'un texte rédigé (`<nom>Riche`, éditeur riche) est rangée à côté du texte brut : la maquette ne la connaissait pas, le texte brut, lui, est comparé.
+          if (k.endsWith('Riche')) continue;
           expect(egal(f[k], att[k]), isTrue, reason: '$k : écrit ${f[k]}, maquette ${att[k]}');
         }
         await t.pump(const Duration(seconds: 1));
         // les toasts de la maquette : tous visibles (création + alerte éventuelle)
         for (final tt in (s['toasts'] as List).cast<List>()) {
-          expect(find.textContaining('${tt.first}'.substring(0, '${tt.first}'.length < 20 ? '${tt.first}'.length : 20)), findsWidgets, reason: 'toast « ${tt.first} »');
+          // la capture de la maquette dit « Nouveau accouchement créé. » : l'accord du genre est corrigé ici, jamais dans la capture
+          final dit = '${tt.first}'.replaceFirstMapped(RegExp(r'^Nouveau (.+) créé\.$'), (m) => entiteCreee(m[1]!));
+          expect(find.textContaining(dit.substring(0, dit.length < 20 ? dit.length : 20)), findsWidgets, reason: 'toast « $dit »');
         }
       }
     });
@@ -168,14 +172,14 @@ void main() {
       await t.tap(find.widgetWithText(BoutonSigh, 'Enregistrer'));
       await t.pump(const Duration(milliseconds: 400));
       final apres = col.toutes.firstWhere((x) => x['id'] == avant['id']);
-      expect(apres['reference'], ref, reason: 'la référence ne change pas à la modification (E401)');
+      expect(apres['reference'], ref, reason: 'la référence ne change pas à la modification');
       for (final e in obj(s['saisie']).entries) {
         if (e.key == 'dateHeure') continue;
         expect(egal(apres[e.key], e.value) || '${apres[e.key]}' == '${e.value}', isTrue, reason: e.key);
       }
       for (final k in obj(s['patch']).keys) {
         if (k == 'dateHeure') {
-          expect('${apres[k]}'.length, 16, reason: 'date-heure locale AAAA-MM-JJThh:mm (E402)');
+          expect('${apres[k]}'.length, 16, reason: 'date-heure locale AAAA-MM-JJThh:mm');
           continue;
         }
         expect(egal(apres[k], obj(s['patch'])[k]) || '${apres[k]}' == '${obj(s['patch'])[k]}', isTrue, reason: 'patch $k: ${apres[k]} / ${obj(s['patch'])[k]}');

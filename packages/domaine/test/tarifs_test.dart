@@ -265,7 +265,7 @@ void main() {
       final r = ((v['moteur'] as Map)['refus'] as Map).cast<String, Object?>();
       expect([non.valeur!.version['statut'], non.valeur!.version['motifDecision']], [r['statut'], r['motif']]);
       expect(m.h.aLaDate('SO12', plus(jour, 1), false, aujourdhui: jour).montant, m.h.aLaDate('SO12', null, false, aujourdhui: jour).montant);
-      expect(m.versions.where((x) => x['code'] == 'SO12').length, 2, reason: 'RG-14 : une version refusée reste à l\'historique');
+      expect(m.versions.where((x) => x['code'] == 'SO12').length, 2, reason: 'Une version refusée reste à l\'historique');
     });
 
     test('une proposition « à dater » : la décision fixe la date (L01 : grille imprimée en version 2)', () {
@@ -320,7 +320,7 @@ void main() {
     });
   });
 
-  group('le circuit complet (lot T3) : contrôle d\'usage, date passée, Valider en un geste, Oui à tout, pro-forma', () {
+  group('le circuit complet : contrôle d\'usage, date passée, Valider en un geste, Oui à tout, pro-forma', () {
     final circuit = (v['circuit'] as Map).cast<String, Object?>();
     final att = {for (final c in liste(circuit['cas'])) '${c['nom']}': c};
 
@@ -507,8 +507,8 @@ void main() {
 
   group('la migration des listes d\'avant', () {
     test('MIGRATION RÉELLE : les listes d\'avant du jeu du poste redonnent EXACTEMENT les 202 prestations et 241 versions que la maquette sème (CERT-CA depuis le lot TARIF-FIX)', () {
-      List<F> jeu(String n) => liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/$n.json').readAsStringSync()));
-      final ref = (jsonDecode(File('../../apps/poste/assets/donnees/jeu/referentiels.json').readAsStringSync()) as Map).cast<String, Object?>();
+      List<F> jeu(String n) => liste(jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/$n.json').readAsStringSync()));
+      final ref = (jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/referentiels.json').readAsStringSync()) as Map).cast<String, Object?>();
       final mg = tarMigrer(actes: jeu('actes'), grille: jeu('catalogueTarifs'), analyses: liste(ref['analyses']));
       final t = jeu('tarifs'), vs = jeu('versionsTarif');
       expect([mg.tarifs.length, mg.versions.length], [202, 241]);

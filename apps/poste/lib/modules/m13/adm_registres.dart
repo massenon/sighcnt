@@ -18,7 +18,7 @@ import 'adm_commun.dart';
 /// Les quatre registres de M13 construits sur `K.crud` : courriers, réunions, interventions d'ambulance, parc technique. Règles et références dans
 /// `packages/domaine/lib/src/administration` ; la mise en page est celle de `CrudMat` (copie fidèle de `K.crud`).
 
-const _signDa = Signature('La Directrice Administrative', nom: 'TAKI Alimatou');
+const _signDa = Signature('La Direction', qualite: PaiQualite.daf);
 
 num _entier(num n) => n == n.roundToDouble() ? n.toInt() : n;
 
@@ -270,9 +270,9 @@ class EcranReunions extends StatelessWidget with EcranMaquette {
         ChampDef(nom: 'lieu', libelle: 'Lieu', type: TypeChamp.select, options: admOptions(admLieuxReunion)),
         ChampDef(nom: 'president', libelle: 'Présidée par', type: TypeChamp.select, requis: true, options: admOptionsAgents(m)),
         const ChampDef(nom: 'participants', libelle: 'Nombre de participants', type: TypeChamp.nombre),
-        const ChampDef(nom: 'ordreDuJour', libelle: 'Ordre du jour', type: TypeChamp.textarea, lignes: 3, requis: true, col: ColChamp.plein),
+        const ChampDef(nom: 'ordreDuJour', libelle: 'Ordre du jour', type: TypeChamp.texteRiche, stockageTexte: true, lignes: 3, requis: true, col: ColChamp.plein),
         const ChampDef(nom: 'compteRendu', libelle: 'Compte rendu rédigé', type: TypeChamp.case_),
-        const ChampDef(nom: 'resolutions', libelle: 'Résolutions adoptées', type: TypeChamp.textarea, lignes: 3, col: ColChamp.plein),
+        const ChampDef(nom: 'resolutions', libelle: 'Résolutions adoptées', type: TypeChamp.texteRiche, stockageTexte: true, lignes: 3, col: ColChamp.plein),
       ],
       valeursInitiales: () => {'date': iso(c.aujourdhui), 'heure': '09:00', 'lieu': 'Salle de réunion', 'participants': '8'},
       transformer: (ctx, v) => fiche(ctx, v, null),
@@ -295,12 +295,13 @@ class EcranReunions extends StatelessWidget with EcranMaquette {
             ],
             blocs: [
               const BlocTexte('Ordre du jour', gras: true),
-              BlocTexte('${r['ordreDuJour'] ?? ''}'),
+              // Le procès-verbal est un document rédigé (éditeur riche, 25/11/2026) : imprimé avec sa mise en forme, sinon son texte brut.
+              blocTexteOuRiche(r, 'ordreDuJour', vide: ''),
               if (futur)
                 const BlocTexte('Les personnes concernées sont priées de bien vouloir prendre toutes dispositions utiles pour prendre part à cette réunion.')
               else ...[
                 const BlocTexte('Résolutions adoptées', gras: true),
-                BlocTexte(matVrai(r['resolutions']) ? '${r['resolutions']}' : 'Aucune résolution consignée.'),
+                blocTexteOuRiche(r, 'resolutions', vide: 'Aucune résolution consignée.'),
                 BlocTexte('Nombre de participants : ${matTexteNombre(r['participants'])}'),
               ],
             ],
@@ -358,7 +359,7 @@ class EcranAmbulance extends StatelessWidget with EcranMaquette {
         ColonneTableau(
             cle: 'motif',
             libelle: 'Motif',
-            rendu: (_, r) => BadgeSigh('${r['motif'] ?? ''}', ton: '${r['motif']}'.startsWith('Urgence') ? TonSigh.danger : TonSigh.navy)),
+            rendu: (_, r) => BadgeSigh('${r['motif'] ?? ''}', ton: admEstUrgente(r) ? TonSigh.danger : TonSigh.navy)),
         const ColonneTableau(cle: 'destination', libelle: 'Destination'),
         ColonneTableau(cle: 'kilometrage', libelle: 'Km', droite: true, texte: (r) => matTexteNombre(r['kilometrage'])),
         const ColonneTableau(cle: 'chauffeur', libelle: 'Chauffeur'),
@@ -398,7 +399,10 @@ class EcranAmbulance extends StatelessWidget with EcranMaquette {
         ];
       },
       valeursInitiales: () => {
-        if (c.magasin.collection('personnel').actives.any((e) => e['nomComplet'] == 'TCHANE Nourou')) 'chauffeur': 'TCHANE Nourou',
+        ...() {
+          final ch = c.magasin.collection('personnel').actives.where((e) => '${e['poste']}'.toLowerCase().contains('chauffeur')).firstOrNull;
+          return ch == null ? const <String, Object?>{} : {'chauffeur': '${ch['nomComplet']}'};
+        }(),
         'facture': false,
         'kilometrage': '10',
         'etat': 'demandee',

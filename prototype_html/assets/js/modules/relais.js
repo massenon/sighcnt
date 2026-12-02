@@ -47,7 +47,7 @@
 
   ecran('rls-appareils', {
     title: 'Appareils', description: 'Les appareils appairés : état, dernier contact, boîte aux lettres. Révocation.',
-    regle: 'Un appareil révoqué est <strong>effacé à son prochain contact</strong> s’il s’agit d’un mobile ; sa fiche reste (RG-14). Le jeton n’est jamais conservé en clair (seul son empreinte l’est).',
+    regle: 'Un appareil révoqué est <strong>effacé à son prochain contact</strong> s’il s’agit d’un mobile ; sa fiche reste. Le jeton n’est jamais conservé en clair (seul son empreinte l’est).',
   }, function (root) {
     page(root, [U.card('Appareils', tableau(['Appareil', 'Identifiant', 'État', 'Dernier contact', 'En attente', ''], APP.map(function (a) {
       return [a[1], el('code.text-xs', { text: a[0] }), U.badge(a[2], a[2] === 'actif' ? 'success' : (a[2] === 'bloqué' ? 'danger' : 'neutral')), a[3], String(a[4]), a[2] === 'révoqué' ? '' : bouton('Révoquer', 'ban', function () { U.confirm({ title: 'Révoquer ' + a[1] + ' ?', message: 'Action journalisée.', confirmLabel: 'Révoquer', danger: true }).then(function (ok) { if (ok) simuler('révocation enregistrée'); }); }, 'danger')];
@@ -88,7 +88,7 @@
 
   ecran('rls-journal', {
     title: 'Journal d’audit du relais', description: 'Qui a fait quoi sur le panneau : connexions, révocations, codes, changements de paramètres.',
-    regle: 'Aucune action anonyme (RG-12). Conservation 365 jours (30 au minimum) ; la purge <strong>ne touche jamais aux enveloppes</strong>.',
+    regle: 'Aucune action anonyme. Conservation 365 jours (30 au minimum) ; la purge <strong>ne touche jamais aux enveloppes</strong>.',
   }, function (root) {
     page(root, [U.card('Journal', tableau(['Quand', 'Acteur', 'Action', 'Détail'], [['il y a 5 min', 'admin@clinique.bj', 'connexion', '—'], ['il y a 1 h', 'admin@clinique.bj', 'code_cree', 'poste'], ['il y a 4 h', 'système', 'appareil_bloque', 'u-07 · authentification'], ['hier', 'console', 'audit_purge', '0 ligne']]))]);
   });

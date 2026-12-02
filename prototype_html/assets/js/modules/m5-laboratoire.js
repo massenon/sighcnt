@@ -259,6 +259,7 @@
       { name: 'dateHeure', label: 'Date et heure de la demande', type: 'datetime-local', required: true },
     ].concat(K.champsPrescripteur(medecins(), { name: 'prescripteur', label: 'Médecin prescripteur' }), [
       { name: 'laborantin', label: 'Laborantin', type: 'select', options: laborantins() },
+      { name: 'renseignementsCliniques', label: 'Renseignements cliniques', type: 'textarea', rows: 2, col: 'full', help: 'Ce que le prescripteur joint à la demande d’analyses : il s’imprime sur le compte rendu, sous « Renseignements cliniques ».' },
       { name: 'urgent', label: 'Analyse urgente', type: 'checkbox' },
       {
         name: 'etatAnalyse', label: 'État', type: 'select', required: true,
@@ -276,7 +277,7 @@
       p = PR.dossierExterne({
         nom: v.nom, prenom: v.prenom, sexe: v.sexe, dateNaissance: v.dateNaissance,
         /* L'âge DÉCLARÉ se transmet à la fabrique : le formulaire le demande (K.champsAge), et le laisser
-           tomber ici écrivait un dossier sans âge ni date de naissance (écart E143). */
+           tomber ici écrivait un dossier sans âge ni date de naissance. */
         age: v.age,
         telephone: v.telephone, residence: v.residence,
         prescripteur: v.prescripteur,
@@ -293,9 +294,9 @@
       v.echantillon = a.echantillon; v.delai = a.delai; v.prix = a.prix;
     }
     /* Le rang suit le REGISTRE (C.referenceSuivante), jamais un compteur de page : C.nextRef repart à 1 à chaque
-       chargement et émettait un LAB-00001 déjà attribué (écart E142). */
+       chargement et émettait un LAB-00001 déjà attribué. */
     /* À la MODIFICATION, la référence et le code d'analyse déjà attribués sont conservés : le formulaire ne les porte pas,
-       et `!v.reference` les faisait réattribuer à chaque édition (écart E149). */
+       et `!v.reference` les faisait réattribuer à chaque édition. */
     if (!v.reference) v.reference = (record && record.reference) || C.referenceSuivante('LAB-', 5, S.collection('demandesAnalyses').all());
     /* Le code d'analyse vient de la fabrique UNIQUE du parcours — le poser
        ici en dur recréerait la règle en deux exemplaires. */
@@ -754,7 +755,7 @@
                 return [
                   K.iconBtn('file-text', 'Compte rendu complet du patient', function () {
                     /* Le compte rendu ne reprend que ce que le profil a le droit de lire (RBAC métier) : sans ce filtre, la fiche imprimée
-                       d'une sage-femme portait aussi les résultats des autres secteurs (écart E2511). */
+                       d'une sage-femme portait aussi les résultats des autres secteurs. */
                     compteRendu(r.patientId, PR.filtrerResultats(col.active().filter(function (d) { return d.patientId === r.patientId; })));
                   }),
                   K.iconBtn('printer', 'Imprimer ce seul résultat', function () { etatResultat(r); }),
@@ -1404,7 +1405,7 @@
     /* Renseignements cliniques — présents sur le document, même vides. */
     contenu.appendChild(el('div', {
       style: 'border:1px solid #94a3b8;padding:5px 8px;font-size:10px;margin-bottom:8px;min-height:26px;',
-      text: 'Renseignements cliniques : ' + (premiere.indication || premiere.motif || ''),
+      text: 'Renseignements cliniques : ' + (premiere.renseignementsCliniques || premiere.indication || premiere.motif || ''),
     }));
 
     /* Le tableau des résultats. */
@@ -2391,7 +2392,7 @@
                   /* Modifier une borne la fait sortir du document : on le dit
                      dans la source plutôt que de laisser croire qu'elle en vient. */
                   /* Une valeur ABSENTE (null, undefined, '') n'est pas une valeur déplacée : le formulaire rend '' pour la borne qualitative d'une
-                     variable numérique, et la comparer brute marquait « modifiée » toute fiche dont on corrigeait seulement l'intitulé (écart E182). */
+                     variable numérique, et la comparer brute marquait « modifiée » toute fiche dont on corrigeait seulement l'intitulé. */
                   var vide = function (x) { return x == null || x === '' ? null : x; };
                   var bougee = vide(val.min) !== vide(v.min) || vide(val.max) !== vide(v.max) || vide(val.normal) !== vide(v.normal);
                   if (bougee) {
@@ -2528,7 +2529,7 @@
       /** Une demande est-elle réglée ? Le parcours pose `bloquee` tant que non. */
       function reglee(r) {
         /* `bloqueParPaiement` est le champ que le parcours pose et que l'encaissement lève ; l'ancien test (`bloquee`,
-           inexistant) tenait toutes les demandes pour réglées et laissait prélever sans caisse (écart E140). */
+           inexistant) tenait toutes les demandes pour réglées et laissait prélever sans caisse. */
         return !r.bloquee && !r.bloqueParPaiement && r.statutPaiement !== 'impaye';
       }
 
@@ -2723,7 +2724,7 @@
             ['Âge', pat && pat.dateNaissance ? C.age(pat.dateNaissance) + ' ans' : '—'],
             ['Sexe', pat ? (pat.sexe === 'F' ? 'Féminin' : 'Masculin') : '—'],
             ['Service demandeur', r.serviceDemandeur || r.secteurDemandeur || '—'],
-            ['Indication', r.indication || '—'],
+            ['Renseignements cliniques', r.renseignementsCliniques || r.indication || '—'],
             ['Prescripteur', r.prescripteur || '—'],
             ['Heure de prélèvement', r.preleveLe ? C.heure(new Date(r.preleveLe)) : '—'],
             ['Priorité', r.urgent ? 'URGENT' : 'Courant']],
@@ -3036,8 +3037,8 @@
     title: 'Réactifs & consommables de laboratoire',
     description: 'Suivi des stocks de réactifs, consommation rattachée aux analyses réalisées et carnet de demande.',
     regle: 'Le <strong>coût unitaire moyen pondéré (CUMP)</strong> est calculé automatiquement pour les réactifs '
-      + 'et consommables de laboratoire (CDCT §10.1). Le <strong>seuil d’alerte est fixé par la clinique</strong>, '
-      + 'référence par référence : le document d’inventaire initial ne le renseigne pas, et un seuil unique n’aurait '
+      + 'et consommables de laboratoire. Le <strong>seuil d’alerte est fixé par la clinique</strong>, '
+      + 'référence par référence : un seuil unique n’aurait '
       + 'aucun sens entre un réactif à péremption courte et un consommable de fond de rayon.',
     render: function (root) {
       var colProduits = S.collection('produits', { module: 'M6', entite: 'Produit' });
@@ -3054,8 +3055,6 @@
       selPeriode.addEventListener('change', function () { rendreGraphes(); });
 
       rendreTout();
-      host.appendChild(K.source('Inventaire initial (reprise) « Grand Stock » — les seuils d’alerte y sont absents et se '
-        + 'définissent ici, référence par référence.'));
       root.appendChild(host);
       return null;
 
@@ -3076,8 +3075,8 @@
           { name: 'stock', label: 'Stock actuel', type: 'number', required: true, min: 0 },
           {
             name: 'seuilAlerte', label: 'Seuil d’alerte', type: 'number', required: true, min: 0,
-            hint: 'À partir de quelle quantité la clinique veut être prévenue. Absent de l’inventaire initial : '
-              + 'c’est à l’établissement de l’arrêter.',
+            hint: 'À partir de quelle quantité la clinique veut être prévenue. '
+              + 'C’est à l’établissement de l’arrêter.',
           },
           {
             name: 'seuilCritique', label: 'Seuil critique', type: 'number', min: 0,
@@ -3095,7 +3094,7 @@
       /** RG-03 : le stock ne peut jamais être négatif. Le champ déclarait `min: 0`, que le formulaire n'applique pas : un stock de −1 s'enregistrait (écart E185). */
       function refuserStockNegatif(v) {
         if (Number(v.stock) < 0) {
-          U.toast('Le stock ne peut pas être négatif.', { type: 'error', detail: 'RG-03 — corriger la quantité saisie.' });
+          U.toast('Le stock ne peut pas être négatif.', { type: 'error', detail: 'Corriger la quantité saisie.' });
           return false;
         }
         return true;
@@ -3130,7 +3129,7 @@
         if (sansSeuil.length) {
           blocKpi.appendChild(K.note('<strong>' + C.num(sansSeuil.length) + ' référence(s) sans seuil d’alerte.</strong> '
             + 'Tant qu’un seuil n’est pas fixé, aucune alerte ne peut être émise sur ces articles — '
-            + 'le document d’inventaire initial ne renseigne pas cette colonne, c’est à la clinique de l’arrêter.',
+            + 'c’est à la clinique de l’arrêter.',
           { tone: 'warning', icon: 'alert-triangle' }));
         }
         U.icons(blocKpi);
@@ -3202,7 +3201,7 @@
             if (!v.code) v.code = codeReactifSuivant();
             v.stock = Number(v.stock) || 0;
             v.seuilAlerte = v.seuilAlerte === '' ? null : Number(v.seuilAlerte);
-            v.seuilCritique = v.seuilCritique === '' || v.seuilCritique == null ? null : Number(v.seuilCritique);   /* facultatif : vide ≠ 0 (écart E184) */
+            v.seuilCritique = v.seuilCritique === '' || v.seuilCritique == null ? null : Number(v.seuilCritique);   /* facultatif : vide ≠ 0 */
             v.cump = Number(v.cump) || 0;
             v.seuilDefiniPar = S.currentUser();
             v.seuilDefiniLe = C.iso(AUJ);
@@ -3592,7 +3591,7 @@
 
   global.SIGH.screen('m5-resultats-comparatif', {
     title: 'Comparatif des résultats',
-    description: 'Une mesure du même examen face à ses trois dernières antériorités, variable par variable, avec la variation et la courbe de tendance.',
+    description: 'Une mesure du même examen face à ses dernières antériorités, variable par variable, avec la variation et la courbe de tendance.',
     regle: 'La fiche de résultats de la clinique porte une colonne <strong>Antériorités</strong> : c’est elle '
       + 'que cet écran développe. Seuls les résultats <strong>rendus</strong> (validés biologiquement) se '
       + 'comparent : comparer une saisie non validée reviendrait à lire par-dessus l’épaule du laboratoire. '
@@ -3875,7 +3874,7 @@
     'Les demandes d’analyses prescrites par la maternité : CPN, bilans d’admission, suites de couches.',
     function (r) {
       /* Le service se lit AUSSI dans son libellé : le jeu écrit « Maternité » là où la fiche du service écrit
-         l'identifiant `maternite` — le test strict sur l'identifiant laissait la vue vide (écart E145). */
+         l'identifiant `maternite` — le test strict sur l'identifiant laissait la vue vide. */
       return /MATERN/i.test(String(r.secteurDemandeur || '')) || /MATERN/i.test(String(r.serviceDemandeur || ''));
     },
     'La sage-femme y suit ses bilans ; le RBAC métier continue de décider qui lit les résultats.');
@@ -3932,7 +3931,7 @@
       if (sansSeuil.length) {
         host.appendChild(K.note('<strong>' + C.num(sansSeuil.length) + ' référence(s) sans seuil d’alerte.</strong> '
           + 'Sans seuil, aucune alerte n’est possible : le seuil se fixe référence par référence à l’écran '
-          + '« Réactifs & consommables » — l’inventaire initial ne renseigne pas cette colonne.',
+          + '« Réactifs & consommables ».',
         { tone: 'warning', icon: 'triangle-alert' }));
       }
 

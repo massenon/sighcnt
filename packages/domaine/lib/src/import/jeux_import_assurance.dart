@@ -178,16 +178,16 @@ final JeuImport jeuCouverturesAssurance = JeuImport(
   cibles: const ['couverturesAssurance'],
   fichierModele: 'modele-import-couvertures-assurance',
   colonnes: [
-    _oblig('patient', 'Code patient', 'texte', longueurMax: 24, exemple: 'CNT/1/26', aide: 'Le code d’un dossier connu. Un code attribué ne se modifie jamais (RG-01).'),
+    _oblig('patient', 'Code patient', 'texte', longueurMax: 24, exemple: 'CNT/1/26', aide: 'Le code d’un dossier connu. Un code attribué ne se modifie jamais.'),
     _oblig('assureur', 'Code compagnie', 'liste',
         liste: (ctx) => [for (final a in ((ctx as Map)['assureursListe'] as List)) ValeurListe('$a')], exemple: 'NSIA', aide: 'Une compagnie connue du magasin.'),
     _oblig('police', 'N° de police', 'texte', longueurMax: 40, exemple: 'AFR/2024/0100', aide: 'La police d’un souscripteur connu de cette compagnie.'),
     _oblig('dateEffet', 'Date d’effet', 'date', exemple: '2027-01-01', aide: 'La couverture précédente est close la veille. Obligatoire : une date d’effet ne s’invente pas.'),
     _oblig('motif', 'Motif', 'liste',
-        liste: (_) => [for (final m in importMotifsCouverture) if (!m.startsWith('Fin de couverture')) ValeurListe(m)], exemple: 'Changement d’employeur'),
+        liste: (_) => [for (final m in ListesReference.valeurs('listes.m9.motifsChangementCouverture')) if (!m.startsWith('Fin de couverture')) ValeurListe(m)], exemple: 'Changement d’employeur'),
     _col('categorie', 'Catégorie', 'liste', liste: _fixe(const ['entreprise', 'particulier', 'personnel']), exemple: 'entreprise', aide: 'Vide : celle du souscripteur.'),
     _col('taux', 'Taux de prise en charge (%)', 'decimal', min: 0, max: 100, exemple: 80, aide: 'Vide : 0. La grille par garantie vit au souscripteur.'),
-    _col('carteExpiration', 'Expiration de la carte', 'date', exemple: '2027-12-31', aide: 'Vide : la carte n’est jamais valide (RG-09) : facturation intégrale au patient.'),
+    _col('carteExpiration', 'Expiration de la carte', 'date', exemple: '2027-12-31', aide: 'Vide : la carte n’est jamais valide : facturation intégrale au patient.'),
   ],
   contexte: (port) {
     final pat = <String, _V>{}, pol = <String, _V>{}, noms = <String, Object?>{}, couv = <Object?, List<_V>>{}, facturesDe = <Object?, List<_V>>{};
@@ -235,7 +235,7 @@ final JeuImport jeuCouverturesAssurance = JeuImport(
           'la date d’effet doit être postérieure au début de la couverture en cours (${dateFR(assDate(courante['debut']))})', 'Choisissez une date d’effet plus tardive.'));
     }
     if (v['carteExpiration'] == null) {
-      pb.add(_avert('Expiration de la carte', '', 'CARTE_SANS_EXPIRATION', 'sans date d’expiration, la carte n’est jamais valide (RG-09) : le patient serait facturé intégralement', 'Renseignez l’expiration de la carte.'));
+      pb.add(_avert('Expiration de la carte', '', 'CARTE_SANS_EXPIRATION', 'sans date d’expiration, la carte n’est jamais valide : le patient serait facturé intégralement', 'Renseignez l’expiration de la carte.'));
     }
     final f = (((ctx['facturesDe'] as Map)[p['id']] as List?) ?? const []).cast<_V>().where((x) {
       final d = '${x['date'] ?? ''}';

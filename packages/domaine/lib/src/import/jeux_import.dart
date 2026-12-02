@@ -5,7 +5,8 @@
 /// une donnée incomplète et le dit. Les vecteurs de la maquette (`test/vecteurs/import.json`) rejouent chaque règle.
 library;
 
-import '../comptabilite/cpb_gestion.dart' show cpbReferenceSuivante;
+import '../parametres/listes_reference.dart' show ListesReference;
+import '../comptabilite/cpb_gestion.dart' show cpbReferenceSuivante, cpbCategoriesImmobilisation, cpbNaturesBudget;
 import '../assurances/ass_garanties.dart';
 import '../assurances/ass_regles.dart' show assCategoriesGarantie, assChangerCouverture, assDate, assLibelleUnite, assUnitesPlafond;
 import '../comptabilite/cpc_exercice.dart' show cpcEtatExercice;
@@ -34,15 +35,20 @@ import '../tarifs/tarifs.dart'
         tarRefusPrixAchatAbsent,
         tarRetirer;
 import '../format/recherche.dart' show normaliser;
+import '../hospitalisation/hos_feuille_temperature.dart' show hosTemperatureMin, hosTemperatureMax;
+import '../hospitalisation/hos_constantes.dart' show hosTensionSysMin, hosTensionSysMax, hosTensionDiaMin, hosTensionDiaMax, hosDiureseMin, hosDiureseMax;
+import '../hospitalisation/hos_regles.dart' show hosMoments, hosMomentDe;
 import 'demande_import.dart' show champDepartCompteurs, champRefuseeParMere;
 import 'donnees_import.dart';
 import 'moteur_import.dart';
+import '../numerotation/numerotation_compat.dart' show numeroParTete;
 
 part 'jeux_import_stock.dart';
 part 'jeux_import_prix.dart';
 part 'jeux_import_produits.dart';
 part 'jeux_import_assurance.dart';
 part 'jeux_import_compta.dart';
+part 'jeux_import_hospitalisation.dart';
 
 typedef _V = Map<String, Object?>;
 
@@ -122,7 +128,7 @@ final JeuImport jeuGrandStock = JeuImport(
   source: 'Inventaire initial (reprise) « Grand Stock » du 15/07/2026 (docs/) : 184 articles, 12 080 unités, 3 976 459 FCFA.',
   cibles: const ['produits', 'lots', 'mouvements'],
   fichierModele: 'modele-import-grand-stock',
-  gesteExiste: 'Retirez la ligne du fichier, ou archivez d’abord l’article existant (RG-14). Un import ne modifie jamais un article déjà tenu.',
+  gesteExiste: 'Retirez la ligne du fichier, ou archivez d’abord l’article existant. Un import ne modifie jamais un article déjà tenu.',
   colonnes: [
     _oblig('code', 'Code article', 'texte', longueurMax: 24, exemple: 'PARA500', aide: 'Référence de l’article. Une ligne par lot : le même code peut figurer plusieurs fois avec des lots différents.'),
     _oblig('designation', 'Désignation', 'texte', longueurMax: 160, exemple: 'PARACETAMOL 500 MG CP B/100'),
@@ -131,12 +137,12 @@ final JeuImport jeuGrandStock = JeuImport(
     _oblig('quantite', 'Quantité', 'entier',
         min: 0,
         exemple: 120,
-        aide: 'Quantité de CE lot. Jamais négative (RG-03).',
-        sousMin: const SousMinImport('RG03_STOCK_NEGATIF', 'quantité négative : le stock ne peut jamais être négatif (RG-03)',
+        aide: 'Quantité de CE lot. Jamais négative.',
+        sousMin: const SousMinImport('RG03_STOCK_NEGATIF', 'quantité négative : le stock ne peut jamais être négatif',
             'Saisissez la quantité réellement comptée, zéro ou plus. Une sortie se déclare au mouvement de stock, pas à l’import.')),
-    _col('lot', 'N° de lot', 'texte', longueurMax: 40, exemple: 'L2026-014', aide: 'Obligatoire pour les médicaments et réactifs (rangement FEFO, RG-05).'),
+    _col('lot', 'N° de lot', 'texte', longueurMax: 40, exemple: 'L2026-014', aide: 'Obligatoire pour les médicaments et réactifs (rangement FEFO).'),
     _col('peremption', 'Date de péremption', 'date', exemple: '2028-06-30'),
-    _col('prixRevient', 'Prix de revient unitaire', 'entier', min: 0, exemple: 350, aide: 'En francs CFA. Vide : l’article est créé « à valoriser » (le stock existe déjà, RG-03) et ne se facture pas : il figure à la liste « Produits à valoriser » jusqu’à la décision de son premier prix.'),
+    _col('prixRevient', 'Prix de revient unitaire', 'entier', min: 0, exemple: 350, aide: 'En francs CFA. Vide : l’article est créé « à valoriser » (le stock existe déjà) et ne se facture pas : il figure à la liste « Produits à valoriser » jusqu’à la décision de son premier prix.'),
     _col('seuil', 'Seuil d’alerte', 'entier', min: 0, exemple: 20, aide: 'Vide : proposé à 20 % de la quantité (minimum 5), marqué « à valider ».'),
     _col('emplacement', 'Emplacement', 'texte', longueurMax: 60, exemple: 'Rayon A, Casier 3'),
     _col('fournisseur', 'Code fournisseur', 'texte', longueurMax: 24, exemple: 'SOBAPS', aide: 'Code d’un fournisseur connu. Un code inconnu est signalé, jamais refusé.'),
@@ -157,7 +163,7 @@ final JeuImport jeuGrandStock = JeuImport(
     final cat = v['categorie'];
     if (_perissables.contains(cat) && (lot == null || per == null)) {
       pb.add(_p(lot == null ? 'N° de lot' : 'Date de péremption', '', 'LOT_OBLIGATOIRE', importRefus,
-          'un ${cat == 'reactif' ? 'réactif' : 'médicament'} sans lot ni péremption ne peut pas se ranger en FEFO (RG-05)', 'Renseignez le numéro de lot ET la date de péremption relevés sur la boîte.'));
+          'un ${cat == 'reactif' ? 'réactif' : 'médicament'} sans lot ni péremption ne peut pas se ranger en FEFO', 'Renseignez le numéro de lot ET la date de péremption relevés sur la boîte.'));
     } else if ((lot != null && per == null) || (lot == null && per != null)) {
       pb.add(_p(lot == null ? 'N° de lot' : 'Date de péremption', '', 'LOT_INCOMPLET', importRefus, 'le lot et sa péremption vont ensemble : l’un est renseigné, l’autre non',
           'Renseignez les deux colonnes, ou laissez-les vides toutes les deux.'));
@@ -269,7 +275,7 @@ final JeuImport jeuGrandStock = JeuImport(
     final autre = port.actives('mouvements').where((m) => ids.contains(m['produitId']) && !propres.contains(m['id'])).firstOrNull;
     if (autre != null) {
       return DependanceImport('MOUVEMENT_POSTERIEUR', 'l’article « ${autre['produit']} » a déjà un mouvement de stock (${autre['reference']}, ${autre['typeLabel']})',
-          'Annulez d’abord ce mouvement, ou régularisez le stock par un inventaire : le lot ne peut pas être retiré sous un stock vivant (RG-03).');
+          'Annulez d’abord ce mouvement, ou régularisez le stock par un inventaire : le lot ne peut pas être retiré sous un stock vivant.');
     }
     return null;
   },
@@ -493,7 +499,7 @@ final JeuImport jeuPatients = JeuImport(
         motif: _reCodePatient,
         motifTexte: 'code de la forme CNT/n/AA',
         exemple: '',
-        aide: 'RG-01 : un code existant du registre papier est conservé tel quel et ne se modifie jamais. Vide : le prochain code est attribué automatiquement.'),
+        aide: 'Un code existant du registre papier est conservé tel quel et ne se modifie jamais. Vide : le prochain code est attribué automatiquement.'),
     _oblig('nom', 'Nom', 'texte', longueurMax: 60, exemple: 'ADJOVI'),
     _oblig('prenom', 'Prénom', 'texte', longueurMax: 80, exemple: 'Marie'),
     _oblig('sexe', 'Sexe', 'liste', liste: _fixe(['M', 'F']), exemple: 'F'),
@@ -529,7 +535,7 @@ final JeuImport jeuPatients = JeuImport(
   },
   existe: (v, ctx) {
     _V? p = v['code'] != null ? (ctx['codes'] as Map)[_n(v['code'])] as _V? : null;
-    if (p != null) return 'RG-01 : le code ${p['code']} est déjà attribué à ${p['nom']} ${p['prenom']} (un code ne se réutilise jamais)';
+    if (p != null) return 'Le code ${p['code']} est déjà attribué à ${p['nom']} ${p['prenom']} (un code ne se réutilise jamais)';
     if (v['dateNaissance'] != null) p = (ctx['ident'] as Map)['${_n(v['nom'])}|${_n(v['prenom'])}|${v['dateNaissance']}'] as _V?;
     if (p == null && v['telephone'] != null) p = (ctx['tel'] as Map)['${_n(v['nom'])}|${_n(v['prenom'])}|${_s(v['telephone']).replaceAll(RegExp(r'\s'), '')}'] as _V?;
     return p != null ? 'doublon probable du dossier ${p['code']} (${p['nom']} ${p['prenom']})' : null;
@@ -548,7 +554,7 @@ final JeuImport jeuPatients = JeuImport(
       pb.add(_p('Date d’ouverture du dossier', dc, 'DATE_FUTURE', importRefus, 'la date d’ouverture est dans le futur', 'Corrigez la date, ou laissez la colonne vide.'));
     }
     if (v['assureur'] != null && v['numeroPolice'] == null) {
-      pb.add(_p('N° de police', '', 'POLICE_ABSENTE', importAvertissement, 'assuré sans numéro de police', 'La prise en charge (RG-09) ne pourra pas s’appliquer avant sa saisie.'));
+      pb.add(_p('N° de police', '', 'POLICE_ABSENTE', importAvertissement, 'assuré sans numéro de police', 'La prise en charge ne pourra pas s’appliquer avant sa saisie.'));
     }
     if (v['telephone'] == null) {
       pb.add(_p('Téléphone', '', 'TELEPHONE_ABSENT', importAvertissement, 'aucun téléphone : le patient ne pourra pas être rappelé', 'Renseignez-le si le registre papier le porte.'));
@@ -919,7 +925,7 @@ final JeuImport jeuSoldesOuverture = JeuImport(
   libelle: 'Importation des soldes d’ouverture',
   module: 'IMP',
   statut: 'supporte',
-  description: 'À-nouveaux d’un exercice : une pièce du journal AN, en brouillon, équilibrée (RG-10). Seules les classes 1 à 5 se reportent.',
+  description: 'À-nouveaux d’un exercice : une pièce du journal AN, en brouillon, équilibrée. Seules les classes 1 à 5 se reportent.',
   source: 'Bilan de clôture de l’exercice précédent : liasse déposée le 15/05/2026 (docs/).',
   cibles: const ['ecritures'],
   fichierModele: 'modele-import-soldes-ouverture',
@@ -977,7 +983,7 @@ final JeuImport jeuSoldesOuverture = JeuImport(
     }
     if (td != tc) {
       pb.add(_p('Débit / Crédit', 'débit $td ≠ crédit $tc', 'RG10_DESEQUILIBRE', importRefus,
-          'écriture non équilibrée (RG-10) : total débit ${fr(td)}, total crédit ${fr(tc)}, écart ${fr((td - tc).abs())}', 'Corrigez les montants jusqu’à égalité des deux totaux ; aucune pièce déséquilibrée ne s’écrit.'));
+          'écriture non équilibrée : total débit ${fr(td)}, total crédit ${fr(tc)}, écart ${fr((td - tc).abs())}', 'Corrigez les montants jusqu’à égalité des deux totaux ; aucune pièce déséquilibrée ne s’écrit.'));
     }
     if (dates.length == 1 && (ctx['an'] as Map)[dates.first.substring(0, 4)] != null) {
       pb.add(_p('Date', dates.first, 'A_NOUVEAU_EXISTANT', importRefus, 'l’exercice ${dates.first.substring(0, 4)} porte déjà un à-nouveau (${(ctx['an'] as Map)[dates.first.substring(0, 4)]})',
@@ -1040,7 +1046,7 @@ final JeuImport jeuNaturesFacture = JeuImport(
     _oblig('code', 'Code', 'texte',
         motif: RegExp(r'^[A-Za-z0-9]{2,8}$'), motifTexte: '2 à 8 lettres ou chiffres, sans espace', exemple: 'ORTH', aide: 'Quatre lettres en usage ; écrit en majuscules. Un code déjà tenu refuse le fichier.'),
     _oblig('libelle', 'Nature de la facture', 'texte', longueurMax: 80, exemple: 'Orthopédie', aide: 'Le libellé que la caisse choisit à l’émission : deux natures ne portent jamais le même.'),
-    _oblig('secteur', 'Secteur émetteur', 'liste', liste: _fixe(importSecteursActivite), exemple: 'Chirurgie'),
+    _oblig('secteur', 'Secteur émetteur', 'liste', liste: (_) => [for (final v in ListesReference.valeurs('listes.cfg.secteursActivite')) ValeurListe(v)], exemple: 'Chirurgie'),
     _col('source', 'Origine', 'texte', longueurMax: 120, exemple: 'Décision de la Direction'),
   ],
   contexte: (port) => {'codes': _actifsParCode(port, 'naturesFacture', 'code'), 'libelles': _actifsParCode(port, 'naturesFacture', 'libelle')},
@@ -1068,7 +1074,7 @@ final JeuImport jeuNaturesFacture = JeuImport(
     final f = port.actives('factures').where((x) => libs.contains(x['type']) || libs.contains(x['nature'])).firstOrNull;
     return f == null
         ? null
-        : DependanceImport('NATURE_UTILISEE', 'la facture ${f['numero']} porte déjà cette nature', 'Archivez la nature à l’écran « Natures de facture » (RG-14) plutôt que d’annuler son lot.');
+        : DependanceImport('NATURE_UTILISEE', 'la facture ${f['numero']} porte déjà cette nature', 'Archivez la nature à l’écran « Natures de facture » plutôt que d’annuler son lot.');
   },
 );
 
@@ -1112,7 +1118,7 @@ final JeuImport jeuCentresCouts = JeuImport(
     final codes = {for (final id in _ecritsDe(lot, 'centresCouts')) port.parId('centresCouts', id)?['code']}..remove(null);
     final ec = port.actives('ecritures').where((x) => codes.contains(x['centreCout'])).firstOrNull;
     if (ec != null) {
-      return DependanceImport('CENTRE_IMPUTE', 'l’écriture ${ec['numero']} est déjà imputée à ce centre', 'Archivez le centre à l’écran « Centres de coûts » (RG-14) plutôt que d’annuler son lot.');
+      return DependanceImport('CENTRE_IMPUTE', 'l’écriture ${ec['numero']} est déjà imputée à ce centre', 'Archivez le centre à l’écran « Centres de coûts » plutôt que d’annuler son lot.');
     }
     final b = port.actives('budgets').where((x) => codes.contains(x['centreCout'])).firstOrNull;
     return b == null ? null : DependanceImport('CENTRE_BUDGETE', 'le budget ${b['reference']} porte déjà ce centre', 'Annulez d’abord le lot de budgets, ou archivez le centre.');
@@ -1157,7 +1163,7 @@ final JeuImport jeuUnitesLabo = JeuImport(
     final v = port.actives('variablesLabo').where((x) => sym.contains(x['unite'])).firstOrNull;
     return v == null
         ? null
-        : DependanceImport('UNITE_UTILISEE', 'la variable « ${v['libelle'] ?? v['code']} » s’exprime déjà dans cette unité', 'Archivez l’unité à l’écran « Unités de mesure » (RG-14) plutôt que d’annuler son lot.');
+        : DependanceImport('UNITE_UTILISEE', 'la variable « ${v['libelle'] ?? v['code']} » s’exprime déjà dans cette unité', 'Archivez l’unité à l’écran « Unités de mesure » plutôt que d’annuler son lot.');
   },
 );
 
@@ -1225,7 +1231,7 @@ final JeuImport jeuPrestataires = JeuImport(
     final p = [for (final id in _ecritsDe(lot, 'prestataires')) port.parId('prestataires', id)].where((x) => x != null && ((x['actesRealises'] as num?) ?? 0) > 0).firstOrNull;
     return p == null
         ? null
-        : DependanceImport('PRESTATAIRE_EN_ACTIVITE', 'le prestataire « ${p['nom']} » a déjà ${p['actesRealises']} acte(s) réalisé(s) ce mois', 'Archivez-le à l’écran « Prestataires externes » (RG-14).');
+        : DependanceImport('PRESTATAIRE_EN_ACTIVITE', 'le prestataire « ${p['nom']} » a déjà ${p['actesRealises']} acte(s) réalisé(s) ce mois', 'Archivez-le à l’écran « Prestataires externes ».');
   },
 );
 
@@ -1317,6 +1323,8 @@ final List<JeuImport> jeuxImport = [
   jeuImmobilisations,
   jeuBudgets,
   jeuCourriers,
+  // Lot FEUILLE DE TEMPERATURE : la feuille d'un patient hospitalise, une ligne par date et par moment.
+  jeuRelevesTemperature,
 ];
 
 JeuImport? jeuImportParId(String id) => jeuxImport.where((j) => j.id == id).firstOrNull;

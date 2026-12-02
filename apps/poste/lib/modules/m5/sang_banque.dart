@@ -96,7 +96,7 @@ class EcranBanqueSang extends StatelessWidget with EcranMaquette {
     final motif = await confirmerAvecMotif(ctx,
         titre: 'Archiver cet enregistrement ?',
         message:
-            'Archivage logique (RG-14) : la donnée reste consultable et l’opération est annulable.',
+            'Archivage logique : la donnée reste consultable et l’opération est annulable.',
         libelleOk: 'Archiver',
         dangereux: true);
     if (motif == null || !ctx.mounted) return;
@@ -131,8 +131,8 @@ class EcranBanqueSang extends StatelessWidget with EcranMaquette {
             ],
             signatures: const [
               Signature('Le Médecin prescripteur'),
-              Signature('Le Laborantin', nom: 'KINNOU Addoul Ganiou'),
-              Signature('Le Directeur Médical', mention: 'Agrément'),
+              Signature('Le Laborantin', qualite: PaiQualite.laborantin),
+              Signature('Le Directeur Médical', mention: 'Agrément', qualite: PaiQualite.directeurMedical),
             ],
             reference:
                 PieceA4.reference_(auj, ImpressionPoste.prochainNumero()),

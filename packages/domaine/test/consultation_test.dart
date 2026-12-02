@@ -328,7 +328,7 @@ void main() {
       expect((lc['prixUnitaire'] as num) > 0, isTrue, reason: 'le certificat ${cert['code']} n’est plus à 0 hors de l’espace des actes');
     });
 
-    test('RG-09 : carte expirée → aucune part assureur, imagerie et reste au tarif non assuré (E340)', () {
+    test('Carte expirée → aucune part assureur, imagerie et reste au tarif non assuré', () {
       final c = liste((v['cas'] as Map)['prescrire'])[2];
       final f = liste((c['sortie'] as Map)['inserts'] == null ? [] : ((c['sortie'] as Map)['inserts'] as Map)['factures']).first;
       expect(f['partAssurance'], 0);

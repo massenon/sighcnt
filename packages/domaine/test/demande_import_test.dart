@@ -68,7 +68,7 @@ void main() {
     expect([v.lot, v.ecrits], ['IMP-2026-001', 2]);
     final assureurs = mere.actives('assureurs').where((a) => a['lotImport'] == 'IMP-2026-001').toList();
     expect(assureurs.map((a) => a['code']).toSet(), {'SUNU', 'OLEA'});
-    expect(assureurs.every((a) => a['validePar'] == 'GESTIONNAIRE TEST'), isTrue, reason: 'RG-12 : le lot est au nom de l\'auteur de la demande, pas de la mère');
+    expect(assureurs.every((a) => a['validePar'] == 'GESTIONNAIRE TEST'), isTrue, reason: 'Le lot est au nom de l\'auteur de la demande, pas de la mère');
     final lot = mere.parId(collectionLots, mere.toutes(collectionLots).first['id'])!;
     expect([lot['etat'], lot['par']], ['applique', 'GESTIONNAIRE TEST']);
     final champs = v.versChamps(traitePar: 'Mère', traiteLe: '2026-11-01');
@@ -155,7 +155,7 @@ void main() {
     expect(voie('tarifs-produits'), VoieImportFileul.demandeSeule, reason: 'une version de prix ne s\'écrit jamais chez un fileul');
     expect(voie('tarifs'), VoieImportFileul.demandeSeule);
     expect(voie('produits-referentiel'), isNot(VoieImportFileul.reserveeALaMere), reason: 'aucune donnée sensible : le référentiel produits n\'est pas un jeu restreint');
-    expect(voie('personnel'), VoieImportFileul.reserveeALaMere, reason: 'restreint : ses lignes (identité, salaire) ne voyagent jamais dans une demande (RG-13)');
+    expect(voie('personnel'), VoieImportFileul.reserveeALaMere, reason: 'restreint : ses lignes (identité, salaire) ne voyagent jamais dans une demande');
     expect(collectionsAutoriseesAuFileul(jeuImportParId('fournisseurs')!), {'fournisseurs'}, reason: 'le fileul n\'est autorisé à écrire que les cibles du jeu, rien d\'autre');
   });
 
@@ -188,7 +188,7 @@ void main() {
     final delaMere = mere.actives('fournisseurs').where((f) => f['lotImport'] == v.lot).toList();
     expect(delaMere.map((f) => f['id']).toSet(), {'FOU-DIMF1x1-1', 'FOU-DIMF1x1-2'}, reason: 'la mère rejoue avec la MÊME formule d\'identifiant');
     expect(delaMere.every((f) => !f.containsKey(champEnAttenteMere)), isTrue, reason: 'la fiche de la mère ne porte pas le marquage');
-    expect(delaMere.every((f) => f['validePar'] == 'GESTIONNAIRE TEST'), isTrue, reason: 'RG-12 : au nom de l\'auteur de la demande');
+    expect(delaMere.every((f) => f['validePar'] == 'GESTIONNAIRE TEST'), isTrue, reason: 'Au nom de l\'auteur de la demande');
     // La configuration de la mère arrive au fileul : elle remplace les fiches du fileul par identifiant (`appliquerDistante`).
     final chez = e.fileul.toutes('fournisseurs');
     for (final f in delaMere) {
@@ -251,7 +251,7 @@ void main() {
     expect(e2.fileul.actives('assureurs').where((f) => f['id'].toString().contains('DIMF2b1')), isEmpty);
   });
 
-  test('IMP-D LA RESTITUTION archive au lieu de supprimer (RG-14), sans exiger le droit d\'annuler, une seule fois, et marque le lot', () {
+  test('IMP-D LA RESTITUTION archive au lieu de supprimer, sans exiger le droit d\'annuler, une seule fois, et marque le lot', () {
     final e = ecrireChezLeFileul('fo-valide', 'stock');
     final avant = e.fileul.toutes('fournisseurs').length;
     // Le profil du fileul n'a PAS le droit d'annuler ce jeu : la restitution n'est pas son geste, c'est la suite d'une décision de la mère.
@@ -264,7 +264,7 @@ void main() {
     expect(e.fileul.actives('fournisseurs').where((f) => f['code'] == 'CAME' || f['code'] == 'LOCAL'), isEmpty);
     expect(e.fileul.journal.any((l) => l.startsWith('Import restitué')), isTrue, reason: 'RG-12');
     final encore = restituerLotDirect(jeuImportParId, e.resultat.lot!['id'], codeRefus: 'X', motifRefus: 'x', port: e.fileul);
-    expect([encore.ok, encore.archives, encore.etat], [true, 2, restitutionFaite], reason: 'idempotent : un lot restitué ne se restitue pas deux fois, la restitution rejouée rend ce qu\'elle avait fait (lot IDEM)');
+    expect([encore.ok, encore.archives, encore.etat], [true, 2, restitutionFaite], reason: 'idempotent : un lot restitué ne se restitue pas deux fois, la restitution rejouée rend ce qu\'elle avait fait');
     expect(e.fileul.journal.where((l) => l.startsWith('Import restitué')), hasLength(1), reason: 'aucune seconde ligne de journal');
   });
 
@@ -396,7 +396,7 @@ void main() {
     expect(mere.toutes('produits').where((f) => f['code'] == 'MED1'), hasLength(1), reason: 'jamais de produit doublé, la seconde analyse ne refuse pas le fichier comme un doublon de la mère elle-même');
   });
 
-  test('IMP-E LA RESTITUTION DU GRAND STOCK : rien n\'est sorti, chaque entrée est contre-passée par un mouvement inverse nommé, les lots et articles sont archivés (RG-14), le stock ne devient pas négatif', () {
+  test('IMP-E LA RESTITUTION DU GRAND STOCK : rien n\'est sorti, chaque entrée est contre-passée par un mouvement inverse nommé, les lots et articles sont archivés, le stock ne devient pas négatif', () {
     final e = stockChezLeFileul();
     final jeu = jeuImportParId('grand-stock')!;
     expect(jeu.restituer, isNotNull);
@@ -409,10 +409,10 @@ void main() {
     expect([entrees.length, inverses.length], [3, 3], reason: 'un mouvement inverse par entrée : un mouvement écrit ne se réécrit pas');
     expect(entrees.every((f) => f['statut'] != 'archive'), isTrue, reason: 'l\'historique des entrées reste');
     expect(inverses.every((f) => '${f['justificatif']}'.contains('Restitution du lot IMP-2026-001') && f[champRefuseeParMere] != null), isTrue);
-    expect(entrees.fold<num>(0, (t, f) => t + (f['quantite'] as num)) - inverses.fold<num>(0, (t, f) => t + (f['quantite'] as num)), 0, reason: 'net nul : jamais de stock négatif (RG-03)');
+    expect(entrees.fold<num>(0, (t, f) => t + (f['quantite'] as num)) - inverses.fold<num>(0, (t, f) => t + (f['quantite'] as num)), 0, reason: 'net nul : jamais de stock négatif');
     expect(e.fileul.actives('produits').where((f) => f['code'] == 'MED1' || f['code'] == 'GANT1'), isEmpty);
     expect(e.fileul.toutes('lots').where((f) => '${f['id']}'.startsWith('LOT-DIMF1s1')).every((f) => f['statut'] == 'archive'), isTrue);
-    expect([e.fileul.toutes('produits').length, e.fileul.toutes('lots').length], [produitsAvant, lotsAvant], reason: 'rien n\'est supprimé (RG-14), tout est archivé');
+    expect([e.fileul.toutes('produits').length, e.fileul.toutes('lots').length], [produitsAvant, lotsAvant], reason: 'rien n\'est supprimé, tout est archivé');
     final lot = e.fileul.parId(collectionLots, e.resultat.lot!['id'])!;
     expect([lot['etat'], lot['restitueGardees']], ['restitue', 0]);
     // Idempotent : une seconde restitution n'écrit pas de mouvement inverse de plus.

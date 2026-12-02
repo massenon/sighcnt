@@ -69,7 +69,7 @@
         U.confirm({
           title: 'Valider ' + libelle,
           message: 'La validation atteste que chaque mention a été vérifiée par la Direction ou l’administrateur. '
-            + 'Elle est <strong>journalisée</strong> (RG-12) et ne modifie aucune valeur. Toute modification ultérieure créera une '
+            + 'Elle est <strong>journalisée</strong> et ne modifie aucune valeur. Toute modification ultérieure créera une '
             + '<strong>version datée</strong> et remettra la configuration à l’état « à revalider ».',
           confirmLabel: 'Valider',
         }).then(function (ok) {
@@ -451,7 +451,7 @@
         }
         U.confirm({
           title: 'Archiver ce poste ?', size: portes.length ? 'md' : 'sm',
-          message: 'Archivage logique (RG-14) : le poste « ' + p.poste + ' » reste consultable à la corbeille et l’opération est annulable' + (portes.length ? ' (les postes réaffectés retrouvent leur place).' : '.'),
+          message: 'Archivage logique : le poste « ' + p.poste + ' » reste consultable à la corbeille et l’opération est annulable' + (portes.length ? ' (les postes réaffectés retrouvent leur place).' : '.'),
           corps: corps, lire: choix ? function () { return choix.value || null; } : null,
           confirmLabel: portes.length ? 'Archiver et réaffecter' : 'Archiver', danger: true, requireMotif: true,
         }).then(function (rep) {
@@ -745,7 +745,7 @@
         droite.appendChild(carteRessources);
         dessinerRessources(carteRessources);
 
-        droite.appendChild(K.note('Le pied de page normalisé (dénomination, RCCM, IFU, utilisateur, date, identifiant du document) est <strong>obligatoire</strong> sur tout état (RG-12) : il ne se désactive pas.', { tone: 'info', icon: 'file-check-2' }));
+        droite.appendChild(K.note('Le pied de page normalisé (dénomination, RCCM, IFU, utilisateur, date, identifiant du document) est <strong>obligatoire</strong> sur tout état : il ne se désactive pas.', { tone: 'info', icon: 'file-check-2' }));
 
         grille.appendChild(droite);
         root.appendChild(host);
@@ -835,7 +835,7 @@
     function retirer(f) {
       U.confirm({
         title: 'Retirer « ' + f.libelle + ' » ?',
-        message: 'La ressource est archivée, non supprimée (RG-14) : elle reste restaurable depuis la corbeille. '
+        message: 'La ressource est archivée, non supprimée : elle reste restaurable depuis la corbeille. '
           + 'Les états édités après ce retrait ne la reprendront plus.',
         confirmLabel: 'Retirer', danger: true,
       }).then(function (ok) {
@@ -1302,7 +1302,7 @@
           { id: 'produits', label: 'Produits', badge: S.collection('produits').active().length,
             render: function () {
               /* LECTURE SEULE (option B, Direction, 11/11/2026) : le prix d'achat est VERSIONNÉ par le même moteur que les prestations (famille PRODUIT) mais il se change au
-                 « Référentiel produits » (« Changer le prix d'achat ») ou par l'import des prix d'achat ; ici, aucune commande d'écriture. Le prix de vente est DÉRIVÉ (RG-02). */
+                 « Référentiel produits » (« Changer le prix d'achat ») ou par l'import des prix d'achat ; ici, aucune commande d'écriture. Le prix de vente est DÉRIVÉ. */
               var jour = jourPrix(), hh = D.TARIFS.lire();
               /* LA LISTE « À VALORISER » (lot T5b) : les articles repris avec leur stock mais sans prix d'achat, lus à la source UNIQUE (`PR.produitsAValoriser`). */
               var aValoriser = {}, nbAValoriser = 0;
@@ -1319,7 +1319,7 @@
               var ETATS_PRODUIT = ['En vigueur', 'Proposition en attente', 'Changement à venir', 'Prix d’achat à valider', 'Sans prix en vigueur'];
               var peutOuvrir = global.SIGH.nav.can(S.session().role, global.SIGH.nav.get('m6-produits'));
               return el('div.space-y-3', { 'data-onglet-produits': '' }, [
-                nbAValoriser ? el('div', { 'data-produits-a-valoriser': String(nbAValoriser) }, [K.note('<strong>' + C.num(nbAValoriser) + ' produit(s) à valoriser</strong> : prix d’achat non renseigné. Ces articles ont été repris avec leur stock (RG-03) '
+                nbAValoriser ? el('div', { 'data-produits-a-valoriser': String(nbAValoriser) }, [K.note('<strong>' + C.num(nbAValoriser) + ' produit(s) à valoriser</strong> : prix d’achat non renseigné. Ces articles ont été repris avec leur stock '
                   + 'et ne se facturent pas tant qu’un premier prix n’est pas décidé. Le filtre « À valoriser » les liste ; le premier prix se propose au Référentiel produits (« Changer le prix d’achat »), puis la Directrice Administrative décide (Oui ou Non).', { tone: 'warning', icon: 'triangle-alert' })]) : null,
                 K.note('<strong>Lecture seule.</strong> RG-02 : un médicament se facture au <strong>prix d’achat, sans marge</strong> ; son prix de vente est <strong>dérivé</strong> du prix d’achat en vigueur. '
                   + 'Le prix d’achat se versionne par date d’effet comme un prix de prestation (une pièce déjà émise garde le prix de sa date) et se change <strong>au Référentiel produits</strong> '
@@ -1641,7 +1641,7 @@
           } },
         ], lignes, { nom: 'parametres-clinique', titre: 'Paramètres de clinique' });
         carteParam.appendChild(U.card('Paramètres de clinique (datés)', el('div.space-y-3', null, [
-          K.note('Le préavis de péremption (RG-05) et les tranches de la balance âgée des créances sont des paramètres de la clinique, <strong>en base</strong> : '
+          K.note('Le préavis de péremption et les tranches de la balance âgée des créances sont des paramètres de la clinique, <strong>en base</strong> : '
             + 'une nouvelle valeur s’applique à partir de sa date d’effet, l’ancienne reste lisible ; alertes, tableaux de bord et états lisent la valeur en vigueur à leur date. '
             + 'Les bornes sont une proposition à valider. Réglage de la clinique, posé à la mère, jamais envoyé aux téléphones.'
             + (peut ? '' : ' Votre profil consulte sans régler (droit « Régler les paramètres de clinique » de la matrice).'), { tone: 'info', icon: 'calendar-clock' }),
@@ -1676,7 +1676,7 @@
             var w = f.collect(); if (!w) return;
             var r = PC.annuler(v.id, w.motif);
             if (!r.ok) { U.toast('Annulation refusée (' + r.code + ') : ' + r.motif, { type: 'error', detail: r.geste || '' }); return; }
-            m.close(); dessinerParametresClinique(); U.toast('Version à venir annulée (archivée, RG-14).', { type: 'success' });
+            m.close(); dessinerParametresClinique(); U.toast('Version à venir annulée (archivée).', { type: 'success' });
           } }, 'Annuler la version'),
         ] });
       }
@@ -1744,7 +1744,7 @@
             }),
             el('p.mt-1.text-xs.text-slate-500', {
               text: divergents + ' article(s) sur ' + produits.length + ' présentent un prix de vente différent du CUMP. '
-                + 'Tant que RG-02 s’applique — médicaments au prix d’achat, sans marge — les deux valorisations coïncident. '
+                + 'Tant que les médicaments sont facturés au prix d’achat, sans marge, les deux valorisations coïncident. '
                 + 'Elles divergeront le jour où une marge sera appliquée à un article hors médicament.',
             }),
           ]),
@@ -1808,7 +1808,7 @@
         { label: 'Documents sources', value: C.num(D.SOURCES_VERITE.length), icon: 'file-check-2', tone: 'navy' },
         { label: 'Intégrés au système', value: C.num(D.SOURCES_VERITE.filter(function (s) { return s.statut.indexOf('Intégré') === 0; }).length), icon: 'check-circle-2', tone: 'success' },
         { label: 'À importer', value: C.num(D.SOURCES_VERITE.filter(function (s) { return s.statut.indexOf('À') === 0; }).length), icon: 'upload', tone: 'warning' },
-        { label: 'Règles de gestion', value: '14', icon: 'scale', tone: 'info', hint: 'RG-01 à RG-14' },
+        { label: 'Règles de gestion', value: '14', icon: 'scale', tone: 'info', hint: 'Toutes les règles en vigueur' },
       ]));
 
       /* Matrice document → système */
@@ -1926,7 +1926,7 @@
    * il ouvre la modale de portée (date d'effet, motif) et crée une version.
    * « Valider » est réservé à la Direction, à la DAF et à l'administrateur.
    * ----------------------------------------------------------------------- */
-  var CHAMPS_FISCAUX = ['forme', 'ifu', 'rccm', 'autorisation', 'bp', 'devise', 'codeDevise', 'regimeTva'];
+  var CHAMPS_FISCAUX = ['forme', 'ifu', 'rccm', 'autorisation', 'bp', 'devise', 'codeDevise', 'regimeTva', 'coordonneesBancaires'];
   function tableVersionsIdentite() {
     var versions = S.collection('identiteLegale').active().slice()
       .sort(function (a, b) { return (b.version || 0) - (a.version || 0); });
@@ -1968,7 +1968,7 @@
     description: 'Identité fiscale de l’établissement (vérifiée et validée), numérotation des documents et calendrier des obligations.',
     regle: 'L’identité légale se <strong>vérifie et se valide</strong> à la première configuration, puis se modifie par <strong>versions datées</strong> : '
       + 'une pièce émise garde l’en-tête de sa date. La validation appartient à la Direction ou à l’administrateur système ; '
-      + 'elle est journalisée (RG-12) et ne modifie aucune valeur.',
+      + 'elle est journalisée et ne modifie aucune valeur.',
     render: function (root) {
       peindre();
       return null;
@@ -1994,7 +1994,9 @@
         { name: 'devise', label: 'Devise', type: 'text', col: 'third', value: I.devise },
         { name: 'codeDevise', label: 'Code ISO de la devise', type: 'text', col: 'third', value: I.codeDevise },
         { name: 'regimeTva', label: 'Régime de TVA', type: 'text', col: 'third', value: I.regimeTva || 'Taux normal 18 %',
-          help: 'Porté tel qu’affiché ; le MECeF applique l’exonération relevée sur la facture de référence (divergence signalée, E2272).' },
+          help: 'Porté tel qu’affiché ; le MECeF applique l’exonération relevée sur la facture de référence.' },
+        { name: 'coordonneesBancaires', label: 'Coordonnées bancaires (facultatif)', type: 'text', col: 'full', value: I.coordonneesBancaires || '',
+          help: 'Banque, guichet, numéro de compte, clé RIB et domiciliation, tels que sur le relevé d’identité bancaire de la clinique. Vide par défaut ; imprimé en pied de la facture normalisée s’il est renseigné.' },
       ], {});
       var actions = el('div.mt-4.flex.flex-wrap.gap-2', null, [
         K.commande('Enregistrer', {
@@ -2023,7 +2025,7 @@
         { type: 'Facture normalisée', prefixe: 'FN-' + anneeNum + '-', format: 'FN-AAAA-NNNNN', sequence: 'Strictement séquentielle' },
         { type: 'Facture pro-forma', prefixe: 'PRO-' + anneeNum + '-', format: 'PRO-AAAA-NNNNN', sequence: 'Indépendante' },
         { type: 'Avoir', prefixe: 'AV-' + anneeNum + '-', format: 'AV-AAAA-NNNN', sequence: 'Strictement séquentielle' },
-        { type: 'Dossier patient', prefixe: 'CNT', format: 'CNT/[n°]/[AA]', sequence: 'Par année civile (RG-01)' },
+        { type: 'Dossier patient', prefixe: 'CNT', format: 'CNT/[n°]/[AA]', sequence: 'Par année civile' },
         { type: 'Bon de commande', prefixe: 'BC-' + anneeNum + '-', format: 'BC-AAAA-NNNN', sequence: 'Par exercice' },
         { type: 'Bon d’expression de besoins', prefixe: 'BEB-' + anneeNum + '-', format: 'BEB-AAAA-NNNN', sequence: 'Par exercice' },
         { type: 'Bulletin de paie', prefixe: 'BP-', format: 'BP-NNNNN', sequence: 'Par période de paie' },
@@ -2332,16 +2334,16 @@
 
       var NOTIFS = [
         { id: 'admission', libelle: 'Nouvelle admission', detail: 'Alerte à l’admission d’un patient', dest: 'Infirmiers, Direction médicale', app: true, sms: false, mail: false },
-        { id: 'sortie', libelle: 'Sortie d’hospitalisation', detail: 'Alerte à la caisse pour vérification du solde (RG-06)', dest: 'Caisse, Infirmiers', app: true, sms: false, mail: false },
+        { id: 'sortie', libelle: 'Sortie d’hospitalisation', detail: 'Alerte à la caisse pour vérification du solde', dest: 'Caisse, Infirmiers', app: true, sms: false, mail: false },
         { id: 'rupture', libelle: 'Rupture de stock', detail: 'Produit passant sous le seuil d’alerte', dest: 'Gestionnaire de stock, Pharmacie', app: true, sms: true, mail: false },
-        { id: 'peremption', libelle: 'Péremption proche', detail: 'Lot arrivant à échéance sous 90 jours (RG-05)', dest: 'Pharmacie, Gestionnaire de stock', app: true, sms: false, mail: false },
+        { id: 'peremption', libelle: 'Péremption proche', detail: 'Lot arrivant à échéance sous 90 jours', dest: 'Pharmacie, Gestionnaire de stock', app: true, sms: false, mail: false },
         { id: 'resultat', libelle: 'Résultat de laboratoire disponible', detail: 'Notification au médecin prescripteur', dest: 'Médecins', app: true, sms: true, mail: false },
         { id: 'facture', libelle: 'Facture générée', detail: 'Notification à la caisse et à la comptabilité', dest: 'Caisse, Comptabilité', app: true, sms: false, mail: false },
-        { id: 'commande', libelle: 'Commande à valider', detail: 'Demande de validation (RG-04)', dest: 'Directrice Administrative', app: true, sms: false, mail: true },
+        { id: 'commande', libelle: 'Commande à valider', detail: 'Demande de validation', dest: 'Directrice Administrative', app: true, sms: false, mail: true },
         { id: 'paie', libelle: 'Paie à valider', detail: 'Soumission des bulletins à la Direction', dest: 'Direction', app: true, sms: false, mail: true },
-        { id: 'carte', libelle: 'Carte d’assurance expirée', detail: 'Alerte à la facturation (RG-09)', dest: 'Caisse', app: true, sms: false, mail: false },
+        { id: 'carte', libelle: 'Carte d’assurance expirée', detail: 'Alerte à la facturation', dest: 'Caisse', app: true, sms: false, mail: false },
         { id: 'mecef', libelle: 'Facture MECeF rejetée', detail: 'Anomalie fiscale à corriger', dest: 'Caisse, Comptabilité', app: true, sms: false, mail: true },
-        { id: 'securite', libelle: 'Tentative de connexion infructueuse', detail: 'Alerte de sécurité (RG-12)', dest: 'Administrateur système', app: true, sms: false, mail: true },
+        { id: 'securite', libelle: 'Tentative de connexion infructueuse', detail: 'Alerte de sécurité', dest: 'Administrateur système', app: true, sms: false, mail: true },
         { id: 'sauvegarde', libelle: 'Échec de sauvegarde', detail: 'Alerte technique', dest: 'Administrateur système', app: true, sms: true, mail: true },
       ];
 
@@ -3244,7 +3246,7 @@
       host.appendChild(U.kpiGrid([
         { label: 'Fiches archivées', value: C.num(rows.length), icon: 'trash-2', tone: rows.length ? 'warning' : 'success' },
         { label: 'Modules concernés', value: C.num(Object.keys(modules).length), icon: 'layers', tone: 'info' },
-        { label: 'Suppression définitive', value: 'Impossible', icon: 'shield-check', tone: 'success', hint: 'RG-14 — archivage logique' },
+        { label: 'Suppression définitive', value: 'Impossible', icon: 'shield-check', tone: 'success', hint: 'Archivage logique' },
       ]));
 
       host.appendChild(K.note('<strong>RG-14</strong> — aucune donnée n’est jamais supprimée physiquement. '
@@ -3302,7 +3304,7 @@
       U.confirm({
         title: 'Restaurer « ' + r.libelle + ' » ?',
         message: 'La fiche réapparaîtra dans ' + r.entite + ' (' + r.module + ') et redeviendra modifiable. '
-          + 'La restauration est journalisée (RG-12).',
+          + 'La restauration est journalisée.',
         confirmLabel: 'Restaurer',
       }).then(function (ok) {
         if (!ok) return;
@@ -3529,7 +3531,7 @@
               el('p.mb-1.text-xs.font-semibold.uppercase.tracking-wide.text-slate-500', { text: 'Aperçu du texte' }),
               apercu,
             ]),
-            K.note('Le certificat sera numéroté, archivé au dossier du patient et journalisé (RG-12). '
+            K.note('Le certificat sera numéroté, archivé au dossier du patient et journalisé. '
               + 'Il porte l’en-tête officielle et la signature du praticien.', { tone: 'info' }),
           ]),
           footer: [
@@ -3562,7 +3564,7 @@
       function annuler(r) {
         U.confirm({
           title: 'Annuler le certificat ' + r.numero + ' ?',
-          message: 'Le certificat est archivé, non supprimé (RG-14) : il reste au registre et restaurable. '
+          message: 'Le certificat est archivé, non supprimé : il reste au registre et restaurable. '
             + 'Un certificat déjà remis au patient garde sa valeur — l’annulation doit être motivée.',
           confirmLabel: 'Annuler le certificat', danger: true, requireMotif: true,
         }).then(function (ok) {
@@ -3657,7 +3659,7 @@
     if (!v) return;
     modaleMotifAnnulation({
       titre: 'Annuler la version à venir de ' + o.code, sousTitre: o.libelle,
-      explication: 'La version du ' + C.dateFR(v.dateEffet) + ' (' + resumeVersion(v) + ') est archivée avec son motif (RG-14) ; la version précédente est rouverte ; '
+      explication: 'La version du ' + C.dateFR(v.dateEffet) + ' (' + resumeVersion(v) + ') est archivée avec son motif ; la version précédente est rouverte ; '
         + 'les échéances non payées à partir de cette date reviennent à l’ancienne, les payées ne bougent pas.',
       appliquer: function (motif) {
         var r = CF().annulerVersionAVenir({ code: o.code, motif: motif });
@@ -3842,7 +3844,7 @@
     var m = U.modal({
       title: 'Confirmer : ' + o.libelle, size: 'md',
       body: el('div.space-y-3', null, [
-        K.note('La confirmation est <strong>signée</strong> (votre compte, la date et l’heure), <strong>journalisée</strong> (RG-12) et <strong>versionnée par date</strong> : la version « à confirmer » part à l’historique, elle n’est pas réécrite.', { tone: 'info', icon: 'shield-check' }),
+        K.note('La confirmation est <strong>signée</strong> (votre compte, la date et l’heure), <strong>journalisée</strong> et <strong>versionnée par date</strong> : la version « à confirmer » part à l’historique, elle n’est pas réécrite.', { tone: 'info', icon: 'shield-check' }),
         f,
       ]),
       footer: [
@@ -3918,7 +3920,7 @@
   function annulerParametreUI(fiche, apres) {
     modaleMotifAnnulation({
       titre: 'Annuler la version à venir', sousTitre: fiche.libelle,
-      explication: 'La version du ' + C.dateFR(fiche.dateEffet) + ' (' + CF().resumeParametre(fiche) + ') est archivée avec son motif (RG-14) ; la version précédente reste en vigueur.',
+      explication: 'La version du ' + C.dateFR(fiche.dateEffet) + ' (' + CF().resumeParametre(fiche) + ') est archivée avec son motif ; la version précédente reste en vigueur.',
       appliquer: function (motif) {
         var r = CF().annulerParametreFiscal({ id: fiche.id, motif: motif });
         if (!r.ok) return r;
@@ -4177,10 +4179,10 @@
         ['Report d’échéance', 'Une échéance tombant un samedi ou un dimanche est reportée au jour ouvrable suivant.'],
         ['Déclaration préalable', C.num(cal.filter(function (e) { return e.declaration; }).length) + ' obligations exigent une déclaration avant paiement : elle est signalée à l’échéance.'],
         ['Versions datées', 'Une obligation modifiée ou retirée garde sa version antérieure à l’historique ; les échéances payées ne bougent jamais.'],
-        ['Équilibre des écritures', 'RG-10 : aucune écriture ne se valide si le débit ne balance pas le crédit.'],
+        ['Équilibre des écritures', 'Aucune écriture ne se valide si le débit ne balance pas le crédit.'],
         ['Continuité de l’exercice', 'Le logiciel ne se clôture pas en fin d’année : verrouiller une période empêche d’y saisir, pas d’y lire.'],
         ['Valorisation des sorties', 'Paramétrable, prix de vente par défaut, conformément à l’annotation du 30/12/2024.'],
-        ['Journalisation', 'RG-12 : chaque paiement validé, chaque version et chaque validation porte son auteur et sa date.'],
+        ['Journalisation', 'Chaque paiement validé, chaque version et chaque validation porte son auteur et sa date.'],
       ], 'grid-cols-1')));
 
       host.appendChild(K.source('Précisions du comptable de la clinique (réunion du 19 août 2026), '
@@ -4325,6 +4327,31 @@
         return S.collection('typesPiece', { module: 'CFG', entite: 'type de pièce', prefix: 'TPC' });
       }
 
+      /* Lot PETITES-CORR, étape 6 : le sigle se compare à tout l'existant (actif et archivé) ; le sens est la direction émettrice. */
+      var SPEC_SIGLE = { champ: 'sigle', nom: 'libelle', sens: 'direction', module: 'CFG', entite: 'type de pièce' };
+      function typeUtilise(t) {
+        return S.collection('pieces', { module: 'M1', entite: 'pièce certifiante', prefix: 'PCE' }).all().some(function (p) { return p.typeId === t.id; });
+      }
+      function resoudreCollisions() {
+        var r = K.sigleResolution(col3().all(), SPEC_SIGLE, typeUtilise);
+        var liste = el('ul.text-sm.list-disc.pl-5');
+        r.plan.forEach(function (x) { liste.appendChild(el('li', { text: x.de + ' devient ' + x.vers + ' (' + x.nom + ')' })); });
+        U.confirm({
+          title: 'Résoudre les collisions de sigles',
+          message: 'Un type déjà utilisé par une pièce délivrée garde son sigle ; les autres reçoivent le sigle libre suivant. Aucune pièce délivrée n’est renumérotée.',
+          corps: liste, confirmLabel: 'Résoudre',
+        }).then(function (ok) {
+          if (!ok) return;
+          r.plan.forEach(function (x) {
+            col3().update(x.id, { sigle: x.vers, collision: null });
+            S.journaliserAcces({ action: 'Collision de sigle résolue', module: 'CFG', entite: 'type de pièce', reference: x.de + ' > ' + x.vers });
+          });
+          S.journaliserAcces({ action: 'Collisions de sigles résolues', module: 'CFG', entite: 'type de pièce', reference: String(r.plan.length) + ' sigle(s)' });
+          U.toast(r.plan.length + ' sigle(s) renommé(s).', { type: 'success' });
+          afficher();
+        });
+      }
+
       function champs() {
         return [
           { name: 'sigle', label: 'Sigle de référence', type: 'text', required: true },
@@ -4367,8 +4394,9 @@
           empty: 'Aucun type de pièce enregistré.',
           actions: [K.creer(col3(), champs(), {
             module: 'CFG', label: 'Nouveau type de pièce', titre: 'Type de pièce certifiante',
-            entite: 'Type de pièce', apres: afficher,
-          })].filter(Boolean),
+            entite: 'Type de pièce', apres: afficher, avant: K.avantSigleUnique(col3(), SPEC_SIGLE),
+          }), (collisions.length && K.droits && K.droits('CFG').editer)
+            ? K.btn('Résoudre les collisions', { variant: 'secondary', size: 'sm', icon: 'wand-sparkles', onclick: resoudreCollisions }) : null].filter(Boolean),
           columns: [
             { key: 'sigle', label: 'Sigle',
               render: function (r) {
@@ -4387,7 +4415,7 @@
               } },
           ],
           rowActions: K.actionsLigne(col3(), champs(), {
-            module: 'CFG', refresh: afficher,
+            module: 'CFG', refresh: afficher, avant: K.avantSigleUnique(col3(), SPEC_SIGLE),
             titre: function (r) { return r.libelle; },
             detail: function (r) {
               var t = r.tarifCode && D.tarif ? D.tarif(r.tarifCode) : null;
@@ -4960,6 +4988,26 @@
     },
   });
 
+  /* SYNCHRONISATION D'UN POSTE FILEUL (portage de SIGH-CBG, décision U 12 du 23/11/2026) : le lien avec la mère, le dernier échange, la file d'attente et les refus à traiter. Le
+     prototype ne synchronise rien : il le dit. Un poste sans mère travaille seul : ce n'est pas une panne. */
+  global.SIGH.screen('cfg-synchronisation', {
+    title: 'Synchronisation',
+    description: 'Lien avec la mère, dernier échange, file d’attente et refus à traiter.',
+    regle: 'Un refus de la mère <strong>se nomme</strong> : un code, un motif, le geste qui le corrige. Un poste <strong>sans mère</strong> travaille seul, ce n’est pas une panne. Les seuils sont des <strong>réglages en base</strong>.',
+    render: function (root) {
+      var el = C.el, hote = el('div.space-y-4');
+      hote.appendChild(U.kpiGrid([
+        { label: 'Lien avec la mère', value: 'Non mesuré', icon: 'link', tone: 'neutral' },
+        { label: 'Dernier échange', value: 'Aucun mesuré', icon: 'clock', tone: 'neutral' },
+        { label: 'File d’attente', value: 'Non mesurée', icon: 'list-ordered', tone: 'neutral' },
+        { label: 'Refus à traiter', value: 'Non mesurés', icon: 'triangle-alert', tone: 'neutral' },
+      ]));
+      hote.appendChild(K.note('Le prototype ne synchronise rien : cet écran ne mesure rien et le dit. Sur un poste fileul rattaché, il montre l’état du lien, le dernier échange réussi, les saisies en attente de la mère et les opérations refusées (code, motif, geste).', { tone: 'neutral', icon: 'info' }));
+      hote.appendChild(U.card('Opérations refusées par la mère', U.empty('Aucun refus mesuré.', { icon: 'inbox' })));
+      root.appendChild(hote); return null;
+    },
+  });
+
   /* ==========================================================================
    * ÉCHANGES ENTRE POSTES (MODE PAIR) — ADR-0006
    * --------------------------------------------------------------------------
@@ -5356,6 +5404,20 @@
   });
 
   /* ==========================================================================
+   * VALIDATIONS DE L'AIB (parité CBG, 29/11/2026) : le barème, la base de la retenue sur les factures fournisseurs, le branchement de l'IFU et les comptes de l'AIB. Chaque validation est une
+   * VERSION DATÉE de `parametresAib` (décideur, date de la décision, date d'effet, motif obligatoires). L'écran est porté au poste Flutter ; la maquette n'en tient pas un second exemplaire.
+   * ======================================================================== */
+  global.SIGH.screen('cfg-validations-aib', {
+    title: 'Validations de l’AIB',
+    description: 'Quatre validations : le barème de l’AIB, la base de la retenue sur les factures fournisseurs, le branchement de l’IFU de l’acheteur, les comptes de l’AIB.',
+    regle: 'Rien n’est écrasé : chaque validation ajoute une <strong>version datée</strong> (décideur, date de la décision, date d’effet, motif), journalisée. Le barème et ses taux restent ceux de l’écran « Barème de l’AIB ».',
+    render: function (root) {
+      root.appendChild(K.note('<strong>Écran porté au poste.</strong> Les validations de l’AIB (base, branchement de l’IFU, comptes) s’enregistrent au poste de la clinique ; le barème se règle à l’écran « Barème de l’AIB ».', { tone: 'info', icon: 'info' }));
+      return null;
+    },
+  });
+
+  /* ==========================================================================
    * BARÈME DE L'AIB PAR SITUATION DE L'ACHETEUR (Direction, 09/11/2026, lot A1)
    * --------------------------------------------------------------------------
    * L'écran ne contient AUCUN taux, AUCUNE date, AUCUN code de situation : il montre et écrit les collections `situationsAib` et `baremeAib`,
@@ -5433,7 +5495,7 @@
       function retirer(v) {
         U.confirm({
           title: 'Retirer cette version ?',
-          message: 'La version <strong>' + v.taux + ' %</strong> de « ' + libelleSituation(v.situation) + ' » (à compter du ' + C.dateFR(v.dateEffet) + ') est archivée, jamais supprimée (RG-14). '
+          message: 'La version <strong>' + v.taux + ' %</strong> de « ' + libelleSituation(v.situation) + ' » (à compter du ' + C.dateFR(v.dateEffet) + ') est archivée, jamais supprimée. '
             + 'Si elle était la plus récente, la version précédente est rouverte.',
           confirmLabel: 'Retirer', danger: true, requireMotif: true,
         }).then(function (r) {
@@ -5526,7 +5588,7 @@
           return { def: def, r: r, rec: rec };
         });
         return el('div.space-y-3', null, [
-          K.note('<strong>Qui supporte les 5 % : réglage non arrêté.</strong> Le texte officiel manque. Par défaut la clinique supporte le prélèvement (décision de la Direction du 09/11/2026). '
+          K.note('<strong>Qui supporte les 5 % : réglage non arrêté.</strong> Le texte officiel manque. Par défaut la clinique supporte le prélèvement (décision de la Direction). '
             + 'Aucun effet comptable n’en découle : la valeur à la date est portée par chaque vente et listée aux achats, l’AIB reste affiché comme un acompte imputable, sans écriture.', { tone: charge.ok && charge.arrete ? 'info' : 'warning', icon: 'scale' }),
           K.note('<strong>Branchement sur les achats : ' + (br.actif ? 'actif' : 'désactivé') + '.</strong> ' + (br.actif ? 'Le moteur écrit ce qui est listé à l’onglet « Achats à écrire ».'
             : 'Le moteur liste ce qu’il faudrait écrire et n’écrit rien. L’activation exige les deux comptes et la charge arrêtés, et un motif.'), { tone: br.actif ? 'success' : 'info', icon: 'plug' }),
@@ -5645,7 +5707,7 @@
           });
         }
         function annuler(x) {
-          U.confirm({ title: 'Annuler l’imputation ' + x.reference, message: 'L’imputation est archivée avec son motif (RG-14) ; l’opération redevient imputable.', confirmLabel: 'Annuler l’imputation', requireMotif: true }).then(function (rep) {
+          U.confirm({ title: 'Annuler l’imputation ' + x.reference, message: 'L’imputation est archivée avec son motif ; l’opération redevient imputable.', confirmLabel: 'Annuler l’imputation', requireMotif: true }).then(function (rep) {
             if (!rep || !String(rep.motif || '').trim()) return;
             var r = IA.annuler(x.id, rep.motif);
             if (!r.ok) { refuser(r); return; }
@@ -5779,6 +5841,46 @@
         root.appendChild(host);
         U.icons(root);
       }
+    },
+  });
+
+
+  /* ==========================================================================
+   * FICHES D'AIDE DE L'ASSISTANT (parité SIGH-CBG, 29/11/2026)
+   * --------------------------------------------------------------------------
+   * L'assistant (intentions « comment faire » et « c'est quoi ») ne répond JAMAIS de mémoire : il cite une fiche écrite et VALIDÉE, avec son validateur nommé
+   * et la date, sinon il dit « pas de fiche validée ». Le CONTENU des fiches est celui de la clinique : le logiciel n'en livre aucune. L'écran vivant est
+   * celui du poste (rédiger, valider par le geste réservé « fiches_aide_valider » sans jamais valider sa propre fiche, réviser, archiver) ; la maquette
+   * en montre la règle et la liste, sans simuler de validation.
+   * ======================================================================== */
+  global.SIGH.screen('cfg-fiches-aide', {
+    title: 'Fiches d’aide de l’assistant',
+    description: 'Rédiger, valider et archiver les fiches d’aide et de définition que l’assistant cite, avec la liste des fiches attendues et leur état.',
+    regle: 'L’assistant ne cite qu’une fiche <strong>VALIDÉE</strong>, avec son validateur nommé et la date. Celui qui écrit une fiche <strong>ne la valide pas</strong> ; une fiche validée '
+      + 'ne se réécrit pas (on la <strong>révise</strong>) ; rien n’est supprimé (archivage). La validation est un geste réservé de la fiche de rôle. Le contenu des fiches est celui de la clinique : '
+      + 'le logiciel n’en livre aucune.',
+    actions: function () { return []; },
+    render: function (root) {
+      var fiches = S.collection('fichesAide', { module: 'CFG', entite: 'fiche d’aide', prefix: 'FAI' }).active();
+      var validees = fiches.filter(function (f) { return f.statut === 'validee'; }).length;
+      var host = el('div.space-y-4');
+      host.appendChild(U.kpiGrid([
+        { label: 'Fiches', value: C.num(fiches.length), icon: 'book-open-text', tone: 'navy' },
+        { label: 'Validées (citées par l’assistant)', value: C.num(validees), icon: 'badge-check', tone: 'success' },
+        { label: 'En attente de validation', value: C.num(fiches.length - validees), icon: 'hourglass', tone: fiches.length - validees ? 'warning' : 'neutral' },
+      ]));
+      host.appendChild(K.note('Aucune fiche n’est livrée avec le logiciel. La Direction écrit les fiches de la clinique depuis le poste ; tant qu’aucune n’est validée, l’assistant répond « pas de fiche validée ».', { tone: 'info', icon: 'info' }));
+      host.appendChild(U.dataTable({
+        title: 'Fiches d’aide et de définition', rows: fiches, pageSize: 20, searchable: true,
+        columns: [
+          { key: 'titre', label: 'Titre' },
+          { key: 'type', label: 'Intention', render: function (f) { return f.type === 'definition' ? 'C’est quoi (définition)' : 'Comment faire (aide)'; } },
+          { key: 'statut', label: 'État', render: function (f) { return f.statut === 'validee' ? U.badge('Validée', 'success') : U.badge('En attente', 'warning'); } },
+          { key: 'validePar', label: 'Validée par', render: function (f) { return f.validePar || '—'; } },
+        ],
+      }));
+      root.appendChild(host);
+      U.icons(root);
     },
   });
 

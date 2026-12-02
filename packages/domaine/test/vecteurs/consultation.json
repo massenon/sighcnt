@@ -337,12 +337,12 @@
     }
    ],
    "onglets": [
-    "Tous les consultations282",
+    "Toutes les consultations282",
     "Archivés0"
    ],
    "cartes": [],
    "boutons": [
-    "Tous les consultations282",
+    "Toutes les consultations282",
     "Archivés0",
     "Colonnes affichées",
     "Exporter",
@@ -1574,7 +1574,7 @@
     {
      "label": "Valeur prescrite",
      "valeur": "1 733 385 FCFA",
-     "indice": "Au prix d’achat (RG-02)"
+     "indice": "Au prix d’achat"
     }
    ],
    "tables": [
@@ -10817,7 +10817,7 @@
     }
    },
    {
-    "nom": "imagerie sans tarif : la prescription PASSE (lot TARIF-FIX-2), sa ligne attend son prix à la caisse",
+    "nom": "imagerie sans tarif : la prescription PASSE, sa ligne attend son prix à la caisse",
     "entree": {
      "dossiers": [
       {
@@ -12661,7 +12661,7 @@
     }
    },
    {
-    "nom": "carte EXPIRÉE : tarif non assuré, facturation intégrale au patient (RG-09)",
+    "nom": "carte EXPIRÉE : tarif non assuré, facturation intégrale au patient",
     "entree": {
      "patients": [
       {
@@ -14812,7 +14812,7 @@
     }
    },
    {
-    "nom": "imagerie sans tarif : PRESCRITE (lot TARIF-FIX-2), ligne « prix à définir » nommée, totaux nuls, pièce en attente de prix",
+    "nom": "imagerie sans tarif : PRESCRITE, ligne « prix à définir » nommée, totaux nuls, pièce en attente de prix",
     "entree": {
      "patients": [
       {
@@ -15303,7 +15303,7 @@
     }
    },
    {
-    "nom": "acte et analyse sans prix : PRESCRITS (lot TARIF-FIX-2), lignes « prix à définir » nommées, jamais 0",
+    "nom": "acte et analyse sans prix : PRESCRITS, lignes « prix à définir » nommées, jamais 0",
     "entree": {
      "patients": [
       {
@@ -17050,7 +17050,7 @@
     }
    },
    {
-    "nom": "acte sans prix au catalogue : ligne « à valider », « prix à définir » nommé, montant NON CALCULABLE (nul, lot TARIF-FIX-2)",
+    "nom": "acte sans prix au catalogue : ligne « à valider », « prix à définir » nommé, montant NON CALCULABLE (nul)",
     "entree": {
      "patients": [
       {

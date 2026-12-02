@@ -80,6 +80,17 @@ void main() {
     expect(semence.length, datee.length);
   });
 
+  test('coordonnées bancaires : facultatives, nulles par défaut (aucune banque inventée), relues de la fiche de la date, un blanc vaut absent', () {
+    expect(IdentiteImprimee.semence.coordonneesBancaires, isNull);
+    expect(champsIdentiteLegale, contains('coordonneesBancaires'));
+    expect(IdentiteImprimee.semence.fiche.containsKey('coordonneesBancaires'), isTrue);
+    expect(IdentiteImprimee.depuisFiche({'nom': 'X'}).coordonneesBancaires, isNull);
+    expect(IdentiteImprimee.depuisFiche({'coordonneesBancaires': '   '}).coordonneesBancaires, isNull);
+    final v = IdentiteImprimee.depuisFiche({'coordonneesBancaires': ' Banque X, guichet 01, compte 123 '});
+    expect(v.coordonneesBancaires, 'Banque X, guichet 01, compte 123');
+    expect(v.fiche['coordonneesBancaires'], 'Banque X, guichet 01, compte 123');
+  });
+
   test(
       'le total d’un état est REFAIT depuis les lignes imprimées, jamais fourni',
       () {

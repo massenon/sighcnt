@@ -1,11 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sigh_domaine/sigh_domaine.dart';
 import 'package:sigh_poste/core/config_poste.dart';
 import 'package:sigh_poste/core/donnees_navigation.dart';
 import 'package:sigh_poste/core/parametres_poste.dart';
+import 'package:sigh_poste/core/port_mere.dart';
 import 'package:sigh_poste/donnees/magasin.dart';
 import 'package:sigh_poste/kit/kit.dart';
 import 'package:sigh_poste/main.dart';
@@ -62,6 +64,7 @@ class FauxMrc extends MrcSources {
   MrcValeur<String> ecoute = const MrcValeur.de('127.0.0.1 (boucle locale)');
   bool projection = false;
   List<String> adresses = const [];
+  List<MrcInterface>? interfaces;
   Set<String> injoignables = {};
   MrcValeur<int> schema = const MrcValeur.indisponible('schéma de la mère inconnu');
   Map<String, int> schemas = {};
@@ -97,6 +100,12 @@ class FauxMrc extends MrcSources {
   MrcValeur<bool> serviceEnMarche() => MrcValeur.de(enMarche);
   @override
   MrcValeur<int> port() => const MrcValeur.de(8099);
+  MrcValeur<String> sourcePortV = const MrcValeur.indisponible('ce poste ne lit pas la configuration de la clinique');
+  RefusPortMere? refusPortV;
+  @override
+  MrcValeur<String> sourcePort() => sourcePortV;
+  @override
+  RefusPortMere? refusPort() => refusPortV;
   @override
   MrcValeur<String> adresseAdmin() => const MrcValeur.de('http://127.0.0.1:8099');
   @override
@@ -139,6 +148,8 @@ class FauxMrc extends MrcSources {
 
   @override
   Future<List<String>> adressesLocales() async => adresses;
+  @override
+  Future<List<MrcInterface>> interfacesLocales() async => interfaces ?? await super.interfacesLocales();
   @override
   Future<MrcResultat> testerAcces(String hote, int port) async {
     appels.add('test:$hote:$port');
@@ -289,7 +300,7 @@ void main() {
       expect(bouton('Actualiser'), findsOneWidget);
     });
 
-    cas('un rôle qui n’administre pas la mère ne lit RIEN du service (RG-13)', (t) async {
+    cas('un rôle qui n’administre pas la mère ne lit RIEN du service', (t) async {
       final f = FauxMrc(etatV: etat(), santeV: sante([]));
       Mrc.fabrique = (_) => f;
       addTearDown(() => Mrc.fabrique = null);
@@ -357,6 +368,17 @@ void main() {
   });
 
   group('mere-reseau', () {
+    test('l’origine des adresses se lit de la sortie du système (Windows : PrefixOrigin ; Linux : drapeau dynamic), jamais devinée', () {
+      expect(mrcOriginesWindows('192.168.1.20;Dhcp\r\n10.0.0.5;Manual\r\n127.0.0.1;WellKnown\r\n169.254.1.1;WellKnown\r\n'), {'192.168.1.20': 'dhcp', '10.0.0.5': 'fixe'});
+      expect(
+          mrcOriginesLinux(
+              '1: lo    inet 127.0.0.1/8 scope host lo\n2: eth0    inet 192.168.1.20/24 brd 192.168.1.255 scope global dynamic noprefixroute eth0\n3: eth1    inet 10.0.0.5/24 brd 10.0.0.255 scope global eth1\n'),
+          {'192.168.1.20': 'dhcp', '10.0.0.5': 'fixe'});
+      expect(mrcOriginesWindows(''), isEmpty);
+      expect(mrcAdresseASaisir('192.168.1.20', 9000), 'http://192.168.1.20:9000');
+      expect(portMereParDefaut, 9000, reason: 'le port du service de la mère en production');
+    });
+
     cas('postes joignables d’après le dernier contact ; l’écoute sur la boucle locale est dite en danger', (t) async {
       final ms = auj.millisecondsSinceEpoch;
       final f = FauxMrc(
@@ -364,36 +386,106 @@ void main() {
             appareil('u1', 'Caisse', contact: ms - 5 * 60000),
             appareil('u2', 'Réception', contact: ms - 50 * 60000),
             appareil('u3', 'Ancien', contact: ms, etat: 'revoque'),
-            appareil('m1', 'Dr Yeni', contact: ms, role: 'mobile'),
+            appareil('m1', 'Dr Yoro', contact: ms, role: 'mobile'),
           ]),
           santeV: sante([]))
         ..adresses = ['192.168.1.20'];
       await ouvrir(t, 'mere-reseau', f);
       expect(kpi(t, 'Postes joignables'), '1 sur 2', reason: 'ni le poste révoqué ni le mobile ne comptent');
       expect(indice(t, 'Postes joignables'), contains('pas un test réseau'));
-      expect(kpi(t, 'Adresse locale'), '192.168.1.20');
+      expect(kpi(t, 'Adresses IPv4'), '1');
       expect(kpi(t, 'Port'), '8099');
+      expect(kpi(t, 'Service'), 'À l’écoute sur cette machine seulement', reason: 'le service répond, mais sur la boucle locale seulement');
       expect(find.textContaining('n’écoute que sur 127.0.0.1 (boucle locale)'), findsOneWidget);
       expect(find.textContaining('localport=8099'), findsOneWidget);
+      expect(find.textContaining('profile=private'), findsOneWidget, reason: 'la règle de pare-feu vise le profil Privé');
     });
 
-    cas('aucune interface : « non disponible », pas une adresse inventée', (t) async {
+    cas('le port affiche sa SOURCE ; un port pris est un refus NOMMÉ à l’écran, avec le geste ; la règle de pare-feu porte le nom posé par l’installateur', (t) async {
+      final f = FauxMrc(etatV: etat(), santeV: sante([]))
+        ..ecoute = const MrcValeur.de('0.0.0.0 (tout le réseau local)')
+        ..sourcePortV = const MrcValeur.de('réglé par l’installation')
+        ..refusPortV = refusPortOccupeDe(8099);
+      await ouvrir(t, 'mere-reseau', f);
+      expect(kpi(t, 'Port'), '8099');
+      expect(indice(t, 'Port'), 'réglé par l’installation');
+      expect(find.byKey(const Key('reseau:refus-port')), findsOneWidget);
+      expect(find.textContaining('PORT_OCCUPE : le port 8099 est déjà pris'), findsOneWidget);
+      expect(find.textContaining('netstat -ano | findstr :8099'), findsOneWidget);
+      expect(find.textContaining('name="SIGH-CNT, poste mère (port 8099)"'), findsOneWidget);
+      f
+        ..sourcePortV = const MrcValeur.de('par défaut, à valider')
+        ..refusPortV = null;
+      await ouvrir(t, 'mere-reseau', f);
+      expect(indice(t, 'Port'), 'par défaut, à valider');
+      expect(find.byKey(const Key('reseau:refus-port')), findsNothing);
+    });
+
+    cas('la LISTE des adresses : l’adresse complète à saisir (http://ip:port) et un « Copier » par adresse ; l’origine DHCP est dite « adresse non fixe »', (t) async {
+      final f = FauxMrc(etatV: etat(), santeV: sante([]))
+        ..ecoute = const MrcValeur.de('0.0.0.0 (tout le réseau local)')
+        ..interfaces = const [
+          MrcInterface(nom: 'Ethernet', adresse: '192.168.1.20', origine: 'dhcp'),
+          MrcInterface(nom: 'Wi-Fi', adresse: '10.0.0.5', origine: 'fixe'),
+          MrcInterface(nom: 'Ethernet 2', adresse: '169.254.10.2'),
+        ];
+      await ouvrir(t, 'mere-reseau', f);
+      expect(kpi(t, 'Service'), 'À l’écoute');
+      expect(kpi(t, 'Adresses IPv4'), '3');
+      expect(find.text('http://192.168.1.20:8099'), findsOneWidget);
+      expect(find.text('http://10.0.0.5:8099'), findsOneWidget);
+      expect(find.text('http://169.254.10.2:8099'), findsNothing, reason: 'une adresse automatique n’est pas proposée aux autres postes');
+      expect(find.text('Adresse non fixe (DHCP)'), findsOneWidget);
+      expect(find.text('Adresse fixe'), findsOneWidget);
+      expect(find.textContaining('aucun serveur DHCP joint'), findsOneWidget);
+      expect(find.byKey(const Key('reseau:copier:192.168.1.20')), findsOneWidget);
+      expect(find.byKey(const Key('reseau:copier:10.0.0.5')), findsOneWidget);
+      expect(find.byKey(const Key('reseau:copier:169.254.10.2')), findsNothing);
+      String? copie;
+      t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') copie = (call.arguments as Map)['text'] as String?;
+        return null;
+      });
+      addTearDown(() => t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+      await toucher(t, find.byKey(const Key('reseau:copier:192.168.1.20')));
+      expect(copie, 'http://192.168.1.20:8099');
+      expect(find.textContaining('n’écoute que sur'), findsNothing);
+    });
+
+    cas('le service ne répond pas sur la boucle locale : « N’écoute pas », refus nommé mere_injoignable', (t) async {
+      final f = FauxMrc(etatV: etat(), santeV: sante([]))
+        ..adresses = ['192.168.1.20']
+        ..injoignables = {'127.0.0.1'};
+      await ouvrir(t, 'mere-reseau', f);
+      expect(kpi(t, 'Service'), 'N’écoute pas');
+      expect(indice(t, 'Service'), contains('mere_injoignable'));
+    });
+
+    cas('aucune interface : « non disponible », pas une adresse inventée ; refus nommé', (t) async {
       final f = FauxMrc(etatV: etat(), santeV: sante([]));
       await ouvrir(t, 'mere-reseau', f);
-      expect(kpi(t, 'Adresse locale'), 'non disponible');
-      expect(indice(t, 'Adresse locale'), contains('aucune interface'));
+      expect(kpi(t, 'Adresses IPv4'), 'non disponible');
+      expect(indice(t, 'Adresses IPv4'), contains('AUCUNE_ADRESSE_RESEAU'));
+      expect(find.textContaining('http://'), findsNothing);
     });
 
-    cas('« Tester depuis un poste » teste chaque adresse et dit lesquelles ne répondent pas', (t) async {
+    cas('« Tester depuis cette machine » appelle le service sur la boucle locale puis sur chaque adresse, et dit lesquelles ne répondent pas', (t) async {
       final f = FauxMrc(etatV: etat(), santeV: sante([]))
         ..adresses = ['192.168.1.20']
         ..injoignables = {'192.168.1.20'};
       await ouvrir(t, 'mere-reseau', f);
-      await toucher(t, bouton('Tester depuis un poste'));
+      f.appels.clear();
+      await toucher(t, bouton('Tester depuis cette machine'));
       expect(f.appels.where((a) => a.startsWith('test:')), ['test:127.0.0.1:8099', 'test:192.168.1.20:8099']);
       expect(find.textContaining('Joignable : 127.0.0.1:8099 répond'), findsOneWidget);
-      expect(find.textContaining('Injoignable : 192.168.1.20:8099 ne répond pas'), findsOneWidget);
-      expect(find.textContaining('lancé depuis CE serveur'), findsOneWidget);
+      expect(find.textContaining('Injoignable (mere_injoignable) : 192.168.1.20:8099 ne répond pas'), findsOneWidget);
+    });
+
+    cas('aucun bandeau explicatif : ni « Ce que cet écran ne vérifie pas », ni texte d’aide sous le pare-feu', (t) async {
+      final f = FauxMrc(etatV: etat(), santeV: sante([]))..adresses = ['192.168.1.20'];
+      await ouvrir(t, 'mere-reseau', f);
+      expect(find.textContaining('Ce que cet écran ne vérifie pas'), findsNothing);
+      expect(find.textContaining('Exemple Windows à adapter'), findsNothing);
     });
 
     cas('renouveler le certificat : refusé, la cause est nommée (pas de TLS)', (t) async {
@@ -475,7 +567,7 @@ void main() {
       expect(find.text('Critique'), findsOneWidget);
       expect(find.text('À surveiller'), findsOneWidget);
       expect(find.text('Inconnue'), findsOneWidget);
-      expect(find.text('Admin, DAF'), findsNWidgets(3), reason: 'destinataires = rôles auxquels le manifeste ouvre l’écran (RG-13)');
+      expect(find.text('Admin, DAF'), findsNWidgets(3), reason: 'destinataires = rôles auxquels le manifeste ouvre l’écran');
       expect(find.text('non disponible'), findsWidgets, reason: 'le moteur ne date pas l’ouverture');
     });
 
@@ -498,17 +590,39 @@ void main() {
   });
 
   group('mere-mise-en-service', () {
-    cas('cinq étapes numérotées ; l’état se lit sur les constats ; « non vérifié » ne compte pas comme fait', (t) async {
+    cas('cinq étapes numérotées ; l’état se lit sur les constats : « Vérifié » ou « À corriger », plus jamais « À faire » ni « Non vérifié »', (t) async {
       final f = FauxMrc(etatV: etat(), santeV: sante([]))
         ..constatsV = {'identite': null, 'administrateur': true, 'jeu_depart': false, 'activation': true, 'appairage': false};
       await ouvrir(t, 'mere-mise-en-service', f);
-      expect(kpi(t, 'Étapes faites'), '2 sur 5');
+      expect(kpi(t, 'Étapes vérifiées'), '2 sur 5');
       for (final e in mrcEtapes) {
         expect(find.text(e.libelle), findsOneWidget);
       }
-      expect(find.text('Non vérifié'), findsOneWidget);
-      expect(find.text('Fait'), findsNWidgets(2));
-      expect(find.text('À faire'), findsNWidgets(2));
+      expect(find.text('Vérifié'), findsNWidgets(2));
+      expect(find.text('À corriger'), findsNWidgets(3));
+      expect(find.text('Non vérifié'), findsNothing);
+      expect(find.text('À faire'), findsNothing);
+      expect(find.text('Fait'), findsNothing);
+    });
+
+    cas('toutes les étapes contrôlées : cinq « Vérifié », aucun autre statut', (t) async {
+      final f = FauxMrc(etatV: etat(), santeV: sante([]))..constatsV = {for (final e in mrcEtapes) e.id: true};
+      await ouvrir(t, 'mere-mise-en-service', f);
+      expect(kpi(t, 'Étapes vérifiées'), '5 sur 5');
+      expect(find.text('Vérifié'), findsNWidgets(5));
+      expect(find.text('À corriger'), findsNothing);
+      expect(find.text('Bloquée'), findsNothing);
+    });
+
+    cas('une étape à corriger dit la cause et ne propose plus de « consigner » : l’état se contrôle, il ne se coche pas', (t) async {
+      final f = FauxMrc(etatV: etat(), santeV: sante([]))..constatsV = {'jeu_depart': false};
+      await ouvrir(t, 'mere-mise-en-service', f);
+      await toucher(t, bouton('Ouvrir').at(2));
+      expect(find.textContaining('Étape 3 : Jeu de départ'), findsOneWidget);
+      expect(find.textContaining('Un référentiel du jeu de départ est vide'), findsOneWidget);
+      expect(find.textContaining('Consigner'), findsNothing);
+      expect(find.textContaining('essentiels'), findsNothing);
+      expect(f.appels.where((a) => a.startsWith('consigner')), isEmpty);
     });
 
     cas('une étape bloquée refuse de s’ouvrir en nommant son prérequis', (t) async {
@@ -518,27 +632,6 @@ void main() {
       await toucher(t, bouton('Ouvrir').last);
       expect(find.textContaining('Étape 5 « Premier appairage » bloquée'), findsOneWidget);
       expect(find.textContaining('étape 4 « Activation du mode mère »'), findsOneWidget);
-    });
-
-    cas('« essentiels seulement » exige la phrase EXACTE ; le choix est consigné au nom de l’agent', (t) async {
-      final f = FauxMrc(etatV: etat(), santeV: sante([]))..constatsV = {'jeu_depart': false};
-      await ouvrir(t, 'mere-mise-en-service', f);
-      await toucher(t, bouton('Ouvrir').at(2));
-      expect(find.textContaining('Étape 3 : Jeu de départ'), findsOneWidget);
-      await toucher(t, bouton('Consigner : essentiels seulement'));
-      final ok = bouton('Consigner').last;
-      expect(t.widget<BoutonSigh>(ok).onPressed, isNull);
-      await t.enterText(find.byKey(const Key('mrc-phrase')), 'vider');
-      await t.pump();
-      expect(t.widget<BoutonSigh>(ok).onPressed, isNull);
-      expect(f.appels.where((a) => a.startsWith('consigner')), isEmpty);
-      await t.enterText(find.byKey(const Key('mrc-phrase')), 'vider l’activité');
-      await t.pump();
-      await toucher(t, ok);
-      final consigne = f.appels.where((a) => a.startsWith('consigner')).single;
-      expect(consigne, startsWith('consigner:jeu_depart:essentiels:'));
-      expect(consigne.split(':').last, isNotEmpty, reason: 'aucune action anonyme (RG-12)');
-      expect(kpi(t, 'Étapes faites'), '1 sur 5');
     });
   });
 
@@ -632,7 +725,7 @@ void main() {
       expect(refus.length, 2);
       expect(refus[0], contains('Ligne 3'));
       expect(refus[0], contains('quantite'));
-      expect(refus[0], contains('RG-03'));
+      expect(refus[0], contains('stock ne peut jamais devenir négatif'));
       expect(refus[1], contains('Ligne 4'));
       expect(find.textContaining('Fichier refusé en entier : 2 ligne(s) fautive(s). Rien n’a été écrit.'), findsOneWidget);
       expect(m.collection('produits').toutes.length, avant, reason: 'la ligne A1, valide, n’est PAS écrite non plus');
@@ -698,22 +791,28 @@ void main() {
   });
 
   group('sources réelles', () {
-    test('mise en service : un choix consigné est relu, au nom de l’agent, et ne se duplique pas', () async {
+    test('mise en service : chaque étape est CONTRÔLÉE sur l’état réel du poste (jamais « à faire » ni « non vérifié ») ; aucun contrôle ne se coche', () async {
       final m = jeu();
       final s = MrcSourcesReelles(magasin: m, horloge: () => auj);
       var c = await s.constats(const ConfigPoste(mode: ModePoste.fileul), null);
-      expect(c['identite'], isNull, reason: 'aucune source : non vérifié');
-      expect(c['jeu_depart'], isFalse);
+      expect(c['identite'], isTrue, reason: 'l’identité en force porte dénomination, IFU de 13 chiffres, RCCM et devise');
+      expect(c['jeu_depart'], isTrue, reason: 'les référentiels du jeu sont en place');
       expect(c['activation'], isFalse);
-      expect(c['appairage'], isNull);
-      s.consigner('jeu_depart', choix: 'demonstration', par: 'TAKI Alimatou');
-      s.consigner('jeu_depart', choix: 'essentiels', par: 'TAKI Alimatou');
+      expect(c['appairage'], isFalse, reason: 'sans état de la mère, le contrôle échoue : jamais « vérifié »');
+      expect(c.values.every((v) => v != null), isTrue, reason: 'plus de constat « non vérifiable »');
       c = await s.constats(const ConfigPoste(mode: ModePoste.mere), etat(appareils: [appareil('u1', 'Caisse')]));
-      expect(c['jeu_depart'], isTrue);
       expect(c['appairage'], isTrue);
-      expect(m.collection('miseEnService').actives.length, 1);
-      expect(m.collection('miseEnService').actives.single['choix'], 'essentiels');
-      expect(s.consigner('inconnue', par: 'X').ok, isFalse);
+      // Un contrôle qui échoue : l'identité sans IFU, un référentiel vidé.
+      for (final f in m.collection('identiteLegale').actives) {
+        m.collection('identiteLegale').mettreAJour(f['id'], {'ifu': '123'});
+      }
+      for (final f in m.collection('rolesBase').actives.toList()) {
+        m.collection('rolesBase').mettreAJour(f['id'], {'statut': 'archive'});
+      }
+      c = await s.constats(const ConfigPoste(mode: ModePoste.mere), etat(appareils: [appareil('u1', 'Caisse')]));
+      expect(c['identite'], isFalse, reason: 'IFU de 3 chiffres');
+      expect(c['jeu_depart'], isFalse, reason: 'les rôles de base sont archivés');
+      expect(m.collection('miseEnService').toutes, isEmpty, reason: 'rien n’est consigné : l’état se lit, il ne s’écrit pas');
     });
 
     test('une source sans contrôleur refuse d’arrêter, de redémarrer ou de désactiver en nommant la cause', () async {
@@ -731,7 +830,7 @@ void main() {
       final service = ServiceMereLocal(ConfigMere(port: port, dbChemin: ':memory:', dossierSauvegardes: '/tmp/sigh-test-sauvegardes-mrc'));
       await service.demarrer();
       try {
-        final s = MrcSourcesReelles(magasin: jeu());
+        final s = MrcSourcesReelles(magasin: jeu(), ecouteReseau: false);
         expect(s.adresseEcoute().valeur, startsWith('127.0.0.1'));
         final externes = await s.adressesLocales();
         for (final a in externes) {

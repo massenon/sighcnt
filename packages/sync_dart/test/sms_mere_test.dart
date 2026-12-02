@@ -111,8 +111,8 @@ void main() {
     tmp = Directory.systemTemp.createTempSync('sigh-sms-');
     m = await Mere.creer(ConfigMere(port: 0, dbChemin: '${tmp.path}/mere.sqlite', relais: relais.base, secretRelais: secret, dossierSauvegardes: '${tmp.path}/s', cleBase64: base64.encode(cleDeTest())));
     sms = construire();
-    await fiche(m, 'patients', 'P1', {'nom': 'DOSSOU', 'prenom': 'Awa', 'telephone': '01 97 00 00 01', 'dateNaissance': '1990-11-17'});
-    await fiche(m, 'patients', 'P2', {'nom': 'KOUDJO', 'prenom': 'Paul', 'telephone': '0197000002', 'dateNaissance': '1975-05-05'});
+    await fiche(m, 'patients', 'P1', {'nom': 'DOSSOU', 'prenom': 'Awa', 'telephone': '01 97 00 00 01', 'dateNaissance': '1990-11-17', 'consentementSms': true});
+    await fiche(m, 'patients', 'P2', {'nom': 'KOUDJO', 'prenom': 'Paul', 'telephone': '0197000002', 'dateNaissance': '1975-05-05', 'consentementSms': true});
     await fiche(m, 'consultations', 'C1', {'patientId': 'P2', 'date': '2026-11-17T10:30', 'statut': 'planifiee', 'medecin': 'Dr SECRET', 'motif': 'paludisme'});
     await fiche(m, 'employes', 'E1', {'prenom': 'Koffi', 'nom': 'AGBO', 'telephone': '0197000003', 'dateNaissance': '1985-11-17', 'consentementSms': true});
     await fiche(m, 'employes', 'E2', {'prenom': 'Mina', 'nom': 'ZINSOU', 'telephone': '0197000004', 'dateNaissance': '1988-11-17'});

@@ -1,0 +1,41 @@
+{
+ "id": "m8-remboursements-caisse",
+ "module": "M8",
+ "domaine": "Financier",
+ "libelleManifeste": "Bons de retour et remboursements",
+ "acces": "ouvert",
+ "titre": "Bons de retour et remboursements",
+ "description": "Proposer, valider et payer les remboursements (retour de médicament, erreur de facturation, prise en charge tardive) ; alimenter la caisse depuis le coffre.",
+ "fil": [
+  "Accueil",
+  "Financier",
+  "Facturation & Caisse",
+  "Bons de retour et remboursements"
+ ],
+ "actions": [
+  "Tableau de bord facturation",
+  "Nouvelle facture",
+  "Facturation & Caisse"
+ ],
+ "regle": [],
+ "onglets": [],
+ "kpis": [
+  "Remboursements à effectuer",
+  "Bons à valider",
+  "Espèces de la session"
+ ],
+ "cartes": [],
+ "tableaux": [
+  "Bons de retour et d’avoir"
+ ],
+ "commandes": [
+  "Proposer un bon de retour",
+  "Approvisionner la caisse depuis le coffre",
+  "Valider",
+  "Refuser",
+  "Rembourser"
+ ],
+ "champs": [],
+ "nbTableaux": 1,
+ "nbKpis": 3
+}

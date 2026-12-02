@@ -22,6 +22,11 @@ ReglageSmsAuto _reglage(Map<String, Object?> j) => ReglageSmsAuto(
 
 List<Map<String, Object?>> _fiches(Object? l) => [for (final x in liste(l)) (x as Map).cast<String, Object?>()];
 
+/// ÉCART DÉCLARÉ (E5201, parité CBG, 29/11/2026) : la maquette présume qu'un dossier SANS le champ a consenti ; le domaine ne le présume plus (« non renseigné » = aucun SMS automatique). Les vecteurs
+/// de la maquette rejouent donc les dossiers sans champ comme CONSENTANTS explicites : la règle de calcul (heures, plafonds, textes) est celle de la maquette, le consentement est posé à part
+/// (voir le groupe « consentement à TROIS états »).
+List<Map<String, Object?>> _patientsConsentants(Object? l) => [for (final p in _fiches(l)) p.containsKey('consentementSms') ? p : {...p, 'consentementSms': true}];
+
 void main() {
   final cas = liste(lireVecteurs('sms_auto')['cas']);
 
@@ -34,7 +39,7 @@ void main() {
             maintenant: DateTime.parse('${e['maintenant']}:00'),
             reglage: _reglage((e['reglage'] as Map).cast<String, Object?>()),
             consultations: _fiches(e['consultations']),
-            patients: _fiches(e['patients']),
+            patients: _patientsConsentants(e['patients']),
             deces: _fiches(e['deces']),
             employes: _fiches(e['employes']),
             clinique: '${e['clinique']}',
@@ -70,7 +75,7 @@ void main() {
       expect(parFamillesJamaisMobile, contains('sms'));
       expect(parFamillesReglageDedie, contains('sms'));
       for (final cle in [smsCleRappelHeure, smsCleRappelHeureMatin, smsCleCalmeDebut, smsCleCalmeFin]) {
-        expect(definitionDeParametre(cle)!.defaut, smsHeureVide, reason: '$cle : semé VIDE (lot R49)');
+        expect(definitionDeParametre(cle)!.defaut, smsHeureVide, reason: '$cle : semé VIDE');
         expect(definitionDeParametre(cle)!.defaut, '');
       }
       expect(definitionDeParametre(smsCleAnniversaireHeure)!.defaut, 9);
@@ -97,7 +102,7 @@ void main() {
   group('rappel du matin même (Direction, 16/11/2026) : ce que les vecteurs ne disent pas (réglage RENSEIGNÉ : 18 h, 7 h, heures calmes 21 h à 7 h)', () {
     // Lot R49 : ces heures ne sont plus des défauts, elles sont posées EXPLICITEMENT (renseigné = l'ancien comportement).
     const ancien = ReglageSmsAuto(rappelHeure: 18, rappelHeureMatin: 7, calmeDebut: 21, calmeFin: 7);
-    const patient = {'id': 'P1', 'nom': 'DOSSOU', 'prenom': 'Awa', 'telephone': '01 97 00 00 01'};
+    const patient = {'id': 'P1', 'nom': 'DOSSOU', 'prenom': 'Awa', 'telephone': '01 97 00 00 01', 'consentementSms': true};
     Map<String, Object?> rdv(String date, {String id = 'C1', String statut = 'planifiee'}) =>
         {'id': id, 'patientId': 'P1', 'date': date, 'statut': statut, 'medecin': 'Dr SECRET', 'service': 'Maternité', 'motif': 'grossesse'};
     PlanSms plan(DateTime maintenant, List<Map<String, Object?>> rdvs, {ReglageSmsAuto reglage = ancien, Set<String> deposes = const {}}) => smsPlanifier(
@@ -156,7 +161,7 @@ void main() {
   });
 
   group('lot R49 : pas de restriction d\'heure (Direction, BL point 4), heures VIDES par défaut', () {
-    const patient = {'id': 'P1', 'nom': 'DOSSOU', 'prenom': 'Awa', 'telephone': '01 97 00 00 01'};
+    const patient = {'id': 'P1', 'nom': 'DOSSOU', 'prenom': 'Awa', 'telephone': '01 97 00 00 01', 'consentementSms': true};
     Map<String, Object?> rdv(String date, {String id = 'C1', String statut = 'planifiee'}) => {'id': id, 'patientId': 'P1', 'date': date, 'statut': statut, 'medecin': 'Dr SECRET', 'service': 'Maternité', 'motif': 'grossesse'};
     PlanSms plan(DateTime maintenant, List<Map<String, Object?>> rdvs, {ReglageSmsAuto reglage = const ReglageSmsAuto()}) => smsPlanifier(
         maintenant: maintenant, reglage: reglage, consultations: rdvs, patients: const [patient], deces: const [], employes: const [], clinique: 'Clinique', telephone: '+22901000000');
@@ -262,7 +267,7 @@ void main() {
     });
   });
 
-  group('consentement SMS tracé à l\'enregistrement (RG-12)', () {
+  group('consentement SMS tracé à l\'enregistrement', () {
     final t0 = DateTime(2026, 11, 16, 10);
     final t1 = DateTime(2026, 11, 17, 11);
 
@@ -288,6 +293,44 @@ void main() {
     test('une fiche d\'avant (sans consentement) est consentante pour un patient, non consentante pour le personnel', () {
       expect(smsTracerConsentement({}, {'nom': 'ancien'}, defautActif: true, maintenant: t0, par: 'x')['consentementSms'], true);
       expect(smsTracerConsentement({}, {'nom': 'ancien'}, defautActif: false, maintenant: t0, par: 'x')['consentementSms'], false);
+    });
+  });
+
+  group('consentement à TROIS états pour tous les SMS (E5201, parité CBG, 29/11/2026)', () {
+    final jour = DateTime(2026, 11, 16, 17);
+    PlanSms plan(Map<String, Object?> patient, {List<Map<String, Object?>> consultations = const [], List<Map<String, Object?>> employes = const []}) => smsPlanifier(
+        maintenant: jour,
+        reglage: const ReglageSmsAuto(),
+        consultations: consultations,
+        patients: [patient],
+        deces: const [],
+        employes: employes,
+        clinique: 'Clinique',
+        telephone: '+22901000000');
+    const rdv = {'id': 'C1', 'patientId': 'P1', 'date': '2026-11-17T10:30', 'statut': 'planifiee'};
+    Map<String, Object?> pat([Map<String, Object?> plus = const {}]) => {'id': 'P1', 'nom': 'DOSSOU', 'prenom': 'Awa', 'telephone': '01 97 00 00 01', 'dateNaissance': '1990-11-16', ...plus};
+
+    test('NON RENSEIGNÉ (champ absent, vide) : aucun SMS automatique, rendez-vous comme anniversaire, écarté et NOMMÉ ; jamais présumé consentant', () {
+      for (final vide in [<String, Object?>{}, {'consentementSms': null}, {'consentementSms': ''}]) {
+        final p = plan(pat(vide), consultations: [rdv]);
+        expect(p.envois, isEmpty, reason: '$vide');
+        expect(p.ecartes.map((e) => e.raison).toSet(), {'CONSENTEMENT_NON_RENSEIGNE'}, reason: '$vide');
+      }
+    });
+
+    test('REFUSÉ : écarté sous son propre code (retiré), jamais confondu avec « non renseigné » ; ACCEPTÉ (booléen ou « oui ») : le SMS part', () {
+      expect(plan(pat({'consentementSms': false}), consultations: [rdv]).ecartes.map((e) => e.raison).toSet(), {'CONSENTEMENT_RETIRE'});
+      expect(plan(pat({'consentementSms': 'non'}), consultations: [rdv]).ecartes.map((e) => e.raison).toSet(), {'CONSENTEMENT_RETIRE'});
+      for (final oui in [true, 'oui']) {
+        final p = plan(pat({'consentementSms': oui}), consultations: [rdv]);
+        expect(p.envois.map((e) => e.type), contains('rappel_rdv'), reason: '$oui');
+        expect(p.ecartes.where((e) => e.raison.startsWith('CONSENTEMENT')), isEmpty, reason: '$oui');
+      }
+    });
+
+    test('le personnel garde sa règle : consentement explicite exigé (CONSENTEMENT_ABSENT), inchangée', () {
+      final p = plan(pat({'consentementSms': true}), employes: [{'id': 'E1', 'prenom': 'Koffi', 'telephone': '0197000003', 'dateNaissance': '1985-11-16'}]);
+      expect(p.ecartes.map((e) => e.raison), contains('CONSENTEMENT_ABSENT'));
     });
   });
 }

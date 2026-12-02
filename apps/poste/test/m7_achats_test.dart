@@ -260,7 +260,7 @@ void main() {
       await ouvrir(t, m, 'm7-besoins', role: 'stock');
       await onglet(t, 'achats');
       await toucher(t, find.byTooltip('Transformer en bon de commande').first);
-      expect(find.textContaining('RG-04'), findsWidgets);
+      expect(find.textContaining('validation'), findsWidgets);
       await toucher(t, bouton('Ouvrir les commandes'));
       expect(bon(m, 'BEB-TEST-6')['etape'], 'prepare');
       expect(bon(m, 'BEB-TEST-6')['preparePar'], isNotNull);
@@ -409,7 +409,7 @@ void main() {
     });
 
 
-    cas('RG-04 (lot CLO-3) : valider est un geste RÉSERVÉ, ABSENT pour l\'administrateur et la Direction (la DAF seule d\'origine), et le moteur refuse aussi',
+    cas('Valider est un geste RÉSERVÉ, ABSENT pour l\'administrateur et la Direction (la DAF seule d\'origine), et le moteur refuse aussi',
         (t) async {
       for (final role in ['admin', 'direction', 'stock']) {
         final m = magasin();
@@ -519,6 +519,9 @@ void main() {
       expect(find.text('Réception de la commande BC-TEST-REC'), findsOneWidget);
       await ecrire(t, 'referenceBL', '26LNA00099');
       await t.enterText(find.byKey(const Key('recu:0')), '15');
+      // Modèle du bon de livraison SoBAPS : lot et péremption relevés par ligne (la ligne 1 n'en porte pas).
+      await t.enterText(find.byKey(const Key('lot:0')), '241101');
+      await t.enterText(find.byKey(const Key('peremption:0')), '2027-11-30');
       await t.pump();
       expect(find.byKey(const Key('ecart:0')), findsOneWidget);
       expect((t.widget(find.byKey(const Key('ecart:0'))) as Text).data, contains('5'));
@@ -532,6 +535,8 @@ void main() {
       final ls = (bl['lignes'] as List).cast<Map>();
       expect([ls[0]['quantiteLivree'], ls[0]['ecart']], [15, -5]);
       expect([ls[1]['quantiteLivree'], ls[1]['ecart']], [7, 0]);
+      expect([ls[0]['lot'], ls[0]['peremption']], ['241101', '2027-11-30']);
+      expect(ls[1].containsKey('lot') || ls[1].containsKey('peremption'), isFalse, reason: 'aucun lot inventé sur une ligne sans saisie');
       expect(bl['montant'], 15 * 650 + 7 * 1000);
       expect(m.collection('produits').parId('PRD0001')!['stockGros'], gros1 + 15);
       expect(m.collection('produits').parId('PRD0002')!['stockGros'], gros2 + 7);
@@ -547,6 +552,21 @@ void main() {
       expect(find.text('Réception enregistrée — 1 écart(s) constaté(s).'), findsOneWidget);
       // La commande a quitté la file de réception.
       expect(find.text('BC-TEST-REC'), findsNothing);
+    });
+
+    cas('une péremption qui n\'est pas un jour réel est refusée, nommée : rien n\'est écrit', (t) async {
+      final m = magasin();
+      cmd(m);
+      final blAvant = m.collection('livraisons').actives.length;
+      final mvAvant = m.collection('mouvements').actives.length;
+      await ouvrirReception(t, m);
+      await ecrire(t, 'referenceBL', '26LNA00101');
+      await t.enterText(find.byKey(const Key('lot:0')), 'L1');
+      await t.enterText(find.byKey(const Key('peremption:0')), '31/12/2027');
+      await toucher(t, bouton('Valider la réception'));
+      expect(find.textContaining('PEREMPTION_INVALIDE'), findsOneWidget);
+      expect(m.collection('livraisons').actives.length, blAvant);
+      expect(m.collection('mouvements').actives.length, mvAvant);
     });
 
     cas('annuler la réception restitue les stocks, retire le bordereau et les mouvements, rend la commande réceptionnable',
@@ -650,7 +670,7 @@ void main() {
       expect(find.text('Bon de livraison créé.'), findsOneWidget);
     });
 
-    cas('archiver un bordereau demande un motif, ne supprime rien (RG-14) et s\'annule', (t) async {
+    cas('archiver un bordereau demande un motif, ne supprime rien et s\'annule', (t) async {
       final m = magasin();
       final l0 = enTete(m.collection('livraisons').actives);
       final avant = m.collection('livraisons').actives.length;

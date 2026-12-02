@@ -7,6 +7,7 @@ import 'package:sigh_domaine/sigh_domaine.dart';
 import 'package:sigh_poste/core/config_poste.dart';
 import 'package:sigh_poste/core/donnees_navigation.dart';
 import 'package:sigh_poste/core/identifiants.dart';
+import 'package:sigh_poste/core/service_parametres.dart';
 import 'package:sigh_poste/donnees/magasin.dart';
 import 'package:sigh_poste/kit/kit.dart';
 import 'package:sigh_poste/main.dart';
@@ -23,7 +24,7 @@ import 'aide_polices.dart';
 /// `packages/domaine/test/identite_test.dart` ; l'écran de connexion dans `acces_test.dart`.
 typedef M = Map<String, Object?>;
 List<M> jeu(String nom) => [
-      for (final x in (jsonDecode(File('assets/donnees/jeu/$nom.json').readAsStringSync()) as List)) (x as Map).cast<String, Object?>()
+      for (final x in (jsonDecode(File('test/fixtures/jeu_demo/$nom.json').readAsStringSync()) as List)) (x as Map).cast<String, Object?>()
     ];
 
 final donnees = DonneesNavigation.depuisDossier();
@@ -103,7 +104,7 @@ void main() {
       await t.pump(const Duration(seconds: 10));
     });
 
-    testWidgets('le Magasin reçoit l\'acteur de la session : chaque entrée du journal (RG-12) porte son identifiant de compte et son matricule', (t) async {
+    testWidgets('le Magasin reçoit l\'acteur de la session : chaque entrée du journal porte son identifiant de compte et son matricule', (t) async {
       final m = magasin();
       final a = agentDe(m, 'a.kassa');
       await monter(t, m, 'aide-apropos', session: sessionDe_(a));
@@ -140,7 +141,7 @@ void main() {
       final c = contexte(t);
       final s = sessionDe(c);
       expect(s.fonction, 'sage_femme');
-      expect(s.secteur, 'MATERNITÉ', reason: 'sans lui, aucune sage-femme ne voit rien (E343)');
+      expect(s.secteur, 'MATERNITÉ', reason: 'sans lui, aucune sage-femme ne voit rien');
       final p = profilLabo(c);
       expect(p.session.fonction, 'sage_femme');
       expect(p.session.secteur, 'MAT');

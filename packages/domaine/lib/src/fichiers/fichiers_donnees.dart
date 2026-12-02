@@ -40,6 +40,7 @@ const List<TypeDocumentPatient> docTypesPatient = [
   TypeDocumentPatient('Pièce d’identité', 1),
   TypeDocumentPatient('Carte d’assurance', 1),
   TypeDocumentPatient('Certificat médical', 2),
+  TypeDocumentPatient('Autres', 2),
 ];
 
 /// Les profils qui lisent les pièces de la zone 2 (`D.DOCUMENTS.ROLES_ZONE_2`).

@@ -7,9 +7,12 @@ import '../impression/identite_poste.dart';
 
 import '../core/config_poste.dart';
 import '../core/donnees_navigation.dart';
+import '../modules/m2/sp_registre.dart' show ecranSpecialitePour;
 import '../modules/imp/bouton_importer.dart';
 import '../modules/registre.dart';
 import '../sync/etat_sync.dart';
+import '../sync/liaison_sync.dart';
+import 'modal_synchronisation.dart';
 import 'barre_superieure.dart';
 import 'ecran_a_porter.dart';
 import 'page_standard.dart';
@@ -20,12 +23,19 @@ import 'contexte_ecran.dart';
 import 'contexte_autonome.dart';
 import '../donnees/tarifs_poste.dart';
 import 'droit_fileul.dart';
+import '../core/profil_poste.dart' show ProfilPosteCourant;
 import '../modules/auth/acc_session.dart';
 import 'acces_rapides.dart';
 import 'activite_fermee.dart';
 import '../donnees/magasin.dart';
+import '../donnees/session_caisse_poste.dart';
+import '../modules/m8/session_ecrans.dart' show afficherOuvertureCaisse, afficherClotureCaisse;
 import 'pastille_decisions.dart';
+import '../kit/importer.dart' show JeuImportEcran;
 import '../kit/toast.dart';
+import '../kit/cible_fiche.dart' show CiblesFiches;
+import '../kit/kit.dart' show afficherModale, afficherTiroir, BoutonSigh, VarianteBouton;
+import '../modules/auth/ast_ecran.dart' show EcranAssistant;
 import '../modules/cfg/cfb_notifications.dart' show CfbAudio;
 import 'centre_notifications.dart';
 import 'choix_exercice.dart';
@@ -36,6 +46,8 @@ import 'son_alertes.dart';
 import '../core/service_installation.dart';
 import '../modules/auth/ins_modale.dart';
 import 'recherche_globale.dart';
+import 'gestes_ecran.dart';
+import '../mere/suivi_demandes_acces.dart';
 import 'ruban.dart';
 
 /// Coque UNIQUE du poste (fileul et mère) : barre supérieure → ruban à méga-menus → page. Elle reproduit la structure de
@@ -51,6 +63,7 @@ class CoquePoste extends StatefulWidget {
       required this.donnees,
       required this.ecrans,
       required this.etatSync,
+      this.actionsSync,
       this.magasin,
       this.horloge,
       this.ecranInitial,
@@ -62,6 +75,9 @@ class CoquePoste extends StatefulWidget {
   final DonneesNavigation donnees;
   final Map<String, ConstruireEcran> ecrans;
   final SourceEtatSync etatSync;
+
+  /// Les gestes de la fenêtre « Synchronisation » (envoyer, recevoir, envoi sur tous les postes fileuls) ; `null` : la fenêtre n'a que l'état et « Actualiser ».
+  final ActionsSynchro? actionsSync;
 
   /// Données des écrans portés (vide si absent).
   final Magasin? magasin;
@@ -135,7 +151,10 @@ class _CoquePosteState extends State<CoquePoste> {
 
   DonneesNavigation _calculerNav() {
     final m = widget.magasin;
-    return m == null ? widget.donnees : widget.donnees.aChaud(m);
+    final nav = m == null ? widget.donnees : widget.donnees.aChaud(m);
+    // Un poste appairé à un PROFIL (24/11/2026) n'ouvre que les écrans de ce rôle : la matrice est bornée avant tout calcul de navigation.
+    final profil = ProfilPosteCourant.valeur.value;
+    return profil == null ? nav : nav.avecMatrice(nav.matrice.borneeAuProfil(profil));
   }
 
   void _brancherDroits() {
@@ -144,7 +163,7 @@ class _CoquePosteState extends State<CoquePoste> {
     _nav = _calculerNav();
     final m = widget.magasin;
     if (m != null) {
-      _ecouteDroits = Listenable.merge([m.collection('rbac'), m.collection('modulesActifs')])..addListener(_surDroits);
+      _ecouteDroits = Listenable.merge([m.collection('rbac'), m.collection('modulesActifs'), m.collection('specialites'), ProfilPosteCourant.valeur])..addListener(_surDroits);
     }
   }
 
@@ -190,6 +209,66 @@ class _CoquePosteState extends State<CoquePoste> {
       // Le délai est mesuré sur l'horloge INJECTÉE de la session ; le minuteur ne fait que la consulter.
       _minuteur = Timer.periodic(const Duration(seconds: 2), (_) => _verifierVerrou());
     }
+    // LE RAPPEL DES DEMANDES D'ACCÈS EN ATTENTE (poste mère) : à chaque nouveau nombre, et chaque quinzaine de secondes (l'intervalle réglé est mesuré sur l'horloge).
+    final suivi = _suiviAcces;
+    if (suivi != null) {
+      suivi.ouvrirSession(s?.compte?.identifiant ?? _role);
+      suivi.addListener(_verifierRappelAcces);
+      _minuteurRappel = Timer.periodic(const Duration(seconds: 15), (_) => _verifierRappelAcces());
+      WidgetsBinding.instance.addPostFrameCallback((_) => _verifierRappelAcces());
+    }
+  }
+
+  // ------------------------------------------------------------------------------------------------------------------------------------------
+  // LES DEMANDES D'ACCÈS EN ATTENTE (poste mère) : le bouton de la barre et l'alerte de rappel, réservés au geste « Gérer l'appairage ».
+  // ------------------------------------------------------------------------------------------------------------------------------------------
+
+  SuiviDemandesAcces? get _suiviAcces => widget.magasin == null ? null : SuiviDemandesAcces.de(widget.magasin!);
+  Timer? _minuteurRappel;
+  bool _rappelOuvert = false;
+
+  bool get _gereAppairage {
+    final mat = widget.donnees?.matrice;
+    return DroitsGestes(lecteur: mat == null ? null : mat.droitGeste, estArchive: mat?.estArchive).peut(_role, gesteGererAppairage);
+  }
+
+  /// L'ALERTE DE RAPPEL « N demandes d'accès attendent votre décision » : à l'ouverture de session de qui gère l'appairage, puis à l'intervalle réglé, tant qu'il reste des demandes en attente.
+  /// « Voir les demandes » ouvre l'écran ; « Plus tard » repousse du report réglé. Jamais bloquante (elle se ferme aussi d'un clic à côté).
+  void _verifierRappelAcces() {
+    final suivi = _suiviAcces;
+    if (suivi == null || _rappelOuvert || !_barreActive || !_gereAppairage) return;
+    // Une autre fenêtre est ouverte (modale d'arrivée, assistant, saisie en cours) : le rappel attend qu'elle se ferme.
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
+    final maintenant = _maintenant();
+    if (!suivi.rappelDu(maintenant)) return;
+    _rappelOuvert = true;
+    suivi.marquerMontre(maintenant);
+    final n = suivi.enAttente.value;
+    afficherModale<String>(context,
+        titre: daTexteRappel(n),
+        corps: Text(
+            n <= 1
+                ? 'Un poste demande l’accès à la clinique : approuvez-le (rôle, agent du personnel) ou refusez-le avec un motif.'
+                : 'Des postes demandent l’accès à la clinique : approuvez-les (rôle, agent du personnel) ou refusez-les avec un motif.',
+            key: const Key('rappel-acces-texte'),
+            style: const TextStyle(color: JetonsShell.slate700, fontSize: 13, height: 20 / 13)),
+        pied: (fermer) => [
+              BoutonSigh(
+                  key: const Key('rappel-acces-plus-tard'),
+                  libelle: 'Plus tard',
+                  variante: VarianteBouton.secondaire,
+                  onPressed: () => Navigator.of(context, rootNavigator: true).pop('plus_tard')),
+              BoutonSigh(
+                  key: const Key('rappel-acces-voir'),
+                  libelle: 'Voir les demandes',
+                  icone: LucideIcons.userPlus,
+                  onPressed: () => Navigator.of(context, rootNavigator: true).pop('voir')),
+            ]).then((choix) {
+      _rappelOuvert = false;
+      if (!mounted) return;
+      if (choix == 'plus_tard') suivi.plusTard(_maintenant());
+      if (choix == 'voir') _allerDepuisBarre('mere-demandes-acces');
+    });
   }
 
   @override
@@ -203,6 +282,8 @@ class _CoquePosteState extends State<CoquePoste> {
     ChoixExercice.valeur.removeListener(_surChoixExercice);
     _ecouteDroits?.removeListener(_surDroits);
     _minuteur?.cancel();
+    _minuteurRappel?.cancel();
+    _suiviAcces?.removeListener(_verifierRappelAcces);
     _session?.removeListener(_surSession);
     HardwareKeyboard.instance.removeHandler(_surClavier);
     _service?.removeListener(_majInstallation);
@@ -277,7 +358,12 @@ class _CoquePosteState extends State<CoquePoste> {
     _rechercheOuverte = true;
     try {
       await ouvrirRechercheGlobale(context,
-          nav: () => _nav, role: () => _role, magasin: widget.magasin ?? _magasinVide, aller: (e, {onglet}) => _allerDepuisBarre(e, onglet: onglet));
+          nav: () => _nav, role: () => _role, magasin: widget.magasin ?? _magasinVide, aller: (r) {
+            // Une FICHE s'ouvre par identifiant : la cible est déposée AVANT l'écran, que la fiche prend à son ouverture (un écran fermé au rôle ne la reçoit jamais : RG-13).
+            final cible = r.cible;
+            if (cible != null && ecranOuvertAuRole(_nav, _role, r.ecran)) CiblesFiches.deposer(cible);
+            _allerDepuisBarre(r.ecran, onglet: r.onglet);
+          });
     } finally {
       _rechercheOuverte = false;
     }
@@ -345,6 +431,18 @@ class _CoquePosteState extends State<CoquePoste> {
         aller: (e) => _allerDepuisBarre(e),
         estMere: widget.config.estMere,
         ouvert: (e) => ecranOuvertAuRole(_nav, _role, e));
+  }
+
+  /// La fenêtre « Synchronisation » (icône de la barre). Les boutons d'action exigent le geste réservé `sync_declencher` (lu à chaque ouverture) ; « Détails » mène à l'écran complet, s'il est ouvert au rôle.
+  Future<void> _ouvrirSynchro() {
+    final detail = widget.config.estMere ? DonneesNavigation.ecranSynchronisationMere : DonneesNavigation.ecranSynchronisationFileul;
+    final mat = widget.donnees?.matrice;
+    final peut = DroitsGestes(lecteur: mat == null ? null : mat.droitGeste, estArchive: mat?.estArchive).peut(_role, gesteSyncDeclencher);
+    return ouvrirModaleSynchronisation(context,
+        liaison: LiaisonSynchro(etat: widget.etatSync, actions: widget.actionsSync),
+        peutDeclencher: peut,
+        maintenant: _maintenant,
+        ouvrirDetails: ecranOuvertAuRole(_nav, _role, detail) ? () => _allerDepuisBarre(detail) : null);
   }
 
   Future<void> _ouvrirNotifications({bool ouverture = false}) =>
@@ -445,7 +543,16 @@ class _CoquePosteState extends State<CoquePoste> {
     return ruban.isEmpty ? null : ruban.first.rangees.first.ecrans.first.id;
   }
 
+  /// Tiroir de l'assistant : il s'ouvre PAR-DESSUS l'écran de travail en cours (rien n'est quitté, rien n'est perdu) ; sans écran sous lui, l'écran `sup-assistant` s'ouvre.
+  bool _ouvrirAssistantEnTiroir() {
+    final ctx = _cleEcranCourant.currentContext;
+    if (ctx == null || !ctx.mounted || _autonome != null || _ecran == 'sup-assistant') return false;
+    afficherTiroir<void>(ctx, titre: 'Assistant', sousTitre: const EcranAssistant().description, largeurMax: 560, corps: const EcranAssistant(enTiroir: true));
+    return true;
+  }
+
   void _ouvrir(String id) {
+    if (id == 'sup-assistant' && _ouvrirAssistantEnTiroir()) return;
     if (_estAutonome(id)) {
       setState(() => _autonome = id);
       return;
@@ -570,6 +677,9 @@ class _CoquePosteState extends State<CoquePoste> {
   // --- Actualiser : le clic droit sur un écran offre le menu contextuel « Actualiser », F5 aussi. ---
   int _actualisations = 0;
 
+  /// L'écran de travail en cours : sa clé globale est refaite à chaque actualisation, pour qu'un écran reconstruit ne reprenne pas l'état de l'ancien.
+  GlobalKey _cleEcranCourant = GlobalKey(debugLabel: 'ecran-courant');
+
   /// Enveloppe l'écran : un clic droit (hors champ de saisie, qui garde son propre menu copier/coller) ouvre « Actualiser ». Actualiser reconstruit l'écran
   /// courant : il relit le magasin et repart de son état d'ouverture, comme une page rechargée.
   Widget _avecMenuContextuel(Widget corps, {bool actif = true}) => GestureDetector(
@@ -599,7 +709,11 @@ class _CoquePosteState extends State<CoquePoste> {
   /// Reconstruit l'écran courant (relecture du magasin, état d'ouverture) et le dit.
   void _actualiser() {
     if (!mounted) return;
-    setState(() => _actualisations++);
+    setState(() {
+      _actualisations++;
+      // Une clé neuve : l'écran est RECONSTRUIT, il ne reprend pas l'état de l'ancien sous la même clé globale.
+      _cleEcranCourant = GlobalKey(debugLabel: 'ecran-courant');
+    });
     ToastsSigh.afficher(context, 'Écran actualisé.', type: TypeToast.succes);
   }
 
@@ -668,9 +782,36 @@ class _CoquePosteState extends State<CoquePoste> {
     return _agent().nom;
   }
 
+  /// Le bouton de caisse de la barre (Direction, 30/11/2026) : posé à qui voit l'écran des sessions de caisse ; ouvre ou clôture la session de CE poste, ou mène à l'écran si l'écran courant ne porte pas de contexte.
+  Widget? _boutonCaisse() {
+    final m = widget.magasin;
+    if (m == null || !_nav.matrice.peutVoir(_role, 'm8-sessions-caisse')) return null;
+    return ListenableBuilder(
+        listenable: m.collection(colSessionsCaisse),
+        builder: (_, __) {
+          final ouverte = SessionCaissePoste.ouverte(m);
+          return BoutonCaisseBarre(
+              ouverte: ouverte != null,
+              surTap: () {
+                final ctx = _cleEcranCourant.currentContext;
+                if (ctx == null || ContexteEcran.maybeOf(ctx) == null) {
+                  _ouvrir('m8-sessions-caisse');
+                  return;
+                }
+                final session = SessionCaissePoste.ouverte(m);
+                if (session == null) {
+                  afficherOuvertureCaisse(ctx);
+                } else {
+                  afficherClotureCaisse(ctx, session);
+                }
+              });
+        });
+  }
+
   Widget _barre(String nomRole, VoidCallback? surAccueil) => BarreSuperieure(
       config: widget.config,
       etatSync: widget.etatSync,
+      boutonCaisse: _boutonCaisse(),
       decisions: widget.magasin == null ? null : PastilleDecisions(magasin: widget.magasin!, maintenant: _maintenant),
       nomRole: nomRole,
       nomAgent: _nomAffiche(),
@@ -681,9 +822,12 @@ class _CoquePosteState extends State<CoquePoste> {
       surPleinEcran: _basculerPleinEcran,
       pleinEcran: _fenetre.pleinEcran,
       surNotifications: _ouvrirNotifications,
+      surSynchro: _ouvrirSynchro,
       surProfil: _ouvrirProfil,
       installation: _installationEnCours,
       surInstallation: _ouvrirInstallation,
+      demandesAcces: _suiviAcces != null && _gereAppairage ? _suiviAcces!.enAttente : null,
+      surDemandesAcces: () => _allerDepuisBarre('mere-demandes-acces'),
       selecteurExercice: _aExercice(_courantAffiche)
           ? SelecteurExercice(magasin: widget.magasin ?? _magasinVide, aujourdhui: _maintenant())
           : null);
@@ -709,7 +853,9 @@ class _CoquePosteState extends State<CoquePoste> {
     final hubDuModule = _nav.manifeste.ecran('hub-${e.module.toLowerCase()}');
     final fermeture = _fermeturePour(id);
     if (fermeture != null) return PageActiviteFermee(ecran: e, fermeture: fermeture, fil: fil);
-    final porte = widget.ecrans[id];
+    // Les écrans des SPÉCIALITÉS naissent de fiches (`specialites`) : le registre statique ne les connaît pas, leur résolveur lit le code dans l'identifiant.
+    final porte = widget.ecrans[id] ??
+        ecranSpecialitePour(id, [for (final f in (widget.magasin?.collection('specialites').actives ?? const <Map<String, Object?>>[])) '${f['code']}']);
     if (porte == null) {
       return EcranAPorter(ecran: e, donnees: _nav, fil: fil);
     }
@@ -738,8 +884,10 @@ class _CoquePosteState extends State<CoquePoste> {
             _ouvrir(cible);
           }
         },
-        child: Builder(builder: (context) {
+        child: Builder(key: _cleEcranCourant, builder: (context) {
           final w = porte(context, widget.config);
+          // Les jeux d'import que cet écran héberge et que le profil peut importer : un tableau VIDE de l'écran propose « Importer » (même fenêtre que le bouton de l'en-tête).
+          final jeuxEcran = [for (final d in _nav.matrice.matriceImport.deLHote(e.id, _role)) if (jeuImportParId(d.id) != null) d];
           return PageStandard(
               titre: (w is EcranMaquette ? w.titre : null) ?? e.label,
               fil: fil,
@@ -749,7 +897,7 @@ class _CoquePosteState extends State<CoquePoste> {
               description: w is EcranMaquette ? w.description : null,
               regle: _regleAvecMere(id, w is EcranMaquette ? w.regleDe(context) : null),
               actions: _actions(context, e, ruban, w),
-              child: w);
+              child: JeuImportEcran(jeux: jeuxEcran, ouvrir: () => ouvrirFenetreImport(context, jeuxEcran), child: w));
         }),
       );
     });
@@ -765,7 +913,12 @@ class _CoquePosteState extends State<CoquePoste> {
       ...boutonsImporter(context, ecranId: e.id, matrice: _nav.matrice, role: _role),
       if (w is EcranMaquette)
         ...accesRapides(
-            ecran: e, ruban: ruban, declarees: declarees, aller: _ouvrir),
+            ecran: e,
+            ruban: ruban,
+            declarees: declarees,
+            aller: _ouvrir,
+            commandeNouveau: () => w.commandeNouveau(context),
+            libelleNouveau: w.libelleCommandeNouveau),
     ];
   }
 

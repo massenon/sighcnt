@@ -14,7 +14,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
-const JEU_DIR = path.join(ROOT, '..', 'apps/poste/assets/donnees/jeu');
+const JEU_DIR = path.join(ROOT, '..', 'apps/poste/test/fixtures/jeu_demo');
 const jeu = {};
 ['consultations', 'dossiersConsultation', 'ordonnances', 'prescriptions', 'administrations', 'pathologies', 'soignants'].forEach((n) => {
   jeu[n] = JSON.parse(fs.readFileSync(path.join(JEU_DIR, n + '.json'), 'utf8'));
@@ -93,7 +93,7 @@ function litteralDart(x, indent) {
 
       const moisCourant = C.iso(new Date()).slice(0, 7);
       const jourCourant = C.iso(new Date());
-      /* Le JEU du poste (apps/poste/assets/donnees/jeu) est posé dans le magasin de la maquette : c'est lui que le test Flutter chargera. */
+      /* Le JEU du poste (apps/poste/test/fixtures/jeu_demo) est posé dans le magasin de la maquette : c'est lui que le test Flutter chargera. */
       Object.keys(jeu).forEach((n) => { db()[n] = propre(jeu[n]); });
       const ajustements = [];
       const ajuster = (nom, i, patch) => { const f = db()[nom][i]; Object.assign(f, patch); ajustements.push({ col: nom, id: f.id, patch }); };

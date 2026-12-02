@@ -24,8 +24,15 @@ class ThemeSigh {
       RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: JetonsShell.slate200));
 
   static ThemeData clair() {
-    final schema = ColorScheme.fromSeed(
-        seedColor: navy, primary: navy, error: danger, surface: Colors.white);
+    // MODE CLAIR EN TOUTE CIRCONSTANCE (Direction, 30/11/2026) : aucune teinte de surface de Material 3 (violette ou bleutée) ne vient colorer une modale, une table ou une carte ;
+    // les surfaces sont celles des jetons (blanc, gris très clair), que Windows soit en mode clair ou sombre.
+    final schema = ColorScheme.fromSeed(seedColor: navy, primary: navy, error: danger, surface: Colors.white, brightness: Brightness.light).copyWith(
+        surfaceTint: Colors.transparent,
+        surfaceContainerLowest: Colors.white,
+        surfaceContainerLow: JetonsShell.slate50,
+        surfaceContainer: JetonsShell.slate50,
+        surfaceContainerHigh: JetonsShell.slate100,
+        surfaceContainerHighest: JetonsShell.slate100);
     return ThemeData(
       useMaterial3: true,
       colorScheme: schema,

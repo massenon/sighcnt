@@ -113,9 +113,20 @@ void main() {
     lecteur = LecteurFactice();
     SelecteursFichiers.lecteurPdf = lecteur;
   });
-  tearDown(() {
+  tearDown(() async {
     SelecteursFichiers.reinitialiser();
-    tmp.deleteSync(recursive: true);
+    // Nettoyage du dossier temporaire du test, au mieux. Sous Windows, un scan image rangé reste tenu ouvert par le système après la fin du test (poignée d'origine non identifiée
+    // (le code du poste ne garde aucun fichier ouvert), vue à l'exécution isolée, `errno = 32`) : on réessaie quelques secondes, puis le dossier reste au nettoyage du système.
+    // Aucune assertion n'est concernée : seul le ménage du dossier temporaire est tolérant.
+    for (var essai = 1;; essai++) {
+      try {
+        tmp.deleteSync(recursive: true);
+        break;
+      } on FileSystemException {
+        if (essai >= 10) break;
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      }
+    }
   });
 
   FichiersPoste brancher(Magasin m) => FichiersPoste(m, StockageFichiers('${tmp.path}/fichiers'))..installer();
@@ -262,7 +273,7 @@ void main() {
       expect(find.textContaining('DOUBLON_MEME_FICHE : ce fichier est déjà rattaché à cette fiche : pièce ARR-2026-0001'), findsOneWidget);
     });
 
-    cas('RETRAIT annulable avec motif obligatoire : le fichier reste au disque (RG-14), l’historique garde l’empreinte, l’annulation remet la pièce', (t) async {
+    cas('RETRAIT annulable avec motif obligatoire : le fichier reste au disque, l’historique garde l’empreinte, l’annulation remet la pièce', (t) async {
       final m = poste({'courriers': courriers()});
       final fp = brancher(m);
       await ouvrir(t, m, 'm13-courriers');
@@ -395,7 +406,7 @@ void main() {
       expect(find.text('GED-00002'), findsOneWidget);
       expect(find.text('GED-00001'), findsNothing);
       expect(find.textContaining('Votre profil ne voit que les pièces administratives'), findsOneWidget);
-      expect(find.textContaining('1 pièce médicale n’est pas affichée (RG-13)'), findsOneWidget);
+      expect(find.textContaining('1 pièce médicale n’est pas affichée'), findsOneWidget);
       await ouvrir(t, m, 'm1-documents', role: 'medecin');
       expect(find.text('GED-00001'), findsOneWidget);
       expect(find.text('GED-00002'), findsOneWidget);

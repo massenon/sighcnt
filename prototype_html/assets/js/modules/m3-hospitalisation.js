@@ -751,9 +751,9 @@
               ['Infirmier référent', adm.infirmier],
             ]),
             solde > 0
-              ? K.note('<strong>RG-06</strong> — Solde restant dû de <strong>' + C.money(solde)
+              ? K.note('Solde restant dû de <strong>' + C.money(solde)
                 + '</strong>. La sortie ne pourra être finalisée qu’après apurement, sauf dérogation motivée de la Direction.', { tone: 'warning', icon: 'wallet' })
-              : K.note('<strong>RG-06</strong> — Solde apuré : la sortie peut être finalisée.', { tone: 'success', icon: 'check-circle-2' }),
+              : K.note('Solde apuré : la sortie peut être finalisée.', { tone: 'success', icon: 'check-circle-2' }),
           ]),
           footer: [
             K.lien('m3-feuille-temperature', 'Feuille de température', { icon: 'thermometer' }),
@@ -785,8 +785,8 @@
     ]));
     if (a.statut === 'en_cours') {
       wrap.appendChild(solde > 0
-        ? K.note('<strong>RG-06</strong> — Reste à régler : <strong>' + C.money(solde) + '</strong> avant finalisation de la sortie.', { tone: 'warning', icon: 'wallet' })
-        : K.note('<strong>RG-06</strong> — Situation financière apurée.', { tone: 'success', icon: 'check-circle-2' }));
+        ? K.note('Reste à régler : <strong>' + C.money(solde) + '</strong> avant finalisation de la sortie.', { tone: 'warning', icon: 'wallet' })
+        : K.note('Situation financière apurée.', { tone: 'success', icon: 'check-circle-2' }));
     }
     return wrap;
   }
@@ -1008,8 +1008,9 @@
       bbody.appendChild(el('div.flex-1', null, [el('label.label', { text: 'Patient hospitalisé' }), sel]));
       /* RELEVER UNE CONSTANTE EST UN GESTE CLINIQUE. L'accueil et le
          surveillant, qui ont M3 en lecture, se le voyaient offrir — l'accueil
-         ne doit toucher à aucune donnée clinique (RG-13). */
+         ne doit toucher à aucune donnée clinique. */
       C.append(bbody, K.commande('Nouveau relevé', { variant: 'primary', icon: 'plus', onclick: function () { ouvrirSaisie(); } }));
+      C.append(bbody, K.importer('releves-temperature'));
       bbody.appendChild(K.btn('Imprimer la feuille', { icon: 'printer', onclick: function () { imprimer(); } }));
       barre.appendChild(bbody);
       host.appendChild(barre);
@@ -1041,7 +1042,7 @@
         if (!rel.length) {
           vue.appendChild(U.card(null, U.empty('Aucun relevé enregistré pour ce patient.', {
             /* E371 : « Saisir le premier relevé » était un K.btn nu — offert à l'accueil et au profil en lecture, qui ne saisissent pas de constante
-               (RG-13), alors que « Nouveau relevé » juste au-dessus est une commande gardée. Même droit, même absence. */
+              alors que « Nouveau relevé » juste au-dessus est une commande gardée. Même droit, même absence. */
             icon: 'thermometer', action: K.commande('Saisir le premier relevé', { variant: 'primary', icon: 'plus', onclick: function () { ouvrirSaisie(); } }),
           })));
           U.icons(vue);
@@ -1110,13 +1111,15 @@
           { name: 'heure', label: 'Heure', type: 'time', required: true, value: '08:00' },
           { name: 'temperature', label: 'Température (°C)', type: 'number', step: '0.1', required: true, validate: function (v) { return (v < 30 || v > 45) ? 'Valeur hors plage physiologique (30–45 °C).' : null; } },
         ].concat(C.champsTension({ required: true }), [
-          { name: 'fc', label: 'Fréquence cardiaque (bpm)', type: 'number', required: true },
+          { name: 'fc', label: 'Pouls (bpm)', type: 'number', required: true },
           { name: 'spo2', label: 'Saturation SpO₂ (%)', type: 'number', min: 0, max: 100, required: true },
           { name: 'fr', label: 'Fréquence respiratoire', type: 'number' },
           C.champDiurese(),
           { name: 'poids', label: 'Poids (kg)', type: 'number', step: '0.1' },
           { name: 'taille', label: 'Taille (cm)', type: 'number' },
           { name: 'traitement', label: 'Traitement administré', col: 'full' },
+          { name: 'moment', label: 'Colonne de la feuille', type: 'select', options: [{ value: '', label: 'Selon l’heure' }, { value: 'matin', label: 'Matin (M)' }, { value: 'midi', label: 'Midi (Mi)' }, { value: 'soir', label: 'Soir (S)' }], help: 'La feuille papier a trois colonnes par date : matin, midi, soir. Vide : celle que l’heure désigne.' },
+          { name: 'infirmier', label: 'Nom de l’infirmier(ère)', help: 'Au pied de la date, comme sur la feuille papier.' },
         ]), {});
         var m = U.modal({
           title: 'Nouveau relevé de constantes',
@@ -1131,6 +1134,8 @@
                 if (!v) { U.toast('Le formulaire comporte des erreurs.', { type: 'error' }); return; }
                 v.admissionId = courant.id;
                 v.saisiPar = S.currentUser();
+                if (!v.moment) delete v.moment;
+                if (!v.infirmier) delete v.infirmier;
                 var res = releves.insert(v);
                 m.close(); afficher();
                 U.toast('Relevé enregistré.', { type: 'success', undo: function () { res.undo(); afficher(); } });
@@ -1140,27 +1145,90 @@
         });
       }
 
+      /* LA FEUILLE IMPRIMEE SUIT LE MODELE PAPIER DE LA CLINIQUE (« Feuille de température patient NASSIERA TOO ») : l'en-tête du patient (NOM, PRÉNOMS, ÂGE, SEXE, POIDS, TAILLE,
+         IMC, SERVICE, N° DOSSIER, CHAMBRE, LIT, MÉDECIN TRAITANT, ANNÉE, MOIS), puis, par tranche de sept dates, la grille M / Mi / S et ses cinq échelles (TA en cmHg, pouls, T, FR,
+         diurèse en mL) et le nom de l'infirmier(ère) de chaque date. Le détail de tous les relevés (saturation, poids, traitement) suit : rien ne disparaît de l'impression. */
+      function enteteFeuille(rel, premierJour) {
+        var pat = S.collection('patients').active().filter(function (p) { return p.id === courant.patientId; })[0] || null;
+        function dernier(champ) {
+          var tri = rel.filter(function (r) { return r[champ] != null && r[champ] !== ''; }).sort(function (a, b) { return String(a.date + ' ' + a.heure).localeCompare(String(b.date + ' ' + b.heure)); });
+          return tri.length ? Number(tri[tri.length - 1][champ]) : null;
+        }
+        var poids = dernier('poids'), taille = dernier('taille');
+        var imc = poids > 0 && taille > 0 ? Math.round(poids / Math.pow(taille / 100, 2) * 10) / 10 : null;
+        var j = premierJour ? new Date(premierJour + 'T00:00:00Z') : C.aujourdhui();
+        var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+        var age = pat ? C.ageTexte(pat) : '';
+        return [
+          ['NOM', pat ? pat.nom : courant.patient], ['SERVICE', courant.service || 'Hospitalisation et soins'], ['ANNÉE', String(premierJour ? j.getUTCFullYear() : j.getFullYear())],
+          ['PRÉNOMS', pat ? (pat.prenom || '') : ''], ['N° DOSSIER', courant.patientCode || ''], ['MOIS', MOIS[premierJour ? j.getUTCMonth() : j.getMonth()]],
+          ['ÂGE', age === '—' ? '' : age], ['SEXE', pat ? (pat.sexe === 'F' ? 'Féminin' : (pat.sexe === 'M' ? 'Masculin' : '')) : ''],
+          ['CHAMBRE', courant.chambre || ''], ['LIT', courant.lit || ''],
+          ['POIDS', poids != null ? poids + ' kg' : ''], ['TAILLE', taille != null ? taille + ' cm' : ''], ['IMC', imc != null ? imc + ' kg/m²' : 'non calculable'],
+          ['MÉDECIN TRAITANT', courant.medecinTraitant || ''],
+        ];
+      }
+
+      function grillesPapier(rel) {
+        var MOM = [['matin', 'M'], ['midi', 'Mi'], ['soir', 'S']];
+        var tries = rel.slice().sort(function (a, b) { return String(a.date + ' ' + a.heure).localeCompare(String(b.date + ' ' + b.heure)); });
+        var jours = [];
+        tries.forEach(function (r) { if (r.date && jours.indexOf(r.date) < 0) jours.push(r.date); });
+        var feuilles = [];
+        for (var d = 0; d < jours.length; d += 7) {
+          var js = jours.slice(d, d + 7), cases = {}, inf = {};
+          tries.forEach(function (r) {
+            if (js.indexOf(r.date) < 0) return;
+            cases[r.date + '|' + (r.moment || momentDe(r.heure))] = r;
+            if (r.infirmier) { inf[r.date] = inf[r.date] || []; if (inf[r.date].indexOf(r.infirmier) < 0) inf[r.date].push(r.infirmier); }
+          });
+          var rang = function (f) { var o = []; js.forEach(function (j) { MOM.forEach(function (m) { o.push(f(cases[j + '|' + m[0]], j, m[0])); }); }); return o; };
+          var nb = function (x) { return x == null || x === '' ? '' : String(Number(x)); };
+          feuilles.push({ jours: js, entetes: rang(function (r, j, m) { return MOM.filter(function (x) { return x[0] === m; })[0][1]; }), rangees: [
+            ['DATE', rang(function (r, j, m) { return m === 'matin' ? j.slice(8, 10) + '/' + j.slice(5, 7) : ''; })],
+            ['TA (cmHg)', rang(function (r) { return r ? (C.tensionTexte(r.tensionSys, r.tensionDia) || '') : ''; })],
+            ['POULS', rang(function (r) { return r ? nb(r.fc) : ''; })],
+            ['T (°C)', rang(function (r) { return r ? nb(r.temperature) : ''; })],
+            ['FR', rang(function (r) { return r ? nb(r.fr) : ''; })],
+            ['DIUR (mL)', rang(function (r) { return r ? nb(r.diurese) : ''; })],
+            ['NOM DE L’INFIRMIER(ÈRE)', rang(function (r, j, m) { return m === 'matin' ? (inf[j] || []).join(' / ') : ''; })],
+          ] });
+        }
+        return feuilles;
+      }
+
       function imprimer() {
         var rel = C.sortBy(mesRelevés(), function (r) { return r.date + ' ' + r.heure; });
-        P.etat({
-          titre: 'Feuille de température',
-          sousTitre: 'Suivi des constantes — hospitalisation',
-          cartouche: [
-            ['Patient', courant.patient], ['Dossier', courant.patientCode],
-            ['Lit', courant.lit], ['Chambre', typeChambre(courant.typeChambre)],
-            ['Date d’entrée', C.dateFR(courant.dateEntree)], ['Diagnostic', courant.diagnosticEntree],
-          ],
-          contenu: rel.length ? P.tableau([
+        var feuilles = grillesPapier(rel);
+        var contenu = el('div');
+        if (!rel.length) contenu.appendChild(el('p.italic', { text: 'Aucun relevé enregistré.' }));
+        feuilles.forEach(function (f) {
+          var cols = [{ label: '', value: function (l) { return l[0]; } }];
+          f.entetes.forEach(function (e, i) { cols.push({ label: e, align: 'right', value: function (l) { return l[1][i]; } }); });
+          contenu.appendChild(P.tableau(cols, f.rangees));
+        });
+        if (rel.length) {
+          contenu.appendChild(el('p.mt-4.text-\[10px\].font-semibold', { text: 'Détail des relevés' }));
+          contenu.appendChild(P.tableau([
             { label: 'Date', value: function (r) { return C.dateFR(r.date); } },
+            { label: 'Moment', value: function (r) { return { matin: 'Matin', midi: 'Midi', soir: 'Soir' }[r.moment || momentDe(r.heure)]; } },
             { label: 'Heure', key: 'heure' },
             { label: 'T° (°C)', key: 'temperature', align: 'right' },
             { label: 'TA (cmHg)', value: function (r) { return C.tensionTexte(r.tensionSys, r.tensionDia) || '—'; }, align: 'right' },
-            { label: 'FC', key: 'fc', align: 'right' },
+            { label: 'Pouls', key: 'fc', align: 'right' },
             { label: 'SpO₂', key: 'spo2', align: 'right' },
             { label: 'FR', key: 'fr', align: 'right' },
             { label: 'Diurèse (mL)', key: 'diurese', align: 'right' },
+            { label: 'Poids (kg)', key: 'poids', align: 'right' },
             { label: 'Traitement', key: 'traitement' },
-          ], rel) : el('p.italic', { text: 'Aucun relevé enregistré.' }),
+            { label: 'Infirmier(ère)', key: 'infirmier' },
+          ], rel));
+        }
+        P.etat({
+          titre: 'Feuille de température',
+          sousTitre: 'Suivi des constantes — hospitalisation',
+          cartouche: enteteFeuille(rel, feuilles.length ? feuilles[0].jours[0] : null),
+          contenu: contenu,
           signatures: [{ role: 'L’Infirmier traitant', nom: courant.infirmier }, { role: 'Le Médecin' }],
         });
       }
@@ -1173,7 +1241,7 @@
   global.SIGH.screen('m3-soins', {
     title: 'Feuille de soins',
     description: 'Actes de soins réalisés au chevet du patient : injections, pansements, perfusions et surveillance.',
-    regle: 'Chaque acte est rattaché à une admission et au soignant qui l’a exécuté (RG-12). Les actes figurent dans la fiche du patient. '
+    regle: 'Chaque acte est rattaché à une admission et au soignant qui l’a exécuté. Les actes figurent dans la fiche du patient. '
       + 'Un acte prescrit et <strong>non coché est réputé non fait</strong> : la validation enregistre l’heure d’exécution '
       + 'en regard de l’heure de prescription.',
     render: function (root) {
@@ -1393,8 +1461,8 @@
   global.SIGH.screen('m3-sorties', {
     title: 'Sorties d’hospitalisation',
     description: 'Préparation et finalisation des sorties : vérification financière, signatures et édition du bon de sortie.',
-    regle: '<strong>RG-06</strong> — la sortie n’est finalisable que si le solde du patient est apuré, sauf dérogation motivée et tracée. '
-      + '<strong>RG-07</strong> — elle requiert la signature du patient, celle de l’infirmier traitant et le constat du gardien.',
+    regle: 'La sortie n’est finalisable que si le solde du patient est apuré, sauf dérogation motivée et tracée. '
+      + 'Elle requiert la signature du patient, celle de l’infirmier traitant et le constat du gardien.',
     render: function (root) {
       var host = el('div.space-y-4');
       /* E415 : les indicateurs se recalculent à chaque sortie finalisée (ils restaient figés sur l'état d'ouverture). */
@@ -1405,7 +1473,7 @@
         kpiHote.appendChild(U.kpiGrid([
           { label: 'Patients hospitalisés', value: C.num(ec.length), icon: 'bed-double', tone: 'navy' },
           { label: 'Sorties finalisables', value: C.num(ec.filter(function (a) { return soldePatient(a.patientId) <= 0; }).length), icon: 'check-circle-2', tone: 'success' },
-          { label: 'Bloquées par le solde', value: C.num(ec.filter(function (a) { return soldePatient(a.patientId) > 0; }).length), icon: 'wallet', tone: 'danger', hint: 'RG-06' },
+          { label: 'Bloquées par le solde', value: C.num(ec.filter(function (a) { return soldePatient(a.patientId) > 0; }).length), icon: 'wallet', tone: 'danger', hint: 'Solde apuré' },
           { label: 'Sorties réalisées', value: C.num(admissions().filter(function (a) { return a.statut === 'sortie'; }).length), icon: 'door-open', tone: 'info' },
         ]));
         U.icons(kpiHote);
@@ -1433,7 +1501,7 @@
           { key: 'duree', label: 'Séjour', align: 'right', value: dureeSejour, render: function (a) { return dureeSejour(a) + ' j'; } },
           { key: 'diagnosticEntree', label: 'Diagnostic' },
           {
-            key: 'solde', label: 'Solde (RG-06)', align: 'right',
+            key: 'solde', label: 'Solde', align: 'right',
             value: function (a) { return soldePatient(a.patientId); },
             text: function (a) { return C.money(soldePatient(a.patientId), false); },
             render: function (a) {
@@ -1464,16 +1532,16 @@
         ]));
 
         body.appendChild(solde > 0
-          ? K.note('<strong>RG-06 — vérification financière non satisfaite.</strong> Solde restant dû : <strong>'
+          ? K.note('<strong>Vérification financière non satisfaite.</strong> Solde restant dû : <strong>'
             + C.money(solde) + '</strong>. La sortie exige soit l’encaissement du solde à la caisse, soit une dérogation motivée de la Direction, qui sera tracée dans le journal d’audit.',
             { tone: 'danger', icon: 'wallet' })
-          : K.note('<strong>RG-06</strong> — Vérification financière satisfaite : le solde du patient est apuré.', { tone: 'success', icon: 'check-circle-2' }));
+          : K.note('Vérification financière satisfaite : le solde du patient est apuré.', { tone: 'success', icon: 'check-circle-2' }));
 
         var f = U.form([
           { name: 'dateSortie', label: 'Date de sortie', type: 'date', required: true, value: C.iso(AUJ) },
           { name: 'etatSortie', label: 'État à la sortie', type: 'select', required: true, options: ['Guéri', 'Amélioré', 'Stationnaire', 'Transféré', 'Sortie contre avis médical'] },
           { name: 'consignes', label: 'Consignes de sortie et suivi', type: 'textarea', rows: 2, col: 'full' },
-          { type: 'section', label: 'Signatures et constat (RG-07)' },
+          { type: 'section', label: 'Signatures et constat' },
           { name: 'sigPatient', label: 'Signature du patient recueillie', type: 'checkbox' },
           { name: 'sigInfirmier', label: 'Signature de l’infirmier traitant', type: 'checkbox' },
           { name: 'constatGardien', label: 'Constat du gardien effectué', type: 'checkbox' },
@@ -1492,13 +1560,13 @@
                 var v = f.collect();
                 if (!v) { U.toast('Le formulaire comporte des erreurs.', { type: 'error' }); return; }
                 if (!v.sigPatient || !v.sigInfirmier || !v.constatGardien) {
-                  U.toast('RG-07 — les trois signatures sont obligatoires.', {
+                  U.toast('Les trois signatures sont obligatoires.', {
                     type: 'error', detail: 'Patient, infirmier traitant et constat du gardien.',
                   });
                   return;
                 }
                 if (solde > 0 && !String(v.derogation || '').trim()) {
-                  U.toast('RG-06 — solde non apuré : une dérogation motivée est requise.', {
+                  U.toast('Solde non apuré : une dérogation motivée est requise.', {
                     type: 'error', detail: 'Encaisser le solde à la caisse ou saisir la dérogation de la Direction.',
                   });
                   return;
@@ -1534,11 +1602,11 @@
               { k: 'Diagnostic d’entrée', v: a.diagnosticEntree },
               { k: 'État à la sortie', v: v.etatSortie || '—' },
               { k: 'Consignes de sortie', v: v.consignes || '—' },
-              { k: 'Vérification financière (RG-06)', v: soldePatient(a.patientId) > 0 ? 'Solde restant dû : ' + C.money(soldePatient(a.patientId)) : 'Solde apuré' },
+              { k: 'Vérification financière', v: soldePatient(a.patientId) > 0 ? 'Solde restant dû : ' + C.money(soldePatient(a.patientId)) : 'Solde apuré' },
               { k: 'Dérogation Direction', v: v.derogation || 'Sans objet' },
             ]),
             el('p.mt-3.text-\\[10px\\].italic.text-slate-600', {
-              text: 'Conformément à la règle RG-07, la présente sortie requiert la signature du patient, celle de l’infirmier traitant et le constat du gardien.',
+              text: 'La présente sortie requiert la signature du patient, celle de l’infirmier traitant et le constat du gardien.',
             }),
           ]),
           signatures: [
@@ -1557,7 +1625,7 @@
   global.SIGH.screen('m3-sortie-avis-medical', {
     title: 'Sortie contre avis médical',
     description: 'Enregistrement des sorties décidées par le patient contre l’avis du médecin, avec motif et avis du Procureur le cas échéant.',
-    regle: '<strong>RG-08</strong> — toute sortie contre avis médical est motivée ; si la situation l’exige, l’avis du Procureur est consigné avant clôture du dossier.',
+    regle: 'Toute sortie contre avis médical est motivée ; si la situation l’exige, l’avis du Procureur est consigné avant clôture du dossier.',
     render: function (root) {
       var col = S.collection('sortiesAvisMedical', { module: 'M3', entite: 'SortieAvisMedical' });
       var host = el('div.space-y-4');
@@ -1639,7 +1707,7 @@
         var f = U.form(champs(record), record || { dateSortie: C.iso(AUJ) });
         var m = U.modal({
           title: record ? 'Modifier la procédure' : 'Sortie contre avis médical',
-          subtitle: 'RG-08 — motif obligatoire, avis du Procureur si la situation l’exige.',
+          subtitle: 'Motif obligatoire, avis du Procureur si la situation l’exige.',
           size: 'lg', body: f,
           footer: [
             K.btn('Annuler', { onclick: function () { m.close(); } }),
@@ -2301,7 +2369,7 @@
         .filter(function (r) { return admissions.indexOf(r.admissionId) !== -1; })
         .forEach(function (r) {
           out.push({
-            date: r.date, moment: momentDe(r.heure), heure: r.heure,
+            date: r.date, moment: r.moment || momentDe(r.heure), heure: r.heure,
             temperature: r.temperature != null ? Number(r.temperature) : null,
             ta: systoliqueDe(r), tensionSys: r.tensionSys, tensionDia: r.tensionDia,
             pouls: r.fc, fr: r.fr, spo2: r.spo2,
@@ -2780,7 +2848,7 @@
         return p2 ? p2.code : undefined;
       }
       /* Le score est la SOMME des trois axes : il ne peut pas être saisi, donc il ne peut pas être faux — ni à la création, ni à la
-         modification (E364 : la modification l'écrivait tel quel et laissait le score d'avant). */
+         modification (la modification l'écrivait tel quel et laissait le score d'avant). */
       function transformerGlasgow(v, record) {
         var pt = patientParCode3(v.patientCode);
         var detailAxes = GLASGOW.map(function (g, i) {
@@ -3704,7 +3772,7 @@
             var a = actesPansement().filter(function (x) { return x.code === 'SO09'; })[0];
             return a && a.prix != null ? C.money(a.prix) : '—';
           })(), icon: 'receipt', tone: 'info',
-          hint: 'Grille (colonnes inversées, 26/08) : 9 000 non assuré · 6 000 assuré, appliqué par la carte valide à la date (RG-09)' },
+          hint: 'Grille (colonnes inversées, 26/08) : 9 000 non assuré · 6 000 assuré, appliqué par la carte valide à la date' },
         ]));
 
         vue.appendChild(U.dataTable({

@@ -4,12 +4,12 @@ library;
 import '../parametres/parametres.dart';
 import 'sms_auto.dart';
 
-const String _validee = 'Décision de la Direction du 16/11/2026 (DECISIONS-A-VALIDER, section AQ points 27 et 28) : lot SMS-R, ADR-0008';
-const String _proposition = 'Proposition à valider (lot SMS-R, section AU) : aucun document ne fixe cette valeur';
+const String _validee = 'Décision de la Direction (décisions à valider, section AQ)';
+const String _proposition = 'Proposition à valider : aucun document ne fixe cette valeur';
 
-const String _matin = 'Décision de la Direction du 16/11/2026 (lot SMS-R, rappel du matin même) : le défaut de 7 h et le texte du matin sont des propositions à valider';
+const String _matin = 'Décision de la Direction (rappel du matin) : le défaut de 7 h et le texte du matin sont des propositions à valider';
 
-const String _r49 = 'Décision de la Direction (BL point 4, 23/11/2026) : pas de restriction d\'heure, heure vide par défaut ; REMPLACE 18 h, 7 h (BD) et les heures calmes de 21 h à 7 h (07/11/2026) : lot R49, section BM';
+const String _r49 = 'Décision de la Direction (BL point 4, 23/11/2026) : pas de restriction d\'heure, heure vide par défaut ; REMPLACE 18 h, 7 h (BD) et les heures calmes de 21 h à 7 h (07/11/2026)';
 
 DefinitionParametre _d(String cle, TypeParametre type, Object defaut, String libelle, String aide, String source) =>
     DefinitionParametre(cle: cle, famille: smsFamille, type: type, defaut: defaut, libelle: libelle, aide: aide, source: source, branche: true, appliquePar: 'Lot SMS-R (envois automatiques)');

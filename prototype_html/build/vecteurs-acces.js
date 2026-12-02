@@ -193,7 +193,8 @@ const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
         { const d = S.raw()._reglages || {}; delete d[PS.CLE]; }
         navs();
         const rd = await monter('plan-du-site');
-        await dormir(3500);
+        /* La redirection attend l'envoi du journal au serveur (jusqu'à 8 s, store.rechargerQuandEnvoye) : on attend la navigation au lieu d'un délai fixe, qui la manquait sur un serveur lent. */
+        for (let i = 0; i < 70 && !window.__nav.length; i++) await dormir(250);
         cas.adresseDirecte = propre({ textes: textes(rd), navigation: navs() });
         // 3) qui règle, quelles valeurs : le refus se nomme
         cas.definir = [];

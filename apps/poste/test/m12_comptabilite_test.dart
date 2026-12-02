@@ -69,7 +69,7 @@ void main() {
       });
       await ouvrir(t, m, 'm12-dashboard');
       final e = cpaEcrituresExercice(m.collection('ecritures').actives, 2026);
-      expect(find.textContaining('RG-10 — déséquilibre constaté', findRichText: true), findsOneWidget);
+      expect(find.textContaining('Déséquilibre constaté', findRichText: true), findsOneWidget);
       expect(find.textContaining(money(cpaTableauDeBord(e).ecart), findRichText: true), findsWidgets);
     });
 
@@ -90,7 +90,7 @@ void main() {
     casM14('110 comptes actifs (112 fiches, 2 doublons du plan archivés), quatre indicateurs, trois onglets ; un compte du document porte sa provenance', (t) async {
       final m = magasinM14();
       await ouvrir(t, m, 'm12-plan-comptable');
-      expect(m.collection('comptes').actives.length, 110, reason: 'les deux doublons (244100, 631810) sont archivés au chargement (E724/E725)');
+      expect(m.collection('comptes').actives.length, 110, reason: 'les deux doublons (244100, 631810) sont archivés au chargement');
       expect(m.collection('comptes').archivees.map((x) => x['num']).toSet(), {'244100', '631810'});
       for (final k in ['Comptes paramétrés', 'Issus des documents', 'Classes utilisées', 'Comptes mouvementés']) {
         expect(find.text(k), findsOneWidget, reason: k);
@@ -165,10 +165,10 @@ void main() {
       expect(f['journal'], 'ACH');
       expect(f['source'], 'CDCT');
       expect(f['statut'], 'actif');
-      expect(m.collection('audit').toutes.length, greaterThan(avant), reason: 'RG-12 : la création est journalisée');
+      expect(m.collection('audit').toutes.length, greaterThan(avant), reason: 'La création est journalisée');
     });
 
-    casM14('modifier un compte du DOCUMENT conserve sa provenance (E721 : la maquette la remettait à « Complément »)', (t) async {
+    casM14('modifier un compte du DOCUMENT conserve sa provenance (la maquette la remettait à « Complément »)', (t) async {
       final m = magasinM14();
       await ouvrir(t, m, 'm12-plan-comptable');
       await chercherCompte(t, '601100');
@@ -180,7 +180,7 @@ void main() {
       expect(f['source'], 'DOC');
     });
 
-    casM14('archiver : avec motif consigné, annulable, jamais supprimé (RG-14)', (t) async {
+    casM14('archiver : avec motif consigné, annulable, jamais supprimé', (t) async {
       final m = magasinM14();
       await ouvrir(t, m, 'm12-plan-comptable');
       await chercherCompte(t, '601100');
@@ -300,7 +300,7 @@ void main() {
       await entete(t, libelle: 'Achat de petit matériel');
       await ligne(t, '605600 — Achats de petit matériel et outillages', debit: '7500');
       await ligne(t, '571000 — Caisse', credit: '7500');
-      expect(find.textContaining('RG-10 respectée'), findsOneWidget);
+      expect(find.textContaining('L’écriture est équilibrée'), findsOneWidget);
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Valider l’écriture'));
       final p = piece(m, 'Achat de petit matériel');
       expect(p.length, 2);
@@ -309,12 +309,12 @@ void main() {
       expect(p.fold<num>(0, (a, e) => a + (e['credit'] as num)), 7500);
       expect(m.collection('ecritures').toutes.first['libelle'], 'Achat de petit matériel', reason: 'insérées en tête');
       final journal = m.collection('audit').toutes.first;
-      expect(journal['action'], 'Création', reason: 'RG-12 : la saisie est journalisée (le journal est plafonné à 400 : on lit la dernière entrée)');
+      expect(journal['action'], 'Création', reason: 'La saisie est journalisée (le journal est plafonné à 400 : on lit la dernière entrée)');
       expect(journal['utilisateur'], isNotEmpty);
       expect(find.textContaining('enregistrée (2 ligne(s))'), findsOneWidget);
     });
 
-    casM14('RG-10 : VALIDER une écriture déséquilibrée est REFUSÉ, l\'écart est nommé, la saisie reste ouverte, rien n\'est écrit', (t) async {
+    casM14('VALIDER une écriture déséquilibrée est REFUSÉ, l\'écart est nommé, la saisie reste ouverte, rien n\'est écrit', (t) async {
       final m = magasinComplet();
       await ouvrir(t, m, 'm12-ecritures');
       final n0 = m.collection('ecritures').toutes.length;
@@ -323,7 +323,7 @@ void main() {
       await ligne(t, '571000 — Caisse', credit: '4000');
       expect(find.textContaining('La validation est impossible tant que débit ≠ crédit.'), findsOneWidget);
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Valider l’écriture'));
-      expect(find.text('RG-10 — écriture déséquilibrée : validation impossible.'), findsOneWidget);
+      expect(find.text('Écriture déséquilibrée : validation impossible.'), findsOneWidget);
       expect(find.textContaining('Écart de ${money(1000)}.'), findsOneWidget);
       expect(m.collection('ecritures').toutes.length, n0);
       expect(find.text('Nouvelle écriture comptable'), findsOneWidget, reason: 'la saisie reste ouverte');
@@ -343,12 +343,12 @@ void main() {
       await t.enterText(find.byType(TextField).first, 'Brouillon déséquilibré');
       await t.pump(const Duration(milliseconds: 600));
       await toucherM14(t, find.byTooltip('Valider').first);
-      expect(find.text('RG-10 — écriture déséquilibrée : validation impossible.'), findsOneWidget);
+      expect(find.text('Écriture déséquilibrée : validation impossible.'), findsOneWidget);
       expect(find.textContaining('Pièce ${p.first['numero']} : écart de ${money(1000)}.'), findsOneWidget);
       expect(piece(m, 'Brouillon déséquilibré').every((e) => e['statut'] == 'brouillon'), isTrue, reason: 'aucune ligne n\'a été validée seule');
     });
 
-    casM14('valider un brouillon équilibré valide la PIÈCE ENTIÈRE (E710)', (t) async {
+    casM14('valider un brouillon équilibré valide la PIÈCE ENTIÈRE', (t) async {
       final m = magasinComplet();
       await ouvrir(t, m, 'm12-ecritures');
       await entete(t, libelle: 'Frais de tenue de compte', journal: 'BQ — Journal de banque');
@@ -365,7 +365,7 @@ void main() {
       expect(find.text('Écriture validée.'), findsOneWidget);
     });
 
-    casM14('archiver archive la PIÈCE entière (E716), jamais supprimée (RG-14), annulable', (t) async {
+    casM14('archiver archive la PIÈCE entière, jamais supprimée, annulable', (t) async {
       final m = magasinComplet();
       await ouvrir(t, m, 'm12-ecritures');
       await entete(t, libelle: 'Pièce à archiver');
@@ -396,7 +396,7 @@ void main() {
       expect(m.collection('ecritures').toutes.length, n0);
     });
 
-    casM14('exercice CLOS : l\'écriture est refusée avec le motif du moteur, rien n\'est écrit, aucun faux « enregistrée » (E713)', (t) async {
+    casM14('exercice CLOS : l\'écriture est refusée avec le motif du moteur, rien n\'est écrit, aucun faux « enregistrée »', (t) async {
       final m = magasinComplet();
       await ouvrir(t, m, 'm12-ecritures', horloge: DateTime(2025, 12, 20, 10));
       final n0 = m.collection('ecritures').toutes.length;
@@ -434,10 +434,10 @@ void main() {
       await toucherM14(t, find.byTooltip('Consulter').first);
       await t.pump(const Duration(milliseconds: 500));
       expect(find.text('Lignes de l’écriture'), findsOneWidget);
-      expect(find.textContaining('(RG-10)', findRichText: true), findsOneWidget);
+      expect(find.textContaining('équilibrée : débit = crédit', findRichText: true), findsOneWidget);
     });
 
-    casM14('en lecture seule : « Nouvelle écriture », « Valider » et « Archiver » sont ABSENTS, le bandeau le dit (E723)', (t) async {
+    casM14('en lecture seule : « Nouvelle écriture », « Valider » et « Archiver » sont ABSENTS, le bandeau le dit', (t) async {
       final m = magasinComplet();
       await ouvrirM14(t, m, 'm12-ecritures', role: 'comptable', donnees: donneesLectureSeule('comptable', 'm12-ecritures'));
       expect(find.widgetWithText(BoutonSigh, 'Nouvelle écriture'), findsNothing);
@@ -475,7 +475,7 @@ void main() {
       expect(find.text(cpaMontant(gl.first['soldeProgressif'])), findsWidgets, reason: 'premier solde progressif');
     });
 
-    casM14('un compte sans mouvement n\'est pas proposé ; le plan à deux fiches au même numéro n\'en propose qu\'UNE (E724)', (t) async {
+    casM14('un compte sans mouvement n\'est pas proposé ; le plan à deux fiches au même numéro n\'en propose qu\'UNE', (t) async {
       final m = magasinComplet();
       final e = cpaEcrituresExercice(m.collection('ecritures').actives, 2026);
       final l = cpaComptesMouvementes(m.collection('comptes').actives, e).map((x) => x['num']).toList();
@@ -512,7 +512,7 @@ void main() {
   });
 
   group('m12-balance', () {
-    casM14('RG-10 : sur le jeu, la balance est ÉQUILIBRÉE et ses totaux sont ceux du journal (E725 : le plan à deux fiches 631810 ne double plus rien)', (t) async {
+    casM14('Sur le jeu, la balance est ÉQUILIBRÉE et ses totaux sont ceux du journal (le plan à deux fiches 631810 ne double plus rien)', (t) async {
       final m = magasinComplet();
       await ouvrir(t, m, 'm12-balance');
       final e = cpaEcrituresExercice(m.collection('ecritures').actives, 2026);
@@ -636,7 +636,7 @@ void main() {
       expect(d['libelle'], 'Gants d’examen (+2 autre(s))');
       expect(d['justificatif'], isNull, reason: 'le reçu n\'est pas bloquant');
       expect((d['lignes'] as List).length, 3);
-      expect(d['saisiPar'], isNotEmpty, reason: 'RG-12 : aucune action anonyme');
+      expect(d['saisiPar'], isNotEmpty, reason: 'Aucune action anonyme');
       final e = [for (final x in m.collection('ecritures').actives) if (x['numero'] == reference) x];
       expect(e.length, 4);
       expect(e.every((x) => x['statut'] == 'brouillon' && x['origine'] == 'Dépense journalière' && x['pieceId'] == d['id']), isTrue);
@@ -660,7 +660,7 @@ void main() {
       expect(find.text('Nouvelle dépense'), findsWidgets);
     });
 
-    casM14('exercice CLOS : refusé AVANT toute écriture, avec le motif du moteur (E714) — ni la dépense ni son écriture', (t) async {
+    casM14('exercice CLOS : refusé AVANT toute écriture, avec le motif du moteur — ni la dépense ni son écriture', (t) async {
       final m = magasinComplet();
       await ouvrir(t, m, 'm12-depenses', horloge: DateTime(2025, 11, 12, 10));
       final n0 = m.collection('depenses').toutes.length, e0 = m.collection('ecritures').toutes.length;
@@ -673,7 +673,7 @@ void main() {
       expect(m.collection('ecritures').toutes.length, e0);
     });
 
-    casM14('une sortie de BANQUE : crédit sur le compte 5xx de la fiche, journal BQE (E719)', (t) async {
+    casM14('une sortie de BANQUE : crédit sur le compte 5xx de la fiche, journal BQE', (t) async {
       final m = magasinComplet();
       await ouvrir(t, m, 'm12-depenses');
       await nouvelle(t, tresorerie: 'Compte courant BOA');
@@ -715,7 +715,7 @@ void main() {
       expect(find.text('Dépense modifiée.'), findsOneWidget);
     });
 
-    casM14('archiver : la dépense ET son écriture entière sont archivées, jamais supprimées (RG-14)', (t) async {
+    casM14('archiver : la dépense ET son écriture entière sont archivées, jamais supprimées', (t) async {
       final m = magasinComplet();
       await ouvrir(t, m, 'm12-depenses');
       await nouvelle(t);
@@ -726,7 +726,7 @@ void main() {
       await t.enterText(find.byType(TextField).first, '${d['reference']}');
       await t.pump(const Duration(milliseconds: 600));
       await toucherM14(t, find.byTooltip('Archiver').first);
-      expect(find.textContaining('La dépense et son écriture sont archivées, jamais supprimées (RG-14).'), findsOneWidget);
+      expect(find.textContaining('La dépense et son écriture sont archivées, jamais supprimées.'), findsOneWidget);
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Archiver').last);
       expect(m.collection('depenses').parId(d['id'])!['statut'], 'archive');
       for (final id in d['ecritureIds'] as List) {

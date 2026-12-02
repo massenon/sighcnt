@@ -65,10 +65,19 @@ void main() {
     LiaisonMaj.redemarrer = () async => redemarre++;
     LiaisonMaj.rejouerJournal = () => rejoue++;
   });
-  tearDown(() {
+  tearDown(() async {
     LiaisonMaj.reinitialiser();
     ToastsSigh.viderPourTests();
-    tmp.deleteSync(recursive: true);
+    // Windows refuse de supprimer un dossier dont un fichier vient d'être refermé (errno 32, antivirus ou indexeur) : nouvel essai tolérant, dans le test SEUL ;
+    // le dossier est temporaire, son nettoyage n'est pas ce que le test mesure.
+    for (var essai = 0; essai < 30; essai++) {
+      try {
+        if (tmp.existsSync()) tmp.deleteSync(recursive: true);
+        return;
+      } on FileSystemException {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+    }
   });
 
   const commandes = ['Préparer la mise à jour', 'Essai à blanc', 'Migrer les données', 'Annuler la mise à jour', 'Exporter la base', 'Importer une base'];

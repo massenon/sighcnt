@@ -120,7 +120,7 @@ void main() {
     }
   }, timeout: const Timeout(Duration(minutes: 4)));
 
-  test('SYNC-CFG : la mère REFUSE au rejeu le budget d\'un exercice clos (refus nommé), le fileul n\'est pas bloqué ; aucune des trois collections ne va vers un téléphone (RG-13)', () async {
+  test('SYNC-CFG : la mère REFUSE au rejeu le budget d\'un exercice clos (refus nommé), le fileul n\'est pas bloqué ; aucune des trois collections ne va vers un téléphone', () async {
     final c = Clinique(9751, '${Directory.systemTemp.createTempSync('sigh-synccfg-clos-').path}/mere.sqlite');
     await c.demarrer();
     try {
@@ -156,7 +156,7 @@ void main() {
         final code = await (await (await h.postUrl(Uri.parse('http://127.0.0.1:${c.port}/admin/code'))
                   ..headers.contentType = ContentType.json
                   ..headers.set('x-admin', 'secret-test')
-                  ..add(utf8.encode(jsonEncode({'etiquette': 'tel', 'role': 'mobile', 'profil': 'soignant', 'fonction': 'infirmier'}))))
+                  ..add(utf8.encode(jsonEncode({'etiquette': 'tel', 'role': 'mobile', 'profil': 'soignant', 'fonction': 'medecin'}))))
                 .close())
             .transform(utf8.decoder)
             .join();

@@ -18,7 +18,7 @@
   "Pharmacie & Stocks"
  ],
  "regle": [
-  "Le magasin central reçoit les livraisons fournisseurs. Les sorties s’effectuent par transfert vers le stock de détail, chaque transfert étant tracé (RG-03)."
+  "Le magasin central reçoit les livraisons fournisseurs. Les sorties s’effectuent par transfert vers le stock de détail, chaque transfert étant tracé."
  ],
  "onglets": [],
  "kpis": [

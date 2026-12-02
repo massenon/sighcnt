@@ -11,6 +11,7 @@ library;
 import '../format/js.dart';
 import 'cpa_ecritures.dart';
 import 'cpa_referentiels.dart';
+import '../numerotation/numerotation.dart' show numeroSuivant;
 
 double _n(Object? v) => nombreOuZero(v);
 
@@ -42,16 +43,7 @@ CpaTotauxDepense cpaTotauxDepense(String objet, List<CpaFiche> lignes) {
 
 /// `C.referenceSuivante('DEP-AAAA-', 4, dépenses)` : le plus grand rang déjà écrit, plus un (E712 : la maquette lisait un compteur de page).
 String cpaReferenceDepense(String date, Iterable<CpaFiche> toutes) {
-  final prefixe = 'DEP-${cpaAnnee(date)}-';
-  var max = 0;
-  for (final f in toutes) {
-    final r = '${f['reference'] ?? ''}';
-    if (r.startsWith(prefixe)) {
-      final k = int.tryParse(RegExp(r'^[+-]?\d+').firstMatch(r.substring(prefixe.length))?.group(0) ?? '') ?? 0;
-      if (k > max) max = k;
-    }
-  }
-  return '$prefixe${(max + 1).toString().padLeft(4, '0')}';
+  return numeroSuivant('compta.depenses', date: date, annee: cpaAnnee(date), existants: toutes);
 }
 
 /// `poserEcriture(dep)` : les lignes plates de l'écriture, EN BROUILLON. [tresorerie] : la fiche `banques` du compte de sortie (`null` : caisse 571000).
@@ -95,7 +87,7 @@ List<CpaFiche> cpaEcrituresDepense(CpaFiche dep, CpaFiche? tresorerie) {
   ];
   final d = lignes.fold<double>(0, (a, l) => a + _n(l['debit']));
   final c = lignes.fold<double>(0, (a, l) => a + _n(l['credit']));
-  if (d != c) throw CpaRefus('Écriture refusée.', 'RG-10 — débit ${cpaMontant(d)} contre crédit ${cpaMontant(c)}.');
+  if (d != c) throw CpaRefus('Écriture refusée.', 'Débit ${cpaMontant(d)} contre crédit ${cpaMontant(c)}.');
   return lignes;
 }
 

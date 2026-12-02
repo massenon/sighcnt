@@ -24,7 +24,7 @@ List<M> participationsAvantE742() => [for (final x in (jsonDecode(File('test/fix
 Magasin posteRhc([Map<String, List<M>> remplace = const {}]) => Magasin({
       'audit': const [],
       for (final n in collectionsRhc) n: [for (final x in (remplace[n] ?? (n == 'participations' ? participationsAvantE742() : jeu(n)))) {...x}],
-    }, 'POSTE', (jsonDecode(File('assets/donnees/jeu/referentiels.json').readAsStringSync()) as Map).cast<String, Object?>());
+    }, 'POSTE', (jsonDecode(File('test/fixtures/jeu_demo/referentiels.json').readAsStringSync()) as Map).cast<String, Object?>());
 
 /// Les libellés d'indicateurs affichés (libellé → valeur) et leurs indices.
 Map<String, String> kpisRhc(WidgetTester t) => {for (final k in t.widgetList<KpiSigh>(find.byType(KpiSigh))) k.libelle: k.valeur};

@@ -33,6 +33,35 @@
             </table></div>
         @endif
     </div>
+    <div class="carte" id="sms">
+        <h2>SMS du relais</h2>
+        <p class="note">Le relais transporte des SMS déjà composés par la mère et les efface après l’envoi. Cette section ne montre que des compteurs et des noms de paramètres : jamais un numéro, jamais un texte, jamais une valeur du fichier de réglages.</p>
+        <div class="defile" role="region" tabindex="0" aria-label="Tableau défilant"><table>
+            <tbody>
+                <tr>
+                    <th>Fournisseur en service</th>
+                    <td>{{ $sms['fournisseur'] !== '' ? ucfirst($sms['fournisseur']) : 'Non choisi' }}
+                        @if($sms['configuree'])<span class="puce ok">prête</span>@else<span class="puce alerte">non configurée</span>@endif
+                    </td>
+                </tr>
+                <tr>
+                    <th>Paramètres du fournisseur</th>
+                    <td>Identifiants : {{ $sms['identifiantsDefinis'] ? 'défini' : 'non défini' }} · Expéditeur : {{ $sms['expediteurDefini'] ? 'défini' : 'non défini' }}
+                        @unless($sms['configuree'])<div class="note">À renseigner dans le fichier de réglages du relais (.env). Tant qu’ils manquent, aucun envoi ne part.</div>@endunless
+                    </td>
+                </tr>
+                <tr>
+                    <th>Plafond du jour</th>
+                    <td>{{ $sms['envoyesAujourdhui'] }} envoyé(s) sur {{ $sms['reglages']['plafond_jour'] }}
+                        @if($sms['plafondRestant'] === 0)<span class="puce alerte">plafond atteint</span>@endif
+                    </td>
+                </tr>
+                <tr><th>En file d’attente</th><td>{{ $sms['planifies'] }} planifié(s), {{ $sms['enCours'] }} en cours d’envoi</td></tr>
+                <tr><th>Refusés (24 h)</th><td>{{ $sms['refusesAujourdhui'] }}</td></tr>
+            </tbody>
+        </table></div>
+        <p><a href="{{ route('panneau.sms') }}">Ouvrir la passerelle SMS</a></p>
+    </div>
     <form class="formulaire" wire:submit="changerMotDePasse">
         <label for="actuel">Mot de passe actuel</label>
         <span class="mdp"><input id="actuel" type="password" wire:model="actuel" autocomplete="current-password" required>@include('panneau._oeil')</span>

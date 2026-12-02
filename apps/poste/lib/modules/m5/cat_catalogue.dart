@@ -13,7 +13,7 @@ import '../m6/flux_commun.dart' show SourceFlux;
 import '../m6/stock_crud.dart';
 import 'cat_commun.dart';
 
-const _delais = ['Immédiat', '1 h', '2 h', '4 h', '6 h', '24 h', '48 h', '72 h'];
+List<String> get _delais => ListesReference.valeurs('listes.m5.delaisRendu');
 
 /// Le tarif d'une analyse se LIT au référentiel de prix (version en vigueur aujourd'hui) : il ne se modifie plus ici (PRD-TARIFS, lot T6), il se propose à « Tarifs et prix ».
 /// LOT TARIF-FIX : la même lecture que la prescription (`TarifsPoste.ligne`, voie `analyse`) ; une analyse créée ici n'a pas de prix tant qu'aucune prestation famille
@@ -74,8 +74,8 @@ class EcranCatalogueAnalyses extends StatelessWidget with EcranMaquette {
               ], lignes: rows)),
             ],
             signatures: const [
-              Signature('Le Laborantin chef', nom: laborantinChef),
-              Signature('La Directrice Administrative', nom: directriceAdministrativeLabo),
+              Signature('Le Laborantin chef', qualite: PaiQualite.laborantin),
+              Signature('La Direction', qualite: PaiQualite.daf),
             ]));
   }
 
@@ -133,7 +133,7 @@ class EcranCatalogueAnalyses extends StatelessWidget with EcranMaquette {
                     ])
                   : Row(mainAxisSize: MainAxisSize.min, children: [
                       Text(_tarif(c, a), style: styleCat(couleur: JetonsShell.slate700, poids: FontWeight.w600)),
-                      if (a['tarifProvisoire'] == true) ...[
+                      if (TarifsPoste.analyseProvisoire(c.magasin, a['code'], aujourdhui: c.aujourdhui)) ...[
                         const SizedBox(width: 4),
                         const Tooltip(
                             message: 'Tarif à confirmer',
@@ -182,7 +182,7 @@ class EcranCatalogueAnalyses extends StatelessWidget with EcranMaquette {
                 indice: 'Sans prix : à tarifier dans « Tarifs et prix » (Nouvelle prestation, famille Analyses de laboratoire, même code).'),
             KpiSigh(
                 libelle: 'Tarifs à confirmer',
-                valeur: nombre(k.aConfirmer),
+                valeur: nombre(rows.where((a) => TarifsPoste.analyseProvisoire(c.magasin, a['code'], aujourdhui: c.aujourdhui)).length),
                 icone: LucideIcons.circleHelp,
                 ton: TonSigh.attention),
           ];

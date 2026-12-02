@@ -7,6 +7,7 @@ import 'package:sigh_poste/kit/kit.dart';
 import 'aide_polices.dart';
 import 'm14_aide.dart';
 import 'rhb_aide.dart';
+import 'aide_signataires.dart';
 
 /// m10-evaluations, m10-sanctions, m10-primes : les écrans MONTÉS sur le jeu du poste, la porte du barème, la portée de chaque modification, et ce qui est écrit au
 /// magasin comparé aux relevés de la maquette (rhb.json).
@@ -103,18 +104,49 @@ void main() {
       expect(f['evaluateur'], isNotNull);
     });
 
-    casM14('« Imprimer la fiche » : la fiche d\'évaluation et de solde, le total à prélever et les trois signatures', (t) async {
+    casM14('« Imprimer la fiche » : le modèle papier de la clinique (rubriques, colonnes, mentions, signature de la Direction), le prélèvement lu au barème en base', (t) async {
       await ouvrirM14(t, magasinRhb(), 'm10-evaluations', horloge: auj16);
       await toucherM14(t, find.byTooltip('Imprimer la fiche').first);
-      final fiche = liste(maquette('evaluations')['fiches']).first;
-      final piece = dico(fiche['piece']);
-      expect(find.text('${piece['titre']}'), findsOneWidget);
-      expect(find.textContaining('TOTAL À PRÉLEVER : ${money(45000, avecDevise: false)}'), findsOneWidget);
-      expect(find.text('SALAIRE DE BASE'), findsOneWidget);
-      expect(find.text('PRIME D’ANCIENNETÉ'), findsOneWidget);
-      expect(find.text(money(72000, avecDevise: false)), findsOneWidget);
-      expect(find.text('L’Évaluateur'), findsOneWidget);
-      expect(find.text('TAKI Alimatou épse BASSONGUI'), findsOneWidget);
+      expect(find.textContaining('Fiche d’Évaluation du mois de '), findsOneWidget);
+      expect(find.textContaining('Nom et prénoms : '), findsOneWidget);
+      expect(find.textContaining('Numéro matricule '), findsOneWidget);
+      expect(find.textContaining('Catégorie / Échelon : '), findsOneWidget);
+      for (final x in [
+        'N°', 'ÉLÉMENTS D’ÉVALUATION', '1) RÉSULTAT', '2) SANCTION', '3) PRÉLÈVEMENT', 'ÉLÉMENTS DE SOLDE', 'TOTAL À PRÉLEVER',
+        'SALAIRE DE BASE', 'PRIME D’ANCIENNETÉ', 'PRIME DE GARDE', 'PRIME DE PERMANENCE', 'PRIME D’ACCUEIL', 'AUTRE PRIME', 'SALAIRE BRUT', 'SALAIRE BRUT RESTANT',
+        'PONCTUALITÉ ET ASSIDUITÉ', 'EXÉCUTION DES TÂCHES', 'ATTITUDE ENVERS LES PATIENTS', 'RESPECT DE LA HIÉRARCHIE',
+      ]) {
+        expect(find.text(x), findsWidgets, reason: x);
+      }
+      // Aucune signature de l'évaluateur ni de l'agent : le modèle papier ne porte que la Direction.
+      expect(find.text('L’Évaluateur'), findsNothing);
+      expect(find.text('L’Agent'), findsNothing);
+      expect(find.text(titulaire(PaiQualite.daf)!), findsWidgets);
+      expect(find.text(money(45000, avecDevise: false)), findsWidgets);
+    });
+
+    casM14('« Imprimer la note » : les pourcentages imprimés sont ceux de la BASE (modifiés en base, la note les reprend)', (t) async {
+      final m = magasinRhb();
+      final crit = m.collection('baremeNS131').actives.firstWhere((x) => x['num'] == '01');
+      m.collection('baremeNS131').mettreAJour(crit['id'], {'sanctions': {'bonne': 0, 'moyenne': 7, 'faible': 12}});
+      await ouvrirM14(t, m, 'm10-evaluations', horloge: auj16);
+      await toucherM14(t, find.widgetWithText(BoutonSigh, 'Imprimer la note'));
+      expect(find.text('1 à 2 : moins 7 % du salaire brut'), findsOneWidget);
+      expect(find.text('3 et plus : moins 12 % du salaire brut'), findsOneWidget);
+      expect(find.text('1 à 2 : moins 10 % du salaire brut'), findsOneWidget, reason: 'l’exécution des tâches reste à 10 %, lue en base');
+      expect(find.text('3 et plus : moins 15 % du salaire brut'), findsOneWidget);
+    });
+
+    casM14('porte ouverte : modifier un critère SANS motif est refusé, rien n’est écrit', (t) async {
+      final m = magasinRhb();
+      ouvrirPorte(m);
+      await ouvrirM14(t, m, 'm10-evaluations', horloge: auj16);
+      await toucherM14(t, find.byTooltip('Modifier ce critère').first);
+      await taper(t, 'moyenne', '9');
+      await toucherM14(t, find.widgetWithText(BoutonSigh, 'Enregistrer'));
+      expect(find.text('Portée de la modification'), findsNothing);
+      expect(m.collection('historiqueBareme').toutes, isEmpty);
+      expect(((m.collection('baremeNS131').actives.firstWhere((x) => x['num'] == '01')['sanctions']) as Map)['moyenne'], 6);
     });
 
     casM14('consulter une évaluation : le tiroir donne le détail par critère', (t) async {
@@ -131,7 +163,7 @@ void main() {
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Imprimer la note'));
       expect(find.text('Note de service'), findsOneWidget);
       expect(find.text('N/Réf. : NS 131/07/DM/DA/CNT/2026'), findsOneWidget);
-      expect(find.text('BASSONGUI C. Séko Y., Directeur Médical'), findsOneWidget);
+      expect(find.text(titulaire(PaiQualite.directeurMedical)!), findsWidgets);
       expect(find.textContaining('Ampliation : Intéressés 41 — Archive 01'), findsOneWidget);
     });
 
@@ -163,6 +195,7 @@ void main() {
       await toucherM14(t, find.byTooltip('Modifier ce critère').first);
       await taper(t, 'moyenne', '7');
       await taper(t, 'faible', '12');
+      await taper(t, 'motif', 'Décision de la Direction');
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Enregistrer'));
       expect(find.text('Portée de la modification'), findsOneWidget);
       expect(find.textContaining('19 évaluation(s) ont déjà donné lieu à une retenue.'), findsOneWidget);
@@ -186,6 +219,7 @@ void main() {
       await ouvrirM14(t, m, 'm10-evaluations', horloge: auj16);
       await toucherM14(t, find.byTooltip('Modifier ce critère').at(1));
       await taper(t, 'faible', '20');
+      await taper(t, 'motif', 'Correction d’une erreur de saisie');
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Enregistrer'));
       await toucherM14(t, find.byKey(const Key('rhb:portee:tout')));
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Appliquer'));
@@ -206,6 +240,7 @@ void main() {
       await taper(t, 'criteresTexte', 'Tenue incorrecte\nMains non lavées');
       await taper(t, 'moyenne', '4');
       await taper(t, 'faible', '8');
+      await taper(t, 'motif', 'Note de service complémentaire');
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Créer le critère'));
       final cas = dico(maquette('bareme'));
       final attendu = net(dico(dico(cas['creation'])['critere']));
@@ -231,6 +266,7 @@ void main() {
       await toucherM14(t, find.byTooltip('Modifier ce critère').first);
       await taper(t, 'moyenne', '7');
       await taper(t, 'faible', '12');
+      await taper(t, 'motif', 'Décision de la Direction');
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Enregistrer'));
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Appliquer'));
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Nouvelle évaluation'));
@@ -381,7 +417,7 @@ void main() {
       final m = magasinRhb();
       await ouvrirM14(t, m, 'm10-primes', horloge: auj16);
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Nouvelle prime'));
-      expect(find.textContaining('Une prime créée hors note de service devra être couverte par un avenant.'), findsOneWidget);
+      expect(find.textContaining('Une prime créée hors note de service doit être couverte par un avenant.'), findsOneWidget);
       await taper(t, 'label', 'Prime de nuit');
       await choisirM14(t, 'mode', 'Par occurrence');
       await taper(t, 'm_infirmier', '1200');
@@ -504,7 +540,7 @@ void main() {
       await ouvrirM14(t, magasinRhb(), 'm10-primes', horloge: auj16);
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Imprimer la note'));
       expect(find.text('Note de service — primes diverses'), findsOneWidget);
-      expect(find.textContaining('Reçu par : KASSA A. B. Augustin — reçu le 13/07/2026'), findsOneWidget);
+      expect(find.textContaining('Reçu par : l’agent destinataire — reçu le 13/07/2026'), findsOneWidget);
       expect(find.textContaining('* Pour les primes qui varient en fonction du nombre'), findsOneWidget);
     });
 

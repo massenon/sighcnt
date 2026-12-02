@@ -4,7 +4,7 @@
  * -----------------------------------------------------------------------------
  *   node build/vecteurs-comptabilite.js      (sous flock /tmp/sigh-banc.lock ; SIGH_PORT_PHP=<port inhabituel 98xx>)
  *
- * Le JEU du poste (apps/poste/assets/donnees/jeu) est posé dans le magasin de la maquette : c'est lui que les tests Flutter chargent. L'horloge de la
+ * Le JEU du poste (apps/poste/test/fixtures/jeu_demo) est posé dans le magasin de la maquette : c'est lui que les tests Flutter chargent. L'horloge de la
  * page est décalée au 30/10/2026 10 h (comme la parité N1). Les écrans sont MONTÉS, leurs indicateurs, tableaux, filtres, tiroirs, graphiques et pièces
  * imprimées sont LUS comme l'agent les lit ; les gestes d'écriture sont ACCOMPLIS par les boutons de l'écran et l'écart du magasin est enregistré.
  * Sorties (ENGENDRÉES) : packages/domaine/test/vecteurs/comptabilite.json et packages/domaine/lib/src/comptabilite/cpa_plan.dart
@@ -13,7 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
-const JEU_DIR = path.join(ROOT, '..', 'apps/poste/assets/donnees/jeu');
+const JEU_DIR = path.join(ROOT, '..', 'apps/poste/test/fixtures/jeu_demo');
 const NOMS = ['ecritures', 'comptes', 'banques', 'centresCouts', 'depenses', 'factures'];
 const jeu = {};
 NOMS.forEach((n) => { jeu[n] = JSON.parse(fs.readFileSync(path.join(JEU_DIR, n + '.json'), 'utf8')); });

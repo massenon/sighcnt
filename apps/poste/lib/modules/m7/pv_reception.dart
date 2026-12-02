@@ -60,6 +60,11 @@ PieceA4 piecePv(Fiche r,
         ColonneEtat(libelle: 'Article', valeur: (l) => l['produit']),
         ColonneEtat(
             libelle: 'Unité', valeur: (l) => l['unite'] ?? '—'),
+        // Modèle du bon de livraison : lot et péremption par ligne, repris du bordereau (vides s'ils n'y figurent pas).
+        ColonneEtat(libelle: 'Lot', valeur: (l) => l['lot'] ?? ''),
+        ColonneEtat(
+            libelle: 'Péremption',
+            valeur: (l) => '${l['peremption'] ?? ''}'.isEmpty ? '' : _date(l['peremption'])),
         ColonneEtat(
             libelle: 'Qté commandée',
             valeur: (l) => _s(l['commandee']),
@@ -82,8 +87,7 @@ PieceA4 piecePv(Fiche r,
     ],
     signatures: [
       Signature('Le Magasinier', nom: '${r['magasinier'] ?? ''}'),
-      const Signature('La Directrice de l’Administration et des Finances',
-          nom: dafSignataire),
+      const Signature('La Direction', qualite: PaiQualite.daf),
       Signature('Le représentant du fournisseur',
           nom: '${r['representantFournisseur'] ?? ''}'),
     ],
@@ -123,6 +127,8 @@ Widget detailPv(Fiche r, String nature) => Column(
               titre: 'Lignes contrôlées',
               child: MiniTableauSigh(colonnes: [
                 ColonneMini('Article', (l) => '${l['produit']}'),
+                ColonneMini('Lot', (l) => '${l['lot'] ?? ''}'),
+                ColonneMini('Péremption', (l) => '${l['peremption'] ?? ''}'.isEmpty ? '' : _date(l['peremption'])),
                 ColonneMini('Commandée', (l) => _s(l['commandee'])),
                 ColonneMini('Livrée', (l) => _s(l['livree'])),
                 ColonneMini(

@@ -13,6 +13,7 @@ import 'package:sigh_poste/modules/cfg/cfb_modules.dart';
 import 'package:sigh_poste/modules/registre.dart';
 import 'package:sigh_poste/shell/contexte_ecran.dart';
 
+import 'aide_etat_maquette.dart';
 import 'aide_polices.dart';
 
 /// LES QUATRE ÉCRANS NON PORTÉS SONT FERMÉS PAR LE JEU DU POSTE (Direction, 11/11/2026, ECARTS E2422 à E2425) : la fermeture est une fiche de `modulesActifs`
@@ -43,7 +44,7 @@ const Map<String, Object?> ficheEssai = {
 final fusionnables = {...cfbEssentielles, valCollectionValidations, ...tarCollectionsReferentiel}.difference({'utilisateurs', 'identifiants'});
 
 /// Les fiches `proprePoste` du jeu livré : les quatre écrans non portés plus les pages de jeux d'import non portés (lot IMP-C).
-int nbPropresDuJeu() => (jsonDecode(File('assets/donnees/jeu/modulesActifs.json').readAsStringSync()) as List).where((f) => (f as Map)['proprePoste'] == true).length;
+int nbPropresDuJeu() => (jsonDecode(File('test/fixtures/jeu_demo/modulesActifs.json').readAsStringSync()) as List).where((f) => (f as Map)['proprePoste'] == true).length;
 
 void main() {
   setUpAll(chargerPolices);
@@ -52,7 +53,7 @@ void main() {
 
   /// Le jeu livré par la version précédente du poste : celui de la maquette seul (aucune fermeture `proprePoste`).
   Magasin jeuDAvant() {
-    final m = Magasin.depuisDossier(['rbac', 'modulesActifs']);
+    final m = avecEtatMaquette(Magasin.depuisDossier(['rbac', 'modulesActifs']));
     final ancien = [for (final f in m.collection('modulesActifs').toutes) if (f['proprePoste'] != true) f];
     return Magasin({
       'rbac': m.collection('rbac').toutes,
@@ -62,7 +63,7 @@ void main() {
 
   /// Le jeu livré d'une version FUTURE du poste qui fermerait encore un écran : le jeu réel plus la fiche d'essai.
   Magasin jeuLivre() {
-    final m = Magasin.depuisDossier(['rbac', 'modulesActifs']);
+    final m = avecEtatMaquette(Magasin.depuisDossier(['rbac', 'modulesActifs']));
     return Magasin({
       'rbac': m.collection('rbac').toutes,
       'modulesActifs': [...m.collection('modulesActifs').toutes, {...ficheEssai}],
@@ -204,7 +205,7 @@ void main() {
       t.view.physicalSize = const Size(1600, 3000);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.resetPhysicalSize);
-      final m = Magasin.depuisDossier(['rbac', 'modulesActifs', 'modulesManifeste', 'audit']);
+      final m = avecEtatMaquette(Magasin.depuisDossier(['rbac', 'modulesActifs', 'modulesManifeste', 'audit']));
       if (avecEssai) {
         m.collection('modulesActifs').inserer({...ficheEssai});
         m.collection('modulesActifs').inserer({...ficheEssai, 'id': 'MODPY', 'code': 'ESSAI2', 'libelle': 'Passerelle SMS', 'module': 'CFG', 'ecrans': ['cfg-sms']});

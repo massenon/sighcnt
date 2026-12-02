@@ -194,7 +194,7 @@ void main() {
     expect(find.text('1. Télécharger le modèle'), findsOneWidget);
     expect(find.text('2. Téléverser et analyser'), findsOneWidget);
     expect(find.text('Historique des lots de ce jeu'), findsNothing, reason: 'la fenêtre n\'a ni historique ni indicateurs : ils sont à la page du jeu');
-    expect(find.textContaining('Jeu restreint (RG-13)'), findsOneWidget);
+    expect(find.textContaining('Jeu restreint'), findsOneWidget);
     SelecteursImport.choisir = () async => FichierChoisi('pa-valide.xlsx', fixture('pa-valide'));
     await toucher(t, find.widgetWithText(BoutonSigh, 'Téléverser un fichier (.xlsx ou .csv)'));
     await t.pump(const Duration(milliseconds: 300));

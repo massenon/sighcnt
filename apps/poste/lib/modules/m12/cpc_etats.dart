@@ -215,7 +215,7 @@ class _EtatEtats extends State<EcranEtatsFinanciers> {
             ])),
         const SizedBox(height: 16),
         const NoteSigh(
-            'La marge commerciale est nulle à la liasse déposée — et c’est la confirmation documentaire de RG-02 : les médicaments sont facturés au prix d’achat, sans marge. Si elle cessait de l’être, ce serait un signal, pas une bonne nouvelle.',
+            'La marge commerciale est nulle à la liasse déposée — et c’est la confirmation documentaire du principe : les médicaments sont facturés au prix d’achat, sans marge. Si elle cessait de l’être, ce serait un signal, pas une bonne nouvelle.',
             ton: TonSigh.succes,
             icone: LucideIcons.circleCheck),
       ]);
@@ -319,19 +319,6 @@ class _EtatEtats extends State<EcranEtatsFinanciers> {
 
   void _imprimer(BuildContext ctx, ContexteEcran c, String quoi) {
     final n = _l.exerciceN, nn1 = _l.exerciceN1;
-    final cartouche = [
-      ('Dénomination sociale', '${_l.depot['denomination']}'),
-      ('IFU', '${_l.depot['ifu']}'),
-      ('Date de dépôt', dateDe(_l.depot['dateDepot'])),
-      ('Code de dépôt', '${_l.depot['code']}'),
-      ('Exercice', '$n (N) — comparé à $nn1 (N-1)'),
-      ('Référentiel', 'Plan comptable SYSCOHADA révisé (AUDCIF)'),
-    ];
-    final signatures = [
-      signComptable,
-      const Signature('La Directrice de l’Administration et des Finances', nom: 'TAKI Alimatou'),
-      const Signature('La Direction', nom: 'BASSONGUI Chabi Séko'),
-    ];
     TableauEtat t(List<ColonneEtat> cols, List<Fiche> l) => TableauEtat(colonnes: cols, lignes: l);
     ColonneEtat col(String lib, Object? Function(Fiche) v, {bool droite = false}) => ColonneEtat(libelle: lib, droite: droite, valeur: v);
     String titre, sous = 'Exercice au 31/12/$n';
@@ -351,7 +338,8 @@ class _EtatEtats extends State<EcranEtatsFinanciers> {
             col('Net $n', (l) => _m(l['net']), droite: true),
             col('Net $nn1', (l) => _m(l['netN1']), droite: true),
           ], _l.bilanActif)),
-          const BlocTexte('Passif', gras: true),
+          const SautDePage(),
+          const BlocTexte('BILAN', gras: true),
           BlocTableau(t([
             col('Réf.', (l) => l['ref']),
             col('Passif', (l) => l['libelle']),
@@ -373,7 +361,7 @@ class _EtatEtats extends State<EcranEtatsFinanciers> {
             col('Exercice $nn1', (l) => _m(l['n1']), droite: true),
           ], _l.resultat)),
           BlocTexte(
-              'La marge commerciale est nulle : les médicaments sont facturés au prix d’achat, sans marge (RG-02). Résultat net de l’exercice : ${money(_l.ligne(_l.resultat, 'XI')!['n'])}.'),
+              'La marge commerciale est nulle : les médicaments sont facturés au prix d’achat, sans marge. Résultat net de l’exercice : ${money(_l.ligne(_l.resultat, 'XI')!['n'])}.'),
         ];
       case 'flux':
         titre = 'Tableau des flux de trésorerie';
@@ -411,7 +399,20 @@ class _EtatEtats extends State<EcranEtatsFinanciers> {
           BlocTexte(_l.notesSynthese.join(' ')),
         ];
     }
-    afficherApercu(ctx, pieceM9(c, titre: titre, sousTitre: sous, cartouche: cartouche, blocs: blocs, signatures: signatures));
+    // Imprimé comme une page de la liasse déposée à la Direction Générale des Impôts (Direction, 27/11/2026) : en-tête du formulaire, date de dépôt, dénomination, IFU, un tableau par page.
+    afficherApercu(
+        ctx,
+        PieceA4(
+            titre: titre,
+            sousTitre: sous,
+            reference: PieceA4.reference_(c.aujourdhui, ImpressionPoste.prochainNumero()),
+            utilisateur: acteur(c).nom,
+            edite: c.aujourdhui,
+            blocs: blocs,
+            lieuDate: false,
+            signatures: [signComptable, const Signature('La Direction', qualite: PaiQualite.daf), const Signature('La Direction', qualite: PaiQualite.directeurMedical)],
+            liasse: EnteteLiasse(
+                code: '${_l.depot['code']}', dateDepot: dateDe(_l.depot['dateDepot']), denomination: '${_l.depot['denomination']}', ifu: '${_l.depot['ifu']}')));
   }
 
   @override
@@ -427,6 +428,7 @@ class _EtatEtats extends State<EcranEtatsFinanciers> {
         // L'EXERCICE PRÉCÉDENT, TIRÉ DU JOURNAL : quand il n'a pas été déposé (et que le journal le porte), sa colonne se CALCULE comme celle de l'exercice choisi.
         final prec = cpcSourceExercice(exos, actives, annee - 1);
         final n1 = prec.isEmpty ? null : prec;
+        if (!DocumentsFiscaux.importee(docFiscalLiasse)) return noteSansDocumentFiscal('liasse déposée');
         final ca = _l.ligne(_l.resultat, 'XB')!, res = _l.ligne(_l.resultat, 'XI')!;
         final ta = _l.ligne(_l.bilanActif, 'BZ')!, tp = _l.ligne(_l.bilanPassif, 'DZ')!;
         final d = _l.depot;

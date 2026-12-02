@@ -45,7 +45,11 @@ const FERMETURES_PROPRES_AU_POSTE = [
 const SOBRE = process.env.SIGH_JEU === 'sobre';
 /* SIGH_COLLECTIONS=a,b : n'exporte que ces collections (les autres fichiers du jeu restent tels quels). */
 const FILTRE = (process.env.SIGH_COLLECTIONS || '').split(',').map((x) => x.trim()).filter(Boolean);
-const SORTIE = SOBRE ? path.resolve(__dirname, '..', '..', 'apps', 'poste', 'test', 'fixtures', 'jeu_sobre') : path.resolve(__dirname, '..', '..', 'apps', 'poste', 'assets', 'donnees', 'jeu');
+/* SIGH_JEU=demo : le jeu de démonstration COMPLET, fixture de test (apps/poste/test/fixtures/jeu_demo). Sans variable : le jeu LIVRÉ par l'installateur, SANS donnée de démonstration
+   (Direction de CNT, 30/11/2026) : `pourLivraison` (jeu-livre.js) ne garde que les référentiels et les données réelles de la clinique. */
+const DEMO = process.env.SIGH_JEU === 'demo';
+const { pourLivraison } = require('./jeu-livre');
+const SORTIE = SOBRE ? path.resolve(__dirname, '..', '..', 'apps', 'poste', 'test', 'fixtures', 'jeu_sobre') : DEMO ? path.resolve(__dirname, '..', '..', 'apps', 'poste', 'test', 'fixtures', 'jeu_demo') : path.resolve(__dirname, '..', '..', 'apps', 'poste', 'assets', 'donnees', 'jeu');
 (async () => {
   fs.mkdirSync(SORTIE, { recursive: true });
   const m = await ouvrirMaquette();
@@ -79,7 +83,14 @@ const SORTIE = SOBRE ? path.resolve(__dirname, '..', '..', 'apps', 'poste', 'tes
     await m.page.evaluate(() => { try { const r = document.createElement('div'); document.body.appendChild(r); SIGH.screens['m3-visites-patients'].render(r); r.remove(); } catch (e) { console.error(e); } });
     for (const nom of COLLECTIONS.filter((n) => !FILTRE.length || FILTRE.includes(n))) {
       const lignes = await m.page.evaluate((n) => JSON.parse(JSON.stringify((() => { const vus = new Set(); return SIGH.store.collection(n).all().concat(SIGH.store.collection(n).archived()).filter((x) => { if (!x || x.id === undefined) return true; if (vus.has(x.id)) return false; vus.add(x.id); return true; }); })(), (k, v) => (v === null ? undefined : v))), nom);
-      if (nom === 'modulesActifs' && !SOBRE) lignes.push(...FERMETURES_PROPRES_AU_POSTE);
+      /* PARITÉ AVEC SIGH-CBG : le jeu livré ne ferme PAS la banque de sang ni les donneurs (le laboratoire les ouvre à ses rôles). Les fiches de la maquette (MOD01 et MOD02, fermées)
+         sont écrites à part dans `modulesActifs.reference.json` : c'est la configuration AVEC laquelle `rbac.json` est engendré, la RÉFÉRENCE de la superposition à chaud ;
+         jeu sans ces fiches face à la référence = activité rouverte, donc écrans ouverts. Le jeu sobre (fixture des vecteurs) garde la maquette telle quelle. */
+      if (nom === 'modulesActifs' && !SOBRE) {
+        fs.writeFileSync(path.resolve(SORTIE, '..', 'modulesActifs.reference.json'), JSON.stringify(lignes));
+        lignes.splice(0, lignes.length);
+        lignes.push(...FERMETURES_PROPRES_AU_POSTE);
+      }
       /* LOT TARIF-FIX : les prestations de prix des PRODUITS (famille PRODUIT, version 1 « reprise ») ne sont pas livrées : la maquette les pose à sa projection, le poste les pose
          lui-même au démarrage de la mère (`TarifsPoste.assurerProduits`, lot TFIN-2). Les exporter changerait l'origine de leur version 1 au poste. */
       if (nom === 'tarifs' || nom === 'versionsTarif') {
@@ -87,7 +98,7 @@ const SORTIE = SOBRE ? path.resolve(__dirname, '..', '..', 'apps', 'poste', 'tes
         const exclus = new Set(produits);
         for (let i = lignes.length - 1; i >= 0; i--) if (exclus.has(lignes[i].code) && (nom === 'versionsTarif' || lignes[i].famille === 'PRODUIT')) lignes.splice(i, 1);
       }
-      fs.writeFileSync(path.join(SORTIE, nom + '.json'), JSON.stringify(lignes));
+      fs.writeFileSync(path.join(SORTIE, nom + '.json'), JSON.stringify(SOBRE || DEMO ? lignes : pourLivraison(nom, lignes)));
       console.log(`  ${nom} : ${lignes.length} fiches, ${(fs.statSync(path.join(SORTIE, nom + '.json')).size / 1024).toFixed(0)} Ko`);
     }
     /* Référentiels STATIQUES de la maquette (ne sont pas des collections) : analyses, chambres, secteurs. */

@@ -27,6 +27,8 @@ final jour = DateTime(2026, 11, 1);
 
 Magasin magasin() => Magasin({
       for (final e in (vecteurs['magasin'] as Map).entries) '${e.key}': [for (final f in (e.value as List)) (f as Map).cast<String, Object?>()],
+      // La liasse déposée (exercice 2025 clos d'office) est une donnée de la base : le jeu livré la porte, le magasin du test la reprend.
+      'documentsFiscaux': [for (final f in (jsonDecode(File('test/fixtures/jeu_demo/documentsFiscaux.json').readAsStringSync()) as List)) (f as Map).cast<String, Object?>()],
       'audit': const [],
     });
 

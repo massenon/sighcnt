@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'aide_nettoyage.dart';
 import 'package:sigh_poste/donnees/magasin.dart';
 import 'package:sigh_poste/mere/client_mere.dart';
 import 'package:sigh_poste/sync/moteur_fileul.dart';
@@ -25,7 +26,7 @@ void main() {
   test('BOUT EN BOUT : deux sorties de stock et deux règlements simultanés sur trois postes réels : rien ne se perd', () async {
     const port = 19451;
     final d = Directory.systemTemp.createTempSync('pbe');
-    addTearDown(() => d.deleteSync(recursive: true));
+    addTearDown(() => supprimerTemp(d));
     final mere0 = await Mere.creer(ConfigMere(port: port, dbChemin: '${d.path}/mere.db', admin: 'secret-test', dossierSauvegardes: '/tmp/sigh-test-sauvegardes-pbe', cleStockage: cleSqlite));
     await mere0.demarrer();
     final console = ClientMere(base: Uri.parse('http://127.0.0.1:$port'), secretAdmin: 'secret-test');

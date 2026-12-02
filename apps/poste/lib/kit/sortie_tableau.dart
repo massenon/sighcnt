@@ -28,6 +28,7 @@ class ContexteSortieTableau {
     required this.libelleRole,
     required this.limite,
     required this.journaliser,
+    this.limiteEtats = tabLimiteEtatsDefaut,
     this.ecran,
     this.module = 'TAB',
     this.utilisateur = '',
@@ -39,7 +40,10 @@ class ContexteSortieTableau {
   final String libelleRole;
   final int limite;
 
-  /// Écrit l'entrée du journal ; `null` : aucun magasin, la sortie est refusée (un fichier sans trace n'existe pas).
+  /// Les ÉTATS au plus imprimés d'un coup quand l'impression produit une pièce par ligne (paramètre de clinique `securite.limiteEtatsParLigne`).
+  final int limiteEtats;
+
+  /// Écrit l'entrée du journal; `null` : aucun magasin, la sortie est refusée (un fichier sans trace n'existe pas).
   final void Function(Map<String, Object?> entree)? journaliser;
   final String? ecran;
   final String module;
@@ -76,12 +80,15 @@ ContexteSortieTableau contexteSortie(BuildContext context) {
   final c = ContexteEcran.maybeOf(context);
   if (c == null) return const ContexteSortieTableau(droit: null, libelleRole: 'inconnu', limite: tabLimiteDefaut, journaliser: null);
   final jour = c.aujourdhui;
-  final limite = tabLimiteLue(serviceParametres(c.magasin, auteur: () => c.magasin.utilisateur, horloge: () => jour).valeur(tabCleLimiteLignes, iso(jour)));
+  final parametres = serviceParametres(c.magasin, auteur: () => c.magasin.utilisateur, horloge: () => jour);
+  final limite = tabLimiteLue(parametres.valeur(tabCleLimiteLignes, iso(jour)));
+  final limiteEtats = tabLimiteEtatsLue(parametres.valeur(tabCleLimiteEtats, iso(jour)));
   final module = c.donnees?.manifeste.ecran(c.ecranId)?.module ?? 'TAB';
   return ContexteSortieTableau(
     droit: c.donnees?.matrice.droitGeste(c.role, tabGesteSortie),
     libelleRole: c.donnees?.matrice.libelle(c.role) ?? c.role,
     limite: limite,
+    limiteEtats: limiteEtats,
     ecran: c.ecranId,
     module: module,
     utilisateur: c.utilisateur,
@@ -127,6 +134,7 @@ Future<ResultatSortie> sortirLignesPoste(
   String Function(Ligne)? cle,
   void Function(String nom, String csv)? alExporterCsv,
   ContexteSortieTableau? sortie,
+  void Function(BuildContext, List<Ligne>)? apercuPropre,
 }) async {
   final ctx = sortie ?? contexteSortie(context);
   if (ctx.droit == null && tabLibellesFormat.containsKey(format)) {
@@ -135,7 +143,7 @@ Future<ResultatSortie> sortirLignesPoste(
   final refus = tabControleSortie(format: format, droit: ctx.droit == true, libelleRole: ctx.libelleRole, lignes: lignes.length, colonnes: colonnes.length, limite: ctx.limite);
   if (refus != null) return ResultatSortie.refus(refus);
   if (ctx.journaliser == null) {
-    return const ResultatSortie.refus(RefusSortieTableau('JOURNAL_INDISPONIBLE', 'aucun journal n’est ouvert : une sortie de données ne s’écrit jamais sans trace (RG-12)', 'Rouvrir l’écran depuis le ruban.'));
+    return const ResultatSortie.refus(RefusSortieTableau('JOURNAL_INDISPONIBLE', 'aucun journal n’est ouvert : une sortie de données ne s’écrit jamais sans trace', 'Rouvrir l’écran depuis le ruban.'));
   }
   final cs = colonnesSortie(colonnes);
   final matrice = tabMatriceSortie(cs, lignes);
@@ -150,6 +158,11 @@ Future<ResultatSortie> sortirLignesPoste(
       module: ctx.module));
   if (format == 'impression') {
     if (!context.mounted) return ResultatSortie.ok(format, lignes.length, null);
+    // Le tableau PROPRE à l'écran (sa pièce, ses colonnes) remplace le tableau générique, APRÈS le geste réservé et le journal : jamais un second bouton « Imprimer la sélection ».
+    if (apercuPropre != null) {
+      apercuPropre(context, lignes);
+      return ResultatSortie.ok(format, lignes.length, null);
+    }
     final totaux = tabTotaux(cs, matrice);
     String texte(Object? v, bool droite) => v is num && droite ? nombre(v, v == v.truncate() ? 0 : 2) : tabTexteCellule(v);
     await afficherApercu(
@@ -194,6 +207,39 @@ Future<ResultatSortie> sortirLignesPoste(
 }
 
 List<int> _utf8(String s) => utf8.encode(s);
+
+/// « IMPRIMER LA SÉLECTION », UNE PIÈCE COMPLÈTE PAR LIGNE (parité CBG) : chaque ligne cochée donne la MÊME pièce que son « Imprimer » propre, chacune sur sa page. Mêmes contrôles que la
+/// sortie d'un tableau (droit du geste réservé, lignes à imprimer), puis la LIMITE D'ÉTATS de la clinique (refus nommé au-delà, jamais tronqué), le journal AVANT l'aperçu (RG-12).
+Future<ResultatSortie> imprimerEtatsParLigne(
+  BuildContext context, {
+  required List<Ligne> lignes,
+  required PieceA4 Function(BuildContext, Ligne) documentLigne,
+  required String nom,
+  String Function(Ligne)? cle,
+  ContexteSortieTableau? sortie,
+}) async {
+  final ctx = sortie ?? contexteSortie(context);
+  if (ctx.droit == null) {
+    return const ResultatSortie.refus(RefusSortieTableau('DROITS_ILLISIBLES', 'les droits de l’écran ne sont pas lisibles (aucune donnée de navigation)', 'Rouvrir l’écran depuis le ruban.'));
+  }
+  final refus = tabControleSortie(format: 'impression', droit: ctx.droit == true, libelleRole: ctx.libelleRole, lignes: lignes.length, colonnes: 1, limite: ctx.limite) ?? tabRefusEtatsParLigne(lignes.length, ctx.limiteEtats);
+  if (refus != null) return ResultatSortie.refus(refus);
+  if (ctx.journaliser == null) {
+    return const ResultatSortie.refus(RefusSortieTableau('JOURNAL_INDISPONIBLE', 'aucun journal n’est ouvert : une sortie de données ne s’écrit jamais sans trace', 'Rouvrir l’écran depuis le ruban.'));
+  }
+  ctx.journaliser!(tabEntreeJournal(
+      format: 'impression',
+      perimetre: tabPerimetreSelection,
+      references: [for (final l in lignes) cle != null ? cle(l) : l['id']],
+      utilisateur: ctx.utilisateur,
+      ecran: ctx.ecran,
+      nom: nom,
+      module: ctx.module,
+      action: 'Impression d’un tableau (un état par ligne)'));
+  if (!context.mounted) return ResultatSortie.ok('impression', lignes.length, null);
+  await afficherApercuLot(context, [for (final l in lignes) documentLigne(context, l)]);
+  return ResultatSortie.ok('impression', lignes.length, null);
+}
 
 void direSortie(BuildContext context, ResultatSortie r) {
   if (!context.mounted) return;

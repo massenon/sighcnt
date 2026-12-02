@@ -22,7 +22,7 @@ class EcranMissions extends StatelessWidget with EcranMaquette {
   String get description => 'Missions et formations du personnel : affectation, prise en charge, validation et états signés.';
   @override
   String? get regle =>
-      'Un départ en mission ou en formation suppose un ordre écrit précisant l’agent, l’objet, la destination, les dates et la structure qui prend en charge. La Directrice Administrative valide avant le départ ; l’ordre imprimé porte les signatures de départ et de retour, et justifie l’absence au planning.';
+      'Un départ en mission ou en formation suppose un ordre écrit précisant l’agent, l’objet, la destination, les dates et la structure qui prend en charge. La Direction valide avant le départ ; l’ordre imprimé porte les signatures de départ et de retour, et justifie l’absence au planning.';
 
   static const _col = 'missions';
 
@@ -246,7 +246,7 @@ class EcranMissions extends StatelessWidget with EcranMaquette {
         ],
         blocs: [
           BlocTexte(
-              'La Directrice Administrative de la Clinique NASSIERA TOO donne ordre à ${m['agent']}, $fonction, de se rendre à ${m['destination']} du ${rhaDateFR(m['dateDepart'])} au ${rhaDateFR(m['dateRetour'])}, à l’effet de : ${m['objet']}.'),
+              'La Direction de la Clinique NASSIERA TOO donne ordre à ${m['agent']}, $fonction, de se rendre à ${m['destination']} du ${rhaDateFR(m['dateDepart'])} au ${rhaDateFR(m['dateRetour'])}, à l’effet de : ${m['objet']}.'),
           BlocTexte('Les frais afférents à cette mission sont pris en charge par ${m['structurePrise']}.'),
           if (rhaVrai(m['observation'])) BlocTexte('Observation : ${m['observation']}'),
           BlocTableau(TableauEtat(colonnes: [
@@ -256,6 +256,6 @@ class EcranMissions extends StatelessWidget with EcranMaquette {
             {'a': 'Date, cachet et signature', 'b': 'Date, cachet et signature'}
           ])),
         ],
-        signatures: [Signature('L’agent', nom: '${m['agent']}'), Signature('La Directrice Administrative', nom: rhaVrai(m['valideePar']) ? '${m['valideePar']}' : 'TAKI Alimatou')]);
+        signatures: [Signature('L’agent', nom: '${m['agent']}'), Signature('La Direction', nom: rhaVrai(m['valideePar']) ? '${m['valideePar']}' : null, qualite: PaiQualite.daf)]);
   }
 }

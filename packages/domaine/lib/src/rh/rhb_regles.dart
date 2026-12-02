@@ -3,6 +3,7 @@
 /// (engendrés par `prototype_html/build/vecteurs-rh-b.js`, écrans montés dans Chrome).
 library;
 
+import '../organisation/fonctions_clinique.dart' show FonctionsClinique;
 import '../format/format_fr.dart';
 import '../format/js.dart';
 import '../format/recherche.dart' show trierPar;
@@ -147,7 +148,9 @@ String rhbFonctionLabel(Object? id) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// NS 131 : barème d'évaluation et de sanction (la note d'origine ; les évaluations lisent le barème EN VIGUEUR À LEUR DATE, voir rhbCriteresALaDate)
+// NS 131 : barème d'évaluation et de sanction. LE BARÈME EST EN BASE (collection datée `baremeNS131`, versions sorties dans `historiqueBareme`) : AUCUN
+// pourcentage ne s'écrit dans le code (règle de paramétrage du 09/11/2026), le défaut semé est la note du 13/07/2026 dans le jeu livré. Les évaluations lisent
+// le barème EN VIGUEUR À LEUR DATE, voir rhbCriteresALaDate.
 // ---------------------------------------------------------------------------------------------------------------------
 
 const rhbNs131Reference = 'NS 131/07/DM/DA/CNT/2026';
@@ -155,7 +158,6 @@ const rhbNs131DateEffet = '2026-07-13';
 const rhbNs131DateSignature = '2026-07-13';
 const rhbNs131Version = 1;
 const rhbNs131Statut = 'ACTIVE';
-const rhbNs131Signataire = 'BASSONGUI C. Séko Y., Directeur Médical';
 const rhbNs131Ampliation = 'Intéressés 41 — Archive 01';
 const rhbNs131Mention = 'Abroge toute disposition antérieure contraire.';
 
@@ -180,26 +182,12 @@ class RhbCritere {
   int sanction(Object? niveau) => niveau == 'moyenne' ? moyenne : niveau == 'faible' ? faible : niveau == 'bonne' ? bonne : 0;
 }
 
-const rhbCriteres = <RhbCritere>[
-  RhbCritere('01', 'ponctualite', 'Ponctualité et assiduité',
-      ['Retard', 'Sortie non autorisée', 'Absence au poste', 'Assemblée de bavardage', 'Dormir aux heures de travail', 'Usage de portable'], 6, 10),
-  RhbCritere('02', 'execution', 'Exécution des tâches', ['Tâches non exécutées', 'Tâches mal exécutées'], 10, 15),
-  RhbCritere('03', 'attitude', 'Attitude envers les patients',
-      ['Parler mal au malade', 'Dispute avec malade', 'Insulter ou critiquer le malade', 'Renvoi de malade'], 6, 10),
-  RhbCritere('04', 'hierarchie', 'Respect de la hiérarchie', ['Manque de courtoisie', 'Indiscrétion', 'Manque d’intégrité'], 6, 10),
-];
-
-/// Le total (% du brut) pour `{critereId: niveauId}` sur le barème d'ORIGINE de la note. Les évaluations n'utilisent plus que
-/// [rhbPrelevementALaDate] (écart E650 levé) ; celui-ci reste le repli d'un magasin sans barème.
-int rhbPrelevement(Map<String, Object?> criteres) =>
-    rhbCriteres.fold<int>(0, (t, c) => t + c.sanction(criteres[c.id]));
-
 int _entierRhb(Object? v) => nombreOuZero(v).toInt();
 
 /// `criteresBaremeALaDate(date)` (E650) : le barème EN VIGUEUR à [date] (ISO). [bareme] et [historique] sont les fiches ACTIVES de `baremeNS131`
 /// (version courante, `dateEffet`) et `historiqueBareme` (versions sorties, `dateEffet` à `dateFin`). Antérieure à la version courante : la version
-/// sortante qui couvrait la date, à défaut la note d'origine. Un critère retiré reste en vigueur aux dates que sa version couvre. Sans aucune fiche,
-/// la note d'origine. Triés par numéro.
+/// sortante qui couvrait la date ; à défaut le critère n'était pas encore en vigueur et n'est pas rendu. Un critère retiré reste en vigueur aux dates que sa
+/// version couvre. Sans aucune fiche, AUCUN critère (jamais un barème écrit dans le code). Triés par numéro.
 List<RhbCritere> rhbCriteresALaDate(List<FicheRhb> bareme, List<FicheRhb> historique, String date) {
   RhbCritere entree(FicheRhb b, String id) {
     final sa = (b['sanctions'] as Map?) ?? const {};
@@ -229,8 +217,6 @@ List<RhbCritere> rhbCriteresALaDate(List<FicheRhb> bareme, List<FicheRhb> histor
       out.add(entree(v.first, id));
       continue;
     }
-    final o = rhbCriteres.where((c) => c.id == id).firstOrNull;
-    if (o != null) out.add(o);
   }
   for (final x in historique) {
     final id = '${x['critereId']}';
@@ -240,7 +226,6 @@ List<RhbCritere> rhbCriteresALaDate(List<FicheRhb> bareme, List<FicheRhb> histor
       out.add(entree(x, id));
     }
   }
-  if (bareme.isEmpty && historique.isEmpty) out.addAll(rhbCriteres);
   out.sort((a, b) => a.num.compareTo(b.num));
   return out;
 }
@@ -268,49 +253,54 @@ const rhbNs132DateEffet = '2026-07-13';
 const rhbNs132DateSignature = '2026-07-13';
 const rhbNs132Version = 1;
 const rhbNs132Statut = 'ACTIVE';
-const rhbNs132Signataire = 'BASSONGUI Chabi Séko, Directeur Médical';
-const rhbNs132RecuPar = 'KASSA A. B. Augustin — reçu le 13/07/2026';
+const rhbNs132RecuPar = 'l’agent destinataire — reçu le 13/07/2026';
 
-class RhbPrimeOrigine {
-  const RhbPrimeOrigine(this.id, this.label, this.mode, this.montants);
-  final String id, label, mode;
-  final Map<String, int> montants;
-}
-
-/// Le barème d'ORIGINE de la note (`NS132.primes`) : repli du moteur, indépendant du magasin.
-const rhbPrimesOrigine = <RhbPrimeOrigine>[
-  RhbPrimeOrigine('permanence', 'Permanence', 'occurrence', {'aide_soignant': 600, 'caissiere': 600, 'accueil': 700, 'infirmier': 800, 'sage_femme': 800, 'tsl': 800}),
-  RhbPrimeOrigine('garde', 'Garde', 'occurrence', {'aide_soignant': 900, 'caissiere': 900, 'accueil': 900, 'infirmier': 1500, 'sage_femme': 1500, 'tsl': 1500}),
-  RhbPrimeOrigine('aide_bloc', 'Aide bloc', 'occurrence', {'aide_soignant': 500, 'caissiere': 500, 'accueil': 500, 'infirmier': 500, 'sage_femme': 500}),
-  RhbPrimeOrigine('bloc_fixe', 'Prime de bloc fixe', 'fixe', {'aide_soignant': 10000, 'infirmier': 10000}),
-  RhbPrimeOrigine('hydrotubation', 'Hydrotubation', 'occurrence', {'infirmier': 1300}),
-  RhbPrimeOrigine('accouchement', 'Accouchement', 'occurrence', {'sage_femme': 1000}),
-  RhbPrimeOrigine('caisse', 'Caisse', 'fixe', {'caissiere': 10000}),
-  RhbPrimeOrigine('urgence', 'Urgence', 'occurrence', {'tsl': 2500}),
-  RhbPrimeOrigine('incineration', 'Incinération', 'fixe', {'aide_soignant': 5000}),
-  RhbPrimeOrigine('accueil', 'Accueil', 'fixe', {'accueil': 7000}),
-  RhbPrimeOrigine('circoncision', 'Circoncision', 'occurrence', {'sage_femme': 1000}),
-];
+// LA GRILLE DES PRIMES EST EN BASE (`grillePrimes`, versions sorties dans `historiquePrimes`) : aucun montant ne s'écrit dans le code ; le défaut semé est la note du
+// 13/07/2026 dans le jeu livré. Une prime que la base ne porte pas vaut 0 (jamais un montant deviné). Avant la PREMIÈRE version que la base porte pour une prime, c'est
+// cette première version qui répond (repli lu en base, jamais un montant du code).
 
 /// Les six colonnes de la grille imprimée (fonctions éligibles aux primes).
 const rhbColonnesPrimes = ['aide_soignant', 'caissiere', 'accueil', 'infirmier', 'sage_femme', 'tsl'];
+
+/// LES FONCTIONS QUI PEUVENT PORTER UNE PRIME (Direction, 26/11/2026) : toutes les fonctions actives de la clinique ([FonctionsClinique] : fonctions de départ et fonctions créées à l'écran « Fonctions »),
+/// plus celles qu'une prime de [grilles] porte déjà (même devenue archivée). Une fonction créée après coup peut donc recevoir une prime, sans qu'aucune liste ne soit écrite ici ;
+/// [rhbColonnesPrimes] reste la liste de la note de service d'origine, imprimée telle quelle.
+List<String> rhbFonctionsDePrime(Iterable<Map<String, Object?>> grilles) {
+  final codes = <String>[for (final e in FonctionsClinique.en()) e.key];
+  for (final g in grilles) {
+    final m = g['montants'];
+    if (m is Map) {
+      for (final k in m.keys) {
+        if (!codes.contains('$k')) codes.add('$k');
+      }
+    }
+  }
+  return codes;
+}
+
+/// Les fonctions à montrer en COLONNES de la grille : celles qu'une prime porte (un montant non nul), dans l'ordre des fonctions de la clinique ; la grille ne s'élargit pas de vingt colonnes vides.
+List<String> rhbColonnesDeGrille(Iterable<Map<String, Object?>> grilles) {
+  final portees = <String>{};
+  for (final g in grilles) {
+    final m = g['montants'];
+    if (m is Map) {
+      for (final e in m.entries) {
+        if (e.value is num && (e.value as num) != 0) portees.add('${e.key}');
+      }
+    }
+  }
+  return [for (final f in rhbFonctionsDePrime(grilles)) if (portees.contains(f)) f];
+}
 
 num _montantDe(Object? montants, String fonction) {
   final v = (montants as Map?)?[fonction];
   return v is num && v != 0 ? v : 0;
 }
 
-num rhbMontantOrigine(String primeId, String fonction) {
-  for (final p in rhbPrimesOrigine) {
-    if (p.id == primeId) return p.montants[fonction] ?? 0;
-  }
-  return 0;
-}
-
 /// `D.NS132.montant(primeId, fonction, date)` — [grille] et [historique] sont les fiches ACTIVES des collections `grillePrimes` et `historiquePrimes`.
 ///
 /// Sans date, ou si la version courante était déjà en vigueur : la grille du jour. Sinon on remonte l'historique jusqu'à la version en vigueur ce
-/// jour-là ; faute d'en trouver, le barème d'origine. UNE PRIME RETIRÉE (archivée) reçoit une DATE DE FIN (E651) : la version sortante s'applique
+/// jour-là ; faute d'en trouver, la PREMIÈRE version que la base porte pour cette prime (0 si la base n'en porte aucune : rien n'est deviné). UNE PRIME RETIRÉE (archivée) reçoit une DATE DE FIN (E651) : la version sortante s'applique
 /// jusqu'à elle (incluse), la paie ne la lit plus après ni sans date.
 num rhbMontantPrime(List<FicheRhb> grille, List<FicheRhb> historique, String primeId, String fonction, [String? date]) {
   FicheRhb? courant;
@@ -322,7 +312,7 @@ num rhbMontantPrime(List<FicheRhb> grille, List<FicheRhb> historique, String pri
   }
   if (courant == null) {
     final traces = [for (final v in historique) if (v['primeId'] == primeId) v];
-    if (traces.isEmpty) return rhbMontantOrigine(primeId, fonction);
+    if (traces.isEmpty) return 0;
     if (date != null && date.isNotEmpty) {
       final couvrantes = trierPar([
         for (final v in traces)
@@ -336,7 +326,7 @@ num rhbMontantPrime(List<FicheRhb> grille, List<FicheRhb> historique, String pri
       final debuts = [for (final v in traces) '${v['dateEffet'] ?? ''}']..sort();
       if (date == null || date.isEmpty || date.compareTo(debuts.first) >= 0) return 0;
     }
-    return rhbMontantOrigine(primeId, fonction);
+    return _montantPremiereVersion(grille, historique, primeId, fonction);
   }
   final effet = courant['dateEffet'];
   if (date == null || date.isEmpty || effet == null || effet == '' || date.compareTo('$effet') >= 0) {
@@ -351,7 +341,15 @@ num rhbMontantPrime(List<FicheRhb> grille, List<FicheRhb> historique, String pri
   ];
   final tri = trierPar(versions, (v) => '${v['dateEffet']}', descendant: true);
   if (tri.isNotEmpty) return _montantDe(tri.first['montants'], fonction);
-  return rhbMontantOrigine(primeId, fonction);
+  return _montantPremiereVersion(grille, historique, primeId, fonction);
+}
+
+/// Le montant de la PREMIÈRE version datée que la base porte pour [primeId] (grille courante ou historique) : le repli d'une date antérieure à toute version.
+num _montantPremiereVersion(List<FicheRhb> grille, List<FicheRhb> historique, String primeId, String fonction) {
+  final versions = [for (final x in [...grille, ...historique]) if (x['primeId'] == primeId) x];
+  if (versions.isEmpty) return 0;
+  final tri = trierPar(versions, (v) => '${v['dateEffet'] ?? ''}');
+  return _montantDe(tri.first['montants'], fonction);
 }
 
 class RhbPrimeDef {
@@ -359,11 +357,11 @@ class RhbPrimeDef {
   final String id, label, mode;
 }
 
-/// `D.NS132.primesALaDate()` (E651) : le barème d'origine PLUS les primes créées à l'écran (grille ou historique) : une prime créée entre ainsi
-/// dans les primes fixes du mois.
+/// `D.NS132.primesALaDate()` (E651) : les primes de la base (grille ou historique, semées ou créées à l'écran) : une prime créée entre ainsi
+/// dans les primes fixes du mois. Dans l'ordre où la base les porte (celui de la note, au jeu livré).
 List<RhbPrimeDef> rhbPrimesALaDate(List<FicheRhb> grille, List<FicheRhb> historique) {
-  final out = [for (final p in rhbPrimesOrigine) RhbPrimeDef(p.id, p.label, p.mode)];
-  final ids = {for (final p in out) p.id};
+  final out = <RhbPrimeDef>[];
+  final ids = <String>{};
   for (final x in [...grille, ...historique]) {
     final id = '${x['primeId'] ?? ''}';
     if (id.isEmpty || ids.contains(id)) continue;
@@ -677,8 +675,11 @@ List<RhbServicePresence> rhbPresenceParService(List<FicheRhb> pointages) {
 /// Le solde d'une fiche d'évaluation : base + primes du mois = brut ; le prélèvement s'applique au brut AINSI RECOMPOSÉ. La prime d'ancienneté
 /// (2 % du salaire par année, à partir de deux ans) figure sur la fiche imprimée mais n'entre PAS dans le brut (écart E652, porté fidèlement).
 class RhbSolde {
-  const RhbSolde(this.primeGarde, this.primePermanence, this.primeAccueil, this.primeAnciennete, this.brut, this.prelevement);
+  const RhbSolde(this.primeGarde, this.primePermanence, this.primeAccueil, this.primeAnciennete, this.brut, this.prelevement, {this.autrePrime = 0});
   final num primeGarde, primePermanence, primeAccueil;
+
+  /// La ligne « AUTRE PRIME » de la fiche : les forfaits mensuels de la grille (hors accueil) dus à l'agent, lus en base par l'appelant ; elle entre dans le brut.
+  final num autrePrime;
   final int primeAnciennete;
   final num brut;
   final int prelevement;
@@ -692,13 +693,14 @@ RhbSolde rhbSolde(
     required num montantGarde,
     required num montantPermanence,
     required num montantAccueil,
-    required int ans}) {
+    required int ans,
+    num autrePrime = 0}) {
   final pg = montantGarde * gardes;
   final pp = montantPermanence * permanences;
   final sb = nombreOuZero(salaireBrut);
-  final brut = sb + pg + pp + montantAccueil;
+  final brut = sb + pg + pp + montantAccueil + autrePrime;
   final anc = ans >= 2 ? arrondiJs(sb * 0.02 * ans).toInt() : 0;
-  return RhbSolde(pg, pp, montantAccueil, anc, brut, arrondiJs(brut * nombreOuZero(prelevementPct) / 100).toInt());
+  return RhbSolde(pg, pp, montantAccueil, anc, brut, arrondiJs(brut * nombreOuZero(prelevementPct) / 100).toInt(), autrePrime: autrePrime);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

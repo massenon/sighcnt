@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
  */
 class Messages
 {
-    public const TYPES = ['rappel_rdv', 'anniversaire_patient', 'anniversaire_personnel', 'test'];
+    public const TYPES = ['rappel_rdv', 'anniversaire_patient', 'anniversaire_personnel', 'manuel', 'test'];
 
     private const ID = '/^[0-9a-f]{64}$/';
 

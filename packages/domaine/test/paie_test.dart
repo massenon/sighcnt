@@ -67,12 +67,17 @@ void main() {
       expect(paiRedevances.fold<num>(0, (a, r) => a + r.montant), paiCumulMaximum, reason: 'Radio 1 000 + Télé 3 000 = 4 000 sur l’exercice');
     });
     test('les primes et les fonctions', () {
+      // Les primes et leurs montants vivent EN BASE : la liste du moteur est celle de la grille semée, dans son ordre.
       final primes = liste(v['ns132']);
-      expect(primes.length, paiPrimesNs132.length);
+      final grille = [for (final p in primes) {'statut': 'actif', 'primeId': p['id'], 'label': p['label'], 'mode': p['mode'], 'montants': p['montants'], 'dateEffet': '2026-07-13'}];
+      final base = paiPrimesDeLaBase(grille, const []);
+      expect(base.length, primes.length);
       for (var i = 0; i < primes.length; i++) {
-        expect([primes[i]['id'], primes[i]['label'], primes[i]['mode']], [paiPrimesNs132[i].id, paiPrimesNs132[i].libelle, paiPrimesNs132[i].mode]);
-        expect(m(primes[i]['montants']).map((k, x) => MapEntry(k, x as num)), paiPrimesNs132[i].montants);
+        expect([primes[i]['id'], primes[i]['label'], primes[i]['mode']], [base[i].id, base[i].libelle, base[i].mode]);
+        expect(paiMontantPrime('${primes[i]['id']}', 'infirmier', '2026-10-30', grille, const []), m(primes[i]['montants'])['infirmier'] ?? 0);
       }
+      expect(paiPrimesDeLaBase(const [], const []), isEmpty, reason: 'aucune prime écrite dans le code');
+      expect(paiMontantPrime('garde', 'infirmier', '2026-10-30', const [], const []), 0);
       final f = liste(v['fonctions']);
       expect({for (final x in f) '${x['id']}': '${x['label']}'}, paiFonctions);
       expect((v['services'] as List).cast<String>(), paiServices);
@@ -279,19 +284,19 @@ void main() {
   group('la grille des primes est lue À LA DATE du bulletin (S1)', () {
     final s = m(scenarios['S1']);
     final e = entreesDe(m(s['entrees']));
-    test('avant la date d’effet de la version courante, l’historique répond ; sinon le barème d’origine', () {
+    test('avant la date d’effet de la version courante, l’historique répond ; avant toute version, la première que la base porte', () {
       // garde d’un infirmier : version courante dès le 15/10 (1 600), historique 13/07→14/10 (1 500), plus ancienne 01/01→12/07 (750)
       expect(paiMontantPrime('garde', 'infirmier', '2026-10-28', e.grille, e.historique), 1600);
       expect(paiMontantPrime('garde', 'infirmier', '2026-10-15', e.grille, e.historique), 1600);
       expect(paiMontantPrime('garde', 'infirmier', '2026-10-14', e.grille, e.historique), 1500);
       expect(paiMontantPrime('garde', 'infirmier', '2026-07-28', e.grille, e.historique), 1500);
       expect(paiMontantPrime('garde', 'infirmier', '2026-03-28', e.grille, e.historique), 750);
-      expect(paiMontantPrime('garde', 'infirmier', '2025-12-28', e.grille, e.historique), 1500, reason: 'aucune version en vigueur : repli sur le barème d’origine');
+      expect(paiMontantPrime('garde', 'infirmier', '2025-12-28', e.grille, e.historique), 750, reason: 'aucune version en vigueur : repli sur la PREMIÈRE version de la base, jamais un montant du code');
       expect(paiMontantPrime('garde', 'medecin', '2026-10-28', e.grille, e.historique), 0, reason: 'une fonction absente de la grille ne perçoit rien (la hausse ne vise que les fonctions déjà servies)');
       expect(paiMontantPrime('inconnue', 'infirmier', '2026-10-28', e.grille, e.historique), 0);
     });
-    test('sans grille au magasin, le barème d’origine de la note répond', () {
-      expect(paiMontantPrime('caisse', 'caissiere', '2026-08-28', const [], const []), 10000);
+    test('sans grille au magasin, aucun montant : rien n’est écrit dans le code', () {
+      expect(paiMontantPrime('caisse', 'caissiere', '2026-08-28', const [], const []), 0);
       expect(paiMontantPrime('caisse', 'infirmier', '2026-08-28', const [], const []), 0);
     });
   });
@@ -335,7 +340,7 @@ void main() {
     final agents = (s['agents'] as List).cast<String>();
     PaiCalcul calc(String mat, int mo) => paiCalculer(personnel.firstWhere((p) => p['matricule'] == mat), 2026, mo, entrees, auj);
 
-    test('seules les heures validées de la période entrent au brut (E691) : ni en attente, ni archivées, ni d’un autre mois', () {
+    test('seules les heures validées de la période entrent au brut : ni en attente, ni archivées, ni d’un autre mois', () {
       final c = calc(agents[0], 9);
       expect(c.heuresSupMontant, 12 * 2400 + 3 * 800, reason: 'deux déclarations validées d’octobre');
       expect(c.heuresSupNb, 15);
@@ -347,7 +352,7 @@ void main() {
       expect(calc(agents[4], 9).heuresSupMontant, 0);
     });
 
-    test('une échéance de prêt n’est retenue qu’au SEUL mois de son échéance ; reliquat sur la dernière ; archivé et autre agent écartés (E689)', () {
+    test('une échéance de prêt n’est retenue qu’au SEUL mois de son échéance ; reliquat sur la dernière ; archivé et autre agent écartés', () {
       // PRT-S1-A : 100 001 en 3 échéances dès 2026-09 (33 333, 33 333, 33 335) ; PRT-S1-B : 60 000 en 2 dès 2026-10 (30 000, 30 000)
       expect(calc(agents[0], 8).prets, 33333);
       expect(calc(agents[0], 9).prets, 33333 + 30000, reason: 'deux prêts, une échéance chacun en octobre');
@@ -380,7 +385,7 @@ void main() {
       expect('Validation refusée. ${sp(refus!)}', refusDe(sep['memePersonne']));
       expect(paiControleSeparation(bulletins, '  basSONGUI   Chabi Séko '), isNotNull, reason: 'casse et espaces ne contournent pas le contrôle');
       expect(paiControleSeparation(bulletins, 'TAKI Alimatou'), isNull);
-      expect(paiControleSeparation(bulletins, ''), contains('RG-12'), reason: 'aucune action anonyme');
+      expect(paiControleSeparation(bulletins, ''), contains('n’est pas identifié'), reason: 'aucune action anonyme');
       expect(paiControleSeparation([{'periode': 'Mai 2026'}], 'quelqu’un'), isNull, reason: 'une pièce sans auteur n’est pas contestée');
       expect(m(m(sep['memePersonne'])['ecart']), {'inserts': {}, 'modifs': {}});
     });

@@ -87,8 +87,8 @@ void main() {
     final brut = (jsonDecode(File('../rbac/data/rbac.json').readAsStringSync()) as Map).cast<String, Object?>();
     final base = MatriceDroits.depuisJson(brut);
     final manifeste = Manifeste.depuisJson((jsonDecode(File('../referentiels/data/manifeste.json').readAsStringSync()) as Map).cast<String, Object?>());
-    final jeuRbac = [for (final f in jsonDecode(File('../../apps/poste/assets/donnees/jeu/rbac.json').readAsStringSync()) as List) (f as Map).cast<String, Object?>()];
-    final modules = [for (final f in jsonDecode(File('../../apps/poste/assets/donnees/jeu/modulesActifs.json').readAsStringSync()) as List) (f as Map).cast<String, Object?>()]
+    final jeuRbac = [for (final f in jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/rbac.json').readAsStringSync()) as List) (f as Map).cast<String, Object?>()];
+    final modules = [for (final f in jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/modulesActifs.json').readAsStringSync()) as List) (f as Map).cast<String, Object?>()]
         .where((f) => f['proprePoste'] != true)
         .toList();
     MatriceDroits calc(List<Map<String, Object?>> rbac) => superposerDroits(base, manifeste, rbac: rbac, modulesActifs: modules, referenceRbac: jeuRbac, referenceModules: modules);

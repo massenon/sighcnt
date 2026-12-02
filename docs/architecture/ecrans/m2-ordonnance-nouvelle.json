@@ -16,9 +16,9 @@
   "Prescrire et transmettre"
  ],
  "regle": [
-  "RG-02 — les médicaments sont facturés au prix d’achat, sans marge.",
-  "RG-03 — les tâches d’aval naissent bloquées : seul l’encaissement les libère, ligne par ligne.",
-  "RG-09 — la prise en charge ne s’applique que si la carte est valide à la date de facturation."
+  "Les médicaments sont facturés au prix d’achat, sans marge.",
+  "Les tâches d’aval naissent bloquées : seul l’encaissement les libère, ligne par ligne.",
+  "La prise en charge ne s’applique que si la carte est valide à la date de facturation."
  ],
  "onglets": [],
  "kpis": [],

@@ -9,6 +9,7 @@ import '../../impression/apercu.dart';
 import '../../impression/piece.dart';
 import '../../kit/kit.dart';
 import '../../shell/contexte_ecran.dart';
+import '../../shell/gestes_ecran.dart' show gestePeutEcran;
 
 /// La consultation (M2, zone 2) : ce que partagent le registre des consultations, les dossiers, la fiche, les ordonnances, les prescriptions
 /// et la salle de soins. Toute la décision vit dans `packages/domaine/lib/src/consultation/`, rejouée sur les vecteurs des écrans réels.
@@ -87,7 +88,7 @@ SessionCs sessionDe(ContexteEcran c) {
   // A1 / D1 : la fonction et le SECTEUR viennent de l'agent de la session (dossier RH). Le secteur est celui que porte la demande d'analyse ou d'imagerie
   // quand la prescription n'en désigne pas : sans lui, aucune sage-femme ne voit rien (RBAC métier). Sans agent nominatif : comportement antérieur.
   final a = acteur(c);
-  return SessionCs(role: c.role, fonction: a.fonction ?? c.role, secteur: libelleSecteur(a.secteur));
+  return SessionCs(role: c.role, fonction: a.fonction ?? c.role, secteur: libelleSecteur(a.secteur), rubriquesChirurgicales: gestePeutEcran(c, gesteRubriquesChirurgicales));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -680,20 +681,33 @@ Future<void> imprimerBulletin(BuildContext ctx, Fiche r) =>
     afficherApercu(ctx, pieceBulletin(ContexteEcran.of(ctx), r));
 
 /// Le dossier de consultation imprimé.
-Future<void> imprimerDossier(BuildContext ctx, Fiche d) {
-  final c = ContexteEcran.of(ctx);
+Future<void> imprimerDossier(BuildContext ctx, Fiche d) => afficherApercu(ctx, pieceDossier(ContexteEcran.of(ctx), d));
+
+/// LE RAPPORT MÉDICAL DE CONSULTATION (Direction, 28/11/2026) : tout ce que la consultation a produit, sur une seule pièce : le dossier (anamnèse, antécédents, examen
+/// clinique, constantes) ET le diagnostic retenu, les examens demandés avec leurs résultats, le traitement et les actes prescrits, l'orientation et le prochain rendez-vous.
+Future<void> imprimerRapportMedicalConsultation(BuildContext ctx, Fiche d) =>
+    afficherApercu(ctx, pieceDossier(ContexteEcran.of(ctx), d, rapport: true));
+
+/// La pièce du dossier de consultation ; `rapport` : le rapport médical complet (diagnostic, examens et résultats, traitement, actes, orientation).
+PieceA4 pieceDossier(ContexteEcran c, Fiche d, {bool rapport = false}) {
   final cv = csConstantesDuDossier(d)?.valeurs ?? const <String, Object?>{};
   final blocs = <BlocPiece>[];
-  void titre(String t) => blocs.add(BlocTexte(t.toUpperCase(), gras: true));
+  void titre(String t) => blocs.add(BlocTexte(t.toUpperCase(), gras: true, solidaire: true));
   void rub(String t, Object? v) {
-    blocs.add(BlocTexte('$t :', gras: true));
+    blocs.add(BlocTexte('$t :', gras: true, solidaire: true));
     blocs.add(BlocTexte(vrai(v) ? '$v' : '—'));
   }
 
   titre('Anamnèse');
   rub('Motif de consultation', d['motifVenue']);
-  rub('Histoire de la maladie', d['histoire']);
-  rub('Traitements en cours et habituels', d['traitementEnCours']);
+  // Les rubriques rédigées (éditeur riche, 25/11/2026) s'impriment avec leur mise en forme ; une fiche d'avant garde son texte brut.
+  void rubRiche(String t, String nom) {
+    blocs.add(BlocTexte('$t :', gras: true, solidaire: true));
+    blocs.add(blocTexteOuRiche(d, nom));
+  }
+
+  rubRiche('Histoire de la maladie', 'histoire');
+  rubRiche('Traitements en cours et habituels', 'traitementEnCours');
   titre('Antécédents');
   for (final cat in csCategoriesAntecedent) {
     rub('${cat['label']}', d['ant_${cat['code']}']);
@@ -715,6 +729,7 @@ Future<void> imprimerDossier(BuildContext ctx, Fiche d) {
   for (final x in examenObstetricalLisible((d['examenObstetrical'] as Map?)?.cast())) {
     rub(x.$1, x.$2);
   }
+  if (rapport) blocs.addAll(_sectionsRapportMedical(c, d));
   final constantes = [
     if (cv['temperature'] != null) 'T° ${cv['temperature']}',
     if (vrai(cv['tension'])) 'TA ${cv['tension']}',
@@ -722,10 +737,8 @@ Future<void> imprimerDossier(BuildContext ctx, Fiche d) {
     if (cv['spo2'] != null) 'SpO₂ ${cv['spo2']}',
     if (cv['imc'] != null) 'IMC ${cv['imc']}',
   ].join('   ');
-  return afficherApercu(
-      ctx,
-      PieceA4(
-        titre: 'DOSSIER DE CONSULTATION',
+  return PieceA4(
+        titre: rapport ? 'RAPPORT MÉDICAL DE CONSULTATION' : 'DOSSIER DE CONSULTATION',
         sousTitre: '${_ou(d['reference'], d['id'])} — ${d['patient']}',
         reference: _ref(c),
         utilisateur: acteur(c).nom,
@@ -744,5 +757,110 @@ Future<void> imprimerDossier(BuildContext ctx, Fiche d) {
         signatures: [
           Signature('Le praticien', nom: '${d['soignant'] ?? ''}', mention: 'Signature et cachet')
         ],
-      ));
+      );
+}
+
+/// Les ordonnances d'un dossier : celles que le dossier désigne (`ordonnanceIds`) ; à défaut (le dossier de CNT ne porte pas ce lien), celles du MÊME patient datées du jour d'arrivée du dossier.
+List<Fiche> csOrdonnancesDuDossier(Magasin m, Fiche d) {
+  final ids = {for (final i in (d['ordonnanceIds'] as List? ?? const [])) '$i'};
+  if (ids.isNotEmpty) return [for (final o in m.collection('ordonnances').actives) if (ids.contains('${o['id']}')) o];
+  return [
+    for (final o in m.collection('ordonnances').actives)
+      if ('${o['patientId']}' == '${d['patientId']}' && '${o['date']}' == '${d['dateArrivee']}') o
+  ];
+}
+
+/// Les fiches de consultation d'un dossier : celles que le dossier désigne (`fichesIds`) ; à défaut, celles du MÊME patient datées du jour d'arrivée du dossier.
+List<Fiche> csConsultationsDuDossier(Magasin m, Fiche d) {
+  final ids = {for (final i in (d['fichesIds'] as List? ?? const [])) '$i'};
+  if (ids.isNotEmpty) return [for (final f in m.collection('consultations').actives) if (ids.contains('${f['id']}')) f];
+  return [
+    for (final f in m.collection('consultations').actives)
+      if ('${f['patientId']}' == '${d['patientId']}' && '${f['date']}' == '${d['dateArrivee']}') f
+  ];
+}
+
+/// Les sections propres au rapport médical : diagnostic, examens demandés et résultats, traitement, actes, orientation. Elles lisent ce qui est ENREGISTRÉ (dossier,
+/// ordonnances du dossier, résultats du laboratoire, fiches de consultation) : le papier dit ce qui est dans le logiciel, rien n'est complété à la main.
+List<BlocPiece> _sectionsRapportMedical(ContexteEcran c, Fiche d) {
+  final m = c.magasin;
+  final blocs = <BlocPiece>[];
+  void titre(String t) => blocs.add(BlocTexte(t.toUpperCase(), gras: true, solidaire: true));
+  void rub(String t, Object? v) {
+    blocs.add(BlocTexte('$t :', gras: true, solidaire: true));
+    blocs.add(BlocTexte(vrai(v) ? '$v' : '—'));
+  }
+
+  List<Fiche> lignes(Object? v) => [for (final l in (v as List? ?? const [])) if (l is Map) l.cast<String, Object?>()];
+  final ordonnances = csOrdonnancesDuDossier(m, d);
+  final fiches = csConsultationsDuDossier(m, d);
+
+  // Diagnostic : le retenu, puis les pathologies codées retenues.
+  titre('Diagnostic');
+  rub('Diagnostic retenu', d['diagnosticRetenu']);
+  final codes = [for (final x in (d['pathologiesRetenues'] as List? ?? const [])) '$x'];
+  if (codes.isNotEmpty) {
+    final libelles = [
+      for (final code in codes) m.collection('pathologies').actives.where((p) => p['code'] == code).map((p) => '${p['libelle']}').firstOrNull ?? code
+    ];
+    rub('Pathologies retenues', libelles.join(' ; '));
+  }
+
+  // Examens complémentaires : chaque analyse demandée avec son résultat, chaque imagerie avec sa modalité.
+  final analyses = [for (final o in ordonnances) for (final a in lignes(o['analyses'])) (o, a)];
+  final imageries = [for (final o in ordonnances) ...lignes(o['imagerie'])];
+  if (analyses.isNotEmpty || imageries.isNotEmpty) {
+    titre('Examens complémentaires');
+    if (analyses.isNotEmpty) {
+      final demandes = m.collection('demandesAnalyses').actives;
+      blocs.add(BlocTableau(TableauEtat(colonnes: [
+        ColonneEtat(libelle: 'Analyse demandée', valeur: (l) => l['analyse']),
+        ColonneEtat(libelle: 'Résultat et conclusion', valeur: (l) => vrai(l['conclusion']) ? '${l['resultat']} — Conclusion : ${l['conclusion']}' : l['resultat']),
+      ], lignes: [
+        for (final (o, a) in analyses)
+          () {
+            final r = demandes.where((x) => x['ordonnanceId'] == o['id'] && (x['codeAnalyse'] == a['code'] || x['analyseCode'] == a['code'])).firstOrNull;
+            return <String, Object?>{
+              'analyse': a['designation'],
+              'resultat': vrai(r?['resultat']) ? r!['resultat'] : 'Résultat en attente',
+              'conclusion': r?['conclusion'] ?? '',
+            };
+          }()
+      ])));
+    }
+    if (imageries.isNotEmpty) {
+      blocs.add(BlocTableau(TableauEtat(colonnes: [
+        ColonneEtat(libelle: 'Imagerie demandée', valeur: (l) => l['examen']),
+        ColonneEtat(libelle: 'Modalité', valeur: (l) => l['modalite']),
+      ], lignes: imageries)));
+    }
+  }
+
+  // Traitement et actes prescrits.
+  final meds = [for (final o in ordonnances) ...lignes(o['medicaments'])];
+  if (meds.isNotEmpty) {
+    titre('Traitement prescrit');
+    blocs.add(BlocTableau(TableauEtat(colonnes: [
+      ColonneEtat(libelle: 'Désignation', valeur: (l) => l['produit']),
+      ColonneEtat(libelle: 'Posologie', valeur: (l) => l['posologie']),
+      ColonneEtat(libelle: 'Quantité', droite: true, valeur: (l) => '${l['quantite']} ${l['unite'] ?? ''}'.trim()),
+    ], lignes: meds)));
+  }
+  final actes = [for (final o in ordonnances) ...lignes(o['actes'])];
+  if (actes.isNotEmpty) {
+    titre('Actes prescrits');
+    blocs.add(BlocTableau(TableauEtat(colonnes: [
+      ColonneEtat(libelle: 'Acte', valeur: (l) => l['libelle']),
+      ColonneEtat(libelle: 'Secteur', valeur: (l) => l['secteur']),
+    ], lignes: actes)));
+  }
+
+  // Orientation et suite : la dernière fiche de consultation du dossier.
+  String quand(Fiche f) => '${f['date'] ?? f['dateHeure'] ?? ''}';
+  final derniere = fiches.isEmpty ? null : (fiches..sort((a, b) => quand(a).compareTo(quand(b)))).last;
+  titre('Orientation et suite');
+  final orient = derniere == null ? null : (vrai(derniere['orientationLabel']) ? derniere['orientationLabel'] : derniere['orientation']);
+  rub('Orientation', vrai(orient) ? orient : d['orientation']);
+  if (derniere != null && vrai(derniere['prochainRdv'])) rub('Prochain rendez-vous', texteDateCs(derniere['prochainRdv']));
+  return blocs;
 }

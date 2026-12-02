@@ -37,7 +37,7 @@ const String pcCleRelaisDelaiReponse = 'relais.delaiReponseMs';
 /// Lot R80-PAIR (25/11/2026) : le délai de réponse du relais pour le moteur PAIR (ADR-0006), relu au DÉMARRAGE de ce moteur, jamais vers un téléphone. Défaut 3000 (la valeur d'avant du moteur pair) et bornes 500 à 30000 : PROPOSITIONS à valider.
 const String pcCleRelaisDelaiReponsePair = 'relais.delaiReponsePairMs';
 
-const String _source = 'Valeur d’avant (constante du code), semée telle quelle : décisions 10 et 14 de la Direction du 15/11/2026 (DECISIONS-A-VALIDER, section AH)';
+const String _source = 'Valeur d’avant (constante du code), semée telle quelle : décisions 10 et 14 de la Direction (DECISIONS-A-VALIDER, section AH)';
 
 /// Ce qu'une clé déclare de plus qu'une définition L0 : ses bornes (entier de [min] à [max]) et son unité.
 class BornesParametreClinique {
@@ -75,7 +75,7 @@ const List<DefinitionParametre> pcDefinitions = [
     type: TypeParametre.entier,
     defaut: 90,
     libelle: 'Préavis de péremption des lots (jours)',
-    aide: 'Un lot dont la date de péremption tombe dans ce délai est « péremption proche » : alerte, tableau de bord, ordre FEFO (RG-05). Entier de 1 à 730.',
+    aide: 'Un lot dont la date de péremption tombe dans ce délai est « péremption proche » : alerte, tableau de bord, ordre FEFO. Entier de 1 à 730.',
     source: _source,
     branche: true,
     appliquePar: 'Lot PARAM-CLINIQUE',
@@ -120,7 +120,7 @@ const List<DefinitionParametre> pcDefinitions = [
     defaut: 24,
     libelle: 'Mise à jour : ancienneté maximale de la copie vérifiée (heures)',
     aide: 'Sans copie vérifiée de moins de ce nombre d’heures, une migration ou un import refuse (MAJ_SANS_SAUVEGARDE). Entier de 1 à 168.',
-    source: 'Lot MAJ (17/11/2026) : défaut 24 h du PRD, bornes à valider par la Direction',
+    source: 'Mise à jour du logiciel (17/11/2026) : défaut 24 h, bornes à valider par la Direction',
     branche: true,
     appliquePar: 'Lot MAJ',
   ),
@@ -131,7 +131,7 @@ const List<DefinitionParametre> pcDefinitions = [
     defaut: 30,
     libelle: 'Mise à jour : durée visée du retour arrière (minutes)',
     aide: 'Durée à laquelle la Direction s’attend pour revenir à la dernière copie vérifiée (objectif affiché, jamais un blocage). Entier de 5 à 480.',
-    source: 'Lot MAJ (17/11/2026) : valeur d’attente de 30 minutes du PRD, à valider par la Direction',
+    source: 'Mise à jour du logiciel (17/11/2026) : valeur d’attente de 30 minutes, à valider par la Direction',
     branche: true,
     appliquePar: 'Lot MAJ',
   ),
@@ -153,9 +153,9 @@ const List<DefinitionParametre> pcDefinitions = [
     defaut: 1500,
     libelle: 'Relais : délai de réponse attendu (millisecondes)',
     aide: 'Au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du poste : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Le mobile garde sa valeur propre.',
-    source: 'Lot R80 (25/11/2026) : défaut 1500 ms (valeur d’avant), bornes 500 à 30000 : propositions à valider, valeur réelle à mesurer sur le relais cPanel de la clinique',
+    source: 'Délai de réponse du relais (25/11/2026) : défaut 1500 ms (valeur d’avant), bornes 500 à 30000 : propositions à valider, valeur réelle à mesurer sur le relais cPanel de la clinique',
     branche: true,
-    appliquePar: 'Lot R80',
+    appliquePar: 'Délai de réponse du relais',
   ),
   DefinitionParametre(
     cle: pcCleRelaisDelaiReponsePair,
@@ -164,9 +164,9 @@ const List<DefinitionParametre> pcDefinitions = [
     defaut: 3000,
     libelle: 'Relais : délai de réponse attendu en mode pair (millisecondes)',
     aide: 'Mode pair seulement (échange entre postes par le relais) : au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du moteur pair : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Distinct du délai du mode fileul.',
-    source: 'Lot R80-PAIR (25/11/2026) : défaut 3000 ms (valeur d’avant du moteur pair), bornes 500 à 30000 : propositions à valider, valeur réelle à mesurer sur le relais cPanel de la clinique',
+    source: 'Délai de réponse du moteur pair (25/11/2026) : défaut 3000 ms (valeur d’avant du moteur pair), bornes 500 à 30000 : propositions à valider, valeur réelle à mesurer sur le relais cPanel de la clinique',
     branche: true,
-    appliquePar: 'Lot R80-PAIR',
+    appliquePar: 'Délai de réponse du moteur pair',
   ),
 ];
 

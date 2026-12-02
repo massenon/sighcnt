@@ -701,7 +701,11 @@
   "assistant_comptable",
   "chirurgien",
   "anesthesiste",
-  "aide_comptable"
+  "aide_comptable",
+  "responsable_radiologie",
+  "sage_femme",
+  "responsable_assurance",
+  "responsable_bloc"
  ],
  "notifications": {
   "admin": [
@@ -866,7 +870,7 @@
     "domaine": "Stock",
     "priorite": "critique",
     "titre": "AMOXICILLINE 500 MG : 0 en stock",
-    "detail": "Seuil d’alerte fixé à 10. Établir un bon de commande, validation de la Direction requise (RG-04).",
+    "detail": "Seuil d’alerte fixé à 10. Établir un bon de commande, validation de la Direction requise.",
     "lien": "m6-alertes",
     "groupe": false,
     "nombre": 1
@@ -916,7 +920,7 @@
     "domaine": "Stock",
     "priorite": "important",
     "titre": "3 article(s) sous leur seuil d’alerte",
-    "detail": "Établir un bon de commande, validation de la Direction requise (RG-04).",
+    "detail": "Établir un bon de commande, validation de la Direction requise.",
     "lien": "m6-alertes",
     "groupe": true,
     "nombre": 3
@@ -1076,7 +1080,7 @@
     "domaine": "Stock",
     "priorite": "critique",
     "titre": "AMOXICILLINE 500 MG : 0 en stock",
-    "detail": "Seuil d’alerte fixé à 10. Établir un bon de commande, validation de la Direction requise (RG-04).",
+    "detail": "Seuil d’alerte fixé à 10. Établir un bon de commande, validation de la Direction requise.",
     "lien": "m6-alertes",
     "groupe": false,
     "nombre": 1
@@ -1096,7 +1100,7 @@
     "domaine": "Stock",
     "priorite": "important",
     "titre": "3 article(s) sous leur seuil d’alerte",
-    "detail": "Établir un bon de commande, validation de la Direction requise (RG-04).",
+    "detail": "Établir un bon de commande, validation de la Direction requise.",
     "lien": "m6-alertes",
     "groupe": true,
     "nombre": 3
@@ -1106,7 +1110,7 @@
     "domaine": "Pharmacie",
     "priorite": "important",
     "titre": "Péremption proche : PARACETAMOL 500 MG",
-    "detail": "Appliquer le principe FEFO (RG-05).",
+    "detail": "Appliquer le principe FEFO.",
     "lien": "m6-lots",
     "groupe": false,
     "nombre": 1
@@ -1116,7 +1120,7 @@
     "domaine": "Pharmacie",
     "priorite": "important",
     "titre": "Péremption proche : Z9",
-    "detail": "Appliquer le principe FEFO (RG-05).",
+    "detail": "Appliquer le principe FEFO.",
     "lien": "m6-lots",
     "groupe": false,
     "nombre": 1
@@ -1138,7 +1142,7 @@
     "domaine": "Stock",
     "priorite": "critique",
     "titre": "AMOXICILLINE 500 MG : 0 en stock",
-    "detail": "Seuil d’alerte fixé à 10. Établir un bon de commande, validation de la Direction requise (RG-04).",
+    "detail": "Seuil d’alerte fixé à 10. Établir un bon de commande, validation de la Direction requise.",
     "lien": "m6-alertes",
     "groupe": false,
     "nombre": 1
@@ -1148,7 +1152,7 @@
     "domaine": "Stock",
     "priorite": "important",
     "titre": "3 article(s) sous leur seuil d’alerte",
-    "detail": "Établir un bon de commande, validation de la Direction requise (RG-04).",
+    "detail": "Établir un bon de commande, validation de la Direction requise.",
     "lien": "m6-alertes",
     "groupe": true,
     "nombre": 3
@@ -1427,6 +1431,54 @@
     "groupe": false,
     "nombre": 1
    },
+   {
+    "source": "poste",
+    "domaine": "Poste",
+    "priorite": "information",
+    "titre": "Réunion de service",
+    "detail": "Vendredi à 8 h",
+    "lien": null,
+    "groupe": false,
+    "nombre": 1
+   }
+  ],
+  "responsable_radiologie": [
+   {
+    "source": "poste",
+    "domaine": "Poste",
+    "priorite": "information",
+    "titre": "Réunion de service",
+    "detail": "Vendredi à 8 h",
+    "lien": null,
+    "groupe": false,
+    "nombre": 1
+   }
+  ],
+  "sage_femme": [
+   {
+    "source": "poste",
+    "domaine": "Poste",
+    "priorite": "information",
+    "titre": "Réunion de service",
+    "detail": "Vendredi à 8 h",
+    "lien": null,
+    "groupe": false,
+    "nombre": 1
+   }
+  ],
+  "responsable_assurance": [
+   {
+    "source": "poste",
+    "domaine": "Poste",
+    "priorite": "information",
+    "titre": "Réunion de service",
+    "detail": "Vendredi à 8 h",
+    "lien": null,
+    "groupe": false,
+    "nombre": 1
+   }
+  ],
+  "responsable_bloc": [
    {
     "source": "poste",
     "domaine": "Poste",
@@ -2061,6 +2113,109 @@
     "icone": "printer",
     "ecran": "rapports-bibliotheque"
    }
+  ],
+  "responsable_radiologie": [
+   {
+    "libelle": "Nouveau dossier patient",
+    "icone": "user-plus",
+    "ecran": "m1-patients"
+   },
+   {
+    "libelle": "Patient externe : analyses",
+    "icone": "user-round-plus",
+    "ecran": "m1-externe"
+   },
+   {
+    "libelle": "Nouvelle consultation",
+    "icone": "stethoscope",
+    "ecran": "m2-consultations"
+   },
+   {
+    "libelle": "Demande d’analyse",
+    "icone": "flask-conical",
+    "ecran": "m5-demandes"
+   },
+   {
+    "libelle": "Bon d’expression de besoins",
+    "icone": "clipboard-list",
+    "ecran": "m7-besoins"
+   },
+   {
+    "libelle": "Éditer un état",
+    "icone": "printer",
+    "ecran": "rapports-bibliotheque"
+   }
+  ],
+  "sage_femme": [
+   {
+    "libelle": "Nouveau dossier patient",
+    "icone": "user-plus",
+    "ecran": "m1-patients"
+   },
+   {
+    "libelle": "Patient externe : analyses",
+    "icone": "user-round-plus",
+    "ecran": "m1-externe"
+   },
+   {
+    "libelle": "Nouvelle consultation",
+    "icone": "stethoscope",
+    "ecran": "m2-consultations"
+   },
+   {
+    "libelle": "Bon d’expression de besoins",
+    "icone": "clipboard-list",
+    "ecran": "m7-besoins"
+   },
+   {
+    "libelle": "Éditer un état",
+    "icone": "printer",
+    "ecran": "rapports-bibliotheque"
+   }
+  ],
+  "responsable_assurance": [
+   {
+    "libelle": "Nouveau dossier patient",
+    "icone": "user-plus",
+    "ecran": "m1-patients"
+   },
+   {
+    "libelle": "Nouvelle facture",
+    "icone": "receipt",
+    "ecran": "m8-facturation"
+   },
+   {
+    "libelle": "Encaisser un paiement",
+    "icone": "banknote",
+    "ecran": "m8-paiements"
+   },
+   {
+    "libelle": "Assurés & cartes",
+    "icone": "id-card",
+    "ecran": "m9-assures"
+   },
+   {
+    "libelle": "Bon d’expression de besoins",
+    "icone": "clipboard-list",
+    "ecran": "m7-besoins"
+   },
+   {
+    "libelle": "Éditer un état",
+    "icone": "printer",
+    "ecran": "rapports-bibliotheque"
+   }
+  ],
+  "responsable_bloc": [
+   {
+    "libelle": "Nouveau dossier patient",
+    "icone": "user-plus",
+    "ecran": "m1-patients"
+   },
+   {
+    "libelle": "Bon d’expression de besoins",
+    "icone": "clipboard-list",
+    "ecran": "m7-besoins"
+   }
   ]
  },
  "recherche": {
@@ -2482,6 +2637,13 @@
        "detail": "Imagerie médicale",
        "icone": "bone",
        "ecran": "m2-imagerie-radiographie",
+       "onglet": null
+      },
+      {
+       "label": "Responsable Radiologie",
+       "detail": "Tableaux de bord par poste",
+       "icone": "scan-line",
+       "ecran": "dash-responsable-radiologie",
        "onglet": null
       }
      ]
@@ -3863,6 +4025,13 @@
        "detail": "Imagerie médicale",
        "icone": "bone",
        "ecran": "m2-imagerie-radiographie",
+       "onglet": null
+      },
+      {
+       "label": "Responsable Radiologie",
+       "detail": "Tableaux de bord par poste",
+       "icone": "scan-line",
+       "ecran": "dash-responsable-radiologie",
        "onglet": null
       }
      ]

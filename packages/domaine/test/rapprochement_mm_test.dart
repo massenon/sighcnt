@@ -23,7 +23,7 @@ void main() {
     expect(collectionPointagesMobileMoney, 'pointagesMobileMoney');
   });
 
-  test('le pointage voyage (gestion synchronisée, famille A) et ne va JAMAIS vers un téléphone (RG-13) ; l’identité est celle du CONTENU (pièce, opérateur, référence, version)', () {
+  test('le pointage voyage (gestion synchronisée, famille A) et ne va JAMAIS vers un téléphone ; l’identité est celle du CONTENU (pièce, opérateur, référence, version)', () {
     expect(collectionsGestionSynchronisees, contains('pointagesMobileMoney'));
     expect(collectionsGestionJamaisMobile, contains('pointagesMobileMoney'));
     M p(Object? version, {String ref = 'MM-1'}) => {'factureNumero': 'F1', 'operateur': 'mtn', 'referenceTransaction': ref, 'version': version};

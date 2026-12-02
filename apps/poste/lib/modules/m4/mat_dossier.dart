@@ -10,6 +10,7 @@ import '../../shell/contexte_ecran.dart';
 import '../m7/besoins_commun.dart' show ChronologieSigh;
 import 'mat_commun.dart';
 import 'mat_crud.dart';
+import 'mat_dossier_imprime.dart';
 
 /// Le DOSSIER OBSTÉTRICAL (M4) : le cahier de la parturiente — UN seul cahier, de la première CPN à la surveillance du deuxième jour. L'écran est une
 /// LECTURE qui rassemble ce que les autres écrans de M4 tiennent chacun de leur côté ; il ne duplique aucun geste. Le numéro suit le registre papier
@@ -225,64 +226,13 @@ class EcranDossierObstetrical extends StatelessWidget with EcranMaquette {
     );
   }
 
+  /// LE DOSSIER COMPLET AU FORMAT DU DOSSIER PAPIER (Direction, 27/11/2026) : cinq pages (dossier obstétrical, soins préventifs et consultation prénatale, nouveau-né et délivrance,
+  /// surveillance intégrée, partographie), chacune à l'image du formulaire national (`mat_dossier_imprime.dart`).
   static void _etat(BuildContext ctx, Fiche d) {
-    final f = matFacteursCoches(d);
-    BlocPiece titre(String t) => BlocTexte(t.toUpperCase(), gras: true);
-    String ou(Object? v, String repli) => v == null || v == '' ? repli : '$v';
     matImprimer(ctx,
         titre: 'Dossier obstétrical',
         sousTitre: 'N° ${d['numeroDossier']} — ${d['patient']}',
-        cartouche: [
-          ('N° de dossier', '${d['numeroDossier']}'),
-          ('Parturiente', '${d['patient']}'),
-          ('Dossier patient', '${d['patientCode']}'),
-          ('Âge', d['age'] != null ? '${d['age']} ans' : '—'),
-          ('Date d’entrée', matDateFR(d['dateEntree'])),
-          ('Gestité / Parité', 'G${matTexteNombre(d['gestite'])} P${matTexteNombre(d['parite'])}'),
-          ('DDR', matVrai(d['ddr']) ? matDateFR(d['ddr']) : '—'),
-          ('Date probable de l’accouchement', matVrai(d['dpa']) ? matDateFR(d['dpa']) : '—'),
-          ('Sage-femme référente', ou(d['sageFemme'], '—')),
-          ('Venue', matVrai(d['referee']) ? 'Référée' : 'D’elle-même'),
-        ],
-        blocs: [
-          titre('Antécédents'),
-          matBlocRubriques([
-            ('Maladies et opérations', ou(d['maladies'], 'Néant')),
-            ('Traitements en cours', ou(d['traitements'], 'Néant')),
-            ('Allergies', ou(d['allergies'], 'Non connues')),
-            ('Avortements', matTexteNombre(d['avortements']).isEmpty ? '0' : matTexteNombre(d['avortements'])),
-            ('Enfants vivants', matTexteNombre(d['enfantsVivants']).isEmpty ? '0' : matTexteNombre(d['enfantsVivants'])),
-            ('Enfants décédés', matTexteNombre(d['enfantsDecedes']).isEmpty ? '0' : matTexteNombre(d['enfantsDecedes'])),
-            ('Transfusions antérieures', matTexteNombre(d['transfusions']).isEmpty ? '0' : matTexteNombre(d['transfusions'])),
-          ]),
-          titre('Facteurs de surveillance'),
-          if (f.isEmpty)
-            const BlocTexte('Aucun facteur de surveillance coché.', italique: true)
-          else
-            BlocTableau(TableauEtat(colonnes: [ColonneEtat(libelle: 'Facteur relevé', valeur: (l) => l['l'])], lignes: [
-              for (final x in f) {'l': x['libelle']}
-            ])),
-          titre('Examens complémentaires'),
-          BlocTableau(TableauEtat(colonnes: [
-            ColonneEtat(libelle: 'Examen', valeur: (l) => l['l']),
-            ColonneEtat(libelle: 'Groupe', valeur: (l) => l['g']),
-            ColonneEtat(libelle: 'Résultat', valeur: (l) => l['v']),
-          ], lignes: [
-            for (final x in matExamensDossier)
-              {
-                'l': x['libelle'],
-                'g': x['groupe'],
-                'v': () {
-                  final v = ((d['examens'] as Map?) ?? const {})[x['code']];
-                  return v == null || v == '' ? 'Non renseigné' : '$v';
-                }()
-              }
-          ])),
-          const BlocTexte(
-              'Formulaire national « DOSSIER OBSTÉTRICAL » — Ministère de la Santé, République du Bénin. Le numéro de dossier suit le registre papier de la maternité.',
-              italique: true),
-        ],
-        signatures: [Signature('La Sage-femme', nom: ou(d['sageFemme'], '')), const Signature('Le Médecin', mention: 'Visa')]);
+        blocs: blocsDossierMaternite(ContexteEcran.of(ctx).magasin, d));
   }
 }
 
@@ -617,19 +567,7 @@ class _EtatNouveau extends State<EcranDossierObstetricalNouveau> {
             (titre: 'Accouchement et nouveau-né', detail: 'Délivrance, placenta, Apgar 1-5-10, PC/PT (M4)', date: 'Étape 4', ton: TonSigh.attention),
             (titre: 'Surveillance et CPoN', detail: 'Fiche intégrée mère-bébé, puis les trois consultations post-natales', date: 'Étape 5', ton: TonSigh.neutre),
           ])),
-      const SizedBox(height: 16),
-      CarteSigh(
-          titre: 'Ce que le cahier engage',
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            matNote('Le risque se déduit du CUMUL des facteurs cochés, jamais d’un facteur isolé. Cocher, c’est classer la grossesse à risque et la faire remonter au tableau de bord de la maternité.',
-                ton: TonSigh.attention, icone: LucideIcons.triangleAlert),
-            const SizedBox(height: 12),
-            matNote('La date probable ne se saisit pas : elle vient de la DDR, à 280 jours. C’est la règle que la sage-femme applique de tête, et la tenir à un seul endroit évite deux termes qui ne se recoupent pas.',
-                icone: LucideIcons.calendarClock),
-            const SizedBox(height: 12),
-            matNote('Le numéro suit le registre papier (NNNNN/AA) : le renuméroter romprait la correspondance avec les cahiers tenus depuis des années.',
-                ton: TonSigh.neutre, icone: LucideIcons.hash),
-          ])),
+      // Direction, 23/11/2026 : la carte de notes « Ce que le cahier engage » est retirée (les règles restent dans le code).
     ]);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       LayoutBuilder(builder: (ctx, k) => k.maxWidth >= 1024

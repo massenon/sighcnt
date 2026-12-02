@@ -210,10 +210,12 @@ class EcranObservation extends StatelessWidget with EcranMaquette {
     return {
       'heure': versHorodatage(v['date'], v['heure'])!.toUtc().toIso8601String(),
       'temperature': n(v['temperature']),
-      'tension': v['tension'],
+      'tensionSys': n(v['tensionSys']),
+      'tensionDia': n(v['tensionDia']),
       'pouls': n(v['pouls']),
       'spo2': (n(v['spo2']) == null || n(v['spo2']) == 0) ? null : n(v['spo2']),
       'observation': v['observation'] ?? '',
+      if ('${v['observationRiche'] ?? ''}'.isNotEmpty) 'observationRiche': v['observationRiche'],
       'par': v['par'],
     };
   }
@@ -222,17 +224,19 @@ class EcranObservation extends StatelessWidget with EcranMaquette {
     final c = ContexteEcran.of(ctx);
     final col = c.magasin.collection('observations');
     final maintenant = c.aujourdhui;
-    final ctl = ControleurFormulaire(const [
+    final ctl = ControleurFormulaire([
       ChampDef(nom: 'date', libelle: 'Date du relevé', type: TypeChamp.date, requis: true),
       ChampDef(nom: 'heure', libelle: 'Heure du relevé', requis: true, indicatif: 'HH:mm', valider: validerHeure),
       ChampDef(nom: 'temperature', libelle: 'Température (°C)', type: TypeChamp.nombre, requis: true),
-      ChampDef(nom: 'tension', libelle: 'Tension artérielle', requis: true, indicatif: '12/8'),
+      ...champsTension(requis: true),
       ChampDef(nom: 'pouls', libelle: 'Pouls (bpm)', type: TypeChamp.nombre, requis: true),
       ChampDef(nom: 'spo2', libelle: 'Saturation SpO₂ (%)', type: TypeChamp.nombre),
       ChampDef(
           nom: 'observation',
           libelle: 'Observation clinique',
-          type: TypeChamp.textarea,
+          // Une note clinique rédigée : éditeur riche (audit du 25/11/2026), texte brut gardé sous `observation`.
+          type: TypeChamp.texteRiche,
+          stockageTexte: true,
           lignes: 2,
           col: ColChamp.plein),
       ChampDef(nom: 'par', libelle: 'Relevé par', requis: true),
@@ -260,7 +264,7 @@ class EcranObservation extends StatelessWidget with EcranMaquette {
                     final annuler = col.mettreAJour(o['id'], {'constantes': suite});
                     ToastsSigh.afficher(ctx, 'Constantes relevées à ${heureDe(releve['heure'])}.',
                         type: TypeToast.succes,
-                        detail: '${_num(releve['temperature'])} °C · ${releve['tension']} · ${_num(releve['pouls'])} bpm',
+                        detail: '${_num(releve['temperature'])} °C · ${hosTensionAffichee(releve) == null ? '—' : '${hosTensionAffichee(releve)} $hosUniteTension'} · ${_num(releve['pouls'])} bpm',
                         annuler: annuler);
                   }),
             ]);
@@ -306,7 +310,7 @@ class EcranObservation extends StatelessWidget with EcranMaquette {
         taille: TailleModale.lg,
         corps: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           DescListeSigh([
-            ('Motif de surveillance', o['motif']),
+            ('Motif de surveillance', AccesSensible.de(c).masquerSi('notes_consultation', o['motif'])),
             ('Unité', o['uniteLabel']),
             ('Entrée', dateALHeure(o['dateEntree'])),
             ('Relevés de constantes', nombre((o['constantes'] as List? ?? const []).length)),
@@ -449,7 +453,7 @@ class EcranObservation extends StatelessWidget with EcranMaquette {
   static List<ColonneEtat> _colonnesReleve() => [
         ColonneEtat(libelle: 'Heure', valeur: (x) => dateHeureCourte(x['heure'])),
         ColonneEtat(libelle: 'Température', droite: true, valeur: (x) => '${_num(x['temperature'])} °C'),
-        ColonneEtat(libelle: 'Tension', droite: true, valeur: (x) => x['tension']),
+        ColonneEtat(libelle: 'Tension ($hosUniteTension)', droite: true, valeur: (x) => hosTensionAffichee(x) ?? '—'),
         ColonneEtat(libelle: 'Pouls', droite: true, valeur: (x) => '${_num(x['pouls'])} bpm'),
         ColonneEtat(
             libelle: 'SpO₂',
@@ -467,7 +471,7 @@ class EcranObservation extends StatelessWidget with EcranMaquette {
         cartouche: [
           ('Patient', '${o['patient']}'),
           ('Dossier', '${o['patientCode']}'),
-          ('Motif de surveillance', '${o['motif']}'),
+          ('Motif de surveillance', AccesSensible.de(c).texteSi('notes_consultation', '${o['motif']}')),
           ('Unité', '${o['uniteLabel']}'),
           ('Entrée', dateALHeure(o['dateEntree'])),
           ('Durée de surveillance', heures(o, c.aujourdhui)),
@@ -507,7 +511,7 @@ class EcranObservation extends StatelessWidget with EcranMaquette {
             ('Référence', o['reference']),
             ('Patient', o['patient']),
             ('Dossier', o['patientCode']),
-            ('Motif de surveillance', o['motif']),
+            ('Motif de surveillance', AccesSensible.de(c).masquerSi('notes_consultation', o['motif'])),
             ('Unité', o['uniteLabel']),
             ('Place', o['place']),
             ('Entrée', dateALHeure(o['dateEntree'])),
@@ -532,7 +536,7 @@ class EcranObservation extends StatelessWidget with EcranMaquette {
                   ? MiniTableauSigh(colonnes: [
                       ColonneMini('Heure', (x) => dateHeureCourte(x['heure'])),
                       ColonneMini('T°', (x) => '${_num(x['temperature'])} °C', droite: true),
-                      ColonneMini('TA', (x) => '${x['tension'] ?? ''}', droite: true),
+                      ColonneMini('TA', (x) => hosTensionAffichee(x) ?? '', droite: true),
                       ColonneMini('Pouls', (x) => '${_num(x['pouls'])} bpm', droite: true),
                       ColonneMini(
                           'SpO₂', (x) => (x['spo2'] == null || x['spo2'] == 0) ? '—' : '${_num(x['spo2'])} %',
@@ -610,7 +614,7 @@ class EcranObservation extends StatelessWidget with EcranMaquette {
                           color: JetonsShell.slate800, fontSize: 14, height: 20 / 14, fontWeight: FontWeight.w500)),
                   texteMono('${o['patientCode']}', couleur: JetonsShell.slate400),
                 ])),
-        const ColonneTableau(cle: 'motif', libelle: 'Motif de surveillance'),
+        AccesSensible.de(c).colonne('notes_consultation', 'motif', 'Motif de surveillance'),
         ColonneTableau(
             cle: 'uniteLabel',
             libelle: 'Unité',
@@ -683,8 +687,11 @@ class EcranObservation extends StatelessWidget with EcranMaquette {
     );
   }
 
+  // Tout l'écran porte des données d'hospitalisation d'un patient : refusée la catégorie, il le dit au lieu de s'ouvrir (point unique `GardeSensible`).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => GardeSensible(categorie: 'hospitalisation_soins', enfant: Builder(builder: _corps));
+
+  Widget _corps(BuildContext context) {
     final c = ContexteEcran.of(context);
     final col = c.magasin.collection('observations');
     return ListenableBuilder(

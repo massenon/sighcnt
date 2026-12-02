@@ -39,10 +39,7 @@ abstract class EcranMra extends StatefulWidget with EcranMaquette {
   /// Autres écrans de la console proposés en tête de page (identifiant, libellé).
   List<(String, String)> get voisins;
 
-  @override
-  String get regle =>
-      'Ce module n’existe que sur le poste mère (serveur local). Il n’affiche que ce que le moteur de synchronisation annonce : '
-      'ce qu’il ne fournit pas est indiqué « non disponible », jamais remplacé par une valeur supposée.';
+  // Aucun bandeau explicatif (Direction, 24/11/2026) : l'écran ne porte plus de note « règle » ; un refus du service se dit dans la bannière de panne (code, motif, geste).
 
   @override
   List<Widget> actionsEntete(BuildContext context) {
@@ -130,7 +127,8 @@ abstract class EtatEcranMra<W extends EcranMra> extends State<W> {
 }
 
 /// Rangée de KPI : quatre colonnes dès 1024 px, deux dès 640, une en dessous.
-Widget grilleKpi(List<KpiSigh> kpis) => KpiGrilleSigh(kpis: kpis, selonNombre: true, espace: 16);
+/// C'est la grille du KIT (25/11/2026, image 182) : mêmes hauteurs par rangée, espace 12 comme toutes les rangées de compteurs du logiciel.
+Widget grilleKpi(List<KpiSigh> kpis) => KpiGrilleSigh(kpis: kpis, selonNombre: true);
 
 /// Valeur de KPI à partir d'une lecture : le nombre, ou « non disponible » avec la raison en indice.
 KpiSigh kpiMra(String libelle, Object? valeur, {String? indice, TonSigh ton = TonSigh.navy, IconData? icone}) => KpiSigh(
@@ -151,7 +149,9 @@ Widget tableauMra(
     List<Widget> Function(BuildContext, Ligne)? actionsLigne,
     String nomExport = 'export',
     String? triInitial,
-    String sensInitial = 'asc'}) {
+    String sensInitial = 'asc',
+    List<String> colonnesMasquees = const [],
+    ValueChanged<List<String>>? alChangerColonnes}) {
   if (lignes.isNotEmpty) {
     return Builder(builder: (ctx) => TableauSigh(
         alExporter: (nom, csv) {
@@ -165,6 +165,8 @@ Widget tableauMra(
         nomExport: nomExport,
         triInitial: triInitial,
         sensInitial: sensInitial,
+        colonnesMasquees: colonnesMasquees,
+        alChangerColonnes: alChangerColonnes,
         messageVide: messageVide));
   }
   return Container(

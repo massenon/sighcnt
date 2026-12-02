@@ -19,7 +19,7 @@
  ],
  "regle": [
   "Seul un exercice OUVERT reçoit un budget : un exercice en clôture ou clos est refusé en le nommant (la garde est au magasin, l’écran la subit comme le fichier). Le réalisé n’est jamais importé : il se lit des écritures. Le numéro BG-AAAA-NNN est attribué par le logiciel.",
-  "Jeu restreint (RG-13). Le fichier est lu et contrôlé ici, mais aucune valeur de cellule n’est recopiée dans l’historique ni dans le rapport : chaque constat porte la ligne, la colonne, le code et le geste de correction. Les lots ne sont visibles que de leur auteur et des profils qui supervisent les importations."
+  "Jeu restreint. Le fichier est lu et contrôlé ici, mais aucune valeur de cellule n’est recopiée dans l’historique ni dans le rapport : chaque constat porte la ligne, la colonne, le code et le geste de correction. Les lots ne sont visibles que de leur auteur et des profils qui supervisent les importations."
  ],
  "onglets": [],
  "kpis": [

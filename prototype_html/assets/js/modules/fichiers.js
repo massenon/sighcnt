@@ -482,7 +482,7 @@
     var fichier = fichierDe(o.fiche);
     var corps = el('div.space-y-3', { 'data-carte-piece': o.famille });
     if (!o.peutVoir) {
-      corps.appendChild(K.note('Pièce non affichée à votre profil : ' + (o.motifLecture || 'les pièces médicales du dossier ne se lisent que par les profils cliniques (RG-13).'), { tone: 'info', icon: 'lock' }));
+      corps.appendChild(K.note('Pièce non affichée à votre profil : ' + (o.motifLecture || 'les pièces médicales du dossier ne se lisent que par les profils cliniques.'), { tone: 'info', icon: 'lock' }));
       return U.card('Pièce numérisée', corps);
     }
     if (fichier) {
@@ -507,7 +507,7 @@
       } }));
       if (o.peutRetirer) {
         actes.appendChild(K.btn('Retirer la pièce', { icon: 'archive', size: 'sm', variant: 'danger', onclick: function () {
-          U.confirm({ title: 'Retirer la pièce de la fiche ?', message: 'La pièce est retirée de la fiche, non supprimée (RG-14) : le fichier et son empreinte restent conservés, l’opération est journalisée et annulable.',
+          U.confirm({ title: 'Retirer la pièce de la fiche ?', message: 'La pièce est retirée de la fiche, non supprimée : le fichier et son empreinte restent conservés, l’opération est journalisée et annulable.',
             confirmLabel: 'Retirer', danger: true, requireMotif: true }).then(function (ok) {
             if (!ok) return;
             var r = retirer(o.col, o.fiche, o.famille, ok.motif, o.journal);
@@ -519,7 +519,7 @@
       }
       corps.appendChild(actes);
       /* REMPLACER la pièce (un mauvais scan) : le même fichier est refusé en nommant la pièce existante (doublon sur la MÊME fiche) ; un autre fichier prend la place et l'ancien est RETIRÉ
-         de la fiche, jamais supprimé (RG-14 : il reste au disque, son empreinte au journal et à l'historique de la fiche). */
+         de la fiche, jamais supprimé (il reste au disque, son empreinte au journal et à l'historique de la fiche). */
       if (o.peutDeposer) {
         var det = el('details.rounded-lg.border.border-slate-200.p-2', { 'data-remplacer': '1' });
         det.appendChild(el('summary.cursor-pointer.text-sm.text-slate-700', { text: 'Remplacer la pièce par un autre fichier' }));

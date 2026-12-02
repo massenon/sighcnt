@@ -136,7 +136,7 @@ CfaFiche cfbSemenceIdentiteV2({String id = 'IDL002'}) => {
       'motif': 'RCCM à jour NAT/2021/M02-020 (Direction, 16/11/2026, date d’effet à confirmer)',
       'valideLe': null,
       'validePar': null,
-      'source': 'core.js, décision de la Direction du 16/11/2026 (DECISIONS-A-VALIDER, section AQ point 15)',
+      'source': 'core.js, décision de la Direction (DECISIONS-A-VALIDER, section AQ point 15)',
       ...cfbIdentiteSemence(),
     };
 
@@ -391,7 +391,7 @@ CfbMigrationIdentite cfbMigrerIdentiteV2(Iterable<CfaFiche> versions, {required 
   final v2 = <String, Object?>{
     ...cfbSemenceIdentiteV2(),
     'creePar': acteur,
-    'source': 'Migration automatique au démarrage du poste, décision de la Direction du 16/11/2026 (RCCM à jour, date d’effet à confirmer)',
+    'source': 'Migration automatique au démarrage du poste, décision de la Direction (RCCM à jour, date d’effet à confirmer)',
   };
   return CfbMigrationIdentite._('migree',
       fiche: v2,
@@ -1084,7 +1084,7 @@ List<CfaFiche> cfbGenEcheances(int exercice,
         'datePaiement': paye ? isoJour(echue) : null,
         'montant': null,
         'reference': paye ? 'QUIT-$code-$exercice' : null,
-        'valideePar': paye ? 'KASSA Augustin' : null,
+        'valideePar': paye ? 'Comptable' : null,
       });
     }
   }

@@ -6,21 +6,25 @@
 library;
 
 import '../format/js.dart';
+import '../parametres/listes_reference.dart' show ListesReference;
 import 'dart:math' as math;
+import 'hos_constantes.dart';
 
 typedef HosFiche = Map<String, Object?>;
 
+/// La NOMENCLATURE des types de chambre : un identifiant et un libellé, JAMAIS un prix. La journée facturée est une prestation du référentiel de prix unique (`HO01` à `HO03`) : elle se lit à la
+/// date de la pièce par `TarifsPoste.tarifsJournee`. Le champ `tarif` a été RETIRÉ (parité SIGH-CBG, lot TFIN, T7) : une constante de domaine qui porte un prix est une ancienne liste de prix, et
+/// son prix d'origine, figé, se serait affiché sans que rien ne le dise le jour où le référentiel change.
 class HosTypeChambre {
-  const HosTypeChambre(this.id, this.label, this.tarif);
+  const HosTypeChambre(this.id, this.label);
   final String id;
   final String label;
-  final int tarif;
 }
 
 const hosTypesChambre = [
-  HosTypeChambre('standard', 'Standard', 5000),
-  HosTypeChambre('vip', 'VIP', 15000),
-  HosTypeChambre('vvip', 'VVIP', 25000),
+  HosTypeChambre('standard', 'Standard'),
+  HosTypeChambre('vip', 'VIP'),
+  HosTypeChambre('vvip', 'VVIP'),
 ];
 
 String hosLibelleTypeChambre(Object? id) {
@@ -104,18 +108,13 @@ const hosOrientations = [
 
 const hosDureeObservationReference = 24;
 
-const hosActesSoins = [
-  'Injection intraveineuse',
-  'Injection intramusculaire',
-  'Pose de perfusion',
-  'Réfection de pansement',
-  'Sondage urinaire',
-  'Prise de constantes',
-  'Aérosol',
-  'Soins de nursing',
-  'Transfusion sanguine',
-  'Mise en observation',
-];
+/// Les CODES des sources d'un relevé de la feuille de surveillance (`origineCode`) et la liste de référence qui en donne le libellé et le ton d'affichage. La ligne porte le code ;
+/// `origine` n'en est que le libellé (réglage `listes.m3.originesReleveSurveillance`).
+const hosOrigineAccueil = 'accueil';
+const hosOrigineHospitalisation = 'hospitalisation';
+const hosCleOriginesReleve = 'listes.m3.originesReleveSurveillance';
+
+List<String> get hosActesSoins => ListesReference.valeurs('listes.m3.actesSoins');
 
 /// `C.toDate` : une date seule (`AAAA-MM-JJ`) est lue en UTC, comme JavaScript.
 DateTime? hosVersDate(Object? v) {
@@ -263,7 +262,8 @@ const hosEchelles = [
   HosEchelle('pouls', 'Pouls', 'bpm', [60, 80, 100, 120, 140, 180], '#dc2626'),
   HosEchelle('temperature', 'T°', '°C', [36, 37, 38, 39, 40, 41], '#0f766e'),
   HosEchelle('fr', 'FR', '/min', [10, 20, 30, 40, 50, 60], '#2563eb'),
-  HosEchelle('diurese', 'Diurèse', 'L', [0, 0.5, 1, 1.5, 2, 2.5], '#ca8a04'),
+  // DIURÈSE EN MILLILITRES PARTOUT (lot B) : l'échelle est graduée en mL, comme la saisie ; plus aucune conversion à l'affichage.
+  HosEchelle('diurese', 'Diurèse', 'mL', [0, 500, 1000, 1500, 2000, 2500], '#ca8a04'),
 ];
 
 const hosMoments = [
@@ -313,20 +313,22 @@ List<HosFiche> hosRelevesDe(String patientId,
     if (c['patientId'] != patientId) continue;
     final dh = hosVersDate(c['dateHeure']);
     final h = dh == null ? '' : _hm(dh);
-    final sys = c['tensionSys'];
+    final t = hosTensionDe(c);
     out.add({
       'date': '${c['dateHeure'] ?? ''}'.substring(0, math.min(10, '${c['dateHeure'] ?? ''}'.length)),
       'moment': c['moment'] ?? hosMomentDe(h),
       'heure': h,
       'temperature': c['temperature'],
-      'ta': sys != null ? sys : hosSystoliqueDe(c['tension']),
-      'tension': c['tension'],
+      'ta': t.sys,
+      'tensionSys': t.sys,
+      'tensionDia': t.dia,
       'pouls': c['pouls'],
       'fr': c['fr'],
       'spo2': c['spo2'],
       'diurese': c['diurese'],
       'par': c['releveePar'],
-      'origine': 'Accueil',
+      'origineCode': hosOrigineAccueil,
+      'origine': ListesReference.libelleDe(hosCleOriginesReleve, hosOrigineAccueil),
     });
   }
   final ids = {
@@ -336,23 +338,26 @@ List<HosFiche> hosRelevesDe(String patientId,
   if (ids.isNotEmpty) {
     for (final r in releves) {
       if (!ids.contains(r['admissionId'])) continue;
-      final d = r['diurese'];
+      final t = hosTensionDe(r);
       out.add({
         'date': r['date'],
-        'moment': hosMomentDe(r['heure']),
+        // Le moment saisi (matin, midi, soir : les trois cases de la feuille papier) l'emporte ; à défaut, celui que l'heure désigne.
+        'moment': r['moment'] ?? hosMomentDe(r['heure']),
         'heure': r['heure'],
         'temperature': r['temperature'] is num
             ? r['temperature']
             : (r['temperature'] == null ? null : num.tryParse('${r['temperature']}')),
-        'ta': hosSystoliqueDe(r['tension']),
-        'tension': r['tension'],
+        'ta': t.sys,
+        'tensionSys': t.sys,
+        'tensionDia': t.dia,
         'pouls': r['fc'],
         'fr': r['fr'],
         'spo2': r['spo2'],
-        // saisie en millilitres, échelle graduée en litres
-        'diurese': d != null ? arrondiJs((d as num) / 1000 * 100) / 100 : null,
+        // saisie et échelle en millilitres : aucune conversion
+        'diurese': r['diurese'],
         'par': r['saisiPar'],
-        'origine': 'Hospitalisation',
+        'origineCode': hosOrigineHospitalisation,
+        'origine': ListesReference.libelleDe(hosCleOriginesReleve, hosOrigineHospitalisation),
       });
     }
   }

@@ -15,6 +15,7 @@ import 'commun.dart';
 import 'factures.dart';
 import 'impression.dart';
 import 'saisie_versements.dart';
+import 'session_ecrans.dart' show GardeSessionCaisse;
 
 /// `m8-paiements` — écran de travail de la caisse : il ne crée pas de facture, il ENCAISSE celles qui sont dues.
 class EcranPaiements extends StatefulWidget with EcranMaquette {
@@ -26,7 +27,7 @@ class EcranPaiements extends StatefulWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'Écran de travail de la caisse : il ne crée pas de facture mais encaisse celles qui sont dues. Une facture se corrige depuis l’émission ou par un avoir — jamais par retouche d’un règlement déjà passé (RG-12).';
+      'Écran de travail de la caisse : il ne crée pas de facture mais encaisse celles qui sont dues. Une facture se corrige depuis l’émission ou par un avoir — jamais par retouche d’un règlement déjà passé.';
 
   @override
   State<EcranPaiements> createState() => _EcranPaiementsState();
@@ -59,8 +60,11 @@ class _EcranPaiementsState extends State<EcranPaiements> {
           if (n(f['reliquat']) > 0 || (f['enAttentePrix'] == true && f['statutPaiement'] != 'soldee')) f
       ];
 
+  /// LOT SESS-CAISSE (Direction, 23/11/2026, PRD EX-08) : sans session de caisse OUVERTE, aucune commande de facturation ni d'encaissement (voir `GardeSessionCaisse`).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => GardeSessionCaisse(enfant: _corps);
+
+  Widget _corps(BuildContext context) {
     final c = ContexteEcran.of(context);
     final actives = _col!.actives;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

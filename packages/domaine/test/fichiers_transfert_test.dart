@@ -117,7 +117,7 @@ void main() {
       expect(e(), EtatFichierPoste.enCoursDeTransfert, reason: 'mère joignable, fichier pas encore arrivé : le poste vient le chercher');
       expect(e(mere: false), EtatFichierPoste.nonDisponibleHorsLigne);
       expect(e(ref: false), EtatFichierPoste.sansFichier);
-      expect(e(zone: false, copie: true), EtatFichierPoste.zoneRefusee, reason: 'la zone décide avant la copie locale (RG-13)');
+      expect(e(zone: false, copie: true), EtatFichierPoste.zoneRefusee, reason: 'la zone décide avant la copie locale');
     });
     test('chaque état a un libellé qui dit quoi faire', () {
       for (final s in EtatFichierPoste.values) {

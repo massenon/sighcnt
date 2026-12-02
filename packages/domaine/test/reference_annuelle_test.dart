@@ -1,8 +1,10 @@
 // Lot MIL (16/11/2026) : la fabrique unique des numéros annuels et les agrégats à l'exercice du jour, horloge posée au 31/12/2026 puis au 01/01/2027.
 import 'package:sigh_domaine/sigh_domaine.dart';
 import 'package:test/test.dart';
+import 'aide_documents_fiscaux.dart';
 
 void main() {
+  brancherDocumentsFiscauxDeTest();
   final veille = DateTime(2026, 12, 31, 12);
   final jour = DateTime(2027, 1, 1, 12);
   final fiches = <Map<String, Object?>>[

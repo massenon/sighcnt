@@ -157,6 +157,10 @@ class TarifsPoste {
   static LignePrix ligne(Magasin m, Object? code, {required DateTime aujourdhui, Object? date, bool assure = false, String voie = 'acte'}) =>
       lire(m).prixDeLigne(code, date, assure, voie: voie, aujourdhui: tarIso(aujourdhui));
 
+  /// Le tarif de l'analyse [code] est-il « à confirmer » à [date] ? Lu sur la version de prix en vigueur (jamais sur la fiche du catalogue) : confirmé ou vidé, le drapeau disparaît.
+  static bool analyseProvisoire(Magasin m, Object? code, {required DateTime aujourdhui, Object? date}) =>
+      lire(m).analyseProvisoire(code, date, aujourdhui: tarIso(aujourdhui));
+
   /// Le prix d'une ligne de GRILLE (imagerie, soins AMI, certificats) : la forme de l'ancien `D.tarifPrix`.
   static ResolutionTarif prixGrille(Magasin m, Object? code, {required DateTime aujourdhui, Object? date, bool assure = false}) =>
       lire(m).prixGrille(code, date, assure, aujourdhui: tarIso(aujourdhui));
@@ -191,6 +195,13 @@ class TarifsPoste {
     }
     return out;
   }
+
+  /// La JOURNÉE d'hospitalisation par type de chambre (`standard`, `vip`, `vvip`) au prix EN VIGUEUR à [date] (T12 : la journée est une prestation du référentiel, `HO01` à `HO03`). Un type sans prix
+  /// n'a pas d'entrée : le lecteur dit « à valider », jamais un zéro (parité SIGH-CBG).
+  static Map<String, num> tarifsJournee(Magasin m, {required DateTime aujourdhui, Object? date}) => {
+        for (final t in typesChambre(m, aujourdhui: aujourdhui, date: date))
+          if (t['tarif'] is num) '${t['id']}': t['tarif'] as num
+      };
 
   /// L'entrée de GRILLE d'un code (imagerie, soins AMI, certificats) : libellé de la grille, famille, assurabilité et les deux colonnes EN VIGUEUR à [date], dans la forme que
   /// l'ancien catalogue tarifaire donnait à ses lecteurs. `null` : le code n'est pas une ligne de grille du référentiel.
@@ -402,6 +413,230 @@ class TarifsPoste {
     if (c != null) m.collection('produits').appliquerDistante({...fiche, ...c});
   }
 
+  // --- Les prix EN DOUBLON : l'arbitrage de la Direction (16/11/2026) -------------------------------------------------------------------------------------
+
+  /// Les codes de prestation portés deux fois, aux prix différents, par une liste de départ (`catalogueTarifs`, `actes`) : à arbitrer. La caisse lit, tant que rien n'est arbitré, la première ligne.
+  static List<TarDoublonPrix> doublonsPrix(Magasin m) => [
+        for (final c in tarListesDeDepart.keys) ...tarDoublonsPrix(c, m.collection(c).toutes),
+      ];
+
+  /// « Garder celui-ci » : ARCHIVE les autres lignes du code (RG-14, motif, auteur et date portés sur la fiche, une ligne de journal) ; si le prix gardé n'est pas celui que le référentiel lit, il est
+  /// proposé par le circuit ordinaire (date d'effet aujourd'hui, validé en un geste par celui qui arbitre : il détient le geste de décider) AVANT toute archive — un refus du moteur (pièce émise,
+  /// proposition en attente…) ne laisse rien d'écrit. La MÈRE seule écrit (famille R) ; un fileul reçoit le refus nommé.
+  IssueTarif arbitrerDoublon(TarDoublonPrix d, Object? gardeId, String motif) {
+    if (fileul) return IssueTarif(refus: tarRefusFileul());
+    final p = d.collection == 'catalogueTarifs' ? h.parGrille[d.code] : h.parActe[d.code];
+    final s = p == null ? null : h.instantane(p, aujourdhui);
+    final r = tarArbitrerDoublon(d,
+        gardeId: gardeId, motif: motif, peutDecider: peutDecider, prixEnVigueurNA: s?.na, prixEnVigueurA: s?.pa, assureEnVigueurMontant: s?.etatAssure == 'montant');
+    if (!r.ok) return IssueTarif(refus: RefusTarif(r.code!, r.motif!, r.geste!));
+    Map<String, Object?>? version;
+    final prix = r.prixAProposer;
+    if (prix != null && p != null) {
+      final i = proposer(DemandeProposition(
+          code: '${p['code']}',
+          prixNonAssure: prix['prixNonAssure'],
+          prixAssure: prix['prixAssure'],
+          etatAssure: '${prix['etatAssure']}',
+          dateEffet: aujourdhui,
+          motif: 'Arbitrage de la Direction (prix en doublon) : ${motif.trim()}',
+          valider: true));
+      if (!i.ok) return i;
+      version = i.version;
+    }
+    final col = m.collection(d.collection);
+    for (final f in r.aArchiver) {
+      col.mettreAJour(f['id'], {'motifArchivage': motif.trim(), 'archivePar': auteur(), 'archiveLe': aujourdhui, 'arbitrageDoublonGarde': r.garde!['id']}, journaliser: false);
+      col.archiver(f['id']);
+    }
+    m.journaliser('Arbitrage d’un prix en doublon', 'CFG', 'prix', d.code, null, {
+      'gardé': r.garde!['id'],
+      'archivées': [for (final f in r.aArchiver) f['id']].join(', '),
+      'par': auteur(),
+      'motif': motif.trim().length > 60 ? motif.trim().substring(0, 60) : motif.trim(),
+      if (version != null) 'version': version['id'],
+    });
+    projeter(m, (_horloge)());
+    return IssueTarif(version: version);
+  }
+
+  // --- La TROISIÈME issue de l'arbitrage : « ce sont deux prestations distinctes » (décision Q18) ------------------------------------------------------
+
+  /// TOUS les codes déjà pris : codes et alias du référentiel (archivés compris), espaces de codes des prestations, lignes des listes de départ (archivées comprises). Un code ne se réutilise jamais.
+  static Set<String> codesPris(Magasin m) {
+    final h = lire(m);
+    final pris = <String>{...h.parCode.keys};
+    for (final p in h.tarifs) {
+      for (final k in const ['code', 'codeActe', 'codeGrille', 'codeAnalyse']) {
+        if (p[k] != null) pris.add('${p[k]}');
+      }
+      for (final a in (p['codesAlias'] as List? ?? const [])) {
+        pris.add('$a');
+      }
+    }
+    for (final c in tarListesDeDepart.keys) {
+      for (final f in m.collection(c).toutes) {
+        if ('${f['code'] ?? ''}'.isNotEmpty) pris.add('${f['code']}');
+      }
+    }
+    return pris;
+  }
+
+  /// La famille (`CERTIFICAT`, `ACTE`…) de la prestation d'un doublon : celle de la ligne de départ, à défaut celle de la prestation que la caisse lit.
+  String _familleDe(TarDoublonPrix d) {
+    final p = d.collection == 'catalogueTarifs' ? h.parGrille[d.code] : h.parActe[d.code];
+    return '${d.candidats.first['famille'] ?? p?['famille'] ?? (d.collection == 'actes' ? 'ACTE' : 'GRILLE')}';
+  }
+
+  TarArbitrageDistincts _moteurDistincts(TarDoublonPrix d, String motif, bool peutDecider, Map<Object?, String> codesDemandes) {
+    final famille = _familleDe(d);
+    final siens = [for (final p in h.tarifs) if (p['statut'] != 'archive' && p['famille'] == famille) p];
+    return tarArbitrerDistincts(d,
+        motif: motif,
+        peutDecider: peutDecider,
+        famille: famille,
+        codesFamille: [for (final p in siens) '${p['code']}'],
+        libellesFamille: [for (final p in siens) '${p['libelle'] ?? p['code']}'],
+        codesPris: codesPris(m),
+        codesDemandes: codesDemandes,
+        // AJ (16/11/2026) : une prestation que la Direction a DÉCIDÉE (CERT-APT-2) et qui est au référentiel : la ligne qui lui correspond s'y rattache, jamais un rang de plus.
+        codesDecides: {
+          for (final e in tarCodesDecides().entries)
+            if (h.parCode[e.value] != null) e.key: e.value
+        });
+  }
+
+  /// L'APERÇU de ce que le geste ferait (nouveaux codes proposés), sans rien écrire : la modale de confirmation le montre avant le motif.
+  List<TarNouvelleIdentite> apercuDistincts(TarDoublonPrix d) {
+    final r = _moteurDistincts(d, 'aperçu', true, const {});
+    return r.identites;
+  }
+
+  /// « Ce sont deux prestations distinctes » : le code reste à la ligne que la caisse lit ; chaque autre ligne reçoit un NOUVEL identifiant (convention de la famille, jamais réutilisé), sa prestation
+  /// est ouverte au référentiel avec le prix PROPRE de la ligne comme version PROPOSÉE (« proposition à valider » : la Direction la décide par le circuit ordinaire, jamais validée ici). Aucun prix
+  /// en vigueur ne change, aucune pièce émise n'est réécrite, rien n'est archivé. La MÈRE écrit ; un FILEUL DÉPOSE la demande (`propositionsTarif`, genre `distincts`) et la mère l'applique en
+  /// refaisant les mêmes contrôles sous le rôle de l'auteur. [codesDemandes] : un code que l'appelant impose pour une ligne (refusé s'il est déjà pris).
+  IssueTarif arbitrerDistincts(TarDoublonPrix d, String motif, {Map<Object?, String> codesDemandes = const {}}) {
+    final controle = _moteurDistincts(d, motif, peutDecider, codesDemandes);
+    if (!controle.ok) return IssueTarif(refus: controle.refus);
+    if (fileul) {
+      final dem = _deposer('distincts', {
+        'code': d.code,
+        'collection': d.collection,
+        'motif': motif.trim(),
+        if (codesDemandes.isNotEmpty) 'codesDemandes': {for (final e in codesDemandes.entries) '${e.key}': e.value},
+      });
+      return IssueTarif(demande: dem);
+    }
+    final refus = _ecrireDistincts(contexte(), d, motif, codesDemandes);
+    return IssueTarif(refus: refus);
+  }
+
+  /// L'écriture (mère seule, rejouable : un doublon déjà résolu se refuse en le nommant). Rend le refus nommé, ou `null`.
+  RefusTarif? _ecrireDistincts(ContexteTarif cx, TarDoublonPrix d, String motif, Map<Object?, String> codesDemandes) {
+    // Le doublon est RELU : entre le dépôt et l'application, il peut avoir été résolu.
+    final reste = doublonsPrix(m).where((x) => x.cle == d.cle).firstOrNull;
+    if (reste == null) {
+      return RefusTarif('DOUBLON_RESOLU', 'le code « ${d.code} » n’est plus porté deux fois à des prix différents : rien à distinguer', 'Rien à faire : le doublon est déjà résolu.');
+    }
+    final r = _moteurDistincts(reste, motif, cx.peutDecider, codesDemandes);
+    if (!r.ok) return r.refus;
+    final col = m.collection(d.collection);
+    final ecrits = <String>[];
+    for (final i in r.identites) {
+      if (i.prestationDecidee) {
+        // La prestation existe déjà, décidée par la Direction avec son prix : la ligne de départ s'y rattache, sans création ni proposition.
+        col.mettreAJour(i.ficheId, {
+          'code': i.nouveauCode,
+          'codeAnterieur': i.ancienCode,
+          'motifDistinct': motif.trim(),
+          'distinctDe': i.ancienCode,
+          'distinctPar': cx.auteur,
+          'distinctLe': aujourdhui,
+        }, journaliser: false);
+        ecrits.add('${i.ancienCode} vers ${i.nouveauCode} (prestation décidée)');
+        continue;
+      }
+      final creation = <String, Object?>{
+        'libelle': i.libelle,
+        'famille': i.famille,
+        if (i.secteur != null && i.secteur!.isNotEmpty) 'secteur': i.secteur,
+        'source': 'Prestation distincte de « ${i.ancienCode} » (arbitrage de la Direction, décision Q18) : code proposé, à valider',
+      };
+      final marques = <String, Object?>{
+        'distinctDe': i.ancienCode,
+        'propositionAValider': true,
+        'distinctPar': cx.auteur,
+        'distinctLe': aujourdhui,
+      };
+      if (i.prixNonAssure == null) {
+        // Aucun prix propre : la prestation naît SANS prix (« prix à définir »), jamais à zéro ; elle rejoint l'onglet « Sans prix ».
+        final famille = i.famille;
+        m.collection(tarCollectionTarifs).inserer({
+          'id': i.nouveauCode,
+          'code': i.nouveauCode,
+          'libelle': i.libelle,
+          'famille': famille,
+          'statut': 'actif',
+          if (famille == 'ACTE' || famille == 'HOSPITALISATION') 'codeActe': i.nouveauCode else if (famille == 'LABO') 'codeAnalyse': i.nouveauCode else 'codeGrille': i.nouveauCode,
+          if (i.secteur != null && i.secteur!.isNotEmpty) 'secteur': i.secteur,
+          if (i.assurable != null) 'assurable': i.assurable,
+          'source': creation['source'],
+          ...marques,
+        });
+      } else {
+        final prop = tarProposer(
+            cx,
+            DemandeProposition(
+                code: i.nouveauCode,
+                prixNonAssure: i.prixNonAssure,
+                prixAssure: i.prixAssure,
+                etatAssure: i.etatAssure,
+                dateEffet: aujourdhui,
+                motif: 'Prestation distincte de ${i.ancienCode} : prix propre de la ligne « ${i.libelle} », à valider (${motif.trim()})',
+                creation: creation,
+                assurable: i.assurable));
+        if (!prop.ok) return prop.refus;
+        prop.valeur!.identite!.addAll(marques);
+        _ecrireProposition(prop.valeur!);
+      }
+      col.mettreAJour(i.ficheId, {
+        'code': i.nouveauCode,
+        'codeAnterieur': i.ancienCode,
+        'motifDistinct': motif.trim(),
+        ...marques,
+      }, journaliser: false);
+      ecrits.add('${i.ancienCode} vers ${i.nouveauCode}');
+    }
+    m.journaliser('Arbitrage d’un prix en doublon : deux prestations distinctes', 'CFG', 'prix', d.code, null, {
+      'gardé': r.gardeId,
+      'nouveaux': ecrits.join(', '),
+      'par': cx.auteur,
+      'motif': motif.trim().length > 60 ? motif.trim().substring(0, 60) : motif.trim(),
+    });
+    projeter(m, _horloge());
+    return null;
+  }
+
+  /// Les prestations NÉES de cette issue et qui attendent la Direction : celles dont une version est `propose` (le Oui ou le Non reste à rendre) et celles restées sans aucun prix. Visible au centre
+  /// des validations. Une fois la version décidée (Oui : en vigueur ; Non : refusée), la prestation quitte la liste ; le marquage reste sur sa fiche (traçabilité).
+  static List<({Map<String, Object?> prestation, String etat, Map<String, Object?>? version})> distinctsAValider(Magasin m) {
+    final h = lire(m);
+    final out = <({Map<String, Object?> prestation, String etat, Map<String, Object?>? version})>[];
+    for (final p in h.tarifs) {
+      if (p['statut'] == 'archive' || p['distinctDe'] == null) continue;
+      final vs = h.versionsDe('${p['code']}');
+      if (vs.any((v) => v['statut'] == 'valide')) continue;
+      final enAttente = vs.where((v) => v['statut'] == 'propose').lastOrNull;
+      if (enAttente != null) {
+        out.add((prestation: p, etat: 'propose', version: enAttente));
+      } else {
+        out.add((prestation: p, etat: 'sans_prix', version: null));
+      }
+    }
+    return out;
+  }
+
   // --- Décider ----------------------------------------------------------------------------------------------------------------------------------------
 
   /// Décide une proposition (Oui ou Non, motif obligatoire au Non). Sur un FILEUL : dépôt d'une demande de décision, appliquée par la mère sous le rôle de son auteur.
@@ -545,6 +780,13 @@ class TarifsPoste {
             versionId = _ecrireProposition(r.valeur!)['id'];
           } else {
             refus = r.refus;
+          }
+        case 'distincts':
+          final cible = doublonsPrix(m).where((x) => x.cle == '${d['collection']}/${d['code']}').firstOrNull;
+          if (cible == null) {
+            refus = RefusTarif('DOUBLON_RESOLU', 'le code « ${d['code']} » n’est plus porté deux fois à des prix différents : rien à distinguer', 'Rien à faire : le doublon est déjà résolu.');
+          } else {
+            refus = _ecrireDistincts(cx, cible, '${d['motif'] ?? ''}', {for (final e in ((d['codesDemandes'] as Map?) ?? const {}).entries) '${e.key}': '${e.value}'});
           }
         case 'decision':
           final r = tarDecider(cx, '${d['versionId']}', '${d['decision']}', motif: d['motifDecision'] as String?, dateEffet: d['dateEffet'] as String?);

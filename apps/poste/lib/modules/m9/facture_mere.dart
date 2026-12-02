@@ -329,7 +329,7 @@ class _EtatFactureMere extends State<EcranFactureMere> {
                   italique: true),
             ],
             signatures: const [
-              Signature('La Directrice de l’Administration et des Finances',
+              Signature('La Direction',
                   mention: 'Signature et cachet'),
               Signature('Pour la compagnie', mention: 'Reçu le / Signature'),
             ]));

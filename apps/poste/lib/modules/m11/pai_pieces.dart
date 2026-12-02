@@ -254,6 +254,6 @@ void imprimerJournalCalcul(BuildContext ctx, int mois, List<PaiCalcul> calc) {
           signatures: const [
             Signature('Le Responsable RH'),
             signComptable,
-            Signature('La Direction', nom: paiNomDirection, mention: 'Validation'),
+            Signature('La Direction', qualite: PaiQualite.direction, mention: 'Validation'),
           ]));
 }

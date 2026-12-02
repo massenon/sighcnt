@@ -24,6 +24,34 @@ const String tabCleLimiteLignes = 'securite.limiteLignesExport';
 const int tabLimiteDefaut = 2000;
 const int tabLimiteMin = 1, tabLimiteMax = 100000;
 
+/// La SUPPRESSION DÉFINITIVE d'une fiche archivée (composant `kit/suppression_definitive.dart`, parité CBG) : décision de la Direction de CBG du 29/11/2026, NON accordée à la Direction de CNT.
+/// Réglage de clinique `securite.suppressionDefinitive` : `non` par défaut (la commande est ABSENTE, le refus nommé `SUPPRESSION_DEFINITIVE_NON_ACCORDEE` aussi) ; `oui` quand la Direction l'accorde.
+/// Posé à la mère, jamais vers un téléphone. RG-14 (archivage seul) reste la règle tant que le réglage est à `non`.
+const String cleSuppressionDefinitive = 'securite.suppressionDefinitive';
+
+/// Le réglage est-il accordé ? Toute valeur autre que `oui` (absente, illisible) est un refus : on ne supprime jamais par défaut.
+bool suppressionDefinitiveAccordeeValeur(Object? valeur) => '${valeur ?? ''}'.trim().toLowerCase() == 'oui';
+
+/// Le réglage de clinique : nombre d'ÉTATS au plus imprimés d'un coup quand « Imprimer la sélection » produit une pièce complète par ligne cochée (une pièce par page). Au-delà, l'impression
+/// est REFUSÉE en le disant (jamais tronquée) ; le tableau unique n'est pas concerné. Valeur d'ATTENTE semée, proposition à valider : la Direction n'a fixé aucune valeur.
+const String tabCleLimiteEtats = 'securite.limiteEtatsParLigne';
+const int tabLimiteEtatsDefaut = 100;
+
+/// La limite d'états en vigueur depuis la valeur lue en base : un entier d'au moins 1 et d'au plus [tabLimiteMax], sinon le défaut semé.
+int tabLimiteEtatsLue(Object? v) {
+  final n = v is num ? v : num.tryParse('${v ?? ''}');
+  if (n == null || !n.isFinite || n != n.truncate() || n < 1 || n > tabLimiteMax) return tabLimiteEtatsDefaut;
+  return n.toInt();
+}
+
+/// Le refus nommé d'une impression « un état par ligne » qui dépasse la limite de la clinique (`null` : recevable).
+RefusSortieTableau? tabRefusEtatsParLigne(int n, int limite) => n <= limite
+    ? null
+    : RefusSortieTableau(
+        'IMPRESSION_TROP_D_ETATS',
+        '$n états à imprimer : la limite réglée par la clinique est de $limite états par impression',
+        'Cocher moins de lignes, ou imprimer la sélection en un seul tableau ; la limite se règle dans les paramètres de clinique (sécurité).');
+
 /// Les formats d'une sortie et le libellé de leur entrée au journal.
 const Map<String, String> tabLibellesFormat = {
   'xlsx': 'Export d’un tableau (.xlsx)',

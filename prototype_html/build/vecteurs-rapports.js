@@ -11,7 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
-const JEU = path.resolve(ROOT, '..', 'apps', 'poste', 'assets', 'donnees', 'jeu');
+const JEU = path.resolve(ROOT, '..', 'apps', 'poste', 'test', 'fixtures', 'jeu_demo');
 const NOMS_JEU = fs.readdirSync(JEU).filter((f) => f.endsWith('.json') && f !== 'referentiels.json').map((f) => f.replace(/\.json$/, ''));
 
 (async () => {
@@ -103,7 +103,7 @@ const NOMS_JEU = fs.readdirSync(JEU).filter((f) => f.endsWith('.json') && f !== 
       }
     }, jeu);
 
-    const sortie = { _doc: 'ENGENDRÉ par prototype_html/build/vecteurs-rapports.js — ne pas éditer. Horloge : 30/10/2026 10 h. Jeu : apps/poste/assets/donnees/jeu.' };
+    const sortie = { _doc: 'ENGENDRÉ par prototype_html/build/vecteurs-rapports.js — ne pas éditer. Horloge : 30/10/2026 10 h. Jeu : apps/poste/test/fixtures/jeu_demo.' };
     const essayer = async (nom, f) => { try { sortie[nom] = await f(); } catch (e) { sortie[nom] = { erreur: String(e && e.stack || e) }; console.log('  ERREUR ' + nom + ' : ' + String(e && e.message || e)); } };
 
     /* ---------------------------------------------------------------- constantes */

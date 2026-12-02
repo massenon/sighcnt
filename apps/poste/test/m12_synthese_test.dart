@@ -38,8 +38,10 @@ void main() {
         final m = magasinComplet();
         await ouvrirM14(t, m, id);
         final p = comparerContenu(id, fiche(id), textesVisibles(t));
-        expect(p.manquants, isEmpty, reason: '$id : ${p.presents}/${p.attendus}');
-        expect(p.taux, 1.0);
+        // 26/11/2026 : « Baseline financière 2025 » devient « Exercice de référence » (l'année vient du classeur importé) ; ces deux textes de la maquette sont retirés, écart voulu (Direction).
+        const retires = {'baseline financière 2025', 'compte de résultat réel de l’exercice 2025, servant de référence de comparaison à l’exercice courant.'};
+        final manquants = [for (final x in p.manquants) if (id != 'm12-baseline-2025' || !retires.contains(x)) x];
+        expect(manquants, isEmpty, reason: '$id : ${p.presents}/${p.attendus}');
       });
     }
   });
@@ -81,7 +83,7 @@ void main() {
       expect(find.text('Affichage de 1 à 13 sur 13 enregistrements'), findsOneWidget);
     });
 
-    casM14('VALIDER UN PAIEMENT : le formulaire refuse en nommant, puis la quittance est écrite, journalisée (RG-12), annulable', (t) async {
+    casM14('VALIDER UN PAIEMENT : le formulaire refuse en nommant, puis la quittance est écrite, journalisée, annulable', (t) async {
       final m = magasinComplet();
       await ouvrirM14(t, m, 'm12-echeances');
       await filtrer(t, 'État', 'en_retard');
@@ -167,7 +169,7 @@ void main() {
       expect(find.text('Échéance du 10/08/2026 · Déclaration mensuelle avant paiement · dépassée de 81 jour(s)'), findsOneWidget);
     });
 
-    casM14('tout est réglé : la barre le DIT (plus de « undefined », E804) et aucune alerte ne part', (t) async {
+    casM14('tout est réglé : la barre le DIT (plus de « undefined ») et aucune alerte ne part', (t) async {
       final m = magasinComplet();
       for (final e in m.collection('echeancesFiscales').actives) {
         m.collection('echeancesFiscales').mettreAJour(e['id'], {'paye': true});

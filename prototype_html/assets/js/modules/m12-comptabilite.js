@@ -37,7 +37,7 @@
     return ecrituresToutes().filter(function (e) { return X.anneeDe(e.date) === a; }).concat(X.provisoires(a));
   }
   /* E724/E725 : le plan du jeu portait deux fiches au même numéro (244100, 631810). On GARDE la première fiche
-     du document (celle qui précède dans le classeur) et on ARCHIVE le doublon avec son motif (RG-14). Une seule
+     du document (celle qui précède dans le classeur) et on ARCHIVE le doublon avec son motif. Une seule
      règle, appliquée une fois par chargement de page, aux magasins anciens comme aux neufs. */
   var planAssaini = false;
   function assainirPlan() {
@@ -163,7 +163,7 @@
           { label: 'Dettes fournisseurs', value: C.money(Math.abs(fournisseurs.solde)), icon: 'truck', tone: 'warning' },
           { label: 'Écritures de l’exercice', value: C.num(e.length), icon: 'book-open-check', tone: 'neutral' },
           {
-            label: 'Équilibre (RG-10)',
+            label: 'Équilibre',
             value: C.sum(e, 'debit') === C.sum(e, 'credit') ? 'Équilibré' : C.money(Math.abs(C.sum(e, 'debit') - C.sum(e, 'credit'))),
             icon: 'scale', tone: C.sum(e, 'debit') === C.sum(e, 'credit') ? 'success' : 'danger',
           },
@@ -244,7 +244,7 @@
           title: 'Accès rapides',
           render: function () {
             return K.shortcuts([
-              { id: 'm12-ecritures', icon: 'pencil-line', label: 'Saisir une écriture', detail: 'Équilibre contrôlé (RG-10)' },
+              { id: 'm12-ecritures', icon: 'pencil-line', label: 'Saisir une écriture', detail: 'Équilibre contrôlé' },
               { id: 'm12-grand-livre', icon: 'book-open', label: 'Grand livre', detail: 'Par compte' },
               { id: 'm12-balance', icon: 'scale', label: 'Balance', detail: 'Générale et âgée' },
               { id: 'm12-etats-financiers', icon: 'file-spreadsheet', label: 'États financiers', detail: 'Bilan et résultat' },
@@ -371,7 +371,7 @@
     title: 'Journaux comptables',
     regle: 'Écran <strong>calculé</strong> : un journal est la vue des écritures d’une nature donnée. '
       + 'Il ne se saisit pas — les écritures se corrigent depuis la saisie comptable, seul endroit où '
-      + 'l’équilibre débit / crédit est contrôlé (RG-10).',
+      + 'l’équilibre débit / crédit est contrôlé.',
     description: 'Journaux d’achats, ventes, caisse, banque, salaires, immobilisations et opérations diverses.',
     render: function (root) {
       var host = el('div.space-y-4');
@@ -463,7 +463,7 @@
             /* LES TOTAUX DU JOURNAL SE REFONT DEPUIS SES PROPRES ÉCRITURES.
                Ils étaient transmis sous des clés qu'aucune colonne ne portait
                et ne s'imprimaient pas : un journal comptable dont le pied est
-               vide ne prouve plus son équilibre (RG-10) au lecteur. */
+               vide ne prouve plus son équilibre au lecteur. */
             { label: 'Débit', align: 'right', value: function (x) { return x.debit ? C.money(x.debit, false) : ''; }, somme: function (x) { return x.debit; } },
             { label: 'Crédit', align: 'right', value: function (x) { return x.credit ? C.money(x.credit, false) : ''; }, somme: function (x) { return x.credit; } },
           ], sel, { total: true, totalLabel: 'TOTAUX' }),
@@ -522,7 +522,7 @@
               var piece = col.active().filter(function (x) { return x.numero === e.numero && x.statut === 'brouillon'; });
               var td = C.sum(piece, 'debit'), tc = C.sum(piece, 'credit');
               if (td !== tc) {
-                U.toast('RG-10 — écriture déséquilibrée : validation impossible.', {
+                U.toast('Écriture déséquilibrée : validation impossible.', {
                   type: 'error', detail: 'Pièce ' + e.numero + ' : écart de ' + C.money(Math.abs(td - tc)) + '.',
                 });
                 return;
@@ -655,7 +655,7 @@
 
         var m = U.modal({
           title: 'Nouvelle écriture comptable',
-          subtitle: 'Saisie en partie double — contrôle d’équilibre appliqué (RG-10)',
+          subtitle: 'Saisie en partie double — contrôle d’équilibre appliqué',
           size: 'xl', body: body,
           footer: [
             K.btn('Annuler', { onclick: function () { m.close(); } }),
@@ -712,7 +712,7 @@
           if (!lignes.length) { U.toast('Ajouter au moins une ligne.', { type: 'error' }); return; }
           var td = C.sum(lignes, 'debit'), tc = C.sum(lignes, 'credit');
           if (statut === 'validee' && td !== tc) {
-            U.toast('RG-10 — écriture déséquilibrée : validation impossible.', {
+            U.toast('Écriture déséquilibrée : validation impossible.', {
               type: 'error', detail: 'Écart de ' + C.money(Math.abs(td - tc)) + '.',
             });
             return;
@@ -766,8 +766,8 @@
               { label: 'Crédit', align: 'right', render: function (x) { return x.credit ? C.money(x.credit, false) : '—'; } },
             ], memeNumero)),
             td === tc
-              ? K.note('Écriture équilibrée : débit = crédit = ' + C.money(td) + ' (RG-10).', { tone: 'success', icon: 'scale' })
-              : K.note('Écart de ' + C.money(Math.abs(td - tc)) + ' entre débit et crédit (RG-10).', { tone: 'danger', icon: 'scale-3d' }),
+              ? K.note('Écriture équilibrée : débit = crédit = ' + C.money(td) + '.', { tone: 'success', icon: 'scale' })
+              : K.note('Écart de ' + C.money(Math.abs(td - tc)) + ' entre débit et crédit.', { tone: 'danger', icon: 'scale-3d' }),
           ]),
         });
       }
@@ -780,7 +780,7 @@
   global.SIGH.screen('m12-grand-livre', {
     title: 'Grand livre',
     description: 'Détail chronologique des mouvements par compte, avec solde progressif.',
-    regle: 'Écran en lecture seule. Le grand livre est <strong>reconstitué depuis les écritures</strong> : il ne se modifie pas ici. Toute correction passe par l’écriture d’origine (Écritures comptables), qui doit rester équilibrée (RG-10).',
+    regle: 'Écran en lecture seule. Le grand livre est <strong>reconstitué depuis les écritures</strong> : il ne se modifie pas ici. Toute correction passe par l’écriture d’origine (Écritures comptables), qui doit rester équilibrée.',
     render: function (root) {
       var host = el('div.space-y-4');
       /* Écart E724 : le plan porte deux fiches au même numéro (244100, 631810) — la liste proposait le compte deux fois. UNE entrée par numéro. */
@@ -984,15 +984,15 @@
         { label: 'Total débit', value: C.money(totalDebit), icon: 'arrow-down-left', tone: 'warning' },
         { label: 'Total crédit', value: C.money(totalCredit), icon: 'arrow-up-right', tone: 'success' },
         {
-          label: 'Équilibre (RG-10)', value: equilibre ? 'Équilibrée' : C.money(Math.abs(totalDebit - totalCredit)),
+          label: 'Équilibre', value: equilibre ? 'Équilibrée' : C.money(Math.abs(totalDebit - totalCredit)),
           icon: equilibre ? 'scale' : 'scale-3d', tone: equilibre ? 'success' : 'danger',
         },
       ]));
 
       host.appendChild(equilibre
-        ? K.note('La balance est <strong>équilibrée</strong> : le total des débits est égal au total des crédits (RG-10).', { tone: 'success', icon: 'scale' })
+        ? K.note('La balance est <strong>équilibrée</strong> : le total des débits est égal au total des crédits.', { tone: 'success', icon: 'scale' })
         : K.note('<strong>Balance déséquilibrée</strong> — écart de ' + C.money(Math.abs(totalDebit - totalCredit))
-          + '. Ce contrôle doit être régularisé avant toute clôture (RG-10).', { tone: 'danger', icon: 'scale-3d' }));
+          + '. Ce contrôle doit être régularisé avant toute clôture.', { tone: 'danger', icon: 'scale-3d' }));
 
       host.appendChild(U.tabs([
         {
@@ -2288,7 +2288,7 @@
               ], L.RESULTAT),
               el('p.mt-3.text-\\[10px\\].italic', {
                 text: 'La marge commerciale est nulle : les médicaments sont facturés au prix d’achat, '
-                  + 'sans marge (RG-02). Résultat net de l’exercice : ' + C.money(resultatDepose.n) + '.',
+                  + 'sans marge. Résultat net de l’exercice : ' + C.money(resultatDepose.n) + '.',
               }),
             ]),
             signatures: signatures,
@@ -2702,7 +2702,7 @@
     regle: 'Seules les <strong>classes 1 à 5</strong> se reportent : un compte de charge ou de produit '
       + 'ne passe jamais à l’exercice suivant, il est soldé par le <strong>résultat</strong>, qui '
       + 's’inscrit au compte 13 du passif. Le reporter reviendrait à compter deux fois la même dépense. '
-      + 'Le report est <strong>refusé s’il ne s’équilibre pas</strong> (RG-10) : un à-nouveau boiteux '
+      + 'Le report est <strong>refusé s’il ne s’équilibre pas</strong> : un à-nouveau boiteux '
       + 'propagerait le déséquilibre à toutes les années suivantes. La pièce naît en '
       + '<strong>brouillon</strong> — la validation reste un geste humain.',
     render: ecranOuverture,
@@ -2829,7 +2829,7 @@
           + C.money(s.resultat) + '. L’à-nouveau peut être écrit.', { tone: 'success', icon: 'scale' })
         : K.note('Le report <strong>NE S’ÉQUILIBRE PAS</strong> — écart de ' + C.money(ecart)
           + '. L’à-nouveau est refusé : un report boiteux propagerait le déséquilibre à toutes les '
-          + 'années suivantes (RG-10). Vérifier les écritures de l’exercice ' + annee() + ' avant de '
+          + 'années suivantes. Vérifier les écritures de l’exercice ' + annee() + ' avant de '
           + 'reporter.', { tone: 'danger', icon: 'alert-triangle' }));
 
       var anciens130 = ecrituresToutes().filter(function (x) { return x.journal === 'AN' && x.compte === '130000'; });
@@ -2872,7 +2872,7 @@
       var totalC = -C.sum(s.comptes.filter(function (c) { return c.solde < 0; }), 'solde');
       var ecart = totalD - (totalC + s.resultat);
       if (Math.abs(ecart) >= 1) {
-        U.toast('Report refusé — écart de ' + C.money(ecart) + ' (RG-10).', {
+        U.toast('Report refusé — écart de ' + C.money(ecart) + '.', {
           type: 'error',
           detail: 'Un à-nouveau boiteux propagerait le déséquilibre à toutes les années suivantes.',
         });
@@ -2952,7 +2952,7 @@
           el('p.mt-3.text-\\[10px\\].italic', {
             text: 'Seules les classes 1 à 5 sont reportées : un compte de charge ou de produit ne '
               + 'passe jamais à l’exercice suivant, il est soldé par le résultat. Les deux totaux '
-              + 'doivent être égaux (RG-10).',
+              + 'doivent être égaux.',
           }),
         ]),
         signatures: [{ role: 'Le Comptable', nom: 'KASSA Augustin' },
@@ -3022,6 +3022,54 @@
   function propositionCompte(libelle) {
     return COMPTES_PROPOSES[String(libelle || '').trim().toUpperCase()] || null;
   }
+
+  /* ==========================================================================
+   * IMPORT DE LA LIASSE FISCALE (parité CBG, 29/11/2026)
+   * La liasse déposée et le classeur de l’exercice de référence s'importent en VERSIONS DATÉES (source, date de dépôt, auteur) : une version nouvelle s'ajoute, rien n'est écrasé, la plus récente
+   * fait foi, une version s'archive avec son motif (RG-14). La maquette garde la liasse déposée comme donnée de référence (`data-liasse.js`) et n'a ni sélecteur de fichier, ni
+   * collection de documents importés : l'écran réel et ses gestes vivent au poste. L'écran de la maquette est le PARCOURS écrit, sans geste simulé.
+   * ======================================================================== */
+  global.SIGH.screen('m12-liasse-import', {
+    title: 'Import de la liasse fiscale',
+    description: 'Importer la liasse déposée et le classeur de l’exercice de référence en versions datées (source, date de dépôt, auteur), voir les versions et celle qui fait foi.',
+    regle: 'Une version nouvelle <strong>s’ajoute</strong>, rien n’est écrasé, la plus récente <strong>fait foi</strong> ; une version s’<strong>archive</strong> avec son motif, elle ne se supprime jamais. '
+      + 'Réservé au geste <strong>documents_fiscaux_importer</strong> de la fiche RBAC (comptable et Directrice Administrative par défaut).',
+    render: function (root) {
+      var host = el('div.space-y-4');
+      host.appendChild(K.note('<strong>Écran propre au poste.</strong> La maquette lit la liasse déposée dans ses données de référence : elle n’a ni sélecteur de fichier ni collection de documents importés. '
+        + 'Les gestes ci-dessous se jouent au poste ; cette page en donne le parcours.', { tone: 'info', icon: 'info' }));
+      var etapes = [
+        ['1', 'Choisir le fichier', 'Un document JSON : la liasse (en-tête DEPOT, bilans, résultat, flux, notes) ou le classeur de l’exercice de référence (douze mois, postes de dépense, contrôle)', ''],
+        ['2', 'Vérifier sans rien écrire', 'Lecture stricte au schéma : une clé inconnue, un type faux ou un total qui ne se recoupe pas est refusé, avec l’endroit fautif', 'CLE_INCONNUE, TYPE_INVALIDE, TOTAL_INCOHERENT'],
+        ['3', 'Importer', 'Date de dépôt (jamais dans le futur, jamais avant la fin de l’exercice) et source obligatoires ; l’auteur est celui de la session', 'DATE_DEPOT_FUTURE, SOURCE_ABSENTE, GESTE_RESERVE'],
+        ['4', 'Archiver une version', 'Motif obligatoire ; la version précédente reprend si l’archivée faisait foi', 'MOTIF_ABSENT'],
+      ];
+      var liste = el('ol.list-decimal.space-y-2.pl-5.text-sm');
+      etapes.forEach(function (e) {
+        liste.appendChild(el('li', {}, [el('strong', {}, e[1]), ' : ' + e[2] + (e[3] ? ' (refus nommés : ' + e[3] + ')' : '')]));
+      });
+      host.appendChild(U.card('Parcours en quatre étapes', liste));
+      root.appendChild(host);
+      return null;
+    },
+  });
+
+  /* ==========================================================================
+   * ACOMPTE SUR IMPÔT (AIB), porte de la COMPTABILITÉ (parité CBG, 29/11/2026)
+   * Même fonction que l'écran `cfg-bareme-aib` : le barème de l'AIB par situation de l'acheteur, versionné par date d'effet, et l'imputation opération par opération. Un seul écran, deux
+   * portes : le poste monte le MÊME écran sous les droits de M12 (comptable, DAF, administrateur, Direction). La maquette n'en tient pas un second exemplaire (une source, jamais deux).
+   * ======================================================================== */
+  global.SIGH.screen('m12-aib', {
+    title: 'Acompte sur impôt (AIB)',
+    description: 'Barème de l’AIB retenu à la source, versionné par date d’effet, et imputation opération par opération : l’écran du barème, vu de la comptabilité.',
+    regle: 'Même écran que « Barème de l’AIB » (<strong>cfg-bareme-aib</strong>) : une version <strong>ne se réécrit pas</strong>, le logiciel propose le taux du barème à la date de l’opération, '
+      + 'le comptable décide (geste <strong>imputer_aib</strong>). Un taux sans version est refusé en le nommant, jamais rendu à zéro.',
+    render: function (root) {
+      root.appendChild(K.note('<strong>Une seule source.</strong> Le barème, ses versions et les imputations de l’AIB se lisent et se règlent à l’écran « Barème de l’AIB » de la configuration ; '
+        + 'au poste, cette porte de la comptabilité ouvre le même écran sous les droits de M12.', { tone: 'info', icon: 'info' }));
+      return null;
+    },
+  });
 
   /* ==========================================================================
    * BASELINE 2025 — compte de résultat réel de l'exercice précédent
@@ -3516,7 +3564,7 @@
     description: 'Suivi des obligations fiscales et sociales : ce qui est dû, ce qui approche, ce qui est réglé.',
     regle: 'Chaque obligation du calendrier est déroulée sur l’exercice. Une échéance <strong>dépassée et non '
       + 'réglée</strong> est signalée à l’ouverture de l’écran — une pénalité se constate rarement à temps. '
-      + 'La validation d’un paiement porte son auteur, sa date et sa référence de quittance (RG-12).',
+      + 'La validation d’un paiement porte son auteur, sa date et sa référence de quittance.',
     actions: function () {
       return [
         K.btn('Obligations & règles', { icon: 'book-open-check', onclick: function () { global.SIGH.app.go('cfg-comptabilite'); } }),
@@ -3781,7 +3829,7 @@
               ? K.note('<strong>Échéance dépassée de ' + Math.abs(e.jours) + ' jour(s).</strong> '
                 + 'Une pénalité de retard peut s’appliquer : la consigner en observation.', { tone: 'danger', icon: 'alarm-clock' })
               : K.note('La validation est <strong>journalisée</strong> avec son auteur, sa date et sa référence '
-                + 'de quittance (RG-12). Elle reste annulable.', { tone: 'info' }),
+                + 'de quittance. Elle reste annulable.', { tone: 'info' }),
           ]),
           footer: [
             K.btn('Annuler', { onclick: function () { m.close(); } }),
@@ -3976,7 +4024,7 @@
     description: 'Saisie au fil de l’eau des charges de trésorerie directes, avec justificatif, écriture automatique et historique.',
     regle: 'Une dépense de trésorerie constate une charge et sort de l’argent : elle produit une écriture '
       + '<strong>débit charge / crédit trésorerie</strong>, contrôlée <strong>équilibrée</strong> avant '
-      + 'd’être posée (RG-10) et créée <strong>en brouillon</strong> — la validation comptable reste un '
+      + 'd’être posée et créée <strong>en brouillon</strong> — la validation comptable reste un '
       + 'geste humain. Le <strong>justificatif n’est pas bloquant mais il est compté</strong> : une charge '
       + 'sans reçu est une charge contestable.',
     actions: function () {
@@ -4139,7 +4187,7 @@
         var debit = C.sum(lignes, 'debit'), credit = C.sum(lignes, 'credit');
         if (debit !== credit) {
           U.toast('Écriture refusée.', { type: 'error',
-            detail: 'RG-10 — débit ' + C.money(debit) + ' contre crédit ' + C.money(credit) + '.' });
+            detail: 'Débit ' + C.money(debit) + ' contre crédit ' + C.money(credit) + '.' });
           S.log('Écriture de dépense refusée — déséquilibre', 'M12', 'Ecriture', dep.reference,
             null, { debit: debit, credit: credit });
           return null;
@@ -4455,7 +4503,7 @@
       function supprimer(r) {
         U.confirm({
           title: 'Archiver la dépense ' + r.reference + ' ?',
-          message: 'La dépense et son écriture sont archivées, jamais supprimées (RG-14). '
+          message: 'La dépense et son écriture sont archivées, jamais supprimées. '
             + 'Elles restent consultables depuis la corbeille.',
           danger: true, confirmLabel: 'Archiver',
         }).then(function (ok) {
@@ -4502,7 +4550,7 @@
                   return [l.libelle, l.compteCharge + ' — ' + compteLibelle(l.compteCharge), C.money(l.montant, false)];
                 }))),
             K.note('Un <strong>débit par ligne de charge</strong>, un crédit de trésorerie du total ('
-              + (tres ? tres.compteComptable : '571000') + '). Écriture équilibrée (RG-10), en brouillon : '
+              + (tres ? tres.compteComptable : '571000') + '). Écriture équilibrée, en brouillon : '
               + 'la validation comptable reste un geste humain.', { tone: 'info', icon: 'scale' }),
           ]),
           footer: [
@@ -5974,7 +6022,7 @@
     title: 'Coût à l’activité',
     description: 'Consommables réellement sortis pour un séjour ou un acte, face au montant facturé — marge sur consommables par groupe de prestation.',
     regle: 'Le coût retenu est celui des <strong>consommables réellement sortis</strong>, valorisés au '
-      + 'CUMP et rattachés par le <strong>justificatif de la sortie</strong> (RG-03). Le '
+      + 'CUMP et rattachés par le <strong>justificatif de la sortie</strong>. Le '
       + '<strong>coût de personnel n’est PAS imputé</strong> : aucun document ne fournit de clé de '
       + 'répartition par séjour, et en inventer une donnerait un coût de revient qui a l’air d’un fait. '
       + 'Ce qui est affiché est donc une <strong>marge sur consommables</strong>, jamais un résultat.',

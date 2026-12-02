@@ -11788,7 +11788,7 @@
     [
      "Actions journalisées",
      "400",
-     "RG-12 — aucune action anonyme"
+     "Aucune action anonyme"
     ],
     [
      "Tentatives infructueuses",
@@ -11977,8 +11977,8 @@
    "boutons": [],
    "onglets": []
   },
-  "premierRegard": "À REGARDER EN PREMIER 3 tentative(s) de connexion refusée(s) — à examiner Un rôle archivé n’ouvre plus de session, et la tentative est écrite. Aucune action n’est anonyme (RG-12). Rôles & permissions Accès rapides Utilisateurs Comptes et habilitations Rôles & permissions Matrice RBAC Sauvegardes Quotidienne et hebdomadaire Configuration clinique Organigramme et référentiels Comptes utilisateurs 44",
-  "texte": "À REGARDER EN PREMIER 3 tentative(s) de connexion refusée(s) — à examiner Un rôle archivé n’ouvre plus de session, et la tentative est écrite. Aucune action n’est anonyme (RG-12). Rôles & permissions Accès rapides Utilisateurs Comptes et habilitations Rôles & permissions Matrice RBAC Sauvegardes Quotidienne et hebdomadaire Configuration clinique Organigramme et référentiels Comptes utilisateurs 44 Actions journalisées 400 RG-12 — aucune action anonyme Tentatives infructueuses 0 Dernière sauvegarde Aujourd’hui 02h00 — automatique Journal d’audit — dernières actions Tout consulter HORODATAGE UTILISATEUR ACTION MODULE ENTITÉ POSTE 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL Intégrité des référentiels Patients 210 Produits 184 Analyses de laboratoire 48 Compagnies d’assurance 13 Comptes SYSCOHADA 112 Agents 44 Répartition des actions par module",
+  "premierRegard": "À REGARDER EN PREMIER 3 tentative(s) de connexion refusée(s) — à examiner Un rôle archivé n’ouvre plus de session, et la tentative est écrite. Aucune action n’est anonyme. Rôles & permissions Accès rapides Utilisateurs Comptes et habilitations Rôles & permissions Matrice RBAC Sauvegardes Quotidienne et hebdomadaire Configuration clinique Organigramme et référentiels Comptes utilisateurs 44",
+  "texte": "À REGARDER EN PREMIER 3 tentative(s) de connexion refusée(s) — à examiner Un rôle archivé n’ouvre plus de session, et la tentative est écrite. Aucune action n’est anonyme. Rôles & permissions Accès rapides Utilisateurs Comptes et habilitations Rôles & permissions Matrice RBAC Sauvegardes Quotidienne et hebdomadaire Configuration clinique Organigramme et référentiels Comptes utilisateurs 44 Actions journalisées 400 RG-12 — aucune action anonyme Tentatives infructueuses 0 Dernière sauvegarde Aujourd’hui 02h00 — automatique Journal d’audit — dernières actions Tout consulter HORODATAGE UTILISATEUR ACTION MODULE ENTITÉ POSTE 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL 30/10/2026 à 21h12 BASSONGUI Chabi Séko Création M1 relevé de constantes POSTE-LOCAL Intégrité des référentiels Patients 210 Produits 184 Analyses de laboratoire 48 Compagnies d’assurance 13 Comptes SYSCOHADA 112 Agents 44 Répartition des actions par module",
   "constantes": {
    "analyses": 48,
    "assureurs": 13,
@@ -11994,7 +11994,7 @@
     [
      "Actions journalisées",
      "400",
-     "RG-12 — aucune action anonyme"
+     "Aucune action anonyme"
     ],
     [
      "Tentatives infructueuses",
@@ -12182,7 +12182,7 @@
    "notes": [],
    "boutons": [],
    "onglets": [],
-   "texte": "À REGARDER EN PREMIER Aucune tentative de connexion refusée. Un rôle archivé n’ouvre plus de session, et la tentative est écrite. Aucune action n’est anonyme (RG-12). Accès rapides Utilisateurs Comptes et habilitations Rôles & permissions Matrice RBAC Sauvegardes Quotidienne et hebdomadaire Configuration clinique Organigramme et référentiels Comptes utilisateurs 44 Actions journalisées 400 RG-12 —"
+   "texte": "À REGARDER EN PREMIER Aucune tentative de connexion refusée. Un rôle archivé n’ouvre plus de session, et la tentative est écrite. Aucune action n’est anonyme. Accès rapides Utilisateurs Comptes et habilitations Rôles & permissions Matrice RBAC Sauvegardes Quotidienne et hebdomadaire Configuration clinique Organigramme et référentiels Comptes utilisateurs 44 Actions journalisées 400 RG-12 —"
   }
  },
  "direction": {

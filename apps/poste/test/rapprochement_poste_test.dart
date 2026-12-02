@@ -194,4 +194,20 @@ void main() {
     expect(find.byKey(const Key('modalites:archiver:mtn')), findsNothing);
     await t.pump(const Duration(seconds: 15));
   });
+
+  group('import du relevé d’opérateur collé (parité CBG)', () {
+    test('les lignes égales sont rapprochées, les autres refusées en les nommant sans rien écrire ; sans le geste : RAPPROCHEMENT_RESERVE', () {
+      final m = jeu();
+      expect(() => importerReleveMobileMoneyPoste(m, peut: false, role: 'caissier', texte: 'RMM-A1;15000'), throwsA(isA<RefusRapprochement>().having((e) => e.code, 'code', 'RAPPROCHEMENT_RESERVE')));
+      expect(pointagesMobileMoneyPoste(m), isEmpty);
+      final r = importerReleveMobileMoneyPoste(m, peut: true, role: 'comptable', texte: 'RMM-A1;15000\nrmm-b1 ; 5500\nRMM-Z9;100\nRMM-C1;4 000 FCFA');
+      expect(r.map((x) => x.issue.refus?.code).toList(), [null, 'RAPPROCHEMENT_MONTANT_DIFFERENT', 'RAPPROCHEMENT_REFERENCE_INCONNUE', null]);
+      expect(pointagesMobileMoneyPoste(m), hasLength(2), reason: 'rien n’est écrit pour un refus');
+      expect(r.first.pointage!['signeRole'], 'comptable');
+      // Rejouer le même relevé : les deux lignes déjà rapprochées sont refusées, rien ne double.
+      final encore = importerReleveMobileMoneyPoste(m, peut: true, role: 'comptable', texte: 'RMM-A1;15000');
+      expect(encore.single.issue.refus!.code, 'RAPPROCHEMENT_DEJA_FAIT');
+      expect(pointagesMobileMoneyPoste(m), hasLength(2));
+    });
+  });
 }

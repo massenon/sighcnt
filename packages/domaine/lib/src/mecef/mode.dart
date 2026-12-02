@@ -96,7 +96,7 @@ class MecefBoitierVide implements Mecef {
   RefusMecef get refus => const RefusMecef(
       mecefCodeNonConfigure,
       'Boîtier non configuré : en attente des réponses du fournisseur (aucun adaptateur n’est branché à ce poste ; modèle, interface et protocole du boîtier non documentés).',
-      'La vente reste en attente de certification. Elle se retransmettra quand l’adaptateur du boîtier sera livré (lot M3).');
+      'La vente reste en attente de certification. Elle se retransmettra quand l’adaptateur du boîtier sera livré.');
   @override
   Future<ReponseCertification> emettre(DemandeCertification demande) async => ReponseCertification.refus(refus);
 }

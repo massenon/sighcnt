@@ -8,6 +8,7 @@ library;
 import '../caisse/prise_en_charge.dart' show carteValide;
 import '../format/format_fr.dart';
 import '../format/js.dart' show arrondiJs, nombreOuZero;
+import '../impression/identite.dart';
 import 'pat_patients.dart';
 
 /// Un type de pièce certifiante (collection `typesPiece` de la maquette, semée au socle).
@@ -26,34 +27,26 @@ class PatTypePiece {
   final List<String>? examens;
 }
 
-/// Les quatorze types, tels que `store.seed()` les sème (extraits du magasin de la maquette par `vecteurs-m1.js`).
-const patTypesPiece = <PatTypePiece>[
-  PatTypePiece('TPC01', 'ATG', 'Attestation de grossesse', 'DG/DE', 'CERT-ATG', null, null),
-  PatTypePiece('TPC02', 'CMNI', 'Certificat médical de non-infirmité', 'DG/DE', null, null, null),
-  PatTypePiece('TPC03', 'CMA', 'Certificat médical d’accouchement', 'DG/DE', null, 'Le sigle CMA désigne aussi le certificat médical d’aptitude.', null),
-  PatTypePiece('TPC04', 'CMA', 'Certificat médical d’aptitude', 'DG/DE', 'CERT-APT', 'Le sigle CMA désigne aussi le certificat médical d’accouchement.', null),
-  PatTypePiece('TPC05', 'CMH', 'Certificat médical d’hospitalisation (garde-malade)', 'DG/DE', null, null, null),
-  PatTypePiece('TPC06', 'CMD', 'Certificat médical de décès', 'DA', 'CERT-DEC', 'Le sigle CMD désigne aussi le certificat de genre de mort.', null),
-  PatTypePiece('TPC07', 'CMD', 'Certificat médical de genre de mort', 'DA', null, 'Le sigle CMD désigne aussi le certificat médical de décès.', null),
-  PatTypePiece('TPC08', 'CMP', 'Certificat médical prénuptial', 'CN', null, null, ['LAB-GSRH', 'LAB-HEPB', 'LAB-HEPC', 'LAB-TPHA', 'LAB-HIV', 'LAB-EPHB']),
-  PatTypePiece('TPC09', 'CMCBV', 'Certificat médical de coups et blessures volontaires', 'CN', 'CERT-CBV', null, null),
-  PatTypePiece('TPC10', 'CMDPS', 'Certificat médical de dispense aux activités physiques et sportives', 'DG/DE', 'CERT-DPS', null, null),
-  PatTypePiece('TPC11', 'CMNCI', 'Certificat médical de non contre-indication aux activités physiques et sportives', 'DM/DA', null, null, null),
-  PatTypePiece('TPC12', 'CMVC', 'Certificat médical de visite et de contre-visite', 'DG/DE', 'CERT-VC', null, null),
-  PatTypePiece('TPC13', 'CMR-H', 'Certificat médical d’arrêt de travail et/ou d’hospitalisation', 'DG/DA', null, null, null),
-  PatTypePiece('TPC14', 'SCAM', 'Sortie contre avis médical', 'CN', null, null, null),
-];
+/// LES TYPES DE PIÈCE, LUS DE LA COLLECTION `typesPiece` ET D'ELLE SEULE (parité CBG, 29/11/2026 : aucune liste de types dans le code). Le jeu livré (`typesPiece.json`) les porte ; un type
+/// archivé n'est plus proposé. Un poste dont la collection est vide n'a AUCUN type : les écrans le disent par leur état vide.
+List<PatTypePiece> patTypesPieceDe(Iterable<Map<String, Object?>> fiches) => [
+      for (final t in fiches)
+        if ('${t['statut'] ?? 'actif'}' != 'archive')
+          PatTypePiece('${t['id']}', '${t['sigle'] ?? ''}', '${t['libelle'] ?? ''}', '${t['direction'] ?? ''}', t['tarifCode'] == null || '${t['tarifCode']}'.trim().isEmpty ? null : '${t['tarifCode']}',
+              t['collision'] == null ? null : '${t['collision']}', t['examens'] is List ? [for (final x in t['examens'] as List) '$x'] : null)
+    ];
+
 
 String _pad(int n, int l) => n.toString().padLeft(l, '0');
 
 /// `numeroter(t)` : le numéro d'ordre est propre au sigle ET à l'année (la série repart à 1 chaque 1er janvier, comme le registre papier) ; il
-/// compte les pièces de la série, archivées comprises. Référence : `<SIGLE> 007/007/CNT/<direction>/<année>`.
+/// compte les pièces de la série, archivées comprises. Référence : `<SIGLE> 007/007/CNT/<direction>/<année>` (le sigle de la clinique, lu de l’identité).
 ({int numero, int annee, String reference}) patNumeroter(PatTypePiece t, Iterable<FichePat> pieces, int annee) {
   final n = pieces.where((x) => x['sigle'] == t.sigle && x['annee'] == annee).length + 1;
   return (
     numero: n,
     annee: annee,
-    reference: '${t.sigle} ${_pad(n, 3)}/${_pad(n, 3)}/CNT/${t.direction}/$annee'
+    reference: '${t.sigle} ${_pad(n, 3)}/${_pad(n, 3)}/${IdentiteClinique.sigle}/${t.direction}/$annee'
   );
 }
 

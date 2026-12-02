@@ -1,0 +1,94 @@
+{
+ "nom": "ins-01-accueil",
+ "ecran": null,
+ "role": "admin",
+ "taille": [
+  1440.0,
+  900.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Première installation de la clinique",
+   "rect": [
+    816.0,
+    373.5,
+    384.0,
+    44.0
+   ]
+  },
+  {
+   "libelle": "Rejoindre une clinique existante",
+   "rect": [
+    816.0,
+    481.5,
+    384.0,
+    46.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "autonome|index": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "acces:scene": [
+   144.0,
+   115.5,
+   1152.0,
+   640.0
+  ],
+  "logo-clinique": [
+   190.0,
+   161.5,
+   36.0,
+   36.0
+  ],
+  "acces:carte": [
+   784.0,
+   239.5,
+   448.0,
+   392.0
+  ],
+  "ins:premiere": [
+   816.0,
+   373.5,
+   384.0,
+   44.0
+  ],
+  "ins:rejoindre": [
+   816.0,
+   481.5,
+   384.0,
+   46.0
+  ],
+  "pied-legal": [
+   0.0,
+   871.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   878.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [],
+ "onglets": []
+}

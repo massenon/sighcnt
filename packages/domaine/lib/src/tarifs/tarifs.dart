@@ -348,6 +348,14 @@ class ReferentielTarifs {
     return (connu: true, montant: (assure && s.etatAssure == 'montant') ? s.pa : s.na);
   }
 
+  /// Le prix d'une ANALYSE à [date] est-il « d'attente » (version en vigueur marquée provisoire) ? Lu sur la VERSION en vigueur, jamais sur le marquage recopié de la fiche : une
+  /// tarification confirmée (le Oui de la Direction) ou un référentiel vidé n'a plus de tarif à confirmer. Faux quand aucun prix n'est en vigueur (la ligne est « sans prix »).
+  bool analyseProvisoire(Object? code, Object? date, {required String aujourdhui}) {
+    final p = parAnalyse['$code'];
+    if (p == null) return false;
+    return instantane(p, tarJourDe(date, aujourdhui))?.provisoire ?? false;
+  }
+
   /// LOT TARIF-FIX : le prix d'une ligne de PRESCRIPTION (`voie` `acte` ou `analyse`) à la date du JOUR de la pièce, lu à chaque appel. Port de
   /// `D.TARIFS.prixDeLigne` (maquette, `data-tarifs.js`), vecteurs `tarifs_ligne.json`. Rend un montant strictement positif, ou « prix à définir » avec sa cause,
   /// son motif et son geste : JAMAIS un zéro. L'espace de la voie d'abord, puis le code ou l'alias de toute prestation (un certificat ou une consultation n'est plus
@@ -1431,7 +1439,7 @@ ResultatTarif<Map<String, Object?>> tarEcartProforma(
       'nouveau': nouveau,
       'retenu': retenu,
       'ecart': ecart,
-      'sansTarif': nouveau == null ? (code != null ? 'prix du jour absent du référentiel' : 'ligne sans prestation tarifée (médicament au prix d’achat, RG-02)') : null,
+      'sansTarif': nouveau == null ? (code != null ? 'prix du jour absent du référentiel' : 'ligne sans prestation tarifée (médicament au prix d’achat)') : null,
     });
   }
   return ResultatTarif.ok({
@@ -1470,7 +1478,7 @@ bool _memeValeur(Object? a, Object? b) => (a == null && b == null) || a == b;
 /// d'effet d'une proposition « à dater »), et l'arrêt du marquage « tarif d'attente » d'une version.
 String? tarGardeVersion(String operation, FicheTarif apres, FicheTarif? avant) {
   if (operation == 'archiver') {
-    return 'Une version de prix ne s’archive pas : elle se REFUSE ou se RETIRE, et reste lisible (RG-14 : le prix d’une pièce émise doit pouvoir se relire).';
+    return 'Une version de prix ne s’archive pas : elle se REFUSE ou se RETIRE, et reste lisible (le prix d’une pièce émise doit pouvoir se relire).';
   }
   if (operation == 'inserer') {
     return avant != null ? 'La version « ${apres['id']} » existe déjà : une version ne se réécrit pas.' : null;

@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sigh_domaine/sigh_domaine.dart';
 
 import '../core/jetons_shell.dart';
+import 'editeur_texte_riche.dart';
 import 'oeil_mot_de_passe.dart';
 
 enum TypeChamp {
@@ -21,7 +22,10 @@ enum TypeChamp {
   section,
 
   /// `type="password"` : la saisie est masquée (M14 — le mot de passe est saisi, il n'est pas gardé).
-  motDePasse
+  motDePasse,
+
+  /// Texte riche (éditeur type Quill, [EditeurTexteRiche]) : la valeur est le document Delta en JSON (chaîne), vide quand le texte est vide.
+  texteRiche
 }
 
 /// Largeur d'un champ dans la grille à SIX colonnes : `demi` (3), `tiers` (2), `plein` (6). Six se divise par deux ET par trois.
@@ -55,6 +59,16 @@ class ChampDef {
     this.condition,
     this.valider,
     this.recherche,
+    this.lectureSeule = false,
+    this.sansPreselection = false,
+    this.saisieLibre = false,
+    this.suggestions = const [],
+    this.requisSi,
+    this.variables = const [],
+    this.panneauVariables = false,
+    this.stockageTexte = false,
+    this.proposition,
+    this.propositionDepend,
   });
 
   /// Séparateur de section : `col-span-6 border-t pt-3`, libellé 12/16 en 600, majuscules, interlettrage large.
@@ -69,7 +83,17 @@ class ChampDef {
         lignes = 3,
         condition = null,
         valider = null,
-        recherche = null;
+        recherche = null,
+        requisSi = null,
+        variables = const [],
+        panneauVariables = false,
+        stockageTexte = false,
+        proposition = null,
+        propositionDepend = null,
+        sansPreselection = false,
+        saisieLibre = false,
+        suggestions = const [],
+        lectureSeule = false;
 
   final String nom;
   final String libelle;
@@ -81,12 +105,59 @@ class ChampDef {
   final String? indicatif;
   final int lignes;
 
+  /// Vrai : le champ s'affiche mais ne se modifie pas (valeur lue d'ailleurs, la saisie se fait à l'écran qui la porte).
+  final bool lectureSeule;
+
+  /// RIEN EN DUR : un champ obligatoire à liste ne présélectionne PAS sa première entrée (le logiciel n'invente pas une valeur que l'agent n'a pas choisie : l'utilisateur d'un
+  /// code d'appairage…) ; la saisie reste vide et le formulaire l'exige.
+  final bool sansPreselection;
+
+  /// La valeur PROPOSÉE du champ à partir des autres : posée à l'ouverture si le champ est vide, recalculée à chaque changement du champ [propositionDepend] (le texte en vigueur quand on change de type de pièce).
+  final String Function(Map<String, Object?> valeurs)? proposition;
+  final String? propositionDepend;
+
+  /// Texte riche : les variables insérables (sélecteur « Insérer une variable »), jeu fermé fourni par l'appelant.
+  final List<VariableInsertable> variables;
+
+  /// Texte riche : sous le champ, le panneau « Variables à utiliser » (chaque variable, ce qu'elle insère, un exemple, « Insérer » à la position du curseur), lu de [variables].
+  final bool panneauVariables;
+
+  /// Texte riche RÉTRO-COMPATIBLE : un champ multiligne d'avant l'éditeur riche garde son nom et son TEXTE BRUT ([nom] : impressions, exports, recherche, synchronisation
+  /// inchangés) ; le document Delta est rangé à côté, sous [nomRiche]. À l'ouverture, le Delta est relu s'il existe, sinon l'ancien texte brut est converti sans perte.
+  final bool stockageTexte;
+
+  /// Le champ qui porte le document Delta d'un champ à [stockageTexte] : `<nom>Riche`.
+  String get nomRiche => '${nom}Riche';
+
+  /// Liste à choix multiples qui accepte aussi une SAISIE LIBRE (allergie ou antécédent absent de la liste) : une ligne de saisie au bas du panneau ajoute la valeur
+  /// à la sélection. La liste n'est jamais bloquante.
+  final bool saisieLibre;
+
+  /// Champ TEXTE à saisie libre avec suggestions facultatives (quartiers déjà connus) : elles s'offrent sous le champ, jamais imposées.
+  final List<String> suggestions;
+
   /// « N'apparaît que si le champ `controle` prend l'une des valeurs `quand` ». Un champ masqué ne se valide ni ne s'enregistre.
   final ({String controle, List<String> quand})? condition;
   final String? Function(Object? valeur, Map<String, Object?> valeurs)? valider;
 
   /// `null` : automatique (panneau à recherche dès 9 entrées, comme `U.combo`).
   final bool? recherche;
+
+  /// Obligatoire SEULEMENT selon les valeurs saisies (la confirmation renforcée d'un rôle à privilèges élevés).
+  final bool Function(Map<String, Object?> valeurs)? requisSi;
+}
+
+/// Le document Delta d'une valeur de champ riche : un Delta lisible tel quel, un ancien texte brut converti (sans perte), vide sinon.
+String deltaDeValeur(Object? v) {
+  final s = '${v ?? ''}';
+  if (s.trim().isEmpty) return '';
+  return texteRicheRefus(s) == null ? s : texteRicheDepuisTexte(s);
+}
+
+/// La valeur INITIALE d'un champ riche à [ChampDef.stockageTexte] dans une fiche : son Delta (`<nom>Riche`) s'il existe, sinon son ancien texte brut converti.
+String valeurRicheDeFiche(Map<String, Object?> fiche, String nom) {
+  final riche = '${fiche['${nom}Riche'] ?? ''}';
+  return riche.trim().isNotEmpty && !texteRicheVide(riche) ? riche : deltaDeValeur(fiche[nom]);
 }
 
 /// État d'un formulaire. Les valeurs sont des chaînes (texte, date ISO, nombre saisi), des `bool` (case) ou des `List<String>`.
@@ -95,9 +166,14 @@ class ControleurFormulaire extends ChangeNotifier {
     for (final c in champs) {
       if (c.type == TypeChamp.section) continue;
       var v = initial[c.nom];
+      if (c.type == TypeChamp.texteRiche && c.stockageTexte) v = valeurRicheDeFiche(initial, c.nom);
+      // Une liste à choix multiples reçoit parfois d'une fiche ancienne un TEXTE (« Pénicilline, Aspirine ») : le texte devient la liste de ses éléments, rien n'est perdu.
+      if (c.type == TypeChamp.multiselect && v is String) v = [for (final x in v.split(RegExp(r'\s*[,;\n]\s*'))) if (x.trim().isNotEmpty) x.trim()];
+      if (c.type == TypeChamp.multiselect && v is List && v is! List<String>) v = [for (final x in v) '$x'];
       // Une liste native sélectionne d'office sa première entrée : conservé pour les champs obligatoires.
       if (c.type == TypeChamp.select &&
           c.requis &&
+          !c.sansPreselection &&
           (v == null || v == '') &&
           c.options.isNotEmpty) {
         v = c.options.first.valeur;
@@ -109,6 +185,10 @@ class ControleurFormulaire extends ChangeNotifier {
                   ? false
                   : '');
     }
+    // Un champ à valeur PROPOSÉE la reçoit à l'ouverture, sauf si une valeur initiale est déjà posée.
+    for (final c in champs) {
+      if (c.proposition != null && '${_valeurs[c.nom] ?? ''}'.isEmpty) _valeurs[c.nom] = c.proposition!(_valeurs);
+    }
   }
 
   final List<ChampDef> champs;
@@ -117,8 +197,20 @@ class ControleurFormulaire extends ChangeNotifier {
 
   Object? operator [](String nom) => _valeurs[nom];
 
+  /// Le champ est-il obligatoire MAINTENANT (`requis`, ou `requisSi` selon les valeurs saisies) ?
+  bool exige(ChampDef c) => c.requis || (c.requisSi?.call(_valeurs) ?? false);
+
+  /// Pose un refus sur un champ (contrôle fait hors du contrôleur, par une règle du domaine) et redessine.
+  void refuser(String nom, String motif) {
+    erreurs[nom] = motif;
+    notifyListeners();
+  }
+
   void poser(String nom, Object? v) {
     _valeurs[nom] = v;
+    for (final c in champs) {
+      if (c.proposition != null && c.propositionDepend == nom) _valeurs[c.nom] = c.proposition!(_valeurs);
+    }
     erreurs.remove(nom);
     notifyListeners();
   }
@@ -126,6 +218,9 @@ class ControleurFormulaire extends ChangeNotifier {
   bool visible(ChampDef c) {
     final cond = c.condition;
     if (cond == null) return true;
+    // Un champ qui dépend d'un champ MASQUÉ est masqué aussi (la valeur oubliée d'un champ caché ne fait pas reparaître ses dépendants).
+    final pere = champs.where((x) => x.nom == cond.controle && x.condition != null).firstOrNull;
+    if (pere != null && !visible(pere)) return false;
     final v = _valeurs[cond.controle];
     return v is List
         ? v.any((x) => cond.quand.contains(x))
@@ -139,8 +234,17 @@ class ControleurFormulaire extends ChangeNotifier {
     for (final c in champs) {
       if (c.type == TypeChamp.section || !visible(c)) continue;
       final v = _valeurs[c.nom];
+      if (c.type == TypeChamp.texteRiche && c.stockageTexte) {
+        // Le texte brut garde le nom du champ (rien ne change pour qui le lit) ; le Delta va à côté.
+        final delta = deltaDeValeur(v);
+        final videR = texteRicheVide(delta);
+        if (exige(c) && videR) erreurs[c.nom] = 'Ce champ est obligatoire.';
+        sortie[c.nom] = videR ? '' : texteRicheEnTexte(delta);
+        sortie[c.nomRiche] = videR ? '' : delta;
+        continue;
+      }
       final vide = v == null || v == '' || (v is List && v.isEmpty);
-      if (c.requis && (vide || (c.type == TypeChamp.case_ && false))) {
+      if (exige(c) && (vide || (c.type == TypeChamp.case_ && false))) {
         erreurs[c.nom] = 'Ce champ est obligatoire.';
       } else if (c.valider != null && !vide) {
         final m = c.valider!(v, _valeurs);
@@ -267,6 +371,17 @@ class _Champ extends StatelessWidget {
       TypeChamp.dateHeure => _DateHeure(ctl, def, erreur != null),
       TypeChamp.textarea =>
         _Texte(ctl, def, erreur != null, lignes: def.lignes),
+      TypeChamp.texteRiche => EditeurTexteRiche(
+          key: Key('kit:champ:${def.nom}:riche'),
+          valeur: '${ctl[def.nom] ?? ''}',
+          libelle: def.libelle,
+          indicatif: def.indicatif,
+          erreur: erreur != null,
+          hauteur: (def.lignes * 22.0 + 60).clamp(160.0, 420.0),
+          variables: def.variables,
+          panneauVariables: def.panneauVariables,
+          lectureSeule: def.lectureSeule,
+          onChanged: (v) => ctl.poser(def.nom, v)),
       _ => _Texte(ctl, def, erreur != null),
     };
     return Column(
@@ -275,7 +390,7 @@ class _Champ extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (def.type != TypeChamp.case_)
-            LibelleChamp(def.libelle + (def.requis ? ' *' : '')),
+            LibelleChamp(def.libelle + (ctl.exige(def) ? ' *' : '')),
           corps,
           if (def.aide != null)
             Padding(
@@ -333,7 +448,7 @@ class _TexteState extends State<_Texte> {
   }
 
   Widget _champ(ChampDef d, bool masque, Widget? oeil) {
-    return Semantics(
+    final champ = Semantics(
       textField: true,
       label: d.libelle,
       child: TextField(
@@ -351,6 +466,7 @@ class _TexteState extends State<_Texte> {
         },
         style: styleSaisie,
         obscureText: masque,
+        readOnly: d.lectureSeule,
         enableSuggestions: d.type != TypeChamp.motDePasse,
         autocorrect: d.type != TypeChamp.motDePasse,
         decoration: decorationChamp(
@@ -358,6 +474,30 @@ class _TexteState extends State<_Texte> {
         onChanged: (v) => widget.ctl.poser(d.nom, v),
       ),
     );
+    if (d.suggestions.isEmpty) return champ;
+    // Suggestions FACULTATIVES (valeurs déjà connues) : elles se proposent sous le champ, la saisie reste libre.
+    final externe = '${widget.ctl[d.nom] ?? ''}';
+    final proposees = [
+      for (final s in d.suggestions)
+        if (s != externe && correspond(s, externe)) s
+    ].take(6).toList();
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+      champ,
+      if (proposees.isNotEmpty)
+        Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Wrap(spacing: 6, runSpacing: 4, children: [
+              for (final s in proposees)
+                InkWell(
+                    key: Key('kit:suggestion:${d.nom}:$s'),
+                    borderRadius: BorderRadius.circular(99),
+                    onTap: () => widget.ctl.poser(d.nom, s),
+                    child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                        decoration: BoxDecoration(color: JetonsShell.slate50, borderRadius: BorderRadius.circular(99), border: Border.all(color: JetonsShell.slate200)),
+                        child: Text(s, style: const TextStyle(color: JetonsShell.slate600, fontSize: 12, height: 16 / 12)))),
+            ])),
+    ]);
   }
 }
 
@@ -613,12 +753,37 @@ class _PanneauListe extends StatefulWidget {
 
 class _PanneauListeState extends State<_PanneauListe> {
   String _q = '';
+  final TextEditingController _libre = TextEditingController();
+
+  @override
+  void dispose() {
+    _libre.dispose();
+    super.dispose();
+  }
+
+  /// Saisie libre : la valeur est ajoutée à la sélection (libellé canonique, sans doublon sans accent ni casse) ; une valeur déjà proposée est simplement cochée.
+  void _ajouterLibre() {
+    final d = widget.def;
+    final saisi = refLibelleSaisi(_libre.text);
+    if (saisi.isEmpty) return;
+    final l = [...(widget.ctl[d.nom] as List).cast<String>()];
+    final connue = [...d.options.map((o) => o.valeur), ...l].where((x) => refCle(x) == refCle(saisi)).firstOrNull;
+    final v = connue ?? saisi;
+    if (!l.contains(v)) l.add(v);
+    widget.ctl.poser(d.nom, l);
+    _libre.clear();
+    setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
     final d = widget.def;
-    final options = d.options.where((o) => correspond(o.libelle, _q)).toList();
     final valeur = widget.ctl[d.nom];
+    // Une valeur déjà saisie hors liste (saisie libre d'un autre jour) reste visible et décochable.
+    final horsListe = widget.multi && d.saisieLibre
+        ? [for (final x in (valeur as List).cast<String>()) if (!d.options.any((o) => o.valeur == x)) OptionChamp(x)]
+        : const <OptionChamp>[];
+    final options = [...d.options, ...horsListe].where((o) => correspond(o.libelle, _q)).toList();
     return Material(
       color: Colors.white,
       elevation: 0,
@@ -695,6 +860,24 @@ class _PanneauListeState extends State<_PanneauListe> {
                                       fontSize: 14))),
                       ]),
                 ),
+                if (widget.multi && d.saisieLibre)
+                  Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+                      child: Row(children: [
+                        Expanded(
+                            child: TextField(
+                                key: Key('kit:libre:${d.nom}'),
+                                controller: _libre,
+                                style: styleSaisie,
+                                decoration: decorationChamp(indicatif: 'Autre… (saisir, puis Entrée)'),
+                                onSubmitted: (_) => _ajouterLibre())),
+                        const SizedBox(width: 6),
+                        IconButton(
+                            key: Key('kit:libre-ajouter:${d.nom}'),
+                            tooltip: 'Ajouter à la sélection',
+                            icon: const Icon(LucideIcons.plus, size: 16, color: JetonsShell.navy900),
+                            onPressed: _ajouterLibre),
+                      ])),
               ]),
         ),
       ),
@@ -792,16 +975,19 @@ class _SelecteurSighState extends State<SelecteurSigh> {
   late ControleurFormulaire _ctl;
   late ChampDef _def;
 
+  ChampDef _definition() =>
+      // `requis` masque la ligne « Aucun » (les options portent leur propre entrée vide) ; la valeur initiale est posée telle quelle, sans présélection.
+      ChampDef(
+          nom: 'v',
+          libelle: widget.libelle,
+          type: TypeChamp.select,
+          requis: true,
+          options: widget.options,
+          indicatif: widget.indicatif,
+          recherche: widget.recherche);
+
   void _creer() {
-    // `requis` masque la ligne « Aucun » (les options portent leur propre entrée vide) ; la valeur initiale est posée telle quelle, sans présélection.
-    _def = ChampDef(
-        nom: 'v',
-        libelle: widget.libelle,
-        type: TypeChamp.select,
-        requis: true,
-        options: widget.options,
-        indicatif: widget.indicatif,
-        recherche: widget.recherche);
+    _def = _definition();
     _ctl = ControleurFormulaire([_def])..poser('v', widget.valeur);
     _ctl.addListener(_surChoix);
   }
@@ -820,9 +1006,10 @@ class _SelecteurSighState extends State<SelecteurSigh> {
   @override
   void didUpdateWidget(SelecteurSigh ancien) {
     super.didUpdateWidget(ancien);
-    _ctl.removeListener(_surChoix);
-    _ctl.dispose();
-    _creer();
+    // Le contrôleur SURVIT à une reconstruction du parent : la liste ouverte (panneau) le tient, le jeter pendant qu'elle est ouverte rendrait le clic sur une entrée
+    // muet (« utilisé après libération »). Seules la définition (options, libellé) et la valeur affichée suivent le parent.
+    _def = _definition();
+    if ('${_ctl['v'] ?? ''}' != widget.valeur) _ctl.poser('v', widget.valeur);
   }
 
   @override

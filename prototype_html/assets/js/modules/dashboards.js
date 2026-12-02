@@ -342,7 +342,7 @@
             return K.shortcuts([
               { id: 'm12-etats-financiers', icon: 'book-open-check', label: 'États financiers', detail: 'Bilan, compte de résultat' },
               { id: 'm11-validation', icon: 'badge-check', label: 'Validation de la paie', detail: 'Soumise par les RH' },
-              { id: 'm7-commandes', icon: 'truck', label: 'Commandes à valider', detail: 'RG-04 — validation Direction' },
+              { id: 'm7-commandes', icon: 'truck', label: 'Commandes à valider', detail: 'Validation Direction' },
               { id: 'm14-audit', icon: 'scroll-text', label: 'Journal d’audit', detail: 'Traçabilité des actions' },
             ]);
           },
@@ -369,7 +369,7 @@
         ton: 'warning', icone: 'shield-alert',
         ecran: 'm14-roles', lienLabel: 'Rôles & permissions',
         note: 'Un rôle archivé n’ouvre plus de session, et la tentative est écrite. Aucune action '
-          + 'n’est anonyme (RG-12).',
+          + 'n’est anonyme.',
       };
       },
       kpis: function () {
@@ -377,7 +377,7 @@
         var echecs = audit.filter(function (a) { return a.succes === false; });
         return [
           { label: 'Comptes utilisateurs', value: C.num(personnel().length), icon: 'users-round', tone: 'navy' },
-          { label: 'Actions journalisées', value: C.num(audit.length), icon: 'scroll-text', tone: 'info', hint: 'RG-12 — aucune action anonyme' },
+          { label: 'Actions journalisées', value: C.num(audit.length), icon: 'scroll-text', tone: 'info', hint: 'Aucune action anonyme' },
           { label: 'Tentatives infructueuses', value: C.num(echecs.length), icon: 'shield-alert', tone: echecs.length ? 'warning' : 'success' },
           { label: 'Dernière sauvegarde', value: 'Aujourd’hui', icon: 'database-backup', tone: 'success', hint: '02h00 — automatique' },
         ];
@@ -641,7 +641,7 @@
                   { label: 'Suivre les constantes', ecran: 'm3-surveillance' },
                   { label: 'Rédiger le rapport médical à la sortie', ecran: 'm3-rapport' },
                   { label: 'Vérifier le solde avant sortie', ecran: 'm8-reliquats',
-                    detail: 'RG-06 — pas de sortie sans solde apuré.' },
+                    detail: 'Pas de sortie sans solde apuré.' },
                 ],
               },
               {
@@ -784,7 +784,7 @@
                 etapes: [
                   { label: 'Vérifier le solde', ecran: 'm8-reliquats', detail: 'RG-06.' },
                   { label: 'Établir la fiche de sortie', ecran: 'm3-sorties',
-                    detail: 'RG-07 — trois signatures, dont le constat du gardien.' },
+                    detail: 'Trois signatures, dont le constat du gardien.' },
                   { label: 'Remettre le traitement de sortie', poste: 'Pharmacie' },
                 ],
               },
@@ -814,7 +814,7 @@
             return K.shortcuts([
               { id: 'm3-feuille-temperature', icon: 'thermometer', label: 'Feuille de température', detail: 'Saisie des constantes' },
               { id: 'm3-admissions', icon: 'user-plus', label: 'Nouvelle admission', detail: 'Affecter un lit' },
-              { id: 'm3-sorties', icon: 'door-open', label: 'Sortie d’hospitalisation', detail: 'RG-06 / RG-07 — signatures' },
+              { id: 'm3-sorties', icon: 'door-open', label: 'Sortie d’hospitalisation', detail: 'Signatures' },
               { id: 'm4-accouchements', icon: 'baby', label: 'Accouchement', detail: 'Maternité et naissance' },
             ]);
           },
@@ -839,9 +839,9 @@
         question: '',
         vide: 'Le compte Pharmacie a été fermé — la pharmacie est tenue par la caisse.',
         ton: 'warning', icone: 'info',
-        note: 'Décision de la Direction du 24/08/2026 : le stock de détail et la pharmacie d’urgence '
+        note: 'Décision de la Direction : le stock de détail et la pharmacie d’urgence '
           + 'sont rattachés au compte Caissier. Rien n’a été supprimé — les mouvements signés par ce '
-          + 'rôle restent attribuables (RG-14).',
+          + 'rôle restent attribuables.',
       };
       },
       alerte: fileDuPoste('dispensation', {
@@ -857,7 +857,7 @@
           { label: 'Références en pharmacie', value: C.num(p.length), icon: 'pill', tone: 'navy' },
           { label: 'Valeur du stock détail', value: C.money(C.sum(p, function (x) { return x.stockDetail * x.cump; })), icon: 'wallet', tone: 'info' },
           { label: 'Produits sous seuil', value: C.num(ruptures().length), icon: 'trending-down', tone: 'danger' },
-          { label: 'Lots à péremption proche', value: C.num(peremptionProche().length), icon: 'clock', tone: 'warning', hint: 'FEFO — RG-05' },
+          { label: 'Lots à péremption proche', value: C.num(peremptionProche().length), icon: 'clock', tone: 'warning', hint: 'Ordre FEFO' },
         ];
       },
       sections: [
@@ -1296,7 +1296,7 @@
           render: function () {
             return K.shortcuts([
               { id: 'm7-besoins', icon: 'clipboard-list', label: 'Bons d’expression de besoins', detail: 'Quantité demandée / accordée' },
-              { id: 'm7-commandes', icon: 'truck', label: 'Bons de commande', detail: 'Validation Direction requise (RG-04)' },
+              { id: 'm7-commandes', icon: 'truck', label: 'Bons de commande', detail: 'Validation Direction requise' },
               { id: 'm6-inventaire', icon: 'clipboard-check', label: 'Inventaire', detail: 'Écarts physique / théorique' },
               { id: 'm6-pertes', icon: 'trash-2', label: 'Pertes et casses', detail: 'Valorisation comptable' },
             ]);
@@ -1500,7 +1500,7 @@
           { label: 'Total débit', value: C.money(debit), icon: 'arrow-down-left', tone: 'info' },
           { label: 'Total crédit', value: C.money(credit), icon: 'arrow-up-right', tone: 'info' },
           {
-            label: 'Équilibre (RG-10)', value: debit === credit ? 'Équilibré' : C.money(Math.abs(debit - credit)),
+            label: 'Équilibre', value: debit === credit ? 'Équilibré' : C.money(Math.abs(debit - credit)),
             icon: debit === credit ? 'scale' : 'scale-3d', tone: debit === credit ? 'success' : 'danger',
             hint: debit === credit ? 'Débit = Crédit' : 'Écart à régulariser',
           },
@@ -1520,7 +1520,7 @@
                 etapes: [
                   { label: 'Relire les écritures en brouillon', ecran: 'm12-ecritures',
                     detail: 'Chaque encaissement en pose une : 571 Caisse, 411 Clients, 706 Prestations.' },
-                  { label: 'Vérifier l’équilibre', ecran: 'm12-ecritures', detail: 'RG-10 — débit = crédit.' },
+                  { label: 'Vérifier l’équilibre', ecran: 'm12-ecritures', detail: 'Débit = crédit.' },
                   { label: 'Valider', ecran: 'm12-ecritures',
                     detail: 'C’est un geste humain : sans lui, la recette se ressaisirait à la main.' },
                 ],
@@ -1620,7 +1620,7 @@
         question: '',
         vide: 'Le compte RH a été fermé — les ressources humaines relèvent de la DAF.',
         ton: 'warning', icone: 'info',
-        note: 'Décision de la Direction du 24/08/2026. Le rôle est archivé, non supprimé : la Direction '
+        note: 'Décision de la Direction. Le rôle est archivé, non supprimé : la Direction '
           + 'pourra le recréer depuis la matrice des droits sans retoucher le logiciel.',
       };
       },
@@ -1709,7 +1709,7 @@
         ton: 'navy', icone: 'users',
         ecran: 'm2-file-attente', lienLabel: 'File d’attente',
         note: 'L’ordre d’arrivée gouverne, sauf urgence. Vérifiez la validité de la carte d’assurance '
-          + 'à l’enregistrement : c’est elle qui décide de la facturation (RG-09).',
+          + 'à l’enregistrement : c’est elle qui décide de la facturation.',
       };
       },
       kpis: function () {
@@ -1769,7 +1769,7 @@
                 detail: 'Le patient n’a jamais été reçu à la clinique.',
                 etapes: [
                   { label: 'Créer le dossier patient', ecran: 'm1-patients',
-                    detail: 'Code CNT/[n°]/[année] attribué automatiquement — RG-01, non modifiable ensuite.' },
+                    detail: 'Code CNT/[n°]/[année] attribué automatiquement, non modifiable ensuite.' },
                   { label: 'Relever les constantes', ecran: 'm1-constantes',
                     detail: 'Température, TA, pouls, SpO₂, poids, taille. Elles alimentent la feuille de surveillance.' },
                   { label: 'Inscrire à la file d’attente', ecran: 'm2-file-attente' },
@@ -1832,9 +1832,9 @@
                 detail: 'Le séjour est terminé, le patient rentre chez lui.',
                 etapes: [
                   { label: 'Vérifier que le solde est apuré', ecran: 'm8-reliquats',
-                    detail: 'RG-06 — aucune sortie tant qu’un reliquat subsiste.' },
+                    detail: 'Aucune sortie tant qu’un reliquat subsiste.' },
                   { label: 'Établir la fiche de sortie', ecran: 'm3-sorties',
-                    detail: 'RG-07 — signature du patient, de l’infirmier et constat du gardien.' },
+                    detail: 'Signature du patient, de l’infirmier et constat du gardien.' },
                   { label: 'Remettre le traitement de sortie', poste: 'Pharmacie' },
                   { label: 'Programmer le contrôle', ecran: 'm2-rendezvous' },
                 ],
@@ -1844,7 +1844,7 @@
                 detail: 'Le patient part malgré l’avis du médecin.',
                 etapes: [
                   { label: 'Recueillir la décharge de responsabilité', ecran: 'm3-sortie-avis-medical',
-                    detail: 'RG-08 — le motif est obligatoire, l’avis du Procureur consigné le cas échéant.' },
+                    detail: 'Le motif est obligatoire, l’avis du Procureur consigné le cas échéant.' },
                   { label: 'Faire signer le patient ou son accompagnant', ecran: 'm3-sortie-avis-medical' },
                   { label: 'Régulariser le solde', ecran: 'm8-reliquats',
                     detail: 'La sortie contre avis n’efface pas la dette.' },
@@ -2029,7 +2029,7 @@
                   { label: 'Feuille de température', ecran: 'm3-feuille-temperature' },
                   { label: 'Résultats de laboratoire', ecran: 'm5-resultats' },
                   { label: 'Sortie d’hospitalisation', ecran: 'm3-sorties', poste: 'Caisse',
-                    detail: 'Le solde s’apure à la caisse avant la signature de sortie (RG-06).' },
+                    detail: 'Le solde s’apure à la caisse avant la signature de sortie.' },
                 ],
               },
             ]);
@@ -2228,7 +2228,7 @@
         {
           title: 'Périmètre du profil',
           render: function () {
-            return K.note('Ce profil n’ouvre <strong>aucun écran clinique</strong> (RG-13) et la '
+            return K.note('Ce profil n’ouvre <strong>aucun écran clinique</strong> et la '
               + '<strong>clôture annuelle lui est fermée</strong> : elle engage l’exercice et reste au '
               + 'Comptable principal et à la DAF. Aucune suppression : D est interdit sur toute la '
               + 'matrice de ce rôle.', { tone: 'info', icon: 'shield' });
@@ -5080,6 +5080,171 @@
         }
       }
     },
+  });
+
+  /* ==========================================================================
+   * LES QUATRE RESPONSABLES (parité avec SIGH-CBG, 29/11/2026)
+   * --------------------------------------------------------------------------
+   * Des LECTURES des registres : un indicateur sans donnée se dit, il ne vaut
+   * pas zéro. Les seuils d'alerte sont des réglages de clinique (poste), jamais
+   * un littéral d'écran ; la maquette n'en affiche pas de datés.
+   * ======================================================================== */
+  function respDuMois(rows, key) {
+    var m = C.iso(AUJ).slice(0, 7);
+    return rows.filter(function (r) { return String(r[key] || '').slice(0, 7) === m; });
+  }
+
+  global.SIGH.screen('dash-responsable-radiologie', {
+    title: 'Tableau de bord — Responsable Radiologie',
+    description: 'Demandes d’imagerie à exécuter, comptes rendus à rédiger et à rendre, activité par modalité — sans prescription ni accès financier.',
+    render: K.dash({
+      premierRegard: function () {
+        var payees = S.collection('demandesImagerie').active().filter(function (d) { return d.statut === 'payee'; });
+        return {
+          valeur: payees.length, unite: 'examen(s) d’imagerie',
+          question: 'payés, à exécuter',
+          vide: 'Aucun examen payé n’attend d’être exécuté.',
+          ton: 'warning', icone: 'scan-line',
+          ecran: 'm2-dashboard-imagerie', lienLabel: 'Poste d’imagerie',
+          note: 'Une demande encore à la caisse n’est pas exécutable.',
+        };
+      },
+      kpis: function () {
+        var dems = S.collection('demandesImagerie').active();
+        var crs = S.collection('resultatsImagerie').active();
+        var brouillons = crs.filter(function (r) { return r.statut !== 'rendu'; });
+        var aRediger = brouillons.filter(function (r) { return !String(r.conclusion || '').trim(); });
+        var rendusMois = respDuMois(crs.filter(function (r) { return r.statut === 'rendu'; }), 'renduLe');
+        return [
+          { label: 'En attente de la caisse', value: C.num(dems.filter(function (d) { return d.statut === 'demandee'; }).length), icon: 'clock', tone: 'neutral' },
+          { label: 'Payés, à exécuter', value: C.num(dems.filter(function (d) { return d.statut === 'payee'; }).length), icon: 'scan-line', tone: 'warning' },
+          { label: 'Comptes rendus à rédiger', value: C.num(aRediger.length), icon: 'file-clock', tone: 'info', hint: 'Brouillons sans conclusion' },
+          { label: 'Comptes rendus à rendre', value: C.num(brouillons.length - aRediger.length), icon: 'send', tone: 'warning', hint: 'Conclusion rédigée, pas encore rendus au prescripteur' },
+          { label: 'Rendus ce mois-ci', value: C.num(rendusMois.length), icon: 'check-check', tone: 'success' },
+        ];
+      },
+      sections: [
+        {
+          title: 'Ce que vous faites ici — vos parcours',
+          rapide: true,
+          render: function () {
+            return K.parcours([{
+              titre: 'Exécuter un examen', icone: 'scan-line', action: 'Poste d’imagerie',
+              detail: 'Un examen d’imagerie est payé à la caisse.',
+              etapes: [
+                { label: 'Prendre la demande payée', ecran: 'm2-imagerie-demandes' },
+                { label: 'Réaliser l’examen (modalité correspondante)', ecran: 'm2-imagerie' },
+                { label: 'Rédiger la conclusion, puis rendre le compte rendu', ecran: 'm2-imagerie' },
+              ],
+            }]);
+          },
+        },
+        {
+          title: 'Accès rapides',
+          render: function () {
+            return K.shortcuts([
+              { id: 'm2-dashboard-imagerie', icon: 'scan-line', label: 'Poste d’imagerie' },
+              { id: 'm2-imagerie-demandes', icon: 'list', label: 'Demandes d’imagerie' },
+              { id: 'm2-echographie-galerie', icon: 'images', label: 'Galerie' },
+              { id: 'm2-stats-echographie', icon: 'chart-column', label: 'Statistiques de l’imagerie' },
+            ]);
+          },
+        },
+      ],
+    }),
+  });
+
+  /* La sage-femme responsable lit la même maternité que le tableau « Maternité » : une seule définition, deux titres (le profil ne voit ni finance ni imagerie). */
+  global.SIGH.screen('dash-sage-femme', Object.assign({}, global.SIGH.screens['dash-maternite'], {
+    id: 'dash-sage-femme',
+    title: 'Tableau de bord — Responsable Maternité',
+    description: 'Travail en cours, termes proches, grossesses à risque et activité de la maternité — sans finance.',
+  }));
+
+  global.SIGH.screen('dash-responsable-assurance', {
+    title: 'Tableau de bord — Responsable Assurance',
+    description: 'Prises en charge du jour, cartes expirées, créances des assureurs, factures à un tiers et relances — sans comptabilité ni dossier médical.',
+    render: K.dash({
+      premierRegard: function () {
+        var rel = S.collection('relances').active().filter(function (r) { return r.statutRelance === 'en_attente'; });
+        return {
+          valeur: rel.length, unite: 'relance(s)',
+          question: 'en attente auprès des assureurs',
+          vide: 'Aucune relance en attente.',
+          ton: 'warning', icone: 'bell-ring',
+          ecran: 'm9-relances', lienLabel: 'Relances',
+          note: 'Une créance se relance avant d’être ancienne.',
+        };
+      },
+      kpis: function () {
+        var fa = S.collection('factures').active().filter(function (f) { return (Number(f.partAssurance) || 0) > 0; });
+        var jour = C.iso(AUJ);
+        var pec = fa.filter(function (f) { return String(f.date || '').slice(0, 10) === jour; });
+        var assures = S.collection('patients').active().filter(function (p) { return p.assureur; });
+        var ft = S.collection('facturesTiers').active();
+        return [
+          { label: 'Prises en charge du jour', value: C.num(pec.length), icon: 'id-card', tone: 'navy' },
+          { label: 'Assurés actifs', value: C.num(assures.length), icon: 'users', tone: 'navy' },
+          { label: 'Créances des assureurs', value: C.money(fa.reduce(function (n, f) { return n + (Number(f.partAssurance) || 0); }, 0)), icon: 'hand-coins', tone: 'warning', hint: 'Part assureur des factures prises en charge' },
+          { label: 'Factures à un tiers émises', value: C.num(ft.filter(function (f) { return f.statut === 'emise'; }).length), icon: 'file-check', tone: 'info' },
+          { label: 'Factures à un tiers en attente', value: C.num(ft.filter(function (f) { return f.statut === 'brouillon'; }).length), icon: 'file-pen', tone: 'warning', hint: 'Brouillons non émis' },
+        ];
+      },
+      sections: [
+        {
+          title: 'Accès rapides',
+          render: function () {
+            return K.shortcuts([
+              { id: 'm8-factures-tiers', icon: 'file-text', label: 'Factures à un tiers' },
+              { id: 'm9-factures-assureur', icon: 'file-spreadsheet', label: 'Relevé et facture mensuelle assureur' },
+              { id: 'm9-assures', icon: 'id-card', label: 'Assurés et cartes' },
+              { id: 'm9-creances', icon: 'hand-coins', label: 'Créances' },
+              { id: 'm9-relances', icon: 'bell-ring', label: 'Relances' },
+            ]);
+          },
+        },
+      ],
+    }),
+  });
+
+  global.SIGH.screen('dash-responsable-bloc', {
+    title: 'Tableau de bord — Responsable Bloc Opératoire',
+    description: 'Bloc opératoire : check-listes à valider, comptes rendus opératoires et d’anesthésie à relire — sans finance ni administration.',
+    render: K.dash({
+      premierRegard: function () {
+        var incompletes = S.collection('checklistsBloc').active().filter(function (c) { return (c.coches || 0) < (c.total || 0); });
+        return {
+          valeur: incompletes.length, unite: 'check-liste(s)',
+          question: 'restent incomplètes au bloc',
+          vide: 'Toutes les check-listes du bloc sont complètes.',
+          ton: 'warning', icone: 'clipboard-check',
+          ecran: 'm3-bloc-checklist', lienLabel: 'Check-listes du bloc',
+          note: 'Une check-liste incomplète est signalée, jamais refusée.',
+        };
+      },
+      kpis: function () {
+        var cro = S.collection('crOperatoires').active();
+        return [
+          { label: 'Interventions du mois', value: C.num(respDuMois(cro, 'dateOperation').length), icon: 'slice', tone: 'danger' },
+          { label: 'Comptes rendus opératoires', value: C.num(cro.length), icon: 'file-text', tone: 'navy' },
+          { label: 'Patients hospitalisés', value: C.num(litsOccupes().length), icon: 'bed-double', tone: 'info' },
+        ];
+      },
+      sections: [
+        {
+          title: 'Accès rapides',
+          render: function () {
+            return K.shortcuts([
+              { id: 'm3-bloc-checklist', icon: 'clipboard-check', label: 'Check-listes du bloc' },
+              { id: 'm3-bloc-cro', icon: 'file-text', label: 'Comptes rendus opératoires' },
+              { id: 'm3-cr-anesthesie', icon: 'syringe', label: 'Comptes rendus d’anesthésie' },
+              { id: 'm3-cpa', icon: 'stethoscope', label: 'Consultation pré-anesthésique' },
+              { id: 'm3-stats-bloc', icon: 'chart-column', label: 'Statistiques du bloc' },
+            ]);
+          },
+        },
+      ],
+    }),
   });
 
 })(window);

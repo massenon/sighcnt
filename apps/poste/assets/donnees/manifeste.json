@@ -392,6 +392,9 @@
     "m8-facture-avoir",
     "m8-factures-tiers",
     "m8-caisse",
+    "m8-sessions-caisse",
+    "m8-remboursements-caisse",
+    "m8-parametres-caisse",
     "m8-operations",
     "m8-recettes",
     "m8-modalites-versement",
@@ -479,6 +482,8 @@
     "m12-seuil-rentabilite",
     "m12-etats-financiers",
     "m12-baseline-2025",
+    "m12-liasse-import",
+    "m12-aib",
     "m12-echeances",
     "m12-calendrier-fiscal",
     "m12-cloture",
@@ -664,6 +669,7 @@
     "cfg-entetes",
     "cfg-types-piece",
     "cfg-rappels",
+    "cfg-fiches-aide",
     "cfg-certificats",
     "cfg-natures-facture",
     "cfg-centres-couts",
@@ -671,11 +677,13 @@
     "cfg-fiscalite",
     "cfg-comptabilite",
     "cfg-bareme-aib",
+    "cfg-validations-aib",
     "cfg-notifications",
     "cfg-compte",
     "cfg-modules",
     "cfg-systeme",
     "cfg-poste",
+    "cfg-synchronisation",
     "cfg-pair",
     "cfg-smtp",
     "cfg-sms"
@@ -697,7 +705,8 @@
     "aide_comptable",
     "reception",
     "agentadmin",
-    "laborantin"
+    "laborantin",
+    "infirmier"
    ],
    "ecrans": [
     "imp-accueil",
@@ -725,7 +734,8 @@
     "imp-couvertures-assurance",
     "imp-immobilisations",
     "imp-budgets",
-    "imp-courriers"
+    "imp-courriers",
+    "imp-releves-temperature"
    ]
   },
   {
@@ -741,7 +751,10 @@
    ],
    "ecrans": [
     "mere-supervision",
+    "mere-synchronisation",
     "mere-appareils",
+    "mere-demandes-acces",
+    "mere-reprise-poste",
     "mere-conflits",
     "mere-a-traiter",
     "mere-journal-operations",
@@ -764,6 +777,7 @@
     "mere-journal-technique",
     "mere-sauvegardes",
     "mere-cle-clinique",
+    "mere-cle-restauration",
     "mere-integrite",
     "mere-reinit"
    ]
@@ -781,7 +795,9 @@
    ],
    "ecrans": [
     "mere-relais",
-    "mere-indicateurs"
+    "mere-indicateurs",
+    "mere-sms-passerelle",
+    "mere-sms-journal"
    ]
   },
   {
@@ -914,6 +930,10 @@
     "dash-chirurgien",
     "dash-anesthesiste",
     "dash-aide-comptable",
+    "dash-responsable-radiologie",
+    "dash-sage-femme",
+    "dash-responsable-assurance",
+    "dash-responsable-bloc",
     "dash-maternite",
     "dash-patient"
    ]
@@ -3372,6 +3392,71 @@
    ]
   },
   {
+   "id": "m8-sessions-caisse",
+   "label": "Sessions de caisse",
+   "icone": "clock",
+   "module": "M8",
+   "moduleLabel": "Facturation & Caisse",
+   "domaine": "Finances",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "caissier",
+    "comptable",
+    "da",
+    "stock",
+    "dm",
+    "admin",
+    "direction"
+   ]
+  },
+  {
+   "id": "m8-remboursements-caisse",
+   "label": "Bons de retour et remboursements",
+   "icone": "hand-coins",
+   "module": "M8",
+   "moduleLabel": "Facturation & Caisse",
+   "domaine": "Finances",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "caissier",
+    "comptable",
+    "da",
+    "stock",
+    "dm",
+    "admin",
+    "direction"
+   ]
+  },
+  {
+   "id": "m8-parametres-caisse",
+   "label": "Paramètres de caisse",
+   "icone": "settings-2",
+   "module": "M8",
+   "moduleLabel": "Facturation & Caisse",
+   "domaine": "Finances",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "parGeste": "regler_coupures_caisse",
+   "parGesteEcriture": true,
+   "roles": [
+    "caissier",
+    "comptable",
+    "da",
+    "stock",
+    "dm",
+    "admin",
+    "direction"
+   ]
+  },
+  {
    "id": "m8-operations",
    "label": "Opérations de caisse",
    "icone": "scroll-text",
@@ -4112,6 +4197,42 @@
    "id": "m12-baseline-2025",
    "label": "Baseline 2025",
    "icone": "history",
+   "module": "M12",
+   "moduleLabel": "Comptabilité SYSCOHADA",
+   "domaine": "Finances",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "comptable",
+    "da",
+    "admin",
+    "direction"
+   ]
+  },
+  {
+   "id": "m12-liasse-import",
+   "label": "Import de la liasse fiscale",
+   "icone": "file-up",
+   "module": "M12",
+   "moduleLabel": "Comptabilité SYSCOHADA",
+   "domaine": "Finances",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "comptable",
+    "da",
+    "admin",
+    "direction"
+   ]
+  },
+  {
+   "id": "m12-aib",
+   "label": "Acompte sur impôt (AIB)",
+   "icone": "percent",
    "module": "M12",
    "moduleLabel": "Comptabilité SYSCOHADA",
    "domaine": "Finances",
@@ -5624,6 +5745,23 @@
    ]
   },
   {
+   "id": "cfg-fiches-aide",
+   "label": "Fiches d’aide de l’assistant",
+   "icone": "book-open-text",
+   "module": "CFG",
+   "moduleLabel": "Configuration Clinique",
+   "domaine": "Système",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "admin",
+    "da",
+    "direction"
+   ]
+  },
+  {
    "id": "cfg-certificats",
    "label": "Certificats médicaux",
    "icone": "file-badge",
@@ -5743,6 +5881,26 @@
    ]
   },
   {
+   "id": "cfg-validations-aib",
+   "label": "Validations de l’AIB",
+   "icone": "percent",
+   "module": "CFG",
+   "moduleLabel": "Configuration Clinique",
+   "domaine": "Système",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "admin",
+    "da",
+    "direction",
+    "comptable",
+    "aide_comptable",
+    "assistant_comptable"
+   ]
+  },
+  {
    "id": "cfg-notifications",
    "label": "Notifications",
    "icone": "bell",
@@ -5827,6 +5985,22 @@
    ]
   },
   {
+   "id": "cfg-synchronisation",
+   "label": "Synchronisation",
+   "icone": "refresh-cw",
+   "module": "CFG",
+   "moduleLabel": "Configuration Clinique",
+   "domaine": "Système",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "admin",
+    "da"
+   ]
+  },
+  {
    "id": "cfg-pair",
    "label": "Échanges entre postes (mode pair)",
    "icone": "git-compare-arrows",
@@ -5891,6 +6065,7 @@
     "admin",
     "direction",
     "da",
+    "infirmier",
     "laborantin",
     "stock",
     "comptable",
@@ -5915,6 +6090,7 @@
     "admin",
     "direction",
     "da",
+    "infirmier",
     "laborantin",
     "stock",
     "comptable",
@@ -6402,6 +6578,25 @@
    ]
   },
   {
+   "id": "imp-releves-temperature",
+   "label": "Importation d’une fiche de température",
+   "icone": "thermometer",
+   "module": "IMP",
+   "moduleLabel": "Importation de données",
+   "domaine": "Système",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "jeuImport": "releves-temperature",
+   "roles": [
+    "admin",
+    "direction",
+    "da",
+    "infirmier"
+   ]
+  },
+  {
    "id": "hub-mere",
    "label": "Exploitation de la synchronisation",
    "icone": "refresh-cw",
@@ -6434,9 +6629,57 @@
    ]
   },
   {
+   "id": "mere-synchronisation",
+   "label": "Synchronisation",
+   "icone": "refresh-cw",
+   "module": "MERE",
+   "moduleLabel": "Exploitation de la synchronisation",
+   "domaine": "Poste mère",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "admin",
+    "da"
+   ]
+  },
+  {
    "id": "mere-appareils",
    "label": "Appareils et appairage",
    "icone": "monitor-smartphone",
+   "module": "MERE",
+   "moduleLabel": "Exploitation de la synchronisation",
+   "domaine": "Poste mère",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "admin",
+    "da"
+   ]
+  },
+  {
+   "id": "mere-demandes-acces",
+   "label": "Demandes d’accès",
+   "icone": "user-plus",
+   "module": "MERE",
+   "moduleLabel": "Exploitation de la synchronisation",
+   "domaine": "Poste mère",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "admin",
+    "da"
+   ]
+  },
+  {
+   "id": "mere-reprise-poste",
+   "label": "Reprise d’un poste",
+   "icone": "arrow-left-right",
    "module": "MERE",
    "moduleLabel": "Exploitation de la synchronisation",
    "domaine": "Poste mère",
@@ -6578,6 +6821,22 @@
    ]
   },
   {
+   "id": "mere-cle-restauration",
+   "label": "Restaurer la clé de la clinique",
+   "icone": "key-square",
+   "module": "MERE",
+   "moduleLabel": "Sécurité et continuité",
+   "domaine": "Poste mère",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "admin",
+    "da"
+   ]
+  },
+  {
    "id": "mere-integrite",
    "label": "Intégrité et altérations",
    "icone": "shield-alert",
@@ -6629,6 +6888,38 @@
    "id": "mere-indicateurs",
    "label": "Indicateurs publiés",
    "icone": "eye-off",
+   "module": "MERE",
+   "moduleLabel": "Liaison avec le relais",
+   "domaine": "Poste mère",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "admin",
+    "da"
+   ]
+  },
+  {
+   "id": "mere-sms-passerelle",
+   "label": "Passerelle SMS manuelle",
+   "icone": "send",
+   "module": "MERE",
+   "moduleLabel": "Liaison avec le relais",
+   "domaine": "Poste mère",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "admin",
+    "da"
+   ]
+  },
+  {
+   "id": "mere-sms-journal",
+   "label": "Journal des SMS manuels",
+   "icone": "scroll-text",
    "module": "MERE",
    "moduleLabel": "Liaison avec le relais",
    "domaine": "Poste mère",
@@ -7069,7 +7360,8 @@
     "da",
     "direction",
     "admin",
-    "surveillant"
+    "surveillant",
+    "sage_femme"
    ]
   },
   {
@@ -7586,6 +7878,78 @@
    ]
   },
   {
+   "id": "dash-responsable-radiologie",
+   "label": "Responsable Radiologie",
+   "icone": "scan-line",
+   "module": "DASH",
+   "moduleLabel": "Tableaux de bord par poste",
+   "domaine": "Pilotage",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "responsable_radiologie",
+    "admin",
+    "da",
+    "direction"
+   ]
+  },
+  {
+   "id": "dash-sage-femme",
+   "label": "Responsable Maternité",
+   "icone": "baby",
+   "module": "DASH",
+   "moduleLabel": "Tableaux de bord par poste",
+   "domaine": "Pilotage",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "sage_femme",
+    "admin",
+    "da",
+    "direction"
+   ]
+  },
+  {
+   "id": "dash-responsable-assurance",
+   "label": "Responsable Assurance",
+   "icone": "shield-check",
+   "module": "DASH",
+   "moduleLabel": "Tableaux de bord par poste",
+   "domaine": "Pilotage",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "responsable_assurance",
+    "admin",
+    "da",
+    "direction"
+   ]
+  },
+  {
+   "id": "dash-responsable-bloc",
+   "label": "Responsable Bloc Opératoire",
+   "icone": "slice",
+   "module": "DASH",
+   "moduleLabel": "Tableaux de bord par poste",
+   "domaine": "Pilotage",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": [
+    "responsable_bloc",
+    "admin",
+    "dm",
+    "direction"
+   ]
+  },
+  {
    "id": "dash-maternite",
    "label": "Maternité",
    "icone": "baby",
@@ -7763,6 +8127,162 @@
    "standalone": false,
    "universel": false,
    "servant": null,
+   "roles": "*"
+  },
+  {
+   "id": "sup-assistant",
+   "label": "Assistant",
+   "icone": "sparkles",
+   "module": "SUP",
+   "moduleLabel": "Aide & assistance",
+   "domaine": "Système",
+   "hub": false,
+   "standalone": false,
+   "universel": false,
+   "servant": null,
+   "roles": "*"
+  },
+  {
+   "id": "m8-facture-fiche",
+   "label": "Fiche facture",
+   "icone": "receipt-text",
+   "module": "M8",
+   "moduleLabel": "Facturation & Caisse",
+   "domaine": "Finances",
+   "hub": false,
+   "standalone": true,
+   "universel": false,
+   "servant": "m8-factures",
+   "roles": "*"
+  },
+  {
+   "id": "m7-facture-fournisseur-fiche",
+   "label": "Fiche facture fournisseur",
+   "icone": "receipt-text",
+   "module": "M7",
+   "moduleLabel": "Achats & Fournisseurs",
+   "domaine": "Logistique",
+   "hub": false,
+   "standalone": true,
+   "universel": false,
+   "servant": "m7-factures-fournisseurs",
+   "roles": "*"
+  },
+  {
+   "id": "m7-fournisseur-fiche",
+   "label": "Fiche fournisseur",
+   "icone": "truck",
+   "module": "M7",
+   "moduleLabel": "Achats & Fournisseurs",
+   "domaine": "Logistique",
+   "hub": false,
+   "standalone": true,
+   "universel": false,
+   "servant": "m7-fournisseurs",
+   "roles": "*"
+  },
+  {
+   "id": "m9-compagnie-fiche",
+   "label": "Fiche compagnie d’assurance",
+   "icone": "building-2",
+   "module": "M9",
+   "moduleLabel": "Assurances & Créances",
+   "domaine": "Finances",
+   "hub": false,
+   "standalone": true,
+   "universel": false,
+   "servant": "m9-compagnies",
+   "roles": "*"
+  },
+  {
+   "id": "m6-produit-fiche",
+   "label": "Fiche médicament / produit",
+   "icone": "pill",
+   "module": "M6",
+   "moduleLabel": "Pharmacie & Stocks",
+   "domaine": "Logistique",
+   "hub": false,
+   "standalone": true,
+   "universel": false,
+   "servant": "m6-produits",
+   "roles": "*"
+  },
+  {
+   "id": "cfg-acte-fiche",
+   "label": "Fiche acte / prestation",
+   "icone": "stethoscope",
+   "module": "CFG",
+   "moduleLabel": "Configuration Clinique",
+   "domaine": "Système",
+   "hub": false,
+   "standalone": true,
+   "universel": false,
+   "servant": "cfg-tarifs",
+   "roles": "*"
+  },
+  {
+   "id": "m1-piece-fiche",
+   "label": "Fiche certificat / attestation",
+   "icone": "file-badge",
+   "module": "M1",
+   "moduleLabel": "Patients & Dossier médical",
+   "domaine": "Soins",
+   "hub": false,
+   "standalone": true,
+   "universel": false,
+   "servant": "m1-pieces",
+   "roles": "*"
+  },
+  {
+   "id": "m5-resultat-fiche",
+   "label": "Fiche résultat de laboratoire",
+   "icone": "flask-conical",
+   "module": "M5",
+   "moduleLabel": "Laboratoire",
+   "domaine": "Soins",
+   "hub": false,
+   "standalone": true,
+   "universel": false,
+   "servant": "m5-resultats",
+   "roles": "*"
+  },
+  {
+   "id": "m14-soignant-fiche",
+   "label": "Fiche prescripteur / exécutant",
+   "icone": "user-round-cog",
+   "module": "M14",
+   "moduleLabel": "Sécurité & Utilisateurs",
+   "domaine": "Système",
+   "hub": false,
+   "standalone": true,
+   "universel": false,
+   "servant": "m14-soignants",
+   "roles": "*"
+  },
+  {
+   "id": "cfg-analyse-fiche",
+   "label": "Fiche analyse",
+   "icone": "flask-conical",
+   "module": "CFG",
+   "moduleLabel": "Configuration Clinique",
+   "domaine": "Système",
+   "hub": false,
+   "standalone": true,
+   "universel": false,
+   "servant": "cfg-tarifs",
+   "roles": "*"
+  },
+  {
+   "id": "m12-compte-fiche",
+   "label": "Fiche compte comptable",
+   "icone": "book-open",
+   "module": "M12",
+   "moduleLabel": "Comptabilité SYSCOHADA",
+   "domaine": "Finances",
+   "hub": false,
+   "standalone": true,
+   "universel": false,
+   "servant": "m12-plan-comptable",
    "roles": "*"
   },
   {

@@ -325,7 +325,7 @@ void main() {
       await toucherM14(t, find.widgetWithText(BoutonSigh, 'Enregistrer').last);
       final dso = m.collection('objectifsPilotage').actives.firstWhere((o) => o['id'] == 'dso');
       expect(dso['cible'], 40);
-      expect(dso['aValider'], false, reason: 'le profil de la famille valide en enregistrant (lot L1)');
+      expect(dso['aValider'], false, reason: 'le profil de la famille valide en enregistrant');
       expect(dso['valideLe'], isNotNull);
       final j = m.collection('audit').toutes.first;
       expect([j['action'], j['reference']], ['Validation', 'dso'], reason: 'UNE ligne de journal en tête (le journal est plafonné à 400 : on lit la tête, pas la longueur)');
@@ -360,7 +360,7 @@ void main() {
       expect(dso['valideLe'], isNull);
       expect(find.text('À valider'), findsNWidgets(8));
     });
-    casM14('sans le droit d’éditer, la commande « Modifier » est ABSENTE (RG-13) ; la consultation reste', (t) async {
+    casM14('sans le droit d’éditer, la commande « Modifier » est ABSENTE ; la consultation reste', (t) async {
       final m = magasinComplet();
       await ouvrirM14(t, m, 'm12-tableau-decisionnel', role: 'direction', donnees: donneesLectureSeule('direction', 'm12-tableau-decisionnel'));
       await toucherM14(t, find.text('Objectifs & seuils'));
@@ -395,7 +395,7 @@ void main() {
       expect(find.text('305 jours de CA'), findsOneWidget);
       expect(find.textContaining('5 indicateur(s) au-delà du seuil d’alerte'), findsOneWidget);
     });
-    casM14('les variations « +8,4 % vs mois dernier » de la maquette étaient des constantes : elles ne sont pas portées (E1002)', (t) async {
+    casM14('les variations « +8,4 % vs mois dernier » de la maquette étaient des constantes : elles ne sont pas portées', (t) async {
       await ouvrirM14(t, magasinComplet(), 'dash-direction');
       expect(find.textContaining('vs mois dernier'), findsNothing);
     });
@@ -433,11 +433,11 @@ void main() {
   });
 
   group('dash-admin', () {
-    casM14('les quatre indicateurs de la maquette ; la journalisation compte 400 actions (RG-12)', (t) async {
+    casM14('les quatre indicateurs de la maquette ; la journalisation compte 400 actions', (t) async {
       await ouvrirM14(t, magasinComplet(), 'dash-admin');
       expect(find.text('44'), findsWidgets);
       expect(find.text('400'), findsOneWidget);
-      expect(find.text('RG-12 — aucune action anonyme'), findsOneWidget);
+      expect(find.text('Aucune action anonyme'), findsOneWidget);
       expect(find.text('Aujourd’hui'), findsOneWidget);
     });
     casM14('une tentative de connexion refusée est le signal vu en premier ; sans tentative, la phrase le dit', (t) async {

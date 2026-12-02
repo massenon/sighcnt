@@ -7,6 +7,7 @@ import 'package:sigh_sync/sigh_sync.dart' show ErreurFichier, StockageFichiers;
 import '../core/service_parametres.dart';
 import 'fichiers_poste.dart';
 import 'magasin.dart';
+import 'moteur_tesseract.dart';
 
 /// LA LECTURE OCR DES SCANS AU POSTE, PRÉPARÉE (lot OCR-prep, portage de `modules/fichiers-ocr.js` de la maquette) : AUCUN moteur choisi, AUCUN moteur livré, AUCUNE qualité promise.
 ///
@@ -71,7 +72,7 @@ class OcrPoste extends ChangeNotifier {
     magasin.collection(ocrLectures).garder((op, f) {
       final existantes = magasin.collection(ocrLectures).toutes;
       if (op == 'modifier') return 'Une lecture OCR est IMMUABLE : une relance AJOUTE une version datée, elle ne réécrit pas l’ancienne.';
-      if (op == 'archiver') return 'Une lecture OCR ne s’archive pas : elle reste lisible (RG-14), une nouvelle lecture devient la version courante.';
+      if (op == 'archiver') return 'Une lecture OCR ne s’archive pas : elle reste lisible, une nouvelle lecture devient la version courante.';
       if (op == 'inserer') {
         final nonSignee = ocrMotifCorrectionNonSignee(f);
         if (nonSignee != null) return nonSignee;
@@ -128,6 +129,29 @@ class OcrPoste extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Cherche Tesseract sur ce poste (`{app}\ocr	esseract.exe` ou le chemin réglé) et, s'il est là, l'enregistre ; la lecture démarre d'office tant que la clinique n'a rien réglé et rattrape
+  /// les scans déjà déposés. Rend la raison, dite à l'écran quand le moteur est absent (la lecture reste alors désactivée : jamais un texte inventé).
+  Future<String> detecterTesseract({String? chemin}) async {
+    final d = await MoteurTesseract.detecter(chemin: chemin);
+    raisonMoteur = d.raison;
+    final m = d.moteur;
+    if (m == null) {
+      _moteurs.remove(MoteurTesseract.idMoteur);
+      notifyListeners();
+      return d.raison;
+    }
+    enregistrer(m);
+    if (pret) {
+      reprendre();
+      balayer();
+      demarrer();
+    }
+    return d.raison;
+  }
+
+  /// La dernière raison de la détection du moteur local (vide : pas encore cherché).
+  String raisonMoteur = '';
+
   void poserRendeur(RendeurPages? r) => _rendeur = r;
   Map<String, MoteurOcr> get moteurs => Map.unmodifiable(_moteurs);
   bool get moteurInstalle => _moteurs.isNotEmpty;
@@ -142,6 +166,19 @@ class OcrPoste extends ChangeNotifier {
 
   /// Le réglage de clinique, lu de la base (jamais du code). Non reçu : les valeurs du défaut, `regle` faux, et l'état des pièces le DIT (jamais « désactivé » en silence).
   ReglageOcr get reglage {
+    final s = _reglageStocke;
+    // DÉFAUT DE POSTE (parité avec la clinique sœur) : tant que personne n'a posé de réglage (aucune version `ocr.*` datée) et que le moteur Tesseract est détecté sur CE poste, la lecture est
+    // ACTIVE ; sans moteur elle reste désactivée et le dit. Un réglage posé à la mère (daté, motivé) l'emporte toujours, y compris pour désactiver. À valider par la Direction.
+    final t = _moteurs[MoteurTesseract.idMoteur];
+    if (!s.regle && t != null) return ReglageOcr(actif: true, moteur: MoteurTesseract.idMoteur, langue: s.langue, delaiMs: s.delaiMs);
+    return s;
+  }
+
+  /// Vrai quand aucun réglage n'est posé et que le moteur local est là : la lecture tourne sur le défaut de poste (l'écran le dit).
+  bool get defautDePoste => !_reglageStocke.regle && _moteurs.containsKey(MoteurTesseract.idMoteur);
+
+  /// Le réglage tel qu'il est ENREGISTRÉ en base (sans le défaut de poste).
+  ReglageOcr get _reglageStocke {
     if (!reglageRecu) return const ReglageOcr();
     final p = _parametres, d = _aujourdhui;
     final moteur = '${p.valeur(ocrCleMoteur, d) ?? ''}';
@@ -192,7 +229,7 @@ class OcrPoste extends ChangeNotifier {
     try {
       // Un poste qui n'a pas encore le semis (poste autonome, jamais rattaché) le sème : version 0 identique partout. Un fileul ne le peut pas : la garde le refuse.
       if (!reglageRecu) p.semerDefauts();
-      final dejaLa = reglage;
+      final dejaLa = _reglageStocke;
       final courant = <String, Object?>{ocrCleActif: dejaLa.actif, ocrCleMoteur: dejaLa.moteur ?? '', ocrCleLangue: dejaLa.langue, ocrCleDelai: dejaLa.delaiMs};
       for (final e in voulu.entries) {
         if (courant[e.key] == e.value) continue;
@@ -241,12 +278,12 @@ class OcrPoste extends ChangeNotifier {
         moteurInstalle: moteurInstalle,
         actif: r.actif,
         moteurActif: moteurActif != null,
-        reglageRecu: reglageRecu);
+        reglageRecu: reglageRecu || defautDePoste);
   }
 
   // --- correction signée ----------------------------------------------------------------------------------------------------------------------------
 
-  bool _zoneLue(String famille, String? type, String role) => famille != 'patient' || docPeutVoir(type, role).autorise;
+  bool _zoneLue(String famille, String? type, String role) => famille != 'patient' || fp.peutLireType(role, type);
 
   /// La commande « Corriger le texte lu » est-elle OFFERTE ? ABSENTE sinon, jamais grisée : écrire sur l'écran de la pièce, lire la zone du scan, détenir le geste réservé, pas de couche texte.
   bool correctionPossible(Map<String, Object?> fichier, {required bool peutDeposer, required String famille, String? type}) {
@@ -412,7 +449,7 @@ class OcrPoste extends ChangeNotifier {
       _ecartes.add(sha);
       return const ResultatFileOcr.ok(ecarte: 'SESSION_REQUISE');
     }
-    final refusDroit = fichierRefusDroit(role: role, famille: famille, geste: 'voir', type: type, droitEcran: droitDe(role, fichierEcranDeFamille(famille)));
+    final refusDroit = fichierRefusDroit(role: role, famille: famille, geste: 'voir', type: type, droitEcran: droitDe(role, fichierEcranDeFamille(famille)), peutLire: fp.peutLireType);
     if (refusDroit != null) {
       _ecartes.add(sha);
       return ResultatFileOcr.ok(ecarte: refusDroit.code);

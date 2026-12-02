@@ -9,9 +9,18 @@ import 'package:sigh_poste/donnees/magasin.dart';
 import 'package:sigh_poste/impression/apercu.dart';
 import 'package:sigh_poste/kit/kit.dart';
 import 'package:sigh_poste/main.dart';
+import 'package:sigh_poste/modules/m3/hos_chambres.dart';
 
 import 'aide_polices.dart';
 import 'parite/extracteur.dart';
+
+/// Le RÉFÉRENTIEL de prix du jeu livré (la journée d'hospitalisation est une prestation, `HO01` à `HO03`) et la nomenclature des types de chambre : sans eux, la journée n'a PAS de prix
+/// (« à valider »), le domaine n'en portant plus aucun (parité SIGH-CBG, lot TFIN, T7).
+Map<String, Iterable<Fiche>> prixDuJeu() => {
+      for (final n in const ['tarifs', 'versionsTarif'])
+        n: [for (final x in (jsonDecode(File('test/fixtures/jeu_demo/$n.json').readAsStringSync()) as List)) (x as Map).cast<String, Object?>()]
+    };
+Map<String, Object?> nomenclatureChambres() => {'typesChambre': (jsonDecode(File('test/fixtures/jeu_demo/referentiels.json').readAsStringSync()) as Map)['typesChambre']};
 
 /// `m3-chambres` : l'écran rejoue les vecteurs de la maquette (registre d'admissions du vecteur → KPI, lignes, état imprimé) et sa parité N1 est
 /// mesurée contre la fiche extraite.
@@ -41,9 +50,15 @@ void main() {
   setUp(() => ImpressionPoste.enregistrer = (pdf, nom) async => '/faux/$nom.pdf');
   tearDown(ToastsSigh.viderPourTests);
 
+  test('sans prix de journée au référentiel, le lit n\'a PAS de tarif (null, « à valider »), jamais un prix d\'origine recopié (T7)', () {
+    final lignes = EcranChambres.lignes(const []);
+    expect(lignes, isNotEmpty);
+    expect(lignes.every((l) => l['tarif'] == null), isTrue);
+  });
+
   testWidgets('m3-chambres : KPI et lignes identiques à la maquette sur son registre d’admissions', (t) async {
     final a = (vecteurs['admissions'] as Map).cast<String, Object?>();
-    final m = Magasin({'admissions': [for (final x in liste(a['etatFinal'])) {...x}], 'audit': const []}, 'POSTE');
+    final m = Magasin({...prixDuJeu(), 'admissions': [for (final x in liste(a['etatFinal'])) {...x}], 'audit': const []}, 'POSTE', nomenclatureChambres());
     await ouvrir(t, m, 'm3-chambres');
     final ch = (a['chambres'] as Map).cast<String, Object?>();
     for (final k in liste(ch['kpis'])) {
@@ -51,7 +66,8 @@ void main() {
       expect(_s(w.valeur), _s(k['valeur']), reason: '${k['libelle']}');
       expect(_s(w.indice), _s(k['indice']), reason: 'indice ${k['libelle']}');
     }
-    final lignes = ((ch['tableaux'] as List).single as Map)['lignes'] as List;
+    
+    final lignes = [for (final l in ((ch['tableaux'] as List).single as Map)['lignes'] as List) (l as List).sublist(1)];
     final tab = t.widget<TableauSigh>(find.byType(TableauSigh));
     expect(tab.lignes.length, lignes.length);
     for (var i = 0; i < lignes.length; i++) {

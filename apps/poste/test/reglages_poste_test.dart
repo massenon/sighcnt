@@ -159,7 +159,7 @@ void main() {
   });
 
   // Lot R45 (reprise sighcbg) : « Ce poste » en DEUX blocs, l'activation et la santé de la synchronisation.
-  group('deux blocs : activation et santé de la synchronisation (R45)', () {
+  group('deux blocs : activation et santé de la synchronisation', () {
     final depuis = DateTime.now().subtract(const Duration(minutes: 42));
 
     testWidgets('large : les deux blocs côte à côte, l\'activation à gauche', (t) async {

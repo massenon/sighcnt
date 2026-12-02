@@ -68,7 +68,7 @@ void main() {
     final service = ServicePropositionsTarif(mere, donnees: () async => donneesNav, horloge: () => aujourdhui);
     expect(await t.runAsync(service.traiter), 1);
     final v = TarifsPoste.lire(mere).versionsDe('MG01').last;
-    expect([v['statut'], v['prixNonAssure'], v['proposeRole']], ['propose', 5400, 'direction'], reason: 'appliquée sous le RÔLE de l\'auteur (RG-12)');
+    expect([v['statut'], v['prixNonAssure'], v['proposeRole']], ['propose', 5400, 'direction'], reason: 'appliquée sous le RÔLE de l\'auteur');
     expect(mere.collection('propositionsTarif').toutes.single['etat'], 'appliquee');
     expect(await t.runAsync(service.traiter), 0, reason: 'rejeu sans effet : une demande appliquée n\'est jamais reprise');
   });

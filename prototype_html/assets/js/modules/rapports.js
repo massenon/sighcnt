@@ -383,7 +383,7 @@
         { label: 'Utilisateurs distincts', value: C.num(Object.keys(C.groupBy(rows, 'utilisateur')).length), icon: 'users', tone: 'neutral' },
       ]));
 
-      host.appendChild(K.note('Chaque édition est journalisée avec son <strong>identifiant unique de document</strong>, l’utilisateur générateur et l’horodatage, conformément à l’exigence de traçabilité (RG-12).', { tone: 'info' }));
+      host.appendChild(K.note('Chaque édition est journalisée avec son <strong>identifiant unique de document</strong>, l’utilisateur générateur et l’horodatage, conformément à l’exigence de traçabilité.', { tone: 'info' }));
 
       host.appendChild(U.dataTable({
         title: 'Journal des éditions', rows: rows, exportName: 'historique-editions', pageSize: 20,

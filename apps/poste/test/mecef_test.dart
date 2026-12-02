@@ -86,12 +86,12 @@ void main() {
     expect(find.text(nombre(tous)), findsWidgets);
     await toucher(t, find.byTooltip('Imprimer la facture normalisée').first);
     expect(find.text('Facture de vente — normalisée'), findsWidgets);
-    expect(find.textContaining('Code MECeF / DGI'), findsWidgets);
+    expect(find.textContaining('Code MECeF :'), findsWidgets);
     expect(find.textContaining('NET À PAYER'), findsWidgets);
     expect(find.textContaining('DEMO : pièce non normalisée'), findsNothing);
   });
 
-  cas('facture non normalisée : le bandeau DEMO, jamais un faux code (E2299)', (t) async {
+  cas('facture non normalisée : le bandeau DEMO, jamais un faux code', (t) async {
     final m = magasin();
     final fac = norm(m, 'en_attente').first;
     m.collection('factures').mettreAJour(fac['id'], {'date': '2099-01-01'});
@@ -99,8 +99,8 @@ void main() {
     await toucher(t, find.byTooltip('Imprimer la facture normalisée').first);
     expect(find.text('Facture de vente — normalisée'), findsWidgets);
     expect(find.textContaining('DEMO : pièce non normalisée'), findsWidgets);
-    expect(find.textContaining('Code MECeF / DGI'), findsNothing);
-    expect(find.textContaining('MECeF NIM'), findsNothing);
+    expect(find.textContaining('Code MECeF :'), findsNothing);
+    expect(find.textContaining('NIM-TC'), findsNothing);
   });
 
   test('la pièce imprimée : bloc fiscal seulement si normalisée, nom de l\'acheteur et simulation dits', () {
@@ -111,23 +111,35 @@ void main() {
         utilisateur: 'T', edite: aujourdhui, reference: 'R');
     List<String> textes(PieceA4 pc) => [
           for (final b in pc.blocs)
-            if (b is BlocTexte) b.texte
+            if (b is BlocTexte) b.texte else if (b is BlocCadreFiscal) ...[b.titre, ...b.lignes.map((l) => l.startsWith('Code MECeF') ? 'Code MECeF / DGI' : l)]
         ];
     final ok = piece({...base, 'acheteurNom': 'Clinique X', 'mecefSimule': true});
     expect(textes(ok), contains('Code MECeF / DGI'));
-    expect(textes(ok).any((x) => x.contains('n’est pas un numéro fiscal')), isTrue);
+    expect(ok.blocs.whereType<BlocCadreFiscal>().any((b) => b.echantillon), isTrue);
     expect(ok.cartouche.any((c) => c.$1 == 'Nom de l’acheteur' && c.$2 == 'Clinique X'), isTrue);
+    // Bloc client du modèle : adresse et téléphone du dossier, absents si inconnus.
+    final avecPat = pieceFactureNormalisee(base, p, patient: {'adresse': 'Kantaborifa', 'telephone': '95000000'}, utilisateur: 'T', edite: aujourdhui, reference: 'R');
+    expect(avecPat.cartouche, containsAll([('Adresse', 'Kantaborifa'), ('Téléphone', '95000000')]));
+    expect(ok.cartouche.any((c) => c.$1 == 'Adresse' || c.$1 == 'Téléphone'), isFalse);
+    final modele = piece({...base, 'patientCode': 'CNT/7/26', 'vendeur': 'Caissier Test'});
+    expect(modele.cartouche, containsAll([('Réf. client', 'CNT/7/26'), ('Vendeur', 'Caissier Test')]));
+    expect(piece({...base}..remove('vendeur')).cartouche.any((c) => c.$1 == 'Vendeur'), isFalse);
     for (final statut in ['en_attente', 'a_verifier', 'rejete', 'expiree']) {
       final nok = piece({...base, 'statutMecef': statut});
       expect(textes(nok), isNot(contains('Code MECeF / DGI')), reason: statut);
       expect(textes(nok), contains('DEMO : pièce non normalisée'), reason: statut);
     }
+    // Pied du modèle : coordonnées bancaires de la clinique, seulement si l'identité de la date en porte (jamais inventées).
+    expect(textes(ok).any((t) => t.startsWith('Coordonnées bancaires')), isFalse, reason: 'vide par défaut : rien d\'imprimé');
+    final banque = pieceFactureNormalisee(base, p,
+        utilisateur: 'T', edite: aujourdhui, reference: 'R', identite: IdentiteImprimee.depuisFiche({'coordonneesBancaires': 'Banque X, guichet 01, compte 0001'}));
+    expect(textes(banque), contains('Coordonnées bancaires : Banque X, guichet 01, compte 0001'));
     // Un état « normalisée » sans numéro n'imprime pas de bloc fiscal.
     final sansNumero = piece({...base}..remove('numeroMecef'));
     expect(textes(sansNumero), isNot(contains('Code MECeF / DGI')));
   });
 
-  cas('synchroniser : sans adaptateur configuré (lot L3), refus nommé, AUCUN tirage ni numéro fabriqué, les ventes restent en attente',
+  cas('synchroniser : sans adaptateur configuré, refus nommé, AUCUN tirage ni numéro fabriqué, les ventes restent en attente',
       (t) async {
     final m = magasin();
     final att = norm(m, 'en_attente');
@@ -253,7 +265,7 @@ void main() {
     expect(ifuImprime({...f, 'ifuClient': '3201912345678'}, p), '3201912345678');
   });
 
-  cas('avoir MECeF : émis SANS numéro fiscal (aucun adaptateur, lot L3), en attente de certification, référence en série annuelle, annulable', (t) async {
+  cas('avoir MECeF : émis SANS numéro fiscal (aucun adaptateur), en attente de certification, référence en série annuelle, annulable', (t) async {
     final m = magasin();
     final f = norm(m, 'valide').first;
     await ouvrir(t, m, 'mecef-avoirs');
@@ -284,16 +296,16 @@ void main() {
     expect(find.byType(BoutonSigh).evaluate().where((e) => (e.widget as BoutonSigh).libelle.startsWith('Émettre') || (e.widget as BoutonSigh).libelle == 'Transmettre'), isEmpty);
   });
 
-  cas('configuration : l\'enregistrement est journalisé (RG-12) et dit ce qu\'il ne fait pas encore', (t) async {
+  cas('configuration : aucune saisie « journalisée, non appliquée » ; le bouton renvoie aux paramètres fiscaux, où l’identité se modifie', (t) async {
     final m = magasin();
     await ouvrir(t, m, 'mecef-config');
     expect(find.text('Régime de TVA'), findsWidgets);
-    await toucher(t, find.widgetWithText(BoutonSigh, 'Enregistrer les paramètres'));
-    expect(m.collection('audit').toutes.any((e) => e['entite'] == 'ConfigurationFiscale'), isTrue);
-    expect(find.textContaining('Le prototype simule les échanges avec le dispositif fiscal'), findsOneWidget);
+    expect(find.widgetWithText(BoutonSigh, 'Enregistrer les paramètres'), findsNothing);
+    expect(find.widgetWithText(BoutonSigh, 'Modifier les paramètres fiscaux'), findsOneWidget);
+    expect(find.textContaining('non appliquée'), findsNothing);
   });
 
-  cas('configuration : le mode de certification (boîtier par défaut), la bascule e-MECeF versionnée et « non configuré, dossier d\'interface DGI requis » (lot L3)', (t) async {
+  cas('configuration : le mode de certification (boîtier par défaut), la bascule e-MECeF versionnée et « non configuré, dossier d\'interface DGI requis »', (t) async {
     final m = magasin();
     await ouvrir(t, m, 'mecef-config');
     expect(find.text('Mode de certification'), findsWidgets);

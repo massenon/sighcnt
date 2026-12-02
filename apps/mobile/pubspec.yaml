@@ -19,9 +19,12 @@ dependencies:
   flutter_secure_storage: any   # clé de base et clé de clinique dans le coffre du système
   local_auth: any               # PIN / biométrie
   firebase_messaging: any       # réveil seulement, aucune donnée de santé dans la notification
+  path_provider: any            # dossier privé de l'application : la base du téléphone n'est jamais ouvrable par un chemin relatif sur Android
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: any
 flutter:
   uses-material-design: true
+  assets:
+    - assets/droits/

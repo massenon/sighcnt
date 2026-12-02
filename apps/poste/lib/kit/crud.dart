@@ -3,10 +3,12 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../donnees/magasin.dart';
 import '../shell/contexte_ecran.dart';
+import 'accord.dart';
 import 'bouton.dart';
 import 'carte.dart';
 import 'modale.dart';
 import 'onglets.dart';
+import 'suppression_definitive.dart';
 import 'tableau.dart';
 import 'toast.dart';
 import 'ton.dart';
@@ -147,14 +149,14 @@ class _CrudSighState extends State<CrudSigh> {
       lignes: lignes,
       filtres: widget.filtres,
       taillePage: widget.taillePage,
-      selectionnable: !archive,
+      selectionnable: !archive || peutSuppressionDefinitive(c),
       nomExport: widget.collection.nom,
       triInitial: widget.triInitial,
       sensInitial: widget.sensInitial,
-      libelleRecherche: 'Rechercher un ${widget.entite}…',
+      libelleRecherche: rechercherEntite(widget.entite),
       messageVide: archive
           ? 'Aucun enregistrement archivé.'
-          : 'Aucun ${widget.entite} enregistré.',
+          : aucuneEntiteEnregistree(widget.entite),
       indiceVide: archive
           ? null
           : 'Utiliser le bouton « Nouveau » pour créer le premier enregistrement.',
@@ -168,14 +170,8 @@ class _CrudSighState extends State<CrudSigh> {
               onPressed: () => c.aller(widget.creerVers!)),
       ],
       actionsGroupe: archive
-          ? null
+          ? actionsGroupeSuppressionDefinitive(ctx, c, widget.collection)
           : (context, sel, effacer) => [
-                BoutonSigh(
-                    libelle: 'Imprimer la sélection',
-                    icone: LucideIcons.printer,
-                    taille: TailleBouton.sm,
-                    variante: VarianteBouton.secondaire,
-                    onPressed: () {}),
                 if (c.droit.annuler && !widget.readonly)
                   BoutonSigh(
                       libelle: 'Archiver',
@@ -198,6 +194,7 @@ class _CrudSighState extends State<CrudSigh> {
                       ToastsSigh.afficher(ctx, 'Enregistrement restauré.',
                           type: TypeToast.succes);
                     }),
+              if (peutSuppressionDefinitive(c)) boutonLigneSuppressionDefinitive(ctx, widget.collection, f),
             ]
           : [
               BoutonIcone(

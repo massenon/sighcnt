@@ -53,17 +53,17 @@ void main() {
     expect(find.text('H00006'), findsNothing, reason: 'l\'admission archivée n\'est pas au registre');
   });
 
-  cas('tiroir : le solde dû (RG-06) est annoncé, une situation apurée aussi, une admission sortie n\'en parle pas', (t) async {
+  cas('tiroir : le solde dû est annoncé, une situation apurée aussi, une admission sortie n\'en parle pas', (t) async {
     await ouvrir(t, magasinEssai(), 'm3-admissions');
     await toucher(t, find.text('H00001'));
-    expect(sansEspaces(carte(adm()['tiroirSolde'])['texte']).contains(sansEspaces('RG-06 — Reste à régler : 7 500 FCFA avant finalisation de la sortie.')), isTrue,
+    expect(sansEspaces(carte(adm()['tiroirSolde'])['texte']).contains(sansEspaces('Reste à régler : 7 500 FCFA avant finalisation de la sortie.')), isTrue,
         reason: 'la phrase attendue est bien celle de la maquette');
-    expect(affiche(t, 'RG-06 — Reste à régler : 7 500 FCFA avant finalisation de la sortie.'), isTrue);
+    expect(affiche(t, 'Reste à régler : 7 500 FCFA avant finalisation de la sortie.'), isTrue);
     expect(find.widgetWithText(BoutonSigh, 'Modifier'), findsOneWidget);
     expect(find.widgetWithText(BoutonSigh, 'Archiver'), findsOneWidget);
     await fermerDessus(t);
     await toucher(t, find.text('H00002'));
-    expect(affiche(t, 'RG-06 — Situation financière apurée.'), isTrue);
+    expect(affiche(t, 'Situation financière apurée.'), isTrue);
     expect(affiche(t, 'Reste à régler'), isFalse);
     await fermerDessus(t);
     await toucher(t, find.text('H00003'));
@@ -89,7 +89,7 @@ void main() {
     expect(find.text('Ce champ est obligatoire.'), findsOneWidget);
   });
 
-  cas('création complète : fiche identique à celle de la maquette, référence lue sur le registre (E360), deuxième création H00009', (t) async {
+  cas('création complète : fiche identique à celle de la maquette, référence lue sur le registre, deuxième création H00009', (t) async {
     final m = magasinEssai();
     await ouvrir(t, m, 'm3-admissions');
     final col = m.collection('admissions');
@@ -108,7 +108,7 @@ void main() {
       expect(f[k], attendue[k], reason: k);
     }
     expect(f['reference'], 'H00008');
-    expect(find.text('Nouveau admission créé.'), findsOneWidget);
+    expect(find.text('Nouvelle admission créée.'), findsOneWidget);
     expect(find.text('H00008'), findsWidgets, reason: 'la référence figure au toast');
     // deuxième création : la série avance (le compteur de page de la maquette redonnait H00008)
     await toucher(t, find.text('Nouveau'));
@@ -141,13 +141,13 @@ void main() {
     expect(((refus as List).single as List).single, 'Le lit A1 LIT1 est déjà occupé par TCHANE Bertine.', reason: 'même forme de message que la maquette');
   });
 
-  cas('modification : la référence reste (E360), la fiche prend le lit choisi ; un lit pris entre-temps est refusé en nommant l\'occupant, rien n\'est écrit', (t) async {
+  cas('modification : la référence reste, la fiche prend le lit choisi ; un lit pris entre-temps est refusé en nommant l\'occupant, rien n\'est écrit', (t) async {
     final m = magasinEssai();
     await ouvrir(t, m, 'm3-admissions');
     final col = m.collection('admissions');
     await toucher(t, find.text('H00001'));
     await toucher(t, find.widgetWithText(BoutonSigh, 'Modifier'));
-    expect(find.text('Modifier l’admission'), findsNothing);
+    expect(find.text('Modifier l’admission'), findsOneWidget);
     await saisir(t, 'diagnosticEntree', 'Diagnostic corrigé');
     await choisir(t, 'lit', 'A2 LIT2 — Aile A — Médecine (Standard)');
     await toucher(t, find.widgetWithText(BoutonSigh, 'Enregistrer'));
@@ -182,7 +182,7 @@ void main() {
     expect(f['dateSortie'], '2026-08-02');
   });
 
-  cas('archivage annulable : l\'admission passe aux archives, l\'annulation la rend (RG-14)', (t) async {
+  cas('archivage annulable : l\'admission passe aux archives, l\'annulation la rend', (t) async {
     final m = magasinEssai();
     await ouvrir(t, m, 'm3-admissions');
     final col = m.collection('admissions');

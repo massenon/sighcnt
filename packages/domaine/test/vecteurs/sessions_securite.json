@@ -752,14 +752,14 @@
      "",
      "Longueur minimale du mot de passe",
      "8 caractères",
-     "Politique affichée par l’écran de réinitialisation (écart E1107)",
+     "Politique affichée par l’écran de réinitialisation",
      "Appliquée : 8 caractères minimum à la création et au changement (serveur)"
     ],
     [
      "",
      "Durée de validité du mot de passe",
      "90 jours",
-     "Renouvellement à 90 jours affiché par la maquette (écart E1107)",
+     "Renouvellement à 90 jours affiché par la maquette",
      "Calculée par cet écran (mots de passe à renouveler)"
     ],
     [
@@ -794,7 +794,7 @@
      "",
      "Composition du mot de passe",
      "Majuscule, minuscule, chiffre et caractère spécial",
-     "Politique affichée par l’écran de réinitialisation (écart E1107)",
+     "Politique affichée par l’écran de réinitialisation",
      "Affichée, non appliquée par la maquette"
     ],
     [
@@ -813,7 +813,7 @@
     "unite": "caractères",
     "min": 8,
     "max": 64,
-    "source": "Politique affichée par l’écran de réinitialisation (écart E1107)",
+    "source": "Politique affichée par l’écran de réinitialisation",
     "application": "Appliquée : 8 caractères minimum à la création et au changement (serveur)"
    },
    {
@@ -822,7 +822,7 @@
     "unite": "jours",
     "min": 0,
     "max": 365,
-    "source": "Renouvellement à 90 jours affiché par la maquette (écart E1107)",
+    "source": "Renouvellement à 90 jours affiché par la maquette",
     "application": "Calculée par cet écran (mots de passe à renouveler)"
    },
    {

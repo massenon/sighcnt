@@ -4,6 +4,7 @@ import 'package:sigh_domaine/sigh_domaine.dart';
 
 import '../../core/jetons_shell.dart';
 import '../../donnees/magasin.dart';
+import '../../donnees/session_caisse_poste.dart';
 import '../../impression/apercu.dart';
 import '../../impression/piece.dart';
 import '../../kit/kit.dart';
@@ -47,8 +48,8 @@ PieceA4 pieceOperation(Fiche r,
     ],
     signatures: [
       const Signature('Le Caissier'),
-      Signature('La Directrice Administrative',
-          nom: '${r['autorisePar'] ?? ''}'),
+      Signature('La Direction',
+          nom: '${r['autorisePar'] ?? ''}', nomFige: true, qualite: PaiQualite.daf),
     ],
   );
 }
@@ -67,16 +68,34 @@ class EcranRemboursements extends StatelessWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'Toute annulation ou tout remboursement est motivé et journalisé (RG-12). L’annulation d’une facture normalisée déclenche l’émission d’un avoir MECeF.';
+      'Toute annulation ou tout remboursement est motivé et journalisé. L’annulation d’une facture normalisée déclenche l’émission d’un avoir MECeF.';
 
   @override
   Widget build(BuildContext context) {
     final c = ContexteEcran.of(context);
     final col = c.magasin.collection('remboursements');
     return ListenableBuilder(
-      listenable: col,
+      listenable: Listenable.merge([col, c.magasin.collection(colBonsRetour), c.magasin.collection(colMouvementsCaisse), c.magasin.collection(colSessionsCaisse)]),
       builder: (context, _) {
         final rows = col.actives;
+        // EX-10 : une pièce d'avant le lot n'a pas de session, elle se dit « non rattachée », jamais zéro ni réattribuée.
+        final numerosSession = {for (final s in c.magasin.collection(colSessionsCaisse).toutes) '${s['id']}': '${s['numero'] ?? s['id']}'};
+        final suivi = [
+          for (final l in suiviRemboursements(c.magasin.collection(colBonsRetour).toutes, c.magasin.collection(colMouvementsCaisse).toutes, sessions: c.magasin.collection(colSessionsCaisse).toutes))
+            <String, Object?>{
+              'id': l.id,
+              'numero': l.numero,
+              'date': l.date,
+              'patient': l.patient,
+              'factureNumero': l.factureNumero,
+              'versementOrigine': l.versementOrigine ?? 'Non renseigné',
+              'session': l.sessionPaiement ?? 'Non rattachée à une session',
+              'statut': libellesSuiviRemboursement[l.statut] ?? l.statut,
+              'valideur': l.valideur ?? 'Non renseigné',
+              'payeLe': l.payeLe == null ? 'Non payé' : dateDe(l.payeLe),
+              'montant': l.montant,
+            }
+        ];
         int nb(String nature) => rows.where((r) => r['nature'] == nature).length;
         return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -163,6 +182,7 @@ class EcranRemboursements extends StatelessWidget with EcranMaquette {
                   const ColonneTableau(cle: 'motif', libelle: 'Motif'),
                   const ColonneTableau(
                       cle: 'autorisePar', libelle: 'Autorisé par'),
+                  ColonneTableau(cle: 'sessionId', libelle: 'Session', sansCoupure: true, texte: (r) => '${r['sessionId'] ?? ''}'.isEmpty ? 'Non rattachée à une session' : (numerosSession['${r['sessionId']}'] ?? '${r['sessionId']}')),
                 ],
                 actionsLigne: (ctx, r) => [
                   BoutonIcone(
@@ -177,6 +197,34 @@ class EcranRemboursements extends StatelessWidget with EcranMaquette {
                         icone: LucideIcons.plus,
                         taille: TailleBouton.sm,
                         onPressed: () => _ouvrir(context)),
+                ],
+              ),
+              const SizedBox(height: 16),
+              // EX-30 (Direction, 23/11/2026, réponse Q7) : l'écran existant est ÉTENDU, jamais remplacé. Les remboursements par bon de retour ou d'avoir : session, versement d'origine, statut
+              // (à valider, validé, payé), valideur, date de paiement. L'historique ci-dessus reste tel quel (RG-14).
+              TableauSigh(
+                titre: 'Suivi des remboursements (bons de retour et d’avoir)',
+                taillePage: 12,
+                triInitial: 'date',
+                sensInitial: 'desc',
+                nomExport: 'suivi-remboursements',
+                messageVide: 'Aucun bon de retour ni d’avoir à suivre.',
+                lignes: suivi,
+                selectionnable: false,
+                filtres: [
+                  FiltreTableau(nom: 'statut', libelle: 'Statut', options: [for (final e in libellesSuiviRemboursement.values) OptionChamp(e)])
+                ],
+                colonnes: [
+                  ColonneTableau(cle: 'numero', libelle: 'Bon', sansCoupure: true),
+                  ColonneTableau(cle: 'date', libelle: 'Date', sansCoupure: true, texte: (r) => dateDe(r['date'])),
+                  ColonneTableau(cle: 'factureNumero', libelle: 'Reçu d’origine', sansCoupure: true),
+                  const ColonneTableau(cle: 'patient', libelle: 'Patient'),
+                  const ColonneTableau(cle: 'versementOrigine', libelle: 'Versement d’origine'),
+                  const ColonneTableau(cle: 'session', libelle: 'Session de paiement'),
+                  ColonneTableau(cle: 'statut', libelle: 'Statut', texte: (r) => '${r['statut']}', rendu: (_, r) => BadgeSigh('${r['statut']}', ton: r['statut'] == 'Payé' ? TonSigh.succes : (r['statut'] == 'Refusé' ? TonSigh.danger : TonSigh.attention))),
+                  const ColonneTableau(cle: 'valideur', libelle: 'Valideur'),
+                  const ColonneTableau(cle: 'payeLe', libelle: 'Date de paiement'),
+                  ColonneTableau(cle: 'montant', libelle: 'Montant', droite: true, texte: (r) => m(r['montant'])),
                 ],
               ),
             ]);
@@ -256,11 +304,11 @@ class EcranRemboursements extends StatelessWidget with EcranMaquette {
           requis: true,
           col: ColChamp.plein,
           lignes: 2,
-          aide: 'Obligatoire — consigné au journal d’audit (RG-12).'),
+          aide: 'Obligatoire — consigné au journal d’audit.'),
       const ChampDef(nom: 'autorisePar', libelle: 'Autorisé par', requis: true),
     ], {
       'date': iso(c.aujourdhui),
-      'autorisePar': 'TAKI Alimatou',
+      'autorisePar': paiSignataire(c.magasin.collection('personnel').actives, PaiQualite.daf) ?? '',
     });
     afficherModale<void>(ctx,
         titre: 'Remboursement ou annulation',
@@ -309,7 +357,8 @@ class EcranRemboursements extends StatelessWidget with EcranMaquette {
                     }
                     annulations.add(m
                         .collection('remboursements')
-                        .inserer({...op.remboursement, 'statut': 'actif'},
+                        // Écran étendu (EX-10) : l'opération porte la SESSION de caisse ouverte, la fiche reste dans sa collection gardée (RG-14).
+                        .inserer({...op.remboursement, 'statut': 'actif', if (SessionCaissePoste.ouverte(m) != null) 'sessionId': SessionCaissePoste.ouverte(m)!['id']},
                             prefixe: 'RBT')
                         .annuler);
                     if (op.patchFacture != null && fac != null) {

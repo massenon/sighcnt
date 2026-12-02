@@ -159,7 +159,7 @@ void main() {
       expect(find.text('Statistiques des permanences'), findsWidgets);
       expect(find.text('51'), findsWidgets);
       expect(find.text('Le Surveillant'), findsWidgets);
-      expect(find.text('La Directrice de l’Administration et des Finances'), findsWidgets);
+      expect(find.text('La Directrice Administrative'), findsWidgets);
     });
   });
 

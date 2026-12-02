@@ -1319,6 +1319,18 @@
         "href": "pages/m8-caisse.php"
        },
        {
+        "label": "Sessions de caisse",
+        "href": "pages/m8-sessions-caisse.php"
+       },
+       {
+        "label": "Bons de retour et remboursements",
+        "href": "pages/m8-remboursements-caisse.php"
+       },
+       {
+        "label": "Paramètres de caisse",
+        "href": "pages/m8-parametres-caisse.php"
+       },
+       {
         "label": "Opérations de caisse",
         "href": "pages/m8-operations.php"
        },
@@ -1483,6 +1495,14 @@
        {
         "label": "Baseline 2025",
         "href": "pages/m12-baseline-2025.php"
+       },
+       {
+        "label": "Import de la liasse fiscale",
+        "href": "pages/m12-liasse-import.php"
+       },
+       {
+        "label": "Acompte sur impôt (AIB)",
+        "href": "pages/m12-aib.php"
        },
        {
         "label": "Échéances fiscales & paiements",
@@ -1845,6 +1865,10 @@
         "href": "pages/cfg-rappels.php"
        },
        {
+        "label": "Fiches d’aide de l’assistant",
+        "href": "pages/cfg-fiches-aide.php"
+       },
+       {
         "label": "Certificats médicaux",
         "href": "pages/cfg-certificats.php"
        },
@@ -1873,6 +1897,10 @@
         "href": "pages/cfg-bareme-aib.php"
        },
        {
+        "label": "Validations de l’AIB",
+        "href": "pages/cfg-validations-aib.php"
+       },
+       {
         "label": "Notifications",
         "href": "pages/cfg-notifications.php"
        },
@@ -1891,6 +1919,10 @@
        {
         "label": "Ce poste (mode fileul / mère)",
         "href": "pages/cfg-poste.php"
+       },
+       {
+        "label": "Synchronisation",
+        "href": "pages/cfg-synchronisation.php"
        },
        {
         "label": "Échanges entre postes (mode pair)",
@@ -2013,6 +2045,10 @@
        {
         "label": "Importation des courriers",
         "href": "pages/imp-courriers.php"
+       },
+       {
+        "label": "Importation d’une fiche de température",
+        "href": "pages/imp-releves-temperature.php"
        }
       ]
      }
@@ -2031,8 +2067,20 @@
         "href": "pages/mere-supervision.php"
        },
        {
+        "label": "Synchronisation",
+        "href": "pages/mere-synchronisation.php"
+       },
+       {
         "label": "Appareils et appairage",
         "href": "pages/mere-appareils.php"
+       },
+       {
+        "label": "Demandes d’accès",
+        "href": "pages/mere-demandes-acces.php"
+       },
+       {
+        "label": "Reprise d’un poste",
+        "href": "pages/mere-reprise-poste.php"
        },
        {
         "label": "Conflits et doublons",
@@ -2073,6 +2121,10 @@
         "href": "pages/mere-cle-clinique.php"
        },
        {
+        "label": "Restaurer la clé de la clinique",
+        "href": "pages/mere-cle-restauration.php"
+       },
+       {
         "label": "Intégrité et altérations",
         "href": "pages/mere-integrite.php"
        },
@@ -2093,6 +2145,14 @@
        {
         "label": "Indicateurs publiés",
         "href": "pages/mere-indicateurs.php"
+       },
+       {
+        "label": "Passerelle SMS manuelle",
+        "href": "pages/mere-sms-passerelle.php"
+       },
+       {
+        "label": "Journal des SMS manuels",
+        "href": "pages/mere-sms-journal.php"
        }
       ]
      },
@@ -2355,6 +2415,22 @@
         "href": "pages/dash-aide-comptable.php"
        },
        {
+        "label": "Responsable Radiologie",
+        "href": "pages/dash-responsable-radiologie.php"
+       },
+       {
+        "label": "Responsable Maternité",
+        "href": "pages/dash-sage-femme.php"
+       },
+       {
+        "label": "Responsable Assurance",
+        "href": "pages/dash-responsable-assurance.php"
+       },
+       {
+        "label": "Responsable Bloc Opératoire",
+        "href": "pages/dash-responsable-bloc.php"
+       },
+       {
         "label": "Maternité",
         "href": "pages/dash-maternite.php"
        },
@@ -2416,6 +2492,54 @@
       "href": "pages/contact-editeur.php"
      },
      {
+      "label": "Assistant",
+      "href": "pages/sup-assistant.php"
+     },
+     {
+      "label": "Fiche facture",
+      "href": "pages/m8-facture-fiche.php"
+     },
+     {
+      "label": "Fiche facture fournisseur",
+      "href": "pages/m7-facture-fournisseur-fiche.php"
+     },
+     {
+      "label": "Fiche fournisseur",
+      "href": "pages/m7-fournisseur-fiche.php"
+     },
+     {
+      "label": "Fiche compagnie d’assurance",
+      "href": "pages/m9-compagnie-fiche.php"
+     },
+     {
+      "label": "Fiche médicament / produit",
+      "href": "pages/m6-produit-fiche.php"
+     },
+     {
+      "label": "Fiche acte / prestation",
+      "href": "pages/cfg-acte-fiche.php"
+     },
+     {
+      "label": "Fiche certificat / attestation",
+      "href": "pages/m1-piece-fiche.php"
+     },
+     {
+      "label": "Fiche résultat de laboratoire",
+      "href": "pages/m5-resultat-fiche.php"
+     },
+     {
+      "label": "Fiche prescripteur / exécutant",
+      "href": "pages/m14-soignant-fiche.php"
+     },
+     {
+      "label": "Fiche analyse",
+      "href": "pages/cfg-analyse-fiche.php"
+     },
+     {
+      "label": "Fiche compte comptable",
+      "href": "pages/m12-compte-fiche.php"
+     },
+     {
       "label": "Dossier médical informatisé",
       "href": "pages/m1-dossier-medical.php"
      },
@@ -2466,7 +2590,7 @@
     ]
    }
   ],
-  "pied": "347 écrans métier recensés au manifeste, plus 23 pages d’accès et système.",
+  "pied": "366 écrans métier recensés au manifeste, plus 35 pages d’accès et système.",
   "retour": "Retour à l’application",
   "homeAdmin": "dash-admin"
  },
@@ -2478,7 +2602,7 @@
    },
    {
     "label": "Écrans disponibles",
-    "valeur": "347"
+    "valeur": "366"
    },
    {
     "label": "Règles de gestion appliquées",
@@ -2486,28 +2610,28 @@
    },
    {
     "label": "Profils d’utilisateur",
-    "valeur": "22"
+    "valeur": "26"
    }
   ],
   "faq": [
    {
     "q": "Comment est attribué le numéro de dossier d’un patient ?",
-    "r": "Automatiquement, au format CNT/[n° d’ordre]/[année] — par exemple CNT/530/25. Le champ est verrouillé à la saisie : il ne peut être ni choisi ni modifié après création (règle RG-01). C’est cette unicité qui permet de retrouver un dossier partout dans l’application.",
+    "r": "Automatiquement, au format CNT/[n° d’ordre]/[année] — par exemple CNT/530/25. Le champ est verrouillé à la saisie : il ne peut être ni choisi ni modifié après création. C’est cette unicité qui permet de retrouver un dossier partout dans l’application.",
     "ouvert": true
    },
    {
     "q": "Pourquoi le prix de vente d’un médicament est-il égal à son prix d’achat ?",
-    "r": "C’est la règle RG-02 arrêtée par la clinique : les médicaments sont facturés au prix d’achat, sans marge. Toute exception doit être validée par la Direction et reste tracée. Le référentiel tarifaire signale immédiatement une ligne dont le prix de vente s’écarterait du prix d’achat.",
+    "r": "C’est la règle arrêtée par la clinique : les médicaments sont facturés au prix d’achat, sans marge. Toute exception doit être validée par la Direction et reste tracée. Le référentiel tarifaire signale immédiatement une ligne dont le prix de vente s’écarterait du prix d’achat.",
     "ouvert": false
    },
    {
     "q": "Un patient présente une carte d’assurance expirée : que fait le système ?",
-    "r": "La prise en charge n’est pas appliquée et la facturation devient intégrale au patient (règle RG-09). L’écran de facturation affiche un bandeau rouge rappelant la date d’expiration ; il suffit de mettre à jour la validité dans le dossier du patient pour rétablir la couverture.",
+    "r": "La prise en charge n’est pas appliquée et la facturation devient intégrale au patient. L’écran de facturation affiche un bandeau rouge rappelant la date d’expiration ; il suffit de mettre à jour la validité dans le dossier du patient pour rétablir la couverture.",
     "ouvert": false
    },
    {
     "q": "Pourquoi une sortie de stock est-elle refusée ?",
-    "r": "Parce que la quantité demandée dépasse le stock disponible : le stock ne peut jamais devenir négatif (règle RG-03). Vérifier l’état réel du rayon, puis régulariser par un inventaire ou une réception.",
+    "r": "Parce que la quantité demandée dépasse le stock disponible : le stock ne peut jamais devenir négatif. Vérifier l’état réel du rayon, puis régulariser par un inventaire ou une réception.",
     "ouvert": false
    },
    {
@@ -2517,7 +2641,7 @@
    },
    {
     "q": "J’ai supprimé un enregistrement par erreur : est-il perdu ?",
-    "r": "Non. La suppression physique n’existe pas (règle RG-14) : l’enregistrement est archivé. Il reste consultable dans l’onglet « Archivés » de son écran et peut être restauré. Juste après l’opération, le message de confirmation propose d’ailleurs « Annuler ».",
+    "r": "Non. La suppression physique n’existe pas : l’enregistrement est archivé. Il reste consultable dans l’onglet « Archivés » de son écran et peut être restauré. Juste après l’opération, le message de confirmation propose d’ailleurs « Annuler ».",
     "ouvert": false
    },
    {
@@ -2527,7 +2651,7 @@
    },
    {
     "q": "Qui a accès à quoi ?",
-    "r": "Le périmètre dépend du profil de connexion (règle RG-13) : le médical est réservé aux soignants habilités, le financier et les ressources humaines aux profils comptables et RH. Le menu lui-même est filtré : un écran interdit n’apparaît pas. Toute action reste journalisée avec son auteur (RG-12).",
+    "r": "Le périmètre dépend du profil de connexion : le médical est réservé aux soignants habilités, le financier et les ressources humaines aux profils comptables et RH. Le menu lui-même est filtré : un écran interdit n’apparaît pas. Toute action reste journalisée avec son auteur.",
     "ouvert": false
    },
    {
@@ -2799,13 +2923,13 @@
    "Modules fonctionnels",
    "33",
    "Écrans disponibles",
-   "347",
+   "366",
    "Règles de gestion appliquées",
    "14",
    "Profils d’utilisateur",
-   "22"
+   "26"
   ],
-  "nbRoles": 22,
+  "nbRoles": 26,
   "rolesArchives": [
    "pharmacien",
    "rh"

@@ -4,14 +4,14 @@
  * Huit écrans de `assets/js/modules/m10-rh.js` MONTÉS dans Chrome, filtres réglés comme le fait l'agent, modales et boutons PILOTÉS, et
  * ce qu'ils écrivent au magasin relevé. Deux sessions : l'horloge du 30/10/2026 10 h (celle des tests de parité du poste, où le jeu daté
  * d'août ne montre rien « aujourd'hui ») et celle du 16/08/2026 midi (la date du jeu, où les grilles et les primes portent des valeurs).
- * Le JEU du poste (apps/poste/assets/donnees/jeu) est posé dans le magasin : c'est lui que les tests Flutter chargent.
+ * Le JEU du poste (apps/poste/test/fixtures/jeu_demo) est posé dans le magasin : c'est lui que les tests Flutter chargent.
  *   node build/vecteurs-rh-b.js   →   packages/domaine/test/vecteurs/rhb.json
  * ========================================================================== */
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
-const JEU_DIR = path.join(ROOT, '..', 'apps/poste/assets/donnees/jeu');
+const JEU_DIR = path.join(ROOT, '..', 'apps/poste/test/fixtures/jeu_demo');
 const NOMS = ['personnel', 'planning', 'regimesTravail', 'presences', 'evaluations', 'grillePrimes', 'historiquePrimes', 'baremeNS131', 'historiqueBareme'];
 const jeu = {};
 NOMS.forEach((n) => { jeu[n] = JSON.parse(fs.readFileSync(path.join(JEU_DIR, n + '.json'), 'utf8')); });

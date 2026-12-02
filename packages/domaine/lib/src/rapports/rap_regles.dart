@@ -5,6 +5,7 @@
 /// Rien n'est inventé : le catalogue des états et le rattachement état → écran producteur sont EXTRAITS de la maquette.
 library;
 
+import '../parametres/listes_reference.dart' show ListesReference;
 import '../administration/adm_regles.dart' show admAleatoire;
 import '../configuration/cfb_donnees.dart' show cfbGroupesArticles;
 import '../format/format_fr.dart';
@@ -273,9 +274,9 @@ const rapModeles = [
 ({String titre, String destinataire, List<String> sections}) rapChargerModele(RapModele m) =>
     (titre: m.nom, destinataire: rapDestinataires.contains(m.destinataire) ? m.destinataire : '', sections: m.sections);
 
-const rapDestinataires = ['Direction', 'Conseil de gestion', 'Partenaire technique', 'Usage interne'];
+List<String> get rapDestinataires => ListesReference.valeurs('listes.rap.destinataires');
 const rapPeriodesRapport = ['Journalière', 'Hebdomadaire', 'Mensuelle', 'Trimestrielle', 'Annuelle'];
-const rapFiligranes = ['Document officiel', 'Confidentiel', 'Brouillon'];
+List<String> get rapFiligranes => ListesReference.valeurs('listes.rap.filigranes');
 
 /// Les registres que lisent les sections (collections ACTIVES du poste) et deux effectifs de référentiel (catalogue des analyses, compagnies).
 class RapSources {
@@ -388,7 +389,9 @@ String _p(int n, int l) => n.toString().padLeft(l, '0');
 /// Les éditions : celles que le journal a retenues (action « Impression », archivées depuis l'aperçu) PUIS un complément de démonstration jusqu'à
 /// soixante lignes (graine 3221, comme la maquette) ; triées de la plus récente à la plus ancienne.
 /// [audit] est le journal dans l'ordre où le magasin le tient (le plus récent en tête) ; [noms] les noms des agents actifs.
-List<RapFiche> rapEditions(Iterable<RapFiche> audit, List<String> noms, DateTime aujourdhui) {
+/// [complementDemo] : le complément de DÉMONSTRATION (parité de la maquette et des vecteurs) n'existe que pour les tests ; le poste livré ne l'écrit jamais (Direction de CNT, 30/11/2026 :
+/// aucune donnée de démonstration livrée), l'historique ne porte alors que les éditions réellement journalisées.
+List<RapFiche> rapEditions(Iterable<RapFiche> audit, List<String> noms, DateTime aujourdhui, {bool complementDemo = false}) {
   final rnd = admAleatoire(3221);
   int entre(int a, int b) => (rnd() * (b - a + 1)).floor() + a;
   T pick<T>(List<T> l) => l[(rnd() * l.length).floor() % l.length];
@@ -408,7 +411,7 @@ List<RapFiche> rapEditions(Iterable<RapFiche> audit, List<String> noms, DateTime
     });
     i++;
   }
-  for (var k = rows.length; k < rapNombreEditionsDemo; k++) {
+  for (var k = rows.length; complementDemo && k < rapNombreEditionsDemo; k++) {
     var d = DateTime(aujourdhui.year, aujourdhui.month, aujourdhui.day - entre(0, 60), aujourdhui.hour, aujourdhui.minute, aujourdhui.second,
         aujourdhui.millisecond);
     final h = entre(7, 19), mn = entre(0, 59);

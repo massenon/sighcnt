@@ -438,7 +438,7 @@ RefusFichier? ocrRefusDroitCorrection({required bool peutDeposer, required bool 
   if (!peutDeposer) {
     return ocrRefus(CodeOcr.correctionReservee, 'votre profil n’écrit pas sur l’écran de cette pièce (ou la pièce est d’une zone qu’il ne lit pas) : il ne peut pas corriger son texte');
   }
-  if (!zoneLue) return ocrRefus(CodeOcr.correctionReservee, 'cette pièce médicale est d’une zone que votre profil ne lit pas (RG-13)');
+  if (!zoneLue) return ocrRefus(CodeOcr.correctionReservee, 'cette pièce médicale est d’une zone que votre profil ne lit pas');
   if (!gesteAccorde) return ocrRefus(CodeOcr.correctionReservee, 'le droit « Corriger le texte lu par machine » n’est pas accordé à votre rôle');
   return null;
 }

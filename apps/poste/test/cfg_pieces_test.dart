@@ -47,14 +47,15 @@ void main() {
       expect(find.widgetWithText(BoutonSigh, 'Nouveau type de pièce'), findsOneWidget);
     });
 
-    casM14('détail d’un sigle en collision : la numérotation et la raison de la conservation', (t) async {
+    casM14('détail d’un sigle en collision : la numérotation, l’autre type et le sigle libre suivant', (t) async {
       final m = magasinM14();
       await ouvrirM14(t, m, 'cfg-types-piece');
       await chercher(t, 'Certificat médical d’aptitude');
       await toucherM14(t, find.byTooltip('Consulter').first);
       expect(find.text('CMA n°/n°/CNT/DG/DE/2026'), findsOneWidget);
       expect(find.text('SOS seule'), findsOneWidget);
-      expect(find.textContaining('Le sigle est conservé tel quel'), findsOneWidget);
+      expect(find.textContaining('Le sigle CMA est aussi celui de'), findsOneWidget);
+      expect(find.textContaining('Le sigle libre suivant est CMA-1'), findsOneWidget);
     });
 
     casM14('création : un type sans tarif est « non tarifé » ; champs obligatoires refusés, rien n’est écrit ; archivage motivé', (t) async {
@@ -125,7 +126,7 @@ void main() {
       expect(apercu(), contains('avoir constaté : une plaie superficielle du bras. Incapacité totale de travail estimée à 5 jour(s)'));
     });
 
-    casM14('délivrance : numérotée, archivée au dossier, journalisée (RG-12), imprimée ; puis annulation MOTIVÉE (RG-14)', (t) async {
+    casM14('délivrance : numérotée, archivée au dossier, journalisée, imprimée ; puis annulation MOTIVÉE', (t) async {
       final m = magasinM14();
       await ouvrirM14(t, m, 'cfg-certificats');
       final patient = m.collection('patients').actives.first;

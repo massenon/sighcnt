@@ -43,7 +43,7 @@ class EcranTransferts extends StatefulWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'RG-03 — chaque transfert génère un bon numéroté et deux mouvements de stock symétriques ; le stock du magasin ne peut jamais devenir négatif.';
+      'Chaque transfert génère un bon numéroté et deux mouvements de stock symétriques ; le stock du magasin ne peut jamais devenir négatif.';
 
   @override
   State<EcranTransferts> createState() => _EtatTransferts();
@@ -334,7 +334,7 @@ class _EtatTransferts extends State<EcranTransferts> {
     final ok = await confirmerSigh(ctx,
         titre: 'Un bon de transfert ne se modifie pas',
         message: 'Le bon ${t['reference']} a déjà déplacé le stock : deux mouvements symétriques ont été écrits, le magasin débité et la pharmacie créditée. '
-            'Le corriger ici laisserait les deux stocks faux sans qu’aucun mouvement ne le dise (RG-03).\n\n'
+            'Le corriger ici laisserait les deux stocks faux sans qu’aucun mouvement ne le dise.\n\n'
             'Pour corriger : archiver ce bon, puis en émettre un nouveau avec les bonnes quantités.',
         libelleOk: 'Archiver ce bon',
         dangereux: true);
@@ -382,7 +382,7 @@ class _EtatTransferts extends State<EcranTransferts> {
         ], lignes: lg),
       ],
       signatures: [
-        Signature('Le Gestionnaire de Stock', nom: '${t['operateur'] ?? 'MAMAN Zoukanéri'}', mention: 'Sortie magasin'),
+        Signature('Le Gestionnaire de Stock', nom: t['operateur'] == null ? null : '${t['operateur']}', qualite: PaiQualite.gestionnaireStock, mention: 'Sortie magasin'),
         Signature('Le Service demandeur', nom: t['receptionnaire'] as String?, mention: 'Réception'),
       ],
     );
@@ -438,7 +438,7 @@ class _EtatTransferts extends State<EcranTransferts> {
           ColonneEtat(libelle: 'Valeur', valeur: (t) => m(totalValeur(lignesDeBon(t))), droite: true, somme: (t) => totalValeur(lignesDeBon(t))),
         ], lignes: tries)),
       ],
-      signatures: const [Signature('Le Gestionnaire de Stock', mention: 'Sorties magasin'), Signature('La Directrice Administrative', mention: 'Visa')],
+      signatures: const [Signature('Le Gestionnaire de Stock', mention: 'Sorties magasin', qualite: PaiQualite.gestionnaireStock), Signature('La Direction', mention: 'Visa', qualite: PaiQualite.daf)],
     );
   }
 
@@ -458,7 +458,7 @@ class _EtatTransferts extends State<EcranTransferts> {
         ('Bons concernés', nombre({for (final r in lg) r['reference']}.length)),
       ],
       tableaux: [TableauEtat(libelleTotal: 'TOTAL', colonnes: _colonnesLignes(), lignes: lg)],
-      signatures: const [Signature('Le Gestionnaire de Stock', mention: 'Certifié exact')],
+      signatures: const [Signature('Le Gestionnaire de Stock', mention: 'Certifié exact', qualite: PaiQualite.gestionnaireStock)],
     );
   }
 

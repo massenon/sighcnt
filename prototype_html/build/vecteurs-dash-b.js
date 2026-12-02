@@ -12,7 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
-const JEU_DIR = path.join(ROOT, '..', 'apps/poste/assets/donnees/jeu');
+const JEU_DIR = path.join(ROOT, '..', 'apps/poste/test/fixtures/jeu_demo');
 const NOMS = ['checklistsBloc', 'crOperatoires', 'admissions', 'ecritures', 'factures', 'ambulance', 'consultations', 'releves', 'visitesHospi', 'examensImagerie',
   'resultatsImagerie', 'presences', 'planning', 'conges', 'personnel', 'echeancesFiscales', 'produits', 'partogrammes', 'dossiersObstetricaux',
   'accouchements', 'naissances', 'patients', 'chambres', 'lits'];
@@ -240,7 +240,7 @@ const ECRANS = [
       R._stat = stat;
       return R;
     }, [jeu, ECRANS]);
-    sortie._doc = 'ENGENDRÉ par prototype_html/build/vecteurs-dash-b.js — ne pas éditer. Horloge : 30/10/2026 10 h. Jeu : apps/poste/assets/donnees/jeu.';
+    sortie._doc = 'ENGENDRÉ par prototype_html/build/vecteurs-dash-b.js — ne pas éditer. Horloge : 30/10/2026 10 h. Jeu : apps/poste/test/fixtures/jeu_demo.';
     if (m.erreurs.length) console.log('  (erreurs de page : ' + m.erreurs.length + ') ' + m.erreurs.slice(0, 3).join(' | '));
     ecrire('packages/domaine/test/vecteurs/tbb_dash.json', sortie);
   } finally { await m.fermer(); }

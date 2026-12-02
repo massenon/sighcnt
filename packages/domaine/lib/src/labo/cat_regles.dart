@@ -6,9 +6,11 @@
 /// d'alerte d'un réactif est fixé par la clinique : un seuil absent n'est PAS un seuil de zéro.
 library;
 
+import '../parametres/listes_reference.dart' show ListesReference;
 import '../format/format_fr.dart';
 import '../format/js.dart' show nombreOuZero;
 import '../format/recherche.dart' show trierPar;
+import '../numerotation/numerotation.dart' show numeroSuivant;
 
 typedef FicheCat = Map<String, Object?>;
 
@@ -62,9 +64,7 @@ const List<({String id, String libelle})> catTypesVariable = [
 const List<String> catTypesAccompagnement = ['reactif', 'lot', 'expiration', 'commentaire'];
 
 /// Les domaines d'unité (formulaire et filtre de `m5-unites`).
-const List<String> catDomainesUnite = [
-  'Hématologie', 'Biochimie', 'Hormonologie', 'Bactériologie', 'Parasitologie', 'Hémostase', 'Andrologie', 'Général'
-];
+List<String> get catDomainesUnite => ListesReference.valeurs('listes.m5.domainesUnite');
 
 /// `L.type(id)` : le libellé d'un type, ou l'identifiant lui-même.
 String catLibelleType(Object? id) {
@@ -456,15 +456,7 @@ num catQuantiteDemandee(FicheCat p) {
 
 /// `LAB-NNNN` : le plus grand rang déjà écrit au registre des produits (archivés compris), plus un — jamais un compteur de page (écart E180).
 String catCodeReactif(Iterable<FicheCat> produits) {
-  var max = 0;
-  for (final p in produits) {
-    final c = '${p['code'] ?? ''}';
-    if (c.startsWith('LAB-')) {
-      final k = int.tryParse(RegExp(r'^\s*[+-]?\d+').firstMatch(c.substring(4))?.group(0)?.trim() ?? '') ?? 0;
-      if (k > max) max = k;
-    }
-  }
-  return 'LAB-${(max + 1).toString().padLeft(4, '0')}';
+  return numeroSuivant('labo.reactifs', existants: produits);
 }
 
 /// Le formulaire d'un réactif → la fiche à écrire (création ET modification). Écart E184 corrigé : le seuil critique, facultatif, reste VIDE — jamais 0.
@@ -481,7 +473,7 @@ FicheCat catTransformReactif(Map<String, Object?> saisie) {
 ({String message, String detail})? catRefuserReactif(Map<String, Object?> saisie) {
   final stock = double.tryParse('${saisie['stock'] ?? ''}'.trim());
   return stock != null && stock < 0
-      ? (message: 'Le stock ne peut pas être négatif.', detail: 'RG-03 — corriger la quantité saisie.')
+      ? (message: 'Le stock ne peut pas être négatif.', detail: 'Corriger la quantité saisie.')
       : null;
 }
 

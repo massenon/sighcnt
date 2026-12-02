@@ -67,13 +67,13 @@ void main() {
         isNot(contains('Poste mère')));
   });
 
-  test('les 22 modules complémentaires de la mère sont au manifeste', () {
+  test('les 28 modules complémentaires de la mère sont au manifeste', () {
     final mere =
         manifeste.tousLesEcrans.where((e) => e.id.startsWith('mere-')).toList();
-    expect(mere.length, 22);
+    expect(mere.length, 28);
   });
 
-  test('un rôle archivé n\'a aucun ruban (RG-14)', () {
+  test('un rôle archivé n\'a aucun ruban', () {
     expect(manifeste.ruban(matrice, 'pharmacien', estMere: true), isEmpty);
   });
 }

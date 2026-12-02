@@ -175,7 +175,7 @@ void main() {
   });
 
   group('la synchronisation : famille A, identité par le contenu, jamais vers un téléphone, une pièce émise ne se réécrit pas au rejeu', () {
-    test('les cinq collections du lot voyagent et ne vont JAMAIS vers un téléphone (RG-13)', () {
+    test('les cinq collections du lot voyagent et ne vont JAMAIS vers un téléphone', () {
       expect(collectionsTiersSynchronisees, {'tiersPayeurs', 'facturesTiers', 'avoirsTiers', 'reglementsTiers', 'lettragesTiers'});
       expect(collectionsGestionSynchronisees, containsAll(collectionsTiersSynchronisees));
       expect(collectionsGestionJamaisMobile, containsAll(collectionsTiersSynchronisees));

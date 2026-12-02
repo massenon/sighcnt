@@ -27,6 +27,10 @@ const _idBareme = 'baremeModifiable';
 /// `cfbEssentielles` du domaine, tenue par ses vecteurs, ne la porte pas encore : elle survit donc au vidage ici, comme les autres collections techniques. Elles survivent à tout vidage et ne figurent ni au « Contenu du jeu de données » ni à la corbeille.
 const cfbCollectionsTechniques = {'rolesBase', 'modulesManifeste', 'reglages', valCollectionValidations, parCollectionParametres, parCollectionUsages, ...tarCollectionsReferentiel, ...paCollectionsConfiguration};
 
+/// Ce que le vidage CONSERVE (archivage comme suppression physique) : les collections essentielles, la configuration de l'organisation de la clinique ([cfbConfigurationOrganisation] : spécialités,
+/// chambres, lits) et les collections techniques. Une seule fonction, lue par tous les gestes : aucune configuration n'est effacée.
+Set<String> cfbCollectionsConservees() => {...cfbEssentielles, ...cfbConfigurationOrganisation, ...cfbCollectionsTechniques};
+
 /// Les noms des collections du poste (celles de la maquette qu'il connaît).
 List<String> cfbNomsCollections() => [for (final n in Magasin.collectionsDuJeu) if (!cfbCollectionsTechniques.contains(n)) n];
 
@@ -57,7 +61,7 @@ class CfbJeu {
 /// `S.viderActivite(motif)` : vide les données d'ACTIVITÉ, garde l'essentiel (paramétrage, référentiels, comptes, droits, catalogues, journal), et le DIT au
 /// journal — l'entrée de vidage est la première du journal conservé (RG-12). Le calendrier fiscal, dérivé d'un document, revient aussitôt SANS règlement.
 CfbPlanVidage cfbViderActivite(Magasin m, String motif) {
-  final conservees = {...cfbEssentielles, ...cfbCollectionsTechniques};
+  final conservees = cfbCollectionsConservees();
   final plan = cfbPlanVidage({for (final n in cfbNomsCollections()) n: m.collection(n).toutes.length}, conservees);
   for (final n in plan.collections) {
     final col = m.collection(n);
@@ -172,7 +176,7 @@ class EcranSysteme extends StatefulWidget with EcranMaquette {
   String get description => 'Configuration technique, environnement d’exécution et outils de maintenance du prototype.';
   @override
   String get regle =>
-      'Les paramètres décrivent l’installation technique et ne se saisissent pas ici. L’onglet Corbeille, lui, agit : RG-14 — rien n’est jamais supprimé, tout ce qui a été archivé dans n’importe quel module s’y retrouve et s’y restaure.';
+      'Les paramètres décrivent l’installation technique et ne se saisissent pas ici. L’onglet Corbeille, lui, agit : rien n’est jamais supprimé, tout ce qui a été archivé dans n’importe quel module s’y retrouve et s’y restaure.';
 
   @override
   State<EcranSysteme> createState() => _EtatSysteme();
@@ -339,6 +343,9 @@ class _Installation extends StatelessWidget {
             ],
           )),
       _CarteAffichage(c: c, estMere: estMere),
+      // Rappel NON bloquant (Direction, 30/11/2026) : la clé du poste est créée sans question au premier démarrage ; la copie hors de la machine est le seul secours si le poste est perdu.
+      if (CleLocale.courante != null)
+        const NoteSigh('Pensez à sauvegarder la clé de chiffrement (fichier cle-poste.bin du dossier des données, ou le bouton « Sauvegarder la clé de chiffrement » ci-dessous) hors de cette machine, par exemple sur une clé USB gardée par la Direction. Sans elle, les données et les sauvegardes de ce poste sont illisibles. Elle ne doit jamais être envoyée par courriel.', ton: TonSigh.attention, icone: LucideIcons.keyRound),
       CarteSigh(
           titre: 'Maintenance du prototype',
           child: Wrap(spacing: 8, runSpacing: 8, children: [
@@ -375,7 +382,7 @@ class _Corbeille extends StatelessWidget {
   Future<void> _restaurer(BuildContext ctx, CfbLigneCorbeille r) async {
     final ok = await confirmerSigh(ctx,
         titre: 'Restaurer « ${r.libelle} » ?',
-        message: 'La fiche réapparaîtra dans ${r.entite} (${r.module}) et redeviendra modifiable. La restauration est journalisée (RG-12).',
+        message: 'La fiche réapparaîtra dans ${r.entite} (${r.module}) et redeviendra modifiable. La restauration est journalisée.',
         libelleOk: 'Restaurer');
     if (!ok || !ctx.mounted) return;
     c.magasin.collection(r.collection).restaurer(r.refId);
@@ -390,10 +397,10 @@ class _Corbeille extends StatelessWidget {
       cfaKpis([
         CfaKpi('Fiches archivées', nombre(rows.length), 'trash-2', rows.isNotEmpty ? 'warning' : 'success'),
         CfaKpi('Modules concernés', nombre(modules.length), 'layers', 'info'),
-        const CfaKpi('Suppression définitive', 'Impossible', 'shield-check', 'success', 'RG-14 — archivage logique'),
+        const CfaKpi('Suppression définitive', 'Impossible', 'shield-check', 'success', 'Archivage logique'),
       ]),
       cfbNote(
-          'RG-14 — aucune donnée n’est jamais supprimée physiquement. Archiver retire la fiche des listes de travail ; la restaurer la remet exactement où elle était, et l’opération est journalisée dans les deux sens.'),
+          'Aucune donnée n’est jamais supprimée physiquement. Archiver retire la fiche des listes de travail ; la restaurer la remet exactement où elle était, et l’opération est journalisée dans les deux sens.'),
       if (rows.isEmpty)
         const CarteSigh(titre: 'Corbeille', child: VideSigh('La corbeille est vide — aucune fiche archivée.', icone: LucideIcons.trash2))
       else
@@ -644,8 +651,8 @@ class _JeuxDeTest extends StatelessWidget {
     final m = c.magasin;
     final noms = cfbNomsCollections();
     final tailles = {for (final n in noms) n: m.collection(n).toutes.length};
-    final plan = cfbPlanVidage(tailles, {...cfbEssentielles, ...cfbCollectionsTechniques});
-    final conservees = [for (final n in cfbEssentielles) if (tailles.containsKey(n)) n];
+    final plan = cfbPlanVidage(tailles, cfbCollectionsConservees());
+    final conservees = [for (final n in cfbCollectionsConservees()) if (tailles.containsKey(n) && !cfbCollectionsTechniques.contains(n)) n];
     final autorisee = _autorisee;
     return cfaPile([
       cfaKpis([

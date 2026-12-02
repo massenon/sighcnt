@@ -185,7 +185,8 @@ void main() {
     });
   });
 
-  group('la ligne de commande du banc', () {
+  // Chaque `dart run` démarre un processus qui compile l'outil (20 à 30 s sous Windows, mesuré) : le délai de 30 s par défaut ne laisse pas passer le test à deux appels.
+  group('la ligne de commande du banc', timeout: const Timeout(Duration(minutes: 4)), () {
     test('sans moteur demandé, le banc REFUSE de choisir (code 2) ; avec --aide il explique', () async {
       final r = await Process.run(Platform.resolvedExecutable, ['run', 'tool/mesure_ocr.dart', '--dossier', dossier], stdoutEncoding: utf8, stderrEncoding: utf8);
       expect(r.exitCode, 2);

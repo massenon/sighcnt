@@ -1,0 +1,51 @@
+{
+ "nom": "enquete-publique",
+ "ecran": "enquete-publique",
+ "role": "admin",
+ "taille": [
+  1440.0,
+  900.0
+ ],
+ "echelle": 1.25,
+ "boutons": [],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "autonome|enquete-publique": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "qual:lien-invalide": [
+   384.0,
+   416.5,
+   672.0,
+   168.0
+  ],
+  "pied-legal": [
+   0.0,
+   871.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   878.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [],
+ "onglets": []
+}

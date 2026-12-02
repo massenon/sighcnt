@@ -78,12 +78,12 @@
     DOUBLON_FICHIER: 'ligne en double dans le fichier', DOUBLON_MAGASIN: 'une fiche équivalente est déjà tenue', DATE_FUTURE: 'date dans le futur',
     SALAIRE_ABSENT: 'salaire de base non renseigné', TELEPHONE_ABSENT: 'aucun téléphone', POLICE_ABSENTE: 'assuré sans numéro de police',
     COMPTE_INCONNU: 'compte absent du plan comptable', CLASSE_NON_REPORTABLE: 'compte de gestion : il ne se reporte pas', DEUX_SENS: 'débit et crédit renseignés ensemble',
-    LIGNE_NULLE: 'ligne sans montant', DATES_MULTIPLES: 'plusieurs dates dans le fichier', RG10_DESEQUILIBRE: 'écriture non équilibrée (RG-10)',
+    LIGNE_NULLE: 'ligne sans montant', DATES_MULTIPLES: 'plusieurs dates dans le fichier', RG10_DESEQUILIBRE: 'écriture non équilibrée',
     A_NOUVEAU_EXISTANT: 'l’exercice porte déjà un à-nouveau', COLONNE_RESERVEE: 'colonne réservée à un autre profil', COLONNE_RETIREE: 'colonne retirée du modèle',
     /* Jeux du stock (lot IMP-B1) : jamais le nom d'un article, d'un lot ni une quantité. */
-    ARTICLE_INCONNU: 'article absent du référentiel produits', RG03_STOCK_INSUFFISANT: 'stock du magasin insuffisant (RG-03)', RG03_STOCK_NEGATIF: 'quantité négative (RG-03)',
-    LOT_OBLIGATOIRE: 'lot et péremption obligatoires (RG-05)', LOT_INCOMPLET: 'lot et péremption vont ensemble', LOT_INCONNU: 'lot absent pour cet article', LOT_PERIME: 'lot périmé',
-    LOT_NON_FEFO: 'lot qui ne part pas en premier (FEFO, RG-05)', PEREMPTION_PASSEE: 'lot déjà périmé', QUANTITE_NULLE: 'quantité nulle',
+    ARTICLE_INCONNU: 'article absent du référentiel produits', RG03_STOCK_INSUFFISANT: 'stock du magasin insuffisant', RG03_STOCK_NEGATIF: 'quantité négative',
+    LOT_OBLIGATOIRE: 'lot et péremption obligatoires', LOT_INCOMPLET: 'lot et péremption vont ensemble', LOT_INCONNU: 'lot absent pour cet article', LOT_PERIME: 'lot périmé',
+    LOT_NON_FEFO: 'lot qui ne part pas en premier (FEFO)', PEREMPTION_PASSEE: 'lot déjà périmé', QUANTITE_NULLE: 'quantité nulle',
     DETAIL_DEJA_MOUVEMENTE: 'article déjà mouvementé : le stock détail initial ne se pose qu’une fois', DETAIL_DEJA_EN_STOCK: 'stock détail déjà présent', STOCK_INCOHERENT: 'stocks gros et détail incohérents avec le stock total',
     /* Jeux du lot IMP-B2 (couvertures, immobilisations, budgets, courriers) : jamais un code patient, une police, un numéro de compte, une année ni un numéro d'ordre. */
     IGNORE_EXISTANT: 'fiche déjà tenue : ligne ignorée', PATIENT_INCONNU: 'dossier absent du répertoire', POLICE_INCONNUE: 'police absente des souscripteurs', POLICE_AUTRE_COMPAGNIE: 'police d’une autre compagnie',
@@ -209,11 +209,11 @@
       oblig('designation', 'Désignation', 'texte', { longueurMax: 160, exemple: 'PARACETAMOL 500 MG CP B/100' }),
       oblig('categorie', 'Catégorie', 'liste', { liste: function () { return D.CATEGORIES_PRODUIT.map(function (c) { return { valeur: c.id, label: c.label }; }); }, exemple: 'Médicaments' }),
       col('unite', 'Unité', 'texte', { longueurMax: 30, exemple: 'Boîte', aide: 'Vide : « Unité ».' }),
-      oblig('quantite', 'Quantité', 'entier', { min: 0, exemple: 120, aide: 'Quantité de CE lot. Jamais négative (RG-03).',
-        sousMin: { code: 'RG03_STOCK_NEGATIF', motif: 'quantité négative : le stock ne peut jamais être négatif (RG-03)', geste: 'Saisissez la quantité réellement comptée, zéro ou plus. Une sortie se déclare au mouvement de stock, pas à l’import.' } }),
-      col('lot', 'N° de lot', 'texte', { longueurMax: 40, exemple: 'L2026-014', aide: 'Obligatoire pour les médicaments et réactifs (rangement FEFO, RG-05).' }),
+      oblig('quantite', 'Quantité', 'entier', { min: 0, exemple: 120, aide: 'Quantité de CE lot. Jamais négative.',
+        sousMin: { code: 'RG03_STOCK_NEGATIF', motif: 'quantité négative : le stock ne peut jamais être négatif', geste: 'Saisissez la quantité réellement comptée, zéro ou plus. Une sortie se déclare au mouvement de stock, pas à l’import.' } }),
+      col('lot', 'N° de lot', 'texte', { longueurMax: 40, exemple: 'L2026-014', aide: 'Obligatoire pour les médicaments et réactifs (rangement FEFO).' }),
       col('peremption', 'Date de péremption', 'date', { exemple: '2028-06-30' }),
-      col('prixRevient', 'Prix de revient unitaire', 'entier', { min: 0, exemple: 350, aide: 'En francs CFA. Vide : l’article est créé « à valoriser » (le stock existe déjà, RG-03) et ne se facture pas : il figure à la liste « Produits à valoriser » jusqu’à la décision de son premier prix.' }),
+      col('prixRevient', 'Prix de revient unitaire', 'entier', { min: 0, exemple: 350, aide: 'En francs CFA. Vide : l’article est créé « à valoriser » (le stock existe déjà) et ne se facture pas : il figure à la liste « Produits à valoriser » jusqu’à la décision de son premier prix.' }),
       col('seuil', 'Seuil d’alerte', 'entier', { min: 0, exemple: 20, aide: 'Vide : proposé à 20 % de la quantité (minimum 5), marqué « à valider ».' }),
       col('emplacement', 'Emplacement', 'texte', { longueurMax: 60, exemple: 'Rayon A, Casier 3' }),
       col('fournisseur', 'Code fournisseur', 'texte', { longueurMax: 24, exemple: 'SOBAPS', aide: 'Code d’un fournisseur connu. Un code inconnu est signalé, jamais refusé.' }),
@@ -229,13 +229,13 @@
       var p = ctx.produits[C.norm(v.code)];
       return p ? 'l’article « ' + p.code + ' » existe déjà dans le référentiel (' + p.designation + ')' : null;
     },
-    gesteExiste: 'Retirez la ligne du fichier, ou archivez d’abord l’article existant (RG-14). Un import ne modifie jamais un article déjà tenu.',
+    gesteExiste: 'Retirez la ligne du fichier, ou archivez d’abord l’article existant. Un import ne modifie jamais un article déjà tenu.',
     regles: function (v, ctx, sc, n) {
       var pb = [];
       var lot = v.lot, per = v.peremption;
       if (PERISSABLES.indexOf(v.categorie) >= 0 && (!lot || !per)) {
         pb.push({ colonne: !lot ? 'N° de lot' : 'Date de péremption', valeur: '', code: 'LOT_OBLIGATOIRE', niveau: 'refus',
-          motif: 'un ' + (v.categorie === 'reactif' ? 'réactif' : 'médicament') + ' sans lot ni péremption ne peut pas se ranger en FEFO (RG-05)',
+          motif: 'un ' + (v.categorie === 'reactif' ? 'réactif' : 'médicament') + ' sans lot ni péremption ne peut pas se ranger en FEFO',
           geste: 'Renseignez le numéro de lot ET la date de péremption relevés sur la boîte.' });
       } else if ((lot && !per) || (!lot && per)) {
         pb.push({ colonne: !lot ? 'N° de lot' : 'Date de péremption', valeur: '', code: 'LOT_INCOMPLET', niveau: 'refus',
@@ -315,7 +315,7 @@
       lot.ecrits.forEach(function (e) { if (e.collection === 'mouvements') propres[e.id] = true; });
       var autre = S.collection('mouvements').active().filter(function (m) { return ids[m.produitId] && !propres[m.id]; })[0];
       if (autre) return { code: 'MOUVEMENT_POSTERIEUR', motif: 'l’article « ' + autre.produit + ' » a déjà un mouvement de stock (' + autre.reference + ', ' + autre.typeLabel + ')',
-        geste: 'Annulez d’abord ce mouvement, ou régularisez le stock par un inventaire : le lot ne peut pas être retiré sous un stock vivant (RG-03).' };
+        geste: 'Annulez d’abord ce mouvement, ou régularisez le stock par un inventaire : le lot ne peut pas être retiré sous un stock vivant.' };
       return null;
     },
   });
@@ -394,7 +394,7 @@
     colonnesRetirees: [{ label: 'Groupe sanguin', motif: 'le groupe sanguin est une donnée de santé : il ne se reprend pas à l’accueil, il se saisit à la première consultation par un soignant' }],
     fichierModele: 'modele-import-patients',
     colonnes: [
-      col('code', 'Code dossier', 'texte', { motif: RE_CODE_PATIENT, motifTexte: 'code de la forme CNT/n/AA', exemple: '', aide: 'RG-01 : un code existant du registre papier est conservé tel quel et ne se modifie jamais. Vide : le prochain code est attribué automatiquement.' }),
+      col('code', 'Code dossier', 'texte', { motif: RE_CODE_PATIENT, motifTexte: 'code de la forme CNT/n/AA', exemple: '', aide: 'Un code existant du registre papier est conservé tel quel et ne se modifie jamais. Vide : le prochain code est attribué automatiquement.' }),
       oblig('nom', 'Nom', 'texte', { longueurMax: 60, exemple: 'ADJOVI' }),
       oblig('prenom', 'Prénom', 'texte', { longueurMax: 80, exemple: 'Marie' }),
       oblig('sexe', 'Sexe', 'liste', { liste: [{ valeur: 'M', label: 'M' }, { valeur: 'F', label: 'F' }], exemple: 'F' }),
@@ -427,7 +427,7 @@
     },
     existe: function (v, ctx) {
       var p = v.code && ctx.codes[C.norm(v.code)];
-      if (p) return 'RG-01 : le code ' + p.code + ' est déjà attribué à ' + p.nom + ' ' + p.prenom + ' (un code ne se réutilise jamais)';
+      if (p) return 'Le code ' + p.code + ' est déjà attribué à ' + p.nom + ' ' + p.prenom + ' (un code ne se réutilise jamais)';
       p = (v.dateNaissance && ctx.ident[C.norm(v.nom) + '|' + C.norm(v.prenom) + '|' + v.dateNaissance])
         || (v.telephone && ctx.tel[C.norm(v.nom) + '|' + C.norm(v.prenom) + '|' + String(v.telephone).replace(/\s/g, '')]);
       return p ? 'doublon probable du dossier ' + p.code + ' (' + p.nom + ' ' + p.prenom + ')' : null;
@@ -438,7 +438,7 @@
       if (!v.dateNaissance && v.age == null) pb.push({ colonne: 'Date de naissance', valeur: '', code: 'CHAMP_OBLIGATOIRE', niveau: 'refus', motif: 'ni date de naissance ni âge déclaré', geste: 'Renseignez la date de naissance, ou à défaut l’âge déclaré.' });
       if (v.dateNaissance && v.dateNaissance > ctx.jour) pb.push({ colonne: 'Date de naissance', valeur: v.dateNaissance, code: 'DATE_FUTURE', niveau: 'refus', motif: 'la date de naissance est dans le futur', geste: 'Corrigez la date.' });
       if (v.dateCreation && v.dateCreation > ctx.jour) pb.push({ colonne: 'Date d’ouverture du dossier', valeur: v.dateCreation, code: 'DATE_FUTURE', niveau: 'refus', motif: 'la date d’ouverture est dans le futur', geste: 'Corrigez la date, ou laissez la colonne vide.' });
-      if (v.assureur && !v.numeroPolice) pb.push({ colonne: 'N° de police', valeur: '', code: 'POLICE_ABSENTE', niveau: 'avertissement', motif: 'assuré sans numéro de police', geste: 'La prise en charge (RG-09) ne pourra pas s’appliquer avant sa saisie.' });
+      if (v.assureur && !v.numeroPolice) pb.push({ colonne: 'N° de police', valeur: '', code: 'POLICE_ABSENTE', niveau: 'avertissement', motif: 'assuré sans numéro de police', geste: 'La prise en charge ne pourra pas s’appliquer avant sa saisie.' });
       if (!v.telephone) pb.push({ colonne: 'Téléphone', valeur: '', code: 'TELEPHONE_ABSENT', niveau: 'avertissement', motif: 'aucun téléphone : le patient ne pourra pas être rappelé', geste: 'Renseignez-le si le registre papier le porte.' });
       return pb;
     },
@@ -664,7 +664,7 @@
     description: 'Prix d’achat des articles du référentiel produits, avec une date d’effet et la décision Oui ou Non : chaque ligne qui change devient une version datée, jamais un écrasement de la fiche.',
     source: 'Fiche du référentiel produits (écran « Référentiel produits ») et inventaire initial (reprise) « Grand Stock » (docs/) ; les prix du fichier font foi, aucun n’est complété par le logiciel.',
     limite: 'Ce jeu ne change jamais le prix en vigueur par lui-même : la ligne devient une proposition soumise à l’alerte Oui/Non de la Directrice Administrative ou de la Direction, sauf si votre profil détient le droit de décider ET que la ligne dit Oui. '
-      + 'RG-02 : le prix de vente d’un médicament est son prix d’achat, il suit sans marge. Une pièce déjà émise garde le prix de sa date. Jamais de quantité : le stock se reprend par le jeu « Importation Grand Stock ». '
+      + 'Le prix de vente d’un médicament est son prix d’achat, il suit sans marge. Une pièce déjà émise garde le prix de sa date. Jamais de quantité : le stock se reprend par le jeu « Importation Grand Stock ». '
       + 'Un tiret n’est pas un zéro : une ligne sans prix d’achat est refusée.',
     cibles: ['tarifs', 'versionsTarif'], fichierModele: 'modele-import-prix-achat',
     colonnesRetirees: [
@@ -672,7 +672,7 @@
       { label: 'N° de lot', motif: 'ce jeu ne porte jamais de lot : les lots se reprennent par le jeu « Importation Grand Stock »' },
       { label: 'Stock gros', motif: 'ce jeu ne porte jamais de stock : il se reprend par le jeu « Importation Grand Stock »' },
       { label: 'Stock détail', motif: 'ce jeu ne porte jamais de stock : le détail se pose par le jeu « Importation du stock détail initial »' },
-      { label: 'Prix de vente', motif: 'le prix de vente d’un médicament est son prix d’achat (RG-02) et se dérive ; hors médicament il se change au « Référentiel produits »' },
+      { label: 'Prix de vente', motif: 'le prix de vente d’un médicament est son prix d’achat et se dérive ; hors médicament il se change au « Référentiel produits »' },
     ],
     colonnes: [
       oblig('code', 'Code article', 'texte', { longueurMax: 24, exemple: 'PARA500', aide: 'Code d’un article connu du référentiel produits (une ligne par article et par date d’effet). Un article inconnu est refusé : il se crée par le jeu « Importation du référentiel produits ».' }),
@@ -948,7 +948,7 @@
   /* --- 10. SOLDES D'OUVERTURE ------------------------------------------------------------------------------------------------------------- */
   JEUX.push({
     id: 'soldes-ouverture', ecran: 'imp-soldes-ouverture', libelle: 'Importation des soldes d’ouverture', module: 'IMP', statut: 'supporte',
-    description: 'À-nouveaux d’un exercice : une pièce du journal AN, en brouillon, équilibrée (RG-10). Seules les classes 1 à 5 se reportent.',
+    description: 'À-nouveaux d’un exercice : une pièce du journal AN, en brouillon, équilibrée. Seules les classes 1 à 5 se reportent.',
     source: 'Bilan de clôture de l’exercice précédent : liasse déposée le 15/05/2026 (docs/).',
     cibles: ['ecritures'],
     fichierModele: 'modele-import-soldes-ouverture',
@@ -982,7 +982,7 @@
       lignes.forEach(function (l) { dates[l.v.date] = true; td += l.v.debit || 0; tc += l.v.credit || 0; });
       var ds = Object.keys(dates);
       if (ds.length > 1) pb.push({ n: 0, colonne: 'Date', valeur: ds.join(', '), code: 'DATES_MULTIPLES', niveau: 'refus', motif: 'le fichier porte ' + ds.length + ' dates : l’ouverture est une seule pièce à une seule date', geste: 'Alignez toutes les lignes sur le premier jour de l’exercice.' });
-      if (td !== tc) pb.push({ n: 0, colonne: 'Débit / Crédit', valeur: 'débit ' + td + ' ≠ crédit ' + tc, code: 'RG10_DESEQUILIBRE', niveau: 'refus', motif: 'écriture non équilibrée (RG-10) : total débit ' + C.num(td) + ', total crédit ' + C.num(tc) + ', écart ' + C.num(Math.abs(td - tc)), geste: 'Corrigez les montants jusqu’à égalité des deux totaux ; aucune pièce déséquilibrée ne s’écrit.' });
+      if (td !== tc) pb.push({ n: 0, colonne: 'Débit / Crédit', valeur: 'débit ' + td + ' ≠ crédit ' + tc, code: 'RG10_DESEQUILIBRE', niveau: 'refus', motif: 'écriture non équilibrée : total débit ' + C.num(td) + ', total crédit ' + C.num(tc) + ', écart ' + C.num(Math.abs(td - tc)), geste: 'Corrigez les montants jusqu’à égalité des deux totaux ; aucune pièce déséquilibrée ne s’écrit.' });
       if (ds.length === 1 && ctx.an[ds[0].slice(0, 4)]) pb.push({ n: 0, colonne: 'Date', valeur: ds[0], code: 'A_NOUVEAU_EXISTANT', niveau: 'refus', motif: 'l’exercice ' + ds[0].slice(0, 4) + ' porte déjà un à-nouveau (' + ctx.an[ds[0].slice(0, 4)] + ')', geste: 'Un exercice ne s’ouvre qu’une fois : annulez d’abord le lot ou l’à-nouveau existant.' });
       return pb;
     },
@@ -1027,7 +1027,7 @@
   function acteSurProduit(produitId) {
     var p = S.collection('produits').get(produitId);
     var m = S.collection('mouvements').active().filter(function (x) { return x.produitId === produitId; })[0];
-    if (m) return { code: 'MOUVEMENT_POSTERIEUR', motif: 'l’article « ' + (p ? p.designation : produitId) + ' » a déjà un mouvement de stock (' + m.reference + ', ' + m.typeLabel + ')', geste: 'Un article qui a servi ne s’annule plus avec son lot : archivez-le à l’écran Référentiel produits (RG-14).' };
+    if (m) return { code: 'MOUVEMENT_POSTERIEUR', motif: 'l’article « ' + (p ? p.designation : produitId) + ' » a déjà un mouvement de stock (' + m.reference + ', ' + m.typeLabel + ')', geste: 'Un article qui a servi ne s’annule plus avec son lot : archivez-le à l’écran Référentiel produits.' };
     if (p && ((p.stock || 0) > 0 || (p.stockGros || 0) > 0 || (p.stockDetail || 0) > 0)) return { code: 'STOCK_PRESENT', motif: 'l’article « ' + p.designation + ' » porte du stock', geste: 'Régularisez le stock par un inventaire, puis archivez l’article.' };
     if (S.collection('lots').active().some(function (l) { return l.produitId === produitId; })) return { code: 'LOT_RATTACHE', motif: 'l’article « ' + (p ? p.designation : produitId) + ' » porte des lots', geste: 'Archivez l’article à l’écran Référentiel produits.' };
     var f = S.collection('factures').active().filter(function (x) { return (x.lignes || []).some(function (l) { return l.produitId === produitId; }); })[0];
@@ -1052,7 +1052,7 @@
     description: 'Articles de la clinique : code, désignation, catégorie, unité, prix d’achat, seuil d’alerte. Jamais de quantité ni de lot.',
     source: 'Fiche du référentiel produits (écran « Référentiel produits ») et inventaire initial (reprise) « Grand Stock » (docs/).',
     limite: 'Ce jeu crée des fiches NEUVES, sans stock : les quantités et les lots se reprennent par « Importation Grand Stock », et un fichier qui porte une colonne de quantité ou de lot est refusé. '
-      + 'Il ne modifie jamais un article déjà tenu (RG-02 : le prix de vente d’un médicament est son prix d’achat). Un article sans seuil est signalé « sans seuil », jamais compté à zéro. Un article sans prix d’achat est REFUSÉ (lot T5b) : le seul cas où un article naît sans prix est la reprise d’un stock qui existe déjà (« Importation Grand Stock »).',
+      + 'Il ne modifie jamais un article déjà tenu (le prix de vente d’un médicament est son prix d’achat). Un article sans seuil est signalé « sans seuil », jamais compté à zéro. Un article sans prix d’achat est REFUSÉ (lot T5b) : le seul cas où un article naît sans prix est la reprise d’un stock qui existe déjà (« Importation Grand Stock »).',
     cibles: ['produits'], fichierModele: 'modele-import-referentiel-produits',
     colonnesRetirees: [
       { label: 'Quantité', motif: 'un référentiel ne porte jamais de quantité : le stock se reprend par le jeu « Importation Grand Stock »' },
@@ -1066,7 +1066,7 @@
       oblig('designation', 'Désignation', 'texte', { longueurMax: 160, exemple: 'PARACETAMOL 500 MG CP B/100' }),
       oblig('categorie', 'Catégorie', 'liste', { liste: function () { return D.CATEGORIES_PRODUIT.map(function (c) { return { valeur: c.id, label: c.label }; }); }, exemple: 'Médicaments' }),
       oblig('unite', 'Unité', 'texte', { longueurMax: 30, exemple: 'Boîte' }),
-      col('prixAchat', 'Prix d’achat', 'tarif', { exemple: 350, aide: 'Obligatoire (la ligne sans prix est refusée en nommant l’article) : montant entier strictement positif en FCFA. Une ligne sans prix d’achat (cellule vide, tiret ou zéro) est REFUSÉE en nommant l’article : un tiret n’est pas un zéro. Si le stock de l’article existe déjà, passez par « Importation Grand Stock », qui le crée « à valoriser ». Un médicament se facture à ce prix, sans marge (RG-02).' }),
+      col('prixAchat', 'Prix d’achat', 'tarif', { exemple: 350, aide: 'Obligatoire (la ligne sans prix est refusée en nommant l’article) : montant entier strictement positif en FCFA. Une ligne sans prix d’achat (cellule vide, tiret ou zéro) est REFUSÉE en nommant l’article : un tiret n’est pas un zéro. Si le stock de l’article existe déjà, passez par « Importation Grand Stock », qui le crée « à valoriser ». Un médicament se facture à ce prix, sans marge.' }),
       col('prixVente', 'Prix de vente', 'entier', { min: 0, aide: 'Hors médicament seulement. Vide : égal au prix d’achat. Un médicament n’a pas de prix de vente libre : renseigner un prix différent du prix d’achat est refusé.' }),
       col('seuil', 'Seuil d’alerte', 'entier', { min: 0, exemple: 20, aide: 'Vide : l’article est signalé « sans seuil », jamais compté à zéro (aucune alerte n’est possible sans seuil).' }),
       col('emplacement', 'Emplacement', 'texte', { longueurMax: 60, exemple: 'Rayon A, Casier 3' }),
@@ -1097,7 +1097,7 @@
       }
       if (med && v.prixVente != null && achat != null && v.prixVente !== achat) {
         pb.push({ colonne: 'Prix de vente', valeur: v.prixVente, code: 'RG02_PRIX_DE_VENTE', niveau: 'refus',
-          motif: 'RG-02 : un médicament se facture au prix d’achat, sans marge : son prix de vente ne peut pas être libre',
+          motif: 'Un médicament se facture au prix d’achat, sans marge : son prix de vente ne peut pas être libre',
           geste: 'Laissez la colonne « Prix de vente » vide : le prix de vente d’un médicament est son prix d’achat. Une exception se valide par la Direction, à l’écran.' });
       }
       if (v.seuil == null) {
@@ -1176,16 +1176,16 @@
   JEUX.push({
     id: 'stock-detail-initial', ecran: 'imp-stock-detail-initial', libelle: 'Importation du stock détail initial', module: 'M6', statut: 'supporte',
     description: 'Situation initiale de la pharmacie d’urgence : quantité de chaque article, avec son lot et sa péremption pour un médicament ou un réactif.',
-    source: 'Comptage de la pharmacie d’urgence à la mise en service (décision de la Direction du 11/11/2026 : un stock détail initial est légitime, UNE SEULE FOIS).',
+    source: 'Comptage de la pharmacie d’urgence à la mise en service (décision de la Direction : un stock détail initial est légitime, UNE SEULE FOIS).',
     limite: 'Un stock détail initial ne se pose qu’UNE FOIS par article, tant qu’aucun mouvement n’existe pour lui (comme le Grand Stock) : ensuite le détail naît d’un transfert du magasin central. '
       + 'Il est refusé si l’article porte déjà du stock détail ou si ses stocks gros et détail ne s’additionnent pas déjà au stock total.',
     cibles: ['produits', 'lots', 'mouvements'], fichierModele: 'modele-import-stock-detail-initial',
     colonnes: [
       oblig('code', 'Code article', 'texte', { longueurMax: 24, exemple: 'PARA500', aide: 'Un article déjà connu du référentiel produits. Une ligne par lot : le même code peut figurer plusieurs fois avec des lots différents.' }),
-      col('lot', 'N° de lot', 'texte', { longueurMax: 40, exemple: 'L2026-014', aide: 'Obligatoire pour les médicaments et réactifs (rangement FEFO, RG-05).' }),
+      col('lot', 'N° de lot', 'texte', { longueurMax: 40, exemple: 'L2026-014', aide: 'Obligatoire pour les médicaments et réactifs (rangement FEFO).' }),
       col('peremption', 'Date de péremption', 'date', { exemple: '2028-06-30' }),
-      oblig('quantite', 'Quantité', 'entier', { min: 0, exemple: 40, aide: 'Quantité de CE lot, au détail. Jamais négative (RG-03).',
-        sousMin: { code: 'RG03_STOCK_NEGATIF', motif: 'quantité négative : le stock ne peut jamais être négatif (RG-03)', geste: 'Saisissez la quantité réellement comptée, zéro ou plus.' } }),
+      oblig('quantite', 'Quantité', 'entier', { min: 0, exemple: 40, aide: 'Quantité de CE lot, au détail. Jamais négative.',
+        sousMin: { code: 'RG03_STOCK_NEGATIF', motif: 'quantité négative : le stock ne peut jamais être négatif', geste: 'Saisissez la quantité réellement comptée, zéro ou plus.' } }),
     ],
     contexte: contexteStock,
     cle: function (v) { return [C.norm(v.code) + '|' + C.norm(v.lot || '')]; },
@@ -1211,7 +1211,7 @@
       var perissable = PERISSABLES.indexOf(p.categorie) >= 0;
       if (perissable && (!v.lot || !v.peremption)) {
         pb.push({ colonne: !v.lot ? 'N° de lot' : 'Date de péremption', valeur: '', code: 'LOT_OBLIGATOIRE', niveau: 'refus',
-          motif: 'un ' + (p.categorie === 'reactif' ? 'réactif' : 'médicament') + ' sans lot ni péremption ne peut pas se ranger en FEFO (RG-05)', geste: 'Renseignez le numéro de lot ET la date de péremption relevés sur la boîte.' });
+          motif: 'un ' + (p.categorie === 'reactif' ? 'réactif' : 'médicament') + ' sans lot ni péremption ne peut pas se ranger en FEFO', geste: 'Renseignez le numéro de lot ET la date de péremption relevés sur la boîte.' });
       } else if ((v.lot && !v.peremption) || (!v.lot && v.peremption)) {
         pb.push({ colonne: !v.lot ? 'N° de lot' : 'Date de péremption', valeur: '', code: 'LOT_INCOMPLET', niveau: 'refus', motif: 'le lot et sa péremption vont ensemble : l’un est renseigné, l’autre non', geste: 'Renseignez les deux colonnes, ou laissez-les vides toutes les deux.' });
       }
@@ -1251,7 +1251,7 @@
       lot.ecrits.forEach(function (e) { if (e.collection === 'mouvements') { propres[e.id] = true; var m = S.collection('mouvements').get(e.id); if (m) ids[m.produitId] = true; } });
       var autre = S.collection('mouvements').active().filter(function (m) { return ids[m.produitId] && !propres[m.id]; })[0];
       return autre ? { code: 'MOUVEMENT_POSTERIEUR', motif: 'l’article « ' + autre.produit + ' » a déjà un mouvement de stock postérieur (' + autre.reference + ', ' + autre.typeLabel + ')',
-        geste: 'Annulez d’abord ce mouvement, ou régularisez le stock détail par un inventaire : le lot ne peut pas être retiré sous un stock vivant (RG-03).' } : null;
+        geste: 'Annulez d’abord ce mouvement, ou régularisez le stock détail par un inventaire : le lot ne peut pas être retiré sous un stock vivant.' } : null;
     },
     /* L'ANNULATION ARCHIVE les lots et les mouvements du lot (RG-14) et RESTITUE les compteurs ; le détail ne peut jamais redescendre sous zéro (RG-03). */
     annuler: function (lot, motif) {
@@ -1264,7 +1264,7 @@
       });
       for (var id in qte) {
         var p = S.collection('produits').get(id);
-        if (!p || (p.stockDetail || 0) < qte[id]) return { ok: false, code: 'DETAIL_DEJA_DISPENSE', motif: 'l’article « ' + (p ? p.designation : id) + ' » n’a plus assez de stock détail pour retirer le stock initial (RG-03)', geste: 'Régularisez le stock détail par un inventaire.' };
+        if (!p || (p.stockDetail || 0) < qte[id]) return { ok: false, code: 'DETAIL_DEJA_DISPENSE', motif: 'l’article « ' + (p ? p.designation : id) + ' » n’a plus assez de stock détail pour retirer le stock initial', geste: 'Régularisez le stock détail par un inventaire.' };
       }
       var faits = [];
       for (var i = 0; i < aArchiver.length; i++) {
@@ -1289,14 +1289,14 @@
     description: 'Un bon de transfert du magasin central vers la pharmacie de détail : une ligne par article (et par lot), un service destinataire pour tout le fichier.',
     source: 'Bon de transfert de l’écran « Transferts gros → détail » : même numérotation, mêmes mouvements, mêmes stocks.',
     limite: 'Une feuille crée UN bon neuf, par la MÊME fabrique que le geste de l’écran : un bon numéroté APRÈS la vérification, deux mouvements symétriques par ligne, stocks gros et détail. '
-      + 'RG-03 se contrôle ligne par ligne en nommant l’article, en tenant compte des lignes déjà posées sur le bon ; le lot est celui qui part en premier (FEFO, RG-05) : un lot précisé qui n’est pas le premier est refusé. '
+      + 'Le stock suffisant se contrôle ligne par ligne en nommant l’article, en tenant compte des lignes déjà posées sur le bon ; le lot est celui qui part en premier (FEFO) : un lot précisé qui n’est pas le premier est refusé. '
       + 'Le service, la date et le motif sont uniques pour tout le fichier.',
     cibles: ['transferts', 'mouvements', 'produits'], fichierModele: 'modele-import-transfert-lignes',
     colonnes: [
       oblig('code', 'Code article', 'texte', { longueurMax: 24, exemple: 'PARA500', aide: 'Un article connu du référentiel, déjà en stock au magasin central.' }),
       col('lot', 'N° de lot', 'texte', { longueurMax: 40, exemple: 'L2026-014', aide: 'Vide : le lot qui part en premier (FEFO) est retenu. Précisé : il doit être celui-là.' }),
-      oblig('quantite', 'Quantité', 'entier', { min: 0, exemple: 20, aide: 'Quantité transférée au détail, au plus ce que le magasin central détient (RG-03).',
-        sousMin: { code: 'RG03_STOCK_NEGATIF', motif: 'quantité négative : un transfert ne peut pas retirer du stock au détail (RG-03)', geste: 'Saisissez une quantité entière supérieure à zéro.' } }),
+      oblig('quantite', 'Quantité', 'entier', { min: 0, exemple: 20, aide: 'Quantité transférée au détail, au plus ce que le magasin central détient.',
+        sousMin: { code: 'RG03_STOCK_NEGATIF', motif: 'quantité négative : un transfert ne peut pas retirer du stock au détail', geste: 'Saisissez une quantité entière supérieure à zéro.' } }),
       col('destination', 'Service destinataire', 'liste', { liste: function () { return PR.DESTINATIONS_TRANSFERT; }, exemple: 'Pharmacie d’urgence', aide: 'Le même pour toutes les lignes du fichier : une feuille est un seul bon.' }),
       col('date', 'Date du transfert', 'date', { aide: 'Vide : aujourd’hui. La même pour toutes les lignes.' }),
       col('motif', 'Motif', 'texte', { longueurMax: 160, aide: 'Le même pour toutes les lignes.' }),
@@ -1322,7 +1322,7 @@
         var l = (ctx.lots[p.id] || []).filter(function (x) { return C.norm(x.numeroLot) === C.norm(v.lot); })[0];
         if (!l) pb.push({ colonne: 'N° de lot', valeur: v.lot, code: 'LOT_INCONNU', niveau: 'refus', motif: 'aucun lot « ' + v.lot + ' » pour l’article « ' + p.designation + ' »', geste: 'Corrigez le numéro de lot, ou laissez la colonne vide pour retenir le lot FEFO.' });
         else if (l.statut === 'perime') pb.push({ colonne: 'N° de lot', valeur: v.lot, code: 'LOT_PERIME', niveau: 'refus', motif: 'le lot « ' + v.lot + ' » est périmé : il ne se transfère pas', geste: 'Retirez-le du stock par une perte déclarée, puis transférez un lot valide.' });
-        else if (fefo && fefo.numeroLot !== l.numeroLot) pb.push({ colonne: 'N° de lot', valeur: v.lot, code: 'LOT_NON_FEFO', niveau: 'refus', motif: 'le lot « ' + v.lot + ' » n’est pas le premier à sortir : le lot « ' + fefo.numeroLot + ' » (péremption ' + fefo.datePeremption + ') part avant lui (FEFO, RG-05)', geste: 'Laissez la colonne « N° de lot » vide pour retenir le lot FEFO, ou précisez-le.' });
+        else if (fefo && fefo.numeroLot !== l.numeroLot) pb.push({ colonne: 'N° de lot', valeur: v.lot, code: 'LOT_NON_FEFO', niveau: 'refus', motif: 'le lot « ' + v.lot + ' » n’est pas le premier à sortir : le lot « ' + fefo.numeroLot + ' » (péremption ' + fefo.datePeremption + ') part avant lui (FEFO)', geste: 'Laissez la colonne « N° de lot » vide pour retenir le lot FEFO, ou précisez-le.' });
         else lotRetenu = l;
       } else lotRetenu = fefo;
       sc.extras[n] = { detail: 'Disponible au magasin avant la ligne : ' + C.num(Math.max(0, (p.stockGros || 0) - ((sc.pose[p.id] || 0) - (v.quantite || 0)))) + ' ' + (p.unite || '')
@@ -1363,7 +1363,7 @@
       (bon.lignes || []).forEach(function (l) { rendre[l.produitId] = (rendre[l.produitId] || 0) + l.quantite; });
       for (var id in rendre) {
         var p = S.collection('produits').get(id);
-        if (!p || (p.stockDetail || 0) < rendre[id]) return { ok: false, code: 'TRANSFERT_DEJA_DISPENSE', motif: 'l’article « ' + (p ? p.designation : id) + ' » n’a plus assez de stock détail pour rendre ce transfert (' + C.num(rendre[id]) + ' à rendre, ' + C.num(p ? p.stockDetail || 0 : 0) + ' au détail) : une partie a déjà été dispensée (RG-03)', geste: 'Régularisez le stock détail par un inventaire, ou annulez d’abord les dispensations.' };
+        if (!p || (p.stockDetail || 0) < rendre[id]) return { ok: false, code: 'TRANSFERT_DEJA_DISPENSE', motif: 'l’article « ' + (p ? p.designation : id) + ' » n’a plus assez de stock détail pour rendre ce transfert (' + C.num(rendre[id]) + ' à rendre, ' + C.num(p ? p.stockDetail || 0 : 0) + ' au détail) : une partie a déjà été dispensée', geste: 'Régularisez le stock détail par un inventaire, ou annulez d’abord les dispensations.' };
       }
       var cibles = [{ collection: 'transferts', id: bon.id }].concat(mouvs.map(function (m) { return { collection: 'mouvements', id: m.id }; })), faits = [];
       for (var i = 0; i < cibles.length; i++) {
@@ -1389,14 +1389,14 @@
     id: 'inventaire-comptage', ecran: 'imp-inventaire-comptage', libelle: 'Importation d’un comptage d’inventaire', module: 'M6', statut: 'supporte',
     description: 'Un comptage physique déjà fait : une ligne par article et par magasin nommé (gros ou détail), avec la quantité comptée.',
     source: 'Feuille d’inventaire de l’écran « Inventaires » : même magasin nommé, même écart calculé du stock théorique de CE magasin.',
-    limite: 'L’import crée une feuille d’inventaire « comptage importé » et NE TOUCHE À AUCUN STOCK : la régularisation reste un geste humain, au registre des inventaires (un mouvement par écart, RG-03). '
+    limite: 'L’import crée une feuille d’inventaire « comptage importé » et NE TOUCHE À AUCUN STOCK : la régularisation reste un geste humain, au registre des inventaires (un mouvement par écart). '
       + 'Les deux magasins se comptent séparément : une feuille par magasin nommé. Si le stock a bougé entre le comptage et la régularisation, celle-ci est refusée.',
     cibles: ['inventaires'], fichierModele: 'modele-import-inventaire-comptage',
     colonnes: [
       oblig('magasin', 'Magasin', 'liste', { liste: MAGASINS_INVENTAIRE, exemple: 'Stock gros', aide: 'Gros ou détail seulement : un article ne porte pas d’autre stock.' }),
       oblig('code', 'Code article', 'texte', { longueurMax: 24, exemple: 'PARA500' }),
-      oblig('compte', 'Quantité comptée', 'entier', { min: 0, exemple: 118, aide: 'Le stock physique compté dans CE magasin. Jamais négative (RG-03).',
-        sousMin: { code: 'RG03_STOCK_NEGATIF', motif: 'quantité comptée négative : un stock physique ne peut pas être négatif (RG-03)', geste: 'Saisissez la quantité réellement comptée, zéro ou plus.' } }),
+      oblig('compte', 'Quantité comptée', 'entier', { min: 0, exemple: 118, aide: 'Le stock physique compté dans CE magasin. Jamais négative.',
+        sousMin: { code: 'RG03_STOCK_NEGATIF', motif: 'quantité comptée négative : un stock physique ne peut pas être négatif', geste: 'Saisissez la quantité réellement comptée, zéro ou plus.' } }),
       col('type', 'Type d’inventaire', 'liste', { liste: TYPES_INVENTAIRE, exemple: 'Ponctuel', aide: 'Vide : Ponctuel. Le même pour toutes les lignes d’un magasin.' }),
       col('date', 'Date du comptage', 'date', { aide: 'Vide : aujourd’hui. La même pour toutes les lignes d’un magasin.' }),
     ],
@@ -1442,7 +1442,7 @@
     dependances: function (lot) {
       var regularisee = null;
       lot.ecrits.forEach(function (e) { var f = S.collection('inventaires').get(e.id); if (f && f.statutInv === 'valide' && !regularisee) regularisee = f; });
-      return regularisee ? { code: 'INVENTAIRE_REGULARISE', motif: 'la feuille ' + regularisee.reference + ' a été régularisée : des mouvements de stock s’appuient sur elle', geste: 'Annulez d’abord la régularisation par un inventaire inverse : un lot ne peut pas être retiré sous un stock régularisé (RG-03).' } : null;
+      return regularisee ? { code: 'INVENTAIRE_REGULARISE', motif: 'la feuille ' + regularisee.reference + ' a été régularisée : des mouvements de stock s’appuient sur elle', geste: 'Annulez d’abord la régularisation par un inventaire inverse : un lot ne peut pas être retiré sous un stock régularisé.' } : null;
     },
   });
 
@@ -1496,7 +1496,7 @@
       var libs = {};
       lot.ecrits.forEach(function (e) { var n = S.collection('naturesFacture').get(e.id); if (n) libs[n.libelle] = true; });
       var f = S.collection('factures').active().filter(function (x) { return libs[x.type] || libs[x.nature]; })[0];
-      return f ? { code: 'NATURE_UTILISEE', motif: 'la facture ' + f.numero + ' porte déjà cette nature', geste: 'Archivez la nature à l’écran « Natures de facture » (RG-14) plutôt que d’annuler son lot.' } : null;
+      return f ? { code: 'NATURE_UTILISEE', motif: 'la facture ' + f.numero + ' porte déjà cette nature', geste: 'Archivez la nature à l’écran « Natures de facture » plutôt que d’annuler son lot.' } : null;
     },
   });
 
@@ -1536,7 +1536,7 @@
       var codes = {}, budgets = false;
       lot.ecrits.forEach(function (e) { var c = S.collection('centresCouts').get(e.id); if (c) codes[c.code] = true; });
       var ec = S.collection('ecritures').active().filter(function (x) { return codes[x.centreCout]; })[0];
-      if (ec) return { code: 'CENTRE_IMPUTE', motif: 'l’écriture ' + ec.numero + ' est déjà imputée à ce centre', geste: 'Archivez le centre à l’écran « Centres de coûts » (RG-14) plutôt que d’annuler son lot.' };
+      if (ec) return { code: 'CENTRE_IMPUTE', motif: 'l’écriture ' + ec.numero + ' est déjà imputée à ce centre', geste: 'Archivez le centre à l’écran « Centres de coûts » plutôt que d’annuler son lot.' };
       var b = S.collection('budgets').active().filter(function (x) { return codes[x.centreCout]; })[0];
       return b ? { code: 'CENTRE_BUDGETE', motif: 'le budget ' + b.reference + ' porte déjà ce centre', geste: 'Annulez d’abord le lot de budgets, ou archivez le centre.' } : null;
     },
@@ -1579,7 +1579,7 @@
       var codes = {};
       lot.ecrits.forEach(function (e) { var x = S.collection('examensImagerie').get(e.id); if (x) codes[x.code] = true; });
       var d = S.collection('demandesImagerie').active().filter(function (x) { return codes[x.examenCode]; })[0];
-      return d ? { code: 'EXAMEN_DEMANDE', motif: 'l’examen est déjà demandé (' + d.reference + ')', geste: 'Archivez l’examen à l’écran « Catalogue de l’imagerie » (RG-14) plutôt que d’annuler son lot.' } : null;
+      return d ? { code: 'EXAMEN_DEMANDE', motif: 'l’examen est déjà demandé (' + d.reference + ')', geste: 'Archivez l’examen à l’écran « Catalogue de l’imagerie » plutôt que d’annuler son lot.' } : null;
     },
   });
 
@@ -1609,7 +1609,7 @@
       var sym = {};
       lot.ecrits.forEach(function (e) { var u = S.collection('unitesLabo').get(e.id); if (u) sym[u.symbole] = true; });
       var v = S.collection('variablesLabo').active().filter(function (x) { return sym[x.unite]; })[0];
-      return v ? { code: 'UNITE_UTILISEE', motif: 'la variable « ' + (v.libelle || v.code) + ' » s’exprime déjà dans cette unité', geste: 'Archivez l’unité à l’écran « Unités de mesure » (RG-14) plutôt que d’annuler son lot.' } : null;
+      return v ? { code: 'UNITE_UTILISEE', motif: 'la variable « ' + (v.libelle || v.code) + ' » s’exprime déjà dans cette unité', geste: 'Archivez l’unité à l’écran « Unités de mesure » plutôt que d’annuler son lot.' } : null;
     },
   });
 
@@ -1659,7 +1659,7 @@
     },
     dependances: function (lot) {
       var p = lot.ecrits.map(function (e) { return S.collection('prestataires').get(e.id); }).filter(function (x) { return x && x.actesRealises > 0; })[0];
-      return p ? { code: 'PRESTATAIRE_EN_ACTIVITE', motif: 'le prestataire « ' + p.nom + ' » a déjà ' + p.actesRealises + ' acte(s) réalisé(s) ce mois', geste: 'Archivez-le à l’écran « Prestataires externes » (RG-14).' } : null;
+      return p ? { code: 'PRESTATAIRE_EN_ACTIVITE', motif: 'le prestataire « ' + p.nom + ' » a déjà ' + p.actesRealises + ' acte(s) réalisé(s) ce mois', geste: 'Archivez-le à l’écran « Prestataires externes ».' } : null;
     },
   });
 
@@ -1758,14 +1758,14 @@
     limite: 'La date d’effet et le motif sont OBLIGATOIRES : une date qu’on n’a pas saisie ne s’invente pas (aucune couverture « depuis l’origine » n’est écrite par un import). Le dossier du patient n’est jamais écrit par ce jeu : la fiche suit la couverture en force aujourd’hui, comme à l’écran. Aucune facture n’est écrite ni modifiée.',
     cibles: ['couverturesAssurance'], fichierModele: 'modele-import-couvertures-assurance',
     colonnes: [
-      oblig('patient', 'Code patient', 'texte', { longueurMax: 24, exemple: 'CNT/1/26', aide: 'Le code d’un dossier connu. Un code attribué ne se modifie jamais (RG-01).' }),
+      oblig('patient', 'Code patient', 'texte', { longueurMax: 24, exemple: 'CNT/1/26', aide: 'Le code d’un dossier connu. Un code attribué ne se modifie jamais.' }),
       oblig('assureur', 'Code compagnie', 'liste', { liste: function (ctx) { return ctx.assureursListe; }, exemple: 'NSIA', aide: 'Une compagnie connue du magasin.' }),
       oblig('police', 'N° de police', 'texte', { longueurMax: 40, exemple: 'AFR/2024/0100', aide: 'La police d’un souscripteur connu de cette compagnie.' }),
       oblig('dateEffet', 'Date d’effet', 'date', { exemple: '2027-01-01', aide: 'La couverture précédente est close la veille. Obligatoire : une date d’effet ne s’invente pas.' }),
       oblig('motif', 'Motif', 'liste', { liste: function () { return D.MOTIFS_COUVERTURE.filter(function (m) { return !/^Fin de couverture/.test(m); }); }, exemple: 'Changement d’employeur' }),
       col('categorie', 'Catégorie', 'liste', { liste: ['entreprise', 'particulier', 'personnel'], exemple: 'entreprise', aide: 'Vide : celle du souscripteur.' }),
       col('taux', 'Taux de prise en charge (%)', 'decimal', { min: 0, max: 100, exemple: 80, aide: 'Vide : 0. La grille par garantie vit au souscripteur.' }),
-      col('carteExpiration', 'Expiration de la carte', 'date', { exemple: '2027-12-31', aide: 'Vide : la carte n’est jamais valide (RG-09) : facturation intégrale au patient.' }),
+      col('carteExpiration', 'Expiration de la carte', 'date', { exemple: '2027-12-31', aide: 'Vide : la carte n’est jamais valide : facturation intégrale au patient.' }),
     ],
     contexte: function () {
       var pat = {}, pol = {}, ass = [], couv = {}, assNom = {};
@@ -1791,7 +1791,7 @@
       if (courante && courante.debut && v.dateEffet <= courante.debut) {
         pb.push(pbRefus('Date d’effet', v.dateEffet, 'DATE_EFFET_ANTERIEURE', 'la date d’effet doit être postérieure au début de la couverture en cours (' + C.dateFR(courante.debut) + ')', 'Choisissez une date d’effet plus tardive.'));
       }
-      if (!v.carteExpiration) pb.push(pbAvert('Expiration de la carte', '', 'CARTE_SANS_EXPIRATION', 'sans date d’expiration, la carte n’est jamais valide (RG-09) : le patient serait facturé intégralement', 'Renseignez l’expiration de la carte.'));
+      if (!v.carteExpiration) pb.push(pbAvert('Expiration de la carte', '', 'CARTE_SANS_EXPIRATION', 'sans date d’expiration, la carte n’est jamais valide : le patient serait facturé intégralement', 'Renseignez l’expiration de la carte.'));
       var f = ctx.facturesDe(p.id).filter(function (x) { return x.date && String(x.date).slice(0, 10) >= v.dateEffet; })[0];
       if (f) pb.push(pbAvert('Date d’effet', v.dateEffet, 'FACTURE_DEJA_EMISE', 'une facture du patient est datée à partir de cette date d’effet : elle garde sa répartition, seule sa relecture changerait', 'Vérifiez la date d’effet : elle ne rattrape jamais une pièce émise.'));
       return pb;
@@ -1999,8 +1999,80 @@
     },
     dependances: function (lot) {
       var c = lot.ecrits.map(function (e) { return S.collection('courriers').get(e.id); }).filter(function (x) { return x && (x.traitement !== 'en_attente' || (x.fichier && x.fichier.sha256) || x.accuseReception); })[0];
-      return c ? { code: 'COURRIER_TRAITE', motif: 'le courrier ' + c.reference + ' a déjà été traité, accusé ou numérisé', geste: 'Un courrier traité reste au registre : archivez-le à l’écran (RG-14) plutôt que d’annuler son lot.' } : null;
+      return c ? { code: 'COURRIER_TRAITE', motif: 'le courrier ' + c.reference + ' a déjà été traité, accusé ou numérisé', geste: 'Un courrier traité reste au registre : archivez-le à l’écran plutôt que d’annuler son lot.' } : null;
     },
+  });
+
+  /* --- 21. FEUILLE DE TEMPERATURE D'UN PATIENT HOSPITALISE (lot FEUILLE DE TEMPERATURE, 29/11/2026) ---------------------------------------------
+   * Le modèle suit la feuille papier de la clinique (sept dates, trois colonnes M, Mi, S par date ; TA, pouls, T, FR, diurèse ; nom de l'infirmier(ère)) : UNE LIGNE par case,
+   * c'est-à-dire par date et par moment. Les bornes sont celles de l'écran (CONSTANTES_VITALES, T 30 à 45 °C) : propositions à valider par un soignant, aucune nouvelle. */
+  var MOMENTS_FEUILLE = [{ valeur: 'matin', label: 'Matin' }, { valeur: 'midi', label: 'Midi' }, { valeur: 'soir', label: 'Soir' }];
+  function momentDeHeure(heure) {
+    var h = parseInt(String(heure || '').slice(0, 2), 10);
+    if (isNaN(h) || h < 11) return 'matin';
+    return h < 17 ? 'midi' : 'soir';
+  }
+  JEUX.push({
+    id: 'releves-temperature', ecran: 'imp-releves-temperature', libelle: 'Importation d’une fiche de température (patient hospitalisé)', module: 'M3', statut: 'supporte',
+    description: 'Reprise d’une feuille de température : une ligne par date et par moment (matin, midi, soir), avec la température, la tension en deux nombres (cmHg), le pouls, la fréquence respiratoire, la diurèse (mL) et l’infirmier(ère).',
+    source: 'Feuille de température patient NASSIERA TOO (modèle papier) : sept dates, trois colonnes M, Mi, S par date, échelles TA, pouls, T, FR, diurèse ; nom de l’infirmier(ère) au pied de chaque date.',
+    limite: 'Le patient doit avoir une hospitalisation EN COURS : la feuille est celle d’un patient hospitalisé. Une case déjà relevée (même date, même moment) est refusée, jamais écrasée. Une grandeur laissée vide reste vide (jamais zéro) ; une ligne sans aucune grandeur est refusée. La tension se donne en DEUX nombres ou pas du tout. Les bornes sont celles de l’écran « Feuille de température » (propositions à valider par un soignant).',
+    cibles: ['releves'], fichierModele: 'modele-import-releves-temperature',
+    colonnes: [
+      oblig('patientCode', 'Code dossier', 'texte', { longueurMax: 30, exemple: 'CNT/158/26', aide: 'Le code du dossier du patient hospitalisé, tel qu’il figure au répertoire.' }),
+      oblig('date', 'Date', 'date', { exemple: '2026-08-09', aide: 'La date de la colonne de la feuille.' }),
+      oblig('moment', 'Moment', 'liste', { liste: function () { return MOMENTS_FEUILLE; }, exemple: 'Matin', aide: 'M = Matin, Mi = Midi, S = Soir : les trois colonnes de la feuille papier.' }),
+      col('heure', 'Heure', 'texte', { longueurMax: 5, motif: /^([01]?\d|2[0-3]):[0-5]\d$/, motifTexte: 'heure de la forme HH:mm', exemple: '08:00', aide: 'Facultative : la feuille papier ne porte que le moment.' }),
+      col('temperature', 'T (°C)', 'decimal', { min: 30, max: 45, exemple: 37.5 }),
+      col('tensionSys', 'TA systolique (cmHg)', 'entier', { min: C.CONSTANTES_VITALES.tension.sys.min, max: C.CONSTANTES_VITALES.tension.sys.max, exemple: 13, aide: 'Deux nombres, comme l’échelle de la feuille (5 à 30) : 13 et 8 pour « 13/8 ».' }),
+      col('tensionDia', 'TA diastolique (cmHg)', 'entier', { min: C.CONSTANTES_VITALES.tension.dia.min, max: C.CONSTANTES_VITALES.tension.dia.max, exemple: 8 }),
+      col('fc', 'Pouls (bpm)', 'entier', { min: 0, exemple: 80 }),
+      col('fr', 'FR (cycles par minute)', 'entier', { min: 0, exemple: 20 }),
+      col('diurese', 'Diurèse (mL)', 'entier', { min: C.CONSTANTES_VITALES.diurese.min, max: C.CONSTANTES_VITALES.diurese.max, exemple: 1500, aide: 'En millilitres, sans décimale.' }),
+      col('poids', 'Poids (kg)', 'decimal', { min: 0, exemple: 70 }),
+      col('spo2', 'SpO2 (%)', 'entier', { min: 0, max: 100, exemple: 97 }),
+      col('infirmier', 'Nom de l’infirmier(ère)', 'texte', { longueurMax: 100, exemple: 'NOM Prénom' }),
+    ],
+    contexte: function () {
+      var patients = {}, adm = {}, cases = {};
+      S.collection('patients').active().forEach(function (p) { patients[C.norm(p.code)] = p; });
+      S.collection('admissions').active().forEach(function (a) { if (a.statut === 'en_cours') adm[a.patientId] = a; });
+      S.collection('releves').active().forEach(function (r) { cases[r.admissionId + '|' + r.date + '|' + (r.moment || momentDeHeure(r.heure))] = true; });
+      return { patients: patients, adm: adm, cases: cases, jour: aujourdhuiIso() };
+    },
+    cle: function (v) { return [C.norm(v.patientCode) + '|' + v.date + '|' + v.moment]; },
+    existe: function (v, ctx) {
+      var p = ctx.patients[C.norm(v.patientCode)], a = p ? ctx.adm[p.id] : null;
+      return a && ctx.cases[a.id + '|' + v.date + '|' + v.moment] ? 'la case ' + v.date + ', ' + v.moment + ' de la feuille de ' + a.patient + ' est déjà relevée' : null;
+    },
+    gesteExiste: 'Retirez la ligne : la case de cette feuille est déjà relevée. Un relevé se corrige en l’archivant à l’écran « Feuille de température » puis en le ressaisissant.',
+    regles: function (v, ctx) {
+      var pb = [], p = ctx.patients[C.norm(v.patientCode)];
+      if (!p) {
+        pb.push(pbRefus('Code dossier', v.patientCode, 'DOSSIER_INCONNU', 'aucun dossier ne porte ce code au répertoire', 'Corrigez le code, ou ouvrez le dossier à l’écran Patients.'));
+      } else {
+        var a = ctx.adm[p.id];
+        if (!a) pb.push(pbRefus('Code dossier', v.patientCode, 'ADMISSION_ABSENTE', p.nom + ' ' + p.prenom + ' n’a aucune hospitalisation en cours : la feuille de température est celle d’un patient hospitalisé', 'Ouvrez l’admission à l’écran « Admissions », puis réimportez la feuille.'));
+        else if (v.date && String(a.dateEntree) > String(v.date)) pb.push(pbRefus('Date', v.date, 'DATE_AVANT_ENTREE', 'la date précède l’entrée du patient (' + a.dateEntree + ')', 'Corrigez la date de la colonne.'));
+      }
+      if (v.date && String(v.date) > ctx.jour) pb.push(pbRefus('Date', v.date, 'DATE_FUTURE', 'la date est dans le futur', 'Corrigez la date.'));
+      if ((v.tensionSys == null) !== (v.tensionDia == null)) {
+        pb.push(pbRefus(v.tensionSys == null ? 'TA systolique (cmHg)' : 'TA diastolique (cmHg)', '', 'TENSION_INCOMPLETE', 'la tension se donne en DEUX nombres : on n’écrit pas une moitié de tension', 'Renseignez la systolique ET la diastolique, ou aucune des deux.'));
+      }
+      if (['temperature', 'tensionSys', 'tensionDia', 'fc', 'fr', 'diurese', 'poids', 'spo2'].every(function (k) { return v[k] == null; })) {
+        pb.push(pbRefus('T (°C)', '', 'RELEVE_VIDE', 'la ligne ne porte aucune grandeur relevée', 'Renseignez au moins une grandeur, ou retirez la ligne.'));
+      }
+      return pb;
+    },
+    ecrire: function (lignes, ecrireFiche, lot, ctx) {
+      lignes.forEach(function (l) {
+        var v = l.v, a = ctx.adm[ctx.patients[C.norm(v.patientCode)].id];
+        var f = { statut: 'actif', admissionId: a.id, date: v.date, moment: v.moment, saisiPar: S.currentUser() };
+        ['heure', 'temperature', 'tensionSys', 'tensionDia', 'fc', 'fr', 'diurese', 'poids', 'spo2', 'infirmier'].forEach(function (k) { if (v[k] != null) f[k] = v[k]; });
+        ecrireFiche('releves', f, { module: 'M3', entite: 'FeuilleTemperature', prefix: 'REL' });
+      });
+    },
+    dependances: function () { return null; },
   });
 
   function jeu(id) { return JEUX.filter(function (j) { return j.id === id; })[0] || null; }
@@ -2409,7 +2481,7 @@
     var resume = [['Rapport d’importation'], ['Jeu', j ? j.libelle : lotOuAnalyse.jeuLibelle || ''], ['Fichier', lotOuAnalyse.fichier || ''],
       ['Lot', lotOuAnalyse.reference || 'non consigné'], ['Lignes lues', lotOuAnalyse.nbLignes], ['Problèmes', ps.length],
       ['Lignes ignorées (fiche déjà tenue)', ign || 0]];
-    if (sans) resume.push(['Valeurs de cellule', 'non recopiées (jeu restreint, RG-13)']);
+    if (sans) resume.push(['Valeurs de cellule', 'non recopiées (jeu restreint)']);
     return X.ecrire({ feuilles: [
       { nom: 'Erreurs', lignes: lignes, largeurs: sans ? [8, 26, 14, 24, 70, 70] : [8, 26, 24, 14, 24, 70, 70] },
       { nom: 'Résumé', lignes: resume, entete: false, largeurs: [34, 50] },
@@ -2480,7 +2552,7 @@
           out.push(K.iconBtn('undo-2', 'Annuler le lot', function () {
             U.confirm({
               title: 'Annuler le lot ' + l.reference + ' ?',
-              message: 'Les ' + l.ecrits.length + ' fiches écrites par ce lot seront <strong>archivées</strong> (RG-14), jamais supprimées. '
+              message: 'Les ' + l.ecrits.length + ' fiches écrites par ce lot seront <strong>archivées</strong>, jamais supprimées. '
                 + 'L’annulation est refusée si un acte s’appuie déjà sur elles.',
               confirmLabel: 'Annuler le lot',
             }).then(function (ok) {
@@ -2568,7 +2640,7 @@
     } else if (j.limite) host.appendChild(K.note(j.limite, { tone: 'info', icon: 'info' }));
 
     if (restreint(j)) {
-      host.appendChild(K.note('<strong>Jeu restreint (RG-13).</strong> Le fichier est lu et contrôlé ici, mais <strong>aucune valeur de cellule</strong> n’est recopiée dans l’historique ni dans le rapport : '
+      host.appendChild(K.note('<strong>Jeu restreint.</strong> Le fichier est lu et contrôlé ici, mais <strong>aucune valeur de cellule</strong> n’est recopiée dans l’historique ni dans le rapport : '
         + 'chaque constat porte la ligne, la colonne, le code et le geste de correction. Les lots ne sont visibles que de leur auteur et des profils qui supervisent les importations.',
         { tone: 'info', icon: 'shield-check' }));
     }
@@ -2713,7 +2785,7 @@
               C.clear(zone);
               if (r.ok) {
                 U.toast('Lot ' + r.lot.reference + ' appliqué.', { type: 'success', detail: r.ecrits + ' fiche(s) écrite(s).' });
-                zone.appendChild(K.note('<strong>Lot ' + r.lot.reference + ' appliqué.</strong> ' + r.ecrits + ' fiche(s) écrite(s), journalisées (RG-12).', { tone: 'success', icon: 'check-circle' }));
+                zone.appendChild(K.note('<strong>Lot ' + r.lot.reference + ' appliqué.</strong> ' + r.ecrits + ' fiche(s) écrite(s), journalisées.', { tone: 'success', icon: 'check-circle' }));
                 if (o.apres) o.apres(r);
               } else {
                 U.toast('Importation refusée.', { type: 'error', detail: r.motif });
@@ -2861,7 +2933,7 @@
   global.SIGH.screen('imp-accueil', {
     title: 'Importation de données',
     description: 'Les jeux d’import de la clinique en démarrage : modèle .xlsx à télécharger, fichier à téléverser, analyse complète avant écriture, historique et annulation des lots.',
-    regle: 'Un import <strong>n’invente rien</strong> : il écrit ce que le fichier porte, après une analyse ligne par ligne. Un refus se nomme (ligne, colonne, valeur, motif, geste). Un fichier refusé est consigné et n’écrit rien. Un lot s’annule en archivant ses fiches (RG-14). '
+    regle: 'Un import <strong>n’invente rien</strong> : il écrit ce que le fichier porte, après une analyse ligne par ligne. Un refus se nomme (ligne, colonne, valeur, motif, geste). Un fichier refusé est consigné et n’écrit rien. Un lot s’annule en archivant ses fiches. '
       + 'Le droit d’importer est <strong>propre à chaque jeu</strong> (voir, importer, annuler) ; chacun lit ses lots, les profils qui supervisent lisent tous les lots.',
     render: ecranAccueil,
   });
@@ -2869,7 +2941,7 @@
     global.SIGH.screen(j.ecran, {
       title: j.libelle,
       description: j.description,
-      regle: 'Source : ' + j.source + ' Le fichier est analysé en entier avant toute écriture ; chaque fiche écrite porte <strong>source</strong>, <strong>lot d’import</strong> et <strong>validé par</strong> (RG-12).',
+      regle: 'Source : ' + j.source + ' Le fichier est analysé en entier avant toute écriture ; chaque fiche écrite porte <strong>source</strong>, <strong>lot d’import</strong> et <strong>validé par</strong>.',
       render: ecranJeu(j),
     });
   });

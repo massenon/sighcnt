@@ -5,6 +5,8 @@
 /// se lit à la date (moteur `carteValide` de la caisse), jamais sur une copie locale. RG-14 : on archive, on ne supprime pas.
 library;
 
+import '../parametres/elements_reference.dart';
+import '../parametres/listes_reference.dart' show ListesReference;
 import '../caisse/prise_en_charge.dart' show carteValide;
 import '../format/format_fr.dart';
 import '../referentiels/regles.dart' show codePatient, resultatRendu;
@@ -17,53 +19,13 @@ bool patVrai(Object? v) => v != null && v != '' && v != 0 && v != false;
 /// Les huit groupes sanguins (`D.GROUPES_SANGUINS`).
 const patGroupesSanguins = ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'];
 
-/// `D.ANTECEDENTS` : la dernière entrée est l'absence d'antécédent — elle ne se coche pas, elle se déduit d'une liste vide.
-const patAntecedents = [
-  'Hypertension artérielle',
-  'Diabète de type 2',
-  'Asthme',
-  'Drépanocytose',
-  'Ulcère gastrique',
-  'Épilepsie',
-  'Césarienne antérieure',
-  'Tuberculose traitée',
-  'Insuffisance rénale',
-  'Hépatite B',
-  'Aucun antécédent notable',
-];
-const patAntecedentsRisque = [
-  'Drépanocytose',
-  'Insuffisance rénale',
-  'Épilepsie',
-  'Tuberculose traitée',
-  'Hépatite B',
-];
-const patAllergies = [
-  'Pénicilline',
-  'Sulfamides',
-  'Aspirine',
-  'Arachide',
-  'Iode',
-  'Anti-inflammatoires non stéroïdiens',
-  'Aucune allergie connue',
-];
-
-/// `D.ASSUREURS` (code, nom) — les treize compagnies du document « Liste et contact des assurances partenaires ».
-const patAssureurs = <(String, String)>[
-  ('AFR', 'AFRICAINE DES ASSURANCES'),
-  ('NSIA', 'NSIA ASSURANCE'),
-  ('OLEA', 'OLEA ASSURANCE'),
-  ('SANLAM', 'SANLAM ASSURANCE'),
-  ('TRANSVIE', 'TRANSVIE ASSURANCE'),
-  ('SUNU', 'SUNU ASSURANCE'),
-  ('DAYO', 'DAYO ASSURANCE'),
-  ('SOS', 'SOS ASSURANCE'),
-  ('GAB', 'GAB ASSURANCE'),
-  ('BECOTRA', 'BECOTRA ASSURANCE'),
-  ('NOBILA', 'NOBILA ASSURANCE'),
-  ('ASCOMA', 'ASCOMA ASSURANCE'),
-  ('ASK', 'ASK ASSURANCE BENIN'),
-];
+/// Les listes de choix des antécédents et des allergies : la liste d'attente du paramètre (`listes.m1.antecedents`, `listes.m1.allergies`, versions datées) COMPLÉTÉE par les éléments de la collection
+/// `elementsReference` (écran « Éléments médicaux »). La dernière entrée est l'absence d'élément : elle ne se coche pas, elle se déduit d'une liste vide.
+const patAucunAntecedent = 'Aucun antécédent notable';
+const patAucuneAllergie = 'Aucune allergie connue';
+List<String> get patAntecedents => ElementsReference.valeurs(refListeAntecedents, ListesReference.valeurs('listes.m1.antecedents'), enFin: const [patAucunAntecedent]);
+List<String> get patAllergies => ElementsReference.valeurs(refListeAllergies, ListesReference.valeurs('listes.m1.allergies'), enFin: const [patAucuneAllergie]);
+List<String> get patAntecedentsRisque => ListesReference.valeurs('listes.m1.antecedentsARisque');
 
 /// `liste(v)` : antécédents et allergies acceptent une liste OU l'ancienne chaîne unique ; « Aucun… » n'est pas une valeur.
 List<String> patListe(Object? v) {
@@ -114,10 +76,11 @@ String? patRefusCode(Iterable<FichePat> patients, String code) =>
 
 /// `transformerPatient(v, record)` : ce que l'enregistrement DÉDUIT de la saisie — le nom de la compagnie et l'âge. L'âge est une DÉCLARATION datée
 /// quand la date de naissance est inconnue ; l'âge déjà déclaré ne se re-date pas (le re-dater le rajeunirait à chaque ouverture).
-FichePat patTransformerPatient(FichePat saisie, FichePat? record, DateTime maintenant) {
+FichePat patTransformerPatient(FichePat saisie, FichePat? record, DateTime maintenant, {Iterable<FichePat> assureurs = const []}) {
   final v = {...saisie};
-  final a = patAssureurs.where((x) => x.$1 == v['assureur']).firstOrNull;
-  v['assureurNom'] = a?.$2;
+  // Le NOM de la compagnie se lit sur le référentiel des assureurs (`assureurs`, administrable) passé en argument : plus de copie des treize compagnies dans le code (règle de paramétrage).
+  final a = assureurs.where((x) => x['statut'] != 'archive' && x['code'] == v['assureur']).firstOrNull;
+  v['assureurNom'] = a?['nom'];
   if ('${v['naissanceConnue'] ?? 'date'}' == 'age') {
     v['dateNaissance'] = '';
     final age = v['age'];
@@ -209,6 +172,33 @@ bool patFiltreAntecedent(FichePat p, String v) => v == 'Aucun antécédent notab
 // Documents numérisés
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 
+/// Le type « Autres » (Direction de CBG, 23/11/2026, repris pour CNT) : la DERNIÈRE option de la liste, toujours ; le titre du document y est alors obligatoire ([patTitreDocumentRequis]).
+const patTypeDocumentAutres = 'Autres';
+
+/// Les types proposés au dépôt, « Autres » toujours en dernier quelle que soit la liste reçue.
+List<String> patTypesDocumentOrdonnes(Iterable<String> types) {
+  final l = [for (final t in types) if (t != patTypeDocumentAutres) t];
+  return [...l, patTypeDocumentAutres];
+}
+
+/// Le titre est obligatoire quand le type est « Autres » (sans lui, le document ne se retrouve que par son nom de fichier) ; facultatif sinon.
+bool patTitreDocumentRequis(Object? type) => '${type ?? ''}'.trim() == patTypeDocumentAutres;
+
+/// Le refus nommé d'un titre manquant (`null` : recevable). Code `TITRE_DOCUMENT_REQUIS`, motif et geste de correction.
+({String code, String motif, String geste})? patRefusTitreDocument(Object? type, Object? titre) =>
+    patTitreDocumentRequis(type) && '${titre ?? ''}'.trim().isEmpty
+        ? (code: 'TITRE_DOCUMENT_REQUIS', motif: 'Le type « Autres » exige un titre : sans lui, le document ne se retrouve pas.', geste: 'Renseigner le titre du document.')
+        : null;
+
+/// Le titre à AFFICHER d'un document : son titre quand il est renseigné, sinon le nom du fichier déposé (`nomOrigine` de l'objet `fichier`), sinon le type.
+String patTitreAffiche(Map<String, Object?> f) {
+  final t = '${f['titre'] ?? ''}'.trim();
+  if (t.isNotEmpty) return t;
+  final fic = f['fichier'];
+  final nom = fic is Map ? '${fic['nomOrigine'] ?? ''}'.trim() : '${fic ?? ''}'.trim();
+  return nom.isNotEmpty ? nom : '${f['type'] ?? ''}';
+}
+
 const patTypesDocument = [
   'Ordonnance',
   'Résultat de laboratoire',
@@ -220,6 +210,7 @@ const patTypesDocument = [
   'Pièce d’identité',
   'Carte d’assurance',
   'Certificat médical',
+  patTypeDocumentAutres,
 ];
 
 /// `poidsDoc(o)` : « — », « 2 Ko », « 3.0 Mo » (JS : `toFixed(1)` et `Math.round`).

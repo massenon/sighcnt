@@ -49,9 +49,9 @@ PieceA4 pieceCommande(Fiche cm,
       ], lignes: lignesDeBonAchat(cm))),
     ],
     signatures: [
-      const Signature('Le Gestionnaire de Stock', nom: 'MAMAN Zoukanéri'),
+      const Signature('Le Gestionnaire de Stock', qualite: PaiQualite.gestionnaireStock),
       Signature('Validation de la commande',
-          nom: cm['valideePar'] == null ? null : '${cm['valideePar']}', mention: 'Bon pour commande (RG-04)'),
+          nom: cm['valideePar'] == null ? null : '${cm['valideePar']}', mention: 'Bon pour commande'),
     ],
   );
 }
@@ -85,11 +85,11 @@ class EcranCommandes extends StatelessWidget with EcranMaquette {
 
   @override
   String get description =>
-      'Commandes fournisseurs, validation (RG-04) et transmission.';
+      'Commandes fournisseurs, validation et transmission.';
 
   @override
   String get regle =>
-      'RG-04 — toute commande d’achat de stock gros doit être validée (geste réservé « Valider une commande de stock gros » de la fiche du rôle) avant transmission au fournisseur.';
+      'Toute commande d’achat de stock gros doit être validée (geste réservé « Valider une commande de stock gros » de la fiche du rôle) avant transmission au fournisseur.';
 
   @override
   Widget build(BuildContext context) {
@@ -107,7 +107,7 @@ class EcranCommandes extends StatelessWidget with EcranMaquette {
             children: [
               if (attente.isNotEmpty) ...[
                 NoteSigh(
-                    '${attente.length} commande(s) en attente de validation (${_valideurs(c)}). Aucune transmission au fournisseur n’est possible avant cette validation (RG-04).',
+                    '${attente.length} commande(s) en attente de validation (${_valideurs(c)}). Aucune transmission au fournisseur n’est possible avant cette validation.',
                     ton: TonSigh.attention,
                     icone: LucideIcons.shieldAlert),
                 const SizedBox(height: 16),
@@ -199,7 +199,7 @@ class EcranCommandes extends StatelessWidget with EcranMaquette {
                           ton: tonAchat(toneCommande(x['statutCommande'])))),
                   ColonneTableau(
                       cle: 'valideePar',
-                      libelle: 'Validée par (RG-04)',
+                      libelle: 'Validée par',
                       texte: (x) => '${x['valideePar'] ?? (_attenteDeLaMere(c, x) != null ? 'Décision déposée, en attente de la mère' : 'En attente')}',
                       rendu: (_, x) => _attenteDeLaMere(c, x) != null
                           ? const Text('Décision déposée, en attente de la mère', style: TextStyle(color: JetonsShell.slate400, fontSize: 12))
@@ -249,7 +249,7 @@ Future<void> _valider(BuildContext ecran, Fiche cm) async {
   final ok = await confirmerSigh(ecran,
       titre: 'Valider la commande ${cm['reference']} ?',
       message:
-          'En application de la règle RG-04, cette validation autorise la transmission au fournisseur ${cm['fournisseurNom']} pour un montant de ${money(cm['montant'])}. L’opération est journalisée.',
+          'Cette validation autorise la transmission au fournisseur ${cm['fournisseurNom']} pour un montant de ${money(cm['montant'])}. L’opération est journalisée.',
       libelleOk: 'Valider la commande');
   if (!ok || !ecran.mounted) return;
   if (_fileul(c)) {
@@ -298,7 +298,7 @@ void _consulter(BuildContext ecran, Fiche cm) {
             BadgeSigh(libelleCommande(cm['statutCommande']),
                 ton: tonAchat(toneCommande(cm['statutCommande'])))
           ),
-          ('Validée par (RG-04)', cm['valideePar'] ?? 'En attente'),
+          ('Validée par', cm['valideePar'] ?? 'En attente'),
           (
             'Date de validation',
             cm['dateValidation'] != null ? dateDe(cm['dateValidation']) : '—'
@@ -307,7 +307,7 @@ void _consulter(BuildContext ecran, Fiche cm) {
         if (cm['statutCommande'] == 'attente_validation') ...[
           const SizedBox(height: 16),
           NoteSigh(
-              'Cette commande ne peut être transmise au fournisseur tant qu’elle n’est pas validée (RG-04 : ${_valideurs(c)}).',
+              'Cette commande ne peut être transmise au fournisseur tant qu’elle n’est pas validée (${_valideurs(c)}).',
               ton: TonSigh.attention,
               icone: LucideIcons.shieldAlert),
         ],

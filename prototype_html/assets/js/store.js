@@ -159,7 +159,7 @@
      péremption, 90 jours semés ; tranches de la balance âgée, 30 et 90 jours semés : une fiche par version, jamais réécrite) est semée au socle ; le geste réservé
      `regler_parametres_clinique` entre au manifeste. Sans incrément, un poste n'aurait pas la collection et chaque écran retomberait sur le défaut.
      Même montée pour la ligne d'inventaire « NON COMPTÉE » (lot INVENT-NC, décision 12) : `nonCompte` sur la ligne (ni physique, ni écart, ni valeur), `nbComptes` et
-     `nbNonComptes` sur l'inventaire ; la feuille part vide et la régularisation ne touche jamais un non compté (RG-03).
+     `nbNonComptes` sur l'inventaire ; la feuille part vide et la régularisation ne touche jamais un non compté.
      92 (16/11/2026) : SECOND BARÈME DE L'AIB (lot FISC-2, Direction, section AQ points 8 et 23). `situationsAib` porte une `famille` (`retenue_tiers` pour les deux situations nouvelles,
      personne physique 3 %, personne morale 5 % ; absente = situation de l'acheteur), `baremeAib` leurs deux versions datées, la collection `imputationsAib` (imputation de l'AIB opération par
      opération, laissée au comptable) et deux gestes réservés (`confirmer_obligation_fiscale`, `imputer_aib`) entrent au manifeste ; une obligation fiscale confirmée porte `confirmeeLe`,
@@ -168,7 +168,7 @@
      le 16/11/2026), et `demandesIdentite` (dépôts d'un fileul habilité, appliqués par la mère) entre au socle.
      94 (16/11/2026, lot SMS-R) : geste réservé `regler_passerelle_sms` (fiches RBAC semées : défaut administrateur et DAF) ; la fiche du personnel porte `dateNaissance`
      et `consentementSms` (décoché par défaut). Les fiches RBAC étant semées, la version monte.
-     95 (16/11/2026, lot SAT, ADR-0009) : la SATISFACTION EN LIGNE. L'enquête porte des `versions` datées du questionnaire ; la réponse porte sa `version` et son `point` de collecte ; la collection
+     95 (16/11/2026, lot SAT) : la SATISFACTION EN LIGNE. L'enquête porte des `versions` datées du questionnaire ; la réponse porte sa `version` et son `point` de collecte ; la collection
      `pointsCollecte` (les sept points de la décision S2) est semée par l'écran des enquêtes ; le lien de partage porte `enLigne` et `point`. Sans incrément, un poste garderait des enquêtes sans version.
      96 (16/11/2026, lot PLAN-INDIV) : la collection `planningsPersonnalises` (une fiche par version datée), le MODE d'une version de régime individuel (`mode` : déroge ou remplace), la
      fiche du personnel porte `valeursAttente` (une mention par champ : salaire, catégorie, date d'embauche, numéro CNSS) et les trois gestes réservés `regler_regime_individuel`,
@@ -184,8 +184,14 @@
      101 (23/11/2026, lot PAIE-V2) : le RAPPROCHEMENT MOBILE MONEY. La collection `pointagesMobileMoney` (une fiche signée par version de pointage d'un versement, jamais réécrite) entre au socle ; les gestes réservés
      `rapprocher_mobile_money` (et `regler_modalites_versement`, qui ouvre désormais l'écran propre « Modalités de versement ») et les écrans `m8-rapprochement-mobile-money` et `m8-modalites-versement` entrent
      au manifeste. Sans incrément, un poste n'aurait pas la collection ni les droits.
+     106 (29/11/2026, parité avec SIGH-CBG) : QUATRE RÔLES DE RESPONSABLE (`responsable_radiologie`, `sage_femme` [Responsable Maternité], `responsable_assurance`,
+     `responsable_bloc`) : fiches RBAC semées `RBAC25` à `RBAC28`, quatre tableaux de bord d'accueil. Sans incrément, un poste n'aurait pas les fiches et ces rôles auraient TOUS les droits.
+     107 (29/11/2026, exemplaire de facture) : un champ OPTIONNEL `coordonneesBancaires` (nul par défaut) entre dans l'identité légale datée (`C.CHAMPS_IDENTITE`), imprimé en pied de la facture
+     normalisée s'il est renseigné. Les versions d'identité déjà écrites n'en portent pas (lues comme vides) : aucune migration, l'incrément signale la nouvelle forme.
+     108 (29/11/2026, lot numérotation, parité avec SIGH-CBG) : le geste réservé `numerotation_modifier` entre au manifeste (fiches RBAC semées : défaut administrateur et DAF). La collection de
+     versions des séries (`seriesNumerotation`) n'existe qu'au poste (aucune maquette de l'écran). Sans incrément, un poste n'aurait pas le droit dans ses fiches.
   */
-  var VERSION = 105;
+  var VERSION = 108;
   var db = null;
   var listeners = {};
 
@@ -361,7 +367,7 @@
    *      l'ancienne semence (`D.ORGANIGRAMME_PRECEDENT`, retrouvée par l'identifiant).
    * Seul un poste qui n'a aucune trace ET qui est identique à l'ancienne semence est réécrit ; il reçoit alors `semence: 2` et la reprise ne le
    * retouche plus jamais (un geste ultérieur de la clinique l'emporte toujours). Le champ `etoile`, qui n'a aucun sens (O5), est retiré de toute fiche.
-   * Idempotente. Rend le bilan, que l'appelant journalise (RG-12).
+   * Idempotente. Rend le bilan, que l'appelant journalise.
    * ======================================================================== */
   function posteIntact(f, ref) {
     if (!f || !ref) return false;
@@ -690,6 +696,22 @@
     M7: EDITER, M8: VOIR, M9: EDITER, MECEF: VOIR, M12: EDITER, RAP: VOIR,
   });
 
+  /* ==========================================================================
+   * LES QUATRE RÔLES DE RESPONSABLE (parité avec SIGH-CBG, 29/11/2026)
+   * --------------------------------------------------------------------------
+   * Responsable Radiologie : il EXÉCUTE l'imagerie (comme l'échographiste, dont ses
+   * droits d'écran suivent ceux), lit le dossier sans le modifier, aucun financier.
+   * Responsable Maternité (sage-femme) : M4 est le sien, M1 et M2 en lecture, les
+   * résultats de SON secteur, les constantes. Responsable Assurance : M9 en
+   * écriture (jamais d'archivage), M8 en lecture, le répertoire sans dossier médical.
+   * Responsable Bloc Opératoire : AUCUN module ouvert en entier, les écrans du bloc
+   * s'ouvrent nommément (cloisonnement RG-13). Fiches `RBAC25` à `RBAC28` ci-dessous.
+   * ======================================================================== */
+  var droitsResponsableRadiologie = fermerTout({ M1: VOIR, M2: VOIR, M5: VOIR, RAP: VOIR });
+  var droitsSageFemme = fermerTout({ M1: VOIR, M2: VOIR, M4: TOUT, M5: VOIR, RAP: VOIR });
+  var droitsResponsableAssurance = fermerTout({ M1: VOIR, M8: VOIR, M9: EDITER, RAP: VOIR });
+  var droitsResponsableBloc = fermerTout({});
+
   function genPersonnel(rnd) {
     var out = [], mat = 1;
     function add(nom, fonctionId, service, salaire, sexe, poste) {
@@ -867,7 +889,7 @@
       if (provisoire) prix = medianeCategorie(a.categorie);
       return Object.assign(provisoire ? {
         valorisationProvisoire: true,
-        sourceValorisation: 'Décision de la Direction du 01/09/2026 — médiane de la catégorie, à confirmer',
+        sourceValorisation: 'Décision de la Direction — médiane de la catégorie, à confirmer',
       } : {}, {
         id: 'PRD' + C.pad(i + 1, 4),
         code: a.code,
@@ -1069,7 +1091,7 @@
   /**
    * RÉGÉNÈRE LES ÉCHÉANCES D'UNE OBLIGATION après une version datée : les
    * échéances NON PAYÉES dont la date théorique est >= dateEffet sont archivées
-   * (RG-14) et recréées depuis la version en vigueur ; les PAYÉES ne bougent
+   * et recréées depuis la version en vigueur ; les PAYÉES ne bougent
    * pas (une quittance ne se réécrit jamais), ni les non payées antérieures à
    * la date d'effet. Un seul geste au journal, qui porte les deux listes.
    * Rend les comptes ; c'est l'appelant (parcours) qui les annonce.
@@ -1680,7 +1702,7 @@
       creeLe: '2026-11-16', creePar: 'core.js (semence)',
       motif: 'RCCM à jour NAT/2021/M02-020 (Direction, 16/11/2026, date d’effet à confirmer)',
       valideLe: null, validePar: null,
-      source: 'core.js, décision de la Direction du 16/11/2026 (DECISIONS-A-VALIDER, section AQ point 15)',
+      source: 'core.js, décision de la Direction (DECISIONS-A-VALIDER, section AQ point 15)',
     }, C.champsIdentite(C.BRAND_ORIGINE));
     var obligationsSemees = D.semenceObligations();
 
@@ -1694,7 +1716,7 @@
          (cfg-tarifs, cfg-catalogue, cfg-certificats).
          42 — phase 3b : fusion Rendez-vous & visites — une venue peut porter
          `nonPatient` et `visiteurNom` (individu non enregistré, affaire
-         privée), sans consommer de code CNT (RG-01).
+         privée), sans consommer de code CNT.
          43 — phase 4 (rapport maternité du 27/08/2026) : sept collections
          nouvelles (grossesses, partogrammes, cpon, planificationFamiliale,
          registreSONU, ptme, soinsCuratifsMaternite), naissances enrichies
@@ -1817,8 +1839,8 @@
             code: p.code, designation: p.designation,
             prixRevient: p.prixAchat,
             date: '2026-09-01', auteur: 'Direction',
-            source: p.sourceValorisation + ' ; confirmée par la Direction le 01/09/2026',
-            observation: 'Médiane de la catégorie, confirmée par la Direction — révisable à la première facture fournisseur.',
+            source: p.sourceValorisation,
+            observation: 'Médiane de la catégorie, révisable à la première facture fournisseur.',
             aValider: false,
           };
         }),
@@ -1854,7 +1876,7 @@
           rec.tarifProvisoire = false;
           rec.tarifArreteLe = '2026-09-01';
           rec.source = (rec.source ? rec.source + ' ; ' : '')
-            + 'tarif arrêté par la Direction le 01/09/2026';
+            + 'tarif arrêté par la Direction';
         }
         return rec;
       }).concat(D.TARIFS.semence.chambres.map(function (t, i) { /* garde-prix : amorçage */
@@ -1883,8 +1905,8 @@
           prixAssure: amiu.prixAssure != null ? amiu.prixAssure : null,
           assurable: amiu.assurable,
           tarifProvisoire: false, tarifArreteLe: '2026-09-01',
-          motifPrix: 'Tarif aligné sur l’AMIU (la SAA se pratique par AMIU), arrêté par la Direction le 01/09/2026.',
-          source: 'Rapport maternité 27/08/2026 — Module A ; tarif arrêté par la Direction le 01/09/2026',
+          motifPrix: 'Tarif aligné sur l’AMIU (la SAA se pratique par AMIU), arrêté par la Direction.',
+          source: 'Rapport maternité 27/08/2026 — Module A ; tarif arrêté par la Direction',
         };
       })()]),
       /* Amorcées par leur écran : parcours de prescription. */
@@ -1945,7 +1967,7 @@
         return Object.assign({ id: 'RCL' + C.pad(i + 1, 3), statut: 'actif', dateFin: null, creeLe: '2026-11-14', creePar: 'Semence du socle' }, x);
       }),
 
-      /* LES PARAMÈTRES DE CLINIQUE (16/11/2026, lot PARAM-CLINIQUE) : le préavis de péremption (RG-05) et les tranches de la balance âgée, une fiche par version datée,
+      /* LES PARAMÈTRES DE CLINIQUE (16/11/2026, lot PARAM-CLINIQUE) : le préavis de péremption et les tranches de la balance âgée, une fiche par version datée,
          jamais réécrite. Trois fiches de semence (une par clé, mesurées : moins d'un kilo-octet). Lus par le stock, les créances, les alertes et les tableaux de bord, donc au socle. */
       parametresClinique: D.semenceParametresClinique(),
 
@@ -2108,7 +2130,7 @@
             : q === 'infirmier' ? ['salle_soins', 'hospitalisation']
               : ['salle_soins', 'hospitalisation', 'maternite'],
           statut: 'actif',
-          source: 'Dérivé de l’organigramme ; effectifs confirmés par la Direction le 24/08/2026',
+          source: 'Dérivé de l’organigramme',
         };
       }),
 
@@ -2300,7 +2322,7 @@
          * receptionne, transfère et vende — c'est-à-dire à supprimer toute
          * séparation des tâches sur la chaîne d'approvisionnement.
          *
-         * Il ne touche RIEN de clinique (RG-13) : il voit l'identité du
+         * Il ne touche RIEN de clinique : il voit l'identité du
          * patient pour encaisser, jamais son dossier.
          * ================================================================== */
         {
@@ -2328,7 +2350,7 @@
             'dash-caissier': { voir: true, editer: true, annuler: true },
             'dash-pharmacien': { voir: true, editer: true, annuler: true },
             /* PRD-TARIFS (Q9, réponse de la Direction du 10/11/2026) : il sert, il ne tarife pas. Le référentiel des produits se LIT à la caisse ; le prix d'achat qui
-               fonde le prix de vente (RG-02) se modifie par le gestionnaire de stock (réception, importation) et la Direction. */
+               fonde le prix de vente se modifie par le gestionnaire de stock (réception, importation) et la Direction. */
             'm6-produits': { voir: true, editer: false, annuler: false },
 
             /* Le patient s'identifie au guichet ; son dossier ne s'y ouvre pas. */
@@ -2380,7 +2402,7 @@
           definiLe: '2026-08-27', definiPar: 'Direction',
           motif: 'Encaisse et délivre. La pharmacie de DÉTAIL lui est rattachée ; le magasin central '
             + 'et les transferts restent au Gestionnaire de Stock — séparation des tâches. Aucun accès '
-            + 'clinique (RG-13).',
+            + 'clinique.',
         },
 
         /* ====================================================================
@@ -2456,7 +2478,7 @@
                est ouvert « à tous » au manifeste (roles: '*'), la fermeture
                se pose donc au MODULE : un écran M1 ajouté demain restera
                fermé au magasinier, qui gère des références, pas des
-               personnes (RG-13). Le domaine des soins (M2-M5) ne lui est
+               personnes. Le domaine des soins (M2-M5) ne lui est
                pas ouvert par le manifeste — rien à mentionner. */
             M1: { voir: false },
             /* M5 ne lui est pas ouvert par le manifeste ; l'écran des réactifs
@@ -2491,7 +2513,7 @@
                Sans cette surcharge d'écran, M13 en lecture lui rendait le répertoire consultable mais non modifiable. */
             'm13-repertoire-ambulances': { voir: true, editer: true, annuler: false },
             /* ZONE 1 — identification, coordonnées, couverture, constantes.
-               La zone clinique ne lui est pas ouverte (RG-13), et chacune de
+               La zone clinique ne lui est pas ouverte, et chacune de
                ses consultations du dossier est journalisée. */
             'm1-dossier-medical': { voir: false },
             'm1-antecedents': { voir: false },
@@ -2500,7 +2522,7 @@
                vue « zone 1 » — sa zone 1 EST la fiche d'identité du répertoire
                et le relevé des constantes, qu'il saisit et verrouille. Le
                dossier (anamnèse, examen IPPOA) et la fiche (diagnostic,
-               prescription) lui sont fermés symétriquement (RG-13). */
+               prescription) lui sont fermés symétriquement. */
             'm1-dossier-etendu': { voir: false },
             'm2-dossiers-consultation': { voir: false },
             'm2-consultation-fiche': { voir: false },
@@ -2530,7 +2552,7 @@
           },
           definiLe: '2026-08-27', definiPar: 'Direction',
           motif: 'Zone 1 du dossier — identification, coordonnées, couverture, constantes. La zone '
-            + 'clinique ne lui est pas ouverte (RG-13) et chaque consultation du dossier est journalisée. '
+            + 'clinique ne lui est pas ouverte et chaque consultation du dossier est journalisée. '
             + 'Les tarifs publics lui sont ouverts en lecture (phase 3) : renseigner un prix au guichet.',
         },
 
@@ -2589,13 +2611,13 @@
           libelle: 'Biologiste médical', libelleCourt: 'Biologiste',
           definiLe: '2026-08-24', definiPar: 'Direction',
           motif: 'Le laboratoire consulte l’identité du patient, il ne tient pas son dossier médical. '
-            + 'Rôle renommé « Biologiste médical » sur décision de la Direction du 24/08/2026.',
+            + 'Rôle renommé « Biologiste médical » sur décision de la Direction.',
         },
 
         /* ====================================================================
          * LE COMPTE PHARMACIE EST FERMÉ — LA PHARMACIE PASSE AU CAISSIER
          * --------------------------------------------------------------------
-         * « Supprimer » se traduit par ARCHIVER (RG-14) : les comptes cessent
+         * « Supprimer » se traduit par ARCHIVER : les comptes cessent
          * d'ouvrir une session, la tentative est journalisée, et les mouvements
          * de stock que ce rôle a signés restent attribuables. Les effacer
          * rendrait anonymes des sorties de stock justifiées.
@@ -2611,7 +2633,7 @@
           definiLe: '2026-08-24', definiPar: 'Direction',
           motif: 'Compte fermé sur décision de la Direction. Ses droits — module M6 en totalité, '
             + 'annulation comprise — sont transférés au compte Caissier (fiche RBAC04). Rien n’est '
-            + 'supprimé : la réouverture rendrait le compte en l’état (RG-14).',
+            + 'supprimé : la réouverture rendrait le compte en l’état.',
           transfereA: 'caissier',
         },
         {
@@ -2641,7 +2663,7 @@
           definiLe: '2026-08-24', definiPar: 'Direction',
           motif: 'Compte fermé sur décision de la Direction. Ses droits — M10 Ressources humaines et '
             + 'M11 Paie & Primes — sont transférés à la Directrice de l’Administration et des Finances '
-            + '(fiche RBAC06). Un rôle s’ARCHIVE, il ne se supprime jamais (RG-14) : effacer rendrait '
+            + '(fiche RBAC06). Un rôle s’ARCHIVE, il ne se supprime jamais : effacer rendrait '
             + 'anonymes les bulletins qu’il a émis.',
           transfereA: 'da',
         },
@@ -2948,9 +2970,150 @@
           },
           definiLe: '2026-08-31', definiPar: 'Direction',
           motif: 'Saisie financière sans pouvoir d’annulation : dépenses courantes, écritures, '
-            + 'réceptions fournisseurs, suivi des créances. Aucun accès clinique (RG-13), '
+            + 'réceptions fournisseurs, suivi des créances. Aucun accès clinique, '
             + 'clôture annuelle fermée. D = interdit sur toute la matrice — l’annulation '
             + 'appartient au Comptable principal et à la DAF.',
+        },
+        /* ====================================================================
+         * LES QUATRE RÔLES DE RESPONSABLE (parité avec SIGH-CBG, 29/11/2026)
+         * Identifiants techniques identiques à ceux de SIGH-CBG ; aucune personne ni
+         * aucun compte n'est créé (l'administrateur y affecte l'agent nommé) ; le
+         * défaut est semé « à valider » par la Direction de la Clinique NASSIERA TOO.
+         * ================================================================== */
+        {
+          id: 'RBAC25', role: 'responsable_radiologie', statut: 'actif', nouveau: true,
+          libelle: 'Responsable Radiologie', libelleCourt: 'Resp. Radiologie', couleur: 'info',
+          accueil: 'dash-responsable-radiologie',
+          droits: droitsResponsableRadiologie,
+          droitsEcrans: {
+            'm1-dossier-medical': { voir: true, editer: false, annuler: false },
+            'm1-antecedents': { voir: true, editer: false, annuler: false },
+            'm1-patients': { voir: true, editer: false, annuler: false },
+            'm1-patient-profil': { voir: true, editer: false, annuler: false },
+            'm2-prescriptions': { voir: true, editer: false, annuler: false },
+            'm2-consultations': { voir: true, editer: false, annuler: false },
+            'm2-imagerie': { voir: true, editer: true, annuler: true },
+            'm2-imagerie-radiographie': { voir: true, editer: true, annuler: true },
+            'm2-imagerie-mammographie': { voir: true, editer: true, annuler: true },
+            'm2-imagerie-scanner': { voir: true, editer: true, annuler: true },
+            'm2-imagerie-irm': { voir: true, editer: true, annuler: true },
+            'm2-dashboard-imagerie': { voir: true, editer: true, annuler: false },
+            'm2-imagerie-demandes': { voir: true, editer: true, annuler: false },
+            'm2-echographie-galerie': { voir: true, editer: true, annuler: true },
+            'm2-stats-echographie': { voir: true, editer: false, annuler: false },
+            'm1-dossier-etendu': { voir: false, editer: false, annuler: false },
+            'm1-pieces': { voir: false, editer: false, annuler: false },
+            'm1-constantes': { voir: false, editer: false, annuler: false },
+            'm1-reference': { voir: false, editer: false, annuler: false },
+            'm1-contre-reference': { voir: false, editer: false, annuler: false },
+            'm1-documents': { voir: false, editer: false, annuler: false },
+            'm1-numerisation': { voir: false, editer: false, annuler: false },
+            'm13-maintenance': { voir: false, editer: false, annuler: false },
+            'm2-ordonnances': { voir: false, editer: false, annuler: false },
+            'm2-salle-soins': { voir: false, editer: false, annuler: false },
+            'm2-pathologies': { voir: false, editer: false, annuler: false },
+            'm2-dossiers-consultation': { voir: false, editer: false, annuler: false },
+            'cfg-imagerie-catalogue': { voir: true, editer: false, annuler: false },
+            'adm-validations': { voir: true, editer: false, annuler: false },
+            'm2-specialites': { voir: false, editer: false, annuler: false },
+            'm2-mdt-visites': { voir: false, editer: false, annuler: false },
+            'dash-responsable-radiologie': { voir: true, editer: true, annuler: false },
+            'cfg-tarifs': { voir: true, editer: false, annuler: false },
+            'cfg-catalogue': { voir: true, editer: false, annuler: false },
+          },
+          definiLe: '2026-11-29', definiPar: 'Direction',
+          motif: 'Responsable Radiologie, rôle créé par parité avec SIGH-CBG (décision de CBG du 10/11/2026, à valider par la Direction de CNT) : rôle propre, distinct du technicien d’échographie. Il EXÉCUTE l’imagerie médicale (demandes, poste, quatre modalités, galerie, statistiques) et lit le catalogue, sans jamais prescrire (ni ordonnance ni consultation) ; le dossier patient se lit sans se modifier ; aucun accès financier.',
+        },
+        {
+          id: 'RBAC26', role: 'sage_femme', statut: 'actif', nouveau: true,
+          libelle: 'Responsable Maternité (sage-femme)', libelleCourt: 'Resp. Maternité', couleur: 'success',
+          accueil: 'dash-sage-femme',
+          droits: droitsSageFemme,
+          droitsEcrans: {
+            'dash-sage-femme': { voir: true, editer: true, annuler: false },
+            'm1-constantes': { voir: true, editer: true, annuler: false },
+            'm1-dossier-etendu': { voir: false, editer: false, annuler: false },
+            'm1-pieces': { voir: false, editer: false, annuler: false },
+            'm1-documents': { voir: false, editer: false, annuler: false },
+            'm1-numerisation': { voir: false, editer: false, annuler: false },
+            'm1-certificats-externes': { voir: false, editer: false, annuler: false },
+            'm2-specialites': { voir: false, editer: false, annuler: false },
+            'm2-mdt-visites': { voir: false, editer: false, annuler: false },
+            'm2-dashboard-imagerie': { voir: false, editer: false, annuler: false },
+            'm2-imagerie-demandes': { voir: false, editer: false, annuler: false },
+            'm2-imagerie': { voir: false, editer: false, annuler: false },
+            'm2-imagerie-radiographie': { voir: false, editer: false, annuler: false },
+            'm2-imagerie-mammographie': { voir: false, editer: false, annuler: false },
+            'm2-imagerie-scanner': { voir: false, editer: false, annuler: false },
+            'm2-imagerie-irm': { voir: false, editer: false, annuler: false },
+            'm2-echographie-galerie': { voir: false, editer: false, annuler: false },
+            'm5-demandes': { voir: false, editer: false, annuler: false },
+            'm5-demandes-hospitalisation': { voir: false, editer: false, annuler: false },
+            'm5-impression-resultats': { voir: false, editer: false, annuler: false },
+            'm5-catalogue': { voir: false, editer: false, annuler: false },
+            'm5-unites': { voir: false, editer: false, annuler: false },
+            'm5-valeurs-reference': { voir: false, editer: false, annuler: false },
+            'm5-prelevement': { voir: false, editer: false, annuler: false },
+            'm5-stats': { voir: false, editer: false, annuler: false },
+            'm5-reactifs': { voir: false, editer: false, annuler: false },
+            'm5-reactifs-stats': { voir: false, editer: false, annuler: false },
+            'm5-banque-sang': { voir: false, editer: false, annuler: false },
+            'm5-donneurs': { voir: false, editer: false, annuler: false },
+            'm5-demandes-maternite': { voir: true, editer: false, annuler: false },
+            'm5-resultats': { voir: true, editer: false, annuler: false },
+            'm5-resultats-comparatif': { voir: true, editer: false, annuler: false },
+            'm4-stats-maternite': { voir: true, editer: false, annuler: false },
+          },
+          definiLe: '2026-11-29', definiPar: 'Direction',
+          motif: 'Responsable Maternité (sage-femme), rôle créé par parité avec SIGH-CBG (décision de CBG du 10/11/2026, à valider par la Direction de CNT) : rôle propre, distinct de l’infirmier. Le module Maternité, naissances et décès (M4) est le sien (écriture) ; elle lit les dossiers patients (M1) et les consultations (M2), les résultats d’analyses de son seul secteur (le filtre de données reste porté par la fonction « sage-femme »), saisit les constantes. Aucun accès financier ni imagerie.',
+        },
+        {
+          id: 'RBAC27', role: 'responsable_assurance', statut: 'actif', nouveau: true,
+          libelle: 'Responsable Assurance', libelleCourt: 'Resp. Assurance', couleur: 'warning',
+          accueil: 'dash-responsable-assurance',
+          droits: droitsResponsableAssurance,
+          droitsEcrans: {
+            'dash-responsable-assurance': { voir: true, editer: true, annuler: false },
+            'm1-dossier-medical': { voir: false, editer: false, annuler: false },
+            'm1-antecedents': { voir: false, editer: false, annuler: false },
+            'm1-dossier-etendu': { voir: false, editer: false, annuler: false },
+            'm1-constantes': { voir: false, editer: false, annuler: false },
+            'm1-reference': { voir: false, editer: false, annuler: false },
+            'm1-contre-reference': { voir: false, editer: false, annuler: false },
+            'm1-documents': { voir: false, editer: false, annuler: false },
+            'm1-numerisation': { voir: false, editer: false, annuler: false },
+            'm1-pieces': { voir: false, editer: false, annuler: false },
+            'm1-externe': { voir: false, editer: false, annuler: false },
+            'm1-certificats-externes': { voir: false, editer: false, annuler: false },
+            'm8-caisse': { voir: false, editer: false, annuler: false },
+            'm8-operations': { voir: false, editer: false, annuler: false },
+            'm8-recettes': { voir: false, editer: false, annuler: false },
+          },
+          definiLe: '2026-11-29', definiPar: 'Direction',
+          motif: 'Responsable Assurance, rôle créé par parité avec SIGH-CBG (décision de CBG du 10/11/2026, à valider par la Direction de CNT) : rôle propre, distinct du comptable. Il tient les assurances et créances (M9 : assurés, cartes, conventions, prises en charge, factures assureur, relances) et lit la facturation (M8) ; le répertoire des patients se lit sans dossier médical. Rien en comptabilité (M12), aucun accès clinique. Archiver en M9 lui est refusé, comme au comptable ; la facturation (M8) reste en lecture seule.',
+        },
+        {
+          id: 'RBAC28', role: 'responsable_bloc', statut: 'actif', nouveau: true,
+          libelle: 'Responsable Bloc Opératoire', libelleCourt: 'Resp. Bloc', couleur: 'success',
+          accueil: 'dash-responsable-bloc',
+          droits: droitsResponsableBloc,
+          droitsEcrans: {
+            'dash-chirurgien': { voir: true, editer: true, annuler: false },
+            'm3-cpa': { voir: true, editer: true, annuler: false },
+            'm3-bloc-checklist': { voir: true, editer: true, annuler: false },
+            'm3-bloc-cro': { voir: true, editer: false, annuler: false },
+            'm3-cr-anesthesie': { voir: true, editer: false, annuler: false },
+            'm3-stats-bloc': { voir: true, editer: false, annuler: false },
+            'm1-patients': { voir: true, editer: false, annuler: false },
+            'm1-patient-profil': { voir: true, editer: false, annuler: false },
+            'm1-antecedents': { voir: true, editer: false, annuler: false },
+            'm1-dossier-medical': { voir: true, editer: false, annuler: false },
+            'm10-planning': { voir: true, editer: false, annuler: false },
+            'adm-validations': { voir: true, editer: false, annuler: false },
+            'dash-responsable-bloc': { voir: true, editer: true, annuler: false },
+          },
+          definiLe: '2026-11-29', definiPar: 'Direction',
+          motif: 'Responsable Bloc Opératoire, rôle créé par parité avec SIGH-CBG (décision de CBG du 25/11/2026, à valider par la Direction de CNT). Il tient le bloc : programmation des interventions et textes de consentement, dossier opératoire, check-listes d’entrée et de sortie (il les valide), consultation pré-anesthésique ; il relit les comptes rendus opératoires et d’anesthésie, les dossiers des patients et le planning des gardes sans les modifier. Aucun accès financier, RH, de paramétrage ni d’administration du système. Aucune personne n’y est affectée d’office : l’administrateur y affecte la personne nommée.',
         },
         /* ====================================================================
          * VAGUE 53 (02/09/2026) — LES CINQ FICHES QUI MANQUAIENT
@@ -3093,7 +3256,7 @@
           definiLe: '2026-09-02', definiPar: 'Direction',
           motif: 'La comptabilité, la caisse (avoirs compris), les créances, la paie et le fiscal. '
             + 'Les achats et le stock se lisent ; la facture fournisseur s’y saisit car c’est une '
-            + 'pièce comptable. Aucun accès clinique (RG-13).',
+            + 'pièce comptable. Aucun accès clinique.',
         },
         {
           id: 'RBAC23', role: 'agentadmin', libelleOrigine: 'Agent Administratif', statut: 'actif',
@@ -3120,7 +3283,7 @@
           definiLe: '2026-09-02', definiPar: 'Direction',
           motif: 'Courriers, réunions, événements, ambulance, documentaire et états — le secrétariat '
             + 'de l’établissement. Il identifie un patient pour un courrier, il ne lit pas son '
-            + 'dossier (RG-13).',
+            + 'dossier.',
         },
         {
           id: 'RBAC24', role: 'ambulancier', libelleOrigine: 'Ambulancier', statut: 'actif',
@@ -3537,7 +3700,7 @@
     projeter('analyses', h.parAnalyse, TA.correctifAnalyse, function (p, s) {
       return { id: 'ANA-' + p.code, n: db.analyses.length + 1, code: p.code, designation: p.libelle, categorie: '', prix: s.na, echantillon: '', delai: '', statut: 'Actif' };
     });
-    /* Les PRODUITS : `produits` ne porte plus, pour ses champs de prix, que le prix d'achat et le prix de vente DÉRIVÉ en vigueur aujourd'hui (RG-02) ; jamais de fiche créée d'ici. */
+    /* Les PRODUITS : `produits` ne porte plus, pour ses champs de prix, que le prix d'achat et le prix de vente DÉRIVÉ en vigueur aujourd'hui ; jamais de fiche créée d'ici. */
     projeter('produits', h.parProduit, TA.correctifProduit, null);
     projeter('catalogueTarifs', h.parGrille, TA.correctifGrille, function (p, s) {
       return { id: 'TAR-' + p.codeGrille, statut: 'actif', code: p.codeGrille, libelle: p.libelleGrille || p.libelle, famille: p.famille, prixNonAssure: s.na, prixAssure: s.nc ? null : s.pa,
@@ -3594,7 +3757,7 @@
     if (SRV.sansMagasin) { db = vide(); return db; }
     /* PAS DE SESSION, PAS DE SEMENCE. L'écran de connexion charge le socle
        comme tous les autres ; s'il semait, il écrirait sans session et le
-       serveur refuserait — à raison (RG-12). Il n'a besoin que de
+       serveur refuserait — à raison. Il n'a besoin que de
        `api/auth.php`, et une coquille vide lui suffit. */
     if (!session()) {
       db = vide();
@@ -3704,7 +3867,7 @@
    *   — on n'envoie QUE LES COLLECTIONS MODIFIÉES. Réexpédier 4,8 Mo à chaque
    *     geste coûterait plus cher que ce qu'on remplace ;
    *   — une écriture PORTE SON JETON de session : le serveur refuse l'anonyme
-   *     (RG-12). Le jeton est délivré par le serveur, jamais choisi ici.
+   *    . Le jeton est délivré par le serveur, jamais choisi ici.
    * ======================================================================== */
   var SRV = {
     actif: false,      /* l'API a répondu : le magasin vit sur le serveur */
@@ -3826,7 +3989,7 @@
           /* LA BASE EST VIDE — ET L'ON NE SÈME PAS ICI. Le peuplement écrit
              aussitôt, or la session du poste n'est pas encore ouverte à cet
              instant : l'envoi partirait sans jeton et le serveur le refuserait
-             (RG-12). On laisse donc le magasin NON chargé ; il se sèmera au
+            . On laisse donc le magasin NON chargé ; il se sèmera au
              premier accès, après que la session aura été établie. */
           db = null;
           SRV.envoye = {}; SRV.meta = {};
@@ -4165,7 +4328,7 @@
        compression à armer : ces deux mécanismes appartiennent au stockage du
        navigateur, et les faire tourner en plus coûterait sans rien apporter. */
     if (SRV.actif) {
-      /* Sans session, rien ne part : le serveur refuserait (RG-12) et la
+      /* Sans session, rien ne part : le serveur refuserait et la
          tentative se reprogrammerait en boucle. Avant la connexion il n'y a
          d'ailleurs aucune donnée d'agent à perdre. */
       if (!session() || SRV.sansMagasin) return;
@@ -4264,7 +4427,7 @@
     'actes', 'analyses', 'produits', 'assureurs', 'fournisseurs', 'comptes', 'banques',
     'naturesFacture', 'centresCouts', 'secteurs', 'postes', 'personnel', 'soignants',
     'ressources', 'souscripteurs', 'garanties', 'certificats', 'typesPiece',
-    'catalogueTarifs', 'tarifs', 'versionsTarif', 'objectifsPilotage', 'valorisationsSage', 'ambulances', 'materiel', 'comptesResultat',
+    'catalogueTarifs', 'tarifs', 'versionsTarif', 'objectifsPilotage', 'parametresAib', 'valorisationsSage', 'ambulances', 'materiel', 'comptesResultat',
     /* Comptes, droits et activation des modules */
     'utilisateurs', 'rbac', 'modulesActifs', 'politiqueSecurite',
     /* Règles datées : régimes, primes, barème, identité légale et obligations fiscales (versions datées) */
@@ -4344,7 +4507,7 @@
     var entrees = (db.audit || []).length;
     db.audit = [];
     save();
-    /* La première entrée du journal NEUF dit le vidage (RG-12) : il ne s'efface pas lui-même. */
+    /* La première entrée du journal NEUF dit le vidage : il ne s'efface pas lui-même. */
     log('Réinitialisation des jeux de test', 'CFG', 'Base', 'vidage', null,
       { tables: tables, enregistrements: lignes, valeursRetirees: champsVides, archiveesRetirees: archivees, entreesJournalRetirees: entrees, motif: motif || '' });
     return { tables: tables, enregistrements: lignes, collections: vidées, valeursRetirees: champsVides, archiveesRetirees: archivees, entreesJournalRetirees: entrees };
@@ -4372,7 +4535,7 @@
     return db;
   }
 
-  /* --- Journal d'audit (RG-12) -------------------------------------------- */
+  /* --- Journal d'audit -------------------------------------------- */
   function log(action, module, entite, reference, avant, apres) {
     load();
     db.audit.unshift({
@@ -4464,7 +4627,7 @@
              miroir) et reste à la corbeille, où le journal la rattache à sa
              création. */
           /* La fiche sort du miroir, mais l'envoi GLOBAL du magasin (qui pose la collection ENTIÈRE) ne doit jamais la retirer du serveur : on la retient archivée (`RETIREES`),
-             `delta()` la joint à la collection envoyée. Sans cela, l'envoi global parti avant l'archivage nommé supprimait la fiche PHYSIQUEMENT (RG-14) et l'archivage qui
+             `delta()` la joint à la collection envoyée. Sans cela, l'envoi global parti avant l'archivage nommé supprimait la fiche PHYSIQUEMENT et l'archivage qui
              suivait levait « Aucune fiche … » : la page tombait en panne (vague 139, sous charge). Quel que soit l'ordre d'arrivée, la fiche finit archivée au serveur. */
           undo: function () {
             api._remove(rec.id);
@@ -4663,6 +4826,9 @@
     ambulances: 'M13|Répertoire des ambulances',
     materiel: 'M13|Parc technique',
     valorisationsSage: 'M6|Valorisations de l’inventaire initial (reprise)',
+    fonctions: 'CFG|Fonctions des agents',
+    documentsFiscaux: 'M12|Documents fiscaux déposés (liasse, classeur)',
+    parametresAib: 'CFG|Paramètres de l’AIB (base, branchement IFU, comptes, validations)',
     dossiersConsultation: 'M1|Dossiers de consultation',
     modelesMessage: 'CFG|Modèles de message',
     rappels: 'CFG|Rappels',
@@ -4889,7 +5055,7 @@
   /* LES PRODUITS (lot T5). Le prix d'achat et le prix de vente DÉRIVÉ d'un produit sont, comme les trois listes de lecture, une projection du référentiel de prix : une fiche ne les
      modifie plus (le prix d'achat se PROPOSE : « Changer le prix d'achat », date d'effet, Oui ou Non). RG-02 se tient À L'ÉCRITURE, d'où qu'elle vienne : un médicament ne naît
      jamais avec une marge (corrige E846 : la modification depuis l'ancien écran des tarifs ne contrôlait pas RG-02). */
-  var MESSAGE_RG02 = 'RG-02 : un médicament se facture au prix d’achat, sans marge : son prix de vente ne peut pas être libre. Le prix de vente d’un médicament EST son prix d’achat ; une exception se valide par la Direction.';
+  var MESSAGE_RG02 = 'Un médicament se facture au prix d’achat, sans marge : son prix de vente ne peut pas être libre. Le prix de vente d’un médicament EST son prix d’achat ; une exception se valide par la Direction.';
   garder('produits', function (op, rec) {
     if (!rec || !db) return null;
     var med = rec.categorie === D.TARIFS.CATEGORIE_SANS_MARGE;
@@ -4940,7 +5106,7 @@
     var avant = existantes.filter(function (x) { return x.id === rec.id; })[0];
     if (op === 'inserer') return avant ? 'Le seuil « ' + rec.id + ' » existe déjà : une version ne se réécrit pas.' : null;
     if (!avant) return null;
-    if (op === 'archiver') return avant.etat === 'valide' ? 'Une version de seuil validée ne s’archive pas : elle se remplace par une nouvelle version, et reste lisible (RG-14).' : null;
+    if (op === 'archiver') return avant.etat === 'valide' ? 'Une version de seuil validée ne s’archive pas : elle se remplace par une nouvelle version, et reste lisible.' : null;
     if (op !== 'modifier') return null;
     if (avant.etat === 'valide') return 'Un seuil validé est IMMUABLE : le modifier ajoute une version datée, il ne réécrit pas l’ancienne.';
     if (rec.etat === 'valide' && (!rec.valideLe || !rec.validePar || !String(rec.motifValidation || '').trim())) return 'Un seuil ne devient « validé » qu’avec son auteur, sa date et son motif.';
@@ -4950,8 +5116,8 @@
      à une date : le corriger sur place effacerait ce que l'agent a pu lire. Ni modification ni archivage ; l'identifiant est déterministe, un doublon exact est refusé. */
   garder('lecturesOcr', function (op, rec) {
     if (op === 'modifier') return 'Une lecture OCR est IMMUABLE : une relance AJOUTE une version datée, elle ne réécrit pas l’ancienne.';
-    if (op === 'archiver') return 'Une lecture OCR ne s’archive pas : elle reste lisible (RG-14), une nouvelle lecture devient la version courante.';
-    /* LOT C : une CORRECTION est une version signée. Sans signataire, sans date, sans la version dont elle part ou sans texte, elle n'entre pas : une correction anonyme ou vide n'a pas de valeur (RG-12). */
+    if (op === 'archiver') return 'Une lecture OCR ne s’archive pas : elle reste lisible, une nouvelle lecture devient la version courante.';
+    /* LOT C : une CORRECTION est une version signée. Sans signataire, sans date, sans la version dont elle part ou sans texte, elle n'entre pas : une correction anonyme ou vide n'a pas de valeur. */
     if (op === 'inserer' && rec.texteSource === 'correction' && (!rec.corrigePar || !rec.corrigeLe || !rec.corrigeDe || !String(rec.texteBrut || '').trim())) {
       return 'Une correction du texte lu se signe : signataire, date, version dont elle part et texte sont requis.';
     }
@@ -4961,7 +5127,7 @@
   });
   var VERSION_IMMUABLE = ['code', 'version', 'prixNonAssure', 'etatNonAssure', 'prixAssure', 'etatAssure', 'prixVente', 'origine', 'proposePar', 'proposeLe', 'lot'];
   garder('versionsTarif', function (op, rec) {
-    if (op === 'archiver') return 'Une version de prix ne s’archive pas : elle se REFUSE ou se RETIRE, et reste lisible (RG-14 : le prix d’une pièce émise doit pouvoir se relire).';
+    if (op === 'archiver') return 'Une version de prix ne s’archive pas : elle se REFUSE ou se RETIRE, et reste lisible (le prix d’une pièce émise doit pouvoir se relire).';
     var existantes = (db && db.versionsTarif) || [];
     if (op === 'inserer') {
       return existantes.some(function (x) { return x.id === rec.id; }) ? 'La version « ' + rec.id + ' » existe déjà : une version ne se réécrit pas.' : null;

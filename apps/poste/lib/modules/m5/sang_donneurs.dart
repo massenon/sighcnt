@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:sigh_domaine/sigh_domaine.dart';
 
+import '../../core/service_parametres.dart' show seuilClinique;
 import '../../donnees/magasin.dart';
 import '../../impression/apercu.dart';
 import '../../impression/piece.dart';
@@ -10,7 +11,7 @@ import '../../shell/contexte_ecran.dart';
 import '../m6/stock_commun.dart' show cellule, dateFiche, typographieMono;
 import 'sang_crud.dart';
 
-/// `m5-donneurs` — « Donneurs & transfusions » : registre des donneurs de sang, dons réalisés, éligibilité (délai de 90 jours entre deux dons) et carte
+/// `m5-donneurs` — « Donneurs & transfusions » : registre des donneurs de sang, dons réalisés, éligibilité (délai entre deux dons : paramètre de clinique, 90 jours semés) et carte
 /// de donneur. `K.crud` de la maquette : KPI, onglets « Tous les donneurs » / « Archivés », tableau trié / filtré, fiche en tiroir, création et
 /// modification en modale, archivage ANNULABLE (RG-14).
 ///
@@ -48,13 +49,13 @@ class EcranDonneurs extends StatelessWidget with EcranMaquette {
               ('Dons réalisés', '${r['nbDons'] ?? ''}'),
               ('Dernier don', dateFiche(r['dernierDon'])),
             ],
-            blocs: const [
+            blocs: [
               BlocTexte(
-                  'La CLINIQUE NASSIERA TOO SARL remercie chaleureusement ce donneur pour son engagement au service de la collectivité.'),
+                  'La ${IdentiteClinique.nom} remercie chaleureusement ce donneur pour son engagement au service de la collectivité.'),
             ],
             signatures: const [
-              Signature('Le Laborantin', nom: 'KINNOU Addoul Ganiou'),
-              Signature('Le Directeur Médical'),
+              Signature('Le Laborantin', qualite: PaiQualite.laborantin),
+              Signature('Le Directeur Médical', qualite: PaiQualite.directeurMedical),
             ],
             reference:
                 PieceA4.reference_(auj, ImpressionPoste.prochainNumero()),
@@ -67,6 +68,8 @@ class EcranDonneurs extends StatelessWidget with EcranMaquette {
     final c = ContexteEcran.of(context);
     final auj = c.aujourdhui;
     final col = c.magasin.collection('donneurs');
+    // Le délai entre deux dons est un PARAMÈTRE de clinique daté (`laboratoire.delaiEntreDonsSangJours`, défaut semé 90), jamais un littéral.
+    final delai = seuilClinique(c.magasin, 'laboratoire.delaiEntreDonsSangJours', auj);
 
     return CrudSang(
       collection: col,
@@ -116,7 +119,7 @@ class EcranDonneurs extends StatelessWidget with EcranMaquette {
             libelle: 'Éligibilité',
             texte: (r) => r['eligible'] == true ? 'Éligible' : 'Non éligible',
             rendu: (_, r) {
-              final e = sangEligibilite(auj, r);
+              final e = sangEligibilite(auj, r, delaiEntreDons: delai);
               return BadgeSigh(e.libelle, ton: _ton(e.ton));
             }),
       ],
@@ -131,7 +134,7 @@ class EcranDonneurs extends StatelessWidget with EcranMaquette {
             options: [for (final t in sangTypesDon) OptionChamp(t, t)]),
       ],
       kpis: (ctx, rows) {
-        final k = sangKpisDonneurs(auj, rows);
+        final k = sangKpisDonneurs(auj, rows, delaiEntreDons: delai);
         return [
           KpiSigh(
               libelle: 'Donneurs enregistrés',
@@ -204,7 +207,7 @@ class EcranDonneurs extends StatelessWidget with EcranMaquette {
       titreDetail: (r) => '${r['reference'] ?? 'Détail'}',
       sousTitreDetail: (r) => '${r['reference'] ?? ''}',
       detail: (ctx, r) {
-        final e = sangEligibilite(auj, r);
+        final e = sangEligibilite(auj, r, delaiEntreDons: delai);
         return DescListeSigh([
           ('N°', Text('${r['reference'] ?? ''}', style: typographieMono)),
           ('Donneur', '${r['nom'] ?? ''}'),

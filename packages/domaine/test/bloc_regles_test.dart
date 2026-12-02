@@ -69,7 +69,7 @@ void main() {
       expect(modif[0], refus.message);
     });
 
-    test('création : référence lue sur le registre (E410), patient recopié depuis le code choisi', () {
+    test('création : référence lue sur le registre, patient recopié depuis le code choisi', () {
       final cree = m(m(m(c['creation'])['creeAvecReserves'])['fiche']);
       final saisie = {
         for (final e in cree.entries)
@@ -80,7 +80,7 @@ void main() {
       memes(f, cree, 'cpa', ignorer: {'id', 'statut'});
     });
 
-    test('modification : le NOM suit le patient corrigé (E411), la référence reste', () {
+    test('modification : le NOM suit le patient corrigé, la référence reste', () {
       final apres = m(m(c['modification'])['autrePatient'])['fiche'] as Map<String, Object?>;
       final f = blocConstruirePatientCode({'patientCode': apres['patientCode']}, patient: patientDe(apres.cast<String, Object?>()));
       expect(f['patient'], apres['patient']);
@@ -111,7 +111,7 @@ void main() {
       expect(apresSans.mois, k(m(m(cro['creation'])['sansAide'])['kpis'], 1));
     });
 
-    test('modification du compte rendu : l’opérateur corrigé change aussi le NOM porté (E411)', () {
+    test('modification du compte rendu : l’opérateur corrigé change aussi le NOM porté', () {
       final apres = m(m(c['cro'])['modification'])['fiche'];
       expect(m(apres)['operateurId'], 'SOI04');
       final f = blocConstruireCro({'operateurId': 'SOI04', 'anesthesisteId': 'SOI15', 'aideOperateurId': '', 'patientCode': m(apres)['patientCode']},
@@ -278,7 +278,7 @@ void main() {
     });
   });
 
-  group('sortie contre avis médical (RG-08)', () {
+  group('sortie contre avis médical', () {
     final a = m(d['avisMedical']);
     final jeu = m(a['jeu']);
 
@@ -290,7 +290,7 @@ void main() {
       expect(blocRefusAvisMedical({'avisProcureur': false, 'referenceProcureur': ''}), isNull);
     });
 
-    test('indicateurs : lus à chaque geste (E418), hospitalisés = admissions en cours', () {
+    test('indicateurs : lus à chaque geste, hospitalisés = admissions en cours', () {
       final kp = blocKpisAvis(liste(jeu['sorties']), liste(jeu['admissions']));
       final e = m(a['ecran'])['kpis'];
       expect([kp.sorties, kp.procureur, kp.hospitalises, kp.clotures], [k(e, 0), k(e, 1), k(e, 2), k(e, 3)]);

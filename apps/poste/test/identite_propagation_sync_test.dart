@@ -176,7 +176,7 @@ void main() {
       expect(idOption(mf2.collection(idCollectionOptions).toutes, 'doubleLogo'), false);
       expect(idOption(mf2.collection(idCollectionOptions).toutes, 'filigrane'), 'Confidentiel');
       expect(idOption(mm.collection(idCollectionOptions).toutes, 'doubleLogo'), false);
-      expect(mm.collection('audit').toutes.where((a) => a['action'] == 'Option d’impression modifiée'), hasLength(2), reason: 'RG-12 : une ligne par option');
+      expect(mm.collection('audit').toutes.where((a) => a['action'] == 'Option d’impression modifiée'), hasLength(2), reason: 'Une ligne par option');
       expect(mm.collection('audit').toutes.where((a) => a['action'] == 'Identité : demande d’un fileul appliquée'), hasLength(1));
 
       // REJEU SANS DOUBLON : des tours de plus ne créent rien.
@@ -263,10 +263,10 @@ void main() {
 
       final fileul = await recues('fileul', {});
       expect(fileul, containsAll(['identiteLegale', idCollectionOptions, idCollectionDemandes]), reason: 'un fileul reçoit l’identité, les options et le verdict des demandes');
-      final mobile = await recues('mobile', {'profil': 'soignant', 'fonction': 'infirmier'});
+      final mobile = await recues('mobile', {'profil': 'soignant', 'fonction': 'medecin'});
       expect(mobile, isNotEmpty, reason: 'le téléphone lit bien le journal : l’absence est une EXCLUSION, pas un journal vide');
       for (final c in ['identiteLegale', idCollectionOptions, idCollectionDemandes]) {
-        expect(mobile, isNot(contains(c)), reason: '« $c » ne part jamais vers un téléphone (RG-13)');
+        expect(mobile, isNot(contains(c)), reason: '« $c » ne part jamais vers un téléphone');
       }
       http0.close(force: true);
     } finally {
@@ -283,7 +283,13 @@ void main() {
   test('MÈRE COUPÉE : la demande du fileul s’empile au journal local, le fileul continue, et au retour elle se rejoue UNE seule fois', () async {
     const port = 19492;
     final d = Directory.systemTemp.createTempSync('ident');
-    addTearDown(() => d.deleteSync(recursive: true));
+    addTearDown(() {
+      try {
+        d.deleteSync(recursive: true);
+      } on FileSystemException {
+        // Windows : la base du fileul reste ouverte jusqu'à la fin du processus (aucune fermeture exposée) ; le dossier temporaire est rendu au nettoyage du système.
+      }
+    });
     ConfigMere config() => ConfigMere(port: port, dbChemin: '${d.path}/mere.db', admin: 'secret-test', dossierSauvegardes: '${d.path}/sauvegardes', cleStockage: cleSqlite);
     var mere = await Mere.creer(config());
     await mere.demarrer();

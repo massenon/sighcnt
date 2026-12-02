@@ -5,6 +5,7 @@ import 'package:sigh_poste/kit/kit.dart';
 
 import 'aide_polices.dart';
 import 'm11_aide.dart';
+import 'aide_signataires.dart';
 
 /// M11 — bulletins, validation de la Direction, heures supplémentaires, avances, prêts-études : les valeurs attendues sont celles que les écrans RÉELS de
 /// la maquette ont affichées (pilote `vecteurs-paie.js`, horloge au 30/10/2026 10 h). Les gestes (génération, validation du lot, déclaration, avance, prêt)
@@ -113,7 +114,7 @@ void main() {
       expect(find.text('Calcul de la paie'), findsWidgets);
     });
 
-    cas('deux lots : KPI et tableau = écran réel ; « Valider le lot » demande confirmation, écrit l’agent connecté (E687), pose l’écriture de paie et s’annule', (t) async {
+    cas('deux lots : KPI et tableau = écran réel ; « Valider le lot » demande confirmation, écrit l’agent connecté, pose l’écriture de paie et s’annule', (t) async {
       final m = magasin();
       poserBulletins(m);
       await ouvrir(t, m, 'm11-validation');
@@ -161,11 +162,11 @@ void main() {
       await toucher(t, find.text('Annuler').last);
       expect(col.actives.where((b) => b['periode'] == 'Mai 2026').every((b) => b['statutBulletin'] == 'a_valider'), true);
       expect(m.collection('ecritures').actives.where((e) => e['pieceId'] == 'PAIE-Mai 2026'), isEmpty);
-      expect(m.collection('ecritures').toutes.where((e) => e['pieceId'] == 'PAIE-Mai 2026').length, attendues.length, reason: 'rien n’est supprimé (RG-14)');
+      expect(m.collection('ecritures').toutes.where((e) => e['pieceId'] == 'PAIE-Mai 2026').length, attendues.length, reason: 'rien n’est supprimé');
       expect(col.actives.length, 88, reason: 'rien n’est supprimé');
     });
 
-    cas('A2 : celui qui a généré ne valide pas (refus nommé, rien d’écrit) ; un lot déséquilibré est refusé avant toute écriture (RG-10) ; un second lot de la même période aussi', (t) async {
+    cas('A2 : celui qui a généré ne valide pas (refus nommé, rien d’écrit) ; un lot déséquilibré est refusé avant toute écriture ; un second lot de la même période aussi', (t) async {
       final m = magasin();
       poserBulletins(m);
       await ouvrir(t, m, 'm11-validation');
@@ -197,7 +198,7 @@ void main() {
       await t.pumpAndSettle();
       await toucher(t, find.text('Valider la paie'));
       await t.pumpAndSettle();
-      expect(find.textContaining('n’est pas équilibrée (RG-10)'), findsOneWidget);
+      expect(find.textContaining('n’est pas équilibrée'), findsOneWidget);
       expect(textes(t).any((x) => x.contains('écart ${sp(money(777))}')), true);
       expect(col.actives.where((b) => b['periode'] == 'Mai 2026').every((b) => b['statutBulletin'] == 'a_valider'), true);
       expect(m.collection('ecritures').toutes.where((e) => '${e['pieceId']}'.startsWith('PAIE-')), isEmpty);
@@ -304,7 +305,7 @@ void main() {
       for (final x in cellulesVecteur(l['table']).first.skip(1).where((x) => x.isNotEmpty)) {
         expect(textes(t), contains(x), reason: 'première ligne : $x');
       }
-      expect(find.text('Tous les déclarations'), findsOneWidget);
+      expect(find.text('Toutes les déclarations'), findsOneWidget);
     });
 
     cas('« Nouveau » : formulaire de la maquette, valeurs initiales, refus du formulaire incomplet, puis la fiche écrite = celle de la maquette', (t) async {
@@ -331,14 +332,14 @@ void main() {
       final f = m.collection('heuresSup').actives.first;
       final att = inserts(hs['creation'], 'heuresSup').single;
       memeFiche(f, att, 'déclaration');
-      expect(f['reference'], 'HS-0021', reason: 'la série suit le registre : HS-0001 existe déjà au jeu, la première déclaration n’est PAS HS-0001 (E680)');
+      expect(f['reference'], 'HS-0021', reason: 'la série suit le registre : HS-0001 existe déjà au jeu, la première déclaration n’est PAS HS-0001');
       expect(f['tauxHoraire'], 822);
       expect(f['montant'], 8220);
-      expect(find.text('Nouveau déclaration créé.'), findsOneWidget);
+      expect(find.text('Nouvelle déclaration créée.'), findsOneWidget);
       expect(kpisAffiches(t), kpisVecteur(mm(hs['creation'])['kpis']));
     });
 
-    cas('la modification garde le NUMÉRO et recalcule le taux et le montant (E683) ; la fiche existante n’est jamais renumérotée', (t) async {
+    cas('la modification garde le NUMÉRO et recalcule le taux et le montant ; la fiche existante n’est jamais renumérotée', (t) async {
       final m = magasin();
       await ouvrir(t, m, 'm11-heures-sup');
       await toucher(t, find.text('HS-0001'));
@@ -356,7 +357,7 @@ void main() {
       expect(find.text('Modifications enregistrées.'), findsOneWidget);
     });
 
-    cas('l’archivage demande un MOTIF, est annulable et ne supprime rien (RG-14) ; la déclaration quitte les KPI', (t) async {
+    cas('l’archivage demande un MOTIF, est annulable et ne supprime rien ; la déclaration quitte les KPI', (t) async {
       final m = magasin();
       await ouvrir(t, m, 'm11-heures-sup');
       final avant = m.collection('heuresSup').actives.length;
@@ -421,10 +422,10 @@ void main() {
       memeFiche(f, inserts(av['creationPlafond'], 'avances').single, 'avance au plafond');
       expect(f['mensualite'], 40714);
       expect(f['rembourse'], 0);
-      expect(f['reference'], 'AVS-0013', reason: 'la série suit le registre (E680)');
+      expect(f['reference'], 'AVS-0013', reason: 'la série suit le registre');
     });
 
-    cas('modifier une avance déjà en partie remboursée GARDE « remboursé » et le numéro (E683, E684) ; la mensualité se recalcule', (t) async {
+    cas('modifier une avance déjà en partie remboursée GARDE « remboursé » et le numéro ; la mensualité se recalcule', (t) async {
       final m = magasin();
       await ouvrir(t, m, 'm11-avances');
       await toucher(t, find.text('AVS-0011'));
@@ -443,7 +444,8 @@ void main() {
     });
 
     cas('« Imprimer » : la demande d’avance — cartouche, tableau, phrase d’engagement, trois signatures', (t) async {
-      await ouvrir(t, magasin(), 'm11-avances');
+      final m = magasin();
+      await ouvrir(t, m, 'm11-avances');
       await toucher(t, find.text('AVS-0009'));
       await t.pumpAndSettle();
       await toucher(t, find.text('Imprimer'));
@@ -463,7 +465,10 @@ void main() {
       expect(tt.any((x) => x.startsWith('Il est accordé à AGOSSOU Yahouza, matricule 9')), true);
       expect(tt.any((x) => x.contains('jusqu’à apurement complet.')), true);
       for (final s in lm(piece['signatures'])) {
-        expect(tt, contains(s['role']));
+        // La direction administrative signe « La Directrice Administrative » (30/11/2026), comme la maquette.
+        // Le comptable s'imprime sous l'intitulé de son poste à l'organigramme (la signature porte une qualité).
+        final role = '${s['role']}' == 'Le Comptable' ? intituleSigne(m, PaiQualite.comptable, 'Le Comptable') : s['role'];
+        expect(tt, contains(role));
       }
     });
   });
@@ -520,7 +525,7 @@ void main() {
       final f = m.collection('pretsEtudes').actives.first;
       final att = inserts(pr['creation'], 'pretsEtudes').single;
       memeFiche(f, att, 'prêt', sauf: {'dateAccord'});
-      expect(f['reference'], 'PRT-0013', reason: 'la série suit le registre : PRT-0001 existe déjà au jeu (E680)');
+      expect(f['reference'], 'PRT-0013', reason: 'la série suit le registre : PRT-0001 existe déjà au jeu');
       expect(f['retenues'], isEmpty);
       expect('${f['dateAccord']}'.endsWith('-15'), true, reason: 'la date choisie au sélecteur');
       expect(find.text('Prêt créé.'), findsOneWidget);
@@ -534,7 +539,7 @@ void main() {
       }
     });
 
-    cas('modifier le nombre d’échéances recalcule l’échéancier ; archiver demande un motif, ne supprime pas (RG-14) et sort le prêt des KPI', (t) async {
+    cas('modifier le nombre d’échéances recalcule l’échéancier ; archiver demande un motif, ne supprime pas et sort le prêt des KPI', (t) async {
       final m = magasin();
       await ouvrir(t, m, 'm11-prets-etudes');
       final avant = m.collection('pretsEtudes').actives.length;

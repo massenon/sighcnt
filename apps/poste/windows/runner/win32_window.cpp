@@ -149,7 +149,11 @@ bool Win32Window::Create(const std::wstring& title,
   return OnCreate();
 }
 
+// Show() of the first frame must NEVER undo the state set by the program before the first paint (30/11/2026): the poste asks for 'maximized' (or 'minimized' for the
+// scheduled task of the mother) BEFORE Flutter paints, and SW_SHOWNORMAL put it back to the original 1280 x 720 size (window 'reduced', not full screen).
 bool Win32Window::Show() {
+  if (::IsZoomed(window_handle_)) return ShowWindow(window_handle_, SW_SHOWMAXIMIZED);
+  if (::IsIconic(window_handle_)) return ShowWindow(window_handle_, SW_SHOWMINNOACTIVE);
   return ShowWindow(window_handle_, SW_SHOWNORMAL);
 }
 

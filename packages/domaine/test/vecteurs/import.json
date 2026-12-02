@@ -236,6 +236,41 @@
     "statut": "actif"
    }
   ],
+  "admissions": [
+   {
+    "id": "ADM0001",
+    "statut": "en_cours",
+    "patientId": "PAT0001",
+    "patient": "TCHANE Bertine",
+    "patientCode": "CNT/1/25",
+    "lit": "A1 LIT1",
+    "dateEntree": "2026-10-20"
+   },
+   {
+    "id": "ADM0002",
+    "statut": "sortie",
+    "patientId": "PAT0003",
+    "patient": "KOUASSI Ama",
+    "patientCode": "CNT/3/26",
+    "lit": "A1 LIT2",
+    "dateEntree": "2026-09-01",
+    "dateSortie": "2026-09-04"
+   }
+  ],
+  "releves": [
+   {
+    "id": "REL0001",
+    "statut": "actif",
+    "admissionId": "ADM0001",
+    "date": "2026-10-25",
+    "heure": "08:00",
+    "temperature": 37.2,
+    "tensionSys": 12,
+    "tensionDia": 8,
+    "fc": 78,
+    "saisiPar": "TAKI Alimatou"
+   }
+  ],
   "examensLabo": [
    {
     "id": "EXA01",
@@ -1358,7 +1393,7 @@
       "code": "RG03_STOCK_NEGATIF",
       "niveau": "refus",
       "valeur": "-5",
-      "motif": "quantité négative : le stock ne peut jamais être négatif (RG-03)"
+      "motif": "quantité négative : le stock ne peut jamais être négatif"
      }
     ],
     "aEcrire": 0,
@@ -1429,7 +1464,7 @@
       "code": "LOT_OBLIGATOIRE",
       "niveau": "refus",
       "valeur": "",
-      "motif": "un médicament sans lot ni péremption ne peut pas se ranger en FEFO (RG-05)"
+      "motif": "un médicament sans lot ni péremption ne peut pas se ranger en FEFO"
      }
     ],
     "aEcrire": 0,
@@ -2525,7 +2560,7 @@
       "code": "RG10_DESEQUILIBRE",
       "niveau": "refus",
       "valeur": "",
-      "motif": "écriture non équilibrée (RG-10)"
+      "motif": "écriture non équilibrée"
      }
     ],
     "aEcrire": 2,
@@ -5798,6 +5833,871 @@
    }
   },
   {
+   "id": "rt-valide",
+   "jeu": "releves-temperature",
+   "lignes": [
+    [
+     "Code dossier",
+     "Date",
+     "Moment",
+     "Heure",
+     "T (°C)",
+     "TA systolique (cmHg)",
+     "TA diastolique (cmHg)",
+     "Pouls (bpm)",
+     "FR (cycles par minute)",
+     "Diurèse (mL)",
+     "Poids (kg)",
+     "SpO2 (%)",
+     "Nom de l’infirmier(ère)"
+    ],
+    [
+     "CNT/1/25",
+     "2026-10-26",
+     "Matin",
+     "",
+     37.5,
+     13,
+     8,
+     80,
+     20,
+     1500,
+     "",
+     "",
+     "TAKI Alimatou"
+    ],
+    [
+     "CNT/1/25",
+     "2026-10-26",
+     "Midi",
+     "13:00",
+     38.1,
+     "",
+     "",
+     96,
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "CNT/1/25",
+     "2026-10-26",
+     "Soir",
+     "",
+     37.8,
+     12,
+     7,
+     "",
+     "",
+     400,
+     71.5,
+     "",
+     ""
+    ]
+   ],
+   "attendu": {
+    "accepte": true,
+    "nbLignes": 3,
+    "compte": {
+     "valides": 3,
+     "avertissements": 0,
+     "refus": 0,
+     "ignores": 0,
+     "inchanges": 0,
+     "non": 0
+    },
+    "coherentCsv": true,
+    "problemes": [],
+    "consignes": [],
+    "aEcrire": 3,
+    "etats": [
+     [
+      2,
+      "valide"
+     ],
+     [
+      3,
+      "valide"
+     ],
+     [
+      4,
+      "valide"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rt-dossier-inconnu",
+   "jeu": "releves-temperature",
+   "lignes": [
+    [
+     "Code dossier",
+     "Date",
+     "Moment",
+     "Heure",
+     "T (°C)",
+     "TA systolique (cmHg)",
+     "TA diastolique (cmHg)",
+     "Pouls (bpm)",
+     "FR (cycles par minute)",
+     "Diurèse (mL)",
+     "Poids (kg)",
+     "SpO2 (%)",
+     "Nom de l’infirmier(ère)"
+    ],
+    [
+     "CNT/999/26",
+     "2026-10-26",
+     "Matin",
+     "",
+     37,
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "attendu": {
+    "accepte": false,
+    "nbLignes": 1,
+    "compte": {
+     "valides": 0,
+     "avertissements": 0,
+     "refus": 1,
+     "ignores": 0,
+     "inchanges": 0,
+     "non": 0
+    },
+    "coherentCsv": true,
+    "problemes": [
+     {
+      "n": 2,
+      "colonne": "Code dossier",
+      "code": "DOSSIER_INCONNU",
+      "niveau": "refus",
+      "valeur": "CNT/999/26"
+     }
+    ],
+    "consignes": [
+     {
+      "n": 2,
+      "colonne": "Code dossier",
+      "code": "DOSSIER_INCONNU",
+      "niveau": "refus",
+      "valeur": "",
+      "motif": "constat de contrôle (le détail n’est pas recopié)"
+     }
+    ],
+    "aEcrire": 0,
+    "etats": [
+     [
+      2,
+      "refus"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rt-sans-admission-en-cours",
+   "jeu": "releves-temperature",
+   "lignes": [
+    [
+     "Code dossier",
+     "Date",
+     "Moment",
+     "Heure",
+     "T (°C)",
+     "TA systolique (cmHg)",
+     "TA diastolique (cmHg)",
+     "Pouls (bpm)",
+     "FR (cycles par minute)",
+     "Diurèse (mL)",
+     "Poids (kg)",
+     "SpO2 (%)",
+     "Nom de l’infirmier(ère)"
+    ],
+    [
+     "CNT/3/26",
+     "2026-09-02",
+     "Matin",
+     "",
+     37,
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "attendu": {
+    "accepte": false,
+    "nbLignes": 1,
+    "compte": {
+     "valides": 0,
+     "avertissements": 0,
+     "refus": 1,
+     "ignores": 0,
+     "inchanges": 0,
+     "non": 0
+    },
+    "coherentCsv": true,
+    "problemes": [
+     {
+      "n": 2,
+      "colonne": "Code dossier",
+      "code": "ADMISSION_ABSENTE",
+      "niveau": "refus",
+      "valeur": "CNT/3/26"
+     }
+    ],
+    "consignes": [
+     {
+      "n": 2,
+      "colonne": "Code dossier",
+      "code": "ADMISSION_ABSENTE",
+      "niveau": "refus",
+      "valeur": "",
+      "motif": "constat de contrôle (le détail n’est pas recopié)"
+     }
+    ],
+    "aEcrire": 0,
+    "etats": [
+     [
+      2,
+      "refus"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rt-date-avant-entree",
+   "jeu": "releves-temperature",
+   "lignes": [
+    [
+     "Code dossier",
+     "Date",
+     "Moment",
+     "Heure",
+     "T (°C)",
+     "TA systolique (cmHg)",
+     "TA diastolique (cmHg)",
+     "Pouls (bpm)",
+     "FR (cycles par minute)",
+     "Diurèse (mL)",
+     "Poids (kg)",
+     "SpO2 (%)",
+     "Nom de l’infirmier(ère)"
+    ],
+    [
+     "CNT/1/25",
+     "2026-10-19",
+     "Matin",
+     "",
+     37,
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "attendu": {
+    "accepte": false,
+    "nbLignes": 1,
+    "compte": {
+     "valides": 0,
+     "avertissements": 0,
+     "refus": 1,
+     "ignores": 0,
+     "inchanges": 0,
+     "non": 0
+    },
+    "coherentCsv": true,
+    "problemes": [
+     {
+      "n": 2,
+      "colonne": "Date",
+      "code": "DATE_AVANT_ENTREE",
+      "niveau": "refus",
+      "valeur": "2026-10-19"
+     }
+    ],
+    "consignes": [
+     {
+      "n": 2,
+      "colonne": "Date",
+      "code": "DATE_AVANT_ENTREE",
+      "niveau": "refus",
+      "valeur": "",
+      "motif": "constat de contrôle (le détail n’est pas recopié)"
+     }
+    ],
+    "aEcrire": 0,
+    "etats": [
+     [
+      2,
+      "refus"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rt-date-future",
+   "jeu": "releves-temperature",
+   "lignes": [
+    [
+     "Code dossier",
+     "Date",
+     "Moment",
+     "Heure",
+     "T (°C)",
+     "TA systolique (cmHg)",
+     "TA diastolique (cmHg)",
+     "Pouls (bpm)",
+     "FR (cycles par minute)",
+     "Diurèse (mL)",
+     "Poids (kg)",
+     "SpO2 (%)",
+     "Nom de l’infirmier(ère)"
+    ],
+    [
+     "CNT/1/25",
+     "2026-12-01",
+     "Matin",
+     "",
+     37,
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "attendu": {
+    "accepte": false,
+    "nbLignes": 1,
+    "compte": {
+     "valides": 0,
+     "avertissements": 0,
+     "refus": 1,
+     "ignores": 0,
+     "inchanges": 0,
+     "non": 0
+    },
+    "coherentCsv": true,
+    "problemes": [
+     {
+      "n": 2,
+      "colonne": "Date",
+      "code": "DATE_FUTURE",
+      "niveau": "refus",
+      "valeur": "2026-12-01"
+     }
+    ],
+    "consignes": [
+     {
+      "n": 2,
+      "colonne": "Date",
+      "code": "DATE_FUTURE",
+      "niveau": "refus",
+      "valeur": "",
+      "motif": "date dans le futur"
+     }
+    ],
+    "aEcrire": 0,
+    "etats": [
+     [
+      2,
+      "refus"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rt-tension-incomplete",
+   "jeu": "releves-temperature",
+   "lignes": [
+    [
+     "Code dossier",
+     "Date",
+     "Moment",
+     "Heure",
+     "T (°C)",
+     "TA systolique (cmHg)",
+     "TA diastolique (cmHg)",
+     "Pouls (bpm)",
+     "FR (cycles par minute)",
+     "Diurèse (mL)",
+     "Poids (kg)",
+     "SpO2 (%)",
+     "Nom de l’infirmier(ère)"
+    ],
+    [
+     "CNT/1/25",
+     "2026-10-26",
+     "Matin",
+     "",
+     37,
+     13,
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "attendu": {
+    "accepte": false,
+    "nbLignes": 1,
+    "compte": {
+     "valides": 0,
+     "avertissements": 0,
+     "refus": 1,
+     "ignores": 0,
+     "inchanges": 0,
+     "non": 0
+    },
+    "coherentCsv": true,
+    "problemes": [
+     {
+      "n": 2,
+      "colonne": "TA diastolique (cmHg)",
+      "code": "TENSION_INCOMPLETE",
+      "niveau": "refus",
+      "valeur": ""
+     }
+    ],
+    "consignes": [
+     {
+      "n": 2,
+      "colonne": "TA diastolique (cmHg)",
+      "code": "TENSION_INCOMPLETE",
+      "niveau": "refus",
+      "valeur": "",
+      "motif": "constat de contrôle (le détail n’est pas recopié)"
+     }
+    ],
+    "aEcrire": 0,
+    "etats": [
+     [
+      2,
+      "refus"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rt-releve-vide",
+   "jeu": "releves-temperature",
+   "lignes": [
+    [
+     "Code dossier",
+     "Date",
+     "Moment",
+     "Heure",
+     "T (°C)",
+     "TA systolique (cmHg)",
+     "TA diastolique (cmHg)",
+     "Pouls (bpm)",
+     "FR (cycles par minute)",
+     "Diurèse (mL)",
+     "Poids (kg)",
+     "SpO2 (%)",
+     "Nom de l’infirmier(ère)"
+    ],
+    [
+     "CNT/1/25",
+     "2026-10-26",
+     "Matin",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "TAKI Alimatou"
+    ]
+   ],
+   "attendu": {
+    "accepte": false,
+    "nbLignes": 1,
+    "compte": {
+     "valides": 0,
+     "avertissements": 0,
+     "refus": 1,
+     "ignores": 0,
+     "inchanges": 0,
+     "non": 0
+    },
+    "coherentCsv": true,
+    "problemes": [
+     {
+      "n": 2,
+      "colonne": "T (°C)",
+      "code": "RELEVE_VIDE",
+      "niveau": "refus",
+      "valeur": ""
+     }
+    ],
+    "consignes": [
+     {
+      "n": 2,
+      "colonne": "T (°C)",
+      "code": "RELEVE_VIDE",
+      "niveau": "refus",
+      "valeur": "",
+      "motif": "constat de contrôle (le détail n’est pas recopié)"
+     }
+    ],
+    "aEcrire": 0,
+    "etats": [
+     [
+      2,
+      "refus"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rt-case-deja-relevee",
+   "jeu": "releves-temperature",
+   "lignes": [
+    [
+     "Code dossier",
+     "Date",
+     "Moment",
+     "Heure",
+     "T (°C)",
+     "TA systolique (cmHg)",
+     "TA diastolique (cmHg)",
+     "Pouls (bpm)",
+     "FR (cycles par minute)",
+     "Diurèse (mL)",
+     "Poids (kg)",
+     "SpO2 (%)",
+     "Nom de l’infirmier(ère)"
+    ],
+    [
+     "CNT/1/25",
+     "2026-10-25",
+     "Matin",
+     "",
+     37,
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "attendu": {
+    "accepte": false,
+    "nbLignes": 1,
+    "compte": {
+     "valides": 0,
+     "avertissements": 0,
+     "refus": 1,
+     "ignores": 0,
+     "inchanges": 0,
+     "non": 0
+    },
+    "coherentCsv": true,
+    "problemes": [
+     {
+      "n": 2,
+      "colonne": "Code dossier",
+      "code": "DOUBLON_MAGASIN",
+      "niveau": "refus",
+      "valeur": "CNT/1/25"
+     }
+    ],
+    "consignes": [
+     {
+      "n": 2,
+      "colonne": "Code dossier",
+      "code": "DOUBLON_MAGASIN",
+      "niveau": "refus",
+      "valeur": "",
+      "motif": "une fiche équivalente est déjà tenue"
+     }
+    ],
+    "aEcrire": 0,
+    "etats": [
+     [
+      2,
+      "refus"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rt-doublon-fichier",
+   "jeu": "releves-temperature",
+   "lignes": [
+    [
+     "Code dossier",
+     "Date",
+     "Moment",
+     "Heure",
+     "T (°C)",
+     "TA systolique (cmHg)",
+     "TA diastolique (cmHg)",
+     "Pouls (bpm)",
+     "FR (cycles par minute)",
+     "Diurèse (mL)",
+     "Poids (kg)",
+     "SpO2 (%)",
+     "Nom de l’infirmier(ère)"
+    ],
+    [
+     "CNT/1/25",
+     "2026-10-26",
+     "Matin",
+     "",
+     37,
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "CNT/1/25",
+     "2026-10-26",
+     "Matin",
+     "",
+     38,
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "attendu": {
+    "accepte": false,
+    "nbLignes": 2,
+    "compte": {
+     "valides": 1,
+     "avertissements": 0,
+     "refus": 1,
+     "ignores": 0,
+     "inchanges": 0,
+     "non": 0
+    },
+    "coherentCsv": true,
+    "problemes": [
+     {
+      "n": 3,
+      "colonne": "Code dossier",
+      "code": "DOUBLON_FICHIER",
+      "niveau": "refus",
+      "valeur": "CNT/1/25"
+     }
+    ],
+    "consignes": [
+     {
+      "n": 3,
+      "colonne": "Code dossier",
+      "code": "DOUBLON_FICHIER",
+      "niveau": "refus",
+      "valeur": "",
+      "motif": "ligne en double dans le fichier"
+     }
+    ],
+    "aEcrire": 1,
+    "etats": [
+     [
+      2,
+      "valide"
+     ],
+     [
+      3,
+      "refus"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rt-temperature-hors-bornes",
+   "jeu": "releves-temperature",
+   "lignes": [
+    [
+     "Code dossier",
+     "Date",
+     "Moment",
+     "Heure",
+     "T (°C)",
+     "TA systolique (cmHg)",
+     "TA diastolique (cmHg)",
+     "Pouls (bpm)",
+     "FR (cycles par minute)",
+     "Diurèse (mL)",
+     "Poids (kg)",
+     "SpO2 (%)",
+     "Nom de l’infirmier(ère)"
+    ],
+    [
+     "CNT/1/25",
+     "2026-10-26",
+     "Matin",
+     "",
+     50,
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "attendu": {
+    "accepte": false,
+    "nbLignes": 1,
+    "compte": {
+     "valides": 0,
+     "avertissements": 0,
+     "refus": 1,
+     "ignores": 0,
+     "inchanges": 0,
+     "non": 0
+    },
+    "coherentCsv": true,
+    "problemes": [
+     {
+      "n": 2,
+      "colonne": "T (°C)",
+      "code": "HORS_BORNES",
+      "niveau": "refus",
+      "valeur": "50"
+     }
+    ],
+    "consignes": [
+     {
+      "n": 2,
+      "colonne": "T (°C)",
+      "code": "HORS_BORNES",
+      "niveau": "refus",
+      "valeur": "",
+      "motif": "valeur hors des bornes"
+     }
+    ],
+    "aEcrire": 0,
+    "etats": [
+     [
+      2,
+      "refus"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rt-moment-inconnu",
+   "jeu": "releves-temperature",
+   "lignes": [
+    [
+     "Code dossier",
+     "Date",
+     "Moment",
+     "Heure",
+     "T (°C)",
+     "TA systolique (cmHg)",
+     "TA diastolique (cmHg)",
+     "Pouls (bpm)",
+     "FR (cycles par minute)",
+     "Diurèse (mL)",
+     "Poids (kg)",
+     "SpO2 (%)",
+     "Nom de l’infirmier(ère)"
+    ],
+    [
+     "CNT/1/25",
+     "2026-10-26",
+     "Nuit",
+     "",
+     37,
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "attendu": {
+    "accepte": false,
+    "nbLignes": 1,
+    "compte": {
+     "valides": 0,
+     "avertissements": 0,
+     "refus": 1,
+     "ignores": 0,
+     "inchanges": 0,
+     "non": 0
+    },
+    "coherentCsv": true,
+    "problemes": [
+     {
+      "n": 2,
+      "colonne": "Moment",
+      "code": "VALEUR_HORS_LISTE",
+      "niveau": "refus",
+      "valeur": "Nuit"
+     }
+    ],
+    "consignes": [
+     {
+      "n": 2,
+      "colonne": "Moment",
+      "code": "VALEUR_HORS_LISTE",
+      "niveau": "refus",
+      "valeur": "",
+      "motif": "valeur hors de la liste permise"
+     }
+    ],
+    "aEcrire": 0,
+    "etats": [
+     [
+      2,
+      "refus"
+     ]
+    ]
+   }
+  },
+  {
    "id": "sd-valide",
    "jeu": "stock-detail-initial",
    "lignes": [
@@ -6135,7 +7035,7 @@
       "code": "LOT_OBLIGATOIRE",
       "niveau": "refus",
       "valeur": "",
-      "motif": "lot et péremption obligatoires (RG-05)"
+      "motif": "lot et péremption obligatoires"
      }
     ],
     "aEcrire": 0,
@@ -6306,7 +7206,7 @@
       "code": "RG03_STOCK_NEGATIF",
       "niveau": "refus",
       "valeur": "",
-      "motif": "quantité négative (RG-03)"
+      "motif": "quantité négative"
      }
     ],
     "aEcrire": 0,
@@ -6569,7 +7469,7 @@
       "code": "RG03_STOCK_INSUFFISANT",
       "niveau": "refus",
       "valeur": "",
-      "motif": "stock du magasin insuffisant (RG-03)"
+      "motif": "stock du magasin insuffisant"
      }
     ],
     "aEcrire": 0,
@@ -6638,7 +7538,7 @@
       "code": "RG03_STOCK_INSUFFISANT",
       "niveau": "refus",
       "valeur": "",
-      "motif": "stock du magasin insuffisant (RG-03)"
+      "motif": "stock du magasin insuffisant"
      }
     ],
     "aEcrire": 1,
@@ -6825,7 +7725,7 @@
       "code": "LOT_NON_FEFO",
       "niveau": "refus",
       "valeur": "",
-      "motif": "lot qui ne part pas en premier (FEFO, RG-05)"
+      "motif": "lot qui ne part pas en premier (FEFO)"
      }
     ],
     "aEcrire": 0,
@@ -7599,7 +8499,7 @@
       "code": "RG03_STOCK_NEGATIF",
       "niveau": "refus",
       "valeur": "",
-      "motif": "quantité négative (RG-03)"
+      "motif": "quantité négative"
      }
     ],
     "aEcrire": 0,
@@ -15488,7 +16388,7 @@
       "code": "RG02_PRIX_DE_VENTE",
       "niveau": "refus",
       "valeur": "150",
-      "motif": "RG-02 : un médicament se facture au prix d’achat, sans marge : son prix de vente ne peut pas être libre"
+      "motif": "Un médicament se facture au prix d’achat, sans marge : son prix de vente ne peut pas être libre"
      },
      {
       "n": 2,
@@ -16770,7 +17670,7 @@
     "lots",
     "mouvements"
    ],
-   "source": "Comptage de la pharmacie d’urgence à la mise en service (décision de la Direction du 11/11/2026 : un stock détail initial est légitime, UNE SEULE FOIS).",
+   "source": "Comptage de la pharmacie d’urgence à la mise en service (décision de la Direction : un stock détail initial est légitime, UNE SEULE FOIS).",
    "fichier": "modele-import-stock-detail-initial",
    "entetes": [
     "Code article",
@@ -17531,6 +18431,101 @@
     "Sens",
     "Nature",
     "Service destinataire"
+   ]
+  },
+  "releves-temperature": {
+   "libelle": "Importation d’une fiche de température (patient hospitalisé)",
+   "ecran": "imp-releves-temperature",
+   "statut": "supporte",
+   "module": "M3",
+   "cibles": [
+    "releves"
+   ],
+   "source": "Feuille de température patient NASSIERA TOO (modèle papier) : sept dates, trois colonnes M, Mi, S par date, échelles TA, pouls, T, FR, diurèse ; nom de l’infirmier(ère) au pied de chaque date.",
+   "fichier": "modele-import-releves-temperature",
+   "entetes": [
+    "Code dossier",
+    "Date",
+    "Moment",
+    "Heure",
+    "T (°C)",
+    "TA systolique (cmHg)",
+    "TA diastolique (cmHg)",
+    "Pouls (bpm)",
+    "FR (cycles par minute)",
+    "Diurèse (mL)",
+    "Poids (kg)",
+    "SpO2 (%)",
+    "Nom de l’infirmier(ère)"
+   ],
+   "cles": [
+    "patientCode",
+    "date",
+    "moment",
+    "heure",
+    "temperature",
+    "tensionSys",
+    "tensionDia",
+    "fc",
+    "fr",
+    "diurese",
+    "poids",
+    "spo2",
+    "infirmier"
+   ],
+   "obligatoires": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "types": [
+    "texte",
+    "date",
+    "liste",
+    "texte",
+    "decimal",
+    "entier",
+    "entier",
+    "entier",
+    "entier",
+    "entier",
+    "decimal",
+    "entier",
+    "texte"
+   ],
+   "exemple": [
+    "CNT/158/26",
+    "2026-08-09",
+    "Matin",
+    "08:00",
+    37.5,
+    13,
+    8,
+    80,
+    20,
+    1500,
+    70,
+    97,
+    "NOM Prénom"
+   ],
+   "feuilles": [
+    "Données",
+    "Instructions",
+    "Listes"
+   ],
+   "instructions": 26,
+   "listes": [
+    "Moment"
    ]
   }
  },
@@ -19372,14 +20367,14 @@
   "detailDejaDispense": {
    "ok": false,
    "code": "DETAIL_DEJA_DISPENSE",
-   "motif": "l’article « DOLIPRANE 1 G B/8 » n’a plus assez de stock détail pour retirer le stock initial (RG-03)",
+   "motif": "l’article « DOLIPRANE 1 G B/8 » n’a plus assez de stock détail pour retirer le stock initial",
    "geste": "Régularisez le stock détail par un inventaire."
   },
   "detailMouvementPosterieur": {
    "ok": false,
    "code": "MOUVEMENT_POSTERIEUR",
    "motif": "l’article « DOLIPRANE 1 G B/8 » a déjà un mouvement de stock postérieur (M000060, Sortie)",
-   "geste": "Annulez d’abord ce mouvement, ou régularisez le stock détail par un inventaire : le lot ne peut pas être retiré sous un stock vivant (RG-03)."
+   "geste": "Annulez d’abord ce mouvement, ou régularisez le stock détail par un inventaire : le lot ne peut pas être retiré sous un stock vivant."
   },
   "detailAnnule": {
    "ok": true,
@@ -19462,7 +20457,7 @@
   "transfertDejaDispense": {
    "ok": false,
    "code": "TRANSFERT_DEJA_DISPENSE",
-   "motif": "l’article « AMOXICILLINE 500 MG B/100 » n’a plus assez de stock détail pour rendre ce transfert (15 à rendre, 3 au détail) : une partie a déjà été dispensée (RG-03)",
+   "motif": "l’article « AMOXICILLINE 500 MG B/100 » n’a plus assez de stock détail pour rendre ce transfert (15 à rendre, 3 au détail) : une partie a déjà été dispensée",
    "geste": "Régularisez le stock détail par un inventaire, ou annulez d’abord les dispensations."
   },
   "transfertAnnule": {
@@ -19620,7 +20615,7 @@
    "ok": false,
    "code": "INVENTAIRE_REGULARISE",
    "motif": "la feuille INV-0003 a été régularisée : des mouvements de stock s’appuient sur elle",
-   "geste": "Annulez d’abord la régularisation par un inventaire inverse : un lot ne peut pas être retiré sous un stock régularisé (RG-03)."
+   "geste": "Annulez d’abord la régularisation par un inventaire inverse : un lot ne peut pas être retiré sous un stock régularisé."
   },
   "comptageAnnule": {
    "ok": true,
@@ -21306,7 +22301,7 @@
     "ok": false,
     "code": "COURRIER_TRAITE",
     "motif": "le courrier ARR-2026-0010 a déjà été traité, accusé ou numérisé",
-    "geste": "Un courrier traité reste au registre : archivez-le à l’écran (RG-14) plutôt que d’annuler son lot."
+    "geste": "Un courrier traité reste au registre : archivez-le à l’écran plutôt que d’annuler son lot."
    },
    "annulation": {
     "ok": true,

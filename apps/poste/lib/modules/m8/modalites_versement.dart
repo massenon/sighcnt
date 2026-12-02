@@ -24,7 +24,7 @@ class EcranModalitesVersement extends StatelessWidget with EcranMaquette {
       'Types de versement, modalités (espèces, mobile money, TPE) et opérateurs de mobile money de la caisse : paramètres de clinique datés.';
   @override
   String get regle =>
-      'Un réglage de clinique : chaque changement est une version datée (jamais une réécriture), avec son motif ; un code archivé n’est plus proposé à la saisie mais reste lisible sur les pièces passées (rien ne se supprime, RG-14). La dernière modalité proposée ne s’archive pas. Réservé au droit « Régler les modalités de versement de la caisse » ; un poste fileul ne règle pas (réglage posé à la mère).';
+      'Un réglage de clinique : chaque changement est une version datée (jamais une réécriture), avec son motif ; un code archivé n’est plus proposé à la saisie mais reste lisible sur les pièces passées (rien ne se supprime). La dernière modalité proposée ne s’archive pas. Réservé au droit « Régler les modalités de versement de la caisse » ; un poste fileul ne règle pas (réglage posé à la mère).';
 
   static const _noms = {'type': 'Types de versement', 'modalite': 'Modalités', 'operateur': 'Opérateurs de mobile money'};
 

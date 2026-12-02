@@ -108,7 +108,7 @@ void main() {
     });
   });
 
-  group('politique de mot de passe (E1076, E883) : APPLIQUÉE', () {
+  group('politique de mot de passe : APPLIQUÉE', () {
     test('une saisie qui échoue nomme les règles manquantes', () {
       expect(accRegleManquantes('court'), hasLength(3));
       expect(accRegleManquantes('motdepasseassezlong'), ['Au moins une majuscule et une minuscule', 'Au moins un chiffre et un caractère spécial']);

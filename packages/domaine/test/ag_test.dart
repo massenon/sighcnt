@@ -337,9 +337,9 @@ void main() {
     test('indicateurs : seules les prestations de type Domicile se comptent', () {
       expect(valeurs(agKpisDomicile(act)), lus((d['defaut'] as Map)['kpis']));
     });
-    test('l’écran ne présente que le Domicile (E322) : l’onglet et le tableau', () {
+    test('l’écran ne présente que le Domicile : l’onglet et le tableau', () {
       final dom = act.where((r) => r['type'] == 'Domicile').toList();
-      expect(((d['defaut'] as Map)['onglets'] as List).first, 'Tous les interventions à domicile${dom.length}');
+      expect(((d['defaut'] as Map)['onglets'] as List).first, 'Toutes les interventions à domicile${dom.length}');
       expect(((d['defaut'] as Map)['onglets'] as List).last, 'Archivés${df.where(archivee).length}');
       final lignes = ((((d['defaut'] as Map)['tables']) as List).first as Map)['lignes'] as List;
       final tri = trierPar(dom, (r) => agDate(r['date'])?.millisecondsSinceEpoch, descendant: true);
@@ -376,7 +376,7 @@ void main() {
     test('les objets d’appel sont ceux du standard', () {
       expect(liste(a['filtres']).where((f) => f['filtre'] == 'Objet').map((f) => f['valeur']).toList(), agObjetsAppel);
     });
-    test('création : l’appel reçoit la référence suivante de la série (E327), et garde la sienne à l’édition', () {
+    test('création : l’appel reçoit la référence suivante de la série, et garde la sienne à l’édition', () {
       final c = (a['creation'] as Map).cast<String, Object?>();
       final r = agCompleterAppel((c['saisie'] as Map).cast<String, Object?>(), existantes: af);
       expect(r['reference'], liste(c['creees']).first['reference']);
@@ -424,7 +424,7 @@ void main() {
       }
       expect(agCartesAffichage(const []).every((c) => c.appele == null && c.prochains.isEmpty && c.enAttente == 0), isTrue);
     });
-    test('file par cabinet : deux listes jamais fondues, urgences en tête (E325)', () {
+    test('file par cabinet : deux listes jamais fondues, urgences en tête', () {
       final cab = agCabinets(ff);
       final att = (fl['cabinet'] as Map).cast<String, Object?>();
       expect(valeurs(agKpisCabinets(cab)), lus(att['kpis']));

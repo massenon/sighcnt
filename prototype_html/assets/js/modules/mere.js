@@ -56,9 +56,9 @@
     { id: 9, coll: 'rendezVous', fiche: 'RDV-2210', champ: 'date', a: '03/11/2026 09:00', b: '03/11/2026 10:30', de: 'Accueil / Dr YENI' },
   ];
   var REFUS = [
-    { appareil: 'Pharmacie', op: 'sortie stock · PARA500', code: 'STOCK_INSUFFISANT', motif: 'Stock disponible : 4 ; demandé : 6 (RG-03).', geste: 'Corriger la quantité ou demander un transfert du gros.', age: 18 },
+    { appareil: 'Pharmacie', op: 'sortie stock · PARA500', code: 'STOCK_INSUFFISANT', motif: 'Stock disponible : 4 ; demandé : 6.', geste: 'Corriger la quantité ou demander un transfert du gros.', age: 18 },
     { appareil: 'Mobile — Réception de secours', op: 'facture · FC-PROV-3', code: 'PROFIL_NON_COUVERT', motif: 'Le profil « réception de secours » ne couvre pas la caisse.', geste: 'Ressaisir la facture à la caisse.', age: 95 },
-    { appareil: 'Salle de soins', op: 'administration · ORD-4471', code: 'FICHE_ARCHIVEE', motif: 'Ordonnance archivée : non modifiable (RG-14).', geste: 'Restaurer l’ordonnance depuis la corbeille, puis ressaisir.', age: 240 },
+    { appareil: 'Salle de soins', op: 'administration · ORD-4471', code: 'FICHE_ARCHIVEE', motif: 'Ordonnance archivée : non modifiable.', geste: 'Restaurer l’ordonnance depuis la corbeille, puis ressaisir.', age: 240 },
   ];
   var OPERATIONS = (function () {
     var rnd = C.seeded(4410), types = ['creer', 'modifier', 'modifier', 'archiver', 'sortie'], colls = ['patients', 'factures', 'consultations', 'demandesAnalyses', 'stock', 'rendezVous'];
@@ -108,9 +108,24 @@
     ]);
   });
 
+  /* SYNCHRONISATION, CÔTÉ MÈRE (portage de SIGH-CBG, décision U 12 du 23/11/2026) : la santé de la synchronisation d'un coup d'œil. Le prototype ne synchronise rien : il le DIT
+     (« non mesuré », jamais « à jour » ni zéro). Les seuils (en retard, silencieux, boîte du relais, historique) sont des RÉGLAGES de la famille « mere », jamais du code. */
+  ecran('mere-synchronisation', {
+    title: 'Synchronisation', description: 'Santé de la synchronisation : fileuls et téléphones appairés, dernier battement, retard de journal, boîte du relais, publication.',
+    regle: 'Un état <strong>non mesuré</strong> se dit (« non publié », « jamais vu ») : il n’est <strong>jamais</strong> « à jour » ni zéro. Les seuils (en retard, silencieux, boîte du relais, durée de l’historique) sont des <strong>réglages en base</strong>, versionnés par date.'
+  }, function (root) {
+    page(root, [
+      U.kpiGrid([kpi('Santé de la synchronisation', 'Inconnue', 'refresh-cw', 'neutral'), kpi('Dernier battement vers le relais', 'non mesuré', 'cloud'), kpi('Postes fileuls appairés', 'non mesuré', 'monitor'), kpi('Téléphones appairés', 'non mesuré', 'smartphone')]),
+      note('Le prototype ne synchronise rien : cet écran ne mesure rien et le dit. Sur le poste mère, il montre chaque fileul et chaque téléphone avec son état (à jour, en retard, silencieux, jamais vu), le retard de journal, la boîte du relais, la version du protocole publiée et l’historique des changements d’état.', 'neutral', 'info'),
+      carte('Postes fileuls', tableau(['Poste', 'État', 'Dernier échange', 'Retard de journal', 'Conflits ouverts', 'Boîte du relais'], [], 'Aucun poste fileul appairé, ou état non mesuré.')),
+      carte('Téléphones', tableau(['Téléphone', 'État', 'Dernier signe', 'Boîte du relais'], [], 'Aucun téléphone appairé, ou état non mesuré.')),
+      carte('Historique des changements d’état', tableau(['Quand', 'Changement'], [], 'Aucun changement inscrit.'))
+    ]);
+  });
+
   ecran('mere-appareils', {
     title: 'Appareils et appairage', description: 'Postes fileuls et mobiles de la clinique : contact, retard, horloge, version ; appairer, révoquer, débloquer.',
-    regle: 'Un code d’appairage <strong>ne sert qu’une fois</strong> et expire. Un mobile reçoit en plus la <strong>clé de clinique</strong> par QR — jamais par le relais. Un appareil révoqué reste dans la liste (RG-14).',
+    regle: 'Un code d’appairage <strong>ne sert qu’une fois</strong> et expire. Un mobile reçoit en plus la <strong>clé de clinique</strong> par QR — jamais par le relais. Un appareil révoqué reste dans la liste.',
   }, function (root) {
     var hote = el('div.space-y-4');
     function peindre() {
@@ -127,7 +142,7 @@
       })));
     }
     /* La FONCTION du soignant est fixée ICI, à l'émission du code : le téléphone la reçoit de la mère à l'appairage et ne peut plus la déclarer ni la changer
-       (un autre rôle exige un nouveau code). La mère la relit dans sa propre table à chaque dépôt (E1600). */
+       (un autre rôle exige un nouveau code). La mère la relit dans sa propre table à chaque dépôt. */
     var FONCTIONS = [['medecin', 'Médecin'], ['sage_femme', 'Sage-femme'], ['infirmier', 'Infirmier(ère)'], ['aide_soignant', 'Aide-soignant(e)']];
     function code(mobile) {
       var corps = el('div.space-y-3');
@@ -167,9 +182,48 @@
     peindre();
   });
 
+  /* DEMANDES D'ACCÈS D'UN POSTE FILEUL (lot ACCES, portage de SIGH-CBG, 29/11/2026) : un poste neuf demande l'accès (nom, rôle souhaité, identifiant, mot de passe jamais en clair : seule son EMPREINTE
+     voyage) ; la demande attend l'approbation d'un gestionnaire de l'appairage à la mère, qui peut changer le rôle, rattacher la personne à un agent ou refuser (motif obligatoire). Jamais d'inscription libre.
+     Les gestes sont réservés au droit « Gérer l'appairage » (fiche RBAC) ; un rôle à privilèges élevés exige en plus « Approuver une demande d'accès à un rôle à privilèges élevés » et une confirmation renforcée. */
+  var DEMANDES_ACCES = [
+    { nom: 'ESSAI Caisse', souhaite: 'Caissier', identifiant: 'caisse.deux', poste: 'Caisse 2', quand: 12, etat: 'attente', provenance: 'Relais (Internet)' },
+    { nom: 'ESSAI Laboratoire', souhaite: 'Laborantin', identifiant: 'labo.deux', poste: 'Laboratoire 2', quand: 95, etat: 'attente', provenance: 'Réseau local' },
+    { nom: 'ESSAI Ancienne demande', souhaite: 'Réception', identifiant: 'accueil.trois', poste: 'Accueil 3', quand: 2880, etat: 'refusee', provenance: 'Réseau local', decision: 'Refusée : poste non reconnu' }
+  ];
+  ecran('mere-demandes-acces', {
+    title: 'Demandes d’accès', description: 'Postes fileuls qui demandent l’accès à la clinique : approuver (rôle, agent du personnel), refuser avec motif, bloquer l’expéditeur.',
+    regle: 'Une demande ne crée <strong>aucun compte</strong> tant qu’un gestionnaire de l’appairage ne l’a pas approuvée. Le mot de passe choisi au poste ne voyage jamais en clair : seule son empreinte arrive à la mère. Un rôle à privilèges élevés demande un droit de plus et la ressaisie de l’identifiant du demandeur.'
+  }, function (root) {
+    var attente = DEMANDES_ACCES.filter(function (d) { return d.etat === 'attente'; }).length;
+    var lignes = DEMANDES_ACCES.map(function (d) {
+      return [d.nom, d.souhaite, d.identifiant, d.poste, d.provenance, il(d.quand), d.etat === 'attente' ? U.badge('En attente', 'warning') : U.badge('Refusée', 'neutral'),
+        d.etat === 'attente'
+          ? barre(bouton('Approuver', 'check', function () { simuler('compte créé, poste appairé et configuré'); }, 'primary'), bouton('Refuser', 'x', function () { simuler('refus avec motif obligatoire'); }), bouton('Bloquer l’expéditeur', 'ban', function () { simuler('expéditeur bloqué'); }, 'danger'))
+          : bouton('Détail', 'info', function () { U.toast(d.decision, { type: 'info' }); })];
+    });
+    page(root, [U.kpiGrid([kpi('En attente', attente, 'user-plus', attente ? 'warning' : 'success'), kpi('Validité d’une demande', '72 h', 'clock')]),
+      carte('Demandes', tableau(['Nom', 'Rôle souhaité', 'Identifiant', 'Poste', 'Provenance', 'Reçue', 'État', 'Décision'], lignes, 'Aucune demande.'))]);
+  });
+
+  var REPRISES = [
+    { nom: 'ESSAI Caisse 1', uuid: '3f6c9e52-1a4b-7c20-9d4e-aa10b2c3d4e5', etat: 'actif', contact: 4, recues: 12480 },
+    { nom: 'ESSAI Laboratoire 2', uuid: '9a1b7e04-5c6d-7f12-8a3b-bb20c3d4e5f6', etat: 'revoque', contact: 5400, recues: 9120 }
+  ];
+  ecran('mere-reprise-poste', {
+    title: 'Reprise d’un poste', description: 'Remplacer un poste fileul par un poste neuf : choisir l’ancien poste, générer un code de reprise qui passe ses plages de numéros et ses baux au nouveau et révoque l’ancien.',
+    regle: 'Le code de reprise est <strong>à usage unique</strong>, il ne s’affiche qu’<strong>une fois</strong> et n’est écrit dans aucun journal. L’ancien poste est <strong>révoqué</strong>, jamais effacé.'
+  }, function (root) {
+    var actifs = REPRISES.filter(function (p) { return p.etat === 'actif'; }).length;
+    page(root, [U.kpiGrid([kpi('Postes fileuls appairés', REPRISES.length, 'monitor'), kpi('Postes actifs', actifs, 'monitor-check', 'success'), kpi('Postes révoqués', REPRISES.length - actifs, 'monitor-x')]),
+      carte('Postes fileuls', tableau(['Poste', 'Identifiant d’appairage', 'État', 'Dernière synchronisation', 'Opérations reçues', ''], REPRISES.map(function (p) {
+        return [p.nom, el('code.text-xs', { text: p.uuid }), p.etat === 'actif' ? U.badge('Actif', 'success') : U.badge('Révoqué', 'danger'), il(p.contact), String(p.recues),
+          bouton('Générer un code de reprise', 'key-round', function () { simuler('code de reprise affiché une seule fois'); })];
+      }), 'Aucun poste fileul appairé.'))]);
+  });
+
   ecran('mere-conflits', {
     title: 'Conflits et doublons', description: 'Ce que la mère ne peut pas trancher seule : même champ modifié sur deux postes, homonymes créés hors ligne.',
-    regle: 'Les conflits portent des <strong>données de santé</strong> : ils s’arbitrent ICI et nulle part ailleurs ; le panneau en ligne n’en montre que le nombre. Un « doublon possible » n’est jamais refusé : on le classe (le code patient ne change pas, RG-01).',
+    regle: 'Les conflits portent des <strong>données de santé</strong> : ils s’arbitrent ICI et nulle part ailleurs ; le panneau en ligne n’en montre que le nombre. Un « doublon possible » n’est jamais refusé : on le classe (le code patient ne change pas).',
   }, function (root) {
     var lignes = CONFLITS.map(function (c) {
       var doublon = c.champ === 'doublon_possible';
@@ -192,7 +246,7 @@
 
   ecran('mere-journal-operations', {
     title: 'Journal des opérations', description: 'Explorateur du journal : chaque geste d’écriture, dans l’ordre posé par la mère (séquence), jamais par l’horloge d’un poste.',
-    regle: 'L’ordre vient de la <strong>séquence</strong> (<code>seq</code>) attribuée par la mère. Le journal ne se modifie pas : une correction est une <strong>nouvelle opération</strong>. Aucune suppression ne se propage (RG-14).',
+    regle: 'L’ordre vient de la <strong>séquence</strong> (<code>seq</code>) attribuée par la mère. Le journal ne se modifie pas : une correction est une <strong>nouvelle opération</strong>. Aucune suppression ne se propage.',
   }, function (root) {
     var tab = U.dataTable({
       title: 'Opérations récentes', pageSize: 15, searchable: true, exportName: 'journal-operations',
@@ -207,7 +261,7 @@
 
   ecran('mere-plages-baux', {
     title: 'Plages de numéros et baux de stock', description: 'Codes patients réservés à chaque appareil pour travailler hors ligne ; quotas de stock alloués par article.',
-    regle: 'Hors ligne, un poste consomme sa <strong>plage</strong> ; épuisée, il utilise un numéro <strong>provisoire</strong> (<code>PROV-</code>) réconcilié à l’arrivée. Un <strong>bail</strong> garantit qu’aucun stock ne devient négatif (RG-03).',
+    regle: 'Hors ligne, un poste consomme sa <strong>plage</strong> ; épuisée, il utilise un numéro <strong>provisoire</strong> (<code>PROV-</code>) réconcilié à l’arrivée. Un <strong>bail</strong> garantit qu’aucun stock ne devient négatif.',
   }, function (root) {
     var plages = [['Caisse principale', '1141 → 1190', 31, 'ok'], ['Accueil', '1191 → 1240', 47, 'ok'], ['Mobile — Réception de secours', '1241 → 1260', 3, 'attention'], ['Mobile — Dr YENI M’PO', '1261 → 1280', 12, 'ok']];
     var baux = [['Salle de soins', 'Gants latex M', 40, 31, 9], ['Pharmacie', 'Paracétamol 500 mg', 200, 148, 52], ['Laboratoire', 'Tubes EDTA', 120, 120, 0]];
@@ -231,7 +285,7 @@
   /* =========================== B. SÉCURITÉ ET CONTINUITÉ ================================================= */
   ecran('mere-journal-technique', {
     title: 'Journal technique', description: 'Évènements du service de la mère : démarrages, erreurs, alertes, sauvegardes, liaison avec le relais.',
-    regle: 'Distinct du <strong>journal d’audit</strong> (qui a fait quoi, RG-12) : celui-ci dit ce que le <strong>service</strong> a fait. Il ne contient aucune donnée de patient.',
+    regle: 'Distinct du <strong>journal d’audit</strong> (qui a fait quoi) : celui-ci dit ce que le <strong>service</strong> a fait. Il ne contient aucune donnée de patient.',
   }, function (root) {
     var tab = U.dataTable({
       title: 'Évènements', pageSize: 10, searchable: true, exportName: 'journal-technique',
@@ -267,6 +321,17 @@
       note('<strong>Détenteur de la copie papier non désigné.</strong> Tant qu’il ne l’est pas, la perte du serveur et de son disque serait définitive pour tout ce qui a été sauvegardé.', 'warning', 'triangle-alert'),
       barre(bouton('Imprimer la copie papier', 'printer', function () { simuler('édition de la clé en 8 groupes lisibles + QR, à glisser sous scellé'); }, 'primary'), bouton('Afficher le QR d’appairage mobile', 'qr-code', function () { simuler('QR de la clé, affiché 60 secondes'); }), bouton('Faire tourner la clé', 'refresh-cw', function () { simuler('rotation : nouvelle clé, rechiffrement progressif, anciens appareils réappairés'); }, 'danger')),
       carte('Attestation de la copie papier', tableau(['Date', 'Détenteur', 'Scellé n°', 'Contrôlé par'], [['—', 'À désigner', '—', '—']], ''))]);
+  });
+
+  ecran('mere-cle-restauration', {
+    title: 'Restaurer la clé de la clinique', description: 'Sur un poste neuf : remettre la clé de chiffrement de la clinique depuis sa copie sous scellé, avec contrôle de l’empreinte.',
+    regle: 'La clé <strong>ne s’affiche jamais</strong> et ne s’écrit dans aucun journal : seule son <strong>empreinte courte</strong> paraît. Elle n’est acceptée que si elle reproduit l’empreinte notée sur le scellé.'
+  }, function (root) {
+    page(root, [note('Aucune clé de clinique n’est connue de ce poste : c’est le cas d’un poste neuf.', 'warning'),
+      carte('Depuis la copie sous scellé', el('div.space-y-3', [
+        el('div.text-sm', { text: 'Source : texte de la copie papier (64 caractères hexadécimaux ou Base64) ou fichier de sauvegarde de clé (.cle) et sa phrase de passe.' }),
+        el('div.text-sm', { text: 'Empreinte notée sur le scellé (8 caractères au moins).' }),
+        barre(bouton('Contrôler l’empreinte et restaurer la clé', 'key-round', function () { simuler('clé acceptée seulement si elle reproduit l’empreinte ; rien n’est écrit sinon'); }, 'primary'))]))]);
   });
 
   ecran('mere-integrite', {
@@ -318,6 +383,25 @@
       note('Sert au superadmin en ligne : « la mère est-elle vivante, à jour, sauvegardée ? ». Pas à lire un dossier.', 'info', 'eye-off')]);
   });
 
+  ecran('mere-sms-passerelle', {
+    title: 'Passerelle SMS manuelle', description: 'Les SMS composés à la main partent par le relais : interrupteur, plafond lu au relais, fournisseur, mots interdits, envoi d’essai.',
+    regle: 'La passerelle est <strong>fermée par défaut</strong>. Le relais ne reçoit qu’un numéro et un texte déjà composé, qu’il <strong>efface après l’envoi</strong>. Aucun contenu médical, aucun nom : un texte qui porte un mot interdit est refusé en le nommant.',
+  }, function (root) {
+    page(root, [U.kpiGrid([kpi('Passerelle', 'Fermée', 'message-square'), kpi('Plafond restant du jour', 100, 'gauge'), kpi('Envoyés aujourd’hui', 0, 'send'), kpi('Fournisseur', 'Twilio', 'radio-tower')]),
+      carte('Réglage', el('p.text-sm.text-slate-600', { text: 'Interrupteur de la passerelle manuelle (fermé par défaut) et envoi d’essai. Les envois automatiques (rappel de rendez-vous, vœux d’anniversaire) se règlent à l’écran « Passerelle SMS » de la configuration.' })),
+      carte('Mots interdits dans un SMS', el('p.text-sm.text-slate-600', { text: 'Liste proposée, à valider par un médecin. Un texte qui en contient un est refusé, au poste puis par la mère.' })),
+      note('Le relais ne voit jamais un dossier : seulement un numéro et le texte composé, le temps de l’envoi.', 'info', 'eye-off')]);
+  });
+
+  ecran('mere-sms-journal', {
+    title: 'Journal des SMS manuels', description: 'Les SMS composés à la main et déposés au relais par la mère : numéro masqué, longueur, modèle et statut suivi jusqu’à l’envoi.',
+    regle: 'Le journal ne garde <strong>ni le texte ni le numéro en clair</strong> : numéro masqué, longueur, modèle, auteur, statut. Le consentement du patient est relu à son dossier à chaque envoi et n’est jamais présumé.',
+  }, function (root) {
+    page(root, [U.kpiGrid([kpi('Déposés', 0, 'message-square'), kpi('Envoyés', 0, 'check-check', 'success'), kpi('En attente', 0, 'hourglass'), kpi('Échecs, refus ou expirés', 0, 'ban')]),
+      barre(bouton('Composer un SMS', 'message-square-plus', function () { simuler('composition depuis un patient consentant et un modèle de message'); }, 'primary'), bouton('Relever les statuts', 'refresh-cw', function () { simuler('relevé des statuts au relais'); })),
+      carte('Envois', tableau(['Déposé le', 'Numéro (masqué)', 'Modèle', 'Caractères', 'Statut', 'Tentatives', 'Refus'], []))]);
+  });
+
   /* =========================== D. PLATEFORME LOCALE ======================================================= */
   ecran('mere-service', {
     title: 'Service et démarrage', description: 'Activation du mode mère sur ce serveur, démarrage automatique, ports, arrêt propre.',
@@ -348,7 +432,7 @@
 
   ecran('mere-planificateur', {
     title: 'Planificateur', description: 'Les tâches que le serveur évalue à heure fixe : échéances, stocks, péremptions, rendez-vous, créances, sauvegarde.',
-    regle: 'Une tâche <strong>lit</strong> les registres et <strong>n’en écrit aucun</strong> (les postes réécrivent les leurs). Une alerte <strong>disparaît quand sa cause cesse</strong> ; elle n’est jamais supprimée (RG-14).',
+    regle: 'Une tâche <strong>lit</strong> les registres et <strong>n’en écrit aucun</strong> (les postes réécrivent les leurs). Une alerte <strong>disparaît quand sa cause cesse</strong> ; elle n’est jamais supprimée.',
   }, function (root) {
     var t = [['Échéances fiscales dépassées ou à moins de 7 jours', 60, 'il y a 12 min', 'Réussie', 10], ['Seuils de stock', 15, 'il y a 4 min', 'Réussie', 51], ['Péremptions (FEFO)', 60, 'il y a 12 min', 'Réussie', 54], ['Rendez-vous du lendemain', 60, 'il y a 12 min', 'Réussie', 0], ['Créances assureurs âgées', 360, 'il y a 2 h', 'Réussie', 13], ['Sauvegarde nocturne', 1440, 'aujourd’hui 02:10', 'Réussie', 0]];
     page(root, [U.kpiGrid([kpi('Tâches actives', 6, 'timer'), kpi('En erreur', 0, 'circle-check', 'success'), kpi('Alertes ouvertes', 128, 'bell-ring', 'neutral')]),
@@ -357,7 +441,7 @@
 
   ecran('mere-notifications', {
     title: 'Notifications serveur', description: 'Alertes ouvertes, routées par rôle au serveur, résolues quand la cause cesse ; source de la cloche des postes.',
-    regle: 'Le routage se fait <strong>au serveur</strong> (RG-13) : la réception ne reçoit ni échéance fiscale ni alerte de stock. <strong>Aucune donnée médicale</strong> dans le texte d’une alerte.',
+    regle: 'Le routage se fait <strong>au serveur</strong> : la réception ne reçoit ni échéance fiscale ni alerte de stock. <strong>Aucune donnée médicale</strong> dans le texte d’une alerte.',
   }, function (root) {
     var a = [['Échéance fiscale dépassée — Acompte IS', 'critique', 'Comptable, DAF, Direction', 'il y a 3 j'], ['RUPTURE — Gants latex M', 'haute', 'Gestionnaire de stock', 'il y a 40 min'], ['Péremption à 30 jours — Amoxicilline 500', 'normale', 'Pharmacie, stock', 'il y a 1 j'], ['Créance assureur de plus de 60 jours — NSIA', 'important', 'Comptable, DAF', 'il y a 2 j']];
     page(root, [U.kpiGrid([kpi('Ouvertes', 128, 'bell', 'neutral'), kpi('Critiques', 4, 'siren', 'danger'), kpi('Résolues (7 j)', 31, 'check-check', 'success')]),
@@ -367,11 +451,11 @@
   /* =========================== E. CYCLE DE VIE ============================================================ */
   ecran('mere-mise-en-service', {
     title: 'Assistant de première mise en service', description: 'Du serveur vide à la clinique prête : identité, administrateur, jeu de départ, activation de la mère, premier appairage.',
-    regle: 'Chaque étape est <strong>reprenable</strong>. Le jeu de départ garde les essentiels (tarifs, droits, catalogues) ; la démonstration est un choix explicite.',
+    regle: 'Chaque étape est <strong>reprenable</strong>. Le jeu de départ ne porte que les référentiels et les données de la clinique (tarifs, droits, catalogues) : aucune donnée de démonstration n’est livrée. Chaque étape se contrôle sur l’état réel : « Vérifié », jamais « à faire » ni « non vérifié ».',
   }, function (root) {
-    var etapes = [['1', 'Identité de la clinique', 'Dénomination, IFU, RCCM, en-tête légal unique', 'fait'], ['2', 'Premier administrateur', 'Compte, mot de passe, second profil de confirmation', 'fait'], ['3', 'Jeu de départ', 'Essentiels seuls · ou essentiels + démonstration', 'fait'], ['4', 'Clé de clinique', 'Génération, copie papier sous scellé', 'en cours'], ['5', 'Activation du mode mère', 'Secret de la mère, relais, port', 'à faire'], ['6', 'Premier appairage', 'Code pour le premier poste (la caisse)', 'à faire']];
-    page(root, [U.kpiGrid([kpi('Étapes faites', '3 / 6', 'list-checks', 'warning')]),
-      carte('Parcours', tableau(['#', 'Étape', 'Contenu', 'État', ''], etapes.map(function (e) { return [e[0], e[1], e[2], e[3] === 'fait' ? U.badge('Fait', 'success') : (e[3] === 'en cours' ? U.badge('En cours', 'warning') : U.badge('À faire', 'neutral')), e[3] === 'fait' ? '' : bouton('Ouvrir', 'arrow-right', function () { simuler('ouverture de l’étape ' + e[0]); })]; })))]);
+    var etapes = [['1', 'Identité de la clinique', 'Dénomination, IFU, RCCM, en-tête légal unique', 'fait'], ['2', 'Premier administrateur', 'Compte, mot de passe, second profil de confirmation', 'fait'], ['3', 'Jeu de départ', 'Essentiels seuls · ou essentiels + démonstration', 'fait'], ['4', 'Clé de clinique', 'Génération, copie papier sous scellé', 'fait'], ['5', 'Activation du mode mère', 'Secret de la mère, relais, port', 'fait'], ['6', 'Premier appairage', 'Code pour le premier poste (la caisse)', 'fait']];
+    page(root, [U.kpiGrid([kpi('Étapes vérifiées', '6 / 6', 'list-checks', 'success')]),
+      carte('Parcours', tableau(['#', 'Étape', 'Contenu', 'État', ''], etapes.map(function (e) { return [e[0], e[1], e[2], U.badge('Vérifié', 'success'), '']; })))]);
   });
 
   ecran('mere-mises-a-jour', {

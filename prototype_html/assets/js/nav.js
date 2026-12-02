@@ -68,11 +68,21 @@
     chirurgien: { id: 'chirurgien', label: 'Chirurgien', short: 'Chirurgien', color: 'danger', home: 'dash-chirurgien' },
     anesthesiste: { id: 'anesthesiste', label: 'Anesthésiste — Réanimateur', short: 'Anesthésiste', color: 'info', home: 'dash-anesthesiste' },
     aide_comptable: { id: 'aide_comptable', label: 'Assistant Comptable', short: 'Assist. Compta', color: 'warning', home: 'dash-aide-comptable' },
+    /* LES QUATRE RÔLES DE RESPONSABLE (parité avec SIGH-CBG, 29/11/2026). Leurs identifiants techniques sont CEUX de SIGH-CBG, jamais renommés : un compte, une surcharge
+       ou une fiche écrits sur l'un ne se retrouveraient plus. Aucun n'ouvre d'écran par la liste `roles` du manifeste : leur FICHE RBAC (`RBAC25` à `RBAC28`, `store.js`) accorde
+       module par module et écran par écran, ce qu'une surcharge sait faire. Le rôle `sage_femme` est le rôle du RESPONSABLE de la maternité (libellé de CBG) ; « sage_femme »
+       reste aussi le code d'une FONCTION de la grille des primes (deux espaces de noms distincts). Aucune personne ni aucun compte n'est créé : l'administrateur y affecte l'agent nommé.
+       Création décidée sur la demande de la Direction de parité avec CBG (rôles Responsable Radiologie et Responsable Assurance du 10/11/2026, Responsable Bloc Opératoire du
+       25/11/2026 chez CBG) : à valider par la Direction de la Clinique NASSIERA TOO. */
+    responsable_radiologie: { id: 'responsable_radiologie', label: 'Responsable Radiologie', short: 'Resp. Radiologie', color: 'info', home: 'dash-responsable-radiologie' },
+    sage_femme: { id: 'sage_femme', label: 'Responsable Maternité (sage-femme)', short: 'Resp. Maternité', color: 'success', home: 'dash-sage-femme' },
+    responsable_assurance: { id: 'responsable_assurance', label: 'Responsable Assurance', short: 'Resp. Assurance', color: 'warning', home: 'dash-responsable-assurance' },
+    responsable_bloc: { id: 'responsable_bloc', label: 'Responsable Bloc Opératoire', short: 'Resp. Bloc', color: 'success', home: 'dash-responsable-bloc' },
     /* LE POSTE N'EXISTE PAS. Le rôle avait été créé le 24/08/2026 sur une
        lecture erronée de la liste des comptes : KINNOU A. Ganiou est
        BIOLOGISTE MÉDICAL, ce que la Direction a rectifié depuis. Le rôle est
        conservé au référentiel — un rôle s'archive, il ne se supprime pas
-       (RG-14), et des fiches de maintenance portent sa signature — mais il est
+, et des fiches de maintenance portent sa signature — mais il est
        ARCHIVÉ : il n'ouvre plus de session et disparaît des écrans.
        Le parc technique, lui, reste : c'est un besoin réel, tenu par
        l'administration. */
@@ -190,6 +200,10 @@
     { id: 'courriers', libelle: 'Importation des courriers', ecran: 'imp-courriers', module: 'M13', hotes: ['m13-courriers'],
       sensibilite: 'restreinte', collections: ['courriers'], doublon: 'ignorer',
       rolesDefaut: { admin: 'VIA', da: 'VIA', agentadmin: 'VIA', direction: 'V' } },
+    /* Lot FEUILLE DE TEMPERATURE (29/11/2026) : la feuille d'un patient hospitalise est une donnee de soins (restreinte : aucune valeur de cellule recopiee dans un refus). */
+    { id: 'releves-temperature', libelle: 'Importation d’une fiche de température (patient hospitalisé)', ecran: 'imp-releves-temperature', module: 'M3', hotes: ['m3-feuille-temperature'],
+      sensibilite: 'restreinte', collections: ['releves'], doublon: 'refuser',
+      rolesDefaut: { admin: 'VIA', da: 'VIA', infirmier: 'VIA', direction: 'V' } },
   ];
   /* ==========================================================================
    * LES GESTES RÉSERVÉS PAR DROIT (lot B, 13/11/2026)
@@ -203,6 +217,10 @@
   var GESTES = [
     { id: 'valider_seuil_labo', libelle: 'Valider un seuil de variation brutale du laboratoire', module: 'M5', ecran: 'm5-valeurs-reference',
       rolesDefaut: ['laborantin'] },
+    /* Parité avec SIGH-CBG : valider un seuil PAR INTÉRIM avec la fonction de technicien de laboratoire (la fonction est portée par le rôle du Biologiste médical, pas par un rôle
+       propre). Personne ne l'a d'origine ; l'accorder au rôle sous lequel le technicien se connecte l'ouvre à ses techniciens. S'ajoute au geste précédent, ne le remplace pas. */
+    { id: 'valider_seuil_labo_interim', libelle: 'Valider un seuil de variation brutale avec la fonction de technicien de laboratoire', module: 'M5', ecran: 'm5-valeurs-reference',
+      rolesDefaut: [] },
     /* Lot C : corriger à la main le texte lu par machine d'un scan (Direction, 13/11/2026 : « par un agent habilité, signée et journalisée »). D'ORIGINE, les rôles qui écrivent sur l'écran
        d'une pièce numérisée (courriers M13, documents du patient M1) ; la zone du scan reste exigée À PART (un scan médical de zone 2 ne se corrige que par un profil qui le lit), comme le droit
        d'écrire sur la pièce. Le droit n'ouvre aucun écran. PROPOSITION À VALIDER (aucun document ne nomme les habilités) : la liste est vérifiée contre la matrice par `packages/rbac/test`. */
@@ -228,6 +246,11 @@
        réglage réservé à l'administrateur et à la DAF a son DROIT PROPRE ; d'origine l'administrateur et la Directrice Administrative, PROPOSITION À VALIDER. Il ne donne aucun écran. */
     { id: 'regler_parametres_clinique', libelle: 'Régler les paramètres de clinique (préavis de péremption, tranches de la balance âgée)', module: 'CFG', ecran: 'cfg-regles',
       rolesDefaut: ['admin', 'da'] },
+    /* Parité SIGH-CBG (29/11/2026, lot numérotation) : modifier une série de numérotation des pièces (préfixe, année, séparateur, longueur du rang, remise à 1 annuelle). Une modification est une
+       VERSION DATÉE qui ne s'applique qu'aux pièces à venir (une pièce émise ne se renumérote jamais) ; elle s'écrit sur le poste mère seul (famille R). Origine PROPOSÉE, à valider par la
+       Direction : l'administrateur et la Directrice Administrative. Le droit n'ouvre aucun écran : la carte « Numérotation des pièces » de `cfg-fiscalite` ne porte la commande que pour qui le détient. */
+    { id: 'numerotation_modifier', libelle: 'Modifier une série de numérotation des pièces', module: 'CFG', ecran: 'cfg-fiscalite',
+      rolesDefaut: ['admin', 'da'] },
     /* Lot PAIE-V (20/11/2026) : régler les modalités de versement de la caisse (types de versement, modalités, opérateurs de mobile money). Droit réservé de la fiche RBAC, jamais un nom de rôle
        dans le moteur ; d'origine l'administrateur et la Directrice Administrative, PROPOSITION À VALIDER (section BI). Il n'ouvre aucun écran : la carte « Modalités de versement » de l'écran
        d'encaissement ne porte la commande que pour qui le détient. Le moteur refuse aussi sans lui (`VERSEMENT_REGLAGE_RESERVE`). */
@@ -242,6 +265,70 @@
        l'administrateur ET la Directrice Administrative, sur la mère comme sur un fileul. D'origine admin et da, PROPOSITION À VALIDER (section BG). Le moteur refuse aussi sans lui (`MAJ_GESTE_RESERVE`). */
     { id: 'lancer_mise_a_jour', libelle: 'Lancer une mise à jour du logiciel (préparer, migrer, importer une base, annuler une mise à jour)', module: null, ecran: null,
       rolesDefaut: ['admin', 'da'] },
+    /* Parité CBG (29/11/2026) : éditer les modèles de rapports (créer, modifier en version datée avec motif, dupliquer, archiver, importer). Droit réservé de la fiche RBAC, jamais un nom de
+       rôle dans le moteur ; d'origine la Direction et la DAF (PROPOSITION À VALIDER). Sans lui, les commandes d'écriture sont ABSENTES et le modèle s'ouvre en lecture seule. */
+    { id: 'rapports_modeles_editer', libelle: 'Éditer les modèles de rapports', module: 'RAP', ecran: 'rapports-generateur',
+      rolesDefaut: ['direction', 'da'] },
+    /* Parité CBG (29/11/2026) : valider une fiche d'aide de l'assistant (la rendre citable : validateur nommé et date, jamais par l'auteur de la fiche). Droit réservé de la fiche RBAC, jamais un nom
+       de rôle dans le moteur ; origine PROPOSÉE, à valider par la Direction : la Direction (la DAF) et l'administrateur. Rédiger une fiche reste le droit d'écrire l'écran. */
+    { id: 'fiches_aide_valider', libelle: 'Valider une fiche d’aide de l’assistant', module: 'CFG', ecran: 'cfg-fiches-aide',
+      rolesDefaut: ['direction', 'da', 'admin'] },
+    /* Lot SESS-CAISSE (23/11/2026, section BK de la Direction ; PRD EX-25 ; parité SIGH-CBG 29/11/2026) : la caisse par sessions. Sept droits de la fiche RBAC par RÔLE, jamais un nom de rôle dans un
+       moteur. Défauts du PRD (section 8), PROPOSITIONS à valider : ouvrir et clôturer sa session (le caissier) ; valider une clôture (la DAF et le comptable, jamais l'agent de la session) ; valider
+       un remboursement (gestionnaire de stock, DAF, comptable, pharmacien rouvert, section BL 3) ; approvisionner la caisse depuis le coffre (DAF, comptable) ; qualifier l'écart d'une session close
+       (le comptable) ; régler les coupures et les seuils (administrateur, DAF). Sans le droit, la commande est ABSENTE et le moteur refuse aussi. */
+    { id: 'ouvrir_session_caisse', libelle: 'Ouvrir sa session de caisse (fond déclaré par billetage), payer un remboursement validé, rendre ou conserver un trop-perçu', module: 'M8', ecran: 'm8-sessions-caisse',
+      rolesDefaut: ['caissier'] },
+    { id: 'cloturer_session_caisse', libelle: 'Clôturer sa session de caisse (comptage, écart, motif)', module: 'M8', ecran: 'm8-sessions-caisse',
+      rolesDefaut: ['caissier'] },
+    { id: 'valider_cloture_caisse', libelle: 'Valider la clôture d’une session de caisse (jamais celle de son propre agent)', module: 'M8', ecran: 'm8-sessions-caisse',
+      rolesDefaut: ['comptable', 'da'] },
+    { id: 'valider_remboursement', libelle: 'Valider un remboursement (bon de retour ou d’avoir)', module: 'M8', ecran: 'm8-remboursements-caisse',
+      rolesDefaut: ['stock', 'da', 'comptable', 'pharmacien'] },
+    { id: 'approvisionner_caisse', libelle: 'Approvisionner la caisse depuis le coffre', module: 'M8', ecran: 'm8-remboursements-caisse',
+      rolesDefaut: ['da', 'comptable'] },
+    { id: 'qualifier_ecart_caisse', libelle: 'Qualifier et valider un écart de caisse (manquant ou excédent)', module: 'M8', ecran: 'm8-sessions-caisse',
+      rolesDefaut: ['comptable'] },
+    { id: 'regler_coupures_caisse', libelle: 'Régler les coupures et les seuils de la caisse (coupures du franc, fond fixe, seuils d’écart et de liquidité, compte du coffre)', module: 'M8', ecran: 'm8-parametres-caisse',
+      rolesDefaut: ['admin', 'da'] },
+    /* Parité CBG (29/11/2026), téléphone de la Direction et « Mon service » : quatre droits de la fiche RBAC par RÔLE, jamais un nom de rôle dans le moteur. Origines PROPOSÉES, à valider par la Direction de
+       CNT. `consulter_tableau_mobile` dit quels rôles portent le profil « Direction » d'un téléphone (lecture seule : tableau de bord décisionnel, pilotage, validations en attente) ; `valider_a_distance` permet
+       en plus d'y déposer une décision signée que la mère applique ; `consulter_service_mobile` et `executer_service_mobile` ouvrent « Mon service » (lecture, puis « Fait » et « Administrer » signés).
+       Aucun ne donne d'écran du poste. */
+    { id: 'consulter_tableau_mobile', libelle: 'Consulter le tableau de bord et les validations sur un téléphone', module: null, ecran: null,
+      rolesDefaut: ['direction', 'da', 'dm', 'comptable'] },
+    { id: 'valider_a_distance', libelle: 'Valider à distance par une décision signée (poste rattaché, téléphone de la Direction)', module: null, ecran: null,
+      rolesDefaut: ['direction'] },
+    { id: 'consulter_service_mobile', libelle: 'Consulter « Mon service » sur un téléphone (patients du service du soignant)', module: null, ecran: null,
+      rolesDefaut: ['infirmier', 'sage_femme', 'aide_soignant'] },
+    { id: 'executer_service_mobile', libelle: 'Exécuter les soins du service depuis un téléphone (« Fait », « Administrer »)', module: null, ecran: null,
+      rolesDefaut: ['infirmier', 'sage_femme'] },
+    /* Lot ACCES (portage CBG, 29/11/2026) : gérer l'appairage des postes et des mobiles (émettre, modifier, annuler un code, révoquer un appareil, retirer de la liste) et trancher les demandes d'accès d'un fileul (approuver, refuser, bloquer). Droit réservé de la fiche RBAC, jamais un nom de rôle dans un moteur ; origine PROPOSÉE, à valider par la Direction : l'administrateur et la Direction. Les boutons sont ABSENTS sans lui. */
+    { id: 'gerer_appairage', libelle: 'Gérer l’appairage des postes et des mobiles (codes, appareils, demandes d’accès)', module: null, ecran: null,
+      rolesDefaut: ['admin', 'direction'] },
+    /* Lot ACCES : accorder à un fileul qui le demande un rôle à privilèges élevés (un rôle qui détient ce geste ou gerer_appairage), après une confirmation renforcée. Origine PROPOSÉE, à valider : l'administrateur, la Direction et la DAF. */
+    { id: 'approuver_acces_eleve', libelle: 'Approuver une demande d’accès à un rôle à privilèges élevés', module: null, ecran: null,
+      rolesDefaut: ['admin', 'direction', 'da'] },
+    /* Lot ACCES : administrer le système (poste mère). Sert à écarter des rôles demandables par un fileul ceux qui administrent le système. Origine : l'administrateur et la DAF. */
+    { id: 'systeme_administrer', libelle: 'Administrer le système (poste mère)', module: null, ecran: null,
+      rolesDefaut: ['admin', 'da'] },
+    /* Lot ACCES : émettre un code de reprise d'un poste fileul (changement de machine). Le code remet à un poste neuf les plages de numéros et les baux de l'ancien et le révoque. Origine PROPOSÉE, à valider : l'administrateur et la Directrice Administrative. */
+    { id: 'reprise_poste_emettre', libelle: 'Émettre un code de reprise d’un poste fileul', module: null, ecran: null,
+      rolesDefaut: ['admin', 'da'] },
+    /* Lot BLOC (portage CBG, 29/11/2026) : programmer une intervention, l'annuler (motif obligatoire), faire signer le consentement éclairé, valider un texte de consentement. Droits RÉSERVÉS de la fiche
+       RBAC, jamais un nom de rôle dans le moteur ; origines PROPOSÉES, à valider par la Direction ; le droit n'ouvre aucun écran. */
+    { id: 'bloc_programmer', libelle: 'Programmer une intervention au bloc', module: null, ecran: null,
+      rolesDefaut: ['chirurgien', 'surveillant', 'admin', 'responsable_bloc'] },
+    { id: 'bloc_annuler', libelle: 'Annuler une intervention programmée', module: null, ecran: null,
+      rolesDefaut: ['chirurgien', 'surveillant', 'direction', 'admin', 'responsable_bloc'] },
+    { id: 'bloc_signer_consentement', libelle: 'Faire signer le consentement éclairé d’une intervention', module: null, ecran: null,
+      rolesDefaut: ['chirurgien', 'anesthesiste', 'medecin', 'infirmier', 'responsable_bloc'] },
+    { id: 'bloc_valider_texte_consentement', libelle: 'Valider un texte de consentement éclairé', module: null, ecran: null,
+      rolesDefaut: ['dm', 'chirurgien', 'responsable_bloc'] },
+    /* Parité CBG (29/11/2026) : écrire les RUBRIQUES CHIRURGICALES du dossier de consultation (elles se lisent par tous). Remplace le test `role === 'chirurgien'` du poste : droit réservé de la fiche
+       RBAC, jamais un nom de rôle dans un écran ni dans le moteur. Origine : le chirurgien (axe Fonction aussi : une fonction de chirurgien ouvre ces rubriques). À valider par la Direction. */
+    { id: 'rubriques_chirurgicales', libelle: 'Écrire les rubriques chirurgicales du dossier de consultation', module: null, ecran: null,
+      rolesDefaut: ['chirurgien'] },
     /* Lot SMS-R (16/11/2026) : régler la passerelle SMS (activer les envois automatiques, calculer et déposer maintenant au relais, tester l'envoi). Droit réservé de la fiche RBAC, défaut
        administrateur et Directrice Administrative (Direction, AQ 27 et 28). Aucun nom de rôle dans un moteur : le poste mère contrôle ce droit à chaque geste. */
     { id: 'regler_passerelle_sms', libelle: 'Régler la passerelle SMS (activer les envois automatiques, calculer et déposer maintenant, tester l’envoi)', module: 'CFG', ecran: 'cfg-sms',
@@ -261,7 +348,7 @@
        reçu) et CORRIGER (avoir, lettrage). D'ORIGINE, PROPOSITION À VALIDER : émettre au caissier, à la Directrice Administrative, au comptable et à l'administrateur ; corriger au comptable, à la
        Directrice Administrative et à l'administrateur (le canal de l'avoir est celui du comptable et de la DAF). La décision sur l'AIB reste le geste `imputer_aib` : le logiciel propose, il ne décide jamais. */
     { id: 'emettre_facture_tiers', libelle: 'Émettre une facture à un tiers payeur (fiche du tiers, brouillon, émission normalisée, règlement reçu)', module: 'M8', ecran: 'm8-factures-tiers',
-      rolesDefaut: ['caissier', 'da', 'comptable', 'admin'] },
+      rolesDefaut: ['caissier', 'da', 'comptable', 'admin', 'responsable_assurance'] },
     { id: 'corriger_facture_tiers', libelle: 'Corriger une facture à un tiers payeur (avoir, lettrage et délettrage d’un règlement)', module: 'M8', ecran: 'm8-factures-tiers',
       rolesDefaut: ['comptable', 'da', 'admin'] },
     /* Lot PTA (16/11/2026) : ADOPTER le plan annuel de travail d'un exercice (date, motif, journal RG-12). Directive de la Direction : « Adoption par la Direction ». Défaut PROPOSÉ, à valider :
@@ -271,7 +358,7 @@
     /* Lot CLO-3 (Direction, 16/11/2026, section AH point 3 et AQ point 1) : VALIDER une commande de stock gros (RG-04) est un DROIT de la fiche RBAC par rôle, jamais un nom écrit dans le
        moteur ni dans l'écran. D'ORIGINE la Directrice Administrative SEULE (l'administrateur et la Direction ne l'ont plus : ils ne valident pas à sa place) ; la fiche l'étend à un autre
        rôle. Le moteur revérifie (refus nommé qui cite le droit) ; la commande est ABSENTE sans le droit ; le validateur enregistré est l'agent de la session. */
-    { id: 'valider_commande_stock', libelle: 'Valider une commande de stock gros (RG-04) avant sa transmission au fournisseur', module: 'M7', ecran: 'm7-commandes',
+    { id: 'valider_commande_stock', libelle: 'Valider une commande de stock gros avant sa transmission au fournisseur', module: 'M7', ecran: 'm7-commandes',
       rolesDefaut: ['da'] },
     /* Lot CLO-3 point 3 (Direction, 16/11/2026, section AH point 4) : qui ARBITRE un bon de besoins et qui TRAITE un besoin accordé (engagement budgétaire, achat ou distribution) sont des droits
        de la fiche RBAC, jamais des noms de rôles écrits dans l'écran, le moteur ou la tâche de notification. Défauts semés = les listes d'aujourd'hui (aucun changement de comportement). */
@@ -305,11 +392,25 @@
     { id: 'regler_planning_personnalise', libelle: 'Définir le planning personnalisé d\u2019un agent (hebdomadaire ou mensuel, versions datées)', module: null, ecran: null,
       rolesDefaut: ['admin', 'da', 'surveillant'] },
     /* Lot SURV : OUVRIR la fiche du personnel de son équipe, en LECTURE RESTREINTE (identité, fonction, poste, service, planning). Jamais le salaire, la catégorie, la date d'embauche, le numéro CNSS,
-       l'assurance ni la paie (RG-13). Ce droit ouvre l'écran `m10-fiche-equipe` (`parGeste`) : l'administrateur le retire au Surveillant ou l'attribue à un autre rôle par la fiche des droits. */
+       l'assurance ni la paie. Ce droit ouvre l'écran `m10-fiche-equipe` (`parGeste`) : l'administrateur le retire au Surveillant ou l'attribue à un autre rôle par la fiche des droits. */
     { id: 'ouvrir_fiche_personnel_equipe', libelle: 'Ouvrir la fiche du personnel de son équipe (lecture restreinte : identité, fonction, service, planning ; jamais la paie ni la CNSS)', module: 'M10', ecran: 'm10-fiche-equipe',
       rolesDefaut: ['surveillant'] },
     { id: 'confirmer_valeur_attente_personnel', libelle: 'Confirmer une valeur d\u2019attente de la fiche du personnel (salaire, catégorie, date d\u2019embauche, numéro CNSS)', module: null, ecran: null,
       rolesDefaut: ['admin', 'da'] },
+    /* Parité CBG (29/11/2026) : IMPORTER ou ARCHIVER une version de la liasse fiscale déposée et du classeur de l’exercice de référence. D'ORIGINE le comptable et la Directrice Administrative ; PROPOSITION À VALIDER
+       (CBG : comptable et DAF, réglable). Le droit n'ouvre aucun écran : l'écran m12-liasse-import se lit avec M12, ses commandes sont ABSENTES sans le geste. */
+    { id: 'documents_fiscaux_importer', libelle: 'Importer ou archiver la liasse fiscale déposée et le classeur de l’exercice de référence', module: 'M12', ecran: 'm12-liasse-import',
+      rolesDefaut: ['comptable', 'da'] },
+    /* Parité CBG (29/11/2026, texte en vigueur des pièces certifiantes) : RÉGLER le texte en vigueur d'un type de pièce (nouvelle version datée, motif et auteur ; une version ne se réécrit pas, aucun certificat délivré ne change). Origine PROPOSÉE, à valider par la Direction : le Directeur Médical et la Direction. */
+    { id: 'certificat_modeles_regler', libelle: 'Régler les modèles de texte des certificats', module: 'CFG', ecran: 'cfg-types-piece',
+      rolesDefaut: ['dm', 'direction'] },
+    /* Parité CBG : RÉDIGER ou modifier le texte d'un certificat à la délivrance (sans le geste, le texte du modèle en vigueur est délivré tel quel, en lecture seule). Origine PROPOSÉE, à valider : le Directeur Médical, le médecin et le chirurgien. */
+    { id: 'certificat_rediger_texte', libelle: 'Rédiger ou corriger le texte d’un certificat médical', module: 'M1', ecran: 'm1-pieces',
+      rolesDefaut: ['dm', 'medecin', 'chirurgien'] },
+    /* Parité CBG (Direction, 24/11/2026) : DÉCLENCHER la synchronisation à la main depuis l'icône de la barre supérieure (« Envoyer », « Recevoir », et à la mère seule « Envoi sur tous les postes fileuls »).
+       Sans le geste ces boutons sont ABSENTS ; l'état et « Actualiser » restent lisibles. Origine PROPOSÉE, à valider par la Direction : l'administrateur, la DAF et la Direction. */
+    { id: 'sync_declencher', libelle: 'Déclencher la synchronisation à la main', module: null, ecran: null,
+      rolesDefaut: ['admin', 'da', 'direction'] },
     { id: 'exporter_donnees', libelle: 'Exporter ou imprimer les lignes d’un tableau (classeur .xlsx, fichier .csv, impression des lignes cochées)', module: null, ecran: null,
       rolesDefaut: Object.keys(ROLES) },
     /* Lot FISC-2 (16/11/2026, Direction, section AQ points 2 et 3) : CONFIRMER une obligation fiscale « à confirmer par la CNSS » (le versement du 15 : le bouton « Confirmer » la fait passer à « confirmée »,
@@ -330,8 +431,8 @@
     ['enquetes', 'Modèles d’enquête', 'M13', ['direction', 'da', 'admin']],
     ['labo_variables', 'Variables et unités du laboratoire (bornes suppléées)', 'M5', ['laborantin']],
     ['pathologies', 'Pathologies (tableau de morbidité)', 'M2', ['dm', 'medecin']],
-    ['imagerie', 'Catalogue de l’imagerie (examens et variables)', 'CFG', ['echographiste', 'dm']],
-    ['checklists_bloc', 'Check-listes du bloc, échelles ASA et Mallampati', 'M3', ['chirurgien', 'anesthesiste']],
+    ['imagerie', 'Catalogue de l’imagerie (examens et variables)', 'CFG', ['echographiste', 'responsable_radiologie', 'dm']],
+    ['checklists_bloc', 'Check-listes du bloc, échelles ASA et Mallampati', 'M3', ['responsable_bloc', 'chirurgien', 'anesthesiste']],
     ['actes', 'Tarifs des actes (valeurs d’attente)', 'CFG', ['direction', 'da', 'admin']],
     ['analyses', 'Tarifs des analyses', 'CFG', ['direction', 'da', 'admin']],
     ['valorisation_sage', 'Valorisation des références de l’inventaire initial', 'M6', ['direction', 'da', 'admin']],
@@ -708,6 +809,11 @@
             /* Lot TIERS : la facture à l'entreprise (tiers payeur) qui prend un patient en charge, distincte de la facture patient ; sa créance et son lettrage. */
             { id: 'm8-factures-tiers', label: 'Factures aux tiers payeurs', icon: 'building-2' },
             { id: 'm8-caisse', label: 'État de caisse journalier', icon: 'calculator' },
+            /* Lot SESS-CAISSE : la caisse par sessions. Ouvrir et clôturer sa session, voir les clôtures à valider (droits d'écran du module, gestes réservés pour les commandes) ; les bons de retour et
+               les remboursements (le geste `valider_remboursement` est accordé d'origine au pharmacien, rôle rouvert, mais le module M8 ne lui est pas ouvert : la fiche RBAC lui ouvre l'écran si la Direction le décide) ; les coupures et seuils réservés au geste `regler_coupures_caisse`. */
+            { id: 'm8-sessions-caisse', label: 'Sessions de caisse', icon: 'clock' },
+            { id: 'm8-remboursements-caisse', label: 'Bons de retour et remboursements', icon: 'hand-coins' },
+            { id: 'm8-parametres-caisse', label: 'Paramètres de caisse', icon: 'settings-2', parGeste: 'regler_coupures_caisse', parGesteEcriture: true },
             { id: 'm8-operations', label: 'Opérations de caisse', icon: 'scroll-text' },
             { id: 'm8-recettes', label: 'Recettes par période', icon: 'trending-up' },
             /* Lot PAIE-V2 : deux écrans ouverts par un GESTE réservé de la fiche RBAC (`parGeste`), jamais par une liste de rôles. */
@@ -773,6 +879,10 @@
             { id: 'm12-seuil-rentabilite', label: 'Seuil de rentabilité', icon: 'target' },
             { id: 'm12-etats-financiers', label: 'États financiers', icon: 'file-spreadsheet' },
             { id: 'm12-baseline-2025', label: 'Baseline 2025', icon: 'history' },
+            /* Parité CBG (29/11/2026) : la liasse déposée et le classeur de l’exercice de référence s'IMPORTENT en versions datées (source, date de dépôt, auteur). Écran du comptable et de la DAF. */
+            { id: 'm12-liasse-import', label: 'Import de la liasse fiscale', icon: 'file-up', roles: ['comptable', 'da', 'admin', 'direction'] },
+            /* Parité CBG : l'AIB à la comptabilité. Même fonction que `cfg-bareme-aib` (barème par situation de l'acheteur, imputations) ouverte aux profils de la comptabilité : le poste réutilise le MÊME écran. */
+            { id: 'm12-aib', label: 'Acompte sur impôt (AIB)', icon: 'percent', roles: ['comptable', 'da', 'admin', 'direction'] },
             { id: 'm12-echeances', label: 'Échéances fiscales & paiements', icon: 'calendar-clock' },
             /* Une VUE du même registre, en lecture : ses droits sont ceux de m12-echeances (servant), jamais les siens. */
             { id: 'm12-calendrier-fiscal', label: 'Calendrier fiscal mensuel', icon: 'calendar-days', servant: 'm12-echeances' },
@@ -967,6 +1077,7 @@
             { id: 'cfg-entetes', label: 'Papier à en-tête officiel', icon: 'file-badge' },
             { id: 'cfg-types-piece', label: 'Types de pièces certifiantes', icon: 'stamp' },
             { id: 'cfg-rappels', label: 'Rappels & messages', icon: 'bell-ring' },
+            { id: 'cfg-fiches-aide', label: 'Fiches d’aide de l’assistant', icon: 'book-open-text' },
             { id: 'cfg-certificats', label: 'Certificats médicaux', icon: 'file-badge' },
             { id: 'cfg-natures-facture', label: 'Natures de facture', icon: 'receipt-text' },
             { id: 'cfg-centres-couts', label: 'Centres de coûts', icon: 'target' },
@@ -974,11 +1085,14 @@
             { id: 'cfg-fiscalite', label: 'Paramètres fiscaux (IFU / RCCM)', icon: 'landmark' },
             { id: 'cfg-comptabilite', label: 'Paramètres comptables & obligations', icon: 'book-open-check' },
             { id: 'cfg-bareme-aib', label: 'Barème de l’AIB', icon: 'percent' },
+            /* Parité CBG (29/11/2026) : les quatre validations de l'AIB (barème, base de la retenue, branchement de l'IFU, comptes), versions datées de `parametresAib`. Écran porté au poste. */
+            { id: 'cfg-validations-aib', label: 'Validations de l’AIB', icon: 'percent', roles: ['admin', 'da', 'direction', 'comptable', 'aide_comptable', 'assistant_comptable'] },
             { id: 'cfg-notifications', label: 'Notifications', icon: 'bell' },
             { id: 'cfg-compte', label: 'Mon compte', icon: 'circle-user' },
             { id: 'cfg-modules', label: 'Activité des modules', icon: 'toggle-right' },
             { id: 'cfg-systeme', label: 'Paramètres système', icon: 'settings' },
             { id: 'cfg-poste', label: 'Ce poste (mode fileul / mère)', icon: 'server-cog', roles: ['admin', 'da'] },
+            { id: 'cfg-synchronisation', label: 'Synchronisation', icon: 'refresh-cw', roles: ['admin', 'da'] },
             { id: 'cfg-pair', label: 'Échanges entre postes (mode pair)', icon: 'git-compare-arrows', roles: ['admin', 'da'] },
             { id: 'cfg-smtp', label: 'Messagerie (SMTP)', icon: 'mail', roles: ['admin', 'da'] },
             /* PASSERELLE SMS (Direction, 07/11/2026) : l'administrateur et la DAF règlent et testent ; la Direction lit sans modifier
@@ -1020,6 +1134,7 @@
             { id: 'imp-immobilisations', label: 'Importation des immobilisations', icon: 'building', jeuImport: 'immobilisations' },
             { id: 'imp-budgets', label: 'Importation des budgets', icon: 'wallet', jeuImport: 'budgets' },
             { id: 'imp-courriers', label: 'Importation des courriers', icon: 'mail', jeuImport: 'courriers' },
+            { id: 'imp-releves-temperature', label: 'Importation d’une fiche de température', icon: 'thermometer', jeuImport: 'releves-temperature' },
           ],
         },
       ],
@@ -1039,7 +1154,10 @@
           code: 'MERE', label: 'Exploitation de la synchronisation', icon: 'refresh-cw', roles: ['admin', 'da'],
           items: [
             { id: 'mere-supervision', label: 'Supervision', icon: 'heart-pulse' },
+            { id: 'mere-synchronisation', label: 'Synchronisation', icon: 'refresh-cw' },
             { id: 'mere-appareils', label: 'Appareils et appairage', icon: 'monitor-smartphone' },
+            { id: 'mere-demandes-acces', label: 'Demandes d’accès', icon: 'user-plus' },
+            { id: 'mere-reprise-poste', label: 'Reprise d’un poste', icon: 'arrow-left-right' },
             { id: 'mere-conflits', label: 'Conflits et doublons', icon: 'git-compare' },
             { id: 'mere-a-traiter', label: '« À traiter » consolidé', icon: 'octagon-alert' },
             { id: 'mere-journal-operations', label: 'Journal des opérations', icon: 'list-ordered' },
@@ -1053,6 +1171,7 @@
             { id: 'mere-journal-technique', label: 'Journal technique', icon: 'scroll-text' },
             { id: 'mere-sauvegardes', label: 'Sauvegardes et restauration', icon: 'database-backup' },
             { id: 'mere-cle-clinique', label: 'Clé de clinique', icon: 'key-round' },
+            { id: 'mere-cle-restauration', label: 'Restaurer la clé de la clinique', icon: 'key-square' },
             { id: 'mere-integrite', label: 'Intégrité et altérations', icon: 'shield-alert' },
             { id: 'mere-reinit', label: 'Réinitialisation de production', icon: 'trash-2' },
           ],
@@ -1062,6 +1181,8 @@
           items: [
             { id: 'mere-relais', label: 'Relais en ligne', icon: 'cloud' },
             { id: 'mere-indicateurs', label: 'Indicateurs publiés', icon: 'eye-off' },
+            { id: 'mere-sms-passerelle', label: 'Passerelle SMS manuelle', icon: 'send' },
+            { id: 'mere-sms-journal', label: 'Journal des SMS manuels', icon: 'scroll-text' },
           ],
         },
         {
@@ -1140,7 +1261,7 @@
               roles: ['direction', 'dm', 'da', 'admin', 'comptable', 'surveillant', 'assistant_comptable'] },
             { id: 'dash-admin', label: 'Administrateur', icon: 'settings', roles: ['admin'] },
             { id: 'm4-stats-maternite', label: 'Statistiques maternité & naissances', icon: 'baby',
-              roles: ['infirmier', 'medecin', 'dm', 'da', 'direction', 'admin', 'surveillant'] },
+              roles: ['infirmier', 'medecin', 'dm', 'da', 'direction', 'admin', 'surveillant', 'sage_femme'] },
             { id: 'm2-stats-echographie', label: 'Statistiques de l’imagerie médicale', icon: 'scan-line',
               roles: ['medecin', 'dm', 'da', 'direction', 'admin', 'echographiste'] },
             /* Phase 9 — les statistiques transverses, toutes CALCULÉES. */
@@ -1235,6 +1356,16 @@
             { id: 'dash-aide-comptable', label: 'Assistant Comptable', icon: 'calculator',
               roles: ['aide_comptable', 'admin', 'da', 'direction'] },
 
+            /* Les tableaux des quatre responsables (parité avec SIGH-CBG) : chacun réservé à son rôle, plus les directions concernées (même liste que chez CBG). */
+            { id: 'dash-responsable-radiologie', label: 'Responsable Radiologie', icon: 'scan-line',
+              roles: ['responsable_radiologie', 'admin', 'da', 'direction'] },
+            { id: 'dash-sage-femme', label: 'Responsable Maternité', icon: 'baby',
+              roles: ['sage_femme', 'admin', 'da', 'direction'] },
+            { id: 'dash-responsable-assurance', label: 'Responsable Assurance', icon: 'shield-check',
+              roles: ['responsable_assurance', 'admin', 'da', 'direction'] },
+            { id: 'dash-responsable-bloc', label: 'Responsable Bloc Opératoire', icon: 'slice',
+              roles: ['responsable_bloc', 'admin', 'dm', 'direction'] },
+
             /* LA MATERNITÉ EST UN POSTE, pas une spécialité du médecin : la
                sage-femme de garde y arrive avec trois questions — qui est en
                travail, quels termes tombent cette semaine, quelles grossesses
@@ -1273,6 +1404,23 @@
       id: 'contact-editeur', label: 'Contactez l’éditeur', icon: 'mail',
       module: 'SUP', moduleLabel: 'Aide & assistance', domain: 'Système', dansRecherche: true,
     },
+    {
+      id: 'sup-assistant', label: 'Assistant', icon: 'sparkles',
+      module: 'SUP', moduleLabel: 'Aide & assistance', domain: 'Système', dansRecherche: true,
+    },
+    /* Parité CBG (29/11/2026) : LES FICHES OUVERTES PAR LA RECHERCHE GLOBALE. Chaque fiche s'ouvre PAR IDENTIFIANT (un sélecteur à recherche, prérempli par la recherche) ; hors ruban,
+       ses droits sont CEUX du registre qu'elle sert (`servant`), jamais les siens : qui ne voit pas le registre ne voit pas la fiche. */
+    { id: 'm8-facture-fiche', label: 'Fiche facture', icon: 'receipt-text', module: 'M8', moduleLabel: 'Facturation & Caisse', domain: 'Finances', servant: 'm8-factures' },
+    { id: 'm7-facture-fournisseur-fiche', label: 'Fiche facture fournisseur', icon: 'receipt-text', module: 'M7', moduleLabel: 'Achats & Fournisseurs', domain: 'Logistique', servant: 'm7-factures-fournisseurs' },
+    { id: 'm7-fournisseur-fiche', label: 'Fiche fournisseur', icon: 'truck', module: 'M7', moduleLabel: 'Achats & Fournisseurs', domain: 'Logistique', servant: 'm7-fournisseurs' },
+    { id: 'm9-compagnie-fiche', label: 'Fiche compagnie d’assurance', icon: 'building-2', module: 'M9', moduleLabel: 'Assurances & Créances', domain: 'Finances', servant: 'm9-compagnies' },
+    { id: 'm6-produit-fiche', label: 'Fiche médicament / produit', icon: 'pill', module: 'M6', moduleLabel: 'Pharmacie & Stocks', domain: 'Logistique', servant: 'm6-produits' },
+    { id: 'cfg-acte-fiche', label: 'Fiche acte / prestation', icon: 'stethoscope', module: 'CFG', moduleLabel: 'Configuration Clinique', domain: 'Système', servant: 'cfg-tarifs' },
+    { id: 'm1-piece-fiche', label: 'Fiche certificat / attestation', icon: 'file-badge', module: 'M1', moduleLabel: 'Patients & Dossier médical', domain: 'Soins', servant: 'm1-pieces' },
+    { id: 'm5-resultat-fiche', label: 'Fiche résultat de laboratoire', icon: 'flask-conical', module: 'M5', moduleLabel: 'Laboratoire', domain: 'Soins', servant: 'm5-resultats' },
+    { id: 'm14-soignant-fiche', label: 'Fiche prescripteur / exécutant', icon: 'user-round-cog', module: 'M14', moduleLabel: 'Sécurité & Utilisateurs', domain: 'Système', servant: 'm14-soignants' },
+    { id: 'cfg-analyse-fiche', label: 'Fiche analyse', icon: 'flask-conical', module: 'CFG', moduleLabel: 'Configuration Clinique', domain: 'Système', servant: 'cfg-tarifs' },
+    { id: 'm12-compte-fiche', label: 'Fiche compte comptable', icon: 'book-open', module: 'M12', moduleLabel: 'Comptabilité SYSCOHADA', domain: 'Finances', servant: 'm12-plan-comptable' },
     /* Pages fusionnées dans le répertoire (Bug 1) : hors ruban et hors
        recherche, conservées parce que liens et surcharges les visent — elles
        renvoient vers m1-patients. */
@@ -2060,7 +2208,7 @@
     { ecran: 'cfg-tarifs', onglet: 'imagerie', label: 'Prix de l’imagerie médicale',
       motsCles: 'tarif prix imagerie échographie radiographie scanner IRM mammographie examen' },
     { ecran: 'cfg-tarifs', onglet: 'produits', label: 'Produits et médicaments (lecture)',
-      motsCles: 'tarif prix médicament produit pharmacie prix d’achat prix de vente marge RG-02' },
+      motsCles: 'tarif prix médicament produit pharmacie prix d’achat prix de vente marge' },
     { ecran: 'cfg-tarifs', onglet: 'alertes', label: 'Changements de prix en attente',
       motsCles: 'alerte validation changement de prix proposition Oui Non décision Direction DAF en attente' },
     { ecran: 'cfg-tarifs', onglet: 'historique', label: 'Historique des prix et versions',
@@ -2074,7 +2222,7 @@
     { ecran: 'cfg-organisation', onglet: 'organigramme', label: 'Organigramme et postes',
       motsCles: 'organigramme poste département hiérarchie effectif titulaire rattachement' },
     { ecran: 'cfg-systeme', onglet: 'corbeille', label: 'Corbeille — éléments archivés',
-      motsCles: 'corbeille archive archivé restaurer restauration supprimé suppression RG-14' },
+      motsCles: 'corbeille archive archivé restaurer restauration supprimé suppression' },
     { ecran: 'cfg-systeme', onglet: 'installation', label: 'Installation et données',
       motsCles: 'installation technique collection données version stockage maintenance réinitialiser' },
     { ecran: 'm5-resultats', onglet: 'attente', label: 'Résultats à saisir',
@@ -2086,7 +2234,7 @@
     { ecran: 'm6-alertes', onglet: 'seuil', label: 'Produits sous le seuil',
       motsCles: 'seuil alerte réapprovisionnement stock minimum' },
     { ecran: 'm6-alertes', onglet: 'peremption', label: 'Péremptions',
-      motsCles: 'péremption périmé expiration FEFO lot date limite RG-05' },
+      motsCles: 'péremption périmé expiration FEFO lot date limite' },
     { ecran: 'm8-paiements', onglet: 'aregler', label: 'Factures à encaisser',
       motsCles: 'encaisser encaissement paiement règlement caisse impayé à régler' },
     { ecran: 'm8-paiements', onglet: 'historique', label: 'Historique des règlements',

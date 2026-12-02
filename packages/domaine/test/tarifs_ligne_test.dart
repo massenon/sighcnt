@@ -29,7 +29,7 @@ void main() {
         if (!r.ok) 'code': 'PRIX_A_DEFINIR',
       };
 
-  group('le prix d’une ligne de prescription (lot TARIF-FIX)', () {
+  group('le prix d’une ligne de prescription', () {
     test('CHAQUE cas de sonde de la maquette (deux voies, trois jours, deux colonnes) est rejoué à l’identique : montant, cause, motif, geste, date d’effet', () {
       final cas = liste(sonde['cas']);
       expect(cas.length, greaterThan(150));
@@ -78,7 +78,7 @@ void main() {
     });
   });
 
-  group('un code ne se réutilise pas (lot TARIF-FIX)', () {
+  group('un code ne se réutilise pas', () {
     test('CHAQUE cas de la maquette : casse, espaces, alias, archivé', () {
       final cp = (v['codePris'] as Map).cast<String, Object?>();
       final tarifs = liste(cp['tarifs']);

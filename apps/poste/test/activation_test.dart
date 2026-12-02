@@ -13,8 +13,9 @@ class FauxRelais implements RelaisMere {
   Future<void> activer(
       {required String uuid,
       required String etiquette,
-      required bool remplacer}) async {
-    appels.add('activer $uuid $etiquette remplacer=$remplacer');
+      required bool remplacer,
+      String? confirmation}) async {
+    appels.add('activer $uuid $etiquette remplacer=$remplacer${confirmation == null ? '' : ' confirmation=$confirmation'}');
     if (refus != null) throw refus!;
   }
 
@@ -65,7 +66,7 @@ void main() {
     for (final a in ['192.168.8.101:9000', 'http://127.0.0.1:9000', 'localhost:9000']) {
       await expectLater(
           activation.activer(relais: a, secretMere: 's', cleClinique: cle),
-          throwsA(isA<ActivationRefusee>().having((e) => e.code, 'code', 'RELAIS_EST_CE_POSTE').having((e) => e.motif, 'motif', contains('relais web'))),
+          throwsA(isA<ActivationRefusee>().having((e) => e.code, 'code', 'relais_adresse_de_la_mere').having((e) => e.motif, 'motif', contains('relais web'))),
           reason: a);
     }
     expect(relais.appels, isEmpty, reason: 'aucune requête réseau');

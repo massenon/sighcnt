@@ -132,7 +132,7 @@ void main() {
       }
 
       expect(await recues('fileul', {}), contains(valCollectionDemandes), reason: 'un fileul reçoit les décisions et leur verdict');
-      final mobile = await recues('mobile', {'profil': 'soignant', 'fonction': 'infirmier'});
+      final mobile = await recues('mobile', {'profil': 'soignant', 'fonction': 'medecin'});
       expect(mobile, isNotEmpty, reason: 'le téléphone lit bien le journal : l\'absence des décisions est une EXCLUSION, pas un journal vide');
       expect(mobile, isNot(contains(valCollectionDemandes)), reason: 'ni qui a décidé, ni le motif, ni le verdict ne partent vers un téléphone');
       http0.close(force: true);
@@ -148,7 +148,13 @@ void main() {
   test('MÈRE COUPÉE puis relancée : les décisions du fileul s\'empilent au journal local (compte et âge dits), le fileul continue, tout se rejoue UNE fois', () async {
     const port = 19484;
     final d = Directory.systemTemp.createTempSync('cont');
-    addTearDown(() => d.deleteSync(recursive: true));
+    addTearDown(() {
+      try {
+        d.deleteSync(recursive: true);
+      } on FileSystemException {
+        // Windows : la base du fileul reste ouverte jusqu'à la fin du processus (aucune fermeture exposée) ; le dossier temporaire est rendu au nettoyage du système.
+      }
+    });
     ConfigMere config() => ConfigMere(port: port, dbChemin: '${d.path}/mere.db', admin: 'secret-test', dossierSauvegardes: '${d.path}/sauvegardes', cleStockage: cleSqlite);
     var mere = await Mere.creer(config());
     await mere.demarrer();
@@ -232,7 +238,13 @@ void main() {
   test('MESURE hors ligne prolongé : 300 décisions signées pendant trois jours de coupure, taille du journal local, délai de rejeu, ce que voit le fileul', () async {
     const port = 19485, n = 300;
     final d = Directory.systemTemp.createTempSync('cont-mesure');
-    addTearDown(() => d.deleteSync(recursive: true));
+    addTearDown(() {
+      try {
+        d.deleteSync(recursive: true);
+      } on FileSystemException {
+        // Windows : la base du fileul reste ouverte jusqu'à la fin du processus (aucune fermeture exposée) ; le dossier temporaire est rendu au nettoyage du système.
+      }
+    });
     ConfigMere config() => ConfigMere(port: port, dbChemin: '${d.path}/mere.db', admin: 'secret-test', dossierSauvegardes: '${d.path}/sauvegardes', cleStockage: cleSqlite);
     var mere = await Mere.creer(config());
     await mere.demarrer();

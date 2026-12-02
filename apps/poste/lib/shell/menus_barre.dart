@@ -93,7 +93,11 @@ Future<void> ouvrirMenuProfil(
   final liens = [
     ('Paramètres système', rolesRubanSysteme.contains(role) ? 'cfg-systeme' : 'parametres-hub', LucideIcons.settings),
     ('Mon compte', 'cfg-compte', LucideIcons.userCog),
+    // « CHANGER MON MOT DE PASSE » (Direction, 24/11/2026) : tout agent connecté change son mot de passe (l'actuel est demandé), y compris sur un poste attribué ; l'écran est
+    // l'écran d'accès de réinitialisation, ouvert à tous les profils (« Mon compte » n'est ouvert qu'à certains rôles).
+    ('Changer mon mot de passe', 'auth-reset', LucideIcons.keyRound),
     ('Notifications', 'cfg-notifications', LucideIcons.bell),
+    ('Assistant', 'sup-assistant', LucideIcons.sparkles),
     ('Aide & À propos', 'aide-apropos', LucideIcons.lifeBuoy),
     ('Contactez l’éditeur', 'contact-editeur', LucideIcons.mail),
     ('Journal d’audit', 'm14-audit', LucideIcons.scrollText),

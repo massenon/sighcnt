@@ -1,0 +1,464 @@
+{
+ "nom": "m1-patient-profil",
+ "ecran": "m1-patient-profil",
+ "role": "admin",
+ "taille": [
+  1440.0,
+  900.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Répertoire des patients",
+   "rect": [
+    775.3,
+    137.0,
+    215.1,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Constantes à l’accueil",
+   "rect": [
+    998.4,
+    137.0,
+    205.6,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Patients & constantes",
+   "rect": [
+    1212.1,
+    137.0,
+    203.9,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Modifier le dossier",
+   "rect": [
+    505.0,
+    271.0,
+    181.3,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Fiche de consultation",
+   "rect": [
+    698.3,
+    269.0,
+    202.7,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Documents numérisés",
+   "rect": [
+    913.0,
+    269.0,
+    208.7,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Imprimer la fiche",
+   "rect": [
+    1133.7,
+    269.0,
+    170.9,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Retour au répertoire",
+   "rect": [
+    45.0,
+    319.0,
+    190.7,
+    36.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   270.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "recherche-globale": [
+   294.0,
+   10.0,
+   310.6,
+   36.0
+  ],
+  "barre-actions": [
+   917.2,
+   10.0,
+   99.4,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   1020.6,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-cloche": [
+   1170.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "cloche-badge": [
+   1190.0,
+   12.0,
+   16.0,
+   14.0
+  ],
+  "barre-profil": [
+   1216.0,
+   0.0,
+   212.0,
+   56.0
+  ],
+  "nom-courant": [
+   1262.0,
+   14.5,
+   144.0,
+   14.0
+  ],
+  "role-courant": [
+   1262.0,
+   28.5,
+   122.8,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   105.4,
+   36.0
+  ],
+  "domaine-Soins": [
+   113.4,
+   60.0,
+   92.8,
+   36.0
+  ],
+  "domaine-Logistique": [
+   206.2,
+   60.0,
+   126.2,
+   36.0
+  ],
+  "domaine-Finances": [
+   332.4,
+   60.0,
+   116.4,
+   36.0
+  ],
+  "domaine-RH": [
+   448.8,
+   60.0,
+   74.0,
+   36.0
+  ],
+  "domaine-Administration": [
+   522.8,
+   60.0,
+   154.7,
+   36.0
+  ],
+  "domaine-Système": [
+   677.5,
+   60.0,
+   113.9,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   791.4,
+   60.0,
+   110.2,
+   36.0
+  ],
+  "raccourci-Patients": [
+   918.6,
+   60.0,
+   99.1,
+   36.0
+  ],
+  "raccourci-Consultations": [
+   1019.6,
+   60.0,
+   137.3,
+   36.0
+  ],
+  "raccourci-Pharmacie": [
+   1158.9,
+   60.0,
+   115.9,
+   36.0
+  ],
+  "raccourci-Facturation": [
+   1276.8,
+   60.0,
+   120.7,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "m1-patient-profil|fileul": [
+   0.0,
+   96.0,
+   1440.0,
+   775.0
+  ],
+  "fil-ariane": [
+   24.0,
+   112.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   112.0,
+   43.6,
+   17.0
+  ],
+  "fil-lien:2": [
+   148.1,
+   112.0,
+   157.1,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   137.0,
+   128.6,
+   28.0
+  ],
+  "kit:carte-corps": [
+   25.0,
+   227.0,
+   1390.0,
+   148.0
+  ],
+  "kit:formulaire": [
+   45.0,
+   247.0,
+   448.0,
+   60.0
+  ],
+  "kit:champ:dossier": [
+   45.0,
+   247.0,
+   448.0,
+   60.0
+  ],
+  "PAT0001:null": [
+   24.0,
+   392.0,
+   1392.0,
+   913.0
+  ],
+  "kit:carte-entete": [
+   25.0,
+   393.0,
+   915.3,
+   49.0
+  ],
+  "kit:carte-titre": [
+   45.0,
+   407.0,
+   875.3,
+   20.0
+  ],
+  "kit:note": [
+   24.0,
+   607.0,
+   917.3,
+   34.0
+  ],
+  "kit:vide": [
+   45.0,
+   727.0,
+   875.3,
+   212.0
+  ],
+  "kit:vide-icone": [
+   458.7,
+   783.0,
+   48.0,
+   48.0
+  ],
+  "m1:rubrique:admin": [
+   978.3,
+   462.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:medical": [
+   978.3,
+   502.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:antecedents": [
+   978.3,
+   542.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:soins": [
+   978.3,
+   582.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:hospi": [
+   978.3,
+   622.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:maternite": [
+   978.3,
+   662.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:laboratoire": [
+   978.3,
+   702.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:imagerie": [
+   978.3,
+   742.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:ordonnances": [
+   978.3,
+   782.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:domicile": [
+   978.3,
+   822.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:financier": [
+   978.3,
+   862.0,
+   416.7,
+   36.0
+  ],
+  "pied-legal": [
+   0.0,
+   871.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   878.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    917.2,
+    10.0,
+    99.4,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    1020.6,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "2 alerte(s) en attente",
+   "rect": [
+    1170.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1216.0,
+    0.0,
+    212.0,
+    56.0
+   ]
+  },
+  {
+   "message": "Déplier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  }
+ ],
+ "onglets": []
+}

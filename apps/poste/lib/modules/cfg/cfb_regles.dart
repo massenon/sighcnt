@@ -30,17 +30,28 @@ class EcranRegles extends StatelessWidget with EcranMaquette {
   @override
   Widget build(BuildContext context) {
     final c = ContexteEcran.of(context);
-    return cfaPile([
-      cfaLectureSeule(c),
-      const _CarteParametresClinique(),
-      const _CarteValorisation(),
-      _carteFamilles(c),
-      cfaKpis(cfbKpisRegles()),
-      _tableMatrice(context, c),
-      _tableRegles(context, c),
-      _carteVersions(c),
-    ]);
+    return ListenableBuilder(
+        listenable: Listenable.merge([c.magasin.collection('analyses'), c.magasin.collection('produits')]),
+        builder: (ctx, _) => cfaPile([
+              cfaLectureSeule(c),
+              const _CarteParametresClinique(),
+              const _CarteValorisation(),
+              _carteFamilles(c),
+              cfaKpis(cfbKpisRegles(statuts: _statuts(c))),
+              _tableMatrice(context, c),
+              _tableRegles(context, c),
+              _carteVersions(c),
+            ]));
   }
+
+  /// Les statuts effectifs des documents sources : le catalogue du laboratoire (M5) et celui de la pharmacie (M6) vides disent « À importer ».
+  static List<String> _statuts(ContexteEcran c) => [
+        for (final s in cfbSourcesVerite)
+          cfbStatutEffectif(s, catalogueVide: c.magasin.collection(s.module == 'M5' ? 'analyses' : 'produits').actives.isEmpty),
+      ];
+
+  /// Le nom d'un document source : le nombre de lignes d'un catalogue tarifaire est celui de la base, pas un nombre écrit au registre ([cfbNomDocument]).
+  static String _nomDocument(CfbSource s, ContexteEcran c) => cfbNomDocument(s, lignes: s.module == 'M5' ? c.magasin.collection('analyses').actives.length : c.magasin.collection('produits').actives.length);
 
   Widget _carteFamilles(ContexteEcran c) => ListenableBuilder(
       listenable: c.magasin.collection('produits'),
@@ -66,7 +77,8 @@ class EcranRegles extends StatelessWidget with EcranMaquette {
   Widget _tableMatrice(BuildContext context, ContexteEcran c) => TableauSigh(
         titre: 'Matrice « document collecté → rôle dans le logiciel »',
         lignes: [
-          for (final s in cfbSourcesVerite) {'document': s.document, 'devient': s.devient, 'module': s.module, 'ecran': s.ecran, 'statut': s.statut}
+          for (final (i, s) in cfbSourcesVerite.indexed)
+            {'document': _nomDocument(s, c), 'devient': s.devient, 'module': s.module, 'ecran': s.ecran, 'statut': _statuts(c)[i]}
         ],
         taillePage: 20,
         nomExport: 'sources-verite',
@@ -134,7 +146,8 @@ class EcranRegles extends StatelessWidget with EcranMaquette {
               ColonneEtat(libelle: 'Module', valeur: (l) => l['module']),
               ColonneEtat(libelle: 'Statut', valeur: (l) => l['statut']),
             ], lignes: [
-              for (final s in cfbSourcesVerite) {'document': s.document, 'devient': s.devient, 'module': s.module, 'statut': s.statut}
+              for (final (i, s) in cfbSourcesVerite.indexed)
+                {'document': _nomDocument(s, c), 'devient': s.devient, 'module': s.module, 'statut': _statuts(c)[i]}
             ]),
             titre: 'Documents collectés et leur rôle dans le logiciel'),
         BlocTableau(
@@ -205,7 +218,7 @@ class _CarteParametresClinique extends StatelessWidget {
               titre: 'Paramètres de clinique (datés)',
               child: cfaPile([
                 cfbNote(
-                    'Le préavis de péremption (RG-05) et les tranches de la balance âgée des créances sont des paramètres de la clinique, en base : une nouvelle valeur s’applique à partir de sa date d’effet, l’ancienne reste lisible ; alertes, tableaux de bord et états lisent la valeur en vigueur à leur date. Les bornes sont une proposition à valider. Réglage de la clinique, posé à la mère, jamais envoyé aux téléphones.${peut ? '' : ' Votre profil consulte sans régler (droit « Régler les paramètres de clinique » de la matrice).'}',
+                    'Le préavis de péremption et les tranches de la balance âgée des créances sont des paramètres de la clinique, en base : une nouvelle valeur s’applique à partir de sa date d’effet, l’ancienne reste lisible ; alertes, tableaux de bord et états lisent la valeur en vigueur à leur date. Les bornes sont une proposition à valider. Réglage de la clinique, posé à la mère, jamais envoyé aux téléphones.${peut ? '' : ' Votre profil consulte sans régler (droit « Régler les paramètres de clinique » de la matrice).'}',
                     ton: 'info',
                     icone: LucideIcons.calendarClock),
                 MiniTableauSigh(colonnes: [

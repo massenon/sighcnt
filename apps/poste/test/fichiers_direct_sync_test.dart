@@ -358,7 +358,7 @@ void main() {
     }
   }, timeout: const Timeout(Duration(minutes: 3)));
 
-  test('5. DROITS DE ZONE : un poste dont le rôle ne lit pas la zone ne reçoit PAS le binaire, et la mère le lui refuse aussi (RG-13)', () async {
+  test('5. DROITS DE ZONE : un poste dont le rôle ne lit pas la zone ne reçoit PAS le binaire, et la mère le lui refuse aussi', () async {
     final f1 = await c.fileul('F1', role: 'medecin');
     final f2 = await c.fileul('F2', role: 'reception');
     final f3 = await c.fileul('F3', role: 'infirmier');
@@ -384,7 +384,7 @@ void main() {
     expect(jeton.statut, 403);
     final j = jsonDecode(utf8.decode(jeton.corps)) as Map;
     expect(j['code'], 'ZONE_REFUSEE');
-    expect(j['motif'], contains('RG-13'));
+    expect(j['motif'], contains('ne lit ni ne dépose les pièces médicales'));
     final morceau = await f2.moteur.requeteBinaire('GET', '/fichiers/morceau?sha256=$shaCR&i=0&famille=patient', entetes: {'x-sigh-role': 'reception'});
     expect(morceau.statut, 403);
     expect(morceau.corps.length, lessThan(1000), reason: 'aucun octet de la pièce n’est servi');
@@ -410,7 +410,7 @@ void main() {
     expect(lu.refus!.code, 'ZONE_REFUSEE');
   }, timeout: const Timeout(Duration(minutes: 3)));
 
-  test('6. JAMAIS vers un téléphone : ni le binaire, ni les fiches, ni le registre (RG-13)', () async {
+  test('6. JAMAIS vers un téléphone : ni le binaire, ni les fiches, ni le registre', () async {
     final f1 = await c.fileul('F1', role: 'admin');
     f1.courrier('C1');
     f1.doc('D2', 'Pièce d’identité');

@@ -27,7 +27,7 @@ final v = obj(jsonDecode(File('../../packages/domaine/test/vecteurs/administrati
 final auj = DateTime(2026, 10, 30, 10);
 String _s(Object? x) => '$x'.replaceAll(RegExp(r'[\s  ]'), '');
 
-List<M> jeu(String nom) => liste(jsonDecode(File('assets/donnees/jeu/$nom.json').readAsStringSync()));
+List<M> jeu(String nom) => liste(jsonDecode(File('test/fixtures/jeu_demo/$nom.json').readAsStringSync()));
 
 Magasin poste(Map<String, List<M>> collections) => Magasin({
       'audit': const [],
@@ -114,6 +114,8 @@ void fichesEgales(M obtenue, M attendue, {Set<String> ignores = const {}}) {
   const tous = {'id', '_creePar', '_creeLe', '_modifiePar', '_modifieLe', 'statut', 'patientId', 'statutAvantArchivage'};
   for (final k in {...obtenue.keys, ...attendue.keys}) {
     if (tous.contains(k) || ignores.contains(k)) continue;
+    // Éditeur riche (audit du 25/11/2026) : le poste ajoute `<champ>Riche` (delta), que la maquette ne connaît pas ; le texte brut du champ reste comparé.
+    if (k.endsWith('Riche') && attendue[k] == null) continue;
     if ((obtenue[k] == null || obtenue[k] == '') && (attendue[k] == null || attendue[k] == '')) continue;
     expect(egal(obtenue[k], attendue[k]), isTrue, reason: '$k : écrit ${obtenue[k]}, maquette ${attendue[k]}');
   }
@@ -163,7 +165,7 @@ void main() {
       await t.pump(const Duration(seconds: 10));
     });
 
-    testWidgets('modification : la RÉFÉRENCE est gardée (E530) — ARR-2026-0004 ne devient pas ARR-2026-0012', (t) async {
+    testWidgets('modification : la RÉFÉRENCE est gardée — ARR-2026-0004 ne devient pas ARR-2026-0012', (t) async {
       final m = poste({'courriers': liste(c['jeu'])});
       await ouvrir(t, m, 'm13-courriers');
       await chercher(t, 'ARR-2026-0004');
@@ -177,7 +179,7 @@ void main() {
       await t.pump(const Duration(seconds: 10));
     });
 
-    testWidgets('archivage : le motif est exigé, la fiche passe aux « Archivés » (RG-14), jamais supprimée', (t) async {
+    testWidgets('archivage : le motif est exigé, la fiche passe aux « Archivés », jamais supprimée', (t) async {
       final m = poste({'courriers': liste(c['jeu'])});
       await ouvrir(t, m, 'm13-courriers');
       await chercher(t, 'DEP-2026-0005');
@@ -214,7 +216,7 @@ void main() {
   group('m13-reunions', () {
     final r = obj(v['reunions']);
 
-    testWidgets('KPI, ordre, création RU-2026-009 (série du registre, E531) et modification qui GARDE la référence', (t) async {
+    testWidgets('KPI, ordre, création RU-2026-009 (série du registre) et modification qui GARDE la référence', (t) async {
       final m = poste({'reunions': liste(r['jeu'])});
       await ouvrir(t, m, 'm13-reunions');
       kpisIdentiques(t, obj(r['ecran'])['kpis']);
@@ -298,7 +300,7 @@ void main() {
       await t.pump(const Duration(seconds: 10));
     });
 
-    testWidgets('modification : cocher « notifier » pose un canal, la case décochée les retire (E532)', (t) async {
+    testWidgets('modification : cocher « notifier » pose un canal, la case décochée les retire', (t) async {
       final m = poste({'evenementsEtablissement': liste(e['jeu'])});
       await ouvrir(t, m, 'm13-evenements');
       final col = m.collection('evenementsEtablissement');
@@ -311,7 +313,7 @@ void main() {
       await t.pump(const Duration(seconds: 10));
     });
 
-    testWidgets('à 15 h, « demain » se lit « Dans 1 j » et l’événement du jour « Aujourd’hui » reste annoncé, en rouge (E540)', (t) async {
+    testWidgets('à 15 h, « demain » se lit « Dans 1 j » et l’événement du jour « Aujourd’hui » reste annoncé, en rouge', (t) async {
       final m = poste({'evenementsEtablissement': liste(e['jeu'])});
       await ouvrir(t, m, 'm13-evenements', horloge: DateTime(2026, 10, 30, 15));
       expect(find.text('Aujourd’hui'), findsOneWidget);
@@ -336,7 +338,8 @@ void main() {
   group('m13-notes-service', () {
     final n = obj(v['notes']);
     testWidgets('KPI, critères de la NS 131 (− 6 % / − 10 %…) et primes de la NS 132 (mode, fonctions)', (t) async {
-      final m = poste({});
+      // Le barème et la grille sont LUS EN BASE : le jeu livré les sème, l'écran ne porte aucun tableau écrit dans le code.
+      final m = poste({'baremeNS131': jeu('baremeNS131'), 'historiqueBareme': const [], 'grillePrimes': jeu('grillePrimes'), 'historiquePrimes': const []});
       await ouvrir(t, m, 'm13-notes-service');
       kpisIdentiques(t, obj(n['ecran'])['kpis']);
       final t131 = (obj((obj(n['ecran'])['tableaux'] as List)[0])['lignes'] as List).cast<List>();
@@ -375,7 +378,7 @@ void main() {
       await t.pump(const Duration(seconds: 10));
     });
 
-    testWidgets('création : montant calculé 5 000 F + 500 F/km, AM-2026-0008 (E534), patient résolu ; modification : le nom suit le patient', (t) async {
+    testWidgets('création : montant calculé 5 000 F + 500 F/km, AM-2026-0008, patient résolu ; modification : le nom suit le patient', (t) async {
       final m = poste({'ambulance': liste(a['jeu'])});
       await ouvrir(t, m, 'm13-ambulance');
       final col = m.collection('ambulance');
@@ -440,14 +443,14 @@ void main() {
       final texte = t.widget<Text>(find.text('+229 96 00 00 01').first);
       expect(texte.style?.fontSize, 24);
       expect(find.text('Numéro à renseigner'), findsOneWidget);
-      expect(find.text('Jamais vérifié'), findsOneWidget, reason: 'plus de « depuis null jours » (E535)');
+      expect(find.text('Jamais vérifié'), findsOneWidget, reason: 'plus de « depuis null jours »');
       expect(find.text('Non vérifié depuis 120 jours'), findsOneWidget);
       expect(find.text('Non vérifié depuis 91 jours'), findsOneWidget);
       expect(find.textContaining('Non vérifié depuis 90'), findsNothing, reason: '90 jours exactement n’est pas périmé');
       await t.pump(const Duration(seconds: 10));
     });
 
-    testWidgets('JAMAIS de numéro inventé : une fiche créée sans numéro reste vide et « à compléter » (E535)', (t) async {
+    testWidgets('JAMAIS de numéro inventé : une fiche créée sans numéro reste vide et « à compléter »', (t) async {
       final m = poste({'ambulances': liste(r['jeu'])});
       await ouvrir(t, m, 'm13-repertoire-ambulances');
       final col = m.collection('ambulances');
@@ -538,7 +541,7 @@ void main() {
       await t.pump(const Duration(seconds: 10));
     });
 
-    testWidgets('création : EQ-009 (E536) « à compléter » sans marque, n° de série ni mise en service ; modification qui renseigne : le marquage tombe', (t) async {
+    testWidgets('création : EQ-009 « à compléter » sans marque, n° de série ni mise en service ; modification qui renseigne : le marquage tombe', (t) async {
       final m = poste({'materiel': liste(mt['jeu'])});
       await ouvrir(t, m, 'm13-maintenance');
       final col = m.collection('materiel');

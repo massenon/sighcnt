@@ -192,7 +192,7 @@ class _EtatBaremeAib extends State<EcranBaremeAib> {
     afficherModale<void>(ctx,
         titre: 'Annuler l’imputation ${x['reference']}',
         corps: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-          const NoteSigh('L’imputation est archivée avec son motif (RG-14) ; l’opération redevient imputable.', icone: LucideIcons.undo2),
+          const NoteSigh('L’imputation est archivée avec son motif ; l’opération redevient imputable.', icone: LucideIcons.undo2),
           const SizedBox(height: 12),
           FormulaireSigh(controleur: f),
         ]),

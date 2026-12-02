@@ -9,7 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
-const JEU = path.resolve(ROOT, '..', 'apps', 'poste', 'assets', 'donnees', 'jeu');
+const JEU = path.resolve(ROOT, '..', 'apps', 'poste', 'test', 'fixtures', 'jeu_demo');
 const COLLECTIONS = ['personnel', 'planning', 'regimesTravail', 'patients', 'consultations', 'demandesAnalyses', 'admissions', 'evenements', 'participations', 'badges', 'modelesBadge'];
 
 (async () => {
@@ -194,7 +194,7 @@ const COLLECTIONS = ['personnel', 'planning', 'regimesTravail', 'patients', 'con
       };
     }, Object.fromEntries(COLLECTIONS.map((n) => [n, JSON.parse(fs.readFileSync(path.join(JEU, n + '.json'), 'utf8'))])));
 
-    const sortie = { _doc: 'ENGENDRÉ par prototype_html/build/vecteurs-rh-c.js — ne pas éditer. Horloge : 30/10/2026 10 h. Jeu : apps/poste/assets/donnees/jeu.' };
+    const sortie = { _doc: 'ENGENDRÉ par prototype_html/build/vecteurs-rh-c.js — ne pas éditer. Horloge : 30/10/2026 10 h. Jeu : apps/poste/test/fixtures/jeu_demo.' };
 
     /* ------------------------------------------------------------------ FABRIQUE DES BADGES (parcours.js) */
     sortie.fabrique = await m.page.evaluate(() => {

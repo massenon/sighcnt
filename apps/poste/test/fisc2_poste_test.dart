@@ -114,7 +114,7 @@ void main() {
       expect(a.imputer(saisie({'reference': 'ff-p-1', 'appliquer': false, 'motif': 'm'}), droit: true)['code'], 'AIB_DEJA_IMPUTEE');
       expect(a.annuler('${f['id']}', '  ', droit: true)['code'], 'AIB_MOTIF_ABSENT');
       expect(a.annuler('${f['id']}', 'Erreur de saisie', droit: true)['ok'], isTrue);
-      expect(m.collection('imputationsAib').parId(f['id'])!['statut'], 'archive', reason: 'archive, jamais supprimée (RG-14)');
+      expect(m.collection('imputationsAib').parId(f['id'])!['statut'], 'archive', reason: 'archive, jamais supprimée');
       expect(a.imputer(saisie(), droit: true)['ok'], isTrue);
     });
 

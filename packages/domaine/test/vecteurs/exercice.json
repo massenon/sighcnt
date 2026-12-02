@@ -147,7 +147,7 @@
      "id": "equilibre",
      "bloquant": true,
      "ok": true,
-     "libelle": "Journal équilibré (RG-10)",
+     "libelle": "Journal équilibré",
      "ecran": "m12-balance",
      "detail": ""
     },
@@ -227,7 +227,7 @@
      "id": "equilibre",
      "bloquant": true,
      "ok": true,
-     "libelle": "Journal équilibré (RG-10)",
+     "libelle": "Journal équilibré",
      "ecran": "m12-balance",
      "detail": ""
     },
@@ -307,7 +307,7 @@
      "id": "equilibre",
      "bloquant": true,
      "ok": true,
-     "libelle": "Journal équilibré (RG-10)",
+     "libelle": "Journal équilibré",
      "ecran": "m12-balance",
      "detail": ""
     },
@@ -387,7 +387,7 @@
      "id": "equilibre",
      "bloquant": true,
      "ok": false,
-     "libelle": "Journal équilibré (RG-10)",
+     "libelle": "Journal équilibré",
      "ecran": "m12-balance",
      "detail": "Écart de 5 000 FCFA entre débit et crédit."
     },
@@ -467,7 +467,7 @@
      "id": "equilibre",
      "bloquant": true,
      "ok": true,
-     "libelle": "Journal équilibré (RG-10)",
+     "libelle": "Journal équilibré",
      "ecran": "m12-balance",
      "detail": ""
     },
@@ -547,7 +547,7 @@
      "id": "equilibre",
      "bloquant": true,
      "ok": true,
-     "libelle": "Journal équilibré (RG-10)",
+     "libelle": "Journal équilibré",
      "ecran": "m12-balance",
      "detail": ""
     },
@@ -1970,7 +1970,7 @@
       "id": "equilibre",
       "bloquant": true,
       "ok": true,
-      "libelle": "Journal équilibré (RG-10)",
+      "libelle": "Journal équilibré",
       "ecran": "m12-balance",
       "detail": ""
      },
@@ -2120,7 +2120,7 @@
      "id": "equilibre",
      "bloquant": true,
      "ok": true,
-     "libelle": "Journal équilibré (RG-10)",
+     "libelle": "Journal équilibré",
      "ecran": "m12-balance",
      "detail": ""
     },
@@ -2733,7 +2733,7 @@
    ]
   },
   "preModale": {
-   "texte": "Pré-clôture — exercice 2026 Résultat provisoire de l’exercice 2026 : -23 087 218 FCFA sur 502 ligne(s) validée(s). CONTRÔLE NATURE ÉTAT DÉTAIL / OÙ CORRIGER Aucune écriture en brouillon Bloquant Conforme — Journal équilibré (RG-10) Bloquant Conforme — Chaque pièce validée est équilibrée Bloquant Conforme — Exercice 2025 déjà clôturé Bloquant Conforme — Exercice 2027 non clôturé Bloquant Conforme — Aucune opération en attente d’envoi sur ce poste Signalé Conforme — Aucun à-nouveau déjà écrit sur 2027 Bloquant Conforme — Comptes d’attente (47x) soldés Signalé Conforme — L’exercice porte des écritures validées Bloquant Conforme — Fermer Démarrer la clôture",
+   "texte": "Pré-clôture — exercice 2026 Résultat provisoire de l’exercice 2026 : -23 087 218 FCFA sur 502 ligne(s) validée(s). CONTRÔLE NATURE ÉTAT DÉTAIL / OÙ CORRIGER Aucune écriture en brouillon Bloquant Conforme — Journal équilibré Bloquant Conforme — Chaque pièce validée est équilibrée Bloquant Conforme — Exercice 2025 déjà clôturé Bloquant Conforme — Exercice 2027 non clôturé Bloquant Conforme — Aucune opération en attente d’envoi sur ce poste Signalé Conforme — Aucun à-nouveau déjà écrit sur 2027 Bloquant Conforme — Comptes d’attente (47x) soldés Signalé Conforme — L’exercice porte des écritures validées Bloquant Conforme — Fermer Démarrer la clôture",
    "boutons": [
     "Fermer",
     "Démarrer la clôture"
@@ -2746,7 +2746,7 @@
      "—"
     ],
     [
-     "Journal équilibré (RG-10)",
+     "Journal équilibré",
      "Bloquant",
      "Conforme",
      "—"
@@ -4584,7 +4584,7 @@
      "Plan comptable SYSCOHADA révisé"
     ]
    ],
-   "contenu": "CompteIntituléDébitCrédit401000Fournisseurs21 217 000411000Clients — Patients5 150 000411200Clients — Compagnies d’assurance2 247 000422000Personnel — Rémunérations dues272 000431000Caisse de sécurité social1 286 000442100Etat impôts et taxes2 610 000521000Banque3 220 000571000Caisse3 142 456139000Résultat net de l’exercice 202624 350 456TOTAUX DU REPORT31 747 45631 747 456Seules les classes 1 à 5 sont reportées : un compte de charge ou de produit ne passe jamais à l’exercice suivant, il est soldé par le résultat. Les deux totaux doivent être égaux (RG-10).",
+   "contenu": "CompteIntituléDébitCrédit401000Fournisseurs21 217 000411000Clients — Patients5 150 000411200Clients — Compagnies d’assurance2 247 000422000Personnel — Rémunérations dues272 000431000Caisse de sécurité social1 286 000442100Etat impôts et taxes2 610 000521000Banque3 220 000571000Caisse3 142 456139000Résultat net de l’exercice 202624 350 456TOTAUX DU REPORT31 747 45631 747 456Seules les classes 1 à 5 sont reportées : un compte de charge ou de produit ne passe jamais à l’exercice suivant, il est soldé par le résultat. Les deux totaux doivent être égaux.",
    "tables": [
     {
      "entetes": [
@@ -5099,13 +5099,13 @@
     "Modèle à télécharger, vérification sans écriture, puis import"
    ],
    "notes": [
-    "Le report NE S’ÉQUILIBRE PAS — écart de 5 000 FCFA. L’à-nouveau est refusé : un report boiteux propagerait le déséquilibre à toutes les années suivantes (RG-10). Vérifier les écritures de l’exercice 2026 avant de reporter.",
+    "Le report NE S’ÉQUILIBRE PAS — écart de 5 000 FCFA. L’à-nouveau est refusé : un report boiteux propagerait le déséquilibre à toutes les années suivantes. Vérifier les écritures de l’exercice 2026 avant de reporter.",
     "Seules les classes 1 à 5 se reportent. Un compte de charge (classe 6) ou de produit (classe 7) ne passe jamais à l’exercice suivant : il est soldé par le résultat, qui s’inscrit au compte 13 du passif. Le reporter reviendrait à compter deux fois la même dépense."
    ]
   },
   "deseqRefus": [
    {
-    "message": "Report refusé — écart de 5 000 FCFA (RG-10).",
+    "message": "Report refusé — écart de 5 000 FCFA.",
     "type": "error",
     "detail": "Un à-nouveau boiteux propagerait le déséquilibre à toutes les années suivantes."
    }

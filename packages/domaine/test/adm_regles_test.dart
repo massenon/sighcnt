@@ -11,7 +11,7 @@ typedef M = Map<String, Object?>;
 M obj(Object? o) => (o as Map).cast<String, Object?>();
 List<M> liste(Object? o) => [for (final x in (o as List)) obj(x)];
 M lire(String nom) => obj(jsonDecode(File('test/vecteurs/$nom.json').readAsStringSync()));
-List<M> jeuDossier(String nom) => liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/$nom.json').readAsStringSync()));
+List<M> jeuDossier(String nom) => liste(jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/$nom.json').readAsStringSync()));
 
 String s(Object? v) => '$v'.replaceAll(RegExp(r'[\s  ]'), '');
 final maintenant = DateTime(2026, 10, 30, 10);
@@ -112,7 +112,7 @@ void main() {
     test('indicateurs', () {
       kpisEgaux(admKpisReunions(actives(r['jeu']), maintenant), obj(r['ecran'])['kpis']);
     });
-    test('référence : série du registre (E531), archivés compris — plus RU-2026-001 en doublon', () {
+    test('référence : série du registre, archivés compris — plus RU-2026-001 en doublon', () {
       expect(admReferenceSuivante('RU-2026-', 3, liste(r['jeu'])), (obj(obj(r['creation'])['creee'])['fiche'] as M)['reference']);
       expect(admReferenceSuivante('RU-2026-', 3, liste(r['jeu'])), 'RU-2026-009');
     });
@@ -144,7 +144,7 @@ void main() {
       expect(admReferenceEvenement(10), (obj(obj(e['creation'])['avecNotif'])['fiche'] as M)['reference']);
       expect(admReferenceEvenement(11), (obj(obj(e['creation'])['sansNotif'])['fiche'] as M)['reference']);
     });
-    test('canaux à la modification (E532) : cocher pose « In-app », décocher les retire', () {
+    test('canaux à la modification : cocher pose « In-app », décocher les retire', () {
       expect(admCanauxEvenement(true, <Object?>[]), ['In-app']);
       expect(admCanauxEvenement(true, ['SMS']), ['SMS']);
       expect(admCanauxEvenement(false, ['SMS']), isEmpty);
@@ -188,7 +188,7 @@ void main() {
       expect((obj(obj(a['creation'])['tarifCalcule'])['fiche'] as M)['tarif'], 15000);
       expect((obj(obj(a['creation'])['tarifSaisi'])['fiche'] as M)['tarif'], 9000);
     });
-    test('référence : série du registre (E534) — plus AM-2026-0001 en doublon', () {
+    test('référence : série du registre — plus AM-2026-0001 en doublon', () {
       expect(admReferenceSuivante('AM-2026-', 4, liste(a['jeu'])), (obj(obj(a['creation'])['tarifCalcule'])['fiche'] as M)['reference']);
       expect(admReferenceSuivante('AM-2026-', 4, liste(a['jeu'])), 'AM-2026-0008');
     });
@@ -251,7 +251,7 @@ void main() {
         expect(j == null ? 'jamais' : '${admDateFR(tri[i]['verifieLe'])} ($j j)', t[i][6]);
       }
     });
-    test('fiche créée à l’accueil : date du jour, à compléter sans numéro (E535 : le numéro n’est plus obligatoire)', () {
+    test('fiche créée à l’accueil : date du jour, à compléter sans numéro (le numéro n’est plus obligatoire)', () {
       final f = obj(obj(obj(r['creation'])['sansNumero'])['derniere']);
       final att = admFicheAmbulance({'libelle': 'Sapeurs-pompiers', 'telephone': ''}, maintenant);
       expect(att['verifieLe'], f['verifieLe']);
@@ -274,7 +274,7 @@ void main() {
     });
   });
 
-  group('l’après-midi (15 h) : tout se compte PAR JOUR et par DÉBUT (E540)', () {
+  group('l’après-midi (15 h) : tout se compte PAR JOUR et par DÉBUT', () {
     final am = obj(v['apresMidi']);
     final quinzeHeures = DateTime(2026, 10, 30, 15);
     test('événements : demain se lit « Dans 1 j » (jamais « Aujourd’hui »), ceux du jour restent à venir et en tête', () {
@@ -331,7 +331,7 @@ void main() {
         expect(refs.toSet(), att.toSet(), reason: '${cas['valeur']}');
       }
     });
-    test('un équipement RÉFORMÉ n’est jamais « échu » (E536) ; sans périodicité ni date, jamais échu', () {
+    test('un équipement RÉFORMÉ n’est jamais « échu » ; sans périodicité ni date, jamais échu', () {
       final reforme = rows.firstWhere((r) => r['etat'] == 'reforme');
       expect(admEntretienEchu(reforme, maintenant), isFalse);
       final sansPeriode = rows.firstWhere((r) => r['reference'] == 'EQ-007');
@@ -343,7 +343,7 @@ void main() {
       expect(admMaterielACompleter({'marque': 'APC', 'numeroSerie': 'X', 'miseEnService': ''}), isTrue);
       expect(admMaterielACompleter({}), isTrue);
     });
-    test('référence : série du registre (E536) — plus EQ-001 en doublon', () {
+    test('référence : série du registre — plus EQ-001 en doublon', () {
       expect(admReferenceSuivante('EQ-', 3, liste(m['jeu'])), (obj(obj(m['creation'])['aCompleter'])['fiche'] as M)['reference']);
       expect(admReferenceSuivante('EQ-', 3, liste(m['jeu'])), 'EQ-009');
     });

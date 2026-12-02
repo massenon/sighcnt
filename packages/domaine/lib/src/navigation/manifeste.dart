@@ -53,7 +53,9 @@ class RangeeManifeste {
       required this.alias,
       required this.secondaire,
       required this.ecrans,
-      this.libellesEcrans = const {}});
+      this.libellesEcrans = const {},
+      this.libellesRuban = const {},
+      this.auRuban = true});
   final String domaine;
   final String code;
   final String label;
@@ -67,6 +69,13 @@ class RangeeManifeste {
   /// Le libellé que CETTE rangée donne à un écran quand il diffère du canonique (rangées alias : « Référentiel tarifaire public » pour `cfg-tarifs`).
   /// Seul le plan du site l'affiche ; le ruban garde le libellé canonique de l'écran.
   final Map<String, String> libellesEcrans;
+
+  /// Le libellé que le RUBAN donne à un écran de CETTE rangée (le lien « Importation de données » ouvre `imp-accueil`) ; vide pour toutes les rangées de la maquette.
+  final Map<String, String> libellesRuban;
+
+  /// `false` : la rangée n'est PAS offerte au ruban (méga-menu) mais reste au manifeste : sa page d'accueil (hub), le plan du site et la recherche la composent toujours
+  /// (adaptation de navigation de la Direction : « Importation de données » est un simple lien du ruban, ses écrans restent ceux de la page d'accueil du module).
+  final bool auRuban;
 }
 
 class DomaineManifeste {
@@ -82,7 +91,9 @@ class RangeeRuban {
       required this.label,
       required this.icone,
       required this.hub,
-      required this.ecrans});
+      required this.ecrans,
+      this.libellesRuban = const {},
+      this.auRuban = true});
   final String code;
   final String label;
   final String? icone;
@@ -90,6 +101,12 @@ class RangeeRuban {
   /// Identifiant de la page d'accueil du module (cartes de ses écrans).
   final String hub;
   final List<EcranNav> ecrans;
+
+  /// `false` : la rangée n'est pas dessinée au ruban (méga-menu) ; elle reste dans la liste, car la page d'accueil du module et le plan du site la composent.
+  final bool auRuban;
+
+  /// Les libellés propres au ruban (écran vers libellé) ; vide sauf adaptation de la Direction.
+  final Map<String, String> libellesRuban;
 }
 
 class DomaineRuban {
@@ -173,6 +190,10 @@ class Manifeste {
               libellesEcrans: {
                 for (final e in ((m['libellesEcrans'] ?? const {}) as Map).entries) '${e.key}': '${e.value}'
               },
+              libellesRuban: {
+                for (final e in ((m['libellesRuban'] ?? const {}) as Map).entries) '${e.key}': '${e.value}'
+              },
+              auRuban: m['auRuban'] != false,
             );
           }(),
       ],
@@ -195,6 +216,66 @@ class Manifeste {
               hub: 'hub-${r.code.toLowerCase()}',
               icone: rangees.firstWhere((x) => x.code == r.code).icone),
     ];
+  }
+
+  /// Le même manifeste AUGMENTÉ d'écrans qui ne s'écrivent pas au manifeste (portage de SIGH-CBG) : les entrées que des DONNÉES engendrent (une spécialité = une fiche, donc un écran de
+  /// ruban). [ecrans] s'ajoutent (un identifiant déjà connu est conservé, jamais écrasé) ; [idsRangee] sont ceux que la rangée [domaine] / [code] / [libelleRangee] porte au ruban : elle est
+  /// étendue si elle existe, créée sinon (rangée secondaire : le module ne change pas). [apres] : l'écran juste APRÈS lequel se rangent les nouveaux (à défaut, à la fin).
+  Manifeste avecEcrans(
+      {required List<EcranNav> ecrans,
+      required String domaine,
+      required String code,
+      required String libelleRangee,
+      String? icone,
+      required List<String> idsRangee,
+      String? apres}) {
+    final tous = {..._ecrans};
+    for (final e in ecrans) {
+      tous.putIfAbsent(e.id, () => e);
+    }
+    var trouvee = false;
+    final rangees = <RangeeManifeste>[
+      for (final r in this.rangees)
+        if (r.domaine == domaine && r.code == code && r.label == libelleRangee)
+          () {
+            trouvee = true;
+            return RangeeManifeste(
+                domaine: r.domaine,
+                code: r.code,
+                label: r.label,
+                icone: r.icone,
+                alias: r.alias,
+                secondaire: r.secondaire,
+                ecrans: _inserer(r.ecrans, [for (final id in idsRangee) if (!r.ecrans.contains(id)) id], apres),
+                libellesEcrans: r.libellesEcrans,
+                libellesRuban: r.libellesRuban,
+                auRuban: r.auRuban);
+          }()
+        else
+          r
+    ];
+    if (!trouvee) {
+      rangees.add(RangeeManifeste(domaine: domaine, code: code, label: libelleRangee, icone: icone, alias: false, secondaire: true, ecrans: [...idsRangee]));
+    }
+    return Manifeste._(domaines, rangees, tous, _raccourcis);
+  }
+
+  /// Ajoute [nouveaux] à [ecrans] : à la fin, ou juste APRÈS l'écran [apres] quand la rangée le porte.
+  static List<String> _inserer(List<String> ecrans, List<String> nouveaux, String? apres) {
+    final i = apres == null ? -1 : ecrans.indexOf(apres);
+    return i < 0 ? [...ecrans, ...nouveaux] : [...ecrans.sublist(0, i + 1), ...nouveaux, ...ecrans.sublist(i + 1)];
+  }
+
+  /// La rangée (non alias) qui porte l'écran [id], ou `null` (celle qui porte le libellé de son module de préférence, sinon la première).
+  RangeeManifeste? rangeeDe(String id) {
+    final propre = _ecrans[id]?.moduleLabel;
+    RangeeManifeste? premiere;
+    for (final r in rangees) {
+      if (r.alias || !r.ecrans.contains(id)) continue;
+      if (propre != null && r.label == propre) return r;
+      premiere ??= r;
+    }
+    return premiere;
   }
 
   EcranNav? ecran(String id) => _ecrans[id];
@@ -225,7 +306,7 @@ class Manifeste {
             if (_ecrans[id] != null && matrice.peutVoir(role, id)) _ecrans[id]!,
         ];
         if (visibles.isEmpty) continue;
-        rangees.add(RangeeRuban(code: r.code, label: r.label, icone: r.icone, hub: 'hub-${r.code.toLowerCase()}', ecrans: visibles));
+        rangees.add(RangeeRuban(code: r.code, label: r.label, icone: r.icone, hub: 'hub-${r.code.toLowerCase()}', ecrans: visibles, libellesRuban: r.libellesRuban, auRuban: r.auRuban));
       }
       if (rangees.isNotEmpty) out.add(DomaineRuban(nom: d.nom, icone: d.icone, rangees: rangees));
     }

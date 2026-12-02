@@ -172,7 +172,7 @@ void main() {
     expect(r.numeroMecef, startsWith('MECEF'));
   });
 
-  group('taux d\'AIB choisi à l\'encaissement (E2299)', () {
+  group('taux d\'AIB choisi à l\'encaissement', () {
     final f = {
       'numero': 'FN-2099-00001',
       'montantTTC': 10000,

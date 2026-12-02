@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Manuel Sage-femme (maternité) SIGH-CNT</title>
+<meta name="pied" content="SIGH-CNT, Manuel d’utilisation">
+<link rel="stylesheet" href="../commun/manuel.css">
+
+<style>
+.cat-fiche { margin: 0 0 1.4em; padding-top: 0.2em; border-top: 1px solid var(--gris-200); }
+.cat-tete { break-inside: avoid; break-after: avoid; }
+.cat-capture { break-inside: avoid; margin: 0.4em 0 0.3em; }
+.cat-fiche h4 { font-size: 10.9pt; margin: 0.6em 0 0.25em; color: var(--sante-900); }
+.cat-chemin, .cat-desc, .cat-acces { font-size: 9.1pt; margin: 0 0 0.3em; }
+.cat-role { display: inline-block; font-size: 8pt; border: 1px solid var(--sante-100); background: var(--sante-50); color: var(--sante-900); border-radius: 3px; padding: 0 0.35em; margin: 0.08em 0; white-space: nowrap; }
+.cat-note, .cat-hors { color: var(--gris-600); font-style: italic; }
+.cat-nb { font-weight: 400; color: var(--gris-600); font-size: 0.75em; }
+.cat-capture img { width: 78%; margin: 0 auto; height: auto; display: block; border: 1px solid var(--gris-200); border-radius: 5px; }
+.cat-capture figcaption { text-align: center; font-size: 7.7pt; color: var(--gris-600); font-style: italic; margin-top: 0.25em; }
+.cat-id { font-size: 7.7pt; color: var(--gris-400); margin: 0; }
+.cat-fiche .encadre { font-size: 8.9pt; margin: 0.4em 0 0.5em; padding-top: 0.5em; padding-bottom: 0.5em; }
+.cat-compte td { font-size: 11.8pt; text-align: center; }
+</style>
+</head>
+<body>
+
+<section class="couverture">
+  <div class="bandeau"></div>
+  <div class="contenu">
+    <img class="logo" src="../../../../../apps/poste/assets/img/logo.png" alt="Logo de la clinique">
+    <div class="clinique">CLINIQUE NASSIERA TOO SARL</div>
+    <div class="ville">Natitingou, Bénin</div>
+    <div class="devise">Votre santé, notre raison de vivre</div>
+    <div class="titre-manuel">Manuel Sage-femme (maternité)<br>SIGH-CNT</div>
+    <div class="sous-titre">Maternité : grossesses, consultations prénatales et postnatales, accouchements, naissances, selon les écrans ouverts au rôle Sage-femme (Responsable Maternité).</div>
+    <div class="filets"></div>
+  </div>
+  <div class="meta">
+    <span>SIGH-CNT · Système intégré de gestion hospitalière</span>
+    <span>Édition du 30 novembre 2026</span>
+  </div>
+</section>
+
+
+<nav class="tdm">
+  <h1 id="sommaire">Sommaire</h1>
+  
+  <ol id="tdm-liste"></ol>
+</nav>
+
+<main>
+
+<h1 class="chap" id="profil">1. Votre profil</h1>
+<p>Ce manuel est celui du profil <b>Responsable Maternité (sage-femme)</b>. Il ne présente que les écrans que ce rôle ouvre d’après la matrice des droits livrée avec le poste (75 écran(s) avec leur fiche).</p>
+<p class="petit">Maternité : grossesses, consultations prénatales et postnatales, accouchements, naissances, selon les écrans ouverts au rôle Sage-femme (Responsable Maternité).</p>
+<table class="tableau"><thead><tr><th style="width:36%">Rôle</th><th>Écran d’arrivée</th></tr></thead><tbody><tr><td><b>Responsable Maternité (sage-femme)</b></td><td>Responsable Maternité</td></tr></tbody></table>
+<div class="encadre info" data-titre="Commandes présentes et absentes"><p>Une commande absente veut dire « pas le droit » : le poste ne grise jamais une commande interdite, il la retire. Les captures de ce manuel sont prises sous le rôle Administrateur système, qui voit tout ; votre écran montre moins de commandes. L’administrateur peut ajuster les droits d’un rôle : la liste ci-dessous donne les droits d’origine.</p></div>
+<h2 id="gestes-profil">1.1 Gestes réservés que ce rôle détient d’origine</h2>
+<ul><li>Consulter « Mon service » sur un téléphone (patients du service du soignant)</li><li>Exécuter les soins du service depuis un téléphone (« Fait », « Administrer »)</li><li>Exporter ou imprimer les lignes d’un tableau (classeur .xlsx, fichier .csv, impression des lignes cochées)</li></ul>
+<h1 class="chap" id="ecrans-profil">2. Vos écrans en un coup d’œil</h1>
+<table class="tableau"><thead><tr><th style="width:15%">Domaine</th><th style="width:27%">Rangée</th><th>Écran</th><th style="width:18%">Accès</th></tr></thead><tbody><tr><td>Accueil</td><td>RDV, Visites &amp; Consultations</td><td><b>Agenda</b></td><td>Lecture seule</td></tr><tr><td>Accueil</td><td>RDV, Visites &amp; Consultations</td><td><b>Rendez-vous &amp; visites</b></td><td>Lecture seule</td></tr><tr><td>Accueil</td><td>RDV, Visites &amp; Consultations</td><td><b>File d’attente</b></td><td>Lecture seule</td></tr><tr><td>Accueil</td><td>RDV, Visites &amp; Consultations</td><td><b>File par cabinet</b></td><td>Lecture seule</td></tr><tr><td>Accueil</td><td>RDV, Visites &amp; Consultations</td><td><b>Agenda du médecin</b></td><td>Lecture seule</td></tr><tr><td>Accueil</td><td>RDV, Visites &amp; Consultations</td><td><b>Écran d’appel des patients</b></td><td>Lecture seule</td></tr><tr><td>Accueil</td><td>RDV, Visites &amp; Consultations</td><td><b>Consultations &amp; soins à domicile</b></td><td>Lecture seule</td></tr><tr><td>Accueil</td><td>RDV, Visites &amp; Consultations</td><td><b>Registre des appels</b></td><td>Lecture seule</td></tr><tr><td>Accueil</td><td>RDV, Visites &amp; Consultations</td><td><b>Consultations</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Patients &amp; Dossier médical</td><td><b>Répertoire des patients</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Patients &amp; Dossier médical</td><td><b>Fiche patient</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Patients &amp; Dossier médical</td><td><b>Patient externe — demande d’analyses</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Patients &amp; Dossier médical</td><td><b>Antécédents &amp; allergies</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Patients &amp; Dossier médical</td><td><b>Constantes à l’accueil</b></td><td>Lecture et écriture</td></tr><tr><td>Soins</td><td>Patients &amp; Dossier médical</td><td><b>Fiches de référence</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Patients &amp; Dossier médical</td><td><b>Fiches de contre-référence</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Consultations &amp; prescriptions</td><td><b>Dossiers de consultation</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Consultations &amp; prescriptions</td><td><b>Fiche de consultation</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Consultations &amp; prescriptions</td><td><b>Pathologies &amp; morbidité</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Consultations &amp; prescriptions</td><td><b>Ordonnances</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Consultations &amp; prescriptions</td><td><b>Prescriptions</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Consultations &amp; prescriptions</td><td><b>Salle de soins</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Maternité, Naissances &amp; Décès</td><td><b>Dossier obstétrical</b></td><td>Lecture et écriture</td></tr><tr><td>Soins</td><td>Maternité, Naissances &amp; Décès</td><td><b>Suivi maternité</b></td><td>Lecture et écriture</td></tr><tr><td>Soins</td><td>Maternité, Naissances &amp; Décès</td><td><b>CPN &amp; carte maternelle</b></td><td>Lecture et écriture</td></tr><tr><td>Soins</td><td>Maternité, Naissances &amp; Décès</td><td><b>Partogramme</b></td><td>Lecture et écriture</td></tr><tr><td>Soins</td><td>Maternité, Naissances &amp; Décès</td><td><b>Accouchements</b></td><td>Lecture et écriture</td></tr><tr><td>Soins</td><td>Maternité, Naissances &amp; Décès</td><td><b>Dossier bébé &amp; soins du nouveau-né</b></td><td>Lecture et écriture</td></tr><tr><td>Soins</td><td>Maternité, Naissances &amp; Décès</td><td><b>Consultations post-natales (CPoN)</b></td><td>Lecture et écriture</td></tr><tr><td>Soins</td><td>Maternité, Naissances &amp; Décès</td><td><b>Planification familiale</b></td><td>Lecture et écriture</td></tr><tr><td>Soins</td><td>Maternité, Naissances &amp; Décès</td><td><b>Registre SONUB / SONUC</b></td><td>Lecture et écriture</td></tr><tr><td>Soins</td><td>Maternité, Naissances &amp; Décès</td><td><b>Registre PTME</b></td><td>Lecture et écriture</td></tr><tr><td>Soins</td><td>Maternité, Naissances &amp; Décès</td><td><b>Soins curatifs &amp; urgences maternité</b></td><td>Lecture et écriture</td></tr><tr><td>Soins</td><td>Maternité, Naissances &amp; Décès</td><td><b>Comptes rendus de maternité</b></td><td>Lecture et écriture</td></tr><tr><td>Soins</td><td>Maternité, Naissances &amp; Décès</td><td><b>Registre des naissances</b></td><td>Lecture et écriture</td></tr><tr><td>Soins</td><td>Maternité, Naissances &amp; Décès</td><td><b>Registre des décès</b></td><td>Lecture et écriture</td></tr><tr><td>Soins</td><td>Laboratoire</td><td><b>Demandes — maternité</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Laboratoire</td><td><b>Saisie des résultats</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Laboratoire</td><td><b>Comparatif des résultats</b></td><td>Lecture seule</td></tr><tr><td>Logistique</td><td>Achats &amp; Fournisseurs</td><td><b>Bons d’expression de besoins</b></td><td>Lecture et écriture</td></tr><tr><td>RH</td><td>Ressources humaines</td><td><b>Propositions de planning</b></td><td>Lecture et écriture</td></tr><tr><td>RH</td><td>Ressources humaines</td><td><b>Mon espace</b></td><td>Lecture et écriture</td></tr><tr><td>Administration</td><td>Rapports &amp; Impression</td><td><b>Bibliothèque des états</b></td><td>Lecture seule</td></tr><tr><td>Administration</td><td>Rapports &amp; Impression</td><td><b>États de la Direction</b></td><td>Lecture seule</td></tr><tr><td>Administration</td><td>Rapports &amp; Impression</td><td><b>Générateur de rapports</b></td><td>Lecture seule</td></tr><tr><td>Administration</td><td>Rapports &amp; Impression</td><td><b>Historique des éditions</b></td><td>Lecture seule</td></tr><tr><td>Pilotage</td><td>Pilotage &amp; analyse</td><td><b>Statistiques maternité &amp; naissances</b></td><td>Lecture seule</td></tr><tr><td>Pilotage</td><td>Tableaux de bord par poste</td><td><b>Responsable Maternité</b></td><td>Lecture et écriture</td></tr><tr><td>Système</td><td>Accès</td><td><b>Connexion</b></td><td>Lecture et écriture</td></tr><tr><td>Système</td><td>Accès</td><td><b>Mot de passe oublié</b></td><td>Lecture et écriture</td></tr><tr><td>Système</td><td>Accès</td><td><b>Réinitialisation du mot de passe</b></td><td>Lecture et écriture</td></tr><tr><td>Système</td><td>Accès</td><td><b>Vérification en 2 étapes</b></td><td>Lecture et écriture</td></tr><tr><td>Système</td><td>Accès</td><td><b>Écran verrouillé</b></td><td>Lecture et écriture</td></tr><tr><td>Système</td><td>Accès</td><td><b>Page introuvable</b></td><td>Lecture et écriture</td></tr><tr><td>Système</td><td>Accès</td><td><b>Accès refusé</b></td><td>Lecture et écriture</td></tr><tr><td>Système</td><td>Aide &amp; assistance</td><td><b>Aide &amp; À propos</b></td><td>Lecture et écriture</td></tr><tr><td>Système</td><td>Aide &amp; assistance</td><td><b>Paramètres système</b></td><td>Lecture et écriture</td></tr><tr><td>Système</td><td>Aide &amp; assistance</td><td><b>Contactez l’éditeur</b></td><td>Lecture et écriture</td></tr><tr><td>Système</td><td>Aide &amp; assistance</td><td><b>Assistant</b></td><td>Lecture et écriture</td></tr><tr><td>Soins</td><td>Laboratoire</td><td><b>Fiche résultat de laboratoire</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Patients &amp; Dossier médical</td><td><b>Dossier médical informatisé</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Consultations &amp; prescriptions</td><td><b>Dossier de consultation</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Consultations &amp; prescriptions</td><td><b>Nouvelle ordonnance</b></td><td>Lecture seule</td></tr><tr><td>Accueil</td><td>Patients &amp; Dossier médical</td><td><b>Ouvrir un dossier patient</b></td><td>Lecture seule</td></tr><tr><td>Soins</td><td>Maternité, Naissances &amp; Décès</td><td><b>Ouvrir un dossier obstétrical</b></td><td>Lecture et écriture</td></tr><tr><td>Accueil</td><td>RDV, Visites &amp; Consultations</td><td><b>Registre des visites de suivi clinique</b></td><td>Lecture seule</td></tr></tbody></table>
+<h1 class="chap" id="fiches">3. Les écrans, un par un</h1>
+<p>Pour chaque écran : son titre exact, son chemin dans le ruban, son rôle, les rôles qui y ont accès et une capture.</p>
+<h2 id="catalogue-accueil">Domaine Accueil <span class="cat-nb">(13 écrans)</span></h2>
+<h3 id="catalogue-accueil-rdv-visites-consultations">RDV, Visites &amp; Consultations <span class="cat-nb">: M2, 10 écran(s)</span></h3>
+<section class="cat-fiche" id="ecran-hub-m2">
+<div class="cat-tete">
+<h4>RDV, Visites &amp; Consultations</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Accueil ➔ RDV, Visites &amp; Consultations ➔ page d’accueil du module</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Tous les écrans du module M2 — RDV, Visites &amp; Consultations.</p>
+<p class="cat-acces"><strong>Qui y a accès :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span>. <span class="cat-note">Chacun n’y voit que les écrans que son rôle peut ouvrir.</span></p>
+</div>
+<div class="encadre info"><span class="titre">Page d’accueil de module</span><p>Cette page présente en cartes les écrans du module que votre rôle peut ouvrir. On l’atteint par l’intitulé de la rangée dans le menu, par le fil d’Ariane ou par les raccourcis de la barre.</p></div>
+<figure class="cat-capture"><img src="../../captures/hub-m2.png" alt="Capture de l’écran RDV, Visites &amp; Consultations"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>hub-m2</code>, module M2</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-agenda">
+<div class="cat-tete">
+<h4>Agenda</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Accueil ➔ RDV, Visites &amp; Consultations ➔ Agenda</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Vue calendaire des rendez-vous et consultations, par praticien et par jour.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m2-agenda.png" alt="Capture de l’écran Agenda"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-agenda</code>, module M2</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-rendezvous">
+<div class="cat-tete">
+<h4>Rendez-vous &amp; visites</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Accueil ➔ RDV, Visites &amp; Consultations ➔ Rendez-vous &amp; visites</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Prise de rendez-vous et enregistrement des venues — patients, individus non enregistrés, affaires privées.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m2-rendezvous.png" alt="Capture de l’écran Rendez-vous &amp; visites"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-rendezvous</code>, module M2</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-file-attente">
+<div class="cat-tete">
+<h4>File d’attente</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Accueil ➔ RDV, Visites &amp; Consultations ➔ File d’attente</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Gestion des files par poste : ordre d’arrivée tempéré par la priorité de triage.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m2-file-attente.png" alt="Capture de l’écran File d’attente"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-file-attente</code>, module M2</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-file-cabinet">
+<div class="cat-tete">
+<h4>File par cabinet</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Accueil ➔ RDV, Visites &amp; Consultations ➔ File par cabinet</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Qui attend quel praticien — et le vivier commun, que personne ne doit perdre de vue.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m2-file-cabinet.png" alt="Capture de l’écran File par cabinet"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-file-cabinet</code>, module M2</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-agenda-medecin">
+<div class="cat-tete">
+<h4>Agenda du médecin</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Accueil ➔ RDV, Visites &amp; Consultations ➔ Agenda du médecin</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Les consultations d’un praticien — passées, du jour et à venir — lues depuis le registre.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m2-agenda-medecin.png" alt="Capture de l’écran Agenda du médecin"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-agenda-medecin</code>, module M2</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-affichage">
+<div class="cat-tete">
+<h4>Écran d’appel des patients</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Accueil ➔ RDV, Visites &amp; Consultations ➔ Écran d’appel des patients</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Affichage de salle d’attente : numéros appelés et numéros suivants, sans aucune donnée médicale.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m2-affichage.png" alt="Capture de l’écran Écran d’appel des patients"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-affichage</code>, module M2</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-domicile">
+<div class="cat-tete">
+<h4>Consultations &amp; soins à domicile</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Accueil ➔ RDV, Visites &amp; Consultations ➔ Consultations &amp; soins à domicile</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Planification, réalisation et facturation spécifique des prestations réalisées au domicile du patient.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m2-domicile.png" alt="Capture de l’écran Consultations &amp; soins à domicile"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-domicile</code>, module M2</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-registre-appels">
+<div class="cat-tete">
+<h4>Registre des appels</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Accueil ➔ RDV, Visites &amp; Consultations ➔ Registre des appels</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Appels entrants et sortants liés à la prise de rendez-vous, aux résultats et au suivi des patients.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m2-registre-appels.png" alt="Capture de l’écran Registre des appels"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-registre-appels</code>, module M2</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-consultations">
+<div class="cat-tete">
+<h4>Consultations</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Accueil ➔ RDV, Visites &amp; Consultations ➔ Consultations</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Enregistrement des consultations, diagnostics et actes réalisés, avec édition du compte rendu.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m2-consultations.png" alt="Capture de l’écran Consultations"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-consultations</code>, module M2</p>
+</section>
+<h3 id="catalogue-accueil-ecrans-hors-ruban">Écrans hors ruban <span class="cat-nb">: 3 écran(s)</span></h3>
+<section class="cat-fiche" id="ecran-m1-patient-nouveau">
+<div class="cat-tete">
+<h4>Ouvrir un dossier patient</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Accueil ➔ Patients &amp; Dossier médical ➔ Ouvrir un dossier patient <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Identité, coordonnées, âge déclaré à défaut de date de naissance et couverture d’assurance — le premier acte du parcours.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Caissier — Dispensaire (Pharmacie)</span> <span class="cat-role">Comptable</span> <span class="cat-role">Agent Administratif</span> <span class="cat-role">Ambulancier</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span> <span class="cat-role">Responsable Bloc Opératoire</span></p>
+</div>
+<div class="encadre info"><span class="titre">Écran hors ruban</span><p>Cet écran ne figure pas au menu en ruban : on y arrive par un bouton d’un autre écran, par la recherche globale ou, pour les pages d’accès, à l’ouverture de session.</p></div>
+<figure class="cat-capture"><img src="../../captures/m1-patient-nouveau.png" alt="Capture de l’écran Ouvrir un dossier patient"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m1-patient-nouveau</code>, module M1</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-visites">
+<div class="cat-tete">
+<h4>Registre des visites de suivi clinique</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Accueil ➔ RDV, Visites &amp; Consultations ➔ Registre des visites de suivi clinique <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Fusionné dans « Rendez-vous &amp; visites » — un seul écran tient les venues, avec ou sans rendez-vous.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+<div class="encadre info"><span class="titre">Écran hors ruban</span><p>Page de renvoi : l’écran a été fusionné dans un autre. Il ne figure plus au menu ; une ancienne adresse ou un ancien lien y mène encore et la page indique où se trouve désormais la fonction.</p></div>
+<figure class="cat-capture"><img src="../../captures/m2-visites.png" alt="Capture de l’écran Registre des visites de suivi clinique"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-visites</code>, module M2</p>
+</section>
+<h2 id="catalogue-soins">Domaine Soins <span class="cat-nb">(85 écrans)</span></h2>
+<h3 id="catalogue-soins-patients-dossier-medical">Patients &amp; Dossier médical <span class="cat-nb">: M1, 11 écran(s)</span></h3>
+<section class="cat-fiche" id="ecran-hub-m1">
+<div class="cat-tete">
+<h4>Patients &amp; Dossier médical</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Patients &amp; Dossier médical ➔ page d’accueil du module</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Tous les écrans du module M1 — Patients &amp; Dossier médical.</p>
+<p class="cat-acces"><strong>Qui y a accès :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Caissier — Dispensaire (Pharmacie)</span> <span class="cat-role">Comptable</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Agent Administratif</span> <span class="cat-role">Ambulancier</span> <span class="cat-role">Aide-soignante</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span> <span class="cat-role">Responsable Bloc Opératoire</span>. <span class="cat-note">Chacun n’y voit que les écrans que son rôle peut ouvrir.</span></p>
+</div>
+<div class="encadre info"><span class="titre">Page d’accueil de module</span><p>Cette page présente en cartes les écrans du module que votre rôle peut ouvrir. On l’atteint par l’intitulé de la rangée dans le menu, par le fil d’Ariane ou par les raccourcis de la barre.</p></div>
+<figure class="cat-capture"><img src="../../captures/hub-m1.png" alt="Capture de l’écran Patients &amp; Dossier médical"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>hub-m1</code>, module M1</p>
+</section>
+<section class="cat-fiche" id="ecran-m1-patients">
+<div class="cat-tete">
+<h4>Répertoire des patients</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Patients &amp; Dossier médical ➔ Répertoire des patients</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Dossier patient unique et centralisé : identification, coordonnées, couverture assurance, historique médical et financier.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Caissier — Dispensaire (Pharmacie)</span> <span class="cat-role">Comptable</span> <span class="cat-role">Agent Administratif</span> <span class="cat-role">Ambulancier</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span> <span class="cat-role">Responsable Bloc Opératoire</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m1-patients.png" alt="Capture de l’écran Répertoire des patients"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m1-patients</code>, module M1</p>
+</section>
+<section class="cat-fiche" id="ecran-m1-patient-profil">
+<div class="cat-tete">
+<h4>Fiche patient</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Patients &amp; Dossier médical ➔ Fiche patient</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Vue consolidée d’un dossier : administratif, médical, hospitalisations, financier et assurance.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Caissier — Dispensaire (Pharmacie)</span> <span class="cat-role">Comptable</span> <span class="cat-role">Agent Administratif</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span> <span class="cat-role">Responsable Bloc Opératoire</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m1-patient-profil.png" alt="Capture de l’écran Fiche patient"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m1-patient-profil</code>, module M1</p>
+</section>
+<section class="cat-fiche" id="ecran-m1-externe">
+<div class="cat-tete">
+<h4>Patient externe — demande d’analyses</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Patients &amp; Dossier médical ➔ Patient externe</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Transcription de l’ordonnance d’un médecin extérieur, puis orientation vers la caisse.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m1-externe.png" alt="Capture de l’écran Patient externe — demande d’analyses"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m1-externe</code>, module M1</p>
+</section>
+<section class="cat-fiche" id="ecran-m1-antecedents">
+<div class="cat-tete">
+<h4>Antécédents &amp; allergies</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Patients &amp; Dossier médical ➔ Antécédents &amp; allergies</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Recensement des antécédents médicaux, chirurgicaux et des allergies connues, consultables depuis toute prescription.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Bloc Opératoire</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m1-antecedents.png" alt="Capture de l’écran Antécédents &amp; allergies"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m1-antecedents</code>, module M1</p>
+</section>
+<section class="cat-fiche" id="ecran-m1-constantes">
+<div class="cat-tete">
+<h4>Constantes à l’accueil</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Patients &amp; Dossier médical ➔ Constantes à l’accueil</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Température, poids, taille, tension, SpO₂ et pouls relevés dès l’arrivée du patient.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Aide-soignante</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m1-constantes.png" alt="Capture de l’écran Constantes à l’accueil"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m1-constantes</code>, module M1</p>
+</section>
+<section class="cat-fiche" id="ecran-m1-reference">
+<div class="cat-tete">
+<h4>Fiches de référence</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Patients &amp; Dossier médical ➔ Fiches de référence</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Patients orientés vers un autre centre, et patients adressés à la clinique.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m1-reference.png" alt="Capture de l’écran Fiches de référence"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m1-reference</code>, module M1</p>
+</section>
+<section class="cat-fiche" id="ecran-m1-contre-reference">
+<div class="cat-tete">
+<h4>Fiches de contre-référence</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Patients &amp; Dossier médical ➔ Fiches de contre-référence</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Retours des centres d’accueil sur les patients référés : diagnostic de sortie, concordance, évolution.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m1-contre-reference.png" alt="Capture de l’écran Fiches de contre-référence"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m1-contre-reference</code>, module M1</p>
+</section>
+<h3 id="catalogue-soins-consultations-prescriptions">Consultations &amp; prescriptions <span class="cat-nb">: M2, 6 écran(s)</span></h3>
+<section class="cat-fiche" id="ecran-m2-dossiers-consultation">
+<div class="cat-tete">
+<h4>Dossiers de consultation</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Consultations &amp; prescriptions ➔ Dossiers de consultation</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Anamnèse, antécédents et examen clinique structuré (IPPOA) par appareil — le dossier que la fiche de consultation récapitule.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m2-dossiers-consultation.png" alt="Capture de l’écran Dossiers de consultation"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-dossiers-consultation</code>, module M2</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-consultation-fiche">
+<div class="cat-tete">
+<h4>Fiche de consultation</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Consultations &amp; prescriptions ➔ Fiche de consultation</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Synthèse du dossier de consultation : diagnostic, conduite à tenir, et SEULE étape de prescription — médicaments, analyses, imagerie médicale.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m2-consultation-fiche.png" alt="Capture de l’écran Fiche de consultation"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-consultation-fiche</code>, module M2</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-pathologies">
+<div class="cat-tete">
+<h4>Pathologies &amp; morbidité</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Consultations &amp; prescriptions ➔ Pathologies &amp; morbidité</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Référentiel des pathologies de la clinique et tableau de morbidité issu des consultations.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m2-pathologies.png" alt="Capture de l’écran Pathologies &amp; morbidité"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-pathologies</code>, module M2</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-ordonnances">
+<div class="cat-tete">
+<h4>Ordonnances</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Consultations &amp; prescriptions ➔ Ordonnances</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Prescriptions émises, suivi de leur dispensation en pharmacie et réédition.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m2-ordonnances.png" alt="Capture de l’écran Ordonnances"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-ordonnances</code>, module M2</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-prescriptions">
+<div class="cat-tete">
+<h4>Prescriptions</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Consultations &amp; prescriptions ➔ Prescriptions</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Registre unique des prescriptions d’ordonnance et de soins, quelle qu’en soit l’origine.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m2-prescriptions.png" alt="Capture de l’écran Prescriptions"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-prescriptions</code>, module M2</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-salle-soins">
+<div class="cat-tete">
+<h4>Salle de soins</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Consultations &amp; prescriptions ➔ Salle de soins</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Administrations dues à la salle de soins : ambulatoires et premières administrations des hospitalisés.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m2-salle-soins.png" alt="Capture de l’écran Salle de soins"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-salle-soins</code>, module M2</p>
+</section>
+<h3 id="catalogue-soins-maternite-naissances-deces">Maternité, Naissances &amp; Décès <span class="cat-nb">: M4, 15 écran(s)</span></h3>
+<section class="cat-fiche" id="ecran-hub-m4">
+<div class="cat-tete">
+<h4>Maternité, Naissances &amp; Décès</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Maternité, Naissances &amp; Décès ➔ page d’accueil du module</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Tous les écrans du module M4 — Maternité, Naissances &amp; Décès.</p>
+<p class="cat-acces"><strong>Qui y a accès :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Responsable Maternité (sage-femme)</span>. <span class="cat-note">Chacun n’y voit que les écrans que son rôle peut ouvrir.</span></p>
+</div>
+<div class="encadre info"><span class="titre">Page d’accueil de module</span><p>Cette page présente en cartes les écrans du module que votre rôle peut ouvrir. On l’atteint par l’intitulé de la rangée dans le menu, par le fil d’Ariane ou par les raccourcis de la barre.</p></div>
+<figure class="cat-capture"><img src="../../captures/hub-m4.png" alt="Capture de l’écran Maternité, Naissances &amp; Décès"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>hub-m4</code>, module M4</p>
+</section>
+<section class="cat-fiche" id="ecran-m4-dossier-obstetrical">
+<div class="cat-tete">
+<h4>Dossier obstétrical</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Maternité, Naissances &amp; Décès ➔ Dossier obstétrical</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Le cahier de la parturiente, de la première CPN à la surveillance du deuxième jour — identité, antécédents, facteurs de surveillance, examens, plan d’accouchement.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m4-dossier-obstetrical.png" alt="Capture de l’écran Dossier obstétrical"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m4-dossier-obstetrical</code>, module M4</p>
+</section>
+<section class="cat-fiche" id="ecran-m4-maternite">
+<div class="cat-tete">
+<h4>Suivi maternité</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Maternité, Naissances &amp; Décès ➔ Suivi maternité</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Consultations prénatales, terme, date prévue d’accouchement et niveau de risque obstétrical.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m4-maternite.png" alt="Capture de l’écran Suivi maternité"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m4-maternite</code>, module M4</p>
+</section>
+<section class="cat-fiche" id="ecran-m4-cpn">
+<div class="cat-tete">
+<h4>CPN &amp; carte maternelle</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Maternité, Naissances &amp; Décès ➔ CPN &amp; carte maternelle</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Consultations prénatales structurées : SP1-SP5, MILDA, grossesse à risque, Mébendazole, visites CPN.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m4-cpn.png" alt="Capture de l’écran CPN &amp; carte maternelle"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m4-cpn</code>, module M4</p>
+</section>
+<section class="cat-fiche" id="ecran-m4-partogramme">
+<div class="cat-tete">
+<h4>Partogramme</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Maternité, Naissances &amp; Décès ➔ Partogramme</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Suivi dynamique du travail : dilatation, lignes d’alerte et d’action, BDF, contractions.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m4-partogramme.png" alt="Capture de l’écran Partogramme"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m4-partogramme</code>, module M4</p>
+</section>
+<section class="cat-fiche" id="ecran-m4-accouchements">
+<div class="cat-tete">
+<h4>Accouchements</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Maternité, Naissances &amp; Décès ➔ Accouchements</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Enregistrement des accouchements : voie, durée du travail, complications et issue.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m4-accouchements.png" alt="Capture de l’écran Accouchements"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m4-accouchements</code>, module M4</p>
+</section>
+<section class="cat-fiche" id="ecran-m4-dossier-bebe">
+<div class="cat-tete">
+<h4>Dossier bébé &amp; soins du nouveau-né</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Maternité, Naissances &amp; Décès ➔ Dossier bébé &amp; soins du nouveau-né</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> PC et PT obligatoires, Apgar aux trois temps, vitamine K1, réanimation et vaccins de naissance.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m4-dossier-bebe.png" alt="Capture de l’écran Dossier bébé &amp; soins du nouveau-né"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m4-dossier-bebe</code>, module M4</p>
+</section>
+<section class="cat-fiche" id="ecran-m4-cpon">
+<div class="cat-tete">
+<h4>Consultations post-natales (CPoN)</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Maternité, Naissances &amp; Décès ➔ Consultations post-natales (CPoN)</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> CPoN 1 à 3, hémorragie ANTE-partum, HPP, examen puerpéral et état du nouveau-né.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m4-cpon.png" alt="Capture de l’écran Consultations post-natales (CPoN)"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m4-cpon</code>, module M4</p>
+</section>
+<section class="cat-fiche" id="ecran-m4-planification">
+<div class="cat-tete">
+<h4>Planification familiale</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Maternité, Naissances &amp; Décès ➔ Planification familiale</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Registre PF : 15 méthodes contraceptives, codification A/N, rendez-vous de renouvellement.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m4-planification.png" alt="Capture de l’écran Planification familiale"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m4-planification</code>, module M4</p>
+</section>
+<section class="cat-fiche" id="ecran-m4-sonu">
+<div class="cat-tete">
+<h4>Registre SONUB / SONUC</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Maternité, Naissances &amp; Décès ➔ Registre SONUB / SONUC</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Urgences obstétricales et néonatales : les 10 fonctions officielles, gestes horodatés, évolution.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m4-sonu.png" alt="Capture de l’écran Registre SONUB / SONUC"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m4-sonu</code>, module M4</p>
+</section>
+<section class="cat-fiche" id="ecran-m4-ptme">
+<div class="cat-tete">
+<h4>Registre PTME</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Maternité, Naissances &amp; Décès ➔ Registre PTME</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Prévention de la transmission mère-enfant : dépistage, protocole, enfants exposés, dispensation ARV.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m4-ptme.png" alt="Capture de l’écran Registre PTME"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m4-ptme</code>, module M4</p>
+</section>
+<section class="cat-fiche" id="ecran-m4-soins-curatifs">
+<div class="cat-tete">
+<h4>Soins curatifs &amp; urgences maternité</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Maternité, Naissances &amp; Décès ➔ Soins curatifs &amp; urgences maternité</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Registre des consultations curatives : MILDA, femmes référées d’urgence, devenir (Case 27).</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m4-soins-curatifs.png" alt="Capture de l’écran Soins curatifs &amp; urgences maternité"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m4-soins-curatifs</code>, module M4</p>
+</section>
+<section class="cat-fiche" id="ecran-m4-comptes-rendus">
+<div class="cat-tete">
+<h4>Comptes rendus de maternité</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Maternité, Naissances &amp; Décès ➔ Comptes rendus de maternité</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Comptes rendus d’accouchement, de planning familial et d’AMIU.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m4-comptes-rendus.png" alt="Capture de l’écran Comptes rendus de maternité"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m4-comptes-rendus</code>, module M4</p>
+</section>
+<section class="cat-fiche" id="ecran-m4-naissances">
+<div class="cat-tete">
+<h4>Registre des naissances</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Maternité, Naissances &amp; Décès ➔ Registre des naissances</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Déclaration des naissances : sexe, poids, taille, score d’Apgar et suivi de la déclaration à l’état civil.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m4-naissances.png" alt="Capture de l’écran Registre des naissances"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m4-naissances</code>, module M4</p>
+</section>
+<section class="cat-fiche" id="ecran-m4-deces">
+<div class="cat-tete">
+<h4>Registre des décès</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Maternité, Naissances &amp; Décès ➔ Registre des décès</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Enregistrement des décès survenus dans l’établissement : date, heure, cause et déclaration.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m4-deces.png" alt="Capture de l’écran Registre des décès"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m4-deces</code>, module M4</p>
+</section>
+<h3 id="catalogue-soins-laboratoire">Laboratoire <span class="cat-nb">: M5, 16 écran(s)</span></h3>
+<section class="cat-fiche" id="ecran-hub-m5">
+<div class="cat-tete">
+<h4>Laboratoire</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Laboratoire ➔ page d’accueil du module</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Tous les écrans du module M5 — Laboratoire.</p>
+<p class="cat-acces"><strong>Qui y a accès :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Assistant de Direction</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span>. <span class="cat-note">Chacun n’y voit que les écrans que son rôle peut ouvrir.</span></p>
+</div>
+<div class="encadre info"><span class="titre">Page d’accueil de module</span><p>Cette page présente en cartes les écrans du module que votre rôle peut ouvrir. On l’atteint par l’intitulé de la rangée dans le menu, par le fil d’Ariane ou par les raccourcis de la barre.</p></div>
+<figure class="cat-capture"><img src="../../captures/hub-m5.png" alt="Capture de l’écran Laboratoire"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>hub-m5</code>, module M5</p>
+</section>
+<section class="cat-fiche" id="ecran-m5-demandes-maternite">
+<div class="cat-tete">
+<h4>Demandes — maternité</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Laboratoire ➔ Demandes — maternité</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Les demandes d’analyses prescrites par la maternité : CPN, bilans d’admission, suites de couches.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m5-demandes-maternite.png" alt="Capture de l’écran Demandes — maternité"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m5-demandes-maternite</code>, module M5</p>
+</section>
+<section class="cat-fiche" id="ecran-m5-resultats">
+<div class="cat-tete">
+<h4>Saisie des résultats</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Laboratoire ➔ Saisie des résultats</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Enregistrement, validation biologique et archivage numérique des résultats d’analyses.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m5-resultats.png" alt="Capture de l’écran Saisie des résultats"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m5-resultats</code>, module M5</p>
+</section>
+<section class="cat-fiche" id="ecran-m5-resultats-comparatif">
+<div class="cat-tete">
+<h4>Comparatif des résultats</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Laboratoire ➔ Comparatif des résultats</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Une mesure du même examen face à ses dernières antériorités, variable par variable, avec la variation et la courbe de tendance.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m5-resultats-comparatif.png" alt="Capture de l’écran Comparatif des résultats"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m5-resultats-comparatif</code>, module M5</p>
+</section>
+<h3 id="catalogue-soins-ecrans-hors-ruban">Écrans hors ruban <span class="cat-nb">: 8 écran(s)</span></h3>
+<section class="cat-fiche" id="ecran-m5-resultat-fiche">
+<div class="cat-tete">
+<h4>Fiche résultat de laboratoire</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Laboratoire ➔ Fiche résultat de laboratoire <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> <em>aucune description déclarée.</em></p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+<div class="encadre info"><span class="titre">Écran hors ruban</span><p>Cet écran ne figure pas au menu en ruban : on y arrive par un bouton d’un autre écran, par la recherche globale ou, pour les pages d’accès, à l’ouverture de session.</p></div>
+<div class="encadre attention"><span class="titre">Écran non capturé</span><p>Aucune capture n’a été produite pour cet écran (test de capture non exécuté).</p></div>
+<p class="cat-id">Identifiant technique : <code>m5-resultat-fiche</code>, module M5</p>
+</section>
+<section class="cat-fiche" id="ecran-m1-dossier-medical">
+<div class="cat-tete">
+<h4>Dossier médical informatisé</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Patients &amp; Dossier médical ➔ Dossier médical informatisé <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Fusionné dans le répertoire des patients — un seul point d’entrée du dossier (Bug 1).</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Bloc Opératoire</span></p>
+</div>
+<div class="encadre info"><span class="titre">Écran hors ruban</span><p>Page de renvoi : l’écran a été fusionné dans un autre. Il ne figure plus au menu ; une ancienne adresse ou un ancien lien y mène encore et la page indique où se trouve désormais la fonction.</p></div>
+<figure class="cat-capture"><img src="../../captures/m1-dossier-medical.png" alt="Capture de l’écran Dossier médical informatisé"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m1-dossier-medical</code>, module M1</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-dossier-consultation-nouveau">
+<div class="cat-tete">
+<h4>Dossier de consultation</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Consultations &amp; prescriptions ➔ Dossier de consultation — saisie <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Anamnèse, antécédents, données préalables et examen clinique IPPOA par appareil — la saisie complète du dossier.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+<div class="encadre info"><span class="titre">Écran hors ruban</span><p>Cet écran ne figure pas au menu en ruban : on y arrive par un bouton d’un autre écran, par la recherche globale ou, pour les pages d’accès, à l’ouverture de session.</p></div>
+<figure class="cat-capture"><img src="../../captures/m2-dossier-consultation-nouveau.png" alt="Capture de l’écran Dossier de consultation"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-dossier-consultation-nouveau</code>, module M2</p>
+</section>
+<section class="cat-fiche" id="ecran-m2-ordonnance-nouvelle">
+<div class="cat-tete">
+<h4>Nouvelle ordonnance</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Consultations &amp; prescriptions ➔ Nouvelle ordonnance — saisie <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Médicaments, analyses et actes d’une même ordonnance — transmise d’un seul geste à la caisse, à la pharmacie et au laboratoire.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Chirurgien</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+<div class="encadre info"><span class="titre">Écran hors ruban</span><p>Cet écran ne figure pas au menu en ruban : on y arrive par un bouton d’un autre écran, par la recherche globale ou, pour les pages d’accès, à l’ouverture de session.</p></div>
+<figure class="cat-capture"><img src="../../captures/m2-ordonnance-nouvelle.png" alt="Capture de l’écran Nouvelle ordonnance"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m2-ordonnance-nouvelle</code>, module M2</p>
+</section>
+<section class="cat-fiche" id="ecran-m4-dossier-obstetrical-nouveau">
+<div class="cat-tete">
+<h4>Ouvrir un dossier obstétrical</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Soins ➔ Maternité, Naissances &amp; Décès ➔ Ouvrir un dossier obstétrical <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Identité, antécédents gynéco-obstétricaux, facteurs de surveillance et plan d’accouchement — le cahier de la parturiente s’ouvre ici.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Direction / Gérance</span></p>
+</div>
+<div class="encadre info"><span class="titre">Écran hors ruban</span><p>Cet écran ne figure pas au menu en ruban : on y arrive par un bouton d’un autre écran, par la recherche globale ou, pour les pages d’accès, à l’ouverture de session.</p></div>
+<figure class="cat-capture"><img src="../../captures/m4-dossier-obstetrical-nouveau.png" alt="Capture de l’écran Ouvrir un dossier obstétrical"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m4-dossier-obstetrical-nouveau</code>, module M4</p>
+</section>
+<h2 id="catalogue-logistique">Domaine Logistique <span class="cat-nb">(32 écrans)</span></h2>
+<h3 id="catalogue-logistique-achats-fournisseurs">Achats &amp; Fournisseurs <span class="cat-nb">: M7, 10 écran(s)</span></h3>
+<section class="cat-fiche" id="ecran-hub-m7">
+<div class="cat-tete">
+<h4>Achats &amp; Fournisseurs</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Logistique ➔ Achats &amp; Fournisseurs ➔ page d’accueil du module</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Tous les écrans du module M7 — Achats &amp; Fournisseurs.</p>
+<p class="cat-acces"><strong>Qui y a accès :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Gestionnaire de Stock</span> <span class="cat-role">Caissier — Dispensaire (Pharmacie)</span> <span class="cat-role">Comptable</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Agent Administratif</span> <span class="cat-role">Ambulancier</span> <span class="cat-role">Aide-soignante</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Surveillant</span> <span class="cat-role">Assistant de Direction</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Assistant Comptable</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span> <span class="cat-role">Responsable Bloc Opératoire</span>. <span class="cat-note">Chacun n’y voit que les écrans que son rôle peut ouvrir.</span></p>
+</div>
+<div class="encadre info"><span class="titre">Page d’accueil de module</span><p>Cette page présente en cartes les écrans du module que votre rôle peut ouvrir. On l’atteint par l’intitulé de la rangée dans le menu, par le fil d’Ariane ou par les raccourcis de la barre.</p></div>
+<figure class="cat-capture"><img src="../../captures/hub-m7.png" alt="Capture de l’écran Achats &amp; Fournisseurs"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>hub-m7</code>, module M7</p>
+</section>
+<section class="cat-fiche" id="ecran-m7-besoins">
+<div class="cat-tete">
+<h4>Bons d’expression de besoins</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Logistique ➔ Achats &amp; Fournisseurs ➔ Bons d’expression de besoins</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Demandes internes des services : désignation, date, secteur demandeur, quantité voulue et quantité accordée.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Gestionnaire de Stock</span> <span class="cat-role">Caissier — Dispensaire (Pharmacie)</span> <span class="cat-role">Comptable</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Agent Administratif</span> <span class="cat-role">Ambulancier</span> <span class="cat-role">Aide-soignante</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Surveillant</span> <span class="cat-role">Assistant de Direction</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Assistant Comptable</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span> <span class="cat-role">Responsable Bloc Opératoire</span></p>
+</div>
+<div class="encadre info"><span class="titre">Écran ouvert à tous</span><p>Cet écran est ouvert à tout agent, quel que soit son rôle.</p></div>
+<figure class="cat-capture"><img src="../../captures/m7-besoins.png" alt="Capture de l’écran Bons d’expression de besoins"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m7-besoins</code>, module M7</p>
+</section>
+<h2 id="catalogue-rh">Domaine RH <span class="cat-nb">(38 écrans)</span></h2>
+<h3 id="catalogue-rh-ressources-humaines">Ressources humaines <span class="cat-nb">: M10, 28 écran(s)</span></h3>
+<section class="cat-fiche" id="ecran-hub-m10">
+<div class="cat-tete">
+<h4>Ressources humaines</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> RH ➔ Ressources humaines ➔ page d’accueil du module</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Tous les écrans du module M10 — Ressources humaines.</p>
+<p class="cat-acces"><strong>Qui y a accès :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Gestionnaire de Stock</span> <span class="cat-role">Caissier — Dispensaire (Pharmacie)</span> <span class="cat-role">Comptable</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Agent Administratif</span> <span class="cat-role">Ambulancier</span> <span class="cat-role">Aide-soignante</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Surveillant</span> <span class="cat-role">Assistant de Direction</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Assistant Comptable</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span> <span class="cat-role">Responsable Bloc Opératoire</span>. <span class="cat-note">Chacun n’y voit que les écrans que son rôle peut ouvrir.</span></p>
+</div>
+<div class="encadre info"><span class="titre">Page d’accueil de module</span><p>Cette page présente en cartes les écrans du module que votre rôle peut ouvrir. On l’atteint par l’intitulé de la rangée dans le menu, par le fil d’Ariane ou par les raccourcis de la barre.</p></div>
+<figure class="cat-capture"><img src="../../captures/hub-m10.png" alt="Capture de l’écran Ressources humaines"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>hub-m10</code>, module M10</p>
+</section>
+<section class="cat-fiche" id="ecran-m10-propositions-planning">
+<div class="cat-tete">
+<h4>Propositions de planning</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> RH ➔ Ressources humaines ➔ Propositions de planning</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> L’agent propose une modification ou un échange de son planning ; le surveillant valide.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Gestionnaire de Stock</span> <span class="cat-role">Caissier — Dispensaire (Pharmacie)</span> <span class="cat-role">Comptable</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Agent Administratif</span> <span class="cat-role">Ambulancier</span> <span class="cat-role">Aide-soignante</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Surveillant</span> <span class="cat-role">Assistant de Direction</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Assistant Comptable</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span> <span class="cat-role">Responsable Bloc Opératoire</span></p>
+</div>
+<div class="encadre info"><span class="titre">Écran ouvert à tous</span><p>Cet écran est ouvert à tout agent, quel que soit son rôle.</p></div>
+<figure class="cat-capture"><img src="../../captures/m10-propositions-planning.png" alt="Capture de l’écran Propositions de planning"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m10-propositions-planning</code>, module M10</p>
+</section>
+<section class="cat-fiche" id="ecran-m10-mes">
+<div class="cat-tete">
+<h4>Mon espace</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> RH ➔ Ressources humaines ➔ Mon espace</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Mes informations d’agent, en lecture : poste, paie, contrat, planning, présences, congés, missions, primes, événements, assurance, notes de service, agenda.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Gestionnaire de Stock</span> <span class="cat-role">Caissier — Dispensaire (Pharmacie)</span> <span class="cat-role">Comptable</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Agent Administratif</span> <span class="cat-role">Ambulancier</span> <span class="cat-role">Aide-soignante</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Surveillant</span> <span class="cat-role">Assistant de Direction</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Assistant Comptable</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span> <span class="cat-role">Responsable Bloc Opératoire</span></p>
+</div>
+<div class="encadre info"><span class="titre">Écran ouvert à tous</span><p>Cet écran est ouvert à tout agent, quel que soit son rôle.</p></div>
+<figure class="cat-capture"><img src="../../captures/m10-mes.png" alt="Capture de l’écran Mon espace"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m10-mes</code>, module M10</p>
+</section>
+<h2 id="catalogue-administration">Domaine Administration <span class="cat-nb">(23 écrans)</span></h2>
+<h3 id="catalogue-administration-rapports-impression">Rapports &amp; Impression <span class="cat-nb">: RAP, 5 écran(s)</span></h3>
+<section class="cat-fiche" id="ecran-hub-rap">
+<div class="cat-tete">
+<h4>Rapports &amp; Impression</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Administration ➔ Rapports &amp; Impression ➔ page d’accueil du module</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Tous les écrans du module RAP — Rapports &amp; Impression.</p>
+<p class="cat-acces"><strong>Qui y a accès :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Gestionnaire de Stock</span> <span class="cat-role">Caissier — Dispensaire (Pharmacie)</span> <span class="cat-role">Comptable</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Agent Administratif</span> <span class="cat-role">Ambulancier</span> <span class="cat-role">Aide-soignante</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Surveillant</span> <span class="cat-role">Assistant de Direction</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Assistant Comptable</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span>. <span class="cat-note">Chacun n’y voit que les écrans que son rôle peut ouvrir.</span></p>
+</div>
+<div class="encadre info"><span class="titre">Page d’accueil de module</span><p>Cette page présente en cartes les écrans du module que votre rôle peut ouvrir. On l’atteint par l’intitulé de la rangée dans le menu, par le fil d’Ariane ou par les raccourcis de la barre.</p></div>
+<figure class="cat-capture"><img src="../../captures/hub-rap.png" alt="Capture de l’écran Rapports &amp; Impression"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>hub-rap</code>, module RAP</p>
+</section>
+<section class="cat-fiche" id="ecran-rapports-bibliotheque">
+<div class="cat-tete">
+<h4>Bibliothèque des états</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Administration ➔ Rapports &amp; Impression ➔ Bibliothèque des états</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Catalogue de tous les états et rapports éditables par le système, avec accès direct à l’écran producteur.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Gestionnaire de Stock</span> <span class="cat-role">Caissier — Dispensaire (Pharmacie)</span> <span class="cat-role">Comptable</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Agent Administratif</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Ambulancier</span> <span class="cat-role">Aide-soignante</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Surveillant</span> <span class="cat-role">Assistant de Direction</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Assistant Comptable</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/rapports-bibliotheque.png" alt="Capture de l’écran Bibliothèque des états"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>rapports-bibliotheque</code>, module RAP</p>
+</section>
+<section class="cat-fiche" id="ecran-rapports-direction">
+<div class="cat-tete">
+<h4>États de la Direction</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Administration ➔ Rapports &amp; Impression ➔ États de la Direction</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Points de vente et de caisse par période et par axe d’analyse, avec cumuls et impression.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Assistant Comptable</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/rapports-direction.png" alt="Capture de l’écran États de la Direction"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>rapports-direction</code>, module RAP</p>
+</section>
+<section class="cat-fiche" id="ecran-rapports-generateur">
+<div class="cat-tete">
+<h4>Générateur de rapports</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Administration ➔ Rapports &amp; Impression ➔ Générateur de rapports</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Composition d’un rapport personnalisé : périmètre, période, indicateurs et mise en forme.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Comptable</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Assistant Comptable</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/rapports-generateur.png" alt="Capture de l’écran Générateur de rapports"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>rapports-generateur</code>, module RAP</p>
+</section>
+<section class="cat-fiche" id="ecran-rapports-historique">
+<div class="cat-tete">
+<h4>Historique des éditions</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Administration ➔ Rapports &amp; Impression ➔ Historique des éditions</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Journal des documents générés, imprimés et exportés, avec l’utilisateur à l’origine de l’édition.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Comptable</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Assistant Comptable</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/rapports-historique.png" alt="Capture de l’écran Historique des éditions"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>rapports-historique</code>, module RAP</p>
+</section>
+<h2 id="catalogue-systeme">Domaine Système <span class="cat-nb">(80 écrans)</span></h2>
+<h3 id="catalogue-systeme-ecrans-hors-ruban">Écrans hors ruban <span class="cat-nb">: 16 écran(s)</span></h3>
+<section class="cat-fiche" id="ecran-index">
+<div class="cat-tete">
+<h4>Connexion</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Système ➔ Accès ➔ Connexion <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> L’écran de connexion : identifiant et mot de passe personnels, propres à chaque agent. Il s’affiche à l’ouverture du poste et après une déconnexion.</p>
+<p class="cat-acces"><strong>Qui y a accès :</strong> tout utilisateur, avant ou pendant la session.</p>
+</div>
+<div class="encadre info"><span class="titre">Écran hors ruban</span><p>Cet écran ne figure pas au menu en ruban : on y arrive par un bouton d’un autre écran, par la recherche globale ou, pour les pages d’accès, à l’ouverture de session.</p></div>
+<figure class="cat-capture"><img src="../../captures/index.png" alt="Capture de l’écran Connexion"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>index</code>, module AUTH</p>
+</section>
+<section class="cat-fiche" id="ecran-auth-forgot">
+<div class="cat-tete">
+<h4>Mot de passe oublié</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Système ➔ Accès ➔ Mot de passe oublié <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> La demande de nouveau mot de passe : l’agent saisit son identifiant, la demande est transmise à l’administrateur et journalisée.</p>
+<p class="cat-acces"><strong>Qui y a accès :</strong> tout utilisateur, avant ou pendant la session.</p>
+</div>
+<div class="encadre info"><span class="titre">Écran hors ruban</span><p>Cet écran ne figure pas au menu en ruban : on y arrive par un bouton d’un autre écran, par la recherche globale ou, pour les pages d’accès, à l’ouverture de session.</p></div>
+<figure class="cat-capture"><img src="../../captures/auth-forgot.png" alt="Capture de l’écran Mot de passe oublié"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>auth-forgot</code>, module AUTH</p>
+</section>
+<section class="cat-fiche" id="ecran-auth-reset">
+<div class="cat-tete">
+<h4>Réinitialisation du mot de passe</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Système ➔ Accès ➔ Réinitialisation du mot de passe <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> La définition d’un nouveau mot de passe, selon la politique de mot de passe de la clinique.</p>
+<p class="cat-acces"><strong>Qui y a accès :</strong> tout utilisateur, avant ou pendant la session.</p>
+</div>
+<div class="encadre info"><span class="titre">Écran hors ruban</span><p>Cet écran ne figure pas au menu en ruban : on y arrive par un bouton d’un autre écran, par la recherche globale ou, pour les pages d’accès, à l’ouverture de session.</p></div>
+<figure class="cat-capture"><img src="../../captures/auth-reset.png" alt="Capture de l’écran Réinitialisation du mot de passe"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>auth-reset</code>, module AUTH</p>
+</section>
+<section class="cat-fiche" id="ecran-auth-2fa">
+<div class="cat-tete">
+<h4>Vérification en 2 étapes</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Système ➔ Accès ➔ Vérification en 2 étapes <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> La vérification en deux étapes, exigée pour les profils à privilèges élevés (administrateur, Direction).</p>
+<p class="cat-acces"><strong>Qui y a accès :</strong> tout utilisateur, avant ou pendant la session.</p>
+</div>
+<div class="encadre info"><span class="titre">Écran hors ruban</span><p>Cet écran ne figure pas au menu en ruban : on y arrive par un bouton d’un autre écran, par la recherche globale ou, pour les pages d’accès, à l’ouverture de session.</p></div>
+<figure class="cat-capture"><img src="../../captures/auth-2fa.png" alt="Capture de l’écran Vérification en 2 étapes"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>auth-2fa</code>, module AUTH</p>
+</section>
+<section class="cat-fiche" id="ecran-auth-lock">
+<div class="cat-tete">
+<h4>Écran verrouillé</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Système ➔ Accès ➔ Écran verrouillé <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> L’écran verrouillé : après quinze minutes d’inactivité, la session est suspendue sans être fermée ; le mot de passe la rouvre à l’écran quitté.</p>
+<p class="cat-acces"><strong>Qui y a accès :</strong> tout utilisateur, avant ou pendant la session.</p>
+</div>
+<div class="encadre info"><span class="titre">Écran hors ruban</span><p>Cet écran ne figure pas au menu en ruban : on y arrive par un bouton d’un autre écran, par la recherche globale ou, pour les pages d’accès, à l’ouverture de session.</p></div>
+<figure class="cat-capture"><img src="../../captures/auth-lock.png" alt="Capture de l’écran Écran verrouillé"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>auth-lock</code>, module AUTH</p>
+</section>
+<section class="cat-fiche" id="ecran-error-404">
+<div class="cat-tete">
+<h4>Page introuvable</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Système ➔ Accès ➔ Page introuvable <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> La page affichée quand l’écran demandé n’existe pas ou a été déplacé ; elle renvoie au plan du site.</p>
+<p class="cat-acces"><strong>Qui y a accès :</strong> tout utilisateur, avant ou pendant la session.</p>
+</div>
+<div class="encadre info"><span class="titre">Écran hors ruban</span><p>Page de renvoi : l’écran a été fusionné dans un autre. Il ne figure plus au menu ; une ancienne adresse ou un ancien lien y mène encore et la page indique où se trouve désormais la fonction.</p></div>
+<figure class="cat-capture"><img src="../../captures/error-404.png" alt="Capture de l’écran Page introuvable"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>error-404</code>, module AUTH</p>
+</section>
+<section class="cat-fiche" id="ecran-error-403">
+<div class="cat-tete">
+<h4>Accès refusé</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Système ➔ Accès ➔ Accès refusé <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> La page affichée quand le profil ne dispose pas du droit d’ouvrir l’écran demandé ; la tentative est journalisée.</p>
+<p class="cat-acces"><strong>Qui y a accès :</strong> tout utilisateur, avant ou pendant la session.</p>
+</div>
+<div class="encadre info"><span class="titre">Écran hors ruban</span><p>Cet écran ne figure pas au menu en ruban : on y arrive par un bouton d’un autre écran, par la recherche globale ou, pour les pages d’accès, à l’ouverture de session.</p></div>
+<figure class="cat-capture"><img src="../../captures/error-403.png" alt="Capture de l’écran Accès refusé"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>error-403</code>, module AUTH</p>
+</section>
+<section class="cat-fiche" id="ecran-aide-apropos">
+<div class="cat-tete">
+<h4>Aide &amp; À propos</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Système ➔ Aide &amp; assistance ➔ Aide &amp; À propos <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Documentation d’usage : présentation du logiciel, guide des modules et foire aux questions.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Gestionnaire de Stock</span> <span class="cat-role">Caissier — Dispensaire (Pharmacie)</span> <span class="cat-role">Comptable</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Agent Administratif</span> <span class="cat-role">Ambulancier</span> <span class="cat-role">Aide-soignante</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Surveillant</span> <span class="cat-role">Assistant de Direction</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Assistant Comptable</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span> <span class="cat-role">Responsable Bloc Opératoire</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/aide-apropos.png" alt="Capture de l’écran Aide &amp; À propos"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>aide-apropos</code>, module SUP</p>
+</section>
+<section class="cat-fiche" id="ecran-parametres-hub">
+<div class="cat-tete">
+<h4>Paramètres système</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Système ➔ Aide &amp; assistance ➔ Paramètres système <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Les écrans du système que votre profil peut ouvrir, en cartes.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Gestionnaire de Stock</span> <span class="cat-role">Caissier — Dispensaire (Pharmacie)</span> <span class="cat-role">Comptable</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Agent Administratif</span> <span class="cat-role">Ambulancier</span> <span class="cat-role">Aide-soignante</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Surveillant</span> <span class="cat-role">Assistant de Direction</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Assistant Comptable</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span> <span class="cat-role">Responsable Bloc Opératoire</span></p>
+</div>
+<div class="encadre info"><span class="titre">Écran hors ruban</span><p>Cet écran ne figure pas au menu en ruban : on y arrive par un bouton d’un autre écran, par la recherche globale ou, pour les pages d’accès, à l’ouverture de session.</p></div>
+<figure class="cat-capture"><img src="../../captures/parametres-hub.png" alt="Capture de l’écran Paramètres système"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>parametres-hub</code>, module SUP</p>
+</section>
+<section class="cat-fiche" id="ecran-contact-editeur">
+<div class="cat-tete">
+<h4>Contactez l’éditeur</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Système ➔ Aide &amp; assistance ➔ Contactez l’éditeur <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Assistance technique, suggestions d’amélioration et signalement d’anomalies.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Gestionnaire de Stock</span> <span class="cat-role">Caissier — Dispensaire (Pharmacie)</span> <span class="cat-role">Comptable</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Agent Administratif</span> <span class="cat-role">Ambulancier</span> <span class="cat-role">Aide-soignante</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Surveillant</span> <span class="cat-role">Assistant de Direction</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Assistant Comptable</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span> <span class="cat-role">Responsable Bloc Opératoire</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/contact-editeur.png" alt="Capture de l’écran Contactez l’éditeur"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>contact-editeur</code>, module SUP</p>
+</section>
+<section class="cat-fiche" id="ecran-sup-assistant">
+<div class="cat-tete">
+<h4>Assistant</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Système ➔ Aide &amp; assistance ➔ Assistant <span class="cat-hors">(hors ruban)</span></p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> <em>aucune description déclarée.</em></p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Gestionnaire de Stock</span> <span class="cat-role">Caissier — Dispensaire (Pharmacie)</span> <span class="cat-role">Comptable</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Agent Administratif</span> <span class="cat-role">Ambulancier</span> <span class="cat-role">Aide-soignante</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Surveillant</span> <span class="cat-role">Assistant de Direction</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Assistant Comptable</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span> <span class="cat-role">Responsable Bloc Opératoire</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/sup-assistant.png" alt="Capture de l’écran Assistant"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>sup-assistant</code>, module SUP</p>
+</section>
+<h2 id="catalogue-pilotage">Domaine Pilotage <span class="cat-nb">(41 écrans)</span></h2>
+<h3 id="catalogue-pilotage-pilotage-analyse">Pilotage &amp; analyse <span class="cat-nb">: PIL, 14 écran(s)</span></h3>
+<section class="cat-fiche" id="ecran-hub-pil">
+<div class="cat-tete">
+<h4>Pilotage &amp; analyse</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Pilotage ➔ Pilotage &amp; analyse ➔ page d’accueil du module</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Tous les écrans du module PIL — Pilotage &amp; analyse.</p>
+<p class="cat-acces"><strong>Qui y a accès :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Comptable</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Surveillant</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Bloc Opératoire</span>. <span class="cat-note">Chacun n’y voit que les écrans que son rôle peut ouvrir.</span></p>
+</div>
+<div class="encadre info"><span class="titre">Page d’accueil de module</span><p>Cette page présente en cartes les écrans du module que votre rôle peut ouvrir. On l’atteint par l’intitulé de la rangée dans le menu, par le fil d’Ariane ou par les raccourcis de la barre.</p></div>
+<figure class="cat-capture"><img src="../../captures/hub-pil.png" alt="Capture de l’écran Pilotage &amp; analyse"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>hub-pil</code>, module PIL</p>
+</section>
+<section class="cat-fiche" id="ecran-m4-stats-maternite">
+<div class="cat-tete">
+<h4>Statistiques maternité &amp; naissances</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Pilotage ➔ Pilotage &amp; analyse ➔ Statistiques maternité &amp; naissances</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Indicateurs DHIS2/SNIS : CPN, SP, MILDA, GAR, accouchements, PF, vaccination et mortalité.</p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Surveillant</span></p>
+<p class="cat-acces"><strong>Lecture seule :</strong> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/m4-stats-maternite.png" alt="Capture de l’écran Statistiques maternité &amp; naissances"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>m4-stats-maternite</code>, module PIL</p>
+</section>
+<h3 id="catalogue-pilotage-tableaux-de-bord-par-poste">Tableaux de bord par poste <span class="cat-nb">: DASH, 25 écran(s)</span></h3>
+<section class="cat-fiche" id="ecran-hub-dash">
+<div class="cat-tete">
+<h4>Tableaux de bord par poste</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Pilotage ➔ Tableaux de bord par poste ➔ page d’accueil du module</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> Tous les écrans du module DASH — Tableaux de bord par poste.</p>
+<p class="cat-acces"><strong>Qui y a accès :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directeur Médical</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Médecin</span> <span class="cat-role">Infirmier / Sage-femme</span> <span class="cat-role">Biologiste médical</span> <span class="cat-role">Gestionnaire de Stock</span> <span class="cat-role">Caissier — Dispensaire (Pharmacie)</span> <span class="cat-role">Comptable</span> <span class="cat-role">Réception / Accueil</span> <span class="cat-role">Agent Administratif</span> <span class="cat-role">Ambulancier</span> <span class="cat-role">Aide-soignante</span> <span class="cat-role">Technicien d’échographie</span> <span class="cat-role">Surveillant</span> <span class="cat-role">Assistant de Direction</span> <span class="cat-role">Chirurgien</span> <span class="cat-role">Anesthésiste — Réanimateur</span> <span class="cat-role">Assistant Comptable</span> <span class="cat-role">Responsable Radiologie</span> <span class="cat-role">Responsable Maternité (sage-femme)</span> <span class="cat-role">Responsable Assurance</span> <span class="cat-role">Responsable Bloc Opératoire</span>. <span class="cat-note">Chacun n’y voit que les écrans que son rôle peut ouvrir.</span></p>
+</div>
+<div class="encadre info"><span class="titre">Page d’accueil de module</span><p>Cette page présente en cartes les écrans du module que votre rôle peut ouvrir. On l’atteint par l’intitulé de la rangée dans le menu, par le fil d’Ariane ou par les raccourcis de la barre.</p></div>
+<figure class="cat-capture"><img src="../../captures/hub-dash.png" alt="Capture de l’écran Tableaux de bord par poste"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>hub-dash</code>, module DASH</p>
+</section>
+<section class="cat-fiche" id="ecran-dash-sage-femme">
+<div class="cat-tete">
+<h4>Responsable Maternité</h4>
+<p class="cat-chemin"><strong>Chemin :</strong> Pilotage ➔ Tableaux de bord par poste ➔ Responsable Maternité</p>
+<p class="cat-desc"><strong>Rôle de l’écran :</strong> <em>aucune description déclarée.</em></p>
+<p class="cat-acces"><strong>Lecture et écriture :</strong> <span class="cat-role">Administrateur système</span> <span class="cat-role">Direction / Gérance</span> <span class="cat-role">Directrice de l’Administration et des Finances (DAF)</span> <span class="cat-role">Responsable Maternité (sage-femme)</span></p>
+</div>
+
+<figure class="cat-capture"><img src="../../captures/dash-sage-femme.png" alt="Capture de l’écran Responsable Maternité"><figcaption>Capture sous le rôle <strong>Administrateur système</strong>, jeu de démonstration (noms du personnel et des patients remplacés).</figcaption></figure>
+<p class="cat-id">Identifiant technique : <code>dash-sage-femme</code>, module DASH</p>
+</section>
+
+</main>
+</body>
+</html>

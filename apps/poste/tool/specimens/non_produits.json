@@ -1,0 +1,44 @@
+[
+ {
+  "module": "M5",
+  "document": "Bon de demande de sang et carte de donneur de sang",
+  "ecran": "m5-banque-sang, m5-donneurs",
+  "raison": "Aucun rôle ne peut ouvrir ces deux écrans : aucune fiche de `parRole` de `rbac.json` ne les porte (l'administrateur non plus), alors que le manifeste les liste avec des rôles. Monté sous l'administrateur, l'écran n'affiche aucune commande (mesuré). Les registres `poches` et `donneurs` sont aussi vides au jeu livré. À signaler : écrans présents au manifeste et fermés à tous."
+ },
+ {
+  "module": "M3",
+  "document": "Fiche de demande d’examen",
+  "ecran": "m3-demande-examen",
+  "raison": "La pièce n'existe qu'à l'enregistrement d'un formulaire (patient, examens, urgence) ; sa fabrique publique prend l'état d'un formulaire validé (`PatDemandeExterne`), qui n'est pas bâti pour le spécimen."
+ },
+ {
+  "module": "M8",
+  "document": "Inventaire de caisse",
+  "ecran": "m8-operations",
+  "raison": "La pièce naît d'un formulaire à saisir (espèces comptées, agent de caisse) puis « Éditer l'inventaire » ; rien n'est saisi par l'outil, jamais un comptage inventé."
+ },
+ {
+  "module": "M8",
+  "document": "Facture à un tiers payeur",
+  "ecran": "m8-factures-tiers",
+  "raison": "Le jeu livré ne porte aucun tiers payeur ni aucune facture au tiers ; la fiche d'exemple exigerait des montants hors taxes, TVA et AIB (règles fiscales décidées par le comptable) que l'outil n'invente pas. La fabrique publique existe (`imprimerFactureTiers`)."
+ },
+ {
+  "module": "M10",
+  "document": "État du planning (Imprimer l’état)",
+  "ecran": "m10-planning",
+  "raison": "Le moteur refuse de fabriquer le PDF : `PdfTooBigPageException`, plus de 20 pages (mesuré au jeu livré). Seul « Planning de garde et de permanence » (commande « Imprimer le planning ») est produit. À signaler : l'état complet du planning dépasse la limite du gabarit."
+ },
+ {
+  "module": "SPEC",
+  "document": "Autres écrans de spécialités (agenda, consultation, statistiques)",
+  "ecran": "spec-*",
+  "raison": "Le balayage n'a trouvé aucune commande d'édition sur ces écrans (0 PDF) ; seul le compte rendu de consultation de cardiologie est produit, par sa pièce directe. Cause non établie (module en cours de portage)."
+ },
+ {
+  "module": "AUTH",
+  "document": "Code de secours de l’administrateur",
+  "ecran": "auth (installation)",
+  "raison": "Pièce secrète produite une seule fois à l'initialisation du poste, hors manifeste d'écrans ; non rejouable sans réinstaller."
+ }
+]

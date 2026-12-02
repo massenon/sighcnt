@@ -21,6 +21,7 @@ import '../validation/demande_validation.dart';
 import '../validation/validation.dart' show RefusValidation, valInstant;
 import 'besoins.dart' show RefusAchat;
 import 'commandes.dart';
+import '../numerotation/numerotation.dart' show estNumeroDefinitif, estNumeroProvisoire, numeroDefinitifDuProvisoire, numeroProvisoirePoste;
 
 /// La collection de ce lot (famille A à la mère).
 const Set<String> collectionsAchatsSynchronisees = {'commandes'};
@@ -35,7 +36,7 @@ const String codeAchatsInterditsAuMobile = 'achats_interdits_au_mobile';
 const String valFamilleCommandeStock = 'commande_stock';
 
 /// Le libellé de cette décision (centre de notifications, pastille).
-const String valLibelleCommandeStock = 'Validation d’une commande de stock gros (RG-04)';
+const String valLibelleCommandeStock = 'Validation d’une commande de stock gros';
 
 String _norme(Object? v) => '${v ?? ''}'.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
 
@@ -61,49 +62,25 @@ String? identiteSyncCommande(Map<String, Object?> f) {
 // RÉFÉRENCES
 // ---------------------------------------------------------------------------------------------------------------------------------------------------
 
-final RegExp _reProvisoire = RegExp(r'^BC-(\d{4})-P([A-Za-z0-9]+)-(\d+)$');
-final RegExp _reDefinitive = RegExp(r'^BC-(\d{4})-(\d+)$');
-
-/// Une référence `BC-AAAA-P<poste>-nnnn` : attribuée par un fileul, en attente du rang de la mère.
-bool estReferenceCommandeProvisoire(Object? r) => _reProvisoire.hasMatch('${r ?? ''}');
+/// Une référence `BC-AAAA-P<poste>-nnnn` : attribuée par un fileul, en attente du rang de la mère. Le format (préfixe, année) est celui de la série `achats.commandes` du référentiel de numérotation.
+bool estReferenceCommandeProvisoire(Object? r) => estNumeroProvisoire(serieCommande, r);
 
 /// Une référence définitive `BC-AAAA-nnnn` (celle de la mère, ou une ancienne référence valide).
-bool estReferenceCommandeDefinitive(Object? r) => _reDefinitive.hasMatch('${r ?? ''}');
+bool estReferenceCommandeDefinitive(Object? r) => estNumeroDefinitif(serieCommande, r);
+
+/// La série du référentiel de numérotation qui porte la référence d'une commande.
+const String serieCommande = 'achats.commandes';
 
 /// La référence PROVISOIRE d'une commande créée sur le poste [poste] : l'année est celle de la DATE DE LA PIÈCE (jamais une constante), le rang suit les provisoires de CE poste et de cette année
-/// déjà écrites dans [commandes] (archivées comprises). [poste] : lettres et chiffres seuls (le reste est retiré). L'année vient de la fabrique unique du lot MIL (`anneeDePiece`) ; le rang, propre à chaque poste, est le seul calcul gardé ici.
+/// déjà écrites dans [commandes] (archivées comprises). [poste] : lettres et chiffres seuls (le reste est retiré). L'année vient de la fabrique unique du lot MIL (`anneeDePiece`) ; le format, de
+/// la série du référentiel de numérotation.
 String referenceCommandeProvisoire(
-    {required Object? date, required String poste, required Iterable<Map<String, Object?>> commandes, required DateTime maintenant}) {
-  final p = poste.replaceAll(RegExp(r'[^A-Za-z0-9]'), '').toUpperCase();
-  final cle = p.isEmpty ? 'X' : p;
-  final an = anneeDePiece(date, maintenant);
-  var max = 0;
-  for (final c in commandes) {
-    final m = _reProvisoire.firstMatch('${c['reference'] ?? ''}');
-    if (m != null && m.group(1) == '$an' && m.group(2) == cle) {
-      final n = int.parse(m.group(3)!);
-      if (n > max) max = n;
-    }
-  }
-  return 'BC-$an-P$cle-${(max + 1).toString().padLeft(4, '0')}';
-}
+        {required Object? date, required String poste, required Iterable<Map<String, Object?>> commandes, required DateTime maintenant}) =>
+    numeroProvisoirePoste(serieCommande, date: date, annee: anneeDePiece(date, maintenant), poste: poste, existants: commandes);
 
 /// LA MÈRE : le rang DÉFINITIF de la commande dont la référence provisoire est [provisoire]. L'année est celle de la provisoire (l'année de la pièce) ; le rang est le plus grand rang DÉFINITIF de
 /// cette année parmi [referencesExistantes], plus un (les provisoires ne comptent pas). `null` si [provisoire] n'en est pas une (une référence définitive ne se réécrit jamais).
-String? referenceCommandeDefinitive(String provisoire, Iterable<String> referencesExistantes) {
-  final m = _reProvisoire.firstMatch(provisoire);
-  if (m == null) return null;
-  final an = m.group(1)!;
-  var max = 0;
-  for (final r in referencesExistantes) {
-    final d = _reDefinitive.firstMatch(r);
-    if (d != null && d.group(1) == an) {
-      final n = int.parse(d.group(2)!);
-      if (n > max) max = n;
-    }
-  }
-  return 'BC-$an-${(max + 1).toString().padLeft(4, '0')}';
-}
+String? referenceCommandeDefinitive(String provisoire, Iterable<String> referencesExistantes) => numeroDefinitifDuProvisoire(serieCommande, provisoire, referencesExistantes);
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------
 // REJEU À LA MÈRE : UNE VALIDATION NE S'ÉCRIT PAS DIRECTEMENT
@@ -126,7 +103,7 @@ bool _validee(Map<String, Object?>? c) =>
 RefusRejeuCommande? refusRejeuReferenceCommande(Map<String, Object?>? avant, Map<String, Object?> apres) {
   if (avant != null && estReferenceCommandeDefinitive(avant['reference']) && '${apres['reference'] ?? ''}' != '${avant['reference']}') {
     return RefusRejeuCommande('COMMANDE_REFERENCE_FIGEE', 'La référence ${avant['reference']} de la commande est définitive : elle ne se réécrit pas (écriture reçue : « ${apres['reference'] ?? ''} »).',
-        'Laisser la référence que la mère a attribuée ; une correction passe par une nouvelle commande, l\'ancienne s\'archive (RG-14).');
+        'Laisser la référence que la mère a attribuée ; une correction passe par une nouvelle commande, l\'ancienne s\'archive.');
   }
   return null;
 }
@@ -145,7 +122,7 @@ RefusRejeuCommande? refusRejeuValidationCommande(Map<String, Object?>? avant, Ma
   }
   final valide = statutsCommandeValides.contains(apres['statutCommande']) || '${apres['valideePar'] ?? ''}'.isNotEmpty;
   if (valide) {
-    return RefusRejeuCommande('COMMANDE_VALIDATION_DIRECTE', 'Commande $ref : une validation écrite directement sur la fiche par un autre poste est REFUSÉE au rejeu (RG-04).',
+    return RefusRejeuCommande('COMMANDE_VALIDATION_DIRECTE', 'Commande $ref : une validation écrite directement sur la fiche par un autre poste est REFUSÉE au rejeu.',
         'Prendre la décision par le geste « Valider une commande de stock gros » : elle est signée, déposée à la mère, qui l\'applique après avoir refait les contrôles.');
   }
   return null;

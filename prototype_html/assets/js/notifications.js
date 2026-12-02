@@ -145,7 +145,7 @@
               priorite: p.stock <= 0 ? 'critique' : 'important',
               titre: p.designation + ' : ' + C.num(p.stock) + ' en stock',
               detail: 'Seuil d’alerte fixé à ' + C.num(p.seuilAlerte) + '. Établir un bon '
-                + 'de commande, validation de la Direction requise (RG-04).',
+                + 'de commande, validation de la Direction requise.',
               lien: 'm6-alertes',
               postes: lst('stock', 'da').concat(rolesGeste('poste_pharmacie'), rolesGeste('poste_caisse')),
             };
@@ -169,7 +169,7 @@
                 : 'Péremption proche : ' + (l.produit || l.numero),
               detail: x.st === 'perime'
                 ? 'À sortir du rayon et à déclarer en perte.'
-                : 'Appliquer le principe FEFO (RG-05).',
+                : 'Appliquer le principe FEFO.',
               lien: 'm6-lots',
               postes: lst('stock', 'laborantin').concat(rolesGeste('poste_pharmacie'), rolesGeste('poste_caisse')),
             };
@@ -379,7 +379,7 @@
     {
       code: 'a_valider_ecritures', categorie: 'metier', domaine: 'À valider',
       /* Une PIÈCE comptable en brouillon (deux lignes de même numéro) compte
-         pour une : le comptable valide des pièces, pas des lignes (RG-10). */
+         pour une : le comptable valide des pièces, pas des lignes. */
       lire: function () {
         var vues = {};
         return S.collection('ecritures').active()
@@ -569,9 +569,9 @@
 
   var LIBELLES_GROUPE = {
     stock_seuil: ['article(s) sous leur seuil d’alerte',
-      'Établir un bon de commande, validation de la Direction requise (RG-04).'],
+      'Établir un bon de commande, validation de la Direction requise.'],
     lots_peremption: ['lot(s) périmés ou proches de la péremption',
-      'Appliquer le principe FEFO (RG-05) et déclarer les pertes constatées.'],
+      'Appliquer le principe FEFO et déclarer les pertes constatées.'],
     prix_manquant: ['prestation(s) sans prix attendue(s) à la caisse',
       'Poser le prix (« Tarifs et prix » ou « Changer le prix d’achat ») : les pièces en attente se valorisent à leur date.'],
     mecef_rejet: ['facture(s) rejetée(s) par la MECeF',
@@ -589,7 +589,7 @@
     a_valider_besoins: ['bon(s) de besoins à valider', 'Arbitrer chaque bon : validé, complément demandé ou rejeté avec son motif.'],
     produits_a_valoriser: ['produit(s) à valoriser', 'Proposer le premier prix d’achat de chaque article (« Tarifs et prix », onglet Produits) : la Directrice Administrative décide.'],
     prix_a_valider: ['lot(s) de changements de prix à valider', 'Décider chaque changement (Oui ou Non) à « Tarifs et prix », onglet Alertes.'],
-    a_valider_ecritures: ['pièce(s) comptable(s) en brouillon', 'Contrôler l’équilibre (RG-10) puis valider.'],
+    a_valider_ecritures: ['pièce(s) comptable(s) en brouillon', 'Contrôler l’équilibre puis valider.'],
     plan_retard: ['action(s) du plan annuel en retard', 'Réaliser chaque action ou la replanifier : l’alerte retombe d’elle-même.'],
     poste: ['notification(s) de poste', 'À consulter dans les écrans concernés.'],
   };

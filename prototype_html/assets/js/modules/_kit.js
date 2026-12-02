@@ -17,6 +17,25 @@
 
   function A() { return global.SIGH.app; }
 
+  /* --- Accord français des libellés d'entité (« Nouvelle consultation », « Toutes les visites »). Même liste que `apps/poste/lib/kit/accord.dart` : l'article se choisit sur le premier mot de l'entité. */
+  var FEMININS = ['situation', 'convention', 'consultation', 'facture', 'compagnie', 'demande', 'fiche', 'déclaration', 'intervention', 'immobilisation', 'grossesse',
+    'naissance', 'relance', 'réunion', 'urgence', 'unité', 'analyse', 'admission', 'avance', 'pièce', 'variable', 'nature', 'identité', 'vacation',
+    'écriture', 'ordonnance', 'prescription', 'commande', 'livraison', 'ligne', 'sortie', 'entrée', 'échéance', 'dépense', 'recette', 'prime', 'sanction',
+    'couverture', 'ambulance', 'cpa', 'check-liste', 'contre-référence', 'catégorie', 'zone', 'famille',
+    'évaluation', 'alerte', 'poche', 'transfusion', 'chambre', 'visite', 'obligation', 'garantie', 'tâche', 'opération', 'pathologie', 'spécialité'];
+  function entiteFeminine(entite) {
+    var mot = String(entite || '').trim().toLowerCase().split(/[\s’']+/)[0];
+    return FEMININS.indexOf(mot) >= 0 || FEMININS.indexOf(mot.split('-')[0]) >= 0;
+  }
+  function nouvelleEntite(entite) {
+    if (entiteFeminine(entite)) return 'Nouvelle ' + entite;
+    return (/^[aeiouyéèêàâîïôû]/i.test(String(entite).trim()) ? 'Nouvel ' : 'Nouveau ') + entite;
+  }
+  function entiteCreee(entite) { return nouvelleEntite(entite) + (entiteFeminine(entite) ? ' créée.' : ' créé.'); }
+  function tousLesEntites(entite, pluriel) { return (entiteFeminine(entite) ? 'Toutes' : 'Tous') + ' les ' + pluriel; }
+  function rechercherEntite(entite) { return 'Rechercher ' + (entiteFeminine(entite) ? 'une' : 'un') + ' ' + entite + '…'; }
+  function aucuneEntiteEnregistree(entite) { return entiteFeminine(entite) ? 'Aucune ' + entite + ' enregistrée.' : 'Aucun ' + entite + ' enregistré.'; }
+
   /* --- Boutons usuels ------------------------------------------------------ */
   function btn(label, opts) {
     opts = opts || {};
@@ -330,7 +349,7 @@
         U.confirm({
           title: 'Valider « ' + e.libelle + ' »',
           message: 'La validation atteste que cet élément a été vérifié par un profil habilité (' + e.profil + '). Elle est <strong>journalisée</strong> '
-            + '(RG-12), ne modifie aucune valeur, et toute modification ultérieure le remettra à valider.',
+            + ', ne modifie aucune valeur, et toute modification ultérieure le remettra à valider.',
           confirmLabel: 'Valider',
         }).then(function (ok) {
           if (!ok) return;
@@ -478,7 +497,7 @@
         var isEdit = !!record;
         var f = U.form(typeof cfg.fields === 'function' ? cfg.fields(record) : cfg.fields, record || (cfg.onCreate ? cfg.onCreate() : {}));
         var m = U.modal({
-          title: (isEdit ? 'Modifier ' : 'Nouveau ') + (isEdit ? 'l’enregistrement' : cfg.entite),
+          title: isEdit ? 'Modifier l’enregistrement' : nouvelleEntite(cfg.entite),
           subtitle: isEdit ? (record.code || record.reference || record.numero || record.id) : 'Les champs marqués d’un astérisque sont obligatoires.',
           size: cfg.formSize || 'lg',
           body: f,
@@ -506,7 +525,7 @@
                   var suite = null;
                   if (!isEdit && cfg.apresCreation) { try { suite = cfg.apresCreation(res.record); } catch (e) { console.error('[SIGH] apresCreation ' + cfg.collection + ' :', e); } }
                   m.close(); refresh();
-                  U.toast(isEdit ? 'Modifications enregistrées.' : 'Nouveau ' + cfg.entite + ' créé.', {
+                  U.toast(isEdit ? 'Modifications enregistrées.' : entiteCreee(cfg.entite), {
                     type: 'success', undo: annulable(res.undo),
                     detail: [res.record.code || res.record.reference || res.record.numero || null, suite].filter(Boolean).join(' : ') || null,
                   });
@@ -667,12 +686,12 @@
           /* Les archives se cochent aussi (pour les sortir) ; elles n'ont pas d'action de groupe. */
           selectable: cfg.selectable,
           exportName: cfg.collection,
-          searchPlaceholder: 'Rechercher un ' + cfg.entite + '…',
+          searchPlaceholder: rechercherEntite(cfg.entite),
           /* `recherche: { extra(r), indice(q) }` : ce que la recherche lit EN PLUS des colonnes (le texte extrait d'une pièce numérisée), et ce qu'elle ne lit pas. */
           searchExtra: cfg.recherche && cfg.recherche.extra ? cfg.recherche.extra : null,
           indiceRecherche: cfg.recherche && cfg.recherche.indice ? cfg.recherche.indice : null,
           noteRecherche: cfg.recherche && cfg.recherche.note ? cfg.recherche.note : null,
-          emptyMessage: archived ? 'Aucun enregistrement archivé.' : 'Aucun ' + cfg.entite + ' enregistré.',
+          emptyMessage: archived ? 'Aucun enregistrement archivé.' : aucuneEntiteEnregistree(cfg.entite),
           emptyHint: (archived || cfg.readonly) ? null : 'Utiliser le bouton « Nouveau » pour créer le premier enregistrement.',
           onRowClick: openDetail,
           defaultSort: cfg.defaultSort, defaultDir: cfg.defaultDir,
@@ -746,7 +765,7 @@
          Un agenda qui empile les rendez-vous honorés cesse d’être un agenda :
          ce qu’on y cherche, c’est ce qui reste à faire. Le filtre ne porte
          QUE sur l’onglet principal — les archivés gardent leur vue entière,
-         et RIEN N’EST RETIRÉ de la collection (RG-14 : un rendez-vous honoré
+         et RIEN N’EST RETIRÉ de la collection (un rendez-vous honoré
          EST la consultation, l’archiver effacerait l’acte). */
       function filtreBase(r) {
         /* `exerciceChamp` : l'écran SUIT l'exercice choisi à la barre supérieure (arbitrage du 05/11/2026). Le choix ne fait que filtrer ce qu'on lit. */
@@ -786,7 +805,7 @@
 
       /* --- Onglets ----------------------------------------------------------*/
       var onglets = [{
-        id: 'liste', label: cfg.tabLabel || ('Tous les ' + cfg.entiteP),
+        id: 'liste', label: cfg.tabLabel || tousLesEntites(cfg.entite, cfg.entiteP),
         badge: col.active().filter(filtreBase).length,
         render: function () {
           var t = makeTable(function () {
@@ -1030,6 +1049,87 @@
    * là où `kit.crud()` ne s'applique pas. Complète `actionsLigne` : ensemble,
    * les deux donnent un CRUD entier à un tableau existant.
    */
+  /* ==========================================================================
+   * UN SIGLE N'EST PLUS ENREGISTRÉ SANS COMPARAISON (lot PETITES-CORR, étape 6)
+   * --------------------------------------------------------------------------
+   * La règle est UNIQUE : un sigle (ou un code court) se compare à TOUT l'existant, actif ET archivé (la série du registre papier lui appartient,
+   * RG-14). Même sigle, même nom et même sens (direction, secteur, type) : DOUBLON, refus nommé SIGLE_DOUBLON. Même sigle, élément différent :
+   * COLLISION, l'enregistrement ne bloque pas, l'utilisateur est informé et le sigle libre suivant (SIGLE-n) est attribué. Un sigle inchangé à la
+   * modification n'est pas réexaminé. Aucune pièce déjà délivrée n'est renumérotée.
+   * ======================================================================== */
+  var SIGLE = {
+    norm: function (s) { return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '').toUpperCase(); },
+    libelle: function (s) {
+      return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+        .replace(/[’'`.,;:!?()«»"–—-]/g, ' ').replace(/\s+/g, ' ').trim();
+    },
+  };
+
+  /* Verdict d'un candidat contre `items` (actifs et archivés) ; `ignorerId` écarte la fiche en cours de modification. */
+  function sigleVerdict(items, cand, spec, ignorerId) {
+    var autres = items.filter(function (it) { return it.id !== ignorerId; });
+    var s = SIGLE.norm(cand[spec.champ]);
+    var pris = {};
+    autres.forEach(function (it) { pris[SIGLE.norm(it[spec.champ])] = it; });
+    var famille = autres.filter(function (it) {
+      var n = SIGLE.norm(it[spec.champ]);
+      return n === s || (n.indexOf(s + '-') === 0 && /^\d+$/.test(n.slice(s.length + 1)));
+    });
+    var dup = famille.filter(function (it) {
+      return SIGLE.libelle(it[spec.nom]) === SIGLE.libelle(cand[spec.nom])
+        && (!spec.sens || SIGLE.libelle(it[spec.sens]) === SIGLE.libelle(cand[spec.sens]));
+    })[0];
+    if (dup) return { verdict: 'doublon', avec: dup };
+    if (!pris[s]) return { verdict: 'libre' };
+    var n = 1;
+    while (pris[s + '-' + n]) n++;
+    return { verdict: 'collision', avec: pris[s], sigle: String(cand[spec.champ]).trim() + '-' + n };
+  }
+
+  /* Le contrôle `avant` de K.creer et K.actionsLigne : refuse un doublon en le disant, informe d'une collision et attribue le sigle suivant libre. */
+  function avantSigleUnique(col, spec) {
+    return function (v, prev) {
+      if (prev && SIGLE.norm(prev[spec.champ]) === SIGLE.norm(v[spec.champ])) return true;
+      var r = sigleVerdict(col.all(), v, spec, prev ? prev.id : null);
+      if (r.verdict === 'libre') return true;
+      if (r.verdict === 'doublon') {
+        U.toast('Ce sigle existe déjà pour le même élément (« ' + r.avec[spec.nom] + ' »).', {
+          type: 'error', detail: 'SIGLE_DOUBLON. Modifiez la fiche existante ou archivez-la.' });
+        try { S.journaliserAcces({ action: 'Refus SIGLE_DOUBLON', module: spec.module || 'CFG', entite: spec.entite || 'sigle', reference: String(v[spec.champ]) }); } catch (e) { /* le refus est déjà dit */ }
+        return false;
+      }
+      var ancien = String(v[spec.champ]).trim();
+      v[spec.champ] = r.sigle;
+      U.toast('Le sigle ' + ancien + ' est déjà utilisé par « ' + r.avec[spec.nom] + ' » : ce nouvel élément reçoit le sigle ' + r.sigle + '.', { type: 'info' });
+      try { S.journaliserAcces({ action: 'Sigle suivant attribué', module: spec.module || 'CFG', entite: spec.entite || 'sigle', reference: r.sigle }); } catch (e) { /* idem */ }
+      return true;
+    };
+  }
+
+  /* Le plan de résolution des collisions DÉJÀ présentes : dans un groupe de même sigle, un élément DÉJÀ UTILISÉ par une pièce délivrée garde le sien ;
+     s'il n'y en a aucun, le premier le garde ; les autres reçoivent SIGLE-n. Plusieurs éléments utilisés dans un groupe : on n'y touche pas, on informe. */
+  function sigleResolution(items, spec, utilise) {
+    var groupes = {};
+    items.forEach(function (it) { (groupes[SIGLE.norm(it[spec.champ])] = groupes[SIGLE.norm(it[spec.champ])] || []).push(it); });
+    var pris = {};
+    items.forEach(function (it) { pris[SIGLE.norm(it[spec.champ])] = true; });
+    var plan = [], laisses = [];
+    Object.keys(groupes).forEach(function (k) {
+      var g = groupes[k];
+      if (g.length < 2) return;
+      var servis = g.filter(utilise);
+      if (servis.length > 1) { laisses.push({ sigle: g[0][spec.champ], elements: g }); return; }
+      var garde = servis[0] || g[0];
+      g.filter(function (it) { return it !== garde; }).forEach(function (it) {
+        var n = 1;
+        while (pris[k + '-' + n]) n++;
+        pris[k + '-' + n] = true;
+        plan.push({ id: it.id, nom: it[spec.nom], de: it[spec.champ], vers: String(it[spec.champ]).trim() + '-' + n });
+      });
+    });
+    return { plan: plan, laisses: laisses };
+  }
+
   function creer(col, champs, opts) {
     opts = opts || {};
     if (!droits(opts.module).editer) return null;
@@ -1116,7 +1216,7 @@
         actes.push(iconBtn('archive', 'Archiver', function () {
           U.confirm({
             title: 'Archiver cet enregistrement ?',
-            message: 'Archivage logique (RG-14) : la donnée reste consultable et l’opération est annulable.',
+            message: 'Archivage logique : la donnée reste consultable et l’opération est annulable.',
             confirmLabel: 'Archiver', danger: true, requireMotif: true,
           }).then(function (rep) {
             if (!rep) return;
@@ -1520,7 +1620,7 @@
   }
 
   /* LES GROUPES DE CARTES DE « PARAMÈTRES SYSTÈME » (arbitrage du 05/11/2026) : un groupe par module (titre + cartes en flex qui passent à la ligne), la
-     matière venant de `N.treeParametres(role, domaines)` : déjà filtrée par les droits, donc jamais une carte vers un écran interdit (RG-13). */
+     matière venant de `N.treeParametres(role, domaines)` : déjà filtrée par les droits, donc jamais une carte vers un écran interdit. */
   function groupesCartes(arbre) {
     var hote = el('div.space-y-5');
     arbre.forEach(function (d) {
@@ -1817,7 +1917,7 @@
          ailleurs : un formulaire nu au milieu d'une page n'a ni titre, ni
          bord, et ne se distingue pas de ce qui l'entoure. */
       principal.appendChild(U2.card(
-        edition ? (cfg.titreEdition || 'Modifier la fiche') : (cfg.titreCarte || ('Nouveau ' + cfg.entite)),
+        edition ? (cfg.titreEdition || 'Modifier la fiche') : (cfg.titreCarte || nouvelleEntite(cfg.entite)),
         f));
 
       if (cfg.apresFormulaire) {
@@ -1926,6 +2026,7 @@
     pageFormulaire: pageFormulaire, groupesCartes: groupesCartes, actionsPageFormulaire: actionsPageFormulaire,
     droits: droits, bandeauLectureSeule: bandeauLectureSeule,
     modifier: modifier, actionsLigne: actionsLigne, creer: creer,
+    avantSigleUnique: avantSigleUnique, sigleVerdict: sigleVerdict, sigleResolution: sigleResolution,
     dash: dash, charts: charts, ranking: ranking, miniTable: miniTable,
     bandeauPremierRegard: bandeauPremierRegard, parcours: parcours,
     shortcuts: shortcuts, parMois: parMois, repartition: repartition,

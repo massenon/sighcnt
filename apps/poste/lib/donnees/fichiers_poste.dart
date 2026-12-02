@@ -13,6 +13,13 @@ import 'ocr_poste.dart';
 /// Le fichier vit sur le disque du poste, hors du magasin ([StockageFichiers] : `<aa>/<sha256>.<ext>`, chiffré au repos avec la clé du poste, empreinte recalculée à chaque
 /// lecture) ; la fiche ne garde que ses métadonnées. TOUTES les règles sont celles du domaine (`packages/domaine/lib/src/fichiers`, vecteurs tirés de la maquette) : ce service ne
 /// décide rien, il enchaîne les gestes, journalise (RG-12) et range. Aucun appel réseau : un poste autonome, sans mère, dépose, lit et télécharge sans erreur.
+///
+/// COEXISTENCE AVEC SIGH-CBG (parité du 29/11/2026, décision de conception à valider) : CBG range un fichier chez la MÈRE seule (`ServiceFichiers` de CBG, champ `scan`, `PanneauScan`, versions
+/// `scansAnterieurs`) ; CNT garde SON architecture, plus sûre hors ligne : le fichier vit sur le disque de CHAQUE poste (empreinte vérifiée), le binaire voyage à part vers la mère
+/// (`ServiceFichiers` de `sync/service_fichiers.dart`, nom du service de transfert de CNT), le champ de la fiche est `fichier` (objet : empreinte, taille, nom normalisé) et les pièces retirées
+/// restent dans `fichiersRetires` (RG-14). Les deux champs sont ÉQUIVALENTS (`scan` de CBG = `fichier` de CNT) ; aucune fiche de CNT ne porte `scan`, donc AUCUNE migration n'est à écrire et
+/// le panneau de CBG n'est pas porté (la carte de la pièce, `CartePieceNumerisee`, en tient lieu). Ce que CBG ajoute et que CNT a repris ici : le type « Autres » avec titre obligatoire et les
+/// droits de lecture par CATÉGORIES SENSIBLES du type (`fichiers_categories.dart`, `peutLireType` : aucun nom de rôle).
 
 /// Ce que rend un geste : réussi (avec ce qu'il a produit et de quoi l'annuler), ou REFUSÉ en nommant (code, motif, geste).
 class ResultatFichier {
@@ -90,6 +97,15 @@ class FichiersPoste extends ChangeNotifier {
 
   /// La lecture OCR des scans (lot OCR-prep), posée par [OcrPoste] à sa création ; `null` : aucun service de lecture, la recherche ne lit que la couche texte.
   OcrPoste? ocr;
+
+  /// QUI LIT UN TYPE DE DOCUMENT du dossier patient : décidé par les CATÉGORIES SENSIBLES du type (`docCategoriesDesTypes`) et la matrice en force (fiche RBAC), posé par `main`.
+  /// Aucun nom de rôle. `null` : poste sans matrice (un test nu), la règle de zone du jeu de la maquette (`docPeutVoir`) sert de repli.
+  bool Function(String role, Object? type)? lecteurType;
+
+  bool peutLireType(String role, Object? type) {
+    final f = lecteurType;
+    return f != null ? f(role, type) : docPeutVoir('$type', role).autorise;
+  }
 
   static final Expando<FichiersPoste> _installes = Expando<FichiersPoste>('FichiersPoste');
 
@@ -229,7 +245,7 @@ class FichiersPoste extends ChangeNotifier {
     final fiche = col.parId(ficheId);
     if (fiche == null) return _refus('FICHE_INTROUVABLE', 'la fiche n’existe pas', 'Rouvrir la fiche depuis le registre.');
     final type = famille == 'patient' ? '${fiche['type']}' : null;
-    final refusDroit = fichierRefusDroit(role: role, famille: famille, geste: 'editer', type: type, droitEcran: droit);
+    final refusDroit = fichierRefusDroit(role: role, famille: famille, geste: 'editer', type: type, droitEcran: droit, peutLire: peutLireType);
     if (refusDroit != null) return ResultatFichier.refus(refusDroit);
     if (fiche['statut'] == 'archive') return _refus('FICHE_ARCHIVEE', 'la fiche est archivée', 'Restaurer la fiche avant d’y déposer une pièce.');
     final r = await _ranger(famille: famille, nom: nom, mime: mime, octets: octets, type: type, fiches: col.toutes, ficheCourante: fiche, portee: portee, confirmerAutre: confirmerAutre);
@@ -270,7 +286,7 @@ class FichiersPoste extends ChangeNotifier {
       {required FicheDoc fiche, required String nom, String mime = '', required Uint8List octets, required String role, required Droit droit, Future<bool> Function(FicheDoc autre)? confirmerAutre}) async {
     final col = magasin.collection('documentsPatient');
     final type = '${fiche['type']}';
-    final refusDroit = fichierRefusDroit(role: role, famille: 'patient', geste: 'editer', type: type, droitEcran: droit);
+    final refusDroit = fichierRefusDroit(role: role, famille: 'patient', geste: 'editer', type: type, droitEcran: droit, peutLire: peutLireType);
     if (refusDroit != null) return ResultatFichier.refus(refusDroit);
     final r = await _ranger(
         famille: 'patient',
@@ -321,7 +337,7 @@ class FichiersPoste extends ChangeNotifier {
     final fiche = col.parId(ficheId);
     if (fiche == null) return _refus('FICHE_INTROUVABLE', 'la fiche n’existe pas', 'Rouvrir la fiche depuis le registre.');
     final type = famille == 'patient' ? '${fiche['type']}' : null;
-    final refusDroit = fichierRefusDroit(role: role, famille: famille, geste: 'annuler', type: type, droitEcran: droit);
+    final refusDroit = fichierRefusDroit(role: role, famille: famille, geste: 'annuler', type: type, droitEcran: droit, peutLire: peutLireType);
     if (refusDroit != null) {
       return ResultatFichier.refus(RefusFichier(refusDroit.code, refusDroit.motif.replaceFirst('déposer', 'retirer une pièce'), refusDroit.geste));
     }
@@ -354,7 +370,7 @@ class FichiersPoste extends ChangeNotifier {
     final x = fichierDe(fiche);
     if (x == null) return _refus('SANS_PIECE', 'cette fiche ne porte aucun fichier', 'Déposer d’abord le scan.');
     final type = famille == 'patient' ? '${fiche['type']}' : null;
-    final refusDroit = fichierRefusDroit(role: role, famille: famille, geste: 'voir', type: type, droitEcran: droit);
+    final refusDroit = fichierRefusDroit(role: role, famille: famille, geste: 'voir', type: type, droitEcran: droit, peutLire: peutLireType);
     if (refusDroit != null) return ResultatFichier.refus(refusDroit);
     final sha = '${x['sha256']}';
     final Uint8List octets;
@@ -381,7 +397,7 @@ class FichiersPoste extends ChangeNotifier {
     final x = fichierDe(fiche);
     if (x == null) return EtatFichierPoste.sansFichier;
     final type = famille == 'patient' ? '${fiche['type']}' : null;
-    final zoneOk = famille != 'patient' || docPeutVoir(type, role).autorise;
+    final zoneOk = famille != 'patient' || peutLireType(role, type);
     final e = await stockage.etat('${x['sha256']}');
     final bool? copie = switch (e) { EtatLocalFichier.present => true, EtatLocalFichier.altere => false, EtatLocalFichier.absent => null };
     return fichierEtatPoste(referenceParFiche: true, copieLocale: copie, mereJoignable: transfert?.mereJoignable ?? false, zoneAutorisee: zoneOk);

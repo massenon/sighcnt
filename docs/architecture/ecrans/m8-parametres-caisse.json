@@ -1,0 +1,39 @@
+{
+ "id": "m8-parametres-caisse",
+ "module": "M8",
+ "domaine": "Financier",
+ "libelleManifeste": "Paramètres de caisse",
+ "acces": "ouvert",
+ "titre": "Paramètres de caisse",
+ "description": "Coupures du franc CFA, fond fixe, seuils d’écart et de liquidité, comptes de la caisse, sessions obligatoires.",
+ "fil": [
+  "Accueil",
+  "Financier",
+  "Facturation & Caisse",
+  "Paramètres de caisse"
+ ],
+ "actions": [
+  "Tableau de bord facturation",
+  "Nouvelle facture",
+  "Facturation & Caisse"
+ ],
+ "regle": [],
+ "onglets": [],
+ "kpis": [
+  "Coupures"
+ ],
+ "cartes": [],
+ "tableaux": [
+  "Coupures du franc CFA",
+  "Réglages de la caisse"
+ ],
+ "commandes": [
+  "Ajouter une coupure",
+  "Modifier",
+  "Archiver",
+  "Restaurer"
+ ],
+ "champs": [],
+ "nbTableaux": 2,
+ "nbKpis": 1
+}

@@ -14,7 +14,7 @@ import 'parite/extracteur.dart';
 /// `m3-rapport` : l'écran rejoue les vecteurs du second lot (`hospitalisation2.json`, groupe `rapport`, tiré de l'écran réel piloté dans Chrome par
 /// `prototype_html/build/vecteurs-hospitalisation2.js`). E380 : la référence `RAP-` suit le registre.
 final v = dico(lireVecteurs('hospitalisation2.json')['rapport']);
-final soignants = liste(jsonDecode(File('assets/donnees/jeu/soignants.json').readAsStringSync()));
+final soignants = liste(jsonDecode(File('test/fixtures/jeu_demo/soignants.json').readAsStringSync()));
 
 /// Les trois patients du vecteur, avec les champs que la maquette recopie sur le rapport (âge calculé depuis la naissance relevée).
 final patients = [
@@ -76,7 +76,7 @@ void main() {
     expect(find.text('Examens paracliniques'), findsNothing);
   });
 
-  cas('rapport : la référence suit le REGISTRE (E380), l\'identité est recopiée du patient et un formulaire vide est refusé', (t) async {
+  cas('rapport : la référence suit le REGISTRE, l\'identité est recopiée du patient et un formulaire vide est refusé', (t) async {
     final m = magasin();
     await ouvrir(t, m, 'm3-rapport');
     await toucher(t, find.text('Nouveau rapport'));
@@ -103,7 +103,7 @@ void main() {
     expect(find.text('Rapport médical créé.'), findsOneWidget);
   });
 
-  cas('rapport : modifier ne touche que les champs du formulaire — référence conservée, identité d\'origine gardée (E381)', (t) async {
+  cas('rapport : modifier ne touche que les champs du formulaire — référence conservée, identité d\'origine gardée', (t) async {
     final m = magasin();
     await ouvrir(t, m, 'm3-rapport');
     await toucher(t, find.byTooltip('Modifier').at(1)); // RAP-0001
@@ -129,7 +129,7 @@ void main() {
     expect(find.textContaining('Le Médecin traitant'), findsWidgets);
   });
 
-  cas('rapport : l\'archivage est annulable (RG-14)', (t) async {
+  cas('rapport : l\'archivage est annulable', (t) async {
     final m = magasin();
     await ouvrir(t, m, 'm3-rapport');
     await toucher(t, find.byTooltip('Archiver').at(2)); // RAP-0002

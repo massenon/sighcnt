@@ -337,7 +337,9 @@ Future<void> _ouvrirReglage(
   if (o.estFileul()) {
     // Un FILEUL lit le réglage de la clinique, il ne le pose pas : la commande d'enregistrement est ABSENTE (jamais grisée), l'état de réception se DIT.
     final recu = o.reglageRecu;
-    final texte = !recu
+    final texte = !recu && o.defautDePoste
+        ? 'Aucun réglage de la clinique n’est encore reçu : par défaut, la lecture des scans est active sur ce poste parce que le moteur Tesseract y est installé. Le réglage se pose sur le poste mère.'
+        : !recu
         ? '${ocrRaisonReglageNonRecu[0].toUpperCase()}${ocrRaisonReglageNonRecu.substring(1)} : tant qu\u2019il n\u2019est pas arrivé, aucune lecture ne part de ce poste.'
         : 'Réglage de la clinique, reçu de le poste mère : lecture des scans ${r.actif ? 'activée' : 'désactivée'}, moteur ${r.moteur ?? 'non choisi'}${r.moteur != null ? (o.moteurs.containsKey(r.moteur) ? ' (installé sur ce poste)' : ' (non installé sur ce poste)') : ''}, langue ${r.langue}, délai ${(r.delaiMs / 1000).round()} s. Il se règle sur le poste mère.';
     await afficherModale<void>(context,
@@ -366,8 +368,8 @@ Future<void> _ouvrirReglage(
                       children: [
                         NoteSigh(
                             o.moteurInstalle
-                                ? 'Réglage de la clinique : il est posé ici (poste mère) et reçu des autres postes. La lecture des scans est désactivée par défaut (à valider par la Direction). Le texte lu par machine est toujours marqué « à vérifier ».'
-                                : '${ocrRaisonSansMoteur[0].toUpperCase()}${ocrRaisonSansMoteur.substring(1)}. Il n’y a rien à activer tant qu’un moteur n’est pas installé : la Direction a décidé de choisir le moteur après un essai sur trois vrais scans.',
+                                ? 'Réglage de la clinique : il est posé ici (poste mère) et reçu des autres postes. ${o.defautDePoste ? 'Aucun réglage n’est posé : par défaut (à valider par la Direction), la lecture est active parce que le moteur Tesseract est installé sur ce poste ; enregistrer ci-dessous la rend explicite ou la désactive. ' : ''}Le texte lu par machine est toujours marqué « à vérifier ».'
+                                : '${ocrRaisonSansMoteur[0].toUpperCase()}${ocrRaisonSansMoteur.substring(1)}. Il n’y a rien à activer tant qu’un moteur n’est pas installé${o.raisonMoteur.isEmpty ? '' : ' (${o.raisonMoteur})'}. Aucun texte n’est jamais inventé : sans moteur, les scans restent sans texte lu.',
                             key: const Key('ocr:reglage-note')),
                         const SizedBox(height: 12),
                         Row(children: [

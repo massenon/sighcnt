@@ -14,7 +14,23 @@ import 'aide_polices.dart';
 /// et les adresses AUSSITÔT, sans redémarrage.
 final donnees = DonneesNavigation.depuisDossier();
 
-Magasin jeu() => Magasin.depuisDossier(['rbac', 'modulesActifs', 'audit', 'poches', 'donneurs', 'produits', 'lots', 'demandesAnalyses', 'examensLabo']);
+/// Les deux fiches de la configuration d'extraction de `rbac.json` (banque de sang, transfusion), RÉFÉRENCE de la superposition.
+const ficheExtraction = {'MOD01', 'MOD02'};
+
+/// Le jeu livré, ramené à la configuration d'extraction : le jeu livré ne ferme plus rien (parité SIGH-CBG) (M1 à M10 rouverts, banque de sang et donneurs
+/// comprises) ; on y REPOSE ici les deux fiches de l'extraction (banque de sang, donneurs) pour éprouver le MÉCANISME de fermeture et de réouverture.
+Magasin jeu() {
+  final m = Magasin.depuisDossier(['rbac', 'modulesActifs', 'audit', 'poches', 'donneurs', 'produits', 'lots', 'demandesAnalyses', 'examensLabo']);
+  reposerFichesExtraction(m);
+  return m;
+}
+
+void reposerFichesExtraction(Magasin m) {
+  final col = m.collection('modulesActifs');
+  for (final f in donnees.referenceModules!) {
+    if (col.toutes.every((x) => x['id'] != f['id'])) col.inserer({...f});
+  }
+}
 
 Future<void> monter(WidgetTester t, Magasin m, {String role = 'admin', String? ecran}) async {
   t.view.physicalSize = const Size(1600, 1000);
@@ -41,16 +57,9 @@ Future<void> domaine(WidgetTester t, String nom) async {
   }
 }
 
-/// Les fiches de fermeture de la banque de sang et de la transfusion (module M5 ; le jeu du poste porte aussi les quatre fermetures `proprePoste`, voir
-/// `fermetures_poste_test.dart`).
-List<Fiche> fichesBanque(Magasin m) => [
-      for (final f in m.collection('modulesActifs').actives)
-        if (f['module'] == 'M5') f
-    ];
-
-/// Les deux fiches de fermeture de la banque de sang et de la transfusion, archivées : l'activité est rouverte.
+/// Les deux fiches de fermeture du jeu (banque de sang et transfusion), archivées : l'activité est rouverte.
 void rouvrir(Magasin m) {
-  for (final f in fichesBanque(m)) {
+  for (final f in m.collection('modulesActifs').actives.toList()) {
     m.collection('modulesActifs').archiver(f['id']);
   }
 }
@@ -59,8 +68,12 @@ void main() {
   setUpAll(chargerPolices);
 
   testWidgets('ACTIVITÉ FERMÉE : la banque de sang est absente du ruban de l\'administrateur, ses adresses disent « Activité fermée » avec le motif de la fiche', (t) async {
+    // La RÉFÉRENCE de la superposition porte les deux fiches de l'extraction ; le jeu livré ne les porte plus (activités rouvertes).
+    expect(donnees.referenceModules!.map((f) => f['id']), ficheExtraction, reason: 'rbac.json a été engendré banque de sang et transfusion fermées');
+    final livre = Magasin.depuisDossier(['modulesActifs']).collection('modulesActifs').actives.map((f) => f['id']).toList();
+    expect(livre, isEmpty, reason: 'le jeu livré ne ferme plus rien : M1 à M10, banque de sang et donneurs ouverts (parité SIGH-CBG, à valider par la Direction)');
     final m = jeu();
-    expect(fichesBanque(m), hasLength(2), reason: 'le jeu ferme la banque de sang et la transfusion');
+    expect(m.collection('modulesActifs').actives, hasLength(2), reason: 'ramené à l\'extraction : banque de sang et transfusion fermées');
     await monter(t, m, ecran: 'm5-banque-sang');
     expect(find.byKey(const Key('activite-fermee')), findsOneWidget);
     expect(find.text('Activité fermée'), findsWidgets);
@@ -73,7 +86,7 @@ void main() {
     await t.pump(const Duration(seconds: 10));
   });
 
-  testWidgets('ACTIVITÉ ROUVERTE (fiches archivées, RG-14) : la coque SERT m5-banque-sang et m5-donneurs', (t) async {
+  testWidgets('ACTIVITÉ ROUVERTE (fiches archivées) : la coque SERT m5-banque-sang et m5-donneurs', (t) async {
     final m = jeu();
     rouvrir(m);
     await monter(t, m, ecran: 'm5-banque-sang');
@@ -91,7 +104,9 @@ void main() {
     await monter(t, m, ecran: 'm5-banque-sang');
     expect(find.byKey(const Key('activite-fermee')), findsOneWidget);
     // Rouverte : la page courante se sert d'elle-même.
-    rouvrir(m);
+    for (final f in m.collection('modulesActifs').actives.toList()) {
+      m.collection('modulesActifs').archiver(f['id']);
+    }
     await t.pump();
     await t.pump(const Duration(milliseconds: 200));
     expect(find.byKey(const Key('activite-fermee')), findsNothing);
@@ -117,7 +132,7 @@ void main() {
     await t.pump(const Duration(seconds: 10));
   });
 
-  testWidgets('RBAC À CHAUD (E596) : fermer un écran à un rôle le retire de son ruban aussitôt ; le rendre le fait reparaître', (t) async {
+  testWidgets('RBAC À CHAUD : fermer un écran à un rôle le retire de son ruban aussitôt ; le rendre le fait reparaître', (t) async {
     final m = jeu();
     await monter(t, m, role: 'reception');
     await domaine(t, 'Administration');
@@ -140,7 +155,7 @@ void main() {
     await t.pump(const Duration(seconds: 10));
   });
 
-  testWidgets('RBAC À CHAUD : un rôle ARCHIVÉ n\'ouvre plus rien (RG-14), la restauration lui rend son ruban', (t) async {
+  testWidgets('RBAC À CHAUD : un rôle ARCHIVÉ n\'ouvre plus rien, la restauration lui rend son ruban', (t) async {
     final m = jeu();
     await monter(t, m, role: 'comptable');
     expect(find.byKey(const Key('domaine-Finances')), findsOneWidget);
@@ -159,6 +174,7 @@ void main() {
 
   testWidgets('LES DROITS DE L\'ÉCRAN suivent la fiche : lecture seule posée à chaud, la note de lecture seule paraît et la commande de création disparaît', (t) async {
     final m = Magasin.depuisDossier(['rbac', 'modulesActifs', 'audit', 'factures', 'patients', 'naturesFacture', 'avoirs', 'taches', 'actes']);
+    reposerFichesExtraction(m);
     await monter(t, m, ecran: 'm8-factures');
     expect(find.textContaining('Lecture seule : le profil'), findsNothing);
     final avant = find.widgetWithIcon(BoutonSigh, LucideIcons.plus).evaluate().length;

@@ -21,7 +21,7 @@ import '../format/js.dart';
 import 'cpa_ecritures.dart' show cpaAnnee;
 import 'cpa_referentiels.dart';
 import 'cpc_circuit.dart';
-import 'cpc_liasse.dart';
+import 'documents_fiscaux.dart';
 
 double _n(Object? v) => nombreOuZero(v);
 double _som(Iterable<CpaFiche> l, String k) => l.fold<double>(0, (a, x) => a + _n(x[k]));
@@ -31,8 +31,8 @@ const List<String> cpcLettrables = ['40', '41', '42', '43', '44', '47'];
 
 // Qui démarre, qui passe l'inventaire, qui clôture et qui rouvre : le CIRCUIT DE CLÔTURE ([CpcCircuit], `cpc_circuit.dart`), lu des paramètres, jamais écrit ici.
 
-Map<String, Object?>? _liasse;
-Map<String, Object?> get cpcLiasse => _liasse ??= (jsonDecode(cpcLiasseJson) as Map).cast<String, Object?>();
+/// La liasse déposée EN FORCE, lue de la base ([DocumentsFiscaux], un import daté) ; structure vide si aucune n'est importée. Plus de liasse écrite dans le code.
+Map<String, Object?> get cpcLiasse => DocumentsFiscaux.liasse;
 Map<String, Object?> get cpcDepot => (cpcLiasse['DEPOT'] as Map).cast<String, Object?>();
 
 bool cpcLettrable(Object? compte) => cpcLettrables.any((p) => '$compte'.startsWith(p));
@@ -507,7 +507,7 @@ CpcPreCloture cpcPreCloture(Iterable<CpaFiche> actives, int annee, {Iterable<Cpa
   controles.add(CpcControle('brouillons', true, brouillons.isEmpty, 'Aucune écriture en brouillon', 'm12-ecritures',
       brouillons.isNotEmpty ? '${brouillons.length} ligne(s) en brouillon, dont ${dejaVus.join(', ')}.' : ''));
   final d = _som(validees, 'debit'), c = _som(validees, 'credit');
-  controles.add(CpcControle('equilibre', true, (d - c).abs() < 1, 'Journal équilibré (RG-10)', 'm12-balance',
+  controles.add(CpcControle('equilibre', true, (d - c).abs() < 1, 'Journal équilibré', 'm12-balance',
       (d - c).abs() < 1 ? '' : 'Écart de ${money((d - c).abs())} entre débit et crédit.'));
   final pieces = <String, List<double>>{};
   for (final e in validees) {
@@ -737,7 +737,7 @@ CpcValidation cpcValiderCloture(Iterable<CpaFiche> exercices, Iterable<CpaFiche>
   }
   final dCL = _som(lignesCL, 'debit'), cCL = _som(lignesCL, 'credit');
   if ((dCL - cCL).abs() >= 1) {
-    return CpcValidation.refus('Pièce de clôture déséquilibrée (${money((dCL - cCL).abs())}) : clôture refusée (RG-10). L’exercice reste en clôture, rien n’a été écrit.');
+    return CpcValidation.refus('Pièce de clôture déséquilibrée (${money((dCL - cCL).abs())}) : clôture refusée. L’exercice reste en clôture, rien n’a été écrit.');
   }
 
   // (2) les à-nouveaux définitifs, sur le journal APRÈS la pièce CL
@@ -1059,7 +1059,7 @@ class CpcReport {
 /// naît en BROUILLON, au journal AN. [dejaEcrits] : les lignes du journal AN déjà portées sur N+1.
 CpcReport cpcReporterANouveaux(CpcSoldesCloture s, int annee, {required int dejaEcrits}) {
   if (!s.equilibre) {
-    return CpcReport.refus('Report refusé — écart de ${money(s.ecart)} (RG-10).',
+    return CpcReport.refus('Report refusé — écart de ${money(s.ecart)}.',
         'Un à-nouveau boiteux propagerait le déséquilibre à toutes les années suivantes.');
   }
   if (dejaEcrits > 0) {

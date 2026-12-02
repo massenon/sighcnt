@@ -135,7 +135,7 @@
         actif: true, mfa: false,
         dernierAcces: C.iso(AUJ), echecs: 0,
         creeLe: '2026-08-24',
-        note: 'Compte ouvert sur décision de la Direction du 24/08/2026.',
+        note: 'Compte ouvert sur décision de la Direction.',
       });
     });
 
@@ -354,7 +354,7 @@
               ]),
               el('p.mt-3.text-\\[10px\\].italic', {
                 text: 'L’utilisateur s’engage à ne pas communiquer ses identifiants et reconnaît que toute action '
-                  + 'réalisée sous son compte lui est imputable, conformément à la politique de sécurité de l’établissement (RG-12).',
+                  + 'réalisée sous son compte lui est imputable, conformément à la politique de sécurité de l’établissement.',
               }),
             ]),
             signatures: [{ role: 'L’Utilisateur', nom: u.nomComplet, mention: 'Lu et approuvé' },
@@ -1376,7 +1376,7 @@
               + 'et chaque tentative vous sera signalée sur cet écran.<br><br>'
               + 'Conformément à <strong>RG-14</strong>, le rôle n’est pas supprimé — il reste restaurable, '
               + 'avec ses habilitations.'
-            : 'Aucun compte n’est rattaché à ce rôle. L’archivage reste logique (RG-14) et se défait.',
+            : 'Aucun compte n’est rattaché à ce rôle. L’archivage reste logique et se défait.',
           confirmLabel: 'Archiver le rôle', danger: true, requireMotif: true,
         }).then(function (rep) {
           if (!rep) return;
@@ -1431,9 +1431,9 @@
               { label: 'Dont lecture seule', key: 'lecture' },
             ], lignes),
             el('p.mt-3.text-\[10px\].italic', {
-              text: 'Conformément à la règle RG-13, l’accès aux données médicales est réservé au personnel soignant '
+              text: 'L’accès aux données médicales est réservé au personnel soignant '
                 + 'habilité, et l’accès aux données financières et de ressources humaines aux profils comptables '
-                + 'et RH habilités. Conformément à RG-14, un rôle retiré est archivé et non supprimé. '
+                + 'et RH habilités. Un rôle retiré est archivé et non supprimé. '
                 + 'Toute dérogation doit être motivée et tracée.',
             }),
           ]),
@@ -1488,8 +1488,8 @@
   global.SIGH.screen('m14-sessions', {
     title: 'Sessions actives',
     regle: 'Le registre tient une fiche par session : <strong>active</strong>, <strong>suspendue</strong> ou <strong>clôturée</strong>. '
-      + 'Une session ne se crée ni ne se modifie ici : elle se <strong>clôture</strong> (statut, date, heure et auteur écrits, RG-12). '
-      + 'Une session clôturée ne se rouvre pas et ne s’efface pas (RG-14) ; le poste retombe sur la connexion à son prochain geste.',
+      + 'Une session ne se crée ni ne se modifie ici : elle se <strong>clôture</strong> (statut, date, heure et auteur écrits). '
+      + 'Une session clôturée ne se rouvre pas et ne s’efface pas ; le poste retombe sur la connexion à son prochain geste.',
     description: 'Connexions en cours, postes de travail et délai d’inactivité avant verrouillage.',
     render: function (root) {
       amorcerSessions();
@@ -1677,10 +1677,10 @@
   };
   var PARAMETRES_POLITIQUE = [
     { cle: 'longueurMin', libelle: 'Longueur minimale du mot de passe', unite: 'caractères', min: 8, max: 64,
-      source: 'Politique affichée par l’écran de réinitialisation (écart E1107)',
+      source: 'Politique affichée par l’écran de réinitialisation',
       application: 'Appliquée : 8 caractères minimum à la création et au changement (serveur)' },
     { cle: 'expirationJours', libelle: 'Durée de validité du mot de passe', unite: 'jours', min: 0, max: 365,
-      source: 'Renouvellement à 90 jours affiché par la maquette (écart E1107)',
+      source: 'Renouvellement à 90 jours affiché par la maquette',
       application: 'Calculée par cet écran (mots de passe à renouveler)' },
     { cle: 'historique', libelle: 'Historique des mots de passe interdits', unite: 'derniers', min: 0, max: 24,
       source: 'Proposition à valider : aucun document ne fixe cette profondeur',
@@ -1817,7 +1817,7 @@
     description: 'Politique de mot de passe, verrouillage, double facteur, comptes bloqués et tentatives de connexion.',
     regle: 'Écran réservé à l’<strong>administrateur système</strong>. La politique est une fiche unique ; chaque paramètre dit sa <strong>source</strong> '
       + 'et s’il est <strong>appliqué</strong> par la maquette. Un mot de passe ne s’affiche ni ne se conserve ici : on <strong>marque</strong> '
-      + 'la réinitialisation comme imposée (le serveur la lit à la connexion suivante et impose le changement avant toute session). Bloquer, débloquer et clôturer sont journalisés (RG-12) ; rien n’est supprimé (RG-14).',
+      + 'la réinitialisation comme imposée (le serveur la lit à la connexion suivante et impose le changement avant toute session). Bloquer, débloquer et clôturer sont journalisés ; rien n’est supprimé.',
     render: function (root) {
       utilisateurs();
       amorcerSessions();
@@ -1882,7 +1882,7 @@
           return { cle: p.cle, libelle: p.libelle, valeur: pol[p.cle] + ' ' + p.unite, source: p.source, application: p.application };
         });
         rows.push({ cle: 'complexite', libelle: 'Composition du mot de passe', valeur: 'Majuscule, minuscule, chiffre et caractère spécial',
-          source: 'Politique affichée par l’écran de réinitialisation (écart E1107)', application: 'Affichée, non appliquée par la maquette' });
+          source: 'Politique affichée par l’écran de réinitialisation', application: 'Affichée, non appliquée par la maquette' });
         rows.push({ cle: 'mfa', libelle: 'Double facteur obligatoire pour les rôles',
           valeur: ROLES_DOUBLE_FACTEUR.map(function (r) { return roleLabel(r); }).join(', '),
           source: 'CDCT §12.2 nomme l’Administrateur et la Direction ; la création de compte l’impose aussi à la DAF et au Directeur Médical',
@@ -2690,7 +2690,7 @@
     title: 'Tâches planifiées',
     description: 'Ce que le serveur évalue à heure fixe : échéances, péremptions, seuils de stock, rendez-vous du lendemain, créances âgées, sauvegarde du magasin et des fichiers numérisés, contrôle d’intégrité des fichiers, et ce qu’il a trouvé.',
     regle: 'Le planificateur (<code>api/cron.php</code>) tourne <strong>sans écran ouvert</strong>. Il lit les registres, n’en écrit aucun, '
-      + 'et applique les seuils que la clinique a fixés. Une alerte <strong>disparaît quand sa cause cesse</strong> ; elle n’est jamais supprimée (RG-14). '
+      + 'et applique les seuils que la clinique a fixés. Une alerte <strong>disparaît quand sa cause cesse</strong> ; elle n’est jamais supprimée. '
       + 'Installer la tâche du système toutes les 5 minutes ; à défaut, le serveur se déclenche lui-même quand un poste est ouvert. '
       + 'Les sauvegardes vont à la <strong>destination réglée par la clinique</strong> (par défaut le dossier <code>api/sauvegardes</code>, sur le <strong>même disque</strong> que les données : '
       + 'une copie sur le même disque ne protège pas d’une panne de disque).',

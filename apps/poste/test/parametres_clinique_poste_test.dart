@@ -58,7 +58,7 @@ void main() {
   group('lecture à la date et réglage', () {
     test('défauts SEMÉS en base (90, 30, 90) ; une version datée s\'applique à sa date, l\'ancienne reste lisible ; le statut d\'un lot suit le préavis lu', () {
       final m = magasin(lots: [lot('L100', 100)]);
-      expect(m.collection(parCollectionParametres).toutes.where((v) => v['famille'] == pcFamille).length, 9, reason: 'neuf versions 0 semées (lot PTA : la tolérance de l’alerte du plan annuel ; lot MAJ : trois réglages de mise à jour ; lot R80 : le délai de réponse du relais ; lot R80-PAIR : le même en mode pair)');
+      expect(m.collection(parCollectionParametres).toutes.where((v) => v['famille'] == pcFamille).length, 9, reason: 'neuf versions 0 semées (la tolérance de l’alerte du plan annuel ; lot MAJ : trois réglages de mise à jour ; lot R80 : le délai de réponse du relais ; lot R80-PAIR : le même en mode pair)');
       expect(preavisPeremptionPoste(m, auj), 90);
       expect(tranchesCreancesPoste(m, auj).courte, 30);
       expect(tranchesCreancesPoste(m, auj).longue, 90);
@@ -70,7 +70,7 @@ void main() {
       expect(regler(m, pcCleDelaiPeremption, 60, date: iso(auj.add(const Duration(days: 10)))), isNull);
       expect(preavisPeremptionPoste(m, auj), 120, reason: 'une version à venir ne change pas la valeur du jour');
       expect(preavisPeremptionPoste(m, auj.add(const Duration(days: 10))), 60);
-      expect(m.collection('audit').toutes.where((a) => a['action'] == 'Paramètre de clinique : nouvelle version').length, 2, reason: 'RG-12 : chaque version journalisée');
+      expect(m.collection('audit').toutes.where((a) => a['action'] == 'Paramètre de clinique : nouvelle version').length, 2, reason: 'Chaque version journalisée');
       final journal = m.collection('audit').toutes.firstWhere((a) => a['action'] == 'Paramètre de clinique : nouvelle version');
       expect('${journal['apres']}', contains('réglage de test'));
     });
@@ -94,7 +94,7 @@ void main() {
       expect(r.geste, isNotEmpty);
     });
 
-    test('RG-13 : la famille « clinique » est fermée aux téléphones (liste blanche refusée, la mère refuse une version déclarée « mobile ») ; réglage dédié hors du panneau générique', () {
+    test('La famille « clinique » est fermée aux téléphones (liste blanche refusée, la mère refuse une version déclarée « mobile ») ; réglage dédié hors du panneau générique', () {
       expect(parFamillesJamaisMobile, contains(pcFamille));
       expect(parFamillesReglageDedie, contains(pcFamille));
       for (final d in pcDefinitions) {

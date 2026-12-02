@@ -96,6 +96,23 @@ ColonneTableau colStatut() => ColonneTableau(
     texte: (f) => statutsMecef['${f['statutMecef']}']?.$1 ?? '—',
     rendu: (_, f) => badgeStatut(f['statutMecef']));
 
+/// Le contenu du code QR fiscal d'une facture normalisée : le QR renvoyé par le dispositif quand la fiche le porte, sinon sa forme
+/// `F;IFU émetteur;code MECeF/DGI;IFU client (13 zéros s'il est inconnu);date et heure AAAAMMJJHHMMSS`.
+String _contenuQrFiscal(Fiche f, String code, String ifuEmetteur, Fiche? patient) {
+  final propre = '${f['qrCode'] ?? ''}'.trim();
+  if (propre.isNotEmpty) return propre;
+  final client = ifuClientDe(f, patient).replaceAll(RegExp(r'\D'), '');
+  final d = DateTime.tryParse('${f['date'] ?? ''}');
+  String deux(int n) => n.toString().padLeft(2, '0');
+  final quand = d == null ? '' : '${d.year}${deux(d.month)}${deux(d.day)}${deux(d.hour)}${deux(d.minute)}${deux(d.second)}';
+  return 'F;$ifuEmetteur;$code;${client.isEmpty ? '0000000000000' : client};$quand';
+}
+
+String _heureDe(Object? date) {
+  final d = DateTime.tryParse('${date ?? ''}');
+  return d == null ? '' : '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+}
+
 /// La facture normalisée imprimée, d'après la facture SoBAPS n° 26FNA00026 : lignes HT/TTC, taxes, totaux, montant en lettres, bloc de certification.
 PieceA4 pieceFactureNormalisee(Fiche f, ParamFiscal p,
     {Fiche? patient,
@@ -116,8 +133,14 @@ PieceA4 pieceFactureNormalisee(Fiche f, ParamFiscal p,
       ('Date', dateDe(f['date'])),
       ('Client', '${f['patient'] ?? ''}'),
       ('Dossier client', '${f['patientCode'] ?? ''}'),
+      // « Réf. client » du modèle : le code patient. « Vendeur » : le caissier de la session, enregistré sur la pièce.
+      if ('${f['patientCode'] ?? ''}'.isNotEmpty) ('Réf. client', '${f['patientCode']}'),
+      if ('${f['vendeur'] ?? ''}'.isNotEmpty) ('Vendeur', '${f['vendeur']}'),
       // E14 (corrigé le 31/10/2026) : l'« IFU client » est celui du CLIENT, vide s'il est inconnu, jamais celui de la clinique.
       ('IFU client', ifuClientDe(f, patient)),
+      // Bloc client du modèle (adresse, téléphone) : lus au dossier, absents s'ils sont inconnus, jamais inventés.
+      if ('${patient?['adresse'] ?? ''}'.trim().isNotEmpty) ('Adresse', '${patient!['adresse']}'),
+      if ('${patient?['telephone'] ?? ''}'.trim().isNotEmpty) ('Téléphone', '${patient!['telephone']}'),
       ('Nature', '${f['type'] ?? ''}'),
       if (f['acheteurNom'] != null) ('Nom de l’acheteur', '${f['acheteurNom']}'),
     ],
@@ -132,21 +155,18 @@ PieceA4 pieceFactureNormalisee(Fiche f, ParamFiscal p,
       BlocTexte(fn.enLettres.toUpperCase(), gras: true),
       // Le bloc fiscal (QR, NIM, code, compteurs) ne s'imprime QUE sur une pièce réellement normalisée ; sinon le bandeau DEMO, jamais un faux code (E2299).
       if (fn.blocFiscal) ...[
-        // Le QR est un EMPLACEMENT : la certification réelle vient du boîtier physique (protocole attendu de la Direction).
-        const BlocTexte('QR CODE MECeF — emplacement réservé (simulation)',
-            italique: true),
-        const BlocTexte('Code MECeF / DGI', gras: true),
-        BlocTexte(fn.codeDgi, gras: true),
-        BlocTexte('MECeF NIM : ${fn.nim}'),
-        BlocTexte('MECeF Compteurs : ${fn.compteurs}'),
-        BlocTexte('IFU émetteur : ${identite.ifu} — RCCM : ${identite.rccm}'),
-        if (f['mecefSimule'] == true)
-          const BlocTexte(
-              'Simulation de la maquette : ce numéro n’est pas un numéro fiscal.',
-              gras: true),
+        BlocCadreFiscal(
+            titre: 'Facture normalisée MECeF',
+            lignes: ['NIM-TC : ${fn.nim}', 'Code MECeF : ${fn.codeDgi}', 'Compteurs : ${fn.compteurs}'],
+            qr: _contenuQrFiscal(f, fn.codeDgi, identite.ifu, patient),
+            contenuQr: 'Contenu du code QR fiscal : ${_contenuQrFiscal(f, fn.codeDgi, identite.ifu, patient)}',
+            pied: 'Normalisée le ${dateDe(f['date'])} ${_heureDe(f['date'])}',
+            echantillon: f['mecefSimule'] == true),
       ] else ...[
         for (final l in fn.bandeau) BlocTexte(l, gras: l == fn.bandeau.first),
       ],
+      // Pied du modèle : coordonnées bancaires de la clinique, lues de l'identité à la date de la pièce, absentes tant qu'elles ne sont pas saisies.
+      if (identite.coordonneesBancaires != null) BlocTexte('Coordonnées bancaires : ${identite.coordonneesBancaires}'),
       const BlocTexte(
           'Facture normalisée émise conformément au dispositif de facturation électronique en vigueur en République du Bénin. Toute facture non revêtue du code MECeF/DGI et du code à barres de vérification est réputée non conforme.',
           italique: true),

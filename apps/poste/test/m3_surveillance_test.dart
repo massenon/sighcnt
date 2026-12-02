@@ -36,7 +36,8 @@ HosCourbe courbe(WidgetTester t) =>
     (t.widget<CustomPaint>(find.byKey(const Key('m3:courbe'))).painter as PeintreCourbe).courbe;
 
 void verifierTable(WidgetTester t, Map<String, Object?> groupe) {
-  final lignes = (dico((groupe['tableaux'] as List).single)['lignes'] as List).cast<List>();
+  // Le vecteur de la maquette porte en tête la colonne des cases de sélection (lot EXP, vide) : le tableau du poste la porte à part, hors de ses colonnes de données.
+  final lignes = [for (final l in (dico((groupe['tableaux'] as List).single)['lignes'] as List)) (l as List).sublist(1)];
   final tab = t.widget<TableauSigh>(find.byType(TableauSigh));
   expect(tab.lignes.length, lignes.length);
   for (var i = 0; i < lignes.length; i++) {
@@ -70,7 +71,7 @@ void verifierDessin(WidgetTester t, Map<String, Object?> dessin) {
     }
   }
   expect(k, pl.length, reason: 'une polyligne par échelle à deux points ou plus');
-  expect(total, (dessin['cercles'] as List).length, reason: 'un point par mesure PRÉSENTE (E365)');
+  expect(total, (dessin['cercles'] as List).length, reason: 'un point par mesure PRÉSENTE');
 }
 
 void main() {
@@ -101,8 +102,8 @@ void main() {
     verifierDessin(t, dico(dico(v['premier'])['dessin']));
     final c = courbe(t);
     // six lignes de grille partagées par les cinq échelles
-    expect(c.graduations, ['5 60 36 10 0', '10 80 37 20 0.5', '15 100 38 30 1', '20 120 39 40 1.5', '25 140 40 50 2', '30 180 41 60 2.5']);
-    for (final leg in ['TA (cmHg) — 5 à 30', 'Pouls (bpm) — 60 à 180', 'T° (°C) — 36 à 41', 'FR (/min) — 10 à 60', 'Diurèse (L) — 0 à 2.5']) {
+    expect(c.graduations, ['5 60 36 10 0', '10 80 37 20 500', '15 100 38 30 1000', '20 120 39 40 1500', '25 140 40 50 2000', '30 180 41 60 2500']);
+    for (final leg in ['TA (cmHg) — 5 à 30', 'Pouls (bpm) — 60 à 180', 'T° (°C) — 36 à 41', 'FR (/min) — 10 à 60', 'Diurèse (mL) — 0 à 2500']) {
       expect(find.text(leg), findsOneWidget, reason: leg);
     }
     // E365 : la fréquence respiratoire non relevée (REL2, REL7) n'est pas tracée à zéro — 7 jours affichés, 9 colonnes remplies, 7 FR présentes
@@ -130,6 +131,10 @@ void main() {
     await ouvrir(t, Magasin.depuisDossier(Magasin.collectionsDuJeu), 'm3-surveillance');
     final fiche = dico(jsonDecode(File('../../docs/architecture/ecrans/m3-surveillance.json').readAsStringSync()));
     final p = comparerContenu('m3-surveillance', fiche, textesVisibles(t));
-    expect(p.manquants, isEmpty, reason: 'taux ${p.taux}');
+    // Le titre de la carte « Feuille de température — NOM Prénom » porte le nom du PREMIER patient suivi : c'est une valeur du jeu, pas un libellé (le jeu du poste et celui de la
+    // maquette n'ont pas le même premier patient suivi). Il ne se mesure donc pas ; le libellé fixe « Feuille de température » est, lui, bien mesuré par la carte.
+    final manquants = [for (final x in p.manquants) if (!x.startsWith('feuille de température — ')) x];
+    expect(manquants, isEmpty, reason: 'taux ${p.taux}');
+    expect(find.textContaining('Feuille de température — '), findsOneWidget, reason: 'la carte de la courbe est là, avec le patient suivi');
   });
 }

@@ -7,6 +7,7 @@ import '../../donnees/magasin.dart';
 import '../../impression/apercu.dart';
 import '../../impression/piece.dart';
 import '../../kit/kit.dart';
+import '../../kit/sigle_unique.dart';
 import '../../shell/contexte_ecran.dart';
 import 'pv_crud.dart';
 
@@ -93,7 +94,7 @@ PieceA4 pieceFournisseur(Fiche f, List<Fiche> commandes,
             italique: true),
     ],
     signatures: const [
-      Signature('Le Gestionnaire de Stock', nom: 'MAMAN Zoukanéri')
+      Signature('Le Gestionnaire de Stock', qualite: PaiQualite.gestionnaireStock)
     ],
   );
 }
@@ -195,6 +196,7 @@ class EcranFournisseurs extends StatelessWidget with EcranMaquette {
       builder: (context, _) {
         final cmds = commandes.actives;
         return CrudFormulaireSigh(
+          sigle: const SigleUnique(champ: 'code', champLibelle: 'nom', entite: 'fournisseur'),
           collection: c.magasin.collection('fournisseurs'),
           entite: 'fournisseur',
           entiteP: 'fournisseurs',

@@ -4,14 +4,14 @@
  * -----------------------------------------------------------------------------
  *   node build/vecteurs-m12-exercice.js      (sous flock /tmp/sigh-banc.lock ; SIGH_PORT_PHP=<port inhabituel 101xx>)
  *
- * Le JEU du poste (apps/poste/assets/donnees/jeu) est posé dans le magasin de la maquette, l'horloge est décalée au 30/10/2026 10 h.
+ * Le JEU du poste (apps/poste/test/fixtures/jeu_demo) est posé dans le magasin de la maquette, l'horloge est décalée au 30/10/2026 10 h.
  * Sortie (ENGENDRÉE) : packages/domaine/test/vecteurs/exercice.json
  * ========================================================================== */
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
-const JEU_DIR = path.join(ROOT, '..', 'apps/poste/assets/donnees/jeu');
+const JEU_DIR = path.join(ROOT, '..', 'apps/poste/test/fixtures/jeu_demo');
 const NOMS = ['ecritures', 'exercices', 'comptes', 'documents', 'notifications', 'centresCouts'];
 const jeu = {};
 NOMS.forEach((n) => { jeu[n] = JSON.parse(fs.readFileSync(path.join(JEU_DIR, n + '.json'), 'utf8')); });

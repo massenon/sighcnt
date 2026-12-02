@@ -31,7 +31,7 @@ void main() {
       expect(r.modifiees, {'patients', 'factures'});
     });
 
-    test('RG-14 : le nom du champ retiré est conservé en ajout seul', () {
+    test('Le nom du champ retiré est conservé en ajout seul', () {
       final r = executerMigrations(jeu(), planifierMigration(1));
       final a = r.collections[collectionArchiveMigrations]!;
       expect(a, hasLength(2));
@@ -178,7 +178,7 @@ void main() {
       expect([for (final x in s) '${x.collection}/${x.fiche}:${x.nature}'], unorderedEquals(['patients/p3:creee', 'patients/p2:modifiee']));
     });
 
-    test('une fiche qui a disparu est nommée (RG-14 : ne devrait jamais arriver)', () {
+    test('une fiche qui a disparu est nommée (ne devrait jamais arriver)', () {
       final actuel = jeu()..['patients']!.removeAt(0);
       expect(saisiesPosterieures(jeu(), actuel).single.nature, 'absente_maintenant');
     });

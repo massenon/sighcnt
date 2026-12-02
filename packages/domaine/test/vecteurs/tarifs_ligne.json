@@ -1,5 +1,5 @@
 {
- "_doc": "Prix d’une ligne de prescription (lot TARIF-FIX) : un montant strictement positif, ou « prix à définir » avec sa cause, son motif et son geste. Jamais un zéro. Tiré de la maquette en marche (écran « Nouvelle ordonnance »).",
+ "_doc": "Prix d’une ligne de prescription : un montant strictement positif, ou « prix à définir » avec sa cause, son motif et son geste. Jamais un zéro. Tiré de la maquette en marche (écran « Nouvelle ordonnance »).",
  "sonde": {
   "tarifs": [
    {

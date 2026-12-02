@@ -197,7 +197,7 @@ void main() {
     expect(f2.fp.texteDe(sha, famille: 'patient', type: 'Compte rendu médical'), '', reason: 'zone 2 : l’accueil n’en lit pas un mot');
     expect(f2.fp.texteDe(sha, famille: 'patient', type: 'Pièce d’identité'), contains('hyperglycemie'), reason: 'la règle suit la zone du TYPE de document');
     // la file de l'accueil n'y touche pas : le binaire ne lui est jamais parvenu (ZONE_REFUSEE) et le droit de zone l'écarte
-    expect(await f2.stockage.existe(sha), isFalse, reason: 'RG-13 : le binaire d’une pièce de zone 2 ne va pas à un poste dont le rôle ne la lit pas');
+    expect(await f2.stockage.existe(sha), isFalse, reason: 'Le binaire d’une pièce de zone 2 ne va pas à un poste dont le rôle ne la lit pas');
     expect(l2.moteur.appels, 0);
   }, timeout: const Timeout(Duration(minutes: 3)));
 

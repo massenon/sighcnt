@@ -23,3 +23,8 @@ ServiceParametres serviceParametres(Magasin m, {required String Function() auteu
     maintenant: horloge ?? DateTime.now,
   );
 }
+
+/// Un SEUIL ENTIER de clinique EN VIGUEUR à [date] : la version datée du paramètre [cle], sinon sa valeur d'attente ; hors des bornes de la définition, la valeur d'attente. Poste jamais semé :
+/// la valeur d'attente. Aucune valeur en dur dans un écran (portage de SIGH-CBG, 29/11/2026).
+int seuilClinique(Magasin m, String cle, DateTime date) =>
+    seuilEntierDe(cle, serviceParametres(m, auteur: () => 'lecture').valeur(cle, parametreDateIso(date)));

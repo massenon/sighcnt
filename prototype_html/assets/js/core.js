@@ -48,6 +48,10 @@
     /* Régime de TVA tel que l'écran des paramètres fiscaux l'affichait (06/11/2026). Porté tel quel ; il diverge
        du régime EXONÉRÉ que mecef-config applique (E2272, signalé, non arbitré). */
     regimeTva: 'Taux normal 18 %',
+    /* Coordonnées bancaires de la clinique (relevé du modèle de facture normalisée, pied de page) : OPTIONNEL, nul par défaut
+       (aucune banque n'est inventée). Renseigné à l'écran des paramètres fiscaux, versionné par date avec l'identité ; s'il l'est,
+       il s'imprime en pied de la facture normalisée. */
+    coordonneesBancaires: null,
   };
 
   /* --------------------------------------------------------------------------
@@ -66,7 +70,7 @@
    * ----------------------------------------------------------------------- */
   var CHAMPS_IDENTITE = ['sigle', 'nom', 'slogan', 'forme', 'adresse', 'bp', 'pays', 'telephones', 'telephoneRdv',
     'email', 'ifu', 'rccm', 'autorisation', 'autorisationExercice', 'autorisationExerciceMotif', 'devise',
-    'codeDevise', 'logo', 'formuleArrete', 'formulePolitesse', 'regimeTva'];
+    'codeDevise', 'logo', 'formuleArrete', 'formulePolitesse', 'regimeTva', 'coordonneesBancaires'];
   var BRAND_ORIGINE = (function () {
     var o = {};
     CHAMPS_IDENTITE.forEach(function (k) { o[k] = Array.isArray(BRAND[k]) ? BRAND[k].slice() : BRAND[k]; });

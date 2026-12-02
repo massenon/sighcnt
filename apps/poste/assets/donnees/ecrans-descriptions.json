@@ -395,7 +395,7 @@
   },
   "imp-soldes-ouverture": {
    "titre": "Importation des soldes d’ouverture",
-   "description": "À-nouveaux d’un exercice : une pièce du journal AN, en brouillon, équilibrée (RG-10). Seules les classes 1 à 5 se reportent."
+   "description": "À-nouveaux d’un exercice : une pièce du journal AN, en brouillon, équilibrée. Seules les classes 1 à 5 se reportent."
   },
   "imp-souscripteurs": {
    "titre": "Importation des souscripteurs",
@@ -1099,7 +1099,7 @@
   },
   "m5-resultats-comparatif": {
    "titre": "Comparatif des résultats",
-   "description": "Deux mesures du même examen côte à côte, variable par variable — la colonne « Antériorités » de la fiche de résultats, à l’écran."
+   "description": "Une mesure du même examen face à ses dernières antériorités, variable par variable, avec la variation et la courbe de tendance."
   },
   "m5-resultats": {
    "titre": "Saisie des résultats",
@@ -1199,7 +1199,7 @@
   },
   "m7-commandes": {
    "titre": "Bons de commande",
-   "description": "Commandes fournisseurs, validation (RG-04) et transmission."
+   "description": "Commandes fournisseurs, validation et transmission."
   },
   "m7-ecarts": {
    "titre": "Écarts de livraison",
@@ -1265,6 +1265,10 @@
    "titre": "Paiements",
    "description": "Encaissements par espèces, terminal de paiement électronique, MTN Mobile Money et Moov Money."
   },
+  "m8-parametres-caisse": {
+   "titre": "Paramètres de caisse",
+   "description": "Coupures du franc CFA, fond fixe, seuils d’écart et de liquidité, comptes de la caisse, sessions obligatoires."
+  },
   "m8-proforma": {
    "titre": "Factures pro-forma",
    "description": "Estimations remises au patient ou à l’assureur avant réalisation des prestations."
@@ -1281,9 +1285,17 @@
    "titre": "Reliquats",
    "description": "Suivi des règlements différés et des écarts à régulariser, y compris par Mobile Money."
   },
+  "m8-remboursements-caisse": {
+   "titre": "Bons de retour et remboursements",
+   "description": "Proposer, valider et payer les remboursements (retour de médicament, erreur de facturation, prise en charge tardive) ; alimenter la caisse depuis le coffre."
+  },
   "m8-remboursements": {
    "titre": "Remboursements & annulations",
    "description": "Traitement des remboursements de trop-perçus et des annulations de factures, avec motif obligatoire."
+  },
+  "m8-sessions-caisse": {
+   "titre": "Sessions de caisse",
+   "description": "Ouvrir et clôturer sa caisse par billetage, voir le brouillard par mode et par catégorie, valider les clôtures."
   },
   "m9-assures": {
    "titre": "Assurés & cartes",
@@ -1328,6 +1340,10 @@
   "mecef-avoirs": {
    "titre": "Avoirs & annulations",
    "description": "Émission des avoirs rectificatifs et suivi des factures annulées auprès de l’administration fiscale."
+  },
+  "mecef-boitier": {
+   "titre": "Boîtier de ce poste",
+   "description": "Le mode de certification, l’imprimante de caisse et le test du boîtier branché à ce poste."
   },
   "mecef-config": {
    "titre": "Configuration fiscale",
@@ -1432,6 +1448,14 @@
   "mere-service": {
    "titre": "Service et démarrage",
    "description": "Activation du mode mère sur ce serveur, démarrage automatique, ports, arrêt propre."
+  },
+  "mere-sms-journal": {
+   "titre": "Journal des SMS manuels",
+   "description": "Les SMS composés à la main et déposés au relais par la mère : numéro masqué, longueur, modèle et statut suivi jusqu’à l’envoi."
+  },
+  "mere-sms-passerelle": {
+   "titre": "Passerelle SMS manuelle",
+   "description": "Les SMS composés à la main partent par le relais : interrupteur, plafond lu au relais, fournisseur, mots interdits, envoi d’essai."
   },
   "mere-supervision": {
    "titre": "Supervision",

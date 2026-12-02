@@ -13,7 +13,7 @@ typedef M = Map<String, Object?>;
 M obj(Object? o) => (o as Map).cast<String, Object?>();
 List<M> liste(Object? o) => [for (final x in (o as List)) obj(x)];
 M lire(String nom) => obj(rebaserInstants(jsonDecode(File('test/vecteurs/$nom.json').readAsStringSync())));
-List<M> jeuDossier(String nom) => liste(rebaserInstants(jsonDecode(File('../../apps/poste/assets/donnees/jeu/$nom.json').readAsStringSync())));
+List<M> jeuDossier(String nom) => liste(rebaserInstants(jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/$nom.json').readAsStringSync())));
 
 /// Les espaces (ordinaires, insécables, fines) ne comptent pas dans les comparaisons de libellés.
 String s(Object? v) => '$v'.replaceAll(RegExp(r'[\s  ]'), '');
@@ -317,14 +317,14 @@ void main() {
     }
 
     test('le jeu n’ayant aucune édition archivée : soixante éditions de démonstration (graine 3221)', () {
-      final rows = rapEditions(actives(jeuDossier('audit')), noms, maintenant);
+      final rows = rapEditions(actives(jeuDossier('audit')), noms, maintenant, complementDemo: true);
       expect(rows.length, 60);
       comparer(rows, obj(v['historiqueJeu']), 'jeu');
     });
 
     test('les éditions archivées passent d’abord, la référence manquante est numérotée par rang, le reste est complété', () {
       final inj = liste(obj(v['historiqueEditions'])['injection']);
-      final rows = rapEditions([...inj, ...actives(jeuDossier('audit'))], noms, maintenant);
+      final rows = rapEditions([...inj, ...actives(jeuDossier('audit'))], noms, maintenant, complementDemo: true);
       comparer(rows, obj(v['historiqueEditions']), 'éditions');
       expect(rows.where((r) => r['reference'] == 'CNT-00001'), hasLength(1));
       expect(rows.where((r) => r['module'] == 'RAP' && r['poste'] == 'POSTE-LOCAL'), hasLength(3));
@@ -333,9 +333,18 @@ void main() {
     test('seules les entrées « Impression » du journal sont retenues', () {
       final rows = rapEditions([
         {'action': 'Création', 'module': 'M1', 'id': 'X', 'dateHeure': '2026-10-30T09:00:00.000Z', 'utilisateur': 'U', 'poste': 'P'}
-      ], noms, maintenant);
+      ], noms, maintenant, complementDemo: true);
       expect(rows.where((r) => r['id'] == 'X'), isEmpty);
       expect(rows.length, 60);
+    });
+
+    test('par défaut (poste livré) : aucune édition de démonstration, ni exception sans agent ; seules les éditions journalisées figurent', () {
+      expect(rapEditions(const [], const [], maintenant), isEmpty);
+      final rows = rapEditions([
+        {'action': 'Impression', 'module': 'M1', 'id': 'IMP1', 'dateHeure': '2026-10-30T09:00:00.000Z', 'utilisateur': 'U', 'poste': 'P', 'reference': 'R1'},
+        {'action': 'Création', 'module': 'M1', 'id': 'X', 'dateHeure': '2026-10-30T09:00:00.000Z', 'utilisateur': 'U', 'poste': 'P'},
+      ], const [], maintenant);
+      expect(rows.map((r) => r['id']), ['IMP1']);
     });
   });
 }

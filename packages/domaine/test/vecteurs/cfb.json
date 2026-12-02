@@ -1,5 +1,5 @@
 {
- "_doc": "ENGENDRÉ par prototype_html/build/vecteurs-cfg-b.js — ne pas éditer. Horloge : 30/10/2026 10 h. Jeu : apps/poste/assets/donnees/jeu.",
+ "_doc": "ENGENDRÉ par prototype_html/build/vecteurs-cfg-b.js — ne pas éditer. Horloge : 30/10/2026 10 h. Jeu : apps/poste/test/fixtures/jeu_demo.",
  "constantes": {
   "sourcesVerite": [
    {
@@ -622,6 +622,7 @@
    "tarifs",
    "versionsTarif",
    "objectifsPilotage",
+   "parametresAib",
    "valorisationsSage",
    "ambulances",
    "materiel",
@@ -797,6 +798,26 @@
     "aide_comptable",
     "Assistant Comptable",
     false
+   ],
+   [
+    "responsable_radiologie",
+    "Responsable Radiologie",
+    false
+   ],
+   [
+    "sage_femme",
+    "Responsable Maternité (sage-femme)",
+    false
+   ],
+   [
+    "responsable_assurance",
+    "Responsable Assurance",
+    false
+   ],
+   [
+    "responsable_bloc",
+    "Responsable Bloc Opératoire",
+    false
    ]
   ],
   "libelles": {
@@ -936,6 +957,10 @@
     "module": "M1",
     "entite": "Fiches de contre-référence"
    },
+   "conventionsVisites": {
+    "module": "—",
+    "entite": "conventionsVisites"
+   },
    "courriers": {
     "module": "M13",
     "entite": "Courriers"
@@ -987,6 +1012,10 @@
    "documents": {
     "module": "GED",
     "entite": "Bibliothèque documentaire"
+   },
+   "documentsFiscaux": {
+    "module": "M12",
+    "entite": "Documents fiscaux déposés (liasse, classeur)"
    },
    "documentsPatient": {
     "module": "M1",
@@ -1075,6 +1104,10 @@
    "fileAttente": {
     "module": "M2",
     "entite": "File d’attente"
+   },
+   "fonctions": {
+    "module": "CFG",
+    "entite": "Fonctions des agents"
    },
    "fournisseurs": {
     "module": "M7",
@@ -1364,6 +1397,10 @@
     "module": "M9",
     "entite": "Souscripteurs"
    },
+   "specialites": {
+    "module": "—",
+    "entite": "specialites"
+   },
    "suiviMaternite": {
     "module": "M4",
     "entite": "Suivi maternité"
@@ -1613,7 +1650,7 @@
    },
    "fiche": [
     {
-     "id": "CCxmvuqrhc0z508i",
+     "id": "CCxmvuswn40ns6ta",
      "statut": "actif",
      "libelle": "Centre Test Alpha",
      "code": "CC08",
@@ -1660,7 +1697,7 @@
    },
    "fiche": [
     {
-     "id": "CCxmvuqrhc0nlq01",
+     "id": "CCxmvuswn40bb134",
      "statut": "actif",
      "libelle": "Centre Test Beta",
      "code": "XYZ",
@@ -1764,7 +1801,7 @@
     {
      "libelle": "Règles de gestion",
      "valeur": "14",
-     "indice": "RG-01 à RG-14"
+     "indice": "Toutes les règles en vigueur"
     }
    ],
    "onglets": [],
@@ -1787,7 +1824,7 @@
      ],
      "lignes": [
       [
-       "Préavis de péremption des lots (jours) Un lot dont la date de péremption tombe dans ce délai est « péremption proche » : alerte, tableau de bord, ordre FEFO (RG-05). Entier de 1 à 730.",
+       "Préavis de péremption des lots (jours) Un lot dont la date de péremption tombe dans ce délai est « péremption proche » : alerte, tableau de bord, ordre FEFO. Entier de 1 à 730.",
        "90 jours",
        "défaut semé",
        "1 à 730 jours",
@@ -2160,11 +2197,11 @@
     }
    ],
    "notes": [
-    "Le préavis de péremption (RG-05) et les tranches de la balance âgée des créances sont des paramètres de la clinique, en base : une nouvelle valeur s’applique à partir de sa date d’effet, l’ancienne reste lisible ; alertes, tableaux de bord et états lisent la valeur en vigueur à leur date. Les bornes sont une proposition à valider. Réglage de la clinique, posé à la mère, jamais envoyé aux téléphones.",
+    "Le préavis de péremption et les tranches de la balance âgée des créances sont des paramètres de la clinique, en base : une nouvelle valeur s’applique à partir de sa date d’effet, l’ancienne reste lisible ; alertes, tableaux de bord et états lisent la valeur en vigueur à leur date. Les bornes sont une proposition à valider. Réglage de la clinique, posé à la mère, jamais envoyé aux téléphones.",
     "Annotation manuscrite de la réunion du 30/12/2024 : « Paramétrer pour que les produits sortent au Prix de Vente et non au CUMP ». La Direction demandait un paramètre — le voici, avec la mesure de ce qu’il change.",
     "Prix de vente Valeur de sortie = prix de vente de l’article. Demandé par la Direction ; la marge éventuelle est reconnue dès la sortie de stock. En vigueur",
     "Coût unitaire moyen pondéré (CUMP) Valeur de sortie = coût moyen d’acquisition. Méthode comptable classique ; la marge n’apparaît qu’à la facturation.",
-    "EFFET MESURÉ SUR LE STOCK DÉTENU Écart entre les deux méthodes : 246 FCFA sur l’ensemble du stock — un effet d’arrondi, non une différence de méthode. 49 article(s) sur 184 présentent un prix de vente différent du CUMP. Tant que RG-02 s’applique — médicaments au prix d’achat, sans marge — les deux valorisations coïncident. Elles divergeront le jour où une marge sera appliquée à un article hors médicament.",
+    "EFFET MESURÉ SUR LE STOCK DÉTENU Écart entre les deux méthodes : 246 FCFA sur l’ensemble du stock — un effet d’arrondi, non une différence de méthode. 49 article(s) sur 184 présentent un prix de vente différent du CUMP. Tant que les médicaments sont facturés au prix d’achat, sans marge, les deux valorisations coïncident. Elles divergeront le jour où une marge sera appliquée à un article hors médicament.",
     "Les familles viennent du document : l’inventaire initial (reprise) « Grand Stock » classe ses articles en sept catégories. Les groupes, eux, ne figurent dans aucun document — ce regroupement en quatre ensembles est une proposition soumise à la Direction, et non une donnée reprise d’une source."
    ],
    "boutons": [
@@ -2198,8 +2235,8 @@
    ]
   },
   "cartesTexte": [
-   "Paramètres de clinique (datés) Le préavis de péremption (RG-05) et les tranches de la balance âgée des créances sont des paramètres de la clinique, en base : une nouvelle valeur s’applique à partir de sa date d’effet, l’ancienne reste lisible ; alertes, tableaux de bord et états lisent la valeur en vigueur à leur date. Les bornes sont une proposition à valider. Réglage de la clinique, posé à la mère, jamais envoyé aux téléphones. Exporter PARAMÈTRE EN VIGUEUR DEPUIS BORNES VERSION À VENIR Préavis de péremption des lots (jours) Un lot dont la date de péremption tombe dans ce délai est « péremption proche » : alerte, tableau de bord, ordre FEFO (RG-05). Entier de 1 à 730. 90 jours défaut semé 1 à 730 jours aucune Régler Balance âgée : fin de la première tranche (jours) Une créance de ce nombre de jours ou moins est dans la première tranche. Entier de 1 à 365, plus petit que la fin de la deuxième tranche. 30 jours défaut semé 1 à 365 jours aucune Régler Balance âgée : fin de la deuxième tranche (jours) Au-delà de ce nombre de jours, la créance est dans la dernière tranche (relance impérative). Entier de 2 à 730, plus grand que la fin de la première tranche. 90 jours défaut semé 2 à 730 jours aucune Régler Plan annuel : jours de tolérance après la fin du trimestre avant l’alerte de retard Une action non réalisée alerte quand son trimestre de fin est passé de plus de ce nombre de jours. Entier de 0 à 90 (0 : dès le lendemain). 0 jours défaut semé 0 à 90 jours aucune Régler Mise à jour : ancienneté maximale de la copie vérifiée (heures) Sans copie vérifiée de moins de ce nombre d’heures, une migration ou un import refuse (MAJ_SANS_SAUVEGARDE). Entier de 1 à 168. 24 heures défaut semé 1 à 168 heures aucune Régler Mise à jour : durée visée du retour arrière (minutes) Durée à laquelle la Direction s’attend pour revenir à la dernière copie vérifiée (objectif affiché, jamais un blocage). Entier de 5 à 480. 30 minutes défaut semé 5 à 480 minutes aucune Régler Mise à jour : écart de version de format toléré entre la mère et un fileul Au-delà de cet écart, la mère répond 426 schema_incompatible et le fileul garde ses saisies hors ligne. Entier de 0 à 5. 1 version(s) défaut semé 0 à 5 version(s) aucune Régler Relais : délai de réponse attendu (millisecondes) Au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du poste : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Le mobile garde sa valeur propre. 1 500 ms défaut semé 500 à 30000 ms aucune Régler Relais : délai de réponse attendu en mode pair (millisecondes) Mode pair seulement (échange entre postes par le relais) : au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du moteur pair : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Distinct du délai du mode fileul. 3 000 ms défaut semé 500 à 30000 ms aucune Régler",
-   "Valorisation des sorties de stock Annotation manuscrite de la réunion du 30/12/2024 : « Paramétrer pour que les produits sortent au Prix de Vente et non au CUMP ». La Direction demandait un paramètre — le voici, avec la mesure de ce qu’il change. Prix de vente Valeur de sortie = prix de vente de l’article. Demandé par la Direction ; la marge éventuelle est reconnue dès la sortie de stock. En vigueur Coût unitaire moyen pondéré (CUMP) Valeur de sortie = coût moyen d’acquisition. Méthode comptable classique ; la marge n’apparaît qu’à la facturation. EFFET MESURÉ SUR LE STOCK DÉTENU Écart entre les deux méthodes : 246 FCFA sur l’ensemble du stock — un effet d’arrondi, non une différence de méthode. 49 article(s) sur 184 présentent un prix de vente différent du CUMP. Tant que RG-02 s’applique — médicaments au prix d’achat, sans marge — les deux valorisations coïncident. Elles divergeront le jour où une marge sera appliquée à un article hors médicament.",
+   "Paramètres de clinique (datés) Le préavis de péremption et les tranches de la balance âgée des créances sont des paramètres de la clinique, en base : une nouvelle valeur s’applique à partir de sa date d’effet, l’ancienne reste lisible ; alertes, tableaux de bord et états lisent la valeur en vigueur à leur date. Les bornes sont une proposition à valider. Réglage de la clinique, posé à la mère, jamais envoyé aux téléphones. Exporter PARAMÈTRE EN VIGUEUR DEPUIS BORNES VERSION À VENIR Préavis de péremption des lots (jours) Un lot dont la date de péremption tombe dans ce délai est « péremption proche » : alerte, tableau de bord, ordre FEFO. Entier de 1 à 730. 90 jours défaut semé 1 à 730 jours aucune Régler Balance âgée : fin de la première tranche (jours) Une créance de ce nombre de jours ou moins est dans la première tranche. Entier de 1 à 365, plus petit que la fin de la deuxième tranche. 30 jours défaut semé 1 à 365 jours aucune Régler Balance âgée : fin de la deuxième tranche (jours) Au-delà de ce nombre de jours, la créance est dans la dernière tranche (relance impérative). Entier de 2 à 730, plus grand que la fin de la première tranche. 90 jours défaut semé 2 à 730 jours aucune Régler Plan annuel : jours de tolérance après la fin du trimestre avant l’alerte de retard Une action non réalisée alerte quand son trimestre de fin est passé de plus de ce nombre de jours. Entier de 0 à 90 (0 : dès le lendemain). 0 jours défaut semé 0 à 90 jours aucune Régler Mise à jour : ancienneté maximale de la copie vérifiée (heures) Sans copie vérifiée de moins de ce nombre d’heures, une migration ou un import refuse (MAJ_SANS_SAUVEGARDE). Entier de 1 à 168. 24 heures défaut semé 1 à 168 heures aucune Régler Mise à jour : durée visée du retour arrière (minutes) Durée à laquelle la Direction s’attend pour revenir à la dernière copie vérifiée (objectif affiché, jamais un blocage). Entier de 5 à 480. 30 minutes défaut semé 5 à 480 minutes aucune Régler Mise à jour : écart de version de format toléré entre la mère et un fileul Au-delà de cet écart, la mère répond 426 schema_incompatible et le fileul garde ses saisies hors ligne. Entier de 0 à 5. 1 version(s) défaut semé 0 à 5 version(s) aucune Régler Relais : délai de réponse attendu (millisecondes) Au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du poste : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Le mobile garde sa valeur propre. 1 500 ms défaut semé 500 à 30000 ms aucune Régler Relais : délai de réponse attendu en mode pair (millisecondes) Mode pair seulement (échange entre postes par le relais) : au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du moteur pair : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Distinct du délai du mode fileul. 3 000 ms défaut semé 500 à 30000 ms aucune Régler",
+   "Valorisation des sorties de stock Annotation manuscrite de la réunion du 30/12/2024 : « Paramétrer pour que les produits sortent au Prix de Vente et non au CUMP ». La Direction demandait un paramètre — le voici, avec la mesure de ce qu’il change. Prix de vente Valeur de sortie = prix de vente de l’article. Demandé par la Direction ; la marge éventuelle est reconnue dès la sortie de stock. En vigueur Coût unitaire moyen pondéré (CUMP) Valeur de sortie = coût moyen d’acquisition. Méthode comptable classique ; la marge n’apparaît qu’à la facturation. EFFET MESURÉ SUR LE STOCK DÉTENU Écart entre les deux méthodes : 246 FCFA sur l’ensemble du stock — un effet d’arrondi, non une différence de méthode. 49 article(s) sur 184 présentent un prix de vente différent du CUMP. Tant que les médicaments sont facturés au prix d’achat, sans marge, les deux valorisations coïncident. Elles divergeront le jour où une marge sera appliquée à un article hors médicament.",
    "Groupes et familles d’articles Les familles viennent du document : l’inventaire initial (reprise) « Grand Stock » classe ses articles en sept catégories. Les groupes, eux, ne figurent dans aucun document — ce regroupement en quatre ensembles est une proposition soumise à la Direction, et non une donnée reprise d’une source. Exporter GROUPE FAMILLE ARTICLES QUANTITÉ EN STOCK VALEUR Équipement et petit matériel Petit matériel médical 1 94 9 400 Laboratoire Réactifs de laboratoire 3 260 262 460 Laboratoire Consommables de laboratoire 10 382 948 982 Logistique et fonctionnement Produits d’entretien 8 298 177 310 Logistique et fonctionnement Fournitures de bureau 8 419 50 460 Pharmacie et consommables de soins Médicaments 68 5 922 2 607 564 Pharmacie et consommables de soins Consommables médicaux 86 4 705 1 317 456",
    "Matrice « document collecté → rôle dans le logiciel » Colonnes Exporter DOCUMENT COLLECTÉ DEVIENT DANS LE LOGICIEL MODULE ÉCRAN STATUT Organigramme de la Clinique NASSIERA TOO Structure organisationnelle + RBAC M14 / CFG Ouvrir Intégré NS 131/07/DM/DA/CNT/2026 Moteur d’évaluation et de sanctions M10 Ouvrir Intégré NS 132/07/DM/DA/CNT/2026 Moteur des primes M10 / M11 Ouvrir Intégré Fiche d’évaluation et de solde (juillet 2026) Modèle d’état imprimable M10 / RAP Ouvrir Intégré Tarifs des analyses de laboratoire (48) Catalogue laboratoire M5 Ouvrir Intégré — tarifs à confirmer Tarifs des médicaments et accessoires (144) Catalogue tarifaire pharmacie M6 Ouvrir Intégré — tarifs à confirmer Inventaire « Grand Stock » (reprise) Stock initial — 175 articles repris M6 Ouvrir Intégré Facture fournisseur SoBAPS (BL 26LNA00026) Modèle du workflow achat M7 Ouvrir Intégré Bon d’expression de besoins (modèle vierge) Workflow de demande interne M7 Ouvrir Intégré Classeur comptable SYSCOHADA Plan comptable + journaux M12 Ouvrir Intégré — partiel Compte de résultat mensuel 2025 Baseline financière de comparaison M12 / M14 Ouvrir À importer Planning de travail des médecins Moteur de planning (garde 24h) M10 Ouvrir Intégré Planning agents d’entretien et sécurité Moteur de planning RH M10 Ouvrir Intégré Liste des 13 compagnies d’assurance Référentiel assureurs M9 Ouvrir Intégré Photographies du site et entête officielle Brand Configuration Center CFG Ouvrir Intégré Affichage de 1 à 15 sur 15 enregistrements",
    "Règles de gestion transversales Colonnes Exporter Imprimer la matrice CODE RÈGLE APPLIQUÉE MODULE ÉCRAN D’APPLICATION RG-01 Identifiant patient CNT/[n°]/[année] généré automatiquement, unique et non modifiable M1 Voir RG-02 Médicaments facturés au prix d’achat, sans marge bénéficiaire M6 / M8 Voir RG-03 Toute sortie de stock rattachée à un justificatif ; stock jamais négatif M6 Voir RG-04 Commande de stock gros validée par la Directrice Administrative M7 Voir RG-05 Rangement FEFO et alertes de péremption automatiques M6 Voir RG-06 Sortie d’hospitalisation conditionnée à l’apurement du solde M3 Voir RG-07 Sortie requérant signature patient, signature infirmier et constat du gardien M3 Voir RG-08 Sortie contre avis médical motivée ; avis du Procureur si nécessaire M3 Voir RG-09 Prise en charge assurance appliquée uniquement si la carte est valide M9 Voir RG-10 Toute écriture comptable équilibrée avant validation M12 Voir RG-11 Primes de garde et de permanence calculées depuis le planning validé M10 / M11 Voir RG-12 Journalisation de toute action ; aucune action anonyme M14 Voir RG-13 Cloisonnement des données médicales, financières et RH M14 Voir RG-14 Suppression logique uniquement, jamais de suppression physique Transverse Voir Affichage de 1 à 14 sur 14 enregistrements",
@@ -2450,7 +2487,7 @@
     "poste": "POSTE-LOCAL",
     "succes": true
    },
-   "carte": "Paramètres de clinique (datés) Le préavis de péremption (RG-05) et les tranches de la balance âgée des créances sont des paramètres de la clinique, en base : une nouvelle valeur s’applique à partir de sa date d’effet, l’ancienne reste lisible ; alertes, tableaux de bord et états lisent la valeur en vigueur à leur date. Les bornes sont une proposition à valider. Réglage de la clinique, posé à la mère, jamais envoyé aux téléphones. Exporter PARAMÈTRE EN VIGUEUR DEPUIS BORNES VERSION À VENIR Préavis de péremption des lots (jours) Un lot dont la date de péremption tombe dans ce délai est « péremption proche » : alerte, tableau de bord, ordre FEFO (RG-05). Entier de 1 à 730. 90 jours défaut semé 1 à 730 jours aucune Régler Balance âgée : fin de la première tranche (jours) Une créance de ce nombre de jours ou moins est dans la première tranche. Entier de 1 à 365, plus petit que la fin de la deuxième tranche. 30 jours défaut semé 1 à 365 jours aucune Régler Balance âgée : fin de la deuxième tranche (jours) Au-delà de ce nombre de jours, la créance est dans la dernière tranche (relance impérative). Entier de 2 à 730, plus grand que la fin de la première tranche. 90 jours défaut semé 2 à 730 jours aucune Régler Plan annuel : jours de tolérance après la fin du trimestre avant l’alerte de retard Une action non réalisée alerte quand son trimestre de fin est passé de plus de ce nombre de jours. Entier de 0 à 90 (0 : dès le lendemain). 0 jours défaut semé 0 à 90 jours aucune Régler Mise à jour : ancienneté maximale de la copie vérifiée (heures) Sans copie vérifiée de moins de ce nombre d’heures, une migration ou un import refuse (MAJ_SANS_SAUVEGARDE). Entier de 1 à 168. 24 heures défaut semé 1 à 168 heures aucune Régler Mise à jour : durée visée du retour arrière (minutes) Durée à laquelle la Direction s’attend pour revenir à la dernière copie vérifiée (objectif affiché, jamais un blocage). Entier de 5 à 480. 30 minutes défaut semé 5 à 480 minutes aucune Régler Mise à jour : écart de version de format toléré entre la mère et un fileul Au-delà de cet écart, la mère répond 426 schema_incompatible et le fileul garde ses saisies hors ligne. Entier de 0 à 5. 1 version(s) défaut semé 0 à 5 version(s) aucune Régler Relais : délai de réponse attendu (millisecondes) Au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du poste : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Le mobile garde sa valeur propre. 1 500 ms défaut semé 500 à 30000 ms aucune Régler Relais : délai de réponse attendu en mode pair (millisecondes) Mode pair seulement (échange entre postes par le relais) : au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du moteur pair : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Distinct du délai du mode fileul. 3 000 ms défaut semé 500 à 30000 ms aucune Régler"
+   "carte": "Paramètres de clinique (datés) Le préavis de péremption et les tranches de la balance âgée des créances sont des paramètres de la clinique, en base : une nouvelle valeur s’applique à partir de sa date d’effet, l’ancienne reste lisible ; alertes, tableaux de bord et états lisent la valeur en vigueur à leur date. Les bornes sont une proposition à valider. Réglage de la clinique, posé à la mère, jamais envoyé aux téléphones. Exporter PARAMÈTRE EN VIGUEUR DEPUIS BORNES VERSION À VENIR Préavis de péremption des lots (jours) Un lot dont la date de péremption tombe dans ce délai est « péremption proche » : alerte, tableau de bord, ordre FEFO. Entier de 1 à 730. 90 jours défaut semé 1 à 730 jours aucune Régler Balance âgée : fin de la première tranche (jours) Une créance de ce nombre de jours ou moins est dans la première tranche. Entier de 1 à 365, plus petit que la fin de la deuxième tranche. 30 jours défaut semé 1 à 365 jours aucune Régler Balance âgée : fin de la deuxième tranche (jours) Au-delà de ce nombre de jours, la créance est dans la dernière tranche (relance impérative). Entier de 2 à 730, plus grand que la fin de la première tranche. 90 jours défaut semé 2 à 730 jours aucune Régler Plan annuel : jours de tolérance après la fin du trimestre avant l’alerte de retard Une action non réalisée alerte quand son trimestre de fin est passé de plus de ce nombre de jours. Entier de 0 à 90 (0 : dès le lendemain). 0 jours défaut semé 0 à 90 jours aucune Régler Mise à jour : ancienneté maximale de la copie vérifiée (heures) Sans copie vérifiée de moins de ce nombre d’heures, une migration ou un import refuse (MAJ_SANS_SAUVEGARDE). Entier de 1 à 168. 24 heures défaut semé 1 à 168 heures aucune Régler Mise à jour : durée visée du retour arrière (minutes) Durée à laquelle la Direction s’attend pour revenir à la dernière copie vérifiée (objectif affiché, jamais un blocage). Entier de 5 à 480. 30 minutes défaut semé 5 à 480 minutes aucune Régler Mise à jour : écart de version de format toléré entre la mère et un fileul Au-delà de cet écart, la mère répond 426 schema_incompatible et le fileul garde ses saisies hors ligne. Entier de 0 à 5. 1 version(s) défaut semé 0 à 5 version(s) aucune Régler Relais : délai de réponse attendu (millisecondes) Au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du poste : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Le mobile garde sa valeur propre. 1 500 ms défaut semé 500 à 30000 ms aucune Régler Relais : délai de réponse attendu en mode pair (millisecondes) Mode pair seulement (échange entre postes par le relais) : au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du moteur pair : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Distinct du délai du mode fileul. 3 000 ms défaut semé 500 à 30000 ms aucune Régler"
   },
   "dejaEnVigueur": {
    "modale": "",
@@ -2461,7 +2498,7 @@
   },
   "retour": {
    "methode": "prixVente",
-   "carte": "Paramètres de clinique (datés) Le préavis de péremption (RG-05) et les tranches de la balance âgée des créances sont des paramètres de la clinique, en base : une nouvelle valeur s’applique à partir de sa date d’effet, l’ancienne reste lisible ; alertes, tableaux de bord et états lisent la valeur en vigueur à leur date. Les bornes sont une proposition à valider. Réglage de la clinique, posé à la mère, jamais envoyé aux téléphones. Exporter PARAMÈTRE EN VIGUEUR DEPUIS BORNES VERSION À VENIR Préavis de péremption des lots (jours) Un lot dont la date de péremption tombe dans ce délai est « péremption proche » : alerte, tableau de bord, ordre FEFO (RG-05). Entier de 1 à 730. 90 jours défaut semé 1 à 730 jours aucune Régler Balance âgée : fin de la première tranche (jours) Une créance de ce nombre de jours ou moins est dans la première tranche. Entier de 1 à 365, plus petit que la fin de la deuxième tranche. 30 jours défaut semé 1 à 365 jours aucune Régler Balance âgée : fin de la deuxième tranche (jours) Au-delà de ce nombre de jours, la créance est dans la dernière tranche (relance impérative). Entier de 2 à 730, plus grand que la fin de la première tranche. 90 jours défaut semé 2 à 730 jours aucune Régler Plan annuel : jours de tolérance après la fin du trimestre avant l’alerte de retard Une action non réalisée alerte quand son trimestre de fin est passé de plus de ce nombre de jours. Entier de 0 à 90 (0 : dès le lendemain). 0 jours défaut semé 0 à 90 jours aucune Régler Mise à jour : ancienneté maximale de la copie vérifiée (heures) Sans copie vérifiée de moins de ce nombre d’heures, une migration ou un import refuse (MAJ_SANS_SAUVEGARDE). Entier de 1 à 168. 24 heures défaut semé 1 à 168 heures aucune Régler Mise à jour : durée visée du retour arrière (minutes) Durée à laquelle la Direction s’attend pour revenir à la dernière copie vérifiée (objectif affiché, jamais un blocage). Entier de 5 à 480. 30 minutes défaut semé 5 à 480 minutes aucune Régler Mise à jour : écart de version de format toléré entre la mère et un fileul Au-delà de cet écart, la mère répond 426 schema_incompatible et le fileul garde ses saisies hors ligne. Entier de 0 à 5. 1 version(s) défaut semé 0 à 5 version(s) aucune Régler Relais : délai de réponse attendu (millisecondes) Au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du poste : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Le mobile garde sa valeur propre. 1 500 ms défaut semé 500 à 30000 ms aucune Régler Relais : délai de réponse attendu en mode pair (millisecondes) Mode pair seulement (échange entre postes par le relais) : au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du moteur pair : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Distinct du délai du mode fileul. 3 000 ms défaut semé 500 à 30000 ms aucune Régler",
+   "carte": "Paramètres de clinique (datés) Le préavis de péremption et les tranches de la balance âgée des créances sont des paramètres de la clinique, en base : une nouvelle valeur s’applique à partir de sa date d’effet, l’ancienne reste lisible ; alertes, tableaux de bord et états lisent la valeur en vigueur à leur date. Les bornes sont une proposition à valider. Réglage de la clinique, posé à la mère, jamais envoyé aux téléphones. Exporter PARAMÈTRE EN VIGUEUR DEPUIS BORNES VERSION À VENIR Préavis de péremption des lots (jours) Un lot dont la date de péremption tombe dans ce délai est « péremption proche » : alerte, tableau de bord, ordre FEFO. Entier de 1 à 730. 90 jours défaut semé 1 à 730 jours aucune Régler Balance âgée : fin de la première tranche (jours) Une créance de ce nombre de jours ou moins est dans la première tranche. Entier de 1 à 365, plus petit que la fin de la deuxième tranche. 30 jours défaut semé 1 à 365 jours aucune Régler Balance âgée : fin de la deuxième tranche (jours) Au-delà de ce nombre de jours, la créance est dans la dernière tranche (relance impérative). Entier de 2 à 730, plus grand que la fin de la première tranche. 90 jours défaut semé 2 à 730 jours aucune Régler Plan annuel : jours de tolérance après la fin du trimestre avant l’alerte de retard Une action non réalisée alerte quand son trimestre de fin est passé de plus de ce nombre de jours. Entier de 0 à 90 (0 : dès le lendemain). 0 jours défaut semé 0 à 90 jours aucune Régler Mise à jour : ancienneté maximale de la copie vérifiée (heures) Sans copie vérifiée de moins de ce nombre d’heures, une migration ou un import refuse (MAJ_SANS_SAUVEGARDE). Entier de 1 à 168. 24 heures défaut semé 1 à 168 heures aucune Régler Mise à jour : durée visée du retour arrière (minutes) Durée à laquelle la Direction s’attend pour revenir à la dernière copie vérifiée (objectif affiché, jamais un blocage). Entier de 5 à 480. 30 minutes défaut semé 5 à 480 minutes aucune Régler Mise à jour : écart de version de format toléré entre la mère et un fileul Au-delà de cet écart, la mère répond 426 schema_incompatible et le fileul garde ses saisies hors ligne. Entier de 0 à 5. 1 version(s) défaut semé 0 à 5 version(s) aucune Régler Relais : délai de réponse attendu (millisecondes) Au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du poste : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Le mobile garde sa valeur propre. 1 500 ms défaut semé 500 à 30000 ms aucune Régler Relais : délai de réponse attendu en mode pair (millisecondes) Mode pair seulement (échange entre postes par le relais) : au-delà de ce délai sans réponse du relais, l’appel échoue et reprendra au tour suivant. Lu au démarrage du moteur pair : un changement s’applique au prochain démarrage du poste. Entier de 500 à 30000. Distinct du délai du mode fileul. 3 000 ms défaut semé 500 à 30000 ms aucune Régler",
    "toasts": [
     [
      "Sorties valorisées au prix de vente.",
@@ -2589,7 +2626,7 @@
         "Dossier patient",
         "CNT",
         "CNT/[n°]/[AA]",
-        "Par année civile (RG-01)"
+        "Par année civile"
        ],
        [
         "Bon de commande",
@@ -2933,7 +2970,7 @@
         "Dossier patient",
         "CNT",
         "CNT/[n°]/[AA]",
-        "Par année civile (RG-01)"
+        "Par année civile"
        ],
        [
         "Bon de commande",
@@ -3276,7 +3313,7 @@
         "Dossier patient",
         "CNT",
         "CNT/[n°]/[AA]",
-        "Par année civile (RG-01)"
+        "Par année civile"
        ],
        [
         "Bon de commande",
@@ -3619,7 +3656,7 @@
         "Dossier patient",
         "CNT",
         "CNT/[n°]/[AA]",
-        "Par année civile (RG-01)"
+        "Par année civile"
        ],
        [
         "Bon de commande",
@@ -3962,7 +3999,7 @@
         "Dossier patient",
         "CNT",
         "CNT/[n°]/[AA]",
-        "Par année civile (RG-01)"
+        "Par année civile"
        ],
        [
         "Bon de commande",
@@ -4305,7 +4342,7 @@
         "Dossier patient",
         "CNT",
         "CNT/[n°]/[AA]",
-        "Par année civile (RG-01)"
+        "Par année civile"
        ],
        [
         "Bon de commande",
@@ -4648,7 +4685,7 @@
         "Dossier patient",
         "CNT",
         "CNT/[n°]/[AA]",
-        "Par année civile (RG-01)"
+        "Par année civile"
        ],
        [
         "Bon de commande",
@@ -4992,7 +5029,7 @@
         "Dossier patient",
         "CNT",
         "CNT/[n°]/[AA]",
-        "Par année civile (RG-01)"
+        "Par année civile"
        ],
        [
         "Bon de commande",
@@ -5336,7 +5373,7 @@
         "Dossier patient",
         "CNT",
         "CNT/[n°]/[AA]",
-        "Par année civile (RG-01)"
+        "Par année civile"
        ],
        [
         "Bon de commande",
@@ -5586,9 +5623,9 @@
   ],
   "reference": {
    "cartesTexte": [
-    "Identification fiscale de l’établissement IDENTIFICATION FISCALE DE L’ÉTABLISSEMENT (VERSION 1 EN FORCE) Dénomination sociale Se modifie à l’écran Identité & papier à en-tête. Forme juridique IFU (13 chiffres) * RCCM * Autorisation d’ouverture Adresse fiscale (adresse postale imprimée) Devise Code ISO de la devise Régime de TVA Porté tel qu’affiché ; le MECeF applique l’exonération relevée sur la facture de référence (divergence signalée, E2272). Enregistrer Valider l’identité légale Configuration MECeF",
+    "Identification fiscale de l’établissement IDENTIFICATION FISCALE DE L’ÉTABLISSEMENT (VERSION 1 EN FORCE) Dénomination sociale Se modifie à l’écran Identité & papier à en-tête. Forme juridique IFU (13 chiffres) * RCCM * Autorisation d’ouverture Adresse fiscale (adresse postale imprimée) Devise Code ISO de la devise Régime de TVA Porté tel qu’affiché ; le MECeF applique l’exonération relevée sur la facture de référence. Coordonnées bancaires (facultatif) Banque, guichet, numéro de compte, clé RIB et domiciliation, tels que sur le relevé d’identité bancaire de la clinique. Vide par défaut ; imprimé en pied de la facture normalisée s’il est renseigné. Enregistrer Valider l’identité légale Configuration MECeF",
     "Versions de l’identité légale Exporter VERSION EN FORCE DU AU IFU / RCCM VALIDÉE MOTIF v2 À venir 16/11/2026 en force 3201642748214 / NAT/2021/M02-020 À valider RCCM à jour NAT/2021/M02-020 (Direction, 16/11/2026, date d’effet à confirmer) v1 Aujourd’hui ouverture du dossier 15/11/2026 3201642748214 / RB/NAT/2016-B-268 À valider semence (arbitrage du 31/08/2026)",
-    "Numérotation des documents Exporter TYPE DE DOCUMENT PRÉFIXE FORMAT SÉQUENCE Facture normalisée FN-2026- FN-AAAA-NNNNN Strictement séquentielle Facture pro-forma PRO-2026- PRO-AAAA-NNNNN Indépendante Avoir AV-2026- AV-AAAA-NNNN Strictement séquentielle Dossier patient CNT CNT/[n°]/[AA] Par année civile (RG-01) Bon de commande BC-2026- BC-AAAA-NNNN Par exercice Bon d’expression de besoins BEB-2026- BEB-AAAA-NNNN Par exercice Bulletin de paie BP- BP-NNNNN Par période de paie Écriture comptable [JOURNAL]-2026- JJJ-AAAA-NNNNN Par journal",
+    "Numérotation des documents Exporter TYPE DE DOCUMENT PRÉFIXE FORMAT SÉQUENCE Facture normalisée FN-2026- FN-AAAA-NNNNN Strictement séquentielle Facture pro-forma PRO-2026- PRO-AAAA-NNNNN Indépendante Avoir AV-2026- AV-AAAA-NNNN Strictement séquentielle Dossier patient CNT CNT/[n°]/[AA] Par année civile Bon de commande BC-2026- BC-AAAA-NNNN Par exercice Bon d’expression de besoins BEB-2026- BEB-AAAA-NNNN Par exercice Bulletin de paie BP- BP-NNNNN Par période de paie Écriture comptable [JOURNAL]-2026- JJJ-AAAA-NNNNN Par journal",
     "Obligations déclaratives (dérivées des obligations en vigueur) Exporter DÉCLARATION PÉRIODICITÉ ÉCHÉANCE ÉCRAN PRODUCTEUR Impôt sur les traitements salariaux (ITS) Mensuelle le 10 du mois suivant Éditer Acompte sur impôt assis sur les bénéfices (AIB) Mensuelle le 10 du mois suivant Éditer Versement patronal sur salaires (VPS) Mensuelle le 10 du mois suivant Éditer Cotisations sociales CNSS (CNSS) Mensuelle le 10 du mois suivant Éditer Transmission des factures normalisées Continue À l’émission Éditer États financiers de synthèse Annuelle Clôture de l’exercice, dépôt le 30 avril Éditer",
     "Calendrier fiscal et social Périodicité Mensuelle Annuelle Colonnes Exporter CODE OBLIGATION PÉRIODICITÉ PROCHAINE ÉCHÉANCE DANS RÈGLE APPLIQUÉE ITS Impôt sur les traitements salariaux Mensuelle 10/11/2026 11 j le 10 du mois suivant Le 10 du mois suivant le mois d’exercice. Reporté au jour ouvrable suivant si l’échéance tombe un week-end. AIB Acompte sur impôt assis sur les bénéfices Mensuelle 10/11/2026 11 j le 10 du mois suivant Le 10 de chaque mois, après la déclaration préalable. VPS Versement patronal sur salaires Mensuelle 10/11/2026 11 j le 10 du mois suivant Le 10 du mois suivant le mois d’exercice. CNSS Cotisations sociales CNSS Mensuelle 10/11/2026 11 j le 10 du mois suivant Le 10 du mois suivant. Part patronale 16,4 %, part ouvrière 3,6 %. IS-4 Impôt sur les sociétés — 4e acompte Annuelle 10/12/2026 41 j le 10 décembre Quatrième acompte trimestriel. PATENTE-DECL Patente — déclaration prévisionnelle Annuelle 01/02/2027 reportée — jour ouvrable 94 j le 31 janvier Date limite de la déclaration prévisionnelle de la patente. PATENTE-1 Patente — 1er acompte Annuelle 10/02/2027 103 j le 10 février Première moitié. La patente se paie une fois par an, avec possibilité de régler en deux tranches. CCIB-DECL CCIB — déclaration prévisionnelle Annuelle 01/03/2027 reportée — jour ouvrable 122 j le 28 février La déclaration prévisionnelle s’effectue à la FIN DU MOIS, avant le premier acompte, calendrier arrêté. IS-1 Impôt sur les sociétés — 1er acompte Annuelle 10/03/2027 131 j le 10 mars Premier des quatre acomptes trimestriels, assis sur l’impôt de l’exercice précédent divisé par quatre. Le 10 mars, calendrier arrêté. CCIB-1 CCIB — 1re tranche Annuelle 10/03/2027 131 j le 10 mars Contribution annuelle de 300 000 FCFA, réglée en deux tranches égales de 150 000 FCFA. Premier acompte le 10 mars (50 %), calendrier arrêté. ORTB-RADIO Redevance ORTB / Radio Annuelle 30/03/2027 151 j le 30 mars Prélevée sur TOUS les salariés sans exception — 1 000 FCFA par agent, au mois de mars. IS-SOLDE Liquidation du solde de l’impôt sur les sociétés Annuelle 30/04/2027 182 j le 30 avril Le 30 avril de chaque année, PRÉALABLEMENT au dépôt des états financiers. Ajuste à la hausse ou à la baisse les acomptes versés l’exercice précédent, calendrier arrêté. ETATS-FIN Dépôt des états financiers Annuelle 30/04/2027 182 j le 30 avril Le 30 avril de l’année suivant l’exercice clos, après la liquidation du solde. PATENTE-2 Patente — solde Annuelle 30/04/2027 182 j le 30 avril Seconde moitié, au 30 avril. TVM Taxe sur véhicules à moteur Annuelle 30/04/2027 182 j le 30 avril Une fois par an, au plus tard le 30 avril. IS-2 Impôt sur les sociétés — 2e acompte Annuelle 10/06/2027 223 j le 10 juin Deuxième acompte trimestriel. CCIB-2 CCIB — 2e tranche Annuelle 10/06/2027 223 j le 10 juin Seconde tranche de 150 000 FCFA, le 10 juin (50 %), calendrier arrêté. ORTB-TELE Redevance ORTB / Télé Annuelle 30/06/2027 243 j le 30 juin Prélevée en SUS de la radio sur les salaires supérieurs à 60 000 FCFA — 3 000 FCFA par agent, au mois de juin. IS-3 Impôt sur les sociétés — 3e acompte Annuelle 10/09/2027 315 j le 10 septembre Troisième acompte trimestriel. Affichage de 1 à 19 sur 19 enregistrements"
    ],
@@ -5685,7 +5722,7 @@
         "Dossier patient",
         "CNT",
         "CNT/[n°]/[AA]",
-        "Par année civile (RG-01)"
+        "Par année civile"
        ],
        [
         "Bon de commande",
@@ -6327,7 +6364,7 @@
          ""
         ],
         [
-         "Sortie d’hospitalisation Alerte à la caisse pour vérification du solde (RG-06)",
+         "Sortie d’hospitalisation Alerte à la caisse pour vérification du solde",
          "Caisse, Infirmiers",
          "",
          "",
@@ -6341,7 +6378,7 @@
          ""
         ],
         [
-         "Péremption proche Lot arrivant à échéance sous 90 jours (RG-05)",
+         "Péremption proche Lot arrivant à échéance sous 90 jours",
          "Pharmacie, Gestionnaire de stock",
          "",
          "",
@@ -6362,7 +6399,7 @@
          ""
         ],
         [
-         "Commande à valider Demande de validation (RG-04)",
+         "Commande à valider Demande de validation",
          "Directrice Administrative",
          "",
          "",
@@ -6376,7 +6413,7 @@
          ""
         ],
         [
-         "Carte d’assurance expirée Alerte à la facturation (RG-09)",
+         "Carte d’assurance expirée Alerte à la facturation",
          "Caisse",
          "",
          "",
@@ -6390,7 +6427,7 @@
          ""
         ],
         [
-         "Tentative de connexion infructueuse Alerte de sécurité (RG-12)",
+         "Tentative de connexion infructueuse Alerte de sécurité",
          "Administrateur système",
          "",
          "",
@@ -6427,7 +6464,7 @@
       "Enregistrer le paramétrage"
      ]
     },
-    "texte": "Notifications & son Ces réglages gouvernent la façon dont une alerte se manifeste sur CE poste. Ils ne modifient ni les seuils, ni les destinataires, ni les priorités. Sonorisation disponible Notifications visuelles Message à l’écran lorsqu’une alerte nouvelle apparaît. La cloche et le badge restent actifs même sans cette option. Sons d’alerte DÉSACTIVER LE SON NE DÉSACTIVE PAS L’ALERTE : cloche, badge, message et historique continuent de fonctionner. Profil sonore Silencieux Discret Standard Critique seulement Son court pour l’information, son renforcé pour l’urgent. Ne pas resonner la même alerte avant 5 minutes 15 minutes 30 minutes 1 heure 4 heures Une alerte persistante — un stock sous son seuil le reste des jours — ne doit pas sonner à chaque passage. L’alerte, elle, demeure entière. Tester la sonorisation Ce test ne crée aucune notification métier et ne modifie aucune donnée. 0 alerte(s) en attente pour votre poste. Le moteur route chaque alerte selon les rôles et les droits déjà définis : une alerte qui renverrait vers un écran interdit à votre profil ne vous est pas présentée. Modèles de messages à valider (6) Rappel de règlement Bonjour {{nom}}, un reliquat reste dû sur votre dossier à {{clinique}}. Nous vous remercions de bien Valider Résultat disponible Bonjour {{nom}}, votre résultat est disponible à {{clinique}}. Vous pouvez le retirer aux heures d’o Valider Rappel de rendez-vous Bonjour {{nom}}, nous vous rappelons votre rendez-vous à {{clinique}} le {{rdv}}. Pour toute modific Valider Vœux de fête Bonjour {{nom}}, {{clinique}} vous souhaite une excellente fête, entouré des vôtres. Valider Vœux de nouvel an Bonjour {{nom}}, {{clinique}} vous présente ses meilleurs vœux pour la nouvelle année : santé, paix Valider Anniversaire Bonjour {{nom}}, toute l’équipe de {{clinique}} vous souhaite un très joyeux anniversaire et une exc Valider Événements paramétrés 12 Notifications dans l’application 12 Notifications par SMS 3 Notifications par courriel 5 Matrice des notifications Enregistrer le paramétrage ÉVÉNEMENT DÉCLENCHEUR DESTINATAIRES DANS L’APPLICATION SMS COURRIEL Nouvelle admission Alerte à l’admission d’un patient Infirmiers, Direction médicale Sortie d’hospitalisation Alerte à la caisse pour vérification du solde (RG-06) Caisse, Infirmiers Rupture de stock Produit passant sous le seuil d’alerte Gestionnaire de stock, Pharmacie Péremption proche Lot arrivant à échéance sous 90 jours (RG-05) Pharmacie, Gestionnaire de stock Résultat de laboratoire disponible Notification au médecin prescripteur Médecins Facture générée Notification à la caisse et à la comptabilité Caisse, Comptabilité Commande à valider Demande de validation (RG-04) Directrice Administrative Paie à valider Soumission des bulletins à la Direction Direction Carte d’assurance expirée Alerte à la facturation (RG-09) Caisse Facture MECeF rejetée Anomalie fiscale à corriger Caisse, Comptabilité Tentative de connexion infructueuse Alerte de sécurité (RG-12) Administrateur",
+    "texte": "Notifications & son Ces réglages gouvernent la façon dont une alerte se manifeste sur CE poste. Ils ne modifient ni les seuils, ni les destinataires, ni les priorités. Sonorisation disponible Notifications visuelles Message à l’écran lorsqu’une alerte nouvelle apparaît. La cloche et le badge restent actifs même sans cette option. Sons d’alerte DÉSACTIVER LE SON NE DÉSACTIVE PAS L’ALERTE : cloche, badge, message et historique continuent de fonctionner. Profil sonore Silencieux Discret Standard Critique seulement Son court pour l’information, son renforcé pour l’urgent. Ne pas resonner la même alerte avant 5 minutes 15 minutes 30 minutes 1 heure 4 heures Une alerte persistante — un stock sous son seuil le reste des jours — ne doit pas sonner à chaque passage. L’alerte, elle, demeure entière. Tester la sonorisation Ce test ne crée aucune notification métier et ne modifie aucune donnée. 0 alerte(s) en attente pour votre poste. Le moteur route chaque alerte selon les rôles et les droits déjà définis : une alerte qui renverrait vers un écran interdit à votre profil ne vous est pas présentée. Modèles de messages à valider (6) Rappel de règlement Bonjour {{nom}}, un reliquat reste dû sur votre dossier à {{clinique}}. Nous vous remercions de bien Valider Résultat disponible Bonjour {{nom}}, votre résultat est disponible à {{clinique}}. Vous pouvez le retirer aux heures d’o Valider Rappel de rendez-vous Bonjour {{nom}}, nous vous rappelons votre rendez-vous à {{clinique}} le {{rdv}}. Pour toute modific Valider Vœux de fête Bonjour {{nom}}, {{clinique}} vous souhaite une excellente fête, entouré des vôtres. Valider Vœux de nouvel an Bonjour {{nom}}, {{clinique}} vous présente ses meilleurs vœux pour la nouvelle année : santé, paix Valider Anniversaire Bonjour {{nom}}, toute l’équipe de {{clinique}} vous souhaite un très joyeux anniversaire et une exc Valider Événements paramétrés 12 Notifications dans l’application 12 Notifications par SMS 3 Notifications par courriel 5 Matrice des notifications Enregistrer le paramétrage ÉVÉNEMENT DÉCLENCHEUR DESTINATAIRES DANS L’APPLICATION SMS COURRIEL Nouvelle admission Alerte à l’admission d’un patient Infirmiers, Direction médicale Sortie d’hospitalisation Alerte à la caisse pour vérification du solde Caisse, Infirmiers Rupture de stock Produit passant sous le seuil d’alerte Gestionnaire de stock, Pharmacie Péremption proche Lot arrivant à échéance sous 90 jours Pharmacie, Gestionnaire de stock Résultat de laboratoire disponible Notification au médecin prescripteur Médecins Facture générée Notification à la caisse et à la comptabilité Caisse, Comptabilité Commande à valider Demande de validation Directrice Administrative Paie à valider Soumission des bulletins à la Direction Direction Carte d’assurance expirée Alerte à la facturation Caisse Facture MECeF rejetée Anomalie fiscale à corriger Caisse, Comptabilité Tentative de connexion infructueuse Alerte de sécurité Administrateur",
     "notes": [
      "0 alerte(s) en attente pour votre poste. Le moteur route chaque alerte selon les rôles et les droits déjà définis : une alerte qui renverrait vers un écran interdit à votre profil ne vous est pas présentée.",
      "Rappel de règlement Bonjour {{nom}}, un reliquat reste dû sur votre dossier à {{clinique}}. Nous vous remercions de bien Valider",
@@ -6488,7 +6525,7 @@
          ""
         ],
         [
-         "Sortie d’hospitalisation Alerte à la caisse pour vérification du solde (RG-06)",
+         "Sortie d’hospitalisation Alerte à la caisse pour vérification du solde",
          "Caisse, Infirmiers",
          "",
          "",
@@ -6502,7 +6539,7 @@
          ""
         ],
         [
-         "Péremption proche Lot arrivant à échéance sous 90 jours (RG-05)",
+         "Péremption proche Lot arrivant à échéance sous 90 jours",
          "Pharmacie, Gestionnaire de stock",
          "",
          "",
@@ -6523,7 +6560,7 @@
          ""
         ],
         [
-         "Commande à valider Demande de validation (RG-04)",
+         "Commande à valider Demande de validation",
          "Directrice Administrative",
          "",
          "",
@@ -6537,7 +6574,7 @@
          ""
         ],
         [
-         "Carte d’assurance expirée Alerte à la facturation (RG-09)",
+         "Carte d’assurance expirée Alerte à la facturation",
          "Caisse",
          "",
          "",
@@ -6551,7 +6588,7 @@
          ""
         ],
         [
-         "Tentative de connexion infructueuse Alerte de sécurité (RG-12)",
+         "Tentative de connexion infructueuse Alerte de sécurité",
          "Administrateur système",
          "",
          "",
@@ -6589,7 +6626,7 @@
       "Enregistrer le paramétrage"
      ]
     },
-    "texte": "Notifications & son Ces réglages gouvernent la façon dont une alerte se manifeste sur CE poste. Ils ne modifient ni les seuils, ni les destinataires, ni les priorités. Sonorisation indisponible Aucun périphérique audio n’a répondu. L’application continue normalement : la cloche, le badge, les messages et l’historique fonctionnent. La sonorisation est un canal secondaire, jamais un point de défaillance. Notifications visuelles Message à l’écran lorsqu’une alerte nouvelle apparaît. La cloche et le badge restent actifs même sans cette option. Sons d’alerte DÉSACTIVER LE SON NE DÉSACTIVE PAS L’ALERTE : cloche, badge, message et historique continuent de fonctionner. Profil sonore Silencieux Discret Standard Critique seulement Son court pour l’information, son renforcé pour l’urgent. Ne pas resonner la même alerte avant 5 minutes 15 minutes 30 minutes 1 heure 4 heures Une alerte persistante — un stock sous son seuil le reste des jours — ne doit pas sonner à chaque passage. L’alerte, elle, demeure entière. Tester la sonorisation Ce test ne crée aucune notification métier et ne modifie aucune donnée. 3 alerte(s) en attente pour votre poste. Le moteur route chaque alerte selon les rôles et les droits déjà définis : une alerte qui renverrait vers un écran interdit à votre profil ne vous est pas présentée. Modèles de messages à valider (6) Rappel de règlement Bonjour {{nom}}, un reliquat reste dû sur votre dossier à {{clinique}}. Nous vous remercions de bien Valider Résultat disponible Bonjour {{nom}}, votre résultat est disponible à {{clinique}}. Vous pouvez le retirer aux heures d’o Valider Rappel de rendez-vous Bonjour {{nom}}, nous vous rappelons votre rendez-vous à {{clinique}} le {{rdv}}. Pour toute modific Valider Vœux de fête Bonjour {{nom}}, {{clinique}} vous souhaite une excellente fête, entouré des vôtres. Valider Vœux de nouvel an Bonjour {{nom}}, {{clinique}} vous présente ses meilleurs vœux pour la nouvelle année : santé, paix Valider Anniversaire Bonjour {{nom}}, toute l’équipe de {{clinique}} vous souhaite un très joyeux anniversaire et une exc Valider Événements paramétrés 12 Notifications dans l’application 12 Notifications par SMS 3 Notifications par courriel 5 Matrice des notifications Enregistrer le paramétrage ÉVÉNEMENT DÉCLENCHEUR DESTINATAIRES DANS L’APPLICATION SMS COURRIEL Nouvelle admission Alerte à l’admission d’un patient Infirmiers, Direction médicale Sortie d’hospitalisation Alerte à la caisse pour vérification du solde (RG-06) Caisse, Infirmiers Rupture de stock Produit passant sous le seuil d’alerte Gestionnaire de stock, Pharmacie Péremption proche Lot arrivant à échéance sous 90 jours (RG-05) Pharmacie, Gestionnaire de stock Résultat de laboratoire disponible Notification au médecin prescripteur Médecins Facture générée Notification à la caisse et à la comptabilité Caisse, Comptabilité Commande à valider Demande de validation (RG-04) Directrice Administrative Paie à valider Soumission des bulletins à la Direction Direction",
+    "texte": "Notifications & son Ces réglages gouvernent la façon dont une alerte se manifeste sur CE poste. Ils ne modifient ni les seuils, ni les destinataires, ni les priorités. Sonorisation indisponible Aucun périphérique audio n’a répondu. L’application continue normalement : la cloche, le badge, les messages et l’historique fonctionnent. La sonorisation est un canal secondaire, jamais un point de défaillance. Notifications visuelles Message à l’écran lorsqu’une alerte nouvelle apparaît. La cloche et le badge restent actifs même sans cette option. Sons d’alerte DÉSACTIVER LE SON NE DÉSACTIVE PAS L’ALERTE : cloche, badge, message et historique continuent de fonctionner. Profil sonore Silencieux Discret Standard Critique seulement Son court pour l’information, son renforcé pour l’urgent. Ne pas resonner la même alerte avant 5 minutes 15 minutes 30 minutes 1 heure 4 heures Une alerte persistante — un stock sous son seuil le reste des jours — ne doit pas sonner à chaque passage. L’alerte, elle, demeure entière. Tester la sonorisation Ce test ne crée aucune notification métier et ne modifie aucune donnée. 3 alerte(s) en attente pour votre poste. Le moteur route chaque alerte selon les rôles et les droits déjà définis : une alerte qui renverrait vers un écran interdit à votre profil ne vous est pas présentée. Modèles de messages à valider (6) Rappel de règlement Bonjour {{nom}}, un reliquat reste dû sur votre dossier à {{clinique}}. Nous vous remercions de bien Valider Résultat disponible Bonjour {{nom}}, votre résultat est disponible à {{clinique}}. Vous pouvez le retirer aux heures d’o Valider Rappel de rendez-vous Bonjour {{nom}}, nous vous rappelons votre rendez-vous à {{clinique}} le {{rdv}}. Pour toute modific Valider Vœux de fête Bonjour {{nom}}, {{clinique}} vous souhaite une excellente fête, entouré des vôtres. Valider Vœux de nouvel an Bonjour {{nom}}, {{clinique}} vous présente ses meilleurs vœux pour la nouvelle année : santé, paix Valider Anniversaire Bonjour {{nom}}, toute l’équipe de {{clinique}} vous souhaite un très joyeux anniversaire et une exc Valider Événements paramétrés 12 Notifications dans l’application 12 Notifications par SMS 3 Notifications par courriel 5 Matrice des notifications Enregistrer le paramétrage ÉVÉNEMENT DÉCLENCHEUR DESTINATAIRES DANS L’APPLICATION SMS COURRIEL Nouvelle admission Alerte à l’admission d’un patient Infirmiers, Direction médicale Sortie d’hospitalisation Alerte à la caisse pour vérification du solde Caisse, Infirmiers Rupture de stock Produit passant sous le seuil d’alerte Gestionnaire de stock, Pharmacie Péremption proche Lot arrivant à échéance sous 90 jours Pharmacie, Gestionnaire de stock Résultat de laboratoire disponible Notification au médecin prescripteur Médecins Facture générée Notification à la caisse et à la comptabilité Caisse, Comptabilité Commande à valider Demande de validation Directrice Administrative Paie à valider Soumission des bulletins à la Direction Direction",
     "notes": [
      "Aucun périphérique audio n’a répondu. L’application continue normalement : la cloche, le badge, les messages et l’historique fonctionnent. La sonorisation est un canal secondaire, jamais un point de défaillance.",
      "3 alerte(s) en attente pour votre poste. Le moteur route chaque alerte selon les rôles et les droits déjà définis : une alerte qui renverrait vers un écran interdit à votre profil ne vous est pas présentée.",
@@ -6623,7 +6660,7 @@
    },
    {
     "libelle": "Sortie d’hospitalisation",
-    "detail": "Alerte à la caisse pour vérification du solde (RG-06)",
+    "detail": "Alerte à la caisse pour vérification du solde",
     "dest": "Caisse, Infirmiers",
     "canaux": [
      true,
@@ -6643,7 +6680,7 @@
    },
    {
     "libelle": "Péremption proche",
-    "detail": "Lot arrivant à échéance sous 90 jours (RG-05)",
+    "detail": "Lot arrivant à échéance sous 90 jours",
     "dest": "Pharmacie, Gestionnaire de stock",
     "canaux": [
      true,
@@ -6673,7 +6710,7 @@
    },
    {
     "libelle": "Commande à valider",
-    "detail": "Demande de validation (RG-04)",
+    "detail": "Demande de validation",
     "dest": "Directrice Administrative",
     "canaux": [
      true,
@@ -6693,7 +6730,7 @@
    },
    {
     "libelle": "Carte d’assurance expirée",
-    "detail": "Alerte à la facturation (RG-09)",
+    "detail": "Alerte à la facturation",
     "dest": "Caisse",
     "canaux": [
      true,
@@ -6713,7 +6750,7 @@
    },
    {
     "libelle": "Tentative de connexion infructueuse",
-    "detail": "Alerte de sécurité (RG-12)",
+    "detail": "Alerte de sécurité",
     "dest": "Administrateur système",
     "canaux": [
      true,
@@ -7035,6 +7072,7 @@
      "M5",
      "M13",
      "RAP",
+     "IMP",
      "PIL",
      "DASH"
     ],
@@ -7088,6 +7126,7 @@
     "perimetre": [
      "M1",
      "M13",
+     "CFG",
      "M1",
      "M6",
      "M7",
@@ -7099,6 +7138,7 @@
      "M13",
      "GED",
      "RAP",
+     "CFG",
      "IMP",
      "PIL",
      "M12",
@@ -7227,6 +7267,51 @@
      "DASH"
     ],
     "poste": "Assistant Comptable"
+   },
+   "responsable_radiologie": {
+    "perimetre": [
+     "M2",
+     "M1",
+     "M1",
+     "M2",
+     "M2",
+     "M5",
+     "RAP",
+     "DASH"
+    ],
+    "poste": "Responsable Radiologie"
+   },
+   "sage_femme": {
+    "perimetre": [
+     "M2",
+     "M1",
+     "M1",
+     "M2",
+     "M2",
+     "M4",
+     "M5",
+     "RAP",
+     "PIL",
+     "DASH"
+    ],
+    "poste": "Responsable Maternité (sage-femme)"
+   },
+   "responsable_assurance": {
+    "perimetre": [
+     "M1",
+     "M1",
+     "M8",
+     "M9",
+     "RAP",
+     "DASH"
+    ],
+    "poste": "Responsable Assurance"
+   },
+   "responsable_bloc": {
+    "perimetre": [
+     "DASH"
+    ],
+    "poste": "Responsable Bloc Opératoire"
    }
   },
   "session": {
@@ -7302,31 +7387,31 @@
     "Modification",
     "ParametrageNotifications",
     "CFG",
-    "2026-10-30T09:00:00.000Z"
+    "2026-10-30T10:00:00.000Z"
    ],
    [
     "Paramétrage",
     "Valorisation des sorties",
     "M6",
-    "2026-10-30T09:00:00.000Z"
+    "2026-10-30T10:00:00.000Z"
    ],
    [
     "Paramétrage",
     "Valorisation des sorties",
     "M6",
-    "2026-10-30T09:00:00.000Z"
+    "2026-10-30T10:00:00.000Z"
    ],
    [
     "Création",
     "centre de coûts",
     "M12",
-    "2026-10-30T09:00:00.000Z"
+    "2026-10-30T10:00:00.000Z"
    ],
    [
     "Création",
     "centre de coûts",
     "M12",
-    "2026-10-30T09:00:00.000Z"
+    "2026-10-30T10:00:00.000Z"
    ],
    [
     "Création",
@@ -7341,83 +7426,31 @@
    "kpis": [
     {
      "libelle": "Écrans au périmètre",
-     "valeur": "340",
+     "valeur": "359",
      "indice": null
     },
     {
      "libelle": "Activités fermées",
-     "valeur": "2",
+     "valeur": "0",
      "indice": null
     },
     {
      "libelle": "Écrans retirés du menu",
-     "valeur": "2",
+     "valeur": "0",
      "indice": null
     },
     {
      "libelle": "Écrans ouverts",
-     "valeur": "338",
+     "valeur": "359",
      "indice": null
     }
    ],
    "onglets": [],
    "cartes": [
     "Activités pilotées",
-    "Modules du logiciel — activer seulement ce que l’établissement exerce",
-    "Écrans actuellement retirés du méga-menu"
+    "Modules du logiciel — activer seulement ce que l’établissement exerce"
    ],
-   "tableaux": [
-    {
-     "entetes": [
-      "ACTIVITÉ",
-      "MODULE",
-      "ÉTAT",
-      "MOTIF",
-      "DEPUIS LE",
-      "ACTIONS"
-     ],
-     "lignes": [
-      [
-       "Banque de sang 1 écran(s)",
-       "M5",
-       "Fermée",
-       "La clinique ne pratique pas la banque de sang.",
-       "21/08/2026",
-       ""
-      ],
-      [
-       "Donneurs & transfusions 1 écran(s)",
-       "M5",
-       "Fermée",
-       "La clinique ne pratique pas la transfusion.",
-       "21/08/2026",
-       ""
-      ]
-     ]
-    },
-    {
-     "entetes": [
-      "ÉCRAN",
-      "MODULE",
-      "DOMAINE",
-      "MOTIF"
-     ],
-     "lignes": [
-      [
-       "Banque de sang",
-       "Laboratoire",
-       "Soins",
-       "La clinique ne pratique pas la banque de sang."
-      ],
-      [
-       "Donneurs & transfusions",
-       "Laboratoire",
-       "Soins",
-       "La clinique ne pratique pas la transfusion."
-      ]
-     ]
-    }
-   ],
+   "tableaux": [],
    "notes": [
     "Une activité fermée n’est pas supprimée. Ses écrans, ses données de démonstration et son paramétrage restent en place : rouvrir l’activité les rend en l’état. C’est ce qui distingue cette page d’une suppression, et ce qui permet de fermer sans crainte.",
     "Fermer un module n’empêche jamais un autre de travailler. Les stocks, la paie ou les ressources humaines fonctionnent Accueil et Soins fermés : les files que le module fermé alimentait cessent simplement de se remplir, ses données restent en place, et la saisie directe des autres postes demeure ouverte — c’est la doctrine du laboratoire (saisie manuelle) et de l’accueil externe, appliquée partout."
@@ -7426,12 +7459,10 @@
     "Colonnes",
     "Exporter",
     "Piloter une activité",
-    "Cocher les 2 lignes filtrées",
+    "Cocher les 0 ligne filtrée",
     "Exporter la sélection",
     "Imprimer la sélection",
     "Tout désélectionner",
-    "Rouvrir cette activité",
-    "Rouvrir cette activité",
     "Fermer le module M2",
     "Fermer le module M1",
     "Fermer le module M3",
@@ -7452,13 +7483,12 @@
     "Fermer le module IMP",
     "Fermer le module MERE",
     "Fermer le module RLS",
-    "Fermer le module PIL",
-    "Exporter"
+    "Fermer le module PIL"
    ]
   },
   "cartesTexte": [
-   "Activités pilotées Colonnes Exporter Piloter une activité ACTIVITÉ MODULE ÉTAT MOTIF DEPUIS LE ACTIONS Banque de sang 1 écran(s) M5 Fermée La clinique ne pratique pas la banque de sang. 21/08/2026 Donneurs & transfusions 1 écran(s) M5 Fermée La clinique ne pratique pas la transfusion. 21/08/2026 Affichage de 1 à 2 sur 2 enregistrements",
-   "Modules du logiciel — activer seulement ce que l’établissement exerce Fermer un module n’empêche jamais un autre de travailler. Les stocks, la paie ou les ressources humaines fonctionnent Accueil et Soins fermés : les files que le module fermé alimentait cessent simplement de se remplir, ses données restent en place, et la saisie directe des autres postes demeure ouverte — c’est la doctrine du laboratoire (saisie manuelle) et de l’accueil externe, appliquée partout. M2 — RDV, Visites & Consultations 9 écran(s) · Accueil Ouvert M1 — Patients & Dossier médical 10 écran(s) · Soins Ouvert M3 — Hospitalisation 20 écran(s) · Soins Ouvert M4 — Maternité, Naissances & Décès 14 écran(s) · Soins Ouvert M5 — Laboratoire 15 écran(s) · Soins Ouvert M6 — Pharmacie & Stocks 17 écran(s) · Logistique Ouvert M7 — Achats & Fournisseurs 9 écran(s) · Logistique Ouvert M8 — Facturation & Caisse 14 écran(s) · Finances Ouvert M9 — Assurances & Créances 10 écran(s) · Finances Ouvert MECEF — MECeF — Facture normalisée 7 écran(s) · Finances Ouvert M12 — Comptabilité SYSCOHADA 20 écran(s) · Finances Ouvert M10 — Ressources humaines 27 écran(s) · RH Ouvert M11 — Paie & Primes 9 écran(s) · RH Ouvert M13 — Administration & Ambulance 12 écran(s) · Administration Ouvert GED — Gestion documentaire 3 écran(s) · Administration Ouvert RAP — Rapports & Impression 4 écran(s) · Administration Ouvert M14 — Sécurité & Utilisateurs 9 écran(s) · Système Ouvert CFG — Configuration Clinique NOYAU : porte cet interrupteur — un interrupteur qui se coupe lui-même ne se rallume plus Toujours ouvert IMP — Importation de données 26 écran(s) · Système Ouvert MERE — Exploitation de la synchronisation 7 écran(s) · Poste mère Ouvert RLS — Relais en ligne (apps/web) 12 écran(s) · Relais en ligne Ouvert PIL — Pilotage & analyse 13 écran(s) · Pilotage Ouvert DASH — Tableaux de bord par poste NOYAU : porte la page d’accueil de chaque rôle — la fermer laisserait la connexion sans destination Toujours ouvert",
+   "Activités pilotées Colonnes Exporter Piloter une activité Aucune activité pilotée — toutes les activités du logiciel sont ouvertes. Aucun enregistrement",
+   "Modules du logiciel — activer seulement ce que l’établissement exerce Fermer un module n’empêche jamais un autre de travailler. Les stocks, la paie ou les ressources humaines fonctionnent Accueil et Soins fermés : les files que le module fermé alimentait cessent simplement de se remplir, ses données restent en place, et la saisie directe des autres postes demeure ouverte — c’est la doctrine du laboratoire (saisie manuelle) et de l’accueil externe, appliquée partout. M2 — RDV, Visites & Consultations 9 écran(s) · Accueil Ouvert M1 — Patients & Dossier médical 10 écran(s) · Soins Ouvert M3 — Hospitalisation 20 écran(s) · Soins Ouvert M4 — Maternité, Naissances & Décès 14 écran(s) · Soins Ouvert M5 — Laboratoire 15 écran(s) · Soins Ouvert M6 — Pharmacie & Stocks 17 écran(s) · Logistique Ouvert M7 — Achats & Fournisseurs 9 écran(s) · Logistique Ouvert M8 — Facturation & Caisse 17 écran(s) · Finances Ouvert M9 — Assurances & Créances 10 écran(s) · Finances Ouvert MECEF — MECeF — Facture normalisée 7 écran(s) · Finances Ouvert M12 — Comptabilité SYSCOHADA 22 écran(s) · Finances Ouvert M10 — Ressources humaines 27 écran(s) · RH Ouvert M11 — Paie & Primes 9 écran(s) · RH Ouvert M13 — Administration & Ambulance 12 écran(s) · Administration Ouvert GED — Gestion documentaire 3 écran(s) · Administration Ouvert RAP — Rapports & Impression 4 écran(s) · Administration Ouvert M14 — Sécurité & Utilisateurs 9 écran(s) · Système Ouvert CFG — Configuration Clinique NOYAU : porte cet interrupteur — un interrupteur qui se coupe lui-même ne se rallume plus Toujours ouvert IMP — Importation de données 27 écran(s) · Système Ouvert MERE — Exploitation de la synchronisation 10 écran(s) · Poste mère Ouvert RLS — Relais en ligne (apps/web) 12 écran(s) · Relais en ligne Ouvert PIL — Pilotage & analyse 13 écran(s) · Pilotage Ouvert DASH — Tableaux de bord par poste NOYAU : porte la page d’accueil de chaque rôle — la fermer laisserait la connexion sans destination Toujours ouvert",
    "M2 — RDV, Visites & Consultations 9 écran(s) · Accueil Ouvert",
    "M1 — Patients & Dossier médical 10 écran(s) · Soins Ouvert",
    "M3 — Hospitalisation 20 écran(s) · Soins Ouvert",
@@ -7466,10 +7496,10 @@
    "M5 — Laboratoire 15 écran(s) · Soins Ouvert",
    "M6 — Pharmacie & Stocks 17 écran(s) · Logistique Ouvert",
    "M7 — Achats & Fournisseurs 9 écran(s) · Logistique Ouvert",
-   "M8 — Facturation & Caisse 14 écran(s) · Finances Ouvert",
+   "M8 — Facturation & Caisse 17 écran(s) · Finances Ouvert",
    "M9 — Assurances & Créances 10 écran(s) · Finances Ouvert",
    "MECEF — MECeF — Facture normalisée 7 écran(s) · Finances Ouvert",
-   "M12 — Comptabilité SYSCOHADA 20 écran(s) · Finances Ouvert",
+   "M12 — Comptabilité SYSCOHADA 22 écran(s) · Finances Ouvert",
    "M10 — Ressources humaines 27 écran(s) · RH Ouvert",
    "M11 — Paie & Primes 9 écran(s) · RH Ouvert",
    "M13 — Administration & Ambulance 12 écran(s) · Administration Ouvert",
@@ -7477,12 +7507,11 @@
    "RAP — Rapports & Impression 4 écran(s) · Administration Ouvert",
    "M14 — Sécurité & Utilisateurs 9 écran(s) · Système Ouvert",
    "CFG — Configuration Clinique NOYAU : porte cet interrupteur — un interrupteur qui se coupe lui-même ne se rallume plus Toujours ouvert",
-   "IMP — Importation de données 26 écran(s) · Système Ouvert",
-   "MERE — Exploitation de la synchronisation 7 écran(s) · Poste mère Ouvert",
+   "IMP — Importation de données 27 écran(s) · Système Ouvert",
+   "MERE — Exploitation de la synchronisation 10 écran(s) · Poste mère Ouvert",
    "RLS — Relais en ligne (apps/web) 12 écran(s) · Relais en ligne Ouvert",
    "PIL — Pilotage & analyse 13 écran(s) · Pilotage Ouvert",
-   "DASH — Tableaux de bord par poste NOYAU : porte la page d’accueil de chaque rôle — la fermer laisserait la connexion sans destination Toujours ouvert",
-   "Écrans actuellement retirés du méga-menu Exporter ÉCRAN MODULE DOMAINE MOTIF Banque de sang Laboratoire Soins La clinique ne pratique pas la banque de sang. Donneurs & transfusions Laboratoire Soins La clinique ne pratique pas la transfusion."
+   "DASH — Tableaux de bord par poste NOYAU : porte la page d’accueil de chaque rôle — la fermer laisserait la connexion sans destination Toujours ouvert"
   ],
   "notes": [
    "Une activité fermée n’est pas supprimée. Ses écrans, ses données de démonstration et son paramétrage restent en place : rouvrir l’activité les rend en l’état. C’est ce qui distingue cette page d’une suppression, et ce qui permet de fermer sans crainte.",
@@ -7532,7 +7561,7 @@
     ]
    },
    {
-    "texte": "M8 — Facturation & Caisse 14 écran(s) · Finances Ouvert",
+    "texte": "M8 — Facturation & Caisse 17 écran(s) · Finances Ouvert",
     "boutons": [
      "Fermer le module M8"
     ]
@@ -7550,7 +7579,7 @@
     ]
    },
    {
-    "texte": "M12 — Comptabilité SYSCOHADA 20 écran(s) · Finances Ouvert",
+    "texte": "M12 — Comptabilité SYSCOHADA 22 écran(s) · Finances Ouvert",
     "boutons": [
      "Fermer le module M12"
     ]
@@ -7596,13 +7625,13 @@
     "boutons": []
    },
    {
-    "texte": "IMP — Importation de données 26 écran(s) · Système Ouvert",
+    "texte": "IMP — Importation de données 27 écran(s) · Système Ouvert",
     "boutons": [
      "Fermer le module IMP"
     ]
    },
    {
-    "texte": "MERE — Exploitation de la synchronisation 7 écran(s) · Poste mère Ouvert",
+    "texte": "MERE — Exploitation de la synchronisation 10 écran(s) · Poste mère Ouvert",
     "boutons": [
      "Fermer le module MERE"
     ]
@@ -7624,7 +7653,7 @@
     "boutons": []
    }
   ],
-  "tousEcrans": 340,
+  "tousEcrans": 359,
   "modulesListe": [
    [
     "M2",
@@ -7680,7 +7709,7 @@
     "Facturation & Caisse",
     "receipt",
     "Finances",
-    14
+    17
    ],
    [
     "M9",
@@ -7701,7 +7730,7 @@
     "Comptabilité SYSCOHADA",
     "book-open-check",
     "Finances",
-    20
+    22
    ],
    [
     "M10",
@@ -7750,21 +7779,21 @@
     "Configuration Clinique",
     "sliders-horizontal",
     "Système",
-    22
+    25
    ],
    [
     "IMP",
     "Importation de données",
     "file-up",
     "Système",
-    26
+    27
    ],
    [
     "MERE",
     "Exploitation de la synchronisation",
     "refresh-cw",
     "Poste mère",
-    7
+    10
    ],
    [
     "RLS",
@@ -7785,13 +7814,13 @@
     "Tableaux de bord par poste",
     "gauge",
     "Pilotage",
-    20
+    24
    ]
   ],
   "fermerM7Confirmation": "Fermer « Module — Achats & Fournisseurs » ? Le module M7 entier disparaîtra du méga-menu, de la recherche globale et de ses adresses, pour tous les rôles, administrateur compris. Aucune donnée n’est supprimée : la réouverture rend les écrans en l’état. Motif (consigné dans le journal d’audit) Annuler Fermer l’activité",
   "fermerM7": {
    "fiche": {
-    "id": "MODxmvuqrhc0bg764",
+    "id": "MODxmvuswn40hbv7f",
     "statut": "actif",
     "code": "MODULE-M7",
     "module": "M7",
@@ -7823,22 +7852,22 @@
    "kpis": [
     {
      "libelle": "Écrans au périmètre",
-     "valeur": "340",
+     "valeur": "359",
      "indice": null
     },
     {
      "libelle": "Activités fermées",
-     "valeur": "3",
+     "valeur": "1",
      "indice": null
     },
     {
      "libelle": "Écrans retirés du menu",
-     "valeur": "11",
+     "valeur": "9",
      "indice": null
     },
     {
      "libelle": "Écrans ouverts",
-     "valeur": "329",
+     "valeur": "350",
      "indice": null
     }
    ],
@@ -7861,22 +7890,6 @@
        "Pas de service d’achats pour le test",
        "30/10/2026",
        ""
-      ],
-      [
-       "Banque de sang 1 écran(s)",
-       "M5",
-       "Fermée",
-       "La clinique ne pratique pas la banque de sang.",
-       "21/08/2026",
-       ""
-      ],
-      [
-       "Donneurs & transfusions 1 écran(s)",
-       "M5",
-       "Fermée",
-       "La clinique ne pratique pas la transfusion.",
-       "21/08/2026",
-       ""
       ]
      ]
     },
@@ -7888,18 +7901,6 @@
       "MOTIF"
      ],
      "lignes": [
-      [
-       "Banque de sang",
-       "Laboratoire",
-       "Soins",
-       "La clinique ne pratique pas la banque de sang."
-      ],
-      [
-       "Donneurs & transfusions",
-       "Laboratoire",
-       "Soins",
-       "La clinique ne pratique pas la transfusion."
-      ],
       [
        "Bons d’expression de besoins",
        "Achats & Fournisseurs",
@@ -7973,18 +7974,6 @@
    ],
    "lignes": [
     [
-     "Banque de sang",
-     "Laboratoire",
-     "Soins",
-     "La clinique ne pratique pas la banque de sang."
-    ],
-    [
-     "Donneurs & transfusions",
-     "Laboratoire",
-     "Soins",
-     "La clinique ne pratique pas la transfusion."
-    ],
-    [
      "Bons d’expression de besoins",
      "Achats & Fournisseurs",
      "Logistique",
@@ -8048,7 +8037,7 @@
   "rouvrirM7Confirmation": "Rouvrir « Module — Achats & Fournisseurs » ? Le module M7 réapparaîtra au méga-menu, avec leurs données inchangées. Annuler Rouvrir l’activité",
   "rouvrirM7": {
    "fiche": {
-    "id": "MODxmvuqrhc0bg764",
+    "id": "MODxmvuswn40hbv7f",
     "statut": "actif",
     "code": "MODULE-M7",
     "module": "M7",
@@ -8080,22 +8069,22 @@
    "kpis": [
     {
      "libelle": "Écrans au périmètre",
-     "valeur": "340",
+     "valeur": "359",
      "indice": null
     },
     {
      "libelle": "Activités fermées",
-     "valeur": "2",
+     "valeur": "0",
      "indice": null
     },
     {
      "libelle": "Écrans retirés du menu",
-     "valeur": "2",
+     "valeur": "0",
      "indice": null
     },
     {
      "libelle": "Écrans ouverts",
-     "valeur": "338",
+     "valeur": "359",
      "indice": null
     }
    ],
@@ -8216,11 +8205,11 @@
      "DASH — Tableaux de bord par poste"
     ]
    ],
-   "nbEcrans": 340
+   "nbEcrans": 359
   },
   "declarerCfg": {
    "fiche": {
-    "id": "MODxmvuqrhc04xu34",
+    "id": "MODxmvuswn40tt0fg",
     "statut": "actif",
     "libelle": "Activité noyau test",
     "module": "CFG",
@@ -8251,7 +8240,7 @@
   },
   "declarerEcrans": {
    "fiche": {
-    "id": "MODxmvuqrhc0xmr7x",
+    "id": "MODxmvuswn40ionqh",
     "statut": "actif",
     "libelle": "Écrans de test",
     "module": "M6",
@@ -8276,7 +8265,7 @@
   },
   "fermerEcrans": {
    "fiche": {
-    "id": "MODxmvuqrhc0xmr7x",
+    "id": "MODxmvuswn40ionqh",
     "statut": "actif",
     "libelle": "Écrans de test",
     "module": "M6",
@@ -8299,22 +8288,22 @@
    "kpis": [
     {
      "libelle": "Écrans au périmètre",
-     "valeur": "340",
+     "valeur": "359",
      "indice": null
     },
     {
      "libelle": "Activités fermées",
-     "valeur": "3",
+     "valeur": "1",
      "indice": null
     },
     {
      "libelle": "Écrans retirés du menu",
-     "valeur": "4",
+     "valeur": "2",
      "indice": null
     },
     {
      "libelle": "Écrans ouverts",
-     "valeur": "336",
+     "valeur": "357",
      "indice": null
     }
    ],
@@ -8326,18 +8315,6 @@
      "MOTIF"
     ],
     "lignes": [
-     [
-      "Banque de sang",
-      "Laboratoire",
-      "Soins",
-      "La clinique ne pratique pas la banque de sang."
-     ],
-     [
-      "Donneurs & transfusions",
-      "Laboratoire",
-      "Soins",
-      "La clinique ne pratique pas la transfusion."
-     ],
      [
       "Lots & péremptions (FEFO)",
       "Pharmacie & Stocks",
@@ -8362,21 +8339,21 @@
    "lotsActif": false
   },
   "final": {
-   "nbFiches": 2
+   "nbFiches": 0
   }
  },
  "systeme": {
   "nomsHorsJeu": [],
   "onglets": [
    "Installation et données",
-   "Corbeille2",
+   "Corbeille4",
    "Barème d’évaluation",
    "Jeux de test",
    "Relais en ligne"
   ],
   "regleCartes": [
-   "Contenu du jeu de données Colonnes Exporter COLLECTION ENREGISTREMENTS ACTIFS ARCHIVÉS planning 1394 1394 — presences 1100 1100 — mouvements 678 678 — ecritures 502 502 — taches 451 451 — factures 409 409 — audit 400 400 — participations 387 387 — demandesAnalyses 358 358 — soins 354 354 — lots 346 346 — consultations 282 282 — variablesImagerie 280 280 — releves 270 270 — versionsTarif 241 241 — documents 220 220 — patients 210 210 — tarifs 202 202 — depenses 190 190 — produits 184 184 — variablesLabo 163 163 — prescriptions 158 158 — resultatsImagerie 156 156 — catalogueTarifs 148 148 — ordonnances 132 132 — administrations 125 125 — comptes 112 112 — notifications 100 100 — documentsPatient 99 99 — admissions 91 91 — Affichage de 1 à 30 sur 157 enregistrements 1 2 3 4 5",
-   "Colonnes Exporter COLLECTION ENREGISTREMENTS ACTIFS ARCHIVÉS planning 1394 1394 — presences 1100 1100 — mouvements 678 678 — ecritures 502 502 — taches 451 451 — factures 409 409 — audit 400 400 — participations 387 387 — demandesAnalyses 358 358 — soins 354 354 — lots 346 346 — consultations 282 282 — variablesImagerie 280 280 — releves 270 270 — versionsTarif 241 241 — documents 220 220 — patients 210 210 — tarifs 202 202 — depenses 190 190 — produits 184 184 — variablesLabo 163 163 — prescriptions 158 158 — resultatsImagerie 156 156 — catalogueTarifs 148 148 — ordonnances 132 132 — administrations 125 125 — comptes 112 112 — notifications 100 100 — documentsPatient 99 99 — admissions 91 91 — Affichage de 1 à 30 sur 157 enregistrements 1 2 3 4 5",
+   "Contenu du jeu de données Colonnes Exporter COLLECTION ENREGISTREMENTS ACTIFS ARCHIVÉS planning 1394 1394 — presences 1100 1100 — mouvements 678 678 — ecritures 502 502 — taches 451 451 — factures 409 409 — audit 400 400 — participations 387 387 — demandesAnalyses 358 358 — soins 354 354 — lots 346 346 — consultations 282 282 — variablesImagerie 280 280 — releves 270 270 — versionsTarif 241 241 — documents 220 220 — patients 210 210 — tarifs 202 202 — depenses 190 190 — produits 184 184 — variablesLabo 163 163 — prescriptions 158 158 — resultatsImagerie 156 156 — catalogueTarifs 148 148 — ordonnances 132 132 — administrations 125 125 — comptes 112 112 — notifications 100 100 — documentsPatient 99 99 — admissions 91 91 — Affichage de 1 à 30 sur 161 enregistrements 1 2 3 4 5",
+   "Colonnes Exporter COLLECTION ENREGISTREMENTS ACTIFS ARCHIVÉS planning 1394 1394 — presences 1100 1100 — mouvements 678 678 — ecritures 502 502 — taches 451 451 — factures 409 409 — audit 400 400 — participations 387 387 — demandesAnalyses 358 358 — soins 354 354 — lots 346 346 — consultations 282 282 — variablesImagerie 280 280 — releves 270 270 — versionsTarif 241 241 — documents 220 220 — patients 210 210 — tarifs 202 202 — depenses 190 190 — produits 184 184 — variablesLabo 163 163 — prescriptions 158 158 — resultatsImagerie 156 156 — catalogueTarifs 148 148 — ordonnances 132 132 — administrations 125 125 — comptes 112 112 — notifications 100 100 — documentsPatient 99 99 — admissions 91 91 — Affichage de 1 à 30 sur 161 enregistrements 1 2 3 4 5",
    "Affichage Le plan du site liste tous les écrans du logiciel. Tant que la case reste décochée, ses boutons n’apparaissent ni dans les paramètres ni sur les pages 403 et 404, et son adresse mène à la page 404. Le réglage est enregistré en base et chaque changement est écrit au journal. Afficher le plan du site",
    "Maintenance du prototype Réinitialiser le jeu de données Exporter les données Sauvegardes"
   ],
@@ -8384,12 +8361,12 @@
    "kpis": [
     {
      "libelle": "Collections de données",
-     "valeur": "157",
+     "valeur": "161",
      "indice": null
     },
     {
      "libelle": "Enregistrements",
-     "valeur": "11 940",
+     "valeur": "11 960",
      "indice": null
     },
     {
@@ -8606,13 +8583,13 @@
    ],
    "boutons": [
     "Installation et données",
-    "Corbeille2",
+    "Corbeille4",
     "Barème d’évaluation",
     "Jeux de test",
     "Relais en ligne",
     "Colonnes",
     "Exporter",
-    "Cocher les 157 lignes filtrées",
+    "Cocher les 161 lignes filtrées",
     "Exporter la sélection",
     "Imprimer la sélection",
     "Tout désélectionner",
@@ -8625,8 +8602,8 @@
     "Exporter les données"
    ],
    "cartesTexte": [
-    "Contenu du jeu de données Colonnes Exporter COLLECTION ENREGISTREMENTS ACTIFS ARCHIVÉS planning 1394 1394 — presences 1100 1100 — mouvements 678 678 — ecritures 502 502 — taches 451 451 — factures 409 409 — audit 400 400 — participations 387 387 — demandesAnalyses 358 358 — soins 354 354 — lots 346 346 — consultations 282 282 — variablesImagerie 280 280 — releves 270 270 — versionsTarif 241 241 — documents 220 220 — patients 210 210 — tarifs 202 202 — depenses 190 190 — produits 184 184 — variablesLabo 163 163 — prescriptions 158 158 — resultatsImagerie 156 156 — catalogueTarifs 148 148 — ordonnances 132 132 — administrations 125 125 — comptes 112 112 — notifications 100 100 — documentsPatient 99 99 — admissions 91 91 — Affichage de 1 à 30 sur 157 enregistrements 1 2 3 4 5",
-    "Colonnes Exporter COLLECTION ENREGISTREMENTS ACTIFS ARCHIVÉS planning 1394 1394 — presences 1100 1100 — mouvements 678 678 — ecritures 502 502 — taches 451 451 — factures 409 409 — audit 400 400 — participations 387 387 — demandesAnalyses 358 358 — soins 354 354 — lots 346 346 — consultations 282 282 — variablesImagerie 280 280 — releves 270 270 — versionsTarif 241 241 — documents 220 220 — patients 210 210 — tarifs 202 202 — depenses 190 190 — produits 184 184 — variablesLabo 163 163 — prescriptions 158 158 — resultatsImagerie 156 156 — catalogueTarifs 148 148 — ordonnances 132 132 — administrations 125 125 — comptes 112 112 — notifications 100 100 — documentsPatient 99 99 — admissions 91 91 — Affichage de 1 à 30 sur 157 enregistrements 1 2 3 4 5",
+    "Contenu du jeu de données Colonnes Exporter COLLECTION ENREGISTREMENTS ACTIFS ARCHIVÉS planning 1394 1394 — presences 1100 1100 — mouvements 678 678 — ecritures 502 502 — taches 451 451 — factures 409 409 — audit 400 400 — participations 387 387 — demandesAnalyses 358 358 — soins 354 354 — lots 346 346 — consultations 282 282 — variablesImagerie 280 280 — releves 270 270 — versionsTarif 241 241 — documents 220 220 — patients 210 210 — tarifs 202 202 — depenses 190 190 — produits 184 184 — variablesLabo 163 163 — prescriptions 158 158 — resultatsImagerie 156 156 — catalogueTarifs 148 148 — ordonnances 132 132 — administrations 125 125 — comptes 112 112 — notifications 100 100 — documentsPatient 99 99 — admissions 91 91 — Affichage de 1 à 30 sur 161 enregistrements 1 2 3 4 5",
+    "Colonnes Exporter COLLECTION ENREGISTREMENTS ACTIFS ARCHIVÉS planning 1394 1394 — presences 1100 1100 — mouvements 678 678 — ecritures 502 502 — taches 451 451 — factures 409 409 — audit 400 400 — participations 387 387 — demandesAnalyses 358 358 — soins 354 354 — lots 346 346 — consultations 282 282 — variablesImagerie 280 280 — releves 270 270 — versionsTarif 241 241 — documents 220 220 — patients 210 210 — tarifs 202 202 — depenses 190 190 — produits 184 184 — variablesLabo 163 163 — prescriptions 158 158 — resultatsImagerie 156 156 — catalogueTarifs 148 148 — ordonnances 132 132 — administrations 125 125 — comptes 112 112 — notifications 100 100 — documentsPatient 99 99 — admissions 91 91 — Affichage de 1 à 30 sur 161 enregistrements 1 2 3 4 5",
     "Affichage Le plan du site liste tous les écrans du logiciel. Tant que la case reste décochée, ses boutons n’apparaissent ni dans les paramètres ni sur les pages 403 et 404, et son adresse mène à la page 404. Le réglage est enregistré en base et chaque changement est écrit au journal. Afficher le plan du site",
     "Maintenance du prototype Réinitialiser le jeu de données Exporter les données Sauvegardes"
    ]
@@ -9018,9 +8995,9 @@
    ],
    [
     "rbac",
-    22,
-    20,
-    2
+    28,
+    24,
+    4
    ],
    [
     "emplacements",
@@ -9048,8 +9025,8 @@
    ],
    [
     "modulesActifs",
-    2,
-    2,
+    0,
+    0,
     0
    ],
    [
@@ -9251,6 +9228,12 @@
     0
    ],
    [
+    "conventionsVisites",
+    0,
+    0,
+    0
+   ],
+   [
     "courriers",
     34,
     34,
@@ -9305,6 +9288,12 @@
     0
    ],
    [
+    "documentsFiscaux",
+    2,
+    2,
+    0
+   ],
+   [
     "documentsPatient",
     99,
     99,
@@ -9356,6 +9345,12 @@
     "fichiersSauvegarde",
     6,
     6,
+    0
+   ],
+   [
+    "fonctions",
+    0,
+    0,
     0
    ],
    [
@@ -9527,6 +9522,12 @@
     0
    ],
    [
+    "specialites",
+    14,
+    14,
+    0
+   ],
+   [
     "suiviMaternite",
     32,
     32,
@@ -9580,7 +9581,7 @@
    "kpis": [
     {
      "libelle": "Fiches archivées",
-     "valeur": "2",
+     "valeur": "4",
      "indice": null
     },
     {
@@ -9591,7 +9592,7 @@
     {
      "libelle": "Suppression définitive",
      "valeur": "Impossible",
-     "indice": "RG-14 — archivage logique"
+     "indice": "Archivage logique"
     }
    ],
    "tableaux": [
@@ -9623,12 +9624,30 @@
        "—",
        "—",
        ""
+      ],
+      [
+       "M14",
+       "Rôles et permissions",
+       "RBAC03 RBAC03",
+       "—",
+       "—",
+       "—",
+       ""
+      ],
+      [
+       "M14",
+       "Rôles et permissions",
+       "RBAC05 RBAC05",
+       "—",
+       "—",
+       "—",
+       ""
       ]
      ]
     }
    ],
    "notes": [
-    "RG-14 — aucune donnée n’est jamais supprimée physiquement. Archiver retire la fiche des listes de travail ; la restaurer la remet exactement où elle était, et l’opération est journalisée dans les deux sens."
+    "Aucune donnée n’est jamais supprimée physiquement. Archiver retire la fiche des listes de travail ; la restaurer la remet exactement où elle était, et l’opération est journalisée dans les deux sens."
    ]
   },
   "corbeilleBrute": [
@@ -9651,10 +9670,30 @@
     "archiveLe": null,
     "archivePar": "—",
     "motif": null
+   },
+   {
+    "id": "rbac:RBAC03",
+    "collection": "rbac",
+    "module": "M14",
+    "entite": "Rôles et permissions",
+    "libelle": "RBAC03",
+    "archiveLe": null,
+    "archivePar": "—",
+    "motif": null
+   },
+   {
+    "id": "rbac:RBAC05",
+    "collection": "rbac",
+    "module": "M14",
+    "entite": "Rôles et permissions",
+    "libelle": "RBAC05",
+    "archiveLe": null,
+    "archivePar": "—",
+    "motif": null
    }
   ],
-  "nbArchivesJeu": 2,
-  "restaurerConfirmation": "Restaurer « RBAC03 » ? La fiche réapparaîtra dans Rôles et permissions (M14) et redeviendra modifiable. La restauration est journalisée (RG-12). Annuler Restaurer",
+  "nbArchivesJeu": 4,
+  "restaurerConfirmation": "Restaurer « RBAC03 » ? La fiche réapparaîtra dans Rôles et permissions (M14) et redeviendra modifiable. La restauration est journalisée. Annuler Restaurer",
   "restaurer": {
    "toasts": [
     [
@@ -9672,7 +9711,7 @@
     "poste": "POSTE-LOCAL",
     "succes": true
    },
-   "reste": 1,
+   "reste": 3,
    "statut": "actif",
    "premiere": {
     "collection": "rbac",
@@ -9681,11 +9720,11 @@
   },
   "bareme": {
    "avant": {
-    "texte": "Installation et données Corbeille2 Barème d’évaluation Jeux de test Relais en ligne Le barème d’évaluation NS 131/07/DM/DA/CNT/2026 fixe les retenues appliquées au salaire brut. Sa modification est fermée par défaut. L’ouvrir ici rend le barème modifiable à l’écran « Évaluations » — et l’ouverture est journalisée. Chaque modification demandera ensuite sa portée : évaluations à venir seulement, ou évaluations déjà prononcées comprises. Modification du barème État Fermée Référence NS 131/07/DM/DA/CNT/2026 En vigueur depuis 13/07/2026 Critères au barème 4 Versions antérieures 0 Autoriser la modification",
+    "texte": "Installation et données Corbeille4 Barème d’évaluation Jeux de test Relais en ligne Le barème d’évaluation NS 131/07/DM/DA/CNT/2026 fixe les retenues appliquées au salaire brut. Sa modification est fermée par défaut. L’ouvrir ici rend le barème modifiable à l’écran « Évaluations » — et l’ouverture est journalisée. Chaque modification demandera ensuite sa portée : évaluations à venir seulement, ou évaluations déjà prononcées comprises. Modification du barème État Fermée Référence NS 131/07/DM/DA/CNT/2026 En vigueur depuis 13/07/2026 Critères au barème 4 Versions antérieures 0 Autoriser la modification",
     "ouverte": false,
     "boutons": [
      "Installation et données",
-     "Corbeille2",
+     "Corbeille4",
      "Barème d’évaluation",
      "Jeux de test",
      "Relais en ligne",
@@ -9712,10 +9751,10 @@
      "poste": "POSTE-LOCAL",
      "succes": true
     },
-    "texte": "Installation et données Corbeille2 Barème d’évaluation Jeux de test Relais en ligne Le barème d’évaluation NS 131/07/DM/DA/CNT/2026 fixe les retenues appliquées au salaire brut. Sa modification est fermée par défaut. L’ouvrir ici rend le barème modifiable à l’écran « Évaluations » — et l’ouverture est journalisée. Chaque modification demandera ensuite sa portée : évaluations à venir seulement, ou évaluations déjà prononcées comprises. Modification du barème État Ouverte Référence NS 131/07/DM/DA/CNT/2026 En vigueur depuis 13/07/2026 Critères au barème 4 Versions antérieures 0 Refermer la modification",
+    "texte": "Installation et données Corbeille4 Barème d’évaluation Jeux de test Relais en ligne Le barème d’évaluation NS 131/07/DM/DA/CNT/2026 fixe les retenues appliquées au salaire brut. Sa modification est fermée par défaut. L’ouvrir ici rend le barème modifiable à l’écran « Évaluations » — et l’ouverture est journalisée. Chaque modification demandera ensuite sa portée : évaluations à venir seulement, ou évaluations déjà prononcées comprises. Modification du barème État Ouverte Référence NS 131/07/DM/DA/CNT/2026 En vigueur depuis 13/07/2026 Critères au barème 4 Versions antérieures 0 Refermer la modification",
     "boutons": [
      "Installation et données",
-     "Corbeille2",
+     "Corbeille4",
      "Barème d’évaluation",
      "Jeux de test",
      "Relais en ligne",
@@ -9741,7 +9780,7 @@
      "poste": "POSTE-LOCAL",
      "succes": true
     },
-    "texte": "Installation et données Corbeille2 Barème d’évaluation Jeux de test Relais en ligne Le barème d’évaluation NS 131/07/DM/DA/CNT/2026 fixe les retenues appliquées au salaire brut. Sa modification est fermée par défaut. L’ouvrir ici rend le barème modifiable à l’écran « Évaluations » — et l’ouverture est journalisée. Chaque modification demandera ensuite sa portée : évaluations à venir seulement, ou évaluations déjà prononcées comprises. Modification du barème État Fermée Référence NS 131/07/DM/DA/CNT/2026 En vigueur depuis 13/07/2026 Critères au barème 4 Versions antérieures 0 Autoriser la modification"
+    "texte": "Installation et données Corbeille4 Barème d’évaluation Jeux de test Relais en ligne Le barème d’évaluation NS 131/07/DM/DA/CNT/2026 fixe les retenues appliquées au salaire brut. Sa modification est fermée par défaut. L’ouvrir ici rend le barème modifiable à l’écran « Évaluations » — et l’ouverture est journalisée. Chaque modification demandera ensuite sa portée : évaluations à venir seulement, ou évaluations déjà prononcées comprises. Modification du barème État Fermée Référence NS 131/07/DM/DA/CNT/2026 En vigueur depuis 13/07/2026 Critères au barème 4 Versions antérieures 0 Autoriser la modification"
    }
   },
   "reinit": {
@@ -9754,8 +9793,8 @@
      },
      {
       "libelle": "Tables d’activité",
-      "valeur": "105",
-      "indice": "9 523 enregistrements"
+      "valeur": "109",
+      "indice": "9 539 enregistrements"
      },
      {
       "libelle": "Tables de paramétrage préservées",
@@ -9765,22 +9804,22 @@
     ],
     "cartesTexte": [
      "Autorisation Autoriser la réinitialisation des jeux de test sur ce poste À laisser fermé sur un poste en service. Le déverrouillage et le verrouillage sont journalisés.",
-     "Ce qui serait effacé, ce qui serait conservé EFFACÉ — DONNÉES D’ACTIVITÉ patients (210) lots (346) consultations (282) admissions (91) soins (354) releves (270) factures (409) mouvements (678) ecritures (502) planning (1394) ordonnances (132) avoirs (0) pvReceptions (6) taches (451) depenses (190) pieces (90) prescriptions (158) administrations (125) crOperatoires (26) checklistsBloc (52) echeancesFiscales (63) crMaternite (65) resultatsImagerie (156) fichesReference (30) CONSERVÉ — PARAMÉTRAGE ET RÉFÉRENTIELS actes (73) analyses (48) produits (184) assureurs (13) fournisseurs (6) comptes (112) banques (4) naturesFacture (14) centresCouts (9) secteurs (14) postes (16) personnel (44) soignants (15) ressources (0) souscripteurs (9) garanties (0) certificats (0) typesPiece (14) catalogueTarifs (148) tarifs (202) versionsTarif (241) objectifsPilotage (8) valorisationsSage (34) ambulances (5) materiel (18) utilisateurs (48) rbac (22) modulesActifs (2) regimesTravail (8) grillePrimes (11) historiquePrimes (0) baremeNS131 (4) historiqueBareme (0) identiteLegale (2) obligationsFiscales (20) historiqueObligations (0) validationsReferentiels (1) modalitesVersement (8) referentielsPlan (12) reglagesPlan (1) examensLabo (70) unitesLabo (23) variablesLabo (163) plagesReactif (0) examensImagerie (24) variablesImagerie (280) pathologies (55) modelesBadge (1) modelesMessage (6) enquetes (1) emplacements (24) audit (400)",
+     "Ce qui serait effacé, ce qui serait conservé EFFACÉ — DONNÉES D’ACTIVITÉ patients (210) lots (346) consultations (282) admissions (91) soins (354) releves (270) factures (409) mouvements (678) ecritures (502) planning (1394) ordonnances (132) avoirs (0) pvReceptions (6) taches (451) depenses (190) pieces (90) prescriptions (158) administrations (125) crOperatoires (26) checklistsBloc (52) echeancesFiscales (63) crMaternite (65) resultatsImagerie (156) fichesReference (30) CONSERVÉ — PARAMÉTRAGE ET RÉFÉRENTIELS actes (73) analyses (48) produits (184) assureurs (13) fournisseurs (6) comptes (112) banques (4) naturesFacture (14) centresCouts (9) secteurs (14) postes (16) personnel (44) soignants (15) ressources (0) souscripteurs (9) garanties (0) certificats (0) typesPiece (14) catalogueTarifs (148) tarifs (202) versionsTarif (241) objectifsPilotage (8) valorisationsSage (34) ambulances (5) materiel (18) utilisateurs (48) rbac (28) modulesActifs (0) regimesTravail (8) grillePrimes (11) historiquePrimes (0) baremeNS131 (4) historiqueBareme (0) identiteLegale (2) obligationsFiscales (20) historiqueObligations (0) validationsReferentiels (1) modalitesVersement (8) referentielsPlan (12) reglagesPlan (1) examensLabo (70) unitesLabo (23) variablesLabo (163) plagesReactif (0) examensImagerie (24) variablesImagerie (280) pathologies (55) modelesBadge (1) modelesMessage (6) enquetes (1) emplacements (24) audit (400)",
      "Réinitialisation Réinitialisation verrouillée — activer l’autorisation ci-dessus pour la rendre possible."
     ],
     "notes": [
      "EFFACÉ — DONNÉES D’ACTIVITÉ patients (210) lots (346) consultations (282) admissions (91) soins (354) releves (270) factures (409) mouvements (678) ecritures (502) planning (1394) ordonnances (132) avoirs (0) pvReceptions (6) taches (451) depenses (190) pieces (90) prescriptions (158) administrations (125) crOperatoires (26) checklistsBloc (52) echeancesFiscales (63) crMaternite (65) resultatsImagerie (156) fichesReference (30)",
-     "CONSERVÉ — PARAMÉTRAGE ET RÉFÉRENTIELS actes (73) analyses (48) produits (184) assureurs (13) fournisseurs (6) comptes (112) banques (4) naturesFacture (14) centresCouts (9) secteurs (14) postes (16) personnel (44) soignants (15) ressources (0) souscripteurs (9) garanties (0) certificats (0) typesPiece (14) catalogueTarifs (148) tarifs (202) versionsTarif (241) objectifsPilotage (8) valorisationsSage (34) ambulances (5) materiel (18) utilisateurs (48) rbac (22) modulesActifs (2) regimesTravail (8) grillePrimes (11) historiquePrimes (0) baremeNS131 (4) historiqueBareme (0) identiteLegale (2) obligationsFiscales (20) historiqueObligations (0) validationsReferentiels (1) modalitesVersement (8) referentielsPlan (12) reglagesPlan (1) examensLabo (70) unitesLabo (23) variablesLabo (163) plagesReactif (0) examensImagerie (24) variablesImagerie (280) pathologies (55) modelesBadge (1) modelesMessage (6) enquetes (1) emplacements (24) audit (400)",
+     "CONSERVÉ — PARAMÉTRAGE ET RÉFÉRENTIELS actes (73) analyses (48) produits (184) assureurs (13) fournisseurs (6) comptes (112) banques (4) naturesFacture (14) centresCouts (9) secteurs (14) postes (16) personnel (44) soignants (15) ressources (0) souscripteurs (9) garanties (0) certificats (0) typesPiece (14) catalogueTarifs (148) tarifs (202) versionsTarif (241) objectifsPilotage (8) valorisationsSage (34) ambulances (5) materiel (18) utilisateurs (48) rbac (28) modulesActifs (0) regimesTravail (8) grillePrimes (11) historiquePrimes (0) baremeNS131 (4) historiqueBareme (0) identiteLegale (2) obligationsFiscales (20) historiqueObligations (0) validationsReferentiels (1) modalitesVersement (8) referentielsPlan (12) reglagesPlan (1) examensLabo (70) unitesLabo (23) variablesLabo (163) plagesReactif (0) examensImagerie (24) variablesImagerie (280) pathologies (55) modelesBadge (1) modelesMessage (6) enquetes (1) emplacements (24) audit (400)",
      "L’administrateur, les réglages et les référentiels administrés par la clinique ne sont jamais effacés. La réinitialisation ne retire que les données engendrées pour la démonstration — patients, consultations, factures, mouvements."
     ],
     "boutons": [
      "Installation et données",
-     "Corbeille2",
+     "Corbeille4",
      "Barème d’évaluation",
      "Jeux de test",
      "Relais en ligne"
     ],
-    "texte": "Installation et données Corbeille2 Barème d’évaluation Jeux de test Relais en ligne Réinitialisation Verrouillée Aucun effacement possible Tables d’activité 105 9 523 enregistrements Tables de paramétrage préservées 52 Tarifs, secteurs, conventions, comptes Autorisation Autoriser la réinitialisation des jeux de test sur ce poste À laisser fermé sur un poste en service. Le déverrouillage et le verrouillage sont journalisés. Ce qui serait effacé, ce qui serait conservé EFFACÉ — DONNÉES D’ACTIVITÉ patients (210) lots (346) consultations (282) admissions (91) soins (354) releves (270) factures (409) mouvements (678) ecritures (502) planning (1394) ordonnances (132) avoirs (0) pvReceptions (6) taches (451) depenses (190) pieces (90) prescriptions (158) administrations (125) crOperatoires (26) checklistsBloc (52) echeancesFiscales (63) crMaternite (65) resultatsImagerie (156) fichesReference (30) CONSERVÉ — PARAMÉTRAGE ET RÉFÉRENTIELS actes (73) analyses (48) produits (184) assureurs (13) fournisseurs (6) comptes (112) banques (4) naturesFacture (14) centresCouts (9) secteurs (14) postes (16) personnel (44) soignants (15) ressources (0) souscripteurs (9) garanties (0) certificats (0) typesPiece (14) catalogueTarifs (148) tarifs (202) versionsTarif (241) objectifsPilotage (8) valorisationsSage (34) ambulances (5) materiel (18) utilisateurs (48) rbac (22) modulesActifs (2) regimesTravail (8) grillePrimes (11) historiquePrimes (0) baremeNS131 (4) historiqueBareme (0) identiteLegale (2) obligationsFiscales (20) historiqueObligations (0) validationsReferentiels (1) modalitesVersement (8) referentielsPlan (12) reglagesPlan (1) examensLabo (70) unitesLabo (23) variablesLabo (163) plagesReactif (0) examensImagerie (24) variablesImagerie (280) pathologies (55) modelesBadge (1) modelesMessage (6) enquetes (1) emplacements (24) audit (400) L’administrateur, les réglages et les référentiels administrés par la clinique ne sont jamais effacés. La réinitialisation ne retire que les données engendrées pour la démonstration — patients, consultations, factures, mouvements. Réinitialisation Réinitialisation verrouillée — activer l’autorisation ci-dessus pour la rendre possible."
+    "texte": "Installation et données Corbeille4 Barème d’évaluation Jeux de test Relais en ligne Réinitialisation Verrouillée Aucun effacement possible Tables d’activité 109 9 539 enregistrements Tables de paramétrage préservées 52 Tarifs, secteurs, conventions, comptes Autorisation Autoriser la réinitialisation des jeux de test sur ce poste À laisser fermé sur un poste en service. Le déverrouillage et le verrouillage sont journalisés. Ce qui serait effacé, ce qui serait conservé EFFACÉ — DONNÉES D’ACTIVITÉ patients (210) lots (346) consultations (282) admissions (91) soins (354) releves (270) factures (409) mouvements (678) ecritures (502) planning (1394) ordonnances (132) avoirs (0) pvReceptions (6) taches (451) depenses (190) pieces (90) prescriptions (158) administrations (125) crOperatoires (26) checklistsBloc (52) echeancesFiscales (63) crMaternite (65) resultatsImagerie (156) fichesReference (30) CONSERVÉ — PARAMÉTRAGE ET RÉFÉRENTIELS actes (73) analyses (48) produits (184) assureurs (13) fournisseurs (6) comptes (112) banques (4) naturesFacture (14) centresCouts (9) secteurs (14) postes (16) personnel (44) soignants (15) ressources (0) souscripteurs (9) garanties (0) certificats (0) typesPiece (14) catalogueTarifs (148) tarifs (202) versionsTarif (241) objectifsPilotage (8) valorisationsSage (34) ambulances (5) materiel (18) utilisateurs (48) rbac (28) modulesActifs (0) regimesTravail (8) grillePrimes (11) historiquePrimes (0) baremeNS131 (4) historiqueBareme (0) identiteLegale (2) obligationsFiscales (20) historiqueObligations (0) validationsReferentiels (1) modalitesVersement (8) referentielsPlan (12) reglagesPlan (1) examensLabo (70) unitesLabo (23) variablesLabo (163) plagesReactif (0) examensImagerie (24) variablesImagerie (280) pathologies (55) modelesBadge (1) modelesMessage (6) enquetes (1) emplacements (24) audit (400) L’administrateur, les réglages et les référentiels administrés par la clinique ne sont jamais effacés. La réinitialisation ne retire que les données engendrées pour la démonstration — patients, consultations, factures, mouvements. Réinitialisation Réinitialisation verrouillée — activer l’autorisation ci-dessus pour la rendre possible."
    },
    "autoriserConfirmation": "Autoriser la réinitialisation des jeux de test ? Une fois autorisée, la réinitialisation devient possible depuis ce poste. Sur un poste en production, la laisser fermée est la seule position raisonnable : elle protège les données réelles de l’établissement. Annuler Autoriser",
    "autorisee": {
@@ -9793,8 +9832,8 @@
      },
      {
       "libelle": "Tables d’activité",
-      "valeur": "105",
-      "indice": "9 523 enregistrements"
+      "valeur": "109",
+      "indice": "9 539 enregistrements"
      },
      {
       "libelle": "Tables de paramétrage préservées",
@@ -9804,7 +9843,7 @@
     ],
     "boutons": [
      "Installation et données",
-     "Corbeille2",
+     "Corbeille4",
      "Barème d’évaluation",
      "Jeux de test",
      "Relais en ligne",
@@ -9824,15 +9863,15 @@
     },
     "cartesTexte": [
      "Autorisation Autoriser la réinitialisation des jeux de test sur ce poste À laisser fermé sur un poste en service. Le déverrouillage et le verrouillage sont journalisés.",
-     "Ce qui serait effacé, ce qui serait conservé EFFACÉ — DONNÉES D’ACTIVITÉ patients (210) lots (346) consultations (282) admissions (91) soins (354) releves (270) factures (409) mouvements (678) ecritures (502) planning (1394) ordonnances (132) avoirs (0) pvReceptions (6) taches (451) depenses (190) pieces (90) prescriptions (158) administrations (125) crOperatoires (26) checklistsBloc (52) echeancesFiscales (63) crMaternite (65) resultatsImagerie (156) fichesReference (30) CONSERVÉ — PARAMÉTRAGE ET RÉFÉRENTIELS actes (73) analyses (48) produits (184) assureurs (13) fournisseurs (6) comptes (112) banques (4) naturesFacture (14) centresCouts (9) secteurs (14) postes (16) personnel (44) soignants (15) ressources (0) souscripteurs (9) garanties (0) certificats (0) typesPiece (14) catalogueTarifs (148) tarifs (202) versionsTarif (241) objectifsPilotage (8) valorisationsSage (34) ambulances (5) materiel (18) utilisateurs (48) rbac (22) modulesActifs (2) regimesTravail (8) grillePrimes (11) historiquePrimes (0) baremeNS131 (4) historiqueBareme (0) identiteLegale (2) obligationsFiscales (20) historiqueObligations (0) validationsReferentiels (1) modalitesVersement (8) referentielsPlan (12) reglagesPlan (1) examensLabo (70) unitesLabo (23) variablesLabo (163) plagesReactif (0) examensImagerie (24) variablesImagerie (280) pathologies (55) modelesBadge (1) modelesMessage (6) enquetes (1) emplacements (24) audit (400)",
+     "Ce qui serait effacé, ce qui serait conservé EFFACÉ — DONNÉES D’ACTIVITÉ patients (210) lots (346) consultations (282) admissions (91) soins (354) releves (270) factures (409) mouvements (678) ecritures (502) planning (1394) ordonnances (132) avoirs (0) pvReceptions (6) taches (451) depenses (190) pieces (90) prescriptions (158) administrations (125) crOperatoires (26) checklistsBloc (52) echeancesFiscales (63) crMaternite (65) resultatsImagerie (156) fichesReference (30) CONSERVÉ — PARAMÉTRAGE ET RÉFÉRENTIELS actes (73) analyses (48) produits (184) assureurs (13) fournisseurs (6) comptes (112) banques (4) naturesFacture (14) centresCouts (9) secteurs (14) postes (16) personnel (44) soignants (15) ressources (0) souscripteurs (9) garanties (0) certificats (0) typesPiece (14) catalogueTarifs (148) tarifs (202) versionsTarif (241) objectifsPilotage (8) valorisationsSage (34) ambulances (5) materiel (18) utilisateurs (48) rbac (28) modulesActifs (0) regimesTravail (8) grillePrimes (11) historiquePrimes (0) baremeNS131 (4) historiqueBareme (0) identiteLegale (2) obligationsFiscales (20) historiqueObligations (0) validationsReferentiels (1) modalitesVersement (8) referentielsPlan (12) reglagesPlan (1) examensLabo (70) unitesLabo (23) variablesLabo (163) plagesReactif (0) examensImagerie (24) variablesImagerie (280) pathologies (55) modelesBadge (1) modelesMessage (6) enquetes (1) emplacements (24) audit (400)",
      "Réinitialisation Vider les jeux de test Régénérer le jeu de démonstration complet"
     ]
    },
-   "viderConfirmation": "Vider les jeux de test ? Les 105 tables d’activité seront vidées : patients, consultations, factures, mouvements, ordonnances. Les paramètres, les référentiels et le compte administrateur sont conservés. L’opération est journalisée et irréversible — générer une sauvegarde d’abord. Motif (consigné dans le journal d’audit) Annuler Vider les jeux de test",
+   "viderConfirmation": "Vider les jeux de test ? Les 109 tables d’activité seront vidées : patients, consultations, factures, mouvements, ordonnances. Les paramètres, les référentiels et le compte administrateur sont conservés. L’opération est journalisée et irréversible — générer une sauvegarde d’abord. Motif (consigné dans le journal d’audit) Annuler Vider les jeux de test",
    "vider": {
     "toasts": [
      [
-      "105 table(s) vidée(s) — 9 523 enregistrements retirés.",
+      "109 table(s) vidée(s) — 9 539 enregistrements retirés.",
       "Paramétrage, référentiels, comptes et droits conservés."
      ]
     ],
@@ -9843,13 +9882,13 @@
      "entite": "Base",
      "reference": "vidage",
      "ancienneValeur": null,
-     "nouvelleValeur": "{\"tables\":105,\"enregistrements\":9523,\"valeursRetirees\":132,\"archiveesRetirees\":0,\"entreesJournalReti",
+     "nouvelleValeur": "{\"tables\":109,\"enregistrements\":9539,\"valeursRetirees\":132,\"archiveesRetirees\":0,\"entreesJournalReti",
      "poste": "POSTE-LOCAL",
      "succes": true
     },
     "nbAudit": 1,
-    "attenduTables": 105,
-    "attenduLignes": 9523,
+    "attenduTables": 109,
+    "attenduLignes": 9539,
     "videes": [
      "patients",
      "lots",
@@ -9908,6 +9947,7 @@
      "conges",
      "constantes",
      "contrats",
+     "conventionsVisites",
      "courriers",
      "couverturesAssurance",
      "cpa",
@@ -9917,6 +9957,7 @@
      "demandesAnalyses",
      "dispensations",
      "documents",
+     "documentsFiscaux",
      "documentsPatient",
      "donneurs",
      "dossiersObstetricaux",
@@ -9925,6 +9966,7 @@
      "exercices",
      "facturesFournisseurs",
      "fichiersSauvegarde",
+     "fonctions",
      "grossesses",
      "heuresSup",
      "immobilisations",
@@ -9949,6 +9991,7 @@
      "reponsesEnquetes",
      "reunions",
      "soinsCuratifsMaternite",
+     "specialites",
      "suiviMaternite",
      "support",
      "tachesPlanifiees",
@@ -10072,7 +10115,7 @@
      ],
      [
       "rbac",
-      22
+      28
      ],
      [
       "emplacements",
@@ -10081,10 +10124,6 @@
      [
       "baremeNS131",
       4
-     ],
-     [
-      "modulesActifs",
-      2
      ],
      [
       "pathologies",

@@ -5,9 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sigh_poste/kit/kit.dart';
 import 'package:sigh_poste/modules/cfg/cfa_commun.dart';
+import 'package:sigh_poste/modules/m14/commun_m14.dart' show rolesDe;
 
+import 'package:sigh_domaine/sigh_domaine.dart' show PaiQualite;
 import 'aide_polices.dart';
 import 'm14_aide.dart';
+import 'aide_signataires.dart';
 
 typedef M = Map<String, Object?>;
 M obj(Object? o) => (o as Map).cast<String, Object?>();
@@ -30,10 +33,12 @@ void main() {
     await ouvrirM14(t, m, 'cfg-organisation');
     for (final k in (o['kpis'] as List).cast<List>()) {
       expect(find.text('${k[0]}'), findsOneWidget, reason: '${k[0]}');
-      expect(find.text('${k[1]}'), findsWidgets, reason: '${k[0]} = ${k[1]}');
+      // Le nombre de rôles RBAC se LIT du jeu de rôles du poste (26 depuis les quatre rôles de responsable, 22 au tirage du vecteur) ; les autres indicateurs sont ceux du vecteur.
+      final valeur = k[0] == 'Rôles RBAC' ? '${rolesDe(m).length}' : '${k[1]}';
+      expect(find.text(valeur), findsWidgets, reason: '${k[0]} = $valeur');
     }
-    expect(find.text('Secteurs'), findsOneWidget);
-    expect(find.text('Organigramme'), findsOneWidget);
+    expect(find.text('Services'), findsWidgets);
+    expect(find.text('Postes (organigramme)'), findsOneWidget);
     expect(find.text('Poste → rôle → accès'), findsOneWidget);
     for (final h in obj(o['secteurs'])['entetes'] as List) {
       expect(find.text('$h'.toUpperCase()), findsWidgets, reason: '$h');
@@ -56,7 +61,7 @@ void main() {
     for (final x in (etat['cartouche'] as List).cast<List>().take(3)) {
       expect(find.textContaining('${x[0]}'), findsWidgets, reason: '${x[0]}');
     }
-    expect(find.textContaining('TAKI Alimatou épse BASSONGUI'), findsWidgets);
+    expect(find.textContaining(titulaire(PaiQualite.daf)!), findsWidgets);
   });
 
   casM14('création d’un secteur sans code : trois lettres, rang 15 ; avec code : le code saisi est GARDÉ', (t) async {
@@ -91,7 +96,7 @@ void main() {
     expect(m.collection('secteurs').toutes.length, 14);
   });
 
-  casM14('archivage d’un secteur : motif exigé, la fiche reste (RG-14), le compteur baisse', (t) async {
+  casM14('archivage d’un secteur : motif exigé, la fiche reste, le compteur baisse', (t) async {
     final m = magasinM14();
     await ouvrirM14(t, m, 'cfg-organisation');
     await toucherM14(t, find.byTooltip('Archiver').first);
@@ -107,7 +112,7 @@ void main() {
   casM14('onglet Organigramme : l’arbre, le tableau des postes, la création d’un poste SANS rattachement devient un sommet', (t) async {
     final m = magasinM14();
     await ouvrirM14(t, m, 'cfg-organisation');
-    await toucherM14(t, find.text('Organigramme').first);
+    await toucherM14(t, find.text('Postes (organigramme)').first);
     expect(find.text('Organigramme de la Clinique NASSIERA TOO'), findsOneWidget);
     expect(find.text('Postes — création, réaffectation et archivage'), findsOneWidget);
     expect(find.text('(01)'), findsWidgets);
@@ -150,7 +155,13 @@ void main() {
         reel.remove('M13');
       }
       // Les rangées d'un module se rangent par domaine : l'ajout du centre des validations change la place de M13, non le compte. On compare donc les comptes.
-      expect((reel..sort()).join(), (attendu..sort()).join(), reason: '${l[0]} ($role)');
+      // Les rubriques ajoutées depuis le tirage (spécialités, bloc, …) répètent un code de module : on compare les modules DISTINCTS (aucun module perdu, aucun module en trop).
+      // Aucun module de la maquette ne manque ; un module en PLUS vient d'un écran arrivé depuis le tirage du vecteur (spécialités, MDT, conventions de visites, tarifs de consultation ; l'import des relevés de température ouvert à l'infirmier ; la rangée CFG « Tarification & information patient » ouverte à tous) que le rôle voit.
+      final distinctsReels = reel.toSet();
+      final distinctsAttendus = attendu.toSet();
+      expect(distinctsReels.containsAll(distinctsAttendus), isTrue, reason: '${l[0]} ($role) : manque ${distinctsAttendus.difference(distinctsReels)}');
+      expect(distinctsReels.difference(distinctsAttendus).difference({'M2', 'IMP', 'CFG'}), isEmpty,
+          reason: '${l[0]} ($role) : modules en plus ${distinctsReels.difference(distinctsAttendus)}');
     }
     // Les badges du premier poste sont à l'écran.
     final premier = cfaModulesDuRole(m, donneesNav, '${postes.first['role']}');

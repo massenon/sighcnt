@@ -93,7 +93,7 @@ void main() {
     procs.add(await Process.start('node', ['--no-warnings', '$banc/relais.js', '--port=$portRelais', '--db=${tmp.path}/relais.sqlite', '--banc=1']));
     final argsMere = ['--port=$portMere', '--db=${tmp.path}/mere.sqlite', '--admin=admin-banc', '--relais=http://127.0.0.1:$portRelais', '--secret-relais=secret-mere'];
     if (mereDart) {
-      final exe = '$_racine/packages/sync_dart/build/mere_bundle/bundle/bin/mere';
+      final exe = '$_racine/packages/sync_dart/build/mere_bundle/bundle/bin/mere${Platform.isWindows ? '.exe' : ''}';
       expect(File(exe).existsSync(), isTrue, reason: 'exécutable Dart de la mère absent : lancer packages/sync_dart/construire.sh mere');
       procs.add(await Process.start(exe, argsMere));
     } else {
@@ -112,7 +112,7 @@ void main() {
     Future<Mobile> appairer(String nom, String profil, {String? fonction}) async {
       final m = Mobile(ConfigMobile(port: 0, relais: 'http://127.0.0.1:$portRelais', dbChemin: '${tmp.path}/$nom.sqlite', nom: nom));
       mobiles.add(m);
-      final c = await adminPost('/admin/code-mobile', {'etiquette': nom, 'profil': profil, if (fonction != null) 'fonction': fonction});
+      final c = await adminPost('/admin/code-mobile', {'etiquette': nom, 'profil': profil, if (fonction != null) 'fonction': fonction, if (mobServiceRequis(profil, fonction ?? '')) 'service': hosServicesDeSoins().first});
       final (statut, corps) = await m.commande('POST /appairer', {'code': c['code'], 'cle': c['cle']}, const {});
       expect(statut, 200, reason: '$corps');
       return m;

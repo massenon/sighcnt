@@ -1,0 +1,41 @@
+{
+ "id": "m8-sessions-caisse",
+ "module": "M8",
+ "domaine": "Financier",
+ "libelleManifeste": "Sessions de caisse",
+ "acces": "ouvert",
+ "titre": "Sessions de caisse",
+ "description": "Ouvrir et clôturer sa caisse par billetage, voir le brouillard par mode et par catégorie, valider les clôtures.",
+ "fil": [
+  "Accueil",
+  "Financier",
+  "Facturation & Caisse",
+  "Sessions de caisse"
+ ],
+ "actions": [
+  "Tableau de bord facturation",
+  "Nouvelle facture",
+  "Facturation & Caisse"
+ ],
+ "regle": [],
+ "onglets": [],
+ "kpis": [
+  "Ma session",
+  "Sessions",
+  "En attente de validation",
+  "Écarts à qualifier"
+ ],
+ "cartes": [],
+ "tableaux": [
+  "Sessions de caisse"
+ ],
+ "commandes": [
+  "Ouvrir ma caisse",
+  "Clôturer ma caisse",
+  "Valider la clôture",
+  "Qualifier l’écart"
+ ],
+ "champs": [],
+ "nbTableaux": 1,
+ "nbKpis": 4
+}

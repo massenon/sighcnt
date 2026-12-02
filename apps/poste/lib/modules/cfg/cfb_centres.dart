@@ -4,6 +4,7 @@ import 'package:sigh_domaine/sigh_domaine.dart';
 
 import '../../core/jetons_shell.dart';
 import '../../kit/kit.dart';
+import '../../kit/sigle_unique.dart';
 import '../../shell/contexte_ecran.dart';
 import 'cfa_commun.dart';
 
@@ -40,6 +41,7 @@ class EcranCentresCouts extends StatelessWidget with EcranMaquette {
               const SizedBox(height: 16),
               CfaTableau(
                 collection: 'centresCouts',
+                sigle: const SigleUnique(champ: 'code', champLibelle: 'libelle', champsSens: ['type'], entite: 'centre'),
                 titre: 'Axes analytiques',
                 entite: 'Centre',
                 libelleNouveau: 'Nouveau',

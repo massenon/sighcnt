@@ -1,7 +1,10 @@
+import '../parametres/listes_reference.dart' show ListesReference;
 import '../format/format_fr.dart';
 import '../format/js.dart' show arrondiJs, nombreOuZero;
 import '../format/recherche.dart' show comparerNaturel, trierPar;
 import 'adm_notes_donnees.dart';
+import '../numerotation/numerotation_compat.dart';
+import '../numerotation/numerotation.dart' show numeroSuivant;
 
 export 'adm_notes_donnees.dart';
 
@@ -35,6 +38,8 @@ class AdmKpi {
 /// `C.referenceSuivante` : le plus grand rang déjà écrit pour ce préfixe, plus un, lu sur les fiches EXISTANTES (archivées comprises) — jamais sur un
 /// compteur de page (écart E8, E531, E534, E536).
 String admReferenceSuivante(String prefixe, int largeur, Iterable<AdmFiche> fiches) {
+  final auto = numeroParTete(prefixe, largeur, fiches);
+  if (auto != null) return auto;
   var max = 0;
   for (final f in fiches) {
     final r = '${f['reference'] ?? ''}';
@@ -53,7 +58,7 @@ int _compter(Iterable<AdmFiche> l, bool Function(AdmFiche) p) => l.where(p).leng
 // Courriers
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 
-const List<String> admNaturesCourrier = ['Lettre', 'Courriel', 'Note', 'Facture', 'Convocation', 'Rapport'];
+List<String> get admNaturesCourrier => ListesReference.valeurs('listes.m13.naturesCourrier');
 const List<String> admServicesCourrier = [
   'Direction Médicale',
   'Direction Administrative',
@@ -81,8 +86,8 @@ String admLibelleSens(Object? sens) => sens == 'arrivee' ? 'Arrivée' : 'Départ
 /// rang court par sens et par année sur les fiches EXISTANTES ([toutes], archivées comprises).
 String admReferenceCourrier(Object? sens, Object? date, Iterable<AdmFiche> toutes) {
   final d = '$date';
-  final an = d.length >= 4 ? d.substring(0, 4) : '';
-  return admReferenceSuivante('${sens == 'arrivee' ? 'ARR-' : 'DEP-'}$an-', 4, toutes);
+  final an = d.length >= 4 ? int.tryParse(d.substring(0, 4)) : null;
+  return numeroSuivant(sens == 'arrivee' ? 'adm.courriers-arrivee' : 'adm.courriers-depart', date: date, annee: an, existants: toutes);
 }
 
 /// Les exercices que couvre un registre de courriers (années des dates, triées), à défaut l'année [parDefaut] : le sous-titre de l'état imprimé.
@@ -102,15 +107,8 @@ List<AdmKpi> admKpisCourriers(List<AdmFiche> rows) => [
 // Réunions
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 
-const List<String> admTypesReunion = [
-  'Réunion de direction',
-  'Réunion de service',
-  'Comité d’hygiène',
-  'Revue mensuelle d’activité',
-  'Réunion du personnel',
-  'Comité de gestion des stocks'
-];
-const List<String> admLieuxReunion = ['Salle de réunion', 'Bureau de la Direction', 'Salle de garde'];
+List<String> get admTypesReunion => ListesReference.valeurs('listes.m13.typesReunion');
+List<String> get admLieuxReunion => ListesReference.valeurs('listes.m13.lieuxReunion');
 
 DateTime _jour(DateTime d) => DateTime(d.year, d.month, d.day);
 
@@ -142,7 +140,7 @@ List<AdmKpi> admKpisReunions(List<AdmFiche> rows, DateTime maintenant) => [
 // Événements & notifications
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 
-const List<String> admCategoriesEvenement = ['Santé publique', 'Formation', 'Qualité', 'Technique', 'Logistique', 'Communication', 'Sécurité', 'Réunion'];
+List<String> get admCategoriesEvenement => ListesReference.valeurs('listes.m13.categoriesEvenement');
 
 /// Jours entre AUJOURD'HUI et la date, comptés PAR JOUR (écart E540 : à 15 h, « demain » valait 0,4 jour et se lisait « Aujourd’hui »).
 int admJoursAvant(DateTime maintenant, Object? date) {
@@ -301,14 +299,15 @@ const Map<String, (String, String)> admEtatsIntervention = {
   'terminee': ('Terminée', 'success'),
 };
 
-const List<String> admMotifsIntervention = [
-  'Urgence médicale',
-  'Transfert inter-hospitalier',
-  'Évacuation sanitaire',
-  'Retour à domicile',
-  'Accident de la voie publique',
-  'Urgence obstétricale'
-];
+List<String> get admMotifsIntervention => ListesReference.valeurs('listes.m13.motifsIntervention');
+
+/// Une intervention d'ambulance est URGENTE quand la FICHE le dit (`urgent: true/false`, la donnée l'emporte) ou, à défaut, quand son motif figure aux motifs marqués urgents
+/// (réglage `listes.m13.motifsInterventionUrgents`). Plus de test sur le début d'un libellé : un motif « Urgence … » ajouté à la liste doit être marqué pour l'être.
+bool admEstUrgente(AdmFiche a) {
+  final explicite = a['urgent'];
+  if (explicite is bool) return explicite;
+  return ListesReference.contient('listes.m13.motifsInterventionUrgents', a['motif']);
+}
 
 /// `5000 + km × 500` quand aucun montant n'est saisi.
 num admTarifAmbulance(Object? tarif, Object? kilometrage) =>
@@ -472,26 +471,8 @@ const List<(String, String, String)> admEtatsMateriel = [
   ('panne', 'En panne', 'danger'),
   ('reforme', 'Réformé', 'neutral'),
 ];
-const List<String> admCategoriesMateriel = [
-  'Automate de laboratoire',
-  'Imagerie',
-  'Bloc opératoire',
-  'Matériel de soins',
-  'Énergie & froid',
-  'Bureautique & réseau',
-  'Véhicule'
-];
-const List<String> admLocalisationsMateriel = [
-  'Laboratoire',
-  'Salle d’échographie',
-  'Bloc opératoire',
-  'Salle de soins',
-  'Maternité',
-  'Hospitalisation',
-  'Pharmacie',
-  'Administration',
-  'Local technique'
-];
+List<String> get admCategoriesMateriel => ListesReference.valeurs('listes.m13.categoriesMateriel');
+List<String> get admLocalisationsMateriel => ListesReference.valeurs('listes.m13.localisationsMateriel');
 
 /// Un état inconnu retombe sur « En service » (comme la maquette).
 (String, String, String) admEtatMateriel(Object? code) => admEtatsMateriel.firstWhere((e) => e.$1 == code, orElse: () => admEtatsMateriel[0]);

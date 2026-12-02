@@ -86,7 +86,7 @@ void main() {
       // le tiroir de l'agent n° 1 : gains, retenues (ORTB Radio dû, Télé en juin), charges patronales
       await toucher(t, find.text('BASSONGUI Chabi Séko').first);
       await t.pumpAndSettle();
-      expect(find.text('Paie de Mars 2026'), findsOneWidget, reason: 'la période du tiroir est le LIBELLÉ du mois, pas « 2026-03 » (E681)');
+      expect(find.text('Paie de Mars 2026'), findsOneWidget, reason: 'la période du tiroir est le LIBELLÉ du mois, pas « 2026-03 »');
       final tiroir = mm(mm(c['tiroirs'])['1']);
       final tt = textes(t);
       for (final tb in lm(tiroir['tables'])) {
@@ -113,7 +113,7 @@ void main() {
       expect(tt.where((x) => x == '3 000').length, 1, reason: 'la ligne Télé porte 3 000 en juin');
     });
 
-    cas('le bulletin d’un agent s’imprime avec son détail ORTB (E682) : gains, retenues, net, charges patronales', (t) async {
+    cas('le bulletin d’un agent s’imprime avec son détail ORTB : gains, retenues, net, charges patronales', (t) async {
       await ouvrir(t, magasin(), 'm11-calcul');
       await choisir(t, 'mois', 'Mars 2026');
       await toucher(t, find.byTooltip('Bulletin de paie').first);
@@ -136,7 +136,7 @@ void main() {
       expect(tt.any((x) => x.startsWith('Charges patronales (non déduites du net) : CNSS 16.4 %')), true);
     });
 
-    cas('« Générer les bulletins » : un bulletin par agent, « à valider », la série suit le registre, l’annulation ARCHIVE (RG-14)', (t) async {
+    cas('« Générer les bulletins » : un bulletin par agent, « à valider », la série suit le registre, l’annulation ARCHIVE', (t) async {
       final m = magasin();
       await ouvrir(t, m, 'm11-calcul');
       final g = mm(mm(mm(v['gestes'])['paie'])['generation9']);
@@ -184,7 +184,7 @@ void main() {
       expect(m.collection('bulletins').toutes, isEmpty);
     });
 
-    cas('droits : « Générer les bulletins » est ABSENT sans le droit d’écrire (RG-13) — et « Éditer le journal de paie » reste offert', (t) async {
+    cas('droits : « Générer les bulletins » est ABSENT sans le droit d’écrire — et « Éditer le journal de paie » reste offert', (t) async {
       await ouvrir(t, magasin(), 'm11-calcul', role: 'direction');
       expect(find.text('Générer les bulletins'), findsNothing);
       expect(find.text('Lancer le calcul'), findsOneWidget);

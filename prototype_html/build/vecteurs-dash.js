@@ -5,7 +5,7 @@
  *
  * Dix écrans de LECTURE : dash-medecin, -infirmier, -pharmacien, -laborantin, -stock, -caissier, -comptable, -rh, -receptionniste, -admin-agent.
  * Chaque écran est monté SOUS LE RÔLE DE SON POSTE (c'est lui qui décide de l'ouverture des étapes d'un parcours), sur le jeu du poste
- * (apps/poste/assets/donnees/jeu) et l'horloge du banc (16/08/2026 midi). On LIT ce que l'agent lit : premier regard, indicateurs, tableaux,
+ * (apps/poste/test/fixtures/jeu_demo) et l'horloge du banc (16/08/2026 midi). On LIT ce que l'agent lit : premier regard, indicateurs, tableaux,
  * classements, données des graphiques (Chart.getChart), parcours (étapes ouvertes / fermées / poste nommé), raccourcis.
  * Sortie (ENGENDRÉE) : packages/domaine/test/vecteurs/tba_dash.json
  * ========================================================================== */
@@ -13,7 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ouvrirMaquette, ecrire, ROOT } = require('./extraire');
-const JEU_DIR = path.join(ROOT, '..', 'apps/poste/assets/donnees/jeu');
+const JEU_DIR = path.join(ROOT, '..', 'apps/poste/test/fixtures/jeu_demo');
 const NOMS = ['demandesAnalyses', 'fileAttente', 'consultations', 'admissions', 'taches', 'produits', 'lots', 'mouvements', 'factures', 'ecritures',
   'personnel', 'planning', 'patients', 'courriers', 'reunions', 'documents', 'prescriptions', 'administrations', 'tentativesConnexion', 'rbac',
   'modulesManifeste'];

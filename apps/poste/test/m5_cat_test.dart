@@ -145,7 +145,7 @@ void main() {
         norm(kpi(t, 'Tarif moyen')),
         norm(kpi(t, 'Tarifs à confirmer'))
       ], k);
-      expect(find.textContaining('Tous les analyses'), findsOneWidget);
+      expect(find.textContaining('Toutes les analyses'), findsOneWidget);
       expect(find.text('Par catégorie'), findsOneWidget);
       expect(find.text('AKOP'), findsOneWidget);
       expect(find.textContaining('sur 48 enregistrements'), findsOneWidget);
@@ -204,14 +204,14 @@ void main() {
       expect(f.containsKey('prix'), isFalse, reason: 'aucun prix inventé : sans version de prix en vigueur, le tarif se dit « à valider »');
       expect(f['categorie'], 'Biochimie');
       expect(f['echantillon'], '');
-      expect(find.text('Nouveau analyse créé.'), findsOneWidget);
+      expect(find.text('Nouvelle analyse créée.'), findsOneWidget);
       expect(kpi(t, 'Analyses au catalogue'), '49');
       expect(
           m.collection('audit').toutes.any((e) => e['module'] == 'M5' && e['action'] == 'Création'),
           isTrue,
-          reason: 'RG-12 : aucune action anonyme');
+          reason: 'Aucune action anonyme');
       await toucher(t, find.text('Annuler').last);
-      expect(kpi(t, 'Analyses au catalogue'), '48', reason: 'l\'annulation ARCHIVE, elle ne supprime pas (RG-14)');
+      expect(kpi(t, 'Analyses au catalogue'), '48', reason: 'l\'annulation ARCHIVE, elle ne supprime pas');
       expect(ficheAnalyse(m, (x) => x['code'] == 'L99')['statut'], 'archive');
     });
 
@@ -239,7 +239,7 @@ void main() {
       expect(f['tarifProvisoire'], true, reason: 'modifier ne confirme pas un tarif');
     });
 
-    cas('archiver est annulable (RG-14) et passe l\'analyse dans l\'onglet « Archivés »', (t) async {
+    cas('archiver est annulable et passe l\'analyse dans l\'onglet « Archivés »', (t) async {
       final m = jeu();
       await ouvrir(t, m, 'm5-catalogue');
       await toucher(t, find.byTooltip('Archiver').first);
@@ -272,6 +272,28 @@ void main() {
       expect(find.byTooltip('Tarif à confirmer'), findsOneWidget);
       expect(kpi(t, 'Tarifs à confirmer'), '1');
       expect(norm(kpi(t, 'Tarif moyen')), norm('2 500 FCFA'));
+    });
+    cas('« Tarifs à confirmer » : le drapeau suit la VERSION de prix en vigueur ; confirmé (Oui) ou jeu vidé, l’icône et le compteur disparaissent même si la fiche garde son marquage', (t) async {
+      final analyses = [
+        {'id': 'A2', 'n': 2, 'code': 'L02', 'designation': 'D’ATTENTE', 'categorie': 'Biochimie', 'prix': 3000, 'echantillon': 'Sang', 'delai': '24 h', 'statut': 'Actif', 'tarifProvisoire': true},
+      ];
+      final migration = tarMigrer(actes: const [], grille: const [], analyses: analyses);
+      // 1. la tarification est d'attente : icône et compteur.
+      var m = Magasin({'audit': const [], 'tarifs': migration.tarifs, 'versionsTarif': migration.versions}, 'POSTE', {'analyses': analyses});
+      await ouvrir(t, m, 'm5-catalogue');
+      expect(find.byTooltip('Tarif à confirmer'), findsOneWidget);
+      expect(kpi(t, 'Tarifs à confirmer'), '1');
+      // 2. la Direction a confirmé : la version n'est plus provisoire, la fiche garde son marquage recopié (ancien jeu).
+      final confirmees = [for (final v in migration.versions) {...v, 'provisoire': false}];
+      m = Magasin({'audit': const [], 'tarifs': migration.tarifs, 'versionsTarif': confirmees}, 'POSTE', {'analyses': analyses});
+      await ouvrir(t, m, 'm5-catalogue');
+      expect(find.byTooltip('Tarif à confirmer'), findsNothing);
+      expect(kpi(t, 'Tarifs à confirmer'), '0');
+      // 3. jeu vidé : plus aucune version, la ligne est « sans prix », jamais « à confirmer ».
+      m = Magasin({'audit': const [], 'tarifs': const [], 'versionsTarif': const []}, 'POSTE', {'analyses': analyses});
+      await ouvrir(t, m, 'm5-catalogue');
+      expect(find.byTooltip('Tarif à confirmer'), findsNothing);
+      expect(kpi(t, 'Tarifs à confirmer'), '0');
     });
   });
 
@@ -307,7 +329,7 @@ void main() {
       expect(u['statut'], 'actif');
       expect(u['domaine'], 'Biochimie');
       expect(u.containsKey('aValider'), isFalse);
-      expect(find.text('Nouveau unité créé.'), findsOneWidget);
+      expect(find.text('Nouvelle unité créée.'), findsOneWidget);
       expect(kpi(t, 'Unités paramétrées'), '24');
     });
 
@@ -375,7 +397,8 @@ void main() {
 
     cas('première ligne : la notation du document (« 4 - 8 », unité « G/l »), sous-variable en retrait', (t) async {
       await ouvrir(t, jeu(), 'm5-valeurs-reference');
-      expect(find.text('Globules blancs'), findsOneWidget);
+      // Deux fois : le tableau des variables et celui des seuils de variation brutale (lot A2), qui liste les variables numériques.
+      expect(find.text('Globules blancs'), findsNWidgets(2));
       expect(find.text('4 - 8'), findsOneWidget);
       expect(find.text('G/l'), findsWidgets);
       expect(find.text('↳ Lymphocytes'), findsOneWidget);
@@ -387,7 +410,8 @@ void main() {
       await choisir(t, 'section', 'Hématologie');
       expect(find.textContaining('sur 26 enregistrements'), findsOneWidget);
       await choisir(t, 'examen', 'NFS complète (hémogramme)');
-      expect(find.textContaining('sur 13 enregistrements'), findsOneWidget);
+      // Treize variables, toutes numériques : le tableau des seuils (lot A2) porte le même compte.
+      expect(find.textContaining('sur 13 enregistrements'), findsNWidgets(2));
       await choisir(t, 'section', 'Toutes les sections');
       expect(find.textContaining('sur 163 enregistrements'), findsOneWidget,
           reason: 'changer de section repart des examens de la section : « Tous les examens »');
@@ -499,7 +523,7 @@ void main() {
       expect(v['actif'], false);
       expect(v['fermeeLe'], '2026-10-30');
       expect(v['fermeePar'], qui);
-      expect(m.collection('variablesLabo').toutes.length, 163, reason: 'RG-14 : rien n\'est supprimé');
+      expect(m.collection('variablesLabo').toutes.length, 163, reason: 'Rien n\'est supprimé');
       expect(find.text('Variable fermée.'), findsOneWidget);
       expect(kpi(t, 'Variables fermées'), '1');
       expect(find.byTooltip('Rouvrir cette variable'), findsOneWidget);
@@ -565,7 +589,7 @@ void main() {
         expect(m.collection('audit').toutes.first['action'], 'Plage par lot créée');
       });
 
-      cas('archiver une plage : confirmé, la plage reste au registre (RG-14)', (t) async {
+      cas('archiver une plage : confirmé, la plage reste au registre', (t) async {
         final m = jeu();
         m.collection('plagesReactif').inserer({
           'statut': 'actif', 'variableId': 'VAR-NFS-GB', 'variableLibelle': 'Globules blancs', 'examenLibelle': 'NFS complète (hémogramme)', 'lot': 'LOT-X',
@@ -658,7 +682,7 @@ void main() {
       expect(find.textContaining('sur 3 enregistrements'), findsOneWidget);
     });
 
-    cas('la périodicité COMMANDE le classement des plus consommés (E183 : le sélecteur n\'écoutait rien)', (t) async {
+    cas('la périodicité COMMANDE le classement des plus consommés (le sélecteur n\'écoutait rien)', (t) async {
       await ouvrir(t, jeuPose(), 'm5-reactifs');
       expect(find.text('Les plus consommés — mois'), findsOneWidget);
       expect(find.text('10 unité(s)'), findsOneWidget);
@@ -704,7 +728,7 @@ void main() {
       expect(find.text('Bon d’expression de besoins — Laboratoire'), findsNothing);
     });
 
-    cas('création : le code suit le registre (E180), le seuil est tracé, le seuil critique reste VIDE (E184)', (t) async {
+    cas('création : le code suit le registre, le seuil est tracé, le seuil critique reste VIDE', (t) async {
       final m = jeuPose();
       m.collection('produits').inserer({'id': 'Q1', 'code': 'LAB-0007', 'designation': 'ANCIEN', 'categorie': 'reactif', 'unite': 'U', 'stock': 1, 'seuilAlerte': 1, 'cump': 1, 'statut': 'archive'}, prefixe: 'PRD');
       await ouvrir(t, m, 'm5-reactifs');
@@ -730,7 +754,7 @@ void main() {
       expect(kpi(t, 'Références suivies'), '8', reason: 'l\'annulation ARCHIVE');
     });
 
-    cas('RG-03 : un stock négatif est refusé en le disant, rien n\'est écrit (E185)', (t) async {
+    cas('Un stock négatif est refusé en le disant, rien n\'est écrit', (t) async {
       final m = jeuPose();
       await ouvrir(t, m, 'm5-reactifs');
       await toucher(t, find.widgetWithText(BoutonSigh, 'Nouveau réactif'));
@@ -740,7 +764,7 @@ void main() {
       await saisir(t, 'seuilAlerte', '3');
       await toucher(t, find.widgetWithText(BoutonSigh, 'Créer'));
       expect(find.text('Le stock ne peut pas être négatif.'), findsOneWidget);
-      expect(find.text('RG-03 — corriger la quantité saisie.'), findsOneWidget);
+      expect(find.text('Corriger la quantité saisie.'), findsOneWidget);
       expect(m.collection('produits').toutes.any((x) => x['designation'] == 'NEG'), isFalse);
     });
 

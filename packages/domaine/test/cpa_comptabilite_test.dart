@@ -1,10 +1,11 @@
 // Rejoue les vecteurs de M12 (comptabilité de base) tirés des écrans réels de la maquette (prototype_html/build/vecteurs-comptabilite.js) : tableau de
-// bord, journaux, écritures, grand livre, balance, dépenses. Le jeu est celui du poste (apps/poste/assets/donnees/jeu).
+// bord, journaux, écritures, grand livre, balance, dépenses. Le jeu est celui du poste (apps/poste/test/fixtures/jeu_demo).
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:sigh_domaine/sigh_domaine.dart';
 import 'package:test/test.dart';
+import 'aide_documents_fiscaux.dart';
 
 typedef F = Map<String, Object?>;
 
@@ -16,9 +17,10 @@ String nt(Object? s) => '$s'.replaceAll(RegExp(r'[\s  ]+'), ' ').trim();
 String mo(Object? v) => nt(cpaMontant(v));
 String mof(Object? v) => nt(money(v));
 
-List<F> jeu(String nom) => liste(jsonDecode(File('../../apps/poste/assets/donnees/jeu/$nom.json').readAsStringSync()));
+List<F> jeu(String nom) => liste(jsonDecode(File('../../apps/poste/test/fixtures/jeu_demo/$nom.json').readAsStringSync()));
 
 void main() {
+  brancherDocumentsFiscauxDeTest();
   final f = File('test/vecteurs/comptabilite.json');
   if (!f.existsSync()) fail('vecteurs absents : lancer `node prototype_html/build/vecteurs-comptabilite.js`');
   final v = carte(jsonDecode(f.readAsStringSync()));
@@ -137,7 +139,7 @@ void main() {
       expect(mof(t.clients), k['Créances clients']);
       expect(mof(t.fournisseurs), k['Dettes fournisseurs']);
       expect(nombre(t.nbEcritures), k['Écritures de l’exercice']);
-      expect(t.equilibre ? 'Équilibré' : mof(t.ecart), k['Équilibre (RG-10)']);
+      expect(t.equilibre ? 'Équilibré' : mof(t.ecart), k['Équilibre']);
     });
     test('l\'alerte : brouillons à valider', () {
       expect(nt((r['alertes'] as List).first), contains('${t.brouillons} écriture(s) en brouillon à valider.'));
@@ -272,7 +274,7 @@ void main() {
     final r = carte(ecrans['m12-grand-livre']);
     test('les comptes mouvementés sont ceux de la maquette', () {
       final mv = cpaComptesMouvementes(comptes, e26).map((c) => c['num']).toList();
-      expect(mv, r['comptesMouvementes'], reason: 'une entrée par numéro (E724)');
+      expect(mv, r['comptesMouvementes'], reason: 'une entrée par numéro');
     });
     test('pour chaque compte : mouvements, totaux, solde et solde progressif', () {
       final cs = carte(r['comptes']);
@@ -330,7 +332,7 @@ void main() {
         {'compte': '571000', 'debit': 0, 'credit': 4000}
       ];
       memes(saisir('brouillon', 'OD', 'Brouillon déséquilibré', lignes, piece: 'PJ-brouillonDesequilibre'), a);
-      expect(() => saisir('validee', 'OD', 'x', lignes), throwsA(isA<CpaRefus>().having((e) => e.message, 'message', 'RG-10 — écriture déséquilibrée : validation impossible.').having((e) => nt(e.detail), 'détail', 'Écart de ${mof(1000)}.')));
+      expect(() => saisir('validee', 'OD', 'x', lignes), throwsA(isA<CpaRefus>().having((e) => e.message, 'message', 'Écriture déséquilibrée : validation impossible.').having((e) => nt(e.detail), 'détail', 'Écart de ${mof(1000)}.')));
       final t = (cas['validerDesequilibree'] as Map)['toasts'] as List;
       expect(nt(carte(t.first)['detail']), 'Écart de ${mof(1000)}.');
     });
@@ -349,7 +351,7 @@ void main() {
       expect(() => saisir('validee', 'OD', 'x', [{'compte': '601100', 'debit': 1000, 'credit': 0}, {'compte': '571000', 'debit': 0, 'credit': 1000}], date: '2025-12-20'),
           throwsA(isA<CpaRefus>().having((e) => e.detail, 'détail', attendu)));
     });
-    test('la numérotation lit les fiches existantes : archivées comprises, jamais « lignes actives + 1 » (E711)', () {
+    test('la numérotation lit les fiches existantes : archivées comprises, jamais « lignes actives + 1 »', () {
       final n = cas['numeros'] as Map;
       final tous = [...toutes];
       expect(cpaNumeroPiece('OD', 2026, tous), n['desequilibre']);
@@ -357,7 +359,7 @@ void main() {
       // une pièce archivée garde son rang : le suivant ne le réattribue pas
       expect(cpaNumeroPiece('OD', 2026, [...tous, {'numero': 'OD-2026-00500', 'statut': 'archive'}]), 'OD-2026-00501');
     });
-    test('valider une ligne valide la PIÈCE entière, RG-10 contrôlé sur l\'ensemble (E710)', () {
+    test('valider une ligne valide la PIÈCE entière, RG-10 contrôlé sur l\'ensemble', () {
       final piece = [
         {'id': 'a', 'numero': 'OD-1', 'statut': 'brouillon', 'debit': 1000, 'credit': 0},
         {'id': 'b', 'numero': 'OD-1', 'statut': 'brouillon', 'debit': 0, 'credit': 700},
@@ -370,7 +372,7 @@ void main() {
       ];
       expect(cpaValiderPiece(ok, ok[1]).map((x) => x['id']), ['a', 'b']);
       final t = (cas['validerLigneDesequilibree'] as Map)['toasts'] as List;
-      expect(carte(t.first)['message'], 'RG-10 — écriture déséquilibrée : validation impossible.');
+      expect(carte(t.first)['message'], 'Écriture déséquilibrée : validation impossible.');
       expect(((cas['validerPieceEquilibree'] as Map)['nbLignes']), 2);
     });
   });
@@ -434,7 +436,7 @@ void main() {
       expect(cpaJournaux.any((j) => j.$1 == 'BQE'), isTrue, reason: 'E719 levé : le journal BQE est au référentiel');
       expect([for (final x in e) x['libelle']]..sort(), [for (final x in attendu) x['libelle']]..sort());
     });
-    test('refus nommés : aucune ligne ; exercice clos refusé AVANT toute écriture (E714)', () {
+    test('refus nommés : aucune ligne ; exercice clos refusé AVANT toute écriture', () {
       expect(() => cpaTotauxDepense('x', []), throwsA(isA<CpaRefus>().having((e) => e.message, 'm', 'La pièce exige au moins une ligne de dépense.')));
       final n = carte(r['nouvelles']);
       expect(carte((carte(n['sansLigne'])['toasts'] as List).first)['message'], 'La pièce exige au moins une ligne de dépense.');

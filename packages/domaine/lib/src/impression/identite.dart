@@ -7,11 +7,18 @@
 class IdentiteClinique {
   const IdentiteClinique._();
   static const sigle = 'CNT';
+  /// Le nom de la clinique que la mère exige en confirmation d'une réinitialisation de production (`_clinique` de `mere.dart`, `nomClinique` du poste). FIXE, non surchargeable : la mère
+  /// et le poste peuvent tourner dans deux processus, et la phrase doit être la même des deux côtés.
+  static const confirmationReinit = 'NASSIERA TOO';
   static const nom = 'CLINIQUE NASSIERA TOO SARL';
   static const nomCourt = 'CLINIQUE NASSIERA TOO';
+  /// Le nom porté par la barre supérieure du poste (la marque, sans le mot « CLINIQUE »).
+  static const nomBarre = 'NASSIERA TOO';
   static const slogan = 'Votre santé, notre raison de vivre';
   static const forme = 'Société à Responsabilité Limitée';
   static const adresse = 'Quartier Tchirimina, Natitingou';
+  /// La ville de la clinique (variable de certificat `{{clinique_ville}}`) : donnée de l'identité, jamais déduite de l'adresse.
+  static const ville = 'Natitingou';
   static const bp = 'BP : 507 NATITINGOU (Rép. du Bénin)';
   static const pays = 'République du Bénin';
   static const telephones = ['01 95 44 51 51', '01 66 43 28 20'];
@@ -63,6 +70,7 @@ const List<String> champsIdentiteLegale = [
   'formuleArrete',
   'formulePolitesse',
   'regimeTva',
+  'coordonneesBancaires',
 ];
 
 /// L'identité qu'une PIÈCE imprime : la version en force à sa date, ou la semence. Les états et le ticket la reçoivent EN PARAMÈTRE : rien dans
@@ -90,6 +98,7 @@ class IdentiteImprimee {
     required this.formuleArrete,
     required this.formulePolitesse,
     required this.regimeTva,
+    this.coordonneesBancaires,
     this.version,
     this.debut,
     this.fin,
@@ -148,6 +157,7 @@ class IdentiteImprimee {
       formuleArrete: t('formuleArrete', semence.formuleArrete),
       formulePolitesse: t('formulePolitesse', semence.formulePolitesse),
       regimeTva: t('regimeTva', semence.regimeTva),
+      coordonneesBancaires: _texteOuNul(f['coordonneesBancaires']),
       version: f['version'] is num ? (f['version'] as num).toInt() : null,
       debut: f['debut'] == null ? null : '${f['debut']}',
       fin: f['fin'] == null ? null : '${f['fin']}',
@@ -157,6 +167,8 @@ class IdentiteImprimee {
   final String sigle, nom, slogan, forme, adresse, bp, pays, telephoneRdv, email, ifu, rccm, autorisation, autorisationExerciceMotif;
   final String devise, codeDevise, logo, formuleArrete, formulePolitesse, regimeTva;
   final String? autorisationExercice;
+  /// Coordonnées bancaires de la clinique, FACULTATIVES (nulles tant que la Direction ne les a pas saisies : aucune banque n'est inventée) ; imprimées en pied de la facture normalisée.
+  final String? coordonneesBancaires;
   final List<String> telephones;
 
   /// Le numéro de la version relue (1 pour la semence), et ses bornes ISO (`null` : depuis l'ouverture / en force).
@@ -165,6 +177,9 @@ class IdentiteImprimee {
 
   /// Le nom sans sa forme juridique, tel que le rouleau 80 mm et l'en-tête A4 l'impriment (la maquette écrit le littéral « CLINIQUE NASSIERA TOO » ;
   /// dérivé ici du nom de la version, pour qu'une dénomination changée s'imprime).
+  /// L'autorisation d'ouverture imprimée : celle de la version en force (aucune règle de repli, la valeur de la clinique).
+  String get autorisationOuverture => autorisation;
+
   String get nomCourt {
     final m = RegExp(r'^(.*?)\s+(SARL|SA|SAS|SUARL|SARLU)\.?$', caseSensitive: false).firstMatch(nom.trim());
     return m == null ? nom.trim() : m.group(1)!;
@@ -199,5 +214,13 @@ class IdentiteImprimee {
         'formuleArrete': formuleArrete,
         'formulePolitesse': formulePolitesse,
         'regimeTva': regimeTva,
+        'coordonneesBancaires': coordonneesBancaires,
       };
+}
+
+/// Un champ facultatif relu d'une fiche : `null` s'il est absent, nul ou ne contient que des blancs.
+String? _texteOuNul(Object? v) {
+  if (v == null) return null;
+  final s = '$v'.trim();
+  return s.isEmpty ? null : s;
 }

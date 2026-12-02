@@ -126,7 +126,7 @@
        voisines de la même grille (hépatites, TPHA). L'acte devient facturable ;
        le montant reste modifiable depuis le catalogue. */
     ['LAB-HIV', 'HIV', 2500, 3500, true,
-      { arbitrage: 'Prix arrêté par la Direction le 26/08/2026 — la grille ne le portait pas. '
+      { arbitrage: 'Prix arrêté par la Direction — la grille ne le portait pas. '
         + 'Aligné sur les sérologies voisines : hépatite B et TPHA, 2 500 / 3 500.' }],
     ['LAB-IONO', 'Ionogramme sanguin', 6500, 8500, true],
     ['LAB-MAGN', 'Magnésémie', 2200, 3200, true],
@@ -138,7 +138,7 @@
     /* La grille ne portait que le non-assuré (5 000). Le tarif assuré suit le
        rapport moyen du laboratoire — 1,47 —, arrondi au demi-millier. */
     ['LAB-SPER', 'Spermogramme', 3400, 5000, true,
-      { arbitrage: 'Tarif assuré arrêté par la Direction le 26/08/2026 — la grille ne le portait pas. '
+      { arbitrage: 'Tarif assuré arrêté par la Direction — la grille ne le portait pas. '
         + 'Déduit du rapport moyen assuré / non assuré du laboratoire (1,47).' }],
     ['LAB-TBG', 'TBG sérique (sanguin)', 1500, 2000, true],
     ['LAB-TC', 'Temps de coagulation (TC)', 1000, 2000, true],
@@ -196,7 +196,7 @@
     /* Prix arrêtés par la Direction le 26/08/2026, alignés sur les poses
        voisines de la même grille : voie veineuse et transfusion. */
     ['PSE', 'Pose de sérum', 1000, 1500, true,
-      { arbitrage: 'Prix arrêté par la Direction le 26/08/2026 — la grille ne le portait pas. '
+      { arbitrage: 'Prix arrêté par la Direction — la grille ne le portait pas. '
         + 'Aligné sur les poses voisines : prise de voie veineuse et pose de transfusion.' }],
     ['PVV', 'Prise de voie veineuse', 800, 1200, true],
     ['SDI', 'Soin de drain', 10000, 15000, true],
@@ -273,7 +273,7 @@
        à 7 000 (celui que la caisse lit, il garde CERT-APT) et « Certificat d’aptitude » à 5 000. Mesuré : la seconde ligne n'est ni dans la grille imprimée ni dans la
        semence (seule la note la donne). Elle reçoit un code propre. Convention lue dans la semence : CERT- suivi du sigle du type de pièce privé du « CM » de « certificat médical » (CMDPS, CMCBV, CMVC), le sigle entier pour une
        pièce qui n'est pas un certificat médical (ATG) ; « Certificat d’aptitude » donne CA. CODE PROPOSÉ, À VALIDER par la Direction (DECISIONS-A-VALIDER, section AJ). */
-    ['CERT-CA', 'Certificat d’aptitude', 5000, 5000, 'sos', { source: 'Note de la Direction du 14/11/2026 (deux certificats distincts, décision du 15/11/2026) : code proposé, à valider' }],
+    ['CERT-CA', 'Certificat d’aptitude', 5000, 5000, 'sos', { source: 'Note de la Direction (deux certificats distincts, décision du 15/11/2026) : code proposé, à valider' }],
   ];
 
   /* ==========================================================================
@@ -502,7 +502,7 @@
        SOIT « prix à définir » avec sa CAUSE, son motif lisible et le GESTE qui rend la ligne tarifable. Elle lit l'index à la date du JOUR de la pièce, à chaque
        appel : une version validée dont la date d'effet arrive est lue ce jour-là, sans tâche de minuit ni redémarrage.
        `voie` : 'acte' (espace des actes d'abord, puis le code ou l'alias de toute prestation) ou 'analyse' (espace des analyses d'abord, puis le code ou l'alias).
-       La colonne est celle que décide la carte (RG-09). La règle historique de l'acte est gardée (la colonne assurée ne vaut que pour un acte `assurable === true`,
+       La colonne est celle que décide la carte. La règle historique de l'acte est gardée (la colonne assurée ne vaut que pour un acte `assurable === true`,
        sinon le prix non assuré) ; mais une colonne assurée NON RENSEIGNÉE (`manquant`) n'est plus remplacée par le prix non assuré : la ligne dit « prix assuré à
        définir », et inversement un prix non assuré absent ne prend jamais le prix assuré. */
     function jourFr(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : String(iso || ''); }
@@ -608,7 +608,7 @@
 
     /* ---- Les PRODUITS (PRD-TARIFS, lot T5) : le MÊME moteur, la famille `PRODUIT` -------------------------------------------------------------------------------
        Le code de la prestation EST le code de l'article. La colonne « non assuré » d'une version porte le PRIX D'ACHAT (un produit n'a qu'un prix : la colonne assurée vaut
-       `unique`) ; un prix de vente propre n'existe que hors médicament et vit sur la version (`prixVente`). RG-02 : le prix de vente d'un MÉDICAMENT est son prix d'achat, jamais
+       `unique`) ; un prix de vente propre n'existe que hors médicament et vit sur la version (`prixVente`). Le prix de vente d'un MÉDICAMENT est son prix d'achat, jamais
        une marge ; il se DÉRIVE à la lecture, de la catégorie de la fiche et de la version, il ne se saisit pas. Un prix d'achat absent est un `manquant` : l'article ne se facture pas. */
     var CATEGORIE_SANS_MARGE = 'medicament';
     function prixAchatDe(v) { return v && v.etatNonAssure !== 'manquant' && v.prixNonAssure != null ? v.prixNonAssure : null; }

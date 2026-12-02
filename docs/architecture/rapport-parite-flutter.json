@@ -1,7 +1,7 @@
 {
  "_doc": "ENGENDRÉ par apps/poste/test/parite_ecrans_test.dart — ne pas éditer. Parité N1 (contenu) des écrans Flutter portés contre la maquette.",
- "ecrans_du_manifeste": 362,
- "ecrans_portes": 385,
+ "ecrans_du_manifeste": 403,
+ "ecrans_portes": 426,
  "ecrans": [
   {
    "id": "adm-enquetes",
@@ -52,6 +52,16 @@
   },
   {
    "id": "auth-reset",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
+   "id": "cfg-acte-fiche",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
+   "id": "cfg-analyse-fiche",
    "mesure": false,
    "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
   },
@@ -118,6 +128,11 @@
    "presents": 9,
    "taux": 1.0,
    "manquants": []
+  },
+  {
+   "id": "cfg-fiches-aide",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
   },
   {
    "id": "cfg-fiscalite",
@@ -216,6 +231,11 @@
    "manquants": []
   },
   {
+   "id": "cfg-synchronisation",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
    "id": "cfg-systeme",
    "mesure": true,
    "attendus": 23,
@@ -238,6 +258,11 @@
    "presents": 14,
    "taux": 1.0,
    "manquants": []
+  },
+  {
+   "id": "cfg-validations-aib",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
   },
   {
    "id": "contact-editeur",
@@ -416,12 +441,32 @@
    "manquants": []
   },
   {
+   "id": "dash-responsable-assurance",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
+   "id": "dash-responsable-bloc",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
+   "id": "dash-responsable-radiologie",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
    "id": "dash-rh",
    "mesure": true,
    "attendus": 11,
    "presents": 11,
    "taux": 1.0,
    "manquants": []
+  },
+  {
+   "id": "dash-sage-femme",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
   },
   {
    "id": "dash-stock",
@@ -823,6 +868,11 @@
    "manquants": []
   },
   {
+   "id": "imp-releves-temperature",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
    "id": "imp-soldes-ouverture",
    "mesure": true,
    "attendus": 19,
@@ -932,6 +982,11 @@
    "manquants": []
   },
   {
+   "id": "m1-elements-medicaux",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
    "id": "m1-externe",
    "mesure": true,
    "attendus": 23,
@@ -970,6 +1025,11 @@
    "presents": 19,
    "taux": 1.0,
    "manquants": []
+  },
+  {
+   "id": "m1-piece-fiche",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
   },
   {
    "id": "m1-pieces",
@@ -1284,6 +1344,11 @@
    "manquants": []
   },
   {
+   "id": "m12-aib",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
    "id": "m12-analytique",
    "mesure": true,
    "attendus": 17,
@@ -1311,9 +1376,12 @@
    "id": "m12-baseline-2025",
    "mesure": true,
    "attendus": 26,
-   "presents": 26,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 24,
+   "taux": 0.923,
+   "manquants": [
+    "baseline financière 2025",
+    "compte de résultat réel de l’exercice 2025, servant de référence de comparaison à l’exercice courant."
+   ]
   },
   {
    "id": "m12-bfr",
@@ -1346,6 +1414,11 @@
    "presents": 21,
    "taux": 1.0,
    "manquants": []
+  },
+  {
+   "id": "m12-compte-fiche",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
   },
   {
    "id": "m12-compte-resultat",
@@ -1434,6 +1507,11 @@
    "presents": 15,
    "taux": 1.0,
    "manquants": []
+  },
+  {
+   "id": "m12-liasse-import",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
   },
   {
    "id": "m12-ouverture",
@@ -1594,6 +1672,11 @@
    "presents": 24,
    "taux": 1.0,
    "manquants": []
+  },
+  {
+   "id": "m14-soignant-fiche",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
   },
   {
    "id": "m14-soignants",
@@ -1772,6 +1855,21 @@
    "manquants": []
   },
   {
+   "id": "m2-mdt-conventions",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
+   "id": "m2-mdt-entreprises",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
+   "id": "m2-mdt-visites",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
    "id": "m2-ordonnance-nouvelle",
    "mesure": true,
    "attendus": 21,
@@ -1828,6 +1926,11 @@
    "manquants": []
   },
   {
+   "id": "m2-specialites",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
    "id": "m2-stats-consultations",
    "mesure": true,
    "attendus": 13,
@@ -1842,6 +1945,11 @@
    "presents": 9,
    "taux": 1.0,
    "manquants": []
+  },
+  {
+   "id": "m2-tarifs-consultation",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
   },
   {
    "id": "m2-visites",
@@ -1882,6 +1990,16 @@
    "presents": 16,
    "taux": 1.0,
    "manquants": []
+  },
+  {
+   "id": "m3-bloc-dossier",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
+   "id": "m3-bloc-programmation",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
   },
   {
    "id": "m3-bons-pansements",
@@ -1956,6 +2074,11 @@
    "manquants": []
   },
   {
+   "id": "m3-poste-soins",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
    "id": "m3-rapport",
    "mesure": true,
    "attendus": 16,
@@ -2007,9 +2130,11 @@
    "id": "m3-surveillance",
    "mesure": true,
    "attendus": 22,
-   "presents": 22,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 21,
+   "taux": 0.955,
+   "manquants": [
+    "feuille de température — soumanou awaou"
+   ]
   },
   {
    "id": "m3-transfusion",
@@ -2047,17 +2172,21 @@
    "id": "m4-cpn",
    "mesure": true,
    "attendus": 22,
-   "presents": 22,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 21,
+   "taux": 0.955,
+   "manquants": [
+    "tous les grossesses suivies"
+   ]
   },
   {
    "id": "m4-cpon",
    "mesure": true,
    "attendus": 19,
-   "presents": 19,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 18,
+   "taux": 0.947,
+   "manquants": [
+    "tous les consultations post-natales"
+   ]
   },
   {
    "id": "m4-deces",
@@ -2087,9 +2216,11 @@
    "id": "m4-dossier-obstetrical-nouveau",
    "mesure": true,
    "attendus": 47,
-   "presents": 47,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 46,
+   "taux": 0.979,
+   "manquants": [
+    "ce que le cahier engage"
+   ]
   },
   {
    "id": "m4-maternite",
@@ -2103,9 +2234,11 @@
    "id": "m4-naissances",
    "mesure": true,
    "attendus": 22,
-   "presents": 22,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 21,
+   "taux": 0.955,
+   "manquants": [
+    "tous les naissances"
+   ]
   },
   {
    "id": "m4-partogramme",
@@ -2119,17 +2252,21 @@
    "id": "m4-planification",
    "mesure": true,
    "attendus": 24,
-   "presents": 24,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 23,
+   "taux": 0.958,
+   "manquants": [
+    "tous les consultations pf"
+   ]
   },
   {
    "id": "m4-ptme",
    "mesure": true,
    "attendus": 18,
-   "presents": 18,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 17,
+   "taux": 0.944,
+   "manquants": [
+    "tous les fiches ptme"
+   ]
   },
   {
    "id": "m4-soins-curatifs",
@@ -2143,9 +2280,11 @@
    "id": "m4-sonu",
    "mesure": true,
    "attendus": 19,
-   "presents": 19,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 18,
+   "taux": 0.947,
+   "manquants": [
+    "tous les urgences obstétricales"
+   ]
   },
   {
    "id": "m4-stats-maternite",
@@ -2167,17 +2306,21 @@
    "id": "m5-catalogue",
    "mesure": true,
    "attendus": 21,
-   "presents": 21,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 20,
+   "taux": 0.952,
+   "manquants": [
+    "tous les analyses"
+   ]
   },
   {
    "id": "m5-demandes",
    "mesure": true,
    "attendus": 24,
-   "presents": 24,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 23,
+   "taux": 0.958,
+   "manquants": [
+    "tous les demandes d’analyses"
+   ]
   },
   {
    "id": "m5-demandes-hospitalisation",
@@ -2236,6 +2379,11 @@
    "manquants": []
   },
   {
+   "id": "m5-resultat-fiche",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
    "id": "m5-resultats",
    "mesure": true,
    "attendus": 14,
@@ -2271,9 +2419,11 @@
    "id": "m5-unites",
    "mesure": true,
    "attendus": 16,
-   "presents": 16,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 15,
+   "taux": 0.938,
+   "manquants": [
+    "tous les unités"
+   ]
   },
   {
    "id": "m5-valeurs-reference",
@@ -2327,9 +2477,11 @@
    "id": "m6-inventaire",
    "mesure": true,
    "attendus": 11,
-   "presents": 11,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 10,
+   "taux": 0.909,
+   "manquants": [
+    "importer les données"
+   ]
   },
   {
    "id": "m6-inventaire-feuille",
@@ -2396,6 +2548,11 @@
    "manquants": []
   },
   {
+   "id": "m6-produit-fiche",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
    "id": "m6-produits",
    "mesure": true,
    "attendus": 24,
@@ -2452,12 +2609,22 @@
    "manquants": []
   },
   {
+   "id": "m7-facture-fournisseur-fiche",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
    "id": "m7-factures-fournisseurs",
    "mesure": true,
    "attendus": 19,
    "presents": 19,
    "taux": 1.0,
    "manquants": []
+  },
+  {
+   "id": "m7-fournisseur-fiche",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
   },
   {
    "id": "m7-fournisseurs",
@@ -2532,6 +2699,11 @@
    "manquants": []
   },
   {
+   "id": "m8-facture-fiche",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
    "id": "m8-factures",
    "mesure": true,
    "attendus": 21,
@@ -2570,6 +2742,18 @@
    "presents": 19,
    "taux": 1.0,
    "manquants": []
+  },
+  {
+   "id": "m8-parametres-caisse",
+   "mesure": true,
+   "attendus": 9,
+   "presents": 6,
+   "taux": 0.667,
+   "manquants": [
+    "réglages de la caisse",
+    "ajouter une coupure",
+    "restaurer"
+   ]
   },
   {
    "id": "m8-proforma",
@@ -2612,6 +2796,31 @@
    "manquants": []
   },
   {
+   "id": "m8-remboursements-caisse",
+   "mesure": true,
+   "attendus": 11,
+   "presents": 8,
+   "taux": 0.727,
+   "manquants": [
+    "approvisionner la caisse depuis le coffre",
+    "refuser",
+    "rembourser"
+   ]
+  },
+  {
+   "id": "m8-sessions-caisse",
+   "mesure": true,
+   "attendus": 10,
+   "presents": 6,
+   "taux": 0.6,
+   "manquants": [
+    "ma session",
+    "clôturer ma caisse",
+    "valider la clôture",
+    "qualifier l’écart"
+   ]
+  },
+  {
    "id": "m9-assures",
    "mesure": true,
    "attendus": 20,
@@ -2620,12 +2829,20 @@
    "manquants": []
   },
   {
+   "id": "m9-compagnie-fiche",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
    "id": "m9-compagnies",
    "mesure": true,
    "attendus": 21,
-   "presents": 21,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 19,
+   "taux": 0.905,
+   "manquants": [
+    "tous les compagnies",
+    "importer les données"
+   ]
   },
   {
    "id": "m9-conventions",
@@ -2700,6 +2917,14 @@
    "manquants": []
   },
   {
+   "id": "mecef-boitier",
+   "mesure": true,
+   "attendus": 10,
+   "presents": 10,
+   "taux": 1.0,
+   "manquants": []
+  },
+  {
    "id": "mecef-config",
    "mesure": true,
    "attendus": 29,
@@ -2751,9 +2976,13 @@
    "id": "mere-appareils",
    "mesure": true,
    "attendus": 19,
-   "presents": 19,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 16,
+   "taux": 0.842,
+   "manquants": [
+    "horloge à vérifier",
+    "agent",
+    "dernier contact"
+   ]
   },
   {
    "id": "mere-base",
@@ -2772,12 +3001,22 @@
    "manquants": []
   },
   {
+   "id": "mere-cle-restauration",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
    "id": "mere-conflits",
    "mesure": true,
    "attendus": 17,
    "presents": 17,
    "taux": 1.0,
    "manquants": []
+  },
+  {
+   "id": "mere-demandes-acces",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
   },
   {
    "id": "mere-import",
@@ -2799,9 +3038,12 @@
    "id": "mere-integrite",
    "mesure": true,
    "attendus": 12,
-   "presents": 12,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 10,
+   "taux": 0.833,
+   "manquants": [
+    "débloquer",
+    "révoquer"
+   ]
   },
   {
    "id": "mere-journal-operations",
@@ -2831,9 +3073,11 @@
    "id": "mere-mise-en-service",
    "mesure": true,
    "attendus": 9,
-   "presents": 9,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 8,
+   "taux": 0.889,
+   "manquants": [
+    "étapes faites"
+   ]
   },
   {
    "id": "mere-mises-a-jour",
@@ -2871,9 +3115,11 @@
    "id": "mere-reinit",
    "mesure": true,
    "attendus": 5,
-   "presents": 5,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 4,
+   "taux": 0.8,
+   "manquants": [
+    "vider l’activité (tests de mise en service) en gardant les essentiels : tarifs, secteurs, comptes, droits, catalogues."
+   ]
   },
   {
    "id": "mere-relais",
@@ -2884,12 +3130,20 @@
    "manquants": []
   },
   {
+   "id": "mere-reprise-poste",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
+  },
+  {
    "id": "mere-reseau",
    "mesure": true,
    "attendus": 9,
-   "presents": 9,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 7,
+   "taux": 0.778,
+   "manquants": [
+    "adresse locale",
+    "tester depuis un poste"
+   ]
   },
   {
    "id": "mere-sauvegardes",
@@ -2908,12 +3162,40 @@
    "manquants": []
   },
   {
+   "id": "mere-sms-journal",
+   "mesure": true,
+   "attendus": 16,
+   "presents": 14,
+   "taux": 0.875,
+   "manquants": [
+    "composer un sms",
+    "relever les statuts"
+   ]
+  },
+  {
+   "id": "mere-sms-passerelle",
+   "mesure": true,
+   "attendus": 8,
+   "presents": 5,
+   "taux": 0.625,
+   "manquants": [
+    "plafond restant du jour",
+    "envoyés aujourd’hui",
+    "mots interdits dans un sms"
+   ]
+  },
+  {
    "id": "mere-supervision",
    "mesure": true,
    "attendus": 12,
    "presents": 12,
    "taux": 1.0,
    "manquants": []
+  },
+  {
+   "id": "mere-synchronisation",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
   },
   {
    "id": "parametres-hub",
@@ -2956,9 +3238,13 @@
    "id": "rapports-historique",
    "mesure": true,
    "attendus": 18,
-   "presents": 18,
-   "taux": 1.0,
-   "manquants": []
+   "presents": 15,
+   "taux": 0.833,
+   "manquants": [
+    "réf. document",
+    "état édité",
+    "généré par"
+   ]
   },
   {
    "id": "rls-alertes",
@@ -3055,6 +3341,11 @@
    "presents": 10,
    "taux": 1.0,
    "manquants": []
+  },
+  {
+   "id": "sup-assistant",
+   "mesure": false,
+   "raison": "aucune fiche de la maquette (lancer extraire-ecrans.js), ou écran autonome mesuré à part (parite_autonomes_test.dart)"
   }
  ]
 }

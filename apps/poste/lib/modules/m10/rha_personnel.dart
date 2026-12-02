@@ -85,7 +85,7 @@ class EcranPersonnel extends StatelessWidget with EcranMaquette {
             aide: 'Décoché par défaut. L’agent peut le retirer à tout moment ; la date et l’auteur du changement sont journalisés.'),
         ChampDef(nom: 'situation', libelle: 'Situation matrimoniale', type: TypeChamp.select, options: rhaOptions(rhaSituations)),
         const ChampDef.section('Affectation'),
-        ChampDef(nom: 'fonction', libelle: 'Fonction', type: TypeChamp.select, requis: true, options: rhaOptionsFonctions()),
+        ChampDef(nom: 'fonction', libelle: 'Fonction', type: TypeChamp.select, requis: true, options: rhaOptionsFonctions(existantes: [for (final a in col.toutes) a['fonction']])),
         const ChampDef(nom: 'poste', libelle: 'Poste occupé', col: ColChamp.plein),
         ChampDef(nom: 'service', libelle: 'Service', type: TypeChamp.select, requis: true, options: rhaOptions(rhaServices)),
         const ChampDef(nom: 'categorie', libelle: 'Catégorie / échelon', indicatif: 'ex. E3-1'),
@@ -99,7 +99,7 @@ class EcranPersonnel extends StatelessWidget with EcranMaquette {
       // La modification garde la date et l'auteur du consentement tant que la case ne change pas (RG-12).
       transformerExistante: (ctx, v, e) => smsTracerConsentement(_agentSaisi(v), e, defautActif: false, maintenant: c.aujourdhui, par: acteur(c).nom),
       filtres: [
-        FiltreTableau(nom: 'fonction', libelle: 'Fonction', options: rhaOptionsFonctions()),
+        FiltreTableau(nom: 'fonction', libelle: 'Fonction', options: rhaOptionsFonctions(existantes: [for (final a in col.toutes) a['fonction']])),
         FiltreTableau(nom: 'service', libelle: 'Service', options: rhaOptions(rhaServices)),
         const FiltreTableau(nom: 'sexe', libelle: 'Sexe', options: [OptionChamp('M', 'Masculin'), OptionChamp('F', 'Féminin')]),
       ],

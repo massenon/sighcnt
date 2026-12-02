@@ -158,7 +158,7 @@ void main() {
     });
   });
 
-  group('références : le registre fait foi (écart E400), jamais un compteur de page', () {
+  group('références : le registre fait foi, jamais un compteur de page', () {
     test('plus grand rang + 1, archivées comprises, préfixe respecté', () {
       final f = [
         {'reference': 'ACC-0007'},

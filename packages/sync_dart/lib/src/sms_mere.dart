@@ -320,4 +320,154 @@ class SmsMere {
   Future<Map<String, Object?>> tester(String numero) => _relais('POST', '/sms/tester', {'numero': numero});
 
   Future<List<Object?>> journal() async => ((await _relais('GET', '/sms/journal?limite=200'))['messages'] as List).cast<Object?>();
+
+  // --- LES SMS COMPOSÉS À LA MAIN (port de la passerelle manuelle de CBG) --------------------------------------------------------------------------
+  // Coexiste avec les envois automatiques ci-dessus : même relais, mêmes routes `/sms/*`, type `manuel`. Le poste compose le texte depuis un modèle (`smsComposerManuel`), la mère le
+  // RECONTRÔLE (numéro international, aucune variable restée, aucun mot interdit), relit le dossier du patient (consentement tri-état, jamais présumé) et dépose au relais. Le journal de
+  // la mère ne garde que le numéro MASQUÉ, la longueur, le modèle, l'auteur et le statut : jamais le texte ni le numéro en clair. L'interrupteur est FERMÉ par défaut (règle 8 : aucun
+  // texte médical, aucune donnée de santé).
+
+  static const cleManuelActif = 'sms:manuel:actif';
+  static const cleManuelJournal = 'sms:manuel:journal';
+  static const manuelJournalMax = 500;
+
+  Future<bool> manuelActif() async => await base.metaInt(cleManuelActif, 0) == 1;
+
+  Future<List<Map<String, Object?>>> manuelJournal() async {
+    final brut = await base.meta(cleManuelJournal);
+    if (brut == null || brut.isEmpty) return [];
+    return [for (final x in jsonDecode(brut) as List) (x as Map).cast<String, Object?>()];
+  }
+
+  Future<void> _manuelEcrire(List<Map<String, Object?>> j) =>
+      base.poserMeta(cleManuelJournal, jsonEncode(j.length > manuelJournalMax ? j.sublist(j.length - manuelJournalMax) : j));
+
+  /// L'état de la passerelle manuelle : l'interrupteur, ce que le relais dit (plafond, pilote), le journal (du plus récent au plus ancien).
+  Future<Map<String, Object?>> manuelEtat() async {
+    Map<String, Object?>? distant;
+    Map<String, Object?>? erreurRelais;
+    try {
+      distant = await _relais('GET', '/sms/etat');
+    } on ErreurSms catch (e) {
+      erreurRelais = {'code': e.code, 'motif': e.motif, 'geste': e.geste};
+    }
+    final j = await verrou.executer(manuelJournal);
+    return {
+      'reglages': {'actif': await verrou.executer(manuelActif), 'defautActif': false},
+      'relaisRelie': relais.isNotEmpty,
+      'relais': distant,
+      'erreurRelais': erreurRelais,
+      'journal': j.reversed.take(200).toList(),
+      'motsInterditsStatut': smsStatutMotsInterdits,
+      'motsInterdits': smsMotsInterdits,
+      'tentativesMax': smsTentativesMax,
+    };
+  }
+
+  Future<Map<String, Object?>> manuelRegler(Map<String, Object?> b) async {
+    if (b['actif'] is! bool) throw const ErreurSms('SMS_REGLAGE_INVALIDE', 'le réglage « actif » doit être vrai ou faux', 'Ouvrir ou fermer l\'interrupteur.', 422);
+    await verrou.executer(() => base.poserMeta(cleManuelActif, b['actif'] == true ? 1 : 0));
+    evenement('info', 'sms', 'Passerelle SMS manuelle ${b['actif'] == true ? 'ouverte' : 'fermée'}.');
+    return manuelEtat();
+  }
+
+  Future<Map<String, Object?>?> _fichePatient(String id) async {
+    final r = await verrou.executer(() => base.select('SELECT data FROM fiches WHERE collection=? AND id=? AND archive=0', ['patients', id]));
+    if (r.isEmpty) return null;
+    try {
+      return (jsonDecode(r.first['data'] as String) as Map).cast<String, Object?>();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static String? _court(Object? v, int n) {
+    if (v == null) return null;
+    final t = '$v'.replaceAll(RegExp(r'[\x00-\x1F]'), ' ').trim();
+    return t.isEmpty ? null : (t.length > n ? t.substring(0, n) : t);
+  }
+
+  /// Dépose un SMS DÉJÀ COMPOSÉ par le poste : passerelle ouverte, relais relié, consentement du patient relu au dossier (hors essai : `patient_id` obligatoire et numéro du dossier),
+  /// numéro et texte conformes. Un refus du relais (plafond, schéma) est nommé et inscrit au journal ; rien n'est réessayé en silence.
+  Future<Map<String, Object?>> manuelEnvoyer(Map<String, Object?> b) async {
+    if (!await verrou.executer(manuelActif)) {
+      throw const ErreurSms('SMS_PASSERELLE_FERMEE', 'la passerelle SMS manuelle est fermée : rien ne part', 'L\'administrateur ou la Directrice Administrative ouvre l\'interrupteur de l\'écran « Passerelle SMS (manuelle) ».', 409);
+    }
+    final numero = '${b['numero'] ?? ''}';
+    final texte = '${b['texte'] ?? ''}';
+    final essai = b['essai'] == true;
+    String? patientId;
+    if (!essai) {
+      patientId = '${b['patient_id'] ?? ''}'.trim();
+      if (patientId.isEmpty) {
+        throw const ErreurSms('SMS_PATIENT_REQUIS', 'un SMS se compose depuis un patient : son consentement est vérifié à son dossier', 'Choisir le patient destinataire.', 422);
+      }
+      final patient = await _fichePatient(patientId);
+      final refusConsentement = smsRefusConsentement(patient);
+      if (refusConsentement != null) throw ErreurSms(refusConsentement.code, refusConsentement.motif, refusConsentement.geste, 422);
+      final tel = smsNormaliserNumero('${patient!['telephone'] ?? ''}');
+      if (tel == null || tel != numero) {
+        throw const ErreurSms('SMS_NUMERO_DIFFERENT', 'le numéro n\'est pas celui du dossier du patient : le consentement ne vaut que pour le numéro donné', 'Corriger le téléphone au dossier, puis recomposer.', 422);
+      }
+    }
+    final refus = smsControler(numero: numero, texte: texte);
+    if (refus != null) throw ErreurSms(refus.code, refus.motif, refus.geste, 422);
+    final id = identifiantOpaque('manuel|${_horloge().microsecondsSinceEpoch}|$numero|${texte.hashCode}');
+    final entree = <String, Object?>{
+      'id': id,
+      'numero_masque': smsMasquerNumero(numero),
+      'longueur': texte.runes.length,
+      'modele': _court(b['modele'], 80),
+      'auteur': _court(b['auteur'], 64),
+      'essai': essai,
+      if (patientId != null) 'patient_id': patientId,
+      'depose_le': _ms(_horloge()),
+      'tentatives': 0,
+    };
+    try {
+      final rep = await _relais('POST', '/sms/deposer', {
+        'messages': [
+          {'id': id, 'numero': numero, 'texte': texte, 'type': 'manuel', 'heureEnvoi': _ms(_horloge())}
+        ]
+      });
+      final x = ((rep['messages'] as List).first as Map).cast<String, Object?>();
+      if (x['etat'] == 'refuse') throw ErreurSms('${x['code']}', '${x['motif'] ?? 'refusé par le relais'}', 'Corriger puis recomposer.', 422);
+      await verrou.executer(() async => _manuelEcrire([...await manuelJournal(), {...entree, 'statut': 'en_attente'}]));
+      evenement('info', 'sms', 'SMS manuel $id déposé au relais (${entree['longueur']} caractères).');
+      return {'depose': true, 'id': id, 'statut': 'en_attente'};
+    } on ErreurSms catch (e) {
+      await verrou.executer(() async => _manuelEcrire([...await manuelJournal(), {...entree, 'statut': 'non_depose', 'erreur': e.code}]));
+      evenement('erreur', 'sms', 'SMS manuel $id non déposé : ${e.code}');
+      rethrow;
+    }
+  }
+
+  /// « Relever les statuts » : lit le journal du relais et met à jour les SMS manuels encore en attente. Rend le nombre de SMS dont le statut a changé.
+  Future<int> manuelReleverStatuts() async {
+    final attente = {for (final e in await verrou.executer(manuelJournal)) if (e['statut'] == 'en_attente') '${e['id']}'};
+    if (attente.isEmpty) return 0;
+    final rep = await _relais('GET', '/sms/journal?limite=500');
+    final parId = {for (final m in (rep['messages'] as List).cast<Map>()) '${m['id']}': m.cast<String, Object?>()};
+    var changes = 0;
+    await verrou.executer(() async {
+      final j = await manuelJournal();
+      for (final e in j) {
+        final m = parId['${e['id']}'];
+        if (m == null || e['statut'] != 'en_attente') continue;
+        final statut = switch ('${m['etat']}') {
+          'envoye' => 'envoye',
+          'refuse' => 'echec',
+          'retire' => 'expire',
+          _ => 'en_attente',
+        };
+        e['tentatives'] = m['tentatives'];
+        if (statut == e['statut']) continue;
+        e['statut'] = statut;
+        if (m['code'] != null) e['erreur'] = m['code'];
+        changes++;
+      }
+      await _manuelEcrire(j);
+    });
+    return changes;
+  }
 }

@@ -17,6 +17,7 @@ import '../format/js.dart';
 import '../mecef/montants.dart';
 import 'prix_manquant.dart';
 import 'versements.dart';
+import '../numerotation/numerotation.dart' show numeroSuivant;
 
 const compteCaisse = '571000';
 const compteClientsAssurance = '411110';
@@ -339,6 +340,8 @@ ResultatEncaissement encaisser(
         'horodatage': maintenant,
         'agent': agent.isEmpty ? utilisateur : agent,
         'origine': 'caisse',
+        // Les lignes que ce lot d'encaissement règle : le brouillard de caisse ventile le versement sur elles (EX-17), jamais au hasard.
+        if (reglees.isNotEmpty) 'lignes': [for (final x in reglees) '${x['id']}'],
         'resteApres': resteDuPiece(apres, montantPaye: cumul),
         if ('${facture['date'] ?? ''}'.length >= 10 && '${facture['date']}'.substring(0, 10) != aujourdhui) 'horsJour': true,
       });
@@ -383,16 +386,7 @@ String numeroPieceCaisse(Map<String, Object?> facture, String date,
         e['journal'] == 'CAI' &&
         _vrai(e['numero'])) return '${e['numero']}';
   }
-  final prefixe = 'CAI-${date.substring(0, 4)}-';
-  var max = 0;
-  for (final e in ecritures) {
-    final n = e['numero'];
-    if (n is String && n.startsWith(prefixe)) {
-      final rang = int.tryParse(n.substring(prefixe.length)) ?? 0;
-      if (rang > max) max = rang;
-    }
-  }
-  return '$prefixe${(max + 1).toString().padLeft(5, '0')}';
+  return numeroSuivant('caisse.pieces', date: date, existants: ecritures);
 }
 
 /// Écriture d'encaissement : débit 571 de la part réglée, débit 411 de la part assureur (au premier versement seulement),

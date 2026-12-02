@@ -1,16 +1,22 @@
 import 'dart:io';
 import 'dart:async';
 
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:sigh_domaine/sigh_domaine.dart' show gesInstaller, formatDonneesCourant, parCollectionParametres, parametreDateIso, reglagesMajDe, CpcPosteAppaire, cfbEssentielles, droitsDepuisMatrice, smsGesteRegler, tarCollectionsReferentiel, tarGesteDecider, tarInstallerDroitDecider, valCollectionValidations;
+import 'package:sigh_domaine/sigh_domaine.dart' show DroitsSensibles, docPeutLire, ListesReference, ElementsReference, colElementsReference, gesInstaller, DroitsGestes, daEtatEnAttente, formatDonneesCourant, parCollectionParametres, parametreDateIso, reglagesMajDe, CpcPosteAppaire, cfbEssentielles, droitsDepuisMatrice, smsGesteRegler, tarCollectionsReferentiel, tarGesteDecider, tarInstallerDroitDecider, valCollectionValidations;
+import 'core/secret_admin.dart';
 import 'core/service_parametres.dart';
+import 'core/numerotation_poste.dart';
+import 'core/profil_poste.dart';
+import 'sync/liaison_sync.dart';
+import 'sync/source_sync.dart' show SourceSyncPeriodique;
+import 'sync/synchro_fileul.dart';
 import 'package:sigh_sync/sigh_sync.dart';
 import 'package:window_manager/window_manager.dart';
 
 
 import 'donnees/circuit_cloture_poste.dart';
+import 'donnees/cle_clinique_poste.dart';
 import 'donnees/fichiers_poste.dart';
 import 'donnees/identite_migration_poste.dart';
 import 'donnees/ocr_poste.dart';
@@ -23,16 +29,23 @@ import 'sync/service_propositions_tarif.dart';
 import 'sync/service_demandes_validation.dart';
 import 'sync/service_demandes_identite.dart';
 import 'sync/service_demandes_mecef.dart';
+import 'sync/service_mon_service_mere.dart';
+import 'sync/service_instantanes_stock.dart';
 import 'sync/service_fichiers.dart';
 import 'sync/service_verdicts_import.dart';
 import 'donnees/tarifs_poste.dart';
 import 'donnees/magasin.dart';
-import 'core/demarrage_cle.dart';
+import 'modules/m2/sp_natures_travail.dart' show assurerPrestationsMedecineTravail;
+import 'modules/m2/cs_tarifs_consultation.dart' show assurerConsultationsSpecialites;
 import 'donnees/demarrage_maj.dart';
 import 'donnees/liaison_maj.dart';
 import 'donnees/persistance.dart';
 import 'modules/cfg/cfb_systeme.dart' show CfbPersistance;
+import 'core/config_clinique.dart';
+import 'core/lancement_poste.dart';
+import 'core/port_mere.dart';
 import 'core/config_poste.dart';
+import 'core/demande_acces_poste.dart';
 import 'core/dossier_donnees.dart';
 import 'core/controleur_poste.dart';
 import 'core/donnees_navigation.dart';
@@ -43,6 +56,8 @@ import 'core/theme.dart';
 import 'donnees/parametres_clinique_poste.dart' show delaiReponseRelaisPoste, delaiReponseRelaisPairPoste;
 import 'mere/activation.dart';
 import 'mere/client_mere.dart';
+import 'mere/notifications_appairage.dart';
+import 'mere/suivi_demandes_acces.dart';
 import 'modules/auth/acc_session.dart';
 import 'modules/registre.dart';
 import 'shell/coque.dart';
@@ -65,10 +80,14 @@ import 'sync/transcription_mobile.dart';
 /// de développement d'un poste NEUF (aucun réglage encore écrit).
 const String modeAmorcage =
     String.fromEnvironment('SIGH_MODE', defaultValue: 'fileul');
-const String adresseMere =
-    String.fromEnvironment('SIGH_MERE', defaultValue: 'http://127.0.0.1:9000');
+/// `SIGH_MERE` : DÉVELOPPEMENT. L'adresse de la mère d'un poste jamais rattaché et de la console locale ; absente, celle du service de CETTE machine sur le port
+/// en service (`config-clinique.json`, clé `port`, sinon le défaut 9000 : `PortMerePoste`).
+const String adresseMereSurcharge = String.fromEnvironment('SIGH_MERE');
+String get adresseMere => adresseMereSurcharge.isNotEmpty ? adresseMereSurcharge : PortMerePoste.adresseLocale;
 const String secretAdmin =
     String.fromEnvironment('SIGH_ADMIN', defaultValue: '');
+/// UNE SEULE lecture du secret d'administration (repli de développement compris) ; la garde de production est dans `core/secret_admin.dart` : un poste de production ne démarre pas en mère sur un secret absent ou faible.
+final String secretAdminMere = secretAdminEffectif(secretAdmin);
 const String roleDev =
     String.fromEnvironment('SIGH_ROLE', defaultValue: 'admin');
 
@@ -113,8 +132,10 @@ String dossierDonnees = 'donnees-poste';
 SessionPoste? sessionDemarrage({String connexion = connexionExigee, DateTime Function()? horloge}) =>
     connexion != 'non' ? SessionPoste(exigeConnexion: true, horloge: horloge) : null;
 
-Future<void> main() async {
+Future<void> main(List<String> arguments) async {
   WidgetsFlutterBinding.ensureInitialized();
+  // `--reduit` (tâche planifiée « SIGH-CNT, poste mère », à l'ouverture de session) : la fenêtre démarre réduite ; ni les droits ni la session ne changent.
+  LancementPoste.reduit = demarrageReduit(arguments);
   try {
     dossierDonnees = await preparerDossierDonnees(
         resoudreDossierDonnees(surcharge: donneesSurcharge, env: Platform.environment, windows: Platform.isWindows));
@@ -122,38 +143,38 @@ Future<void> main() async {
     // Un refus NOMMÉ à l'écran : le poste ne démarre pas sur une base qu'il ne saura pas ouvrir.
     runApp(MaterialApp(
         debugShowCheckedModeBanner: false,
+        theme: ThemeSigh.clair(),
+        themeMode: ThemeMode.light,
         home: Scaffold(body: Center(child: Padding(padding: const EdgeInsets.all(24), child: SelectableText('SIGH-CNT ne peut pas démarrer.\n\n${e.motif}'))))));
     return;
   }
+  // LA CONFIGURATION DE LA CLINIQUE posée à l'installation (adresse du relais, facultativement de la mère et empreinte) : le dossier des données, puis celui de l'exécutable.
+  ConfigCliniquePoste.charger(dossierDonnees: dossierDonnees, dossierExecutable: File(Platform.resolvedExecutable).parent.path);
   // La fenêtre pilotable : un poste sans fenêtre native n'empêche pas le démarrage. Le poste se lance MAXIMISÉ (Direction, 02/11/2026 ; le plein écran du 01/11 reste à la demande) ; si la
   // plateforme refuse, le repli est nommé et la coque le dit au premier affichage. F11 et la barre supérieure basculent ensuite.
   FenetreSysteme? fenetre;
   try {
     await windowManager.ensureInitialized();
     fenetre = FenetreSysteme();
-    if (pleinEcranAuDemarrage != 'non') {
+    if (pleinEcranAuDemarrage != 'non' && !LancementPoste.reduit) {
       await fenetre.demarrerPleinEcran();
     } else {
       await windowManager.waitUntilReadyToShow(const WindowOptions(title: 'SIGH-CNT'), () async {
         await windowManager.maximize();
         await windowManager.show();
-        await windowManager.focus();
+        // RÉDUITE dans la barre des tâches (`--reduit`) : la mère démarre sans prendre l'écran ; restaurée, la fenêtre revient maximisée.
+        if (LancementPoste.reduit) {
+          await windowManager.minimize();
+        } else {
+          await windowManager.focus();
+        }
       });
     }
   } catch (_) {}
   // LA CLÉ DU POSTE, d'abord : elle chiffre les fichiers du magasin ET les bases SQLite de la synchronisation (la mère et le journal de ce poste), qui portent
   // tout autant les dossiers des patients. Sans chiffrement (`SIGH_CHIFFREMENT=non`), tout reste en clair, pour le développement seulement.
-  if (chiffrementActif != 'non' && cleAbsente('$dossierDonnees/cle-poste.bin')) {
-    // Un poste SANS clé ne la fabrique pas en silence : « créer » (premier poste) ou « restaurer » (poste neuf ou remplacé d'une clinique existante), lot MAJ, exigence 10.
-    final fini = Completer<void>();
-    runApp(MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: EcranDemarrageCle(
-            cle: CleLocale('$dossierDonnees/cle-poste.bin'),
-            choisirFichier: () async => (await FilePicker.pickFile(dialogTitle: 'Sauvegarde de la clé (.cle)', type: FileType.any))?.path,
-            termine: () => fini.complete())));
-    await fini.future;
-  }
+  // PLUS AUCUN ÉCRAN DE CLÉ AU DÉMARRAGE (Direction, 30/11/2026) : un poste sans fichier de clé la crée ici, en silence (`CleLocale.obtenir`, fichier `cle-poste.bin`, jamais envoyée au relais). La restauration d'une clé
+  // (poste remplacé) se fait depuis l'administration (écran « Restaurer la clé de la clinique »), et l'administration rappelle de sauvegarder la clé hors de la machine.
   final cle = chiffrementActif != 'non' ? await CleLocale('$dossierDonnees/cle-poste.bin').obtenir() : null;
   final cleSqlite = cle == null ? '' : cle.map((o) => o.toRadixString(16).padLeft(2, '0')).join();
   // LA MISE À JOUR SANS PERTE (lot MAJ) : AVANT d'ouvrir le magasin, `demarrerMiseAJour` ramène une migration ou un import interrompu aux données d'AVANT (jamais un état mixte), marque un dossier neuf, et refuse des données
@@ -166,6 +187,8 @@ Future<void> main() async {
     if (plan.refus != null) {
       runApp(MaterialApp(
           debugShowCheckedModeBanner: false,
+          theme: ThemeSigh.clair(),
+          themeMode: ThemeMode.light,
           home: Scaffold(body: Center(child: Padding(padding: const EdgeInsets.all(24), child: SelectableText('SIGH-CNT ne peut pas démarrer.\n\n${plan.refus!.code} : ${plan.refus!.motif}\n\n${plan.refus!.geste}'))))));
       return;
     }
@@ -200,15 +223,17 @@ Future<void> main() async {
       }
     }
   } catch (_) {/* liste indisponible : seules les adresses de boucle locale sont refusées */}
-  const portDeLaMere = 9000;
   final activation = ActivationMere(
     stockage: stockage,
-    portMere: portDeLaMere,
+    portMere: PortMerePoste.port,
     adressesLocales: () => adressesDeCePoste,
-    service: ServiceMereLocal(ConfigMere(
-        port: portDeLaMere,
+    service: ServiceMereLocal(garde: () => verifierSecretAdmin(secretAdmin), ConfigMere(
+        // LE PORT DU SERVICE (25/11/2026) : lu de config-clinique.json (clé `port`, posée par l'installateur), sinon le défaut 9000 ; jamais écrit en dur.
+        port: PortMerePoste.port,
+        // L'ÉCOUTE : le poste mère répond sur le réseau local, pour que les fileuls des AUTRES machines le joignent (`SIGH_ECOUTE=local` la restreint à cette machine).
+        ecouteReseau: const String.fromEnvironment('SIGH_ECOUTE', defaultValue: 'reseau') != 'local',
         dbChemin: '$dossierDonnees/mere.db',
-        admin: secretAdmin.isEmpty ? 'admin-local' : secretAdmin,
+        admin: secretAdminMere,
         cleStockage: cleSqlite,
         // Lot D5 : les fichiers numérisés de la mère vivent dans le MÊME dossier que ceux de ce poste (adressés par empreinte, même clé) : un scan déposé ici est aussitôt chez la mère.
         dossierFichiers: '$dossierDonnees/fichiers',
@@ -229,8 +254,13 @@ Future<void> main() async {
       config: ConfigPoste(
           mode: params.mode, role: roleDev, nomPoste: params.nomPoste));
   if (params.mode == ModePoste.mere) {
-    // Redémarrage d'une mère : le service repart (la place au relais est déjà la sienne).
-    await activation.service.demarrer();
+    // Redémarrage d'une mère : le service repart (la place au relais est déjà la sienne). Un port invalide ou déjà pris est un refus NOMMÉ (`PORT_INVALIDE`, `PORT_OCCUPE`) dit à
+    // l'écran « Réseau local » et au journal technique, jamais un échec muet : le poste reste utilisable en autonome et le service est RELANCÉ chaque minute.
+    final refusPort = await demarrerServiceMereNomme(activation.service);
+    if (refusPort != null) {
+      debugPrint(refusPort.texte);
+      relancerServiceMere(() => activation.service.demarrer(), surSucces: PortMerePoste.serviceDemarre);
+    }
   }
   // Un poste RATTACHÉ à une clinique parle à SA mère (adresse enregistrée), pas à l'adresse de compilation.
   final moteur = MoteurFileul.creer(
@@ -240,6 +270,8 @@ Future<void> main() async {
       delaiReponseMs: delaiReponseMs,
       mere: params.rejoint && params.adresseMere.isNotEmpty ? params.adresseMere : adresseMere)
     ..demarrer();
+  // L'écran « Synchronisation » d'un FILEUL (décision U 12) lit les compteurs du moteur ; la mère et le poste autonome n'ont pas de moteur à lire.
+  lireSynchroFileul = params.rejoint && params.mode != ModePoste.mere ? moteur.synchro : null;
   // LA MISE À JOUR : les réglages se LISENT en base à chaque garde (paramètres de clinique `maj.*`, datés), les gestes du système se branchent ici, et le journal de la mise à jour est VERSÉ au journal d'audit
   // (RG-12) au démarrage : le magasin en mémoire n'est jamais réécrit par-dessus une base qu'une opération vient de remplacer, d'où ce versement différé (un repère évite tout doublon).
   LiaisonMaj.figerMagasin = magasin.ecrireMaintenant;
@@ -282,6 +314,18 @@ Future<void> main() async {
   // LA REPRISE DES PRIX (lot T6) : un poste qui avait enregistré ses actes avant le référentiel de prix le garde, le prix facturé hier devient la version 1. Seule la MÈRE
   // (ou un poste autonome) reconstruit les collections de lecture ; un fileul les reçoit avec la configuration.
   TarifsPoste.reprendre(magasin, fileul: params.rejoint && params.mode != ModePoste.mere);
+  // LES LISTES DE RÉFÉRENCE : les listes de libellés métier (avis d'aptitude de la médecine du travail) se lisent au registre des paramètres (versions datées), jamais d'une constante ;
+  // sans fiche (poste jamais semé), la liste d'attente de la définition.
+  ListesReference.brancher(() => magasin.collection(parCollectionParametres).toutes, horloge: () => magasin.horloge());
+  // LE RÉFÉRENTIEL DE NUMÉROTATION : les fabriques de numéros lisent les versions datées de `seriesNumerotation` (semences sans fiche : les formats d'avant).
+  brancherNumerotation(magasin);
+  // Les éléments de référence enrichissables (allergies, antécédents) : la collection complète la liste d'attente des paramètres.
+  ElementsReference.brancher(() => magasin.collection(colElementsReference).toutes);
+  // Une spécialité sans prestation de consultation obtient la sienne, « sans prix, à valider » (la mère seule écrit les prix).
+  if (!(params.rejoint && params.mode != ModePoste.mere)) {
+    assurerConsultationsSpecialites(magasin);
+    assurerPrestationsMedecineTravail(magasin);
+  }
   // L'OUVERTURE DES EXERCICES (lot CLO C4, EF-CLO-1) : au démarrage puis toutes les six heures, l'année en cours et, à partir du mois réglé du circuit de clôture (défaut : décembre),
   // l'année suivante. Tracée au journal d'audit, aucune pièce écrite ; deux postes qui ouvrent la même année produisent la même fiche (identifiant déterministe).
   demarrerOuvertureDesExercices(magasin);
@@ -297,7 +341,7 @@ Future<void> main() async {
   HorsSitePoste(magasin,
       estFileul: () => params.rejoint && params.mode != ModePoste.mere,
       estMere: () => controleur.config.mode == ModePoste.mere,
-      source: SourceHorsSiteHttp(base: Uri.parse('http://127.0.0.1:9000'), admin: secretAdmin.isEmpty ? 'admin-local' : secretAdmin))
+      source: SourceHorsSiteHttp(base: Uri.parse(PortMerePoste.adresseLocale), admin: secretAdminMere))
     .installer();
   final navigation = await DonneesNavigation.chargerAssets();
   // Lot SMS-R (ADR-0008) : la passerelle SMS. Le réglage est un paramètre de clinique en base ; l'état, le calcul et le test passent par le service de la mère de cette machine ; le geste réservé
@@ -305,7 +349,7 @@ Future<void> main() async {
   SmsPoste(magasin,
       estFileul: () => params.rejoint && params.mode != ModePoste.mere,
       estMere: () => controleur.config.mode == ModePoste.mere,
-      source: SourceSmsHttp(base: Uri.parse('http://127.0.0.1:9000'), admin: secretAdmin.isEmpty ? 'admin-local' : secretAdmin),
+      source: SourceSmsHttp(base: Uri.parse(PortMerePoste.adresseLocale), admin: secretAdminMere),
       gesteDe: (role) => navigation.aChaud(magasin).matrice.droitGeste(role, smsGesteRegler))
     .installer();
   // Les écrans SMS (MODP02 et MODP04) étaient fermés tant que le poste ne les portait pas : un poste déjà installé les rouvre une fois, sans toucher à une fermeture que l'agent a refaite depuis.
@@ -316,17 +360,26 @@ Future<void> main() async {
   tarInstallerDroitDecider((role) => navigation.aChaud(magasin).matrice.droitGeste(role, tarGesteDecider));
   // LOT VAL : validations, barème AIB, retransmission MECeF, étapes RH, pont : des gestes réservés lus À CHAUD par les moteurs du domaine (`gesDroit`), plus de liste de rôles.
   gesInstaller(lecteur: (role, geste) => navigation.aChaud(magasin).matrice.droitGeste(role, geste), roles: () => navigation.aChaud(magasin).matrice.matriceGestes.roles);
+  // PARITÉ CBG (29/11/2026) : qui lit un document du dossier patient dépend des CATÉGORIES SENSIBLES de son type et de la fiche RBAC du rôle, jamais d'une liste de rôles.
+  fichiersPoste.lecteurType = (role, type) {
+    final d = DroitsSensibles(fiches: magasin.collection('rbac').actives, peutVoirEcran: navigation.aChaud(magasin).matrice.peutVoir);
+    return docPeutLire((cat) => d.peut(role, cat), type);
+  };
   SessionPoste? session;
+  // LA RESTAURATION DE LA CLÉ DE LA CLINIQUE sur un poste neuf (écran « Restaurer la clé de la clinique ») : geste réservé « administrer le système », lu À CHAUD ; la clé en service est celle de pair.json.
+  ServiceCleClinique(magasin: magasin, dossierDonnees: dossierDonnees, peut: (geste) => navigation.aChaud(magasin).matrice.droitGeste(session?.role ?? '', geste)).installer();
   ServiceFichiers? serviceFichiers;
-  // LA LECTURE OCR DES SCANS, PRÉPARÉE (lot OCR-prep) : AUCUN moteur n'est branché ni embarqué. Sans moteur, l'état de chaque scan dit « aucun moteur d'OCR installé sur ce poste » et rien ne se met en
-  // file ; le jour où un moteur est branché (`OcrPoste.enregistrer`) et choisi au réglage, les scans sans couche texte sont lus un à la fois, sous le rôle de l'agent connecté.
-  OcrPoste(fichiersPoste,
+  // LA LECTURE OCR DES SCANS : sans moteur, l'état de chaque scan dit « aucun moteur d'OCR installé sur ce poste » et rien ne se met en file ; avec Tesseract (détecté plus bas) et le réglage de la
+  // clinique, les scans sans couche texte sont lus un à la fois, hors du fil de l'interface, sous le rôle de l'agent connecté.
+  final ocrPoste = OcrPoste(fichiersPoste,
       roleCourant: () => session?.role,
       droitDe: (role, ecran) => navigation.aChaud(magasin).matrice.droit(role, ecran),
       gesteDe: (role, geste) => navigation.aChaud(magasin).matrice.droitGeste(role, geste),
       estFileul: () => params.rejoint && params.mode != ModePoste.mere)
     ..installer()
     ..demarrer();
+  // Moteur LOCAL : TESSERACT, embarqué par l'installateur sous `{app}\ocr\` ; détecté sans bloquer le démarrage. Absent, rien n'est inventé : la raison est dite à l'écran et la lecture reste désactivée.
+  unawaited(ocrPoste.detecterTesseract());
   for (final probleme in persistance.problemes) {
     debugPrint(probleme);
   }
@@ -346,7 +399,7 @@ Future<void> main() async {
       // ensuite avec le reste de la configuration, chiffré vers le relais.
       serviceParametres(magasin, auteur: () => 'Poste mère').semerDefauts();
       publicateur ??= PublicateurConfiguration(
-          magasin, publierVersMereLocale(port: 9000, admin: secretAdmin.isEmpty ? 'admin-local' : secretAdmin))
+          magasin, publierVersMereLocale(port: PortMerePoste.port, admin: secretAdminMere))
         ..demarrer();
     }
     // L'ACTIVITÉ et les mots de passe voyagent dans les deux sens (pont magasin / journal, E2130 à E2134).
@@ -356,8 +409,9 @@ Future<void> main() async {
     ServiceDemandesValidation? demandesValidation;
     ServiceDemandesIdentite? demandesIdentite;
     ServiceDemandesMecef? demandesMecef;
+    ServiceMonServiceMere? monService;
     void demarrerPontMere() {
-      final transport = TransportMereLocale(port: 9000, admin: secretAdmin.isEmpty ? 'admin-local' : secretAdmin);
+      final transport = TransportMereLocale(port: PortMerePoste.port, admin: secretAdminMere);
       // La mère prend ses numéros de dossier dans le même carnet que les fileuls (RG-01).
       PlagesCodes.de(magasin).obtenir = transport.plage;
       ReservationStock.de(magasin)
@@ -375,6 +429,11 @@ Future<void> main() async {
       demandesIdentite ??= ServiceDemandesIdentite(magasin)..demarrer();
       // Lot MECEF-CAISSE : la mère applique les DEMANDES DE RÉGLAGE MECeF (mode, imprimante) des caisses (geste réservé revérifié sous le rôle de l'auteur, réglage posé puis propagé).
       demandesMecef ??= ServiceDemandesMecef(magasin)..demarrer();
+      // « MON SERVICE » SUR LES TÉLÉPHONES DES SOIGNANTS (parité CBG, 29/11/2026) : la vue de chaque service est établie ici et remise au service de la mère, qui la livre au seul téléphone de ce
+      // service (RG-13), sous le geste réservé, en suivant l'interrupteur de publication.
+      monService ??= ServiceMonServiceMere(magasin: magasin, envoyer: envoyerVersMereLocale(port: PortMerePoste.port, admin: secretAdminMere))..demarrer();
+      // Instantane date du stock (parite CBG, decision AC du 23/11/2026) : le lot du soir de la mere fige le stock par article et par lot ; les fileuls le recoivent, aucun ne le lance.
+      ServiceInstantanesStock.de(magasin).demarrer();
     }
     PontActivite creerPontFileul() => PontActivite(
         magasin,
@@ -418,13 +477,34 @@ Future<void> main() async {
       demarrerApplication();
       demarrerPontFileul();
     }
-    installation.activerMere = ({required relais, required secretMere, required cleClinique, nomPoste}) async {
-      await controleur.activer(relais: relais, secretMere: secretMere, cleClinique: cleClinique, nomPoste: nomPoste);
+    final consoleMere = ClientMere(base: Uri.parse(PortMerePoste.adresseLocale), secretAdmin: secretAdminMere);
+    // DEMANDES D'ACCÈS EN ATTENTE : leur nombre nourrit le bouton de la barre et l'alerte de rappel (réservés au droit « Gérer l'appairage »).
+    NotificationsAppairage? notificationsAppairage;
+    void demarrerSuiviAcces() {
+      // APPAIRAGE : chaque événement du journal d'appairage de la mère devient une entrée d'audit et une notification à la cloche des rôles qui gèrent l'appairage.
+      notificationsAppairage ??= NotificationsAppairage(
+          magasin: magasin,
+          droits: () => DroitsGestes(fiches: magasin.collection('rbac').actives),
+          lireJournal: (depuis) async => [
+                for (final e in ((await consoleMere.brut('GET', '/admin/appairage/journal?depuis=$depuis'))['evenements'] as List? ?? const [])) (e as Map).cast<String, Object?>()
+              ])
+        ..demarrer();
+      SuiviDemandesAcces.de(magasin)
+        ..compter = (() async => [
+              for (final d in ((await consoleMere.brut('GET', '/admin/acces/demandes'))['demandes'] as List? ?? const []))
+                if ((d as Map)['etat'] == daEtatEnAttente) d
+            ].length)
+        ..demarrer();
+    }
+    installation.activerMere = ({required relais, required secretMere, required cleClinique, nomPoste, remplacer = false, confirmation}) async {
+      await controleur.activer(relais: relais, secretMere: secretMere, cleClinique: cleClinique, nomPoste: nomPoste, remplacer: remplacer, confirmation: confirmation);
       demarrerPublication();
       demarrerPontMere();
+      demarrerSuiviAcces();
+      // L'adresse du relais saisie à l'activation de la mère devient celle de la configuration de la clinique : la mère la publie aux postes qu'elle appaire.
+      await ConfigCliniquePoste.completer(ConfigClinique.depuisJson({'relais': relais}));
     };
     // La détection de l'étape « appairages » : combien d'appareils la mère connaît (sa console, sur le port local de son service).
-    final consoleMere = ClientMere(base: Uri.parse('http://127.0.0.1:9000'), secretAdmin: secretAdmin.isEmpty ? 'admin-local' : secretAdmin);
     installation.compterAppareils = () async => (await consoleMere.etat()).appareils.length;
     // LOT CLO-2 (C5) : avant « Démarrer la clôture », la MÈRE connaît l'état de ses fileuls (dernier contact, retard du journal) : un avertissement non bloquant, jamais une porte fermée.
     if (params.mode == ModePoste.mere) {
@@ -437,11 +517,42 @@ Future<void> main() async {
         ];
       };
     }
+    installation.lireProfilPoste = () => moteur.profilPoste;
+    installation.lireUtilisateurPoste = () => moteur.utilisateurPoste;
+    // Le profil du poste (rôle fixé par le code d'appairage de la mère) borne les écrans ouverts ; l'utilisateur attribué est le seul à ouvrir une session : relus à chaque démarrage.
+    ProfilPosteCourant.valeur.value = params.rejoint && params.profilPoste.isNotEmpty ? params.profilPoste : null;
+    UtilisateurPosteCourant.valeur.value = params.rejoint && params.utilisateurPoste.isNotEmpty ? params.utilisateurPoste : null;
+    // Un poste ATTRIBUÉ ne garde que le compte de son utilisateur (Direction, 24/11/2026) : un poste mis à jour retire, dès le démarrage, les comptes d'autres utilisateurs qu'il détenait.
+    ServiceIdentifiants.de(magasin).retirerComptesEtrangers(UtilisateurPosteCourant.valeur.value);
+    // L'ATTRIBUTION modifiée à la console de la mère (profil daté, utilisateur) arrive par la synchronisation : relue toutes les 10 secondes dans le moteur, appliquée si elle change.
+    if (params.mode != ModePoste.mere) {
+      Timer.periodic(const Duration(seconds: 10), (_) {
+        if (!installation.rattache || !moteur.appaire) return;
+        unawaited(installation.appliquerAttribution(profil: moteur.profilPoste ?? '', utilisateur: moteur.utilisateurPoste ?? ''));
+        ServiceIdentifiants.de(magasin).retirerComptesEtrangers(UtilisateurPosteCourant.valeur.value);
+      });
+    }
     installation.rattacherMoteur = ({required adresse, required code}) => moteur.rattacher(adresse, code);
-    installation.surRattache = (_) => demarrerApplicationEtPont();
+    installation.rattacherParRelaisMoteur = ({required adresse, required code, required cle}) => moteur.rattacherParRelais(adresse, code, cle);
+    // LA DEMANDE D'ACCÈS : un poste non rattaché peut demander l'accès ; sa demande (jamais un mot de passe) vit dans son dossier de données jusqu'au rattachement.
+    ServiceDemandeAcces.de(magasin)
+      ..stockage = StockageDemandeFichier('$dossierDonnees/demande-acces.json')
+      ..uuidPoste = (() => moteur.uuid)
+      ..nomPoste = Platform.localHostname;
+    await ServiceDemandeAcces.de(magasin).charger();
+    // À la mère : les rôles proposés aux demandes sont ceux de la matrice EN FORCE (archivages compris), jamais une liste écrite.
+    DemandesAccesMere.rolesDuPoste = () => [
+          for (final r in navigation.aChaud(magasin).matrice.rolesBruts) {...r, if (navigation.aChaud(magasin).matrice.estArchive('${r['id']}')) 'archive': true}
+        ];
+    installation.surRattache = (adresse) {
+      demarrerApplicationEtPont();
+      // La mère publie l'adresse de son relais et son empreinte : le poste rattaché les range dans sa configuration de clinique.
+      unawaited(ConfigCliniquePoste.apprendreDe(adresse, parRelais: installation.parametres?.adresseMere != adresse));
+    };
     if (params.mode == ModePoste.mere) {
       demarrerPublication();
       demarrerPontMere();
+      demarrerSuiviAcces();
     }
     if (installation.rattache) demarrerApplicationEtPont();
   } else if (connexionExigee != 'non') {
@@ -516,8 +627,26 @@ Future<void> main() async {
           ? null
           : (context) => ouvrirModaleTrancher(context, magasin: magasin, moteur: moteurPair!, role: session?.role ?? roleDev),
       fenetre: fenetre,
-      etatSync: moteur.source(
-          fileulAppaire: () => params.rejoint && params.mode != ModePoste.mere)));
+      liaisonSync: liaisonSyncDuPoste(moteur)));
+}
+
+/// LA LIAISON QUE LA BARRE SUPÉRIEURE JUGE (parité CBG, 24/11/2026), choisie selon ce que le poste EST :
+///  - la MÈRE : sa liaison au relais, lue à son propre service local (pas de moteur de fileul : elle n'est appairée à personne, il disait « Hors ligne » à tort) ;
+///  - un FILEUL appairé : sa liaison à la mère ; un poste jamais appairé : « Autonome ».
+/// Chaque liaison naît à la demande (une seule fois) : un poste mère ne sonde pas un moteur de fileul, et inversement.
+LiaisonSynchro Function(bool estMere) liaisonSyncDuPoste(MoteurFileul moteur) {
+  LiaisonSynchro? fileul, mere;
+  return (estMere) {
+    if (estMere) {
+      if (mere != null) return mere!;
+      final client = ClientMere(base: Uri.parse(adresseMere), secretAdmin: secretAdmin);
+      final source = SourceSyncPeriodique(lire: () => lireLiaisonMere(client), intervalle: const Duration(seconds: 3));
+      return mere = LiaisonSynchro(etat: source, actions: ActionsSynchroMere(client, source));
+    }
+    if (fileul != null) return fileul!;
+    final source = moteur.source();
+    return fileul = LiaisonSynchro(etat: source, actions: moteur.actions(source));
+  };
 }
 
 class SighPoste extends StatelessWidget {
@@ -528,6 +657,7 @@ class SighPoste extends StatelessWidget {
       this.controleur,
       this.client,
       this.etatSync,
+      this.liaisonSync,
       this.ouvrirTrancher,
       this.magasin,
       this.horloge,
@@ -554,6 +684,9 @@ class SighPoste extends StatelessWidget {
   final ClientMere? client;
   final SourceEtatSync? etatSync;
 
+  /// La liaison choisie selon le rôle du poste (mère : relais ; fileul : mère ; sinon autonome) ; ignorée si [etatSync] est donné (essais).
+  final LiaisonSynchro Function(bool estMere)? liaisonSync;
+
   /// Ouvre la modale « Conflits à trancher » (présente seulement si le mode pair est actif).
   final Future<void> Function(BuildContext)? ouvrirTrancher;
   final String? ecranInitial;
@@ -569,6 +702,8 @@ class SighPoste extends StatelessWidget {
       title: 'SIGH-CNT',
       debugShowCheckedModeBanner: false,
       theme: ThemeSigh.clair(),
+      darkTheme: ThemeSigh.clair(),
+      themeMode: ThemeMode.light,
       home: ecoute == null
           ? _coque(
               config ??
@@ -585,7 +720,8 @@ class SighPoste extends StatelessWidget {
 
   Widget _coque(ConfigPoste cfg, ControleurPoste? ctl) {
     // La MÊME source alimente la pastille de la barre et le bloc « Santé de la synchronisation » de « Ce poste » (lot R45).
-    final source = etatSync ?? ValueNotifier(const EtatSync(niveau: NiveauSync.horsLigne));
+    final liaison = etatSync == null ? liaisonSync?.call(cfg.estMere) : null;
+    final SourceEtatSync source = etatSync ?? liaison?.etat ?? ValueNotifier(const EtatSync(niveau: NiveauSync.horsLigne));
     final cl = cfg.estMere
         ? (client ??
             ClientMere(base: Uri.parse(adresseMere), secretAdmin: secretAdmin))
@@ -603,6 +739,7 @@ class SighPoste extends StatelessWidget {
       magasin: magasin,
       horloge: horloge,
       etatSync: source,
+      actionsSync: liaison?.actions,
     );
   }
 }

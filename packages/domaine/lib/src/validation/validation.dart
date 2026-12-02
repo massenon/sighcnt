@@ -119,14 +119,14 @@ const List<FamilleValidation> valFamilles = [
       module: 'CFG',
       collections: ['examensImagerie', 'variablesImagerie'],
       champs: ['aValider'],
-      roles: ['echographiste', 'dm'],
+      roles: ['echographiste', 'responsable_radiologie', 'dm'],
       ecran: 'cfg-imagerie-catalogue'),
   FamilleValidation(
       id: 'checklists_bloc',
       libelle: 'Check-listes du bloc, échelles ASA et Mallampati',
       module: 'M3',
       cibles: [CibleValidation('checklist-bloc', 'Check-listes d’entrée et de sortie du bloc')],
-      roles: ['chirurgien', 'anesthesiste'],
+      roles: ['responsable_bloc', 'chirurgien', 'anesthesiste'],
       ecran: 'm3-bloc-checklist'),
   FamilleValidation(
       id: 'actes',

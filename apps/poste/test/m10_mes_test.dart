@@ -73,7 +73,7 @@ void main() {
       expect(e.copiePaieActive(), isFalse);
       final j = m.collection('audit').toutes.firstWhere((x) => x['reference'] == 'paieCopieTelephone');
       expect(j['action'], 'Copie de la fiche de paie sur le téléphone');
-      expect([(j['avant'] as Map)['valeur'], (j['apres'] as Map)['valeur']], [true, false], reason: 'l\'ancienne et la nouvelle valeur au journal (RG-12)');
+      expect([(j['avant'] as Map)['valeur'], (j['apres'] as Map)['valeur']], [true, false], reason: 'l\'ancienne et la nouvelle valeur au journal');
       final refus = e.copiePaie();
       expect(refus.refus!.code, 'COPIE_PAIE_DESACTIVEE');
       final versions = m.collection('parametres').toutes.where((v) => v['cle'] == 'paie.copieFichePaieTelephone').toList();
@@ -93,7 +93,7 @@ void main() {
       expect(find.widgetWithText(BoutonSigh, 'Enregistrer'), findsNothing);
     });
 
-    casM14('l\'écran de gestion de l\'assurance du personnel dit « Non renseigné » pour une hospitalisation sans montant (E747) et n\'invente aucun zéro', (t) async {
+    casM14('l\'écran de gestion de l\'assurance du personnel dit « Non renseigné » pour une hospitalisation sans montant et n\'invente aucun zéro', (t) async {
       final m = magasinRhb();
       await ouvrirM14(t, m, 'm10-assurance-personnel', horloge: auj16, role: 'admin');
       expect(find.text('Non renseigné'), findsWidgets);

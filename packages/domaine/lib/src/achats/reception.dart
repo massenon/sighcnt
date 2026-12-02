@@ -54,7 +54,42 @@ class ReceptionCalculee {
   final String type;
 }
 
+/// Un refus nommé de la réception (code, motif, geste de correction), levé avant toute écriture.
+class RefusReception implements Exception {
+  const RefusReception(this.code, this.message, this.geste);
+  final String code;
+  final String message;
+  final String geste;
+  @override
+  String toString() => '$code : $message $geste';
+}
+
+/// Lot et date de péremption relevés sur une ligne du bon de livraison (modèle SoBAPS : « Lot : ... Exp : ... » sous chaque désignation). Tous deux FACULTATIFS : une ligne sans lot
+/// n'en porte pas (jamais une valeur inventée), et rien n'est écrit pour une ligne vide.
+typedef LotLivre = ({String? lot, String? peremption});
+
+final RegExp _jourIso = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+
+/// Les lots saisis, nettoyés : seules les lignes avec un lot ou une péremption restent ; une péremption qui n'est pas un jour réel AAAA-MM-JJ est REFUSÉE (`PEREMPTION_INVALIDE`).
+Map<String, LotLivre> _lotsSaisis(Map<String, LotLivre> bruts) {
+  final out = <String, LotLivre>{};
+  bruts.forEach((id, v) {
+    final lot = (v.lot ?? '').trim();
+    final per = (v.peremption ?? '').trim();
+    if (per.isNotEmpty) {
+      final d = _jourIso.hasMatch(per) ? DateTime.tryParse(per) : null;
+      if (d == null || d.toIso8601String().substring(0, 10) != per) {
+        throw RefusReception('PEREMPTION_INVALIDE', 'La date de péremption « $per » n’est pas un jour réel (AAAA-MM-JJ).',
+            'Corriger la date de péremption relevée sur le bon de livraison, ou la laisser vide si elle n’y figure pas.');
+      }
+    }
+    if (lot.isNotEmpty || per.isNotEmpty) out[id] = (lot: lot.isEmpty ? null : lot, peremption: per.isEmpty ? null : per);
+  });
+  return out;
+}
+
 /// Calcule la réception d'une commande.
+/// [lots] : lot et péremption relevés par article (clé = `produitId`), facultatifs ; ils s'écrivent sur la ligne du bordereau (`lot`, `peremption`) et sur le mouvement d'entrée.
 /// [recus] : quantité reçue par article (clé = `produitId`) ; un article non saisi est reçu pour sa quantité commandée.
 /// [entete] : `referenceBL`, `date`, `controleur1`, `controleur2`, `controleur3` (facultatif), `observations`.
 /// [produits] : les fiches du référentiel (stock, stockGros, cump) ; [mouvements] : tous les mouvements existants (pour la série `Mnnnnnn`).
@@ -63,7 +98,9 @@ ReceptionCalculee calculerReception(
     required Map<String, num> recus,
     required _Fiche entete,
     required Iterable<_Fiche> produits,
-    required Iterable<_Fiche> mouvements}) {
+    required Iterable<_Fiche> mouvements,
+    Map<String, LotLivre> lots = const {}}) {
+  final lotsNets = _lotsSaisis(lots);
   // E80 : la maquette indexe la saisie par article (la dernière ligne d'un article en double l'emporte).
   final saisies = <String, ({_Fiche ligne, num recu, num ecart})>{};
   for (final l in _lignes(commande)) {
@@ -84,7 +121,14 @@ ReceptionCalculee calculerReception(
     'fournisseur': commande['fournisseur'],
     'fournisseurNom': commande['fournisseurNom'],
     'lignes': [
-      for (final x in vals) {...x.ligne, 'quantiteLivree': x.recu, 'ecart': x.ecart}
+      for (final x in vals)
+        {
+          ...x.ligne,
+          'quantiteLivree': x.recu,
+          'ecart': x.ecart,
+          if (lotsNets['${x.ligne['produitId']}']?.lot != null) 'lot': lotsNets['${x.ligne['produitId']}']!.lot,
+          if (lotsNets['${x.ligne['produitId']}']?.peremption != null) 'peremption': lotsNets['${x.ligne['produitId']}']!.peremption,
+        }
     ],
     'montant': vals.fold<num>(0, (a, x) => a + x.recu * _n(x.ligne['prixUnitaire'])),
     'controlePar': controleurs,
@@ -123,6 +167,8 @@ ReceptionCalculee calculerReception(
       'stockType': 'gros',
       'justificatif': 'Bon de livraison ${entete['referenceBL']}',
       'utilisateur': controleurs.isEmpty ? null : controleurs.first,
+      if (lotsNets['${x.ligne['produitId']}']?.lot != null) 'lot': lotsNets['${x.ligne['produitId']}']!.lot,
+      if (lotsNets['${x.ligne['produitId']}']?.peremption != null) 'peremption': lotsNets['${x.ligne['produitId']}']!.peremption,
     };
     dejaEcrits.add(mv);
     mvts.add(mv);

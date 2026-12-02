@@ -206,7 +206,7 @@ void main() {
       expect(find.textContaining('mettons en demeure'), findsNothing);
     });
 
-    cas('la mise en demeure change le ton, cite les observations, et la référence suit le registre (E500)', (t) async {
+    cas('la mise en demeure change le ton, cite les observations, et la référence suit le registre', (t) async {
       final m = magasin();
       m.collection('relances').inserer({'id': 'RELX', 'statut': 'actif', 'reference': 'REL-0007', 'assureur': 'AFR', 'assureurNom': 'AFRICAINE DES ASSURANCES', 'date': '2026-08-01', 'periode': 'x', 'montant': 1, 'niveau': '1re relance', 'canal': 'Courrier recommandé', 'statutRelance': 'en_attente'});
       await ouvrir(t, m, 'm9-relances');
@@ -247,7 +247,7 @@ void main() {
       expect(m.collection('relances').actives.single['statutRelance'], 'regularisee');
       await toucher(t, find.byTooltip('Archiver').first);
       expect(kpis(t), ['0', '0', '0', '0 FCFA']);
-      expect(m.collection('relances').toutes.length, 1, reason: 'archivage LOGIQUE (RG-14)');
+      expect(m.collection('relances').toutes.length, 1, reason: 'archivage LOGIQUE');
       await t.tap(find.text('Annuler').first, warnIfMissed: false); // le message le plus récent est en tête de pile
       await t.pumpAndSettle();
       expect(kpis(t), ['1', '0', '1', '150 000 FCFA'], reason: 'l’annulation est visible');

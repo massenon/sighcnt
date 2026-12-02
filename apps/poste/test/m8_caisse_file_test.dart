@@ -189,7 +189,7 @@ void main() {
         .where((e) => e['action'] == 'Encaissement');
     expect(j, isNotEmpty);
     expect(j.first['utilisateur'], 'Caissier',
-        reason: 'RG-12 : aucune action anonyme');
+        reason: 'Aucune action anonyme');
   });
 
   test('refus nommé : facture introuvable', () {

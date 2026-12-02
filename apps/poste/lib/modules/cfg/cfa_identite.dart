@@ -252,7 +252,7 @@ class _CarteIdentiteState extends State<_CarteIdentite> {
             {'k': 'RCCM', 'v': j.rccm},
           ])),
         ],
-        signatures: const [Signature('La Directrice Administrative', nom: 'TAKI Alimatou')]);
+        signatures: const [Signature('La Direction', qualite: PaiQualite.daf)]);
   }
 
   @override
@@ -395,7 +395,7 @@ class _CarteRessources extends StatelessWidget {
     final ok = await confirmerSigh(ctx,
         titre: 'Retirer « ${f['libelle']} » ?',
         message:
-            'La ressource est archivée, non supprimée (RG-14) : elle reste restaurable depuis la corbeille. Les états édités après ce retrait ne la reprendront plus.',
+            'La ressource est archivée, non supprimée : elle reste restaurable depuis la corbeille. Les états édités après ce retrait ne la reprendront plus.',
         libelleOk: 'Retirer',
         dangereux: true);
     if (!ok || !ctx.mounted) return;
@@ -456,7 +456,7 @@ class _CarteRessources extends StatelessWidget {
                       'type': v['type'],
                       'usage': v['usage'],
                       'donnees': 'data:${_extensions[ext]};base64,${base64Encode(octets)}',
-                      'fichier': chemin.split(Platform.pathSeparator).last,
+                      'fichier': chemin.split(RegExp(r'[\\/]')).last,
                       'taille': octets.length,
                     };
                     if (remplace != null) col.archiver(remplace['id']);

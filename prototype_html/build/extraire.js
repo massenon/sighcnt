@@ -49,7 +49,9 @@ async function ouvrirMaquette() {
   fs.writeFileSync(gabarit, '<!doctype html><html lang="fr" data-root=""><head><meta charset="utf-8"><link rel="stylesheet" href="assets/css/tailwind.css"></head><body>\n'
     + SCRIPTS.map((s) => `<script src="assets/js/${s}"></script>`).join('\n') + '\n</body></html>');
   const navigateur = await chromium.launch();
-  const page = await navigateur.newPage();
+  /* Les vecteurs sont engendrés en UTC (les tests Dart tournent sous TZ=UTC) : Chrome sous Windows ignore la variable TZ, on fixe donc le fuseau de la page. */
+  const contexte = await navigateur.newContext(process.env.TZ === 'UTC' ? { timezoneId: 'UTC' } : {});
+  const page = await contexte.newPage();
   const erreurs = [];
   page.on('pageerror', (e) => erreurs.push(String(e && e.message || e)));
   await page.addInitScript(([session, j]) => {

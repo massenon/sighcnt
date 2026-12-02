@@ -166,7 +166,7 @@
       { id: 'accueil', label: 'Accueil', mode: 'fixe',
         montants: { accueil: 7000 } },
       { id: 'circoncision', label: 'Circoncision', mode: 'occurrence',
-        montants: { sage_femme: 1000 } },
+        montants: { infirmier: 1000 } },
     ],
     /**
      * Montant applicable à une fonction pour une prime donnée, à une DATE.
@@ -191,7 +191,7 @@
       } catch (e) { return NS132.montantOrigine(primeId, fonctionId); }
       if (!courant) {
         /* Aucune fiche en vigueur : la prime est soit inconnue du magasin
-           (barème d'origine), soit RETIRÉE (E651). Une prime retirée reçoit une
+           (barème d'origine), soit RETIRÉE. Une prime retirée reçoit une
            date de fin : jusqu'à elle, la version sortante s'applique ; après,
            ou sans date, la paie ne la lit plus. */
         var traces = [];
@@ -557,7 +557,7 @@
     { n: 6, code: 'SUNU', nom: 'SUNU ASSURANCE', tel: ['0152197878'], email: 'benin.iard@sunu-group.com' },
     { n: 7, code: 'DAYO', nom: 'DAYO ASSURANCE', tel: ['0161115844', '0169083881', '0152529898'], email: 'administration@dayo.africa' },
     { n: 8, code: 'SOS', nom: 'SOS ASSURANCE', tel: ['0196265551', '0161392410'], email: 'infos@sos-benin.org' },
-    { n: 9, code: 'GAB', nom: 'GAB ASSURANCE', tel: ['0196100720', '0169550000'], email: 'info@gabassurance.com' },
+    { n: 9, code: 'GAB', nom: 'GAB ASSURANCE', tel: ['0196100720', '0 69550000'], email: 'info@gabassurance.com' },
     { n: 10, code: 'BECOTRA', nom: 'BECOTRA ASSURANCE', tel: ['0159112138'], email: 'contact@becotrac.com' },
     { n: 11, code: 'NOBILA', nom: 'NOBILA ASSURANCE', tel: ['0161655800', '0164218181'], email: 'contact@nobilaassurances.com' },
     { n: 12, code: 'ASCOMA', nom: 'ASCOMA ASSURANCE', tel: ['0197084698', '0160647171'], email: 'benin@ascoma.com' },
@@ -710,6 +710,7 @@
       { libelle: 'Ordonnance', zone: 2 }, { libelle: 'Résultat de laboratoire', zone: 2 }, { libelle: 'Compte rendu médical', zone: 2 },
       { libelle: 'Consentement éclairé', zone: 2 }, { libelle: 'Imagerie / Échographie', zone: 2 }, { libelle: 'Bulletin d’hospitalisation', zone: 2 },
       { libelle: 'Facture', zone: 2 }, { libelle: 'Pièce d’identité', zone: 1 }, { libelle: 'Carte d’assurance', zone: 1 }, { libelle: 'Certificat médical', zone: 2 },
+      { libelle: 'Autres', zone: 2 },
     ],
     ROLES_ZONE_2: ['admin', 'dm', 'medecin', 'infirmier', 'chirurgien', 'anesthesiste'],
     FAMILLES: {
@@ -992,11 +993,11 @@
       motif: 'Défaut semé : les trois rôles qui démarraient la clôture avant le réglage.' },
     { cle: 'rolesInventaire', valeur: ['comptable', 'admin'], dateEffet: '2026-01-01', source: 'Valeur d’avant le lot CLO (liste écrite dans le moteur), reprise telle quelle',
       motif: 'Défaut semé : le comptable et l’administrateur passaient déjà leurs écritures d’inventaire.' },
-    { cle: 'rolesCloturer', valeur: ['da', 'direction', 'admin', 'comptable'], dateEffet: '2026-01-01', source: 'Réponse de la Direction du 11/11/2026 (Q2) : la Directrice Administrative, la Direction, l’administrateur ou le comptable',
+    { cle: 'rolesCloturer', valeur: ['da', 'direction', 'admin', 'comptable'], dateEffet: '2026-01-01', source: 'Réponse de la Direction (Q2) : la Directrice Administrative, la Direction, l’administrateur ou le comptable',
       motif: 'Défaut semé : les quatre rôles nommés par la Direction.' },
     { cle: 'rolesRouvrir', valeur: ['comptable', 'admin'], dateEffet: '2026-01-01', source: 'Valeur d’avant le lot CLO (liste écrite dans le moteur), reprise telle quelle',
       motif: 'Défaut semé : le comptable (et l’administrateur) rouvrent, comme avant le réglage.' },
-    { cle: 'moisOuvertureSuivant', valeur: 12, dateEffet: '2026-01-01', source: 'Texte de spécification de la Direction du 11/11/2026 : l’exercice N+1 s’ouvre en décembre',
+    { cle: 'moisOuvertureSuivant', valeur: 12, dateEffet: '2026-01-01', source: 'Texte de spécification de la Direction : l’exercice N+1 s’ouvre en décembre',
       motif: 'Défaut semé : décembre.' },
   ];
 
@@ -1743,7 +1744,7 @@
     return {
       id: 'NAT' + C.pad(i + 1, 2), statut: 'actif', ordre: i + 1,
       code: n[0], libelle: n[1], secteur: n[2],
-      source: 'Émission de facture — demande de la Direction du 19/08/2026',
+      source: 'Émission de facture — demande de la Direction',
     };
   });
 
@@ -1770,7 +1771,7 @@
     return {
       id: 'CC' + C.pad(i + 1, 2), statut: 'actif', code: c.id,
       libelle: c.label, type: c.type, responsable: null,
-      source: 'Axes analytiques arrêtés par la Direction le 06/09/2026 — '
+      source: 'Axes analytiques arrêtés par la Direction — '
         + 'les six secteurs porteurs de recette plus la Direction, transverse.',
     };
   });
@@ -2041,10 +2042,10 @@
    * Les BORNES sont une proposition à valider (aucun document ne les fixe) : un préavis d'un jour à deux ans, une tranche courte
    * d'un jour à un an, une tranche longue plus grande que la courte et au plus deux ans.
    * ======================================================================== */
-  var SOURCE_PARAMETRES_CLINIQUE = 'Valeur d’avant (constante du code), semée telle quelle : décisions 10 et 14 de la Direction du 15/11/2026 (DECISIONS-A-VALIDER, section AH)';
+  var SOURCE_PARAMETRES_CLINIQUE = 'Valeur d’avant (constante du code), semée telle quelle : décisions 10 et 14 de la Direction (DECISIONS-A-VALIDER, section AH)';
   var PARAMETRES_CLINIQUE = [
     { cle: 'stock.delaiPeremptionJours', libelle: 'Préavis de péremption des lots (jours)', unite: 'jours', defaut: 90, min: 1, max: 730, module: 'M6',
-      aide: 'Un lot dont la date de péremption tombe dans ce délai est « péremption proche » : alerte, tableau de bord, ordre FEFO (RG-05). Entier de 1 à 730.' },
+      aide: 'Un lot dont la date de péremption tombe dans ce délai est « péremption proche » : alerte, tableau de bord, ordre FEFO. Entier de 1 à 730.' },
     { cle: 'creances.trancheCourteJours', libelle: 'Balance âgée : fin de la première tranche (jours)', unite: 'jours', defaut: 30, min: 1, max: 365, module: 'M9',
       aide: 'Une créance de ce nombre de jours ou moins est dans la première tranche. Entier de 1 à 365, plus petit que la fin de la deuxième tranche.' },
     { cle: 'creances.trancheLongueJours', libelle: 'Balance âgée : fin de la deuxième tranche (jours)', unite: 'jours', defaut: 90, min: 2, max: 730, module: 'M9',
@@ -2120,7 +2121,7 @@
    * passées (RG-14, rien ne se supprime). Une modalité porte son compte comptable (`compte`) et ce qu'elle exige (`exigeReference`, `exigeOperateur`). Réglage de BRANCHE : posé à la mère,
    * il voyage aux fileuls, jamais aux téléphones. Régler est un geste réservé de la fiche RBAC (`regler_modalites_versement`). Défauts : PROPOSITION À VALIDER par la Direction.
    * ======================================================================== */
-  var SOURCE_MODALITES_VERSEMENT = 'Proposition à valider : réponses de la Direction du 20/11/2026 (DECISIONS-A-VALIDER, section BI)';
+  var SOURCE_MODALITES_VERSEMENT = 'Proposition à valider : réponses de la Direction (DECISIONS-A-VALIDER, section BI)';
   var FAMILLES_VERSEMENT = ['type', 'modalite', 'operateur'];
   var MODALITES_VERSEMENT_SEMENCE = [
     { famille: 'type', code: 'acompte', libelle: 'Acompte' },
@@ -2353,7 +2354,7 @@
   var RUBRIQUES_RESULTAT = [
     { id: 'ventes_march', label: 'Ventes de marchandises', sens: 'produit',
       prefixes: ['701'], sig: 'marge',
-      note: 'Médicaments et consommables revendus. RG-02 les facture au prix d’achat : '
+      note: 'Médicaments et consommables revendus. La clinique les facture au prix d’achat : '
         + 'la marge commerciale doit être nulle ou quasi nulle.' },
     { id: 'achats_march', label: 'Achats de marchandises', sens: 'charge',
       prefixes: ['601', '6032'], sig: 'marge' },

@@ -6,6 +6,7 @@ library;
 
 import '../format/format_fr.dart';
 import '../referentiels/regles.dart' show joursEntre;
+import '../numerotation/numerotation_compat.dart';
 
 typedef AgFiche = Map<String, Object?>;
 
@@ -71,6 +72,8 @@ String agInstant(DateTime d) => DateTime.fromMillisecondsSinceEpoch(
 /// `C.referenceSuivante(prefixe, largeur, fiches)` : le plus grand rang déjà écrit pour ce préfixe (fiches archivées comprises), plus un.
 String agReferenceSuivante(
     String prefixe, int largeur, Iterable<AgFiche> fiches) {
+  final auto = numeroParTete(prefixe, largeur, fiches);
+  if (auto != null) return auto;
   var max = 0;
   final entier = RegExp(r'^\s*[+-]?\d+');
   for (final f in fiches) {

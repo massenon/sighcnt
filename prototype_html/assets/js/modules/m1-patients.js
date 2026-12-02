@@ -14,7 +14,7 @@
   /* UNE SEULE FABRIQUE DE FORMAT : `C.codePatient()`. Ce site construisait le code À LA MAIN, à l'ancien format « CNT530/25 »
      — le défaut déjà payé sur le patient externe (`PR.dossierExterne`). Pire : l'expression ne reconnaissait QUE l'ancien format,
      donc sur un répertoire dont 192 dossiers sur 210 portent `CNT/n/AA` le plus grand rang était calculé sur les 18 anciens seuls
-     (écart E300). Le rang se lit désormais sur les DEUX formes, archivés compris (RG-01 : un code attribué ne se réutilise pas). */
+. Le rang se lit désormais sur les DEUX formes, archivés compris (un code attribué ne se réutilise pas). */
   function prochainCode() {
     var rows = S.collection('patients').all();
     var annee = new Date().getFullYear();
@@ -55,7 +55,7 @@
 
   /* L'âge se lit par `C.ageDe()` — la fabrique UNIQUE, qui connaît l'âge DÉCLARÉ et sa date de référence. Cette copie locale ne lisait que
      la date de naissance : un patient dont l'âge est déclaré (« la réponse ordinaire au guichet ») s'affichait « — » au répertoire et
-     « âge inconnu » en tête de fiche, alors que l'onglet Administratif, lui, l'écrivait (écart E301). */
+     « âge inconnu » en tête de fiche, alors que l'onglet Administratif, lui, l'écrivait. */
   function age(p) {
     return C.ageDe(p);
   }
@@ -74,7 +74,7 @@
       {
         name: 'code', label: 'Code dossier', col: 'full', readonly: true,
         value: record ? record.code : prochainCode(),
-        help: 'RG-01 — attribué automatiquement au format CNT/[n° d’ordre]/[année] ; non modifiable après création.',
+        help: 'Attribué automatiquement au format CNT/[n° d’ordre]/[année] ; non modifiable après création.',
       },
       { name: 'nom', label: 'Nom', required: true },
       { name: 'prenom', label: 'Prénom(s)', required: true },
@@ -125,7 +125,7 @@
       { name: 'tauxPriseEnCharge', label: 'Taux de prise en charge (%)', type: 'number', min: 0, max: 100 },
       {
         name: 'carteExpiration', label: 'Expiration de la carte', type: 'date',
-        help: 'RG-09 — au-delà de cette date, la facturation est intégrale au patient.',
+        help: 'Au-delà de cette date, la facturation est intégrale au patient.',
       },
     ]);
   }
@@ -152,7 +152,7 @@
       { key: 'groupeSanguin', label: 'Groupe', align: 'right' },
       {
         /* Trois états dits explicitement : la validité de la carte décide de la
-           facturation (RG-09), elle ne se devine pas à une nuance de couleur. */
+           facturation, elle ne se devine pas à une nuance de couleur. */
         key: 'assureur', label: 'Assurance',
         text: function (r) {
           if (!r.assureur) return 'Non assuré';
@@ -202,7 +202,7 @@
         class: valide ? 'text-slate-500' : 'text-danger-700',
         text: valide
           ? 'Expire le ' + C.dateFR(p.carteExpiration) + (p.souscripteur ? ' · ' + p.souscripteur : '')
-          : 'Expirée le ' + C.dateFR(p.carteExpiration) + ' — facturation intégrale (RG-09)',
+          : 'Expirée le ' + C.dateFR(p.carteExpiration) + ' — facturation intégrale',
       }),
     ];
   }
@@ -240,7 +240,7 @@
 
     /* Bandeau d'identité — le statut d'assurance y figure en clair : c'est la
        première question posée au guichet, elle ne doit pas se chercher dans un
-       onglet. Une carte expirée s'affiche en rouge (RG-09). */
+       onglet. Une carte expirée s'affiche en rouge. */
     var head = el('div.flex.items-start.gap-3.rounded-lg.bg-navy-50.p-3');
     head.appendChild(el('span.grid.h-12.w-12.shrink-0.place-items-center.rounded-full.bg-navy-900.text-sm.font-semibold.text-white', { text: C.initials(p.nom + ' ' + p.prenom) }));
     head.appendChild(el('div.min-w-0.flex-1', null, [
@@ -263,7 +263,7 @@
 
     if (p.assureur && !carteValide(p)) {
       gauche.appendChild(K.note('<strong>Carte d’assurance expirée</strong> le ' + C.dateFR(p.carteExpiration)
-        + '. En application de la règle RG-09, la facturation est intégrale au patient tant que la carte n’est pas renouvelée.',
+        + '. La facturation est intégrale au patient tant que la carte n’est pas renouvelée.',
         { tone: 'danger', icon: 'shield-alert' }));
     }
 
@@ -444,12 +444,12 @@
                 { label: 'État à la sortie', render: function (s) { return s.etatSortie || '—'; } },
                 /* RG-06 : la sortie finalisée a apuré le solde, OU porte la
                    dérogation motivée de la Direction — on dit laquelle. */
-                { label: 'Solde (RG-06)', render: function (s) {
+                { label: 'Solde', render: function (s) {
                   return s.derogation ? U.badge('Dérogation', 'warning') : U.badge('Apuré', 'success');
                 } },
               ], C.sortBy(sorties, 'dateSortie', 'desc')) : null,
               sortiesAvis.length ? el('div', null, [
-                K.note('<strong>Sortie contre avis médical</strong> — décharge signée, motif consigné (RG-08).', { tone: 'danger', icon: 'triangle-alert' }),
+                K.note('<strong>Sortie contre avis médical</strong> — décharge signée, motif consigné.', { tone: 'danger', icon: 'triangle-alert' }),
                 K.miniTable([
                   { label: 'Date', render: function (s) { return C.dateFR(s.date || s.dateSortie); } },
                   { label: 'Motif invoqué', render: function (s) { return s.motif || '—'; } },
@@ -641,7 +641,7 @@
             ['Numéro de police', p.numeroPolice],
             ['Taux de prise en charge', p.tauxPriseEnCharge + ' %'],
             ['Expiration de la carte', C.dateFR(p.carteExpiration)],
-            ['Validité (RG-09)', carteValide(p) ? U.badge('Carte valide', 'success') : U.badge('Carte expirée', 'danger')],
+            ['Validité', carteValide(p) ? U.badge('Carte valide', 'success') : U.badge('Carte expirée', 'danger')],
           ]);
         },
       },
@@ -649,7 +649,7 @@
         id: 'audit', label: 'Traçabilité',
         render: function () {
           return U.timeline([
-            { title: 'Dossier créé', detail: 'Code ' + p.code + ' attribué automatiquement (RG-01)', date: C.dateFR(p.dateCreation), tone: 'success' },
+            { title: 'Dossier créé', detail: 'Code ' + p.code + ' attribué automatiquement', date: C.dateFR(p.dateCreation), tone: 'success' },
             p._modifieLe ? { title: 'Dossier modifié', detail: 'Par ' + p._modifiePar, date: C.dateHeure(p._modifieLe), tone: 'info' } : null,
             p._archiveLe ? { title: 'Dossier archivé', detail: p._motifArchivage || '—', date: C.dateHeure(p._archiveLe), tone: 'warning' } : null,
           ].filter(Boolean));
@@ -878,7 +878,7 @@
 
   function peutLireCR(dem, cr) {
     var portee = porteeImagerie();
-    if (portee === 'aucun') return { ok: false, motif: 'Votre profil ne lit pas les comptes rendus d’imagerie (RG-13).' };
+    if (portee === 'aucun') return { ok: false, motif: 'Votre profil ne lit pas les comptes rendus d’imagerie.' };
     var rendu = (cr && cr.statut === 'rendu') || (dem && dem.statut === 'validee');
     var session = S.session() || {};
     if (!rendu && session.role !== 'echographiste') {
@@ -1034,7 +1034,7 @@
   global.SIGH.screen('m1-patients', {
     title: 'Répertoire des patients',
     description: 'Dossier patient unique et centralisé : identification, coordonnées, couverture assurance, historique médical et financier.',
-    regle: '<strong>RG-01</strong> — Chaque patient est identifié par un code unique au format <code>CNT/[n° d’ordre]/[année]</code>, généré automatiquement et non modifiable après création.',
+    regle: 'Chaque patient est identifié par un code unique au format <code>CNT/[n° d’ordre]/[année]</code>, généré automatiquement et non modifiable après création.',
     /* La création se déclenche depuis le bouton « Nouveau » de la barre du
        tableau, posé par kit.crud sur tous les écrans de gestion. Le bandeau ne
        le redouble pas : il ne porte que ce qui mène ailleurs. */
@@ -1094,7 +1094,7 @@
           { label: 'Dossiers actifs', value: C.num(rows.length), icon: 'users', tone: 'navy' },
           { label: 'Créés en ' + exo, value: C.num(annee.length), icon: 'user-plus', tone: 'success' },
           { label: 'Patients assurés', value: C.num(assures.length), icon: 'shield-check', tone: 'info', hint: C.pct(rows.length ? assures.length / rows.length * 100 : 0) + ' du répertoire' },
-          { label: 'Cartes expirées', value: C.num(expirees.length), icon: 'shield-alert', tone: expirees.length ? 'danger' : 'neutral', hint: 'Facturation intégrale (RG-09)' },
+          { label: 'Cartes expirées', value: C.num(expirees.length), icon: 'shield-alert', tone: expirees.length ? 'danger' : 'neutral', hint: 'Facturation intégrale' },
         ];
       },
       detail: fiche,
@@ -1121,7 +1121,7 @@
   global.SIGH.screen('m1-patient-nouveau', {
     title: 'Ouvrir un dossier patient',
     description: 'Identité, coordonnées, âge déclaré à défaut de date de naissance et couverture d’assurance — le premier acte du parcours.',
-    regle: '<strong>RG-01</strong> — le code <code>CNT/[n° d’ordre]/[année]</code> est '
+    regle: 'Le code <code>CNT/[n° d’ordre]/[année]</code> est '
       + '<strong>attribué d’office</strong> et ne se modifie plus. Il est réservé à l’ouverture de '
       + 'l’écran : deux guichets qui saisissent en même temps n’obtiennent pas le même numéro.',
     render: K.pageFormulaire({
@@ -1129,7 +1129,7 @@
       retour: 'm1-patients', titreCarte: 'Identité, coordonnées et couverture',
       libelleValider: 'Ouvrir le dossier',
       refus: 'Votre profil consulte le répertoire sans y ouvrir de dossier. L’ouverture appartient '
-        + 'à l’accueil (RG-13).',
+        + 'à l’accueil.',
       fields: champs,
       onCreate: function () {
         return { code: prochainCode(), dateCreation: C.iso(new Date()), statut: 'actif', tauxPriseEnCharge: 0 };
@@ -1152,10 +1152,10 @@
       rappels: [{
         titre: 'Ce que l’ouverture engage',
         notes: [
-          { texte: '<strong>RG-01</strong> — le code est unique et <strong>non modifiable</strong>. '
+          { texte: 'Le code est unique et <strong>non modifiable</strong>. '
             + 'Les dossiers antérieurs gardent l’ancien format : renuméroter romprait le lien avec '
             + 'l’archive papier.', tone: 'info', icon: 'id-card' },
-          { texte: '<strong>RG-09</strong> — une carte d’assurance n’ouvre droit à la prise en charge '
+          { texte: 'Une carte d’assurance n’ouvre droit à la prise en charge '
             + 'que si elle est <strong>valide à la date de facturation</strong>. Saisir la validité '
             + 'ici évite un litige au guichet.', tone: 'warning', icon: 'shield-alert' },
           { texte: '« Je ne connais pas ma date de naissance » est la réponse ordinaire au guichet : '
@@ -1422,7 +1422,7 @@
         },
       });
       host.appendChild(table);
-      host.appendChild(K.source('Dossier patient — les éléments médicaux sont saisis par le personnel soignant habilité (RG-13).'));
+      host.appendChild(K.source('Dossier patient — les éléments médicaux sont saisis par le personnel soignant habilité.'));
       root.appendChild(host);
       return null;
     },
@@ -1523,7 +1523,7 @@
     description: 'Ordonnances, résultats d’analyses, comptes rendus, consentements et imagerie rattachés au dossier patient.',
     regle: 'Un document se <strong>dépose</strong> depuis cet écran (PDF, PNG ou JPEG ; WEBP admis ici) et reste rattaché au dossier du patient. Le fichier est rangé '
       + '<strong>hors du magasin</strong>, sous son empreinte SHA-256 : la fiche en garde le nom, la taille et l’empreinte. '
-      + '<strong>Zones (RG-13)</strong> : l’accueil dépose la pièce d’identité et la carte d’assurance, les pièces médicales ne se lisent que par les profils cliniques. '
+      + '<strong>Zones</strong> : l’accueil dépose la pièce d’identité et la carte d’assurance, les pièces médicales ne se lisent que par les profils cliniques. '
       + '<strong>RG-14</strong> : retirer un document l’archive, retirer sa pièce la garde au journal ; tout reste restaurable.',
     actions: function () {
       return [
@@ -1555,7 +1555,7 @@
 
         if (cachees > 0) {
           host.appendChild(K.note('Votre profil ne voit que les <strong>pièces administratives</strong> (pièce d’identité, carte d’assurance) : ' + cachees + ' pièce' + (cachees > 1 ? 's médicales ne sont' : ' médicale n’est')
-            + ' pas affichée' + (cachees > 1 ? 's' : '') + ' (RG-13). Les profils cliniques les lisent.', { tone: 'info', icon: 'lock' }));
+            + ' pas affichée' + (cachees > 1 ? 's' : '') + '. Les profils cliniques les lisent.', { tone: 'info', icon: 'lock' }));
         }
 
         host.appendChild(U.kpiGrid([
@@ -1681,7 +1681,7 @@
       function vueProduites() {
         var bloc = el('div.space-y-3', { 'data-vue-produites': '1' });
         if (!PR.peutVoirDocument('Compte rendu médical').autorise) {
-          bloc.appendChild(K.note('Les pièces produites par le logiciel (ordonnances, résultats, comptes rendus, imagerie) sont des pièces médicales : votre profil ne les lit pas (RG-13). Elles se lisent depuis le dossier par les profils cliniques.', { tone: 'info', icon: 'lock' }));
+          bloc.appendChild(K.note('Les pièces produites par le logiciel (ordonnances, résultats, comptes rendus, imagerie) sont des pièces médicales : votre profil ne les lit pas. Elles se lisent depuis le dossier par les profils cliniques.', { tone: 'info', icon: 'lock' }));
           return bloc;
         }
         var options = C.sortBy(S.collection('patients').active(), 'code').map(function (p) { return { value: p.id, label: p.code + ' : ' + p.nom + ' ' + p.prenom }; });
@@ -1728,6 +1728,7 @@
             }),
           },
           { name: 'type', label: 'Type de document', type: 'select', required: true, options: TYPES_DOCUMENT.filter(function (t) { return PR.peutVoirDocument(t).autorise; }) },
+          { name: 'titre', label: 'Titre du document (obligatoire pour le type « Autres »)' },
           { name: 'date', label: 'Date du document', type: 'date', required: true },
           {
             name: 'etat', label: 'Statut', type: 'select', required: true,
@@ -1745,7 +1746,7 @@
         corps.appendChild(U.descList([
           ['Référence', el('span.font-mono.text-xs', { text: r.reference })], ['Dossier', (r.code || '') + ' : ' + r.patient], ['Type', r.type], ['Date du document', C.dateFR(r.date)],
           ['Statut', U.statut(r.etat)], ['Déposé par', r.depose],
-        ]));
+        ].concat(r.titre ? [['Titre', r.titre]] : [])));
         var d;
         function rouvrir() { d.close(); var frais = colDocs().get(r.id); dessiner(); if (frais) fiche(frais); }
         corps.appendChild(FX().cartePiece({ famille: 'patient', col: colDocs(), fiche: r, titre: r.type, type: r.type,
@@ -1798,6 +1799,10 @@
                 var v = f.collect();
                 if (!v) return;
                 C.clear(msg);
+                if (v.type === 'Autres' && !String(v.titre || '').trim()) {
+                  msg.appendChild(K.note('<strong>TITRE_DOCUMENT_REQUIS</strong> : le type « Autres » exige un titre : sans lui, le document ne se retrouve pas. <em>Renseigner le titre du document.</em>', { tone: 'warning', icon: 'triangle-alert' }));
+                  return;
+                }
                 if (!choix.file) { U.toast('Choisir un fichier à déposer.', { type: 'warning' }); return; }
                 var p = S.collection('patients').get(v.patientId);
                 v.reference = 'GED-' + C.pad(colDocs().all().length + 1, 5);
@@ -1850,7 +1855,7 @@
       function retirer(r) {
         U.confirm({
           title: 'Retirer « ' + r.type + ' » du dossier ?',
-          message: 'Le document est archivé, non supprimé (RG-14) : il reste consultable et restaurable '
+          message: 'Le document est archivé, non supprimé : il reste consultable et restaurable '
             + 'depuis la corbeille. L’opération est journalisée.',
           confirmLabel: 'Retirer', danger: true, requireMotif: true,
         }).then(function (ok) {
@@ -2154,7 +2159,7 @@
       function ligneEtat(d) {
         var bloc = blocageResultat(d);
         /* Le verrou a DEUX causes : la caisse, ou l'échantillon qui n'est pas parvenu au laboratoire. Dire « en attente de caisse » d'une
-           analyse RÉGLÉE (prélèvement en cours) envoyait le patient payer deux fois (écart E309). */
+           analyse RÉGLÉE (prélèvement en cours) envoyait le patient payer deux fois. */
         if (bloc) return U.badge(d.examenCode || d.bloqueParPaiement ? 'En attente de caisse' : 'Échantillon non parvenu', 'warning');
         if (d.examenCode) {
           if (d.statut === 'validee') return U.badge('Compte rendu rendu', 'success');

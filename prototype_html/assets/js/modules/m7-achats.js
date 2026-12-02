@@ -201,7 +201,7 @@
           render: function () {
             return el('div.space-y-4', null, [
               K.note('Ces besoins sont <strong>accordés par la Direction</strong>. Ils deviennent un bon de '
-                + 'commande fournisseur (RG-04) ou une distribution directe si l’article est déjà au '
+                + 'commande fournisseur ou une distribution directe si l’article est déjà au '
                 + 'magasin.', { tone: 'success', icon: 'package-check' }),
               tableauBesoins('Besoins accordés', pourAchat, 'achats'),
             ]);
@@ -614,7 +614,7 @@
 
         var m = U.modal({
           title: record ? 'Modifier le bon ' + record.reference : 'Nouveau bon d’expression de besoins',
-          subtitle: 'La quantité accordée est renseignée après validation de la Directrice Administrative (RG-04).',
+          subtitle: 'La quantité accordée est renseignée après validation de la Directrice Administrative.',
           size: 'xl', body: body,
           footer: [
             K.btn('Annuler', { onclick: function () { m.close(); } }),
@@ -693,7 +693,7 @@
           signatures: [
             { role: 'Le Demandeur', nom: b.demandeur },
             { role: 'Le Gestionnaire de Stock', nom: 'MAMAN Zoukanéri', mention: 'Contrôle de disponibilité' },
-            { role: 'La Directrice Administrative', nom: 'TAKI Alimatou', mention: 'Validation (RG-04)' },
+            { role: 'La Directrice Administrative', nom: 'TAKI Alimatou', mention: 'Validation' },
           ],
         });
       }
@@ -705,7 +705,7 @@
    * ======================================================================== */
   global.SIGH.screen('m7-commandes', {
     title: 'Bons de commande',
-    description: 'Commandes fournisseurs, validation (RG-04) et transmission.',
+    description: 'Commandes fournisseurs, validation et transmission.',
     regle: '<strong>RG-04</strong> — toute commande d’achat de stock gros doit être <strong>validée</strong> (geste réservé « Valider une commande de stock gros » de la fiche du rôle) avant transmission au fournisseur.',
     render: function (root) {
       amorcer();
@@ -732,7 +732,7 @@
       var enAttente = col.active().filter(function (c) { return c.statutCommande === 'attente_validation'; });
       if (enAttente.length) {
         host.appendChild(K.note('<strong>' + enAttente.length + ' commande(s)</strong> en attente de validation (' + PR.libellesValidentCommandeStock() + '). '
-          + 'Aucune transmission au fournisseur n’est possible avant cette validation (RG-04).', { tone: 'warning', icon: 'shield-alert' }));
+          + 'Aucune transmission au fournisseur n’est possible avant cette validation.', { tone: 'warning', icon: 'shield-alert' }));
       }
 
       host.appendChild(U.kpiGrid([
@@ -764,7 +764,7 @@
           },
           { key: 'delaiLivraison', label: 'Délai', align: 'right', render: function (c) { return (c.delaiLivraison || '—') + ' j'; } },
           { key: 'statutCommande', label: 'Statut', render: function (c) { return U.badge(labelCmd(c.statutCommande), toneCmd(c.statutCommande)); } },
-          { key: 'valideePar', label: 'Validée par (RG-04)', render: function (c) { return c.valideePar || el('span.text-xs.text-slate-400', { text: 'En attente' }); } },
+          { key: 'valideePar', label: 'Validée par', render: function (c) { return c.valideePar || el('span.text-xs.text-slate-400', { text: 'En attente' }); } },
         ],
         onRowClick: function (c) { consulter(c); },
         rowActions: function (c) {
@@ -788,7 +788,7 @@
       function valider(c) {
         U.confirm({
           title: 'Valider la commande ' + c.reference + ' ?',
-          message: 'En application de la règle RG-04, cette validation autorise la transmission au fournisseur '
+          message: 'Cette validation autorise la transmission au fournisseur '
             + c.fournisseurNom + ' pour un montant de ' + C.money(c.montant) + '. L’opération est journalisée.',
           confirmLabel: 'Valider la commande',
         }).then(function (ok) {
@@ -893,7 +893,7 @@
                 /* RG-04 (lot CLO-3) : choisir « Validée », « Transmise », « Livrée » ou « Soldée » ne VAUT PAS validation. Une commande qui n'a pas été validée par le geste réservé ne passe
                    pas à ces statuts (refus nommé) ; une commande déjà validée garde son validateur et sa date. */
                 if (PR.STATUTS_COMMANDE_VALIDES.indexOf(v.statutCommande) !== -1 && !(record && record.valideePar && PR.STATUTS_COMMANDE_VALIDES.indexOf(record.statutCommande) !== -1)) {
-                  U.toast('Statut refusé (COMMANDE_NON_VALIDEE) : « ' + labelCmd(v.statutCommande) + ' » ne se choisit pas au formulaire, la commande doit d’abord être validée par le geste « Valider une commande de stock gros » (' + PR.libellesValidentCommandeStock() + ', RG-04). Choisir « En attente de validation ».', { type: 'error' });
+                  U.toast('Statut refusé (COMMANDE_NON_VALIDEE) : « ' + labelCmd(v.statutCommande) + ' » ne se choisit pas au formulaire, la commande doit d’abord être validée par le geste « Valider une commande de stock gros » (' + PR.libellesValidentCommandeStock() + '). Choisir « En attente de validation ».', { type: 'error' });
                   return;
                 }
                 if (record && record.valideePar) { delete v.valideePar; delete v.dateValidation; }
@@ -913,10 +913,10 @@
             U.descList([['Référence', c.reference], ['Date', C.dateFR(c.date)],
               ['Fournisseur', c.fournisseurNom], ['Délai de livraison', (c.delaiLivraison || '—') + ' jours'],
               ['Montant', C.money(c.montant)], ['Statut', U.badge(labelCmd(c.statutCommande), toneCmd(c.statutCommande))],
-              ['Validée par (RG-04)', c.valideePar || 'En attente'],
+              ['Validée par', c.valideePar || 'En attente'],
               ['Date de validation', c.dateValidation ? C.dateFR(c.dateValidation) : '—']]),
             c.statutCommande === 'attente_validation'
-              ? K.note('Cette commande <strong>ne peut être transmise</strong> au fournisseur tant qu’elle n’est pas validée (RG-04 : ' + PR.libellesValidentCommandeStock() + ').', { tone: 'warning', icon: 'shield-alert' })
+              ? K.note('Cette commande <strong>ne peut être transmise</strong> au fournisseur tant qu’elle n’est pas validée (' + PR.libellesValidentCommandeStock() + ').', { tone: 'warning', icon: 'shield-alert' })
               : null,
             U.card('Articles commandés', K.miniTable([
               { label: 'Article', key: 'produit' },
@@ -955,7 +955,7 @@
           ], c.lignes || [], { total: true }),
           signatures: [
             { role: 'Le Gestionnaire de Stock', nom: 'MAMAN Zoukanéri' },
-            { role: 'Validation de la commande', nom: c.valideePar || undefined, mention: 'Bon pour commande (RG-04)' },
+            { role: 'Validation de la commande', nom: c.valideePar || undefined, mention: 'Bon pour commande' },
           ],
         });
       }

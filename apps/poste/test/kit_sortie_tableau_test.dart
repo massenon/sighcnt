@@ -200,7 +200,7 @@ void main() {
     expect(journal, isEmpty);
   });
 
-  testWidgets('aucune sortie sans journal (RG-12) ni sans droits lisibles', (t) async {
+  testWidgets('aucune sortie sans journal ni sans droits lisibles', (t) async {
     await monter(t);
     final ctx = t.element(find.byType(TableauSigh));
     final r1 = await sortirLignesPoste(ctx,

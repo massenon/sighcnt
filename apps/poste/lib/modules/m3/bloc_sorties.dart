@@ -32,7 +32,7 @@ class EcranSorties extends StatelessWidget with EcranMaquette {
 
   @override
   String get regle =>
-      'RG-06 — la sortie n’est finalisable que si le solde du patient est apuré, sauf dérogation motivée et tracée. RG-07 — elle requiert la signature du patient, celle de l’infirmier traitant et le constat du gardien.';
+      'La sortie n’est finalisable que si le solde du patient est apuré, sauf dérogation motivée et tracée. Elle requiert la signature du patient, celle de l’infirmier traitant et le constat du gardien.';
 
   static List<ChampDef> champs() => [
         const ChampDef(
@@ -49,10 +49,12 @@ class EcranSorties extends StatelessWidget with EcranMaquette {
         const ChampDef(
             nom: 'consignes',
             libelle: 'Consignes de sortie et suivi',
-            type: TypeChamp.textarea,
+            // Un document remis au patient : éditeur riche (audit du 25/11/2026), texte brut gardé sous `consignes` (bon de sortie).
+            type: TypeChamp.texteRiche,
+            stockageTexte: true,
             lignes: 2,
             col: ColChamp.plein),
-        const ChampDef.section('Signatures et constat (RG-07)'),
+        const ChampDef.section('Signatures et constat'),
         const ChampDef(
             nom: 'sigPatient',
             libelle: 'Signature du patient recueillie',
@@ -75,6 +77,12 @@ class EcranSorties extends StatelessWidget with EcranMaquette {
 
   static num solde(Magasin m, Fiche a) =>
       blocSoldePatient(m.collection('factures').actives, a['patientId']);
+
+  /// Les numéros des factures à un tiers ÉMISES et non archivées (la pièce du tiers qui verse la part du tiers en créance).
+  static Set<String> piecesTiersEmises(Magasin m) => {
+        for (final f in m.collection('facturesTiers').actives)
+          if (f['statut'] == 'emise' && '${f['numero'] ?? ''}'.isNotEmpty) '${f['numero']}'
+      };
 
   /// Le bon de sortie, avec la saisie courante (même incomplète).
   static void bonSortie(BuildContext ctx, Fiche a, Map<String, Object?> v) {
@@ -103,11 +111,11 @@ class EcranSorties extends StatelessWidget with EcranMaquette {
               ColonneEtat(libelle: 'Rubrique', valeur: (r) => r['k']),
               ColonneEtat(libelle: 'Information', valeur: (r) => r['v']),
             ], lignes: [
-              {'k': 'Diagnostic d’entrée', 'v': a['diagnosticEntree']},
+              {'k': 'Diagnostic d’entrée', 'v': AccesSensible.de(c).masquerSi('diagnostic_pathologie', a['diagnosticEntree'])},
               {'k': 'État à la sortie', 'v': ou(v['etatSortie'], '—')},
               {'k': 'Consignes de sortie', 'v': ou(v['consignes'], '—')},
               {
-                'k': 'Vérification financière (RG-06)',
+                'k': 'Vérification financière',
                 'v': s > 0 ? 'Solde restant dû : ${money(s)}' : 'Solde apuré'
               },
               {
@@ -116,7 +124,7 @@ class EcranSorties extends StatelessWidget with EcranMaquette {
               },
             ])),
             const BlocTexte(
-                'Conformément à la règle RG-07, la présente sortie requiert la signature du patient, celle de l’infirmier traitant et le constat du gardien.',
+                'La présente sortie requiert la signature du patient, celle de l’infirmier traitant et le constat du gardien.',
                 italique: true),
           ],
           signatures: [
@@ -160,16 +168,16 @@ class EcranSorties extends StatelessWidget with EcranMaquette {
             ('Lit', a['lit']),
             ('Entrée', dateBloc(a['dateEntree'])),
             ('Durée du séjour', '${hosDureeSejour(a, c.aujourdhui)} jour(s)'),
-            ('Diagnostic', a['diagnosticEntree']),
+            ('Diagnostic', AccesSensible.de(c).masquerSi('diagnostic_pathologie', a['diagnosticEntree'])),
           ]),
           const SizedBox(height: 16),
           s > 0
               ? NoteSigh(
-                  'RG-06 — vérification financière non satisfaite. Solde restant dû : ${money(s)}. La sortie exige soit l’encaissement du solde à la caisse, soit une dérogation motivée de la Direction, qui sera tracée dans le journal d’audit.',
+                  'Vérification financière non satisfaite. Solde restant dû : ${money(s)}. La sortie exige soit l’encaissement du solde à la caisse, soit une dérogation motivée de la Direction, qui sera tracée dans le journal d’audit.',
                   ton: TonSigh.danger,
                   icone: LucideIcons.wallet)
               : const NoteSigh(
-                  'RG-06 — Vérification financière satisfaite : le solde du patient est apuré.',
+                  'Vérification financière satisfaite : le solde du patient est apuré.',
                   ton: TonSigh.succes,
                   icone: LucideIcons.circleCheck),
           const SizedBox(height: 16),
@@ -194,7 +202,9 @@ class EcranSorties extends StatelessWidget with EcranMaquette {
                             type: TypeToast.erreur);
                         return;
                       }
-                      final refus = blocRefusSortie(v, s);
+                      // La part d'un tiers ne bloque pas la sortie (sa pièce la verse en créance) ; annoncée SANS pièce de tiers, elle est refusée par un refus nommé.
+                      final tiers = blocRefusSortiePartTiers(m.collection('factures').actives, a['patientId'], piecesEmises: piecesTiersEmises(m));
+                      final refus = blocRefusSortie(v, s) ?? (tiers == null ? null : BlocRefus('${tiers.motif} (${tiers.code})', tiers.geste));
                       if (refus != null) {
                         toastRefus(ctx, refus);
                         return;
@@ -210,8 +220,11 @@ class EcranSorties extends StatelessWidget with EcranMaquette {
             ]);
   }
 
+  // Tout l'écran porte des données d'hospitalisation d'un patient : refusée la catégorie, il le dit au lieu de s'ouvrir (point unique `GardeSensible`).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => GardeSensible(categorie: 'hospitalisation_soins', enfant: Builder(builder: _corps));
+
+  Widget _corps(BuildContext context) {
     final c = ContexteEcran.of(context);
     final adm = c.magasin.collection('admissions');
     final fac = c.magasin.collection('factures');
@@ -239,7 +252,7 @@ class EcranSorties extends StatelessWidget with EcranMaquette {
                     valeur: nombre(k.bloquees),
                     icone: LucideIcons.wallet,
                     ton: TonSigh.danger,
-                    indice: 'RG-06'),
+                    indice: 'Solde apuré'),
                 KpiSigh(
                     libelle: 'Sorties réalisées',
                     valeur: nombre(k.realisees),
@@ -306,11 +319,10 @@ class EcranSorties extends StatelessWidget with EcranMaquette {
                       droite: true,
                       valeur: (a) => hosDureeSejour(a, c.aujourdhui),
                       texte: (a) => '${hosDureeSejour(a, c.aujourdhui)} j'),
-                  const ColonneTableau(
-                      cle: 'diagnosticEntree', libelle: 'Diagnostic'),
+                  AccesSensible.de(c).colonne('diagnostic_pathologie', 'diagnosticEntree', 'Diagnostic'),
                   ColonneTableau(
                       cle: 'solde',
-                      libelle: 'Solde (RG-06)',
+                      libelle: 'Solde',
                       droite: true,
                       valeur: (a) => solde(c.magasin, a),
                       texte: (a) => solde(c.magasin, a) > 0

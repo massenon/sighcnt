@@ -25,12 +25,6 @@ const conclusionsPv = [
 const messageReservesExigees =
     'Une conclusion avec réserves ou non conforme EXIGE ses réserves écrites.';
 
-/// La maquette lit `sess.nomComplet`, qui n'existe pas dans la session (écart E18) : le magasinier du PV est TOUJOURS ce défaut.
-const magasinierParDefaut = 'MAMAN Zoukanéri';
-
-/// Signataire écrit en dur sur la pièce imprimée (la DAF).
-const dafSignataire = 'TAKI Alimatou';
-
 /// Un refus du PV. [motif] est le message à afficher ; `null` signifie « formulaire en erreur » (champ obligatoire vide) : les erreurs sont
 /// alors portées par les champs eux-mêmes, aucun message global n'est émis.
 class RefusPv implements Exception {
@@ -108,6 +102,9 @@ FichePv lignePv(FichePv l) => {
       'commandee': l['quantite'],
       'livree': l['quantiteLivree'],
       'ecart': l['ecart'] ?? 0,
+      // Lot et péremption du bordereau (modèle SoBAPS), seulement s'ils y figurent : jamais inventés.
+      if ('${l['lot'] ?? ''}'.isNotEmpty) 'lot': l['lot'],
+      if ('${l['peremption'] ?? ''}'.isNotEmpty) 'peremption': l['peremption'],
     };
 
 /// « Établir le PV » : contrôle puis fiche à insérer. [saisie] porte `livraisonRef`, `date`, `conclusion`, `reserves`,
@@ -156,9 +153,7 @@ FichePv etablirPv({
     if (nature == natureReactifs) 'chaineFroid': saisie['chaineFroid'] == true,
     'conclusion': conclusion,
     'reserves': reserves,
-    'magasinier': (nomSession == null || nomSession.isEmpty)
-        ? magasinierParDefaut
-        : nomSession,
+    'magasinier': (nomSession == null || nomSession.isEmpty) ? '' : nomSession,
     'representantFournisseur': saisie['representantFournisseur'],
   };
 }

@@ -437,6 +437,6 @@ final JeuImport jeuCatalogueImagerie = JeuImport(
   dependances: (lot, port) {
     final codes = {for (final id in _ecritsDe(lot, 'examensImagerie')) port.parId('examensImagerie', id)?['code']}..remove(null);
     final d = port.actives('demandesImagerie').where((x) => codes.contains(x['examenCode'])).firstOrNull;
-    return d == null ? null : DependanceImport('EXAMEN_DEMANDE', 'l’examen est déjà demandé (${d['reference']})', 'Archivez l’examen à l’écran « Catalogue de l’imagerie » (RG-14) plutôt que d’annuler son lot.');
+    return d == null ? null : DependanceImport('EXAMEN_DEMANDE', 'l’examen est déjà demandé (${d['reference']})', 'Archivez l’examen à l’écran « Catalogue de l’imagerie » plutôt que d’annuler son lot.');
   },
 );

@@ -164,8 +164,8 @@ class _CrudStockState extends State<CrudStock> {
             : widget.valeursInitiales());
     afficherModale<void>(ctx,
         titre: existante == null
-            ? 'Nouveau ${widget.entite}'
-            : 'Modifier le ${widget.entite}',
+            ? nouvelleEntite(widget.entite)
+            : modifierEntite(widget.entite),
         sousTitre: 'Les champs marqués d’un astérisque sont obligatoires.',
         taille: TailleModale.lg,
         corps: FormulaireSigh(controleur: ctl),
@@ -217,7 +217,7 @@ class _CrudStockState extends State<CrudStock> {
                       }, prefixe: widget.prefixeId);
                       final attention = widget.apresCreation?.call(ctx, r.fiche);
                       final detail = [widget.referenceToast?.call(r.fiche), attention].where((x) => x != null && x.isNotEmpty).join(' : ');
-                      ToastsSigh.afficher(ctx, 'Nouveau ${widget.entite} créé.',
+                      ToastsSigh.afficher(ctx, entiteCreee(widget.entite),
                           type: TypeToast.succes,
                           detail: attention == null ? widget.referenceToast?.call(r.fiche) : detail,
                           annuler: r.annuler);
@@ -282,10 +282,10 @@ class _CrudStockState extends State<CrudStock> {
       triInitial: widget.triInitial,
       sensInitial: widget.sensInitial,
       libelleRecherche:
-          widget.libelleRecherche ?? 'Rechercher un ${widget.entite}…',
+          widget.libelleRecherche ?? rechercherEntite(widget.entite),
       messageVide: archive
           ? 'Aucun enregistrement archivé.'
-          : 'Aucun ${widget.entite} enregistré.',
+          : aucuneEntiteEnregistree(widget.entite),
       indiceVide: archive
           ? null
           : (c.droit.editer
@@ -368,7 +368,7 @@ class _CrudStockState extends State<CrudStock> {
       OngletsSigh(onglets: [
         OngletDef(
             id: 'liste',
-            libelle: 'Tous les ${widget.entiteP}',
+            libelle: tousLesEntites(widget.entite, widget.entiteP),
             compte: actives.length,
             construire: (ctx) => _tableau(ctx, c, archive: false)),
         ...?widget.ongletsSup?.call(context),
