@@ -477,7 +477,7 @@ class _EtatFacturation extends State<EcranFacturation> {
         date: iso(_c!.aujourdhui),
         couvertures: _liste('couverturesAssurance'),
         souscripteurs: _liste('souscripteurs'),
-        garanties: _liste('garanties'),
+        garanties: _c!.magasin.garantiesRepartition,
         // INT-FIN-01 : le plafond par séjour se cumule sur les pièces déjà émises de la même hospitalisation.
         admissionId: _sortieAdmissionId,
         factures: _liste('factures'),
@@ -677,7 +677,7 @@ class _EtatFacturation extends State<EcranFacturation> {
       mecefActif: mecefEnService(c.magasin),
       couvertures: _liste('couverturesAssurance'),
       souscripteurs: _liste('souscripteurs'),
-      garanties: _liste('garanties'),
+      garanties: _c!.magasin.garantiesRepartition,
       assureurs: _liste('assureurs'),
       bonPriseEnCharge: '${_bon['bon'] ?? ''}',
       bonComplementaire: '${_bon2['bon2'] ?? ''}',
