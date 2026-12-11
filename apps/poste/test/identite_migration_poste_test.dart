@@ -30,7 +30,7 @@ void main() {
     expect(v1['fin'], '2026-11-15');
     expect(v1['rccm'], 'RB/NAT/2016-B-268', reason: 'la version 1 n\'est pas réécrite');
     expect(v1['modifiePar'], cfbActeurMigrationIdentite);
-    expect(v2['rccm'], 'NAT/2021/M02-020');
+    expect(v2['rccm'], 'RB/NAT/2016-B-268');
     expect(v2['debut'], '2026-11-16');
     expect(v2['id'], 'IDL002');
     expect(v2['creePar'], cfbActeurMigrationIdentite);
@@ -39,7 +39,7 @@ void main() {
     expect(lignes.single['poste'], isNotNull);
     expect((lignes.single['apres'] as Map)['signePar'], cfbActeurMigrationIdentite);
     expect(cfbIdentiteALaDate(versions(m), DateTime(2026, 11, 15))!['rccm'], 'RB/NAT/2016-B-268');
-    expect(cfbIdentiteALaDate(versions(m), DateTime(2026, 11, 16))!['rccm'], 'NAT/2021/M02-020');
+    expect(cfbIdentiteALaDate(versions(m), DateTime(2026, 11, 16))!['rccm'], 'RB/NAT/2016-B-268');
   });
 
   test('IDEMPOTENT : trois démarrages de suite, une seule version 2, une seule ligne de journal de migration', () {

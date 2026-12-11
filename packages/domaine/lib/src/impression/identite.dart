@@ -25,8 +25,9 @@ class IdentiteClinique {
   static const telephoneRdv = '60 33 92 92';
   static const email = 'cliniquenassiera@gmail.com';
   static const ifu = '3201642748214';
-  /// RCCM À JOUR (Direction, 16/11/2026, lot IDENT) : défaut semé. L'ancien numéro est la version 1 DATÉE de `identiteLegale`, close au 15/11/2026.
-  static const rccm = 'NAT/2021/M02-020';
+  /// RCCM de la clinique : défaut semé. CORRECTION du 11/12/2026 : le vrai numéro est RB/NAT/2016-B-268 ; le « NAT/2021/M02-020 » posé le 16/11/2026 (lot IDENT) était
+  /// erroné. La version 1 DATÉE de `identiteLegale` (close au 15/11/2026) et la version 2 portent donc le même numéro.
+  static const rccm = 'RB/NAT/2016-B-268';
   /// Le RCCM de la VERSION 1 datée de l'identité (close au 15/11/2026, jamais réécrite) : la donnée d'une version, pas un défaut.
   static const rccmVersion1 = 'RB/NAT/2016-B-268';
   /// Le pied de page légal de tous les écrans (texte arrêté par la Direction le 01/11/2026) : lu de l'identité unique, jamais réécrit ailleurs. Les

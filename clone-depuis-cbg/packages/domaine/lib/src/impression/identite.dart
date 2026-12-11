@@ -28,7 +28,7 @@ class IdentiteClinique {
     'email': 'cliniquenassiera@gmail.com',
     'ifu': '3201642748214',
     'ifuDate': '',
-    'rccm': 'NAT/2021/M02-020',
+    'rccm': 'RB/NAT/2016-B-268',
     'rccmDate': '',
     'enregistrement': '',
     'autorisation': 'N° 066/MS/DC/SGM/CJ/DNSP/SRS/SA/058SGG20/N°20 du 02/07/2020',

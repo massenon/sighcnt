@@ -26,7 +26,7 @@
    "telephoneRdv": "01 95 44 51 51",
    "email": "cliniquenassiera@gmail.com",
    "ifu": "3201642748214",
-   "rccm": "NAT/2021/M02-020",
+   "rccm": "RB/NAT/2016-B-268",
    "autorisation": "",
    "autorisationExercice": null,
    "autorisationExerciceMotif": "Non applicable — l’inscription à l’ordre suffit depuis la loi 2025-1 de juin 2026. L’autorisation d’exercice n’est plus imprimée sur les états.",
@@ -56,7 +56,7 @@
     "version": 1,
     "debut": null,
     "fin": "2026-08-31",
-    "rccm": "NAT/2021/M02-020",
+    "rccm": "RB/NAT/2016-B-268",
     "bp": "BP : 507 NATITINGOU (Rép. du Bénin)",
     "ifu": "3201642748214",
     "valideLe": null
@@ -66,7 +66,7 @@
    {
     "date": "2020-01-01",
     "version": 1,
-    "rccm": "NAT/2021/M02-020",
+    "rccm": "RB/NAT/2016-B-268",
     "bp": "BP : 507 NATITINGOU (Rép. du Bénin)",
     "ifu": "3201642748214",
     "nom": "CLINIQUE NASSIERA TOO SARL"
@@ -74,7 +74,7 @@
    {
     "date": "2026-08-16",
     "version": 1,
-    "rccm": "NAT/2021/M02-020",
+    "rccm": "RB/NAT/2016-B-268",
     "bp": "BP : 507 NATITINGOU (Rép. du Bénin)",
     "ifu": "3201642748214",
     "nom": "CLINIQUE NASSIERA TOO SARL"
@@ -82,7 +82,7 @@
    {
     "date": "2026-08-31",
     "version": 1,
-    "rccm": "NAT/2021/M02-020",
+    "rccm": "RB/NAT/2016-B-268",
     "bp": "BP : 507 NATITINGOU (Rép. du Bénin)",
     "ifu": "3201642748214",
     "nom": "CLINIQUE NASSIERA TOO SARL"
@@ -105,7 +105,7 @@
    }
   ],
   "brandAujourdhui": {
-   "rccm": "NAT/2021/M02-020",
+   "rccm": "RB/NAT/2016-B-268",
    "bp": "BP : 507 NATITINGOU (Rép. du Bénin)"
   },
   "refus": {

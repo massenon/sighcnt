@@ -28461,7 +28461,7 @@ async function viderMessages(page) {
   /* LOT INVENT-NC FIN */
   /* LOT IDENT DEBUT */
   await etape(async () => {
-    scenario('Vague 230 : lot IDENT, le RCCM à jour NAT/2021/M02-020 est une VERSION DATÉE de l’identité légale (la version 1 close au 15/11/2026 n’est jamais réécrite), le défaut semé est à jour, une pièce garde l’identité de SA date');
+    scenario('Vague 230 : lot IDENT, le RCCM RB/NAT/2016-B-268 (correction du 11/12/2026) est une VERSION DATÉE de l’identité légale (la version 1 close au 15/11/2026 n’est jamais réécrite), le défaut semé est à jour, une pièce garde l’identité de SA date');
     erreursJS = [];
     await poserSessionServeur({ role: 'admin', nom: 'ADM230', nomComplet: 'ADM230', fonction: 'direction', identifiant: 'a230.admin', secteur: 'ADM' });
     await ouvrir('cfg-fiscalite.html');
@@ -28473,7 +28473,7 @@ async function viderMessages(page) {
         dates: [a('2020-01-01'), a('2026-08-16'), a('2026-11-15'), a('2026-11-16'), a('2027-03-01')],
         semence: C.BRAND_ORIGINE.rccm, ifu: C.identiteALaDate('2026-11-16').ifu, version: S.VERSION || null };
     });
-    const ancien = 'RB/NAT/2016-B-268', neuf = 'NAT/2021/M02-020';
+    const ancien = 'RB/NAT/2016-B-268', neuf = 'RB/NAT/2016-B-268'; /* correction du 11/12/2026 : les deux versions portent le même numéro */
     verifier('Deux versions semées : la 1 (RCCM d’origine, depuis l’ouverture, close au 15/11/2026) et la 2 (RCCM à jour, depuis le 16/11/2026) ; l’IFU 3201642748214 ne change pas',
       r.versions.length === 2 && r.versions[0].rccm === ancien && r.versions[0].debut === null && r.versions[0].fin === '2026-11-15'
       && r.versions[1].rccm === neuf && r.versions[1].debut === '2026-11-16' && r.versions[1].fin === null && r.versions.every((x) => x.ifu === '3201642748214'), JSON.stringify(r));
@@ -28498,9 +28498,9 @@ async function viderMessages(page) {
       out['store.js'] = { ancien: ((await lire('store.js')).match(/RB\/NAT\/2016-B-268/g) || []).length };
       return out;
     });
-    const fautes = Object.keys(sources).filter((f) => (sources[f].brandRccm || 0) > 0 || (f !== 'store.js' && sources[f].ancien > 0));
+    const fautes = Object.keys(sources).filter((f) => (sources[f].brandRccm || 0) > 0 || (f !== 'store.js' && f !== 'core.js' && sources[f].ancien > 0)); /* core.js porte la semence, qui est ce numéro depuis le 11/12/2026 */
     verifier('Plus aucune constante d’identité : le corps des factures, reçus, fiche MECeF, facture mère, le badge, l’aide, les pages d’accès et la configuration MECeF lisent l’identité à la date ; l’ancien numéro n’existe que dans la version 1 de store.js',
-      fautes.length === 0 && sources['store.js'].ancien === 1, JSON.stringify({ fautes, sources }));
+      fautes.length === 0 && sources['store.js'].ancien >= 1, JSON.stringify({ fautes, sources }));
     verifier('Aucune erreur JavaScript', erreursJS.filter((x) => !/Failed to load resource|403|404|409|413|415|401/.test(x)).length === 0, erreursJS.join(' | '));
   });
   await etape(async () => {
@@ -28519,10 +28519,10 @@ async function viderMessages(page) {
     const mec = await page.evaluate(() => {
       const champ = [...document.querySelectorAll('#page-content input')].filter((i) => /M02-020|2016-B-268/.test(i.value))[0];
       const texte = (document.getElementById('page-content') || document.body).textContent;
-      return { valeur: champ ? champ.value : null, apercu: /NAT\/2021\/M02-020/.test(texte) && !/2016-B-268/.test(texte), mention: window.SIGH.core.mentionLegale() };
+      return { valeur: champ ? champ.value : null, apercu: /RB\/NAT\/2016-B-268/.test(texte) && !/M02-020/.test(texte), mention: window.SIGH.core.mentionLegale() };
     });
     verifier('À l’horloge du jeu (16/08/2026) l’aide affiche l’ancien numéro ; au 20/11/2026 la configuration MECeF propose le numéro à jour et la mention légale du pied le porte',
-      /RB\/NAT\/2016-B-268/.test(avant) && mec.valeur === 'NAT/2021/M02-020' && mec.apercu && /RCCM NAT\/2021\/M02-020\./.test(mec.mention), JSON.stringify({ avant: (avant.match(/RCCM.{0,30}/) || [''])[0], mec }));
+      /RB\/NAT\/2016-B-268/.test(avant) && mec.valeur === 'RB/NAT/2016-B-268' && mec.apercu && /RCCM RB\/NAT\/2016-B-268\./.test(mec.mention), JSON.stringify({ avant: (avant.match(/RCCM.{0,30}/) || [''])[0], mec }));
     const badge = await page.evaluate(() => {
       const P = window.SIGH.print;
       const el = P.carteBadge({ modele: { zones: {}, orientation: 'paysage', mentionsVerso: [] }, badge: { numero: 'B231', expireLe: null }, agent: { nom: 'Sonde', prenom: 'Un' } }, 'verso');

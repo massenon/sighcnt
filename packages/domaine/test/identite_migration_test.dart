@@ -29,7 +29,7 @@ void main() {
     expect(v2['id'], 'IDL002');
     expect(v2['debut'], '2026-11-16');
     expect(v2['fin'], isNull);
-    expect(v2['rccm'], 'NAT/2021/M02-020');
+    expect(v2['rccm'], 'RB/NAT/2016-B-268');
     expect(v2['creePar'], cfbActeurMigrationIdentite, reason: 'signée');
     expect(v2['valideLe'], isNull, reason: 'la version 2 n\'est pas validée à la place de la Direction');
     expect(r.precedenteId, 'IDL001');
@@ -48,7 +48,7 @@ void main() {
   test('les pièces lisent l\'identité de LEUR date : l\'ancien RCCM jusqu\'au 15/11/2026, le nouveau dès le 16/11/2026', () {
     final apres = appliquer([v1Installee()], cfbMigrerIdentiteV2([v1Installee()], maintenant: maintenant));
     expect(cfbIdentiteALaDate(apres, DateTime(2026, 11, 15))!['rccm'], 'RB/NAT/2016-B-268');
-    expect(cfbIdentiteALaDate(apres, DateTime(2026, 11, 16))!['rccm'], 'NAT/2021/M02-020');
+    expect(cfbIdentiteALaDate(apres, DateTime(2026, 11, 16))!['rccm'], 'RB/NAT/2016-B-268');
     expect(cfbIdentiteALaDate(apres, DateTime(2025, 3, 1))!['rccm'], 'RB/NAT/2016-B-268');
   });
 
@@ -95,7 +95,7 @@ void main() {
     expect(r.refus!.geste, isNotEmpty);
     expect(r.fiche, isNull);
     expect(r.patchPrecedente, isNull);
-    final rccm = cfbMigrerIdentiteV2([{...v1Installee(), 'rccm': 'NAT/2021/M02-020'}], maintenant: maintenant);
+    final rccm = cfbMigrerIdentiteV2([{...v1Installee(), 'rccm': 'RB/NAT/2099-B-001'}], maintenant: maintenant);
     expect(rccm.refus!.code, 'IDENTITE_MODIFIEE');
     expect(rccm.refus!.motif, contains('rccm'));
     final reecrite = cfbMigrerIdentiteV2([{...v1Installee(), 'modifieLe': '2026-11-10T09:00:00.000Z', 'modifiePar': 'DA'}], maintenant: maintenant);

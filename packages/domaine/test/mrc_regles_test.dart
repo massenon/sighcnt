@@ -38,7 +38,7 @@ void main() {
     });
 
     test('contrôle de l’identité : la version en force à la date porte nom, IFU de 13 chiffres, RCCM et devise ; sinon l’étape est à corriger', () {
-      Map<String, Object?> v(int n, {String? debut, String? fin, String ifu = '3201642748214', String rccm = 'NAT/2021/M02-020', String nom = 'CLINIQUE NASSIERA TOO SARL', String devise = 'FCFA'}) =>
+      Map<String, Object?> v(int n, {String? debut, String? fin, String ifu = '3201642748214', String rccm = 'RB/NAT/2016-B-268', String nom = 'CLINIQUE NASSIERA TOO SARL', String devise = 'FCFA'}) =>
           {'version': n, if (debut != null) 'debut': debut, if (fin != null) 'fin': fin, 'nom': nom, 'ifu': ifu, 'rccm': rccm, 'devise': devise};
       final jour = DateTime(2026, 11, 30);
       expect(identiteCompleteALaDate([v(1, fin: '2026-11-15'), v(2, debut: '2026-11-16')], jour), isTrue);

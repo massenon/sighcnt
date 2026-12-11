@@ -17,7 +17,7 @@ import 'aide_polices.dart';
 
 /// La mention légale de la Clinique Nassiera Too (PRD §4), dérivée de la dénomination, de l'IFU et du RCCM. Le pied ne porte rien d'autre : ni « prototype »,
 /// ni « jeu de données de démonstration ».
-const _mention = 'CLINIQUE NASSIERA TOO SARL — IFU 3201642748214 — RCCM NAT/2021/M02-020.';
+const _mention = 'CLINIQUE NASSIERA TOO SARL — IFU 3201642748214 — RCCM RB/NAT/2016-B-268.';
 
 void main() {
   setUpAll(chargerPolices);

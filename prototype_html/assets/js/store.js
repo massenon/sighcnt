@@ -1700,7 +1700,7 @@
     var identiteV2 = Object.assign({
       id: 'IDL002', statut: 'actif', version: 2, debut: '2026-11-16', fin: null,
       creeLe: '2026-11-16', creePar: 'core.js (semence)',
-      motif: 'RCCM à jour NAT/2021/M02-020 (Direction, 16/11/2026, date d’effet à confirmer)',
+      motif: 'RCCM RB/NAT/2016-B-268 confirmé (correction du 11/12/2026)',
       valideLe: null, validePar: null,
       source: 'core.js, décision de la Direction (DECISIONS-A-VALIDER, section AQ point 15)',
     }, C.champsIdentite(C.BRAND_ORIGINE));

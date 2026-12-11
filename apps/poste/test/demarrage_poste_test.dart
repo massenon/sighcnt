@@ -130,7 +130,7 @@ void main() {
   group('3. pied de page légal', () {
     test('le texte exact de la Direction, lu de l\'identité unique', () {
       expect(IdentiteImprimee.depuisFiche({'rccm': IdentiteClinique.rccmVersion1}).mentionLegale, _mention, reason: 'la version 1 datée');
-      expect(IdentiteClinique.mentionLegale, 'CLINIQUE NASSIERA TOO SARL — IFU 3201642748214 — RCCM NAT/2021/M02-020.', reason: 'le défaut semé à jour');
+      expect(IdentiteClinique.mentionLegale, 'CLINIQUE NASSIERA TOO SARL — IFU 3201642748214 — RCCM RB/NAT/2016-B-268.', reason: 'le défaut semé à jour');
     });
 
     test('la maquette porte le même pied (core.js : C.mentionLegale, lu de C.BRAND), sur la coque et les pages autonomes', () {

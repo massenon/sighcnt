@@ -21,7 +21,7 @@ void main() {
       expect(IdentiteClinique.telephones, ['01 95 44 51 51', '01 66 43 28 20']);
       expect(IdentiteClinique.email, 'cliniquenassiera@gmail.com');
       expect(IdentiteClinique.ifu, '3201642748214');
-      expect(IdentiteClinique.rccm, 'NAT/2021/M02-020');
+      expect(IdentiteClinique.rccm, 'RB/NAT/2016-B-268');
       expect(IdentiteClinique.formuleArrete, 'Arrêtée la présente facture à la somme de');
       expect(IdentiteClinique.logiciel, 'SIGH-CNT');
       expect(IdentiteClinique.editeDepuis, 'Édité depuis le SIGH-CNT');
@@ -43,7 +43,7 @@ void main() {
 
     test('la mention légale est DÉRIVÉE de la dénomination, de l’IFU et du RCCM', () {
       expect(IdentiteClinique.mentionLegale,
-          'CLINIQUE NASSIERA TOO SARL — IFU 3201642748214 — RCCM NAT/2021/M02-020.');
+          'CLINIQUE NASSIERA TOO SARL — IFU 3201642748214 — RCCM RB/NAT/2016-B-268.');
     });
 
     test('aucune trace de l’identité de la clinique sœur', () {
@@ -120,8 +120,8 @@ void main() {
     });
 
     test('un seul ordre du pied : dénomination, IFU, RCCM (classe, version et en-tête trois zones)', () {
-      IdentiteClinique.appliquer({'ifu': '3201642748214', 'rccm': 'NAT/2021/M02-020'});
-      expect(IdentiteClinique.piedLegal, '${IdentiteClinique.nom} — IFU 3201642748214 — RCCM NAT/2021/M02-020');
+      IdentiteClinique.appliquer({'ifu': '3201642748214', 'rccm': 'RB/NAT/2016-B-268'});
+      expect(IdentiteClinique.piedLegal, '${IdentiteClinique.nom} — IFU 3201642748214 — RCCM RB/NAT/2016-B-268');
     });
 
     test('« Fait à » : la ville de l’adresse ; sans ville, « Fait le »', () {

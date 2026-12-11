@@ -61,7 +61,7 @@ NON vérifié : Windows (installateur Inno Setup, règle de pare-feu, tâche pla
 | 3.5 | Mère déjà déclarée : `mere_deja_active` (nom, bat encore ou non), `mere_vivante`, « Remplacer la mère » avec confirmation du nom (`confirmation_remplacement_invalide`), journal du relais (`mere_remplacee`, `mere_remplacement_refuse`) | conforme | `mere/activation.dart`, `apps/web/app/Http/Controllers/RelaisController.php`, `apps/web/tests/Feature/MereUniqueTest.php` |
 | 3.5 | Reporter l'activation, puis « Activer maintenant » | conforme | `core/service_assistant.dart` |
 | 3.6 | Étape 2 : huit écrans (papier à en-tête, paramètres fiscaux, modules, tarifs, natures de facture, comptables, MECeF, rôles), « Configurée », « Vérifiée », « Validée / À valider » | conforme (structure) ; valeurs propres à CNT | `core/service_assistant.dart` |
-| 3.6 | Valeurs du jeu livré citées par le manuel (IFU, RCCM, adresse) | écart voulu | ce sont celles de CBG ; le manuel de CNT cite celles de CNT (IFU 3201642748214, RCCM NAT/2021/M02-020, voir CLAUDE.md) |
+| 3.6 | Valeurs du jeu livré citées par le manuel (IFU, RCCM, adresse) | écart voulu | ce sont celles de CBG ; le manuel de CNT cite celles de CNT (IFU 3201642748214, RCCM RB/NAT/2016-B-268, voir CLAUDE.md) |
 | 3.7 | Étape 3 : un compte par agent, deux administrateurs actifs ayant un mot de passe pour clore ; refus « Un second administrateur est obligatoire » | conforme | `core/service_installation.dart` |
 | 3.8 | Étape 4 : détectée dès qu'un appareil est appairé ; « Clore l'assistant » (journalisé, l'icône disparaît) | conforme | `core/etat_installation.dart` (identique à CBG) |
 | 3.9 | Code d'appairage : 8 caractères, un seul usage | conforme | `packages/sync_dart/lib/src/mere.dart` (`codeAppairage`) |

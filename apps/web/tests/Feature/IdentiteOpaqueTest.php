@@ -41,10 +41,10 @@ class IdentiteOpaqueTest extends TestCase
 
         return ['type' => 'journal', 'ops' => [
             ['seq' => 1, 'id' => 'ref-1', 'appareil' => 'mere', 'collection' => 'identiteLegale', 'fiche' => 'IDL003', 'type' => 'creer',
-                'champs' => ['version' => 3, 'debut' => '2026-12-01', 'nom' => 'CLINIQUE NASSIERA TOO SARL', 'ifu' => '3201642748214', 'rccm' => 'NAT/2021/M02-020',
+                'champs' => ['version' => 3, 'debut' => '2026-12-01', 'nom' => 'CLINIQUE NASSIERA TOO SARL', 'ifu' => '3201642748214', 'rccm' => 'RB/NAT/2016-B-268',
                     'bp' => 'BP : 999 NATITINGOU (Rép. du Bénin)', 'telephones' => ['01 11 22 33 44', '01 55 66 77 88'], 'creePar' => 'TAKI Alimatou', 'motif' => $motif]],
             ['seq' => 2, 'id' => 'ref-2', 'appareil' => 'mere', 'collection' => 'demandesIdentite', 'fiche' => 'DIF1', 'type' => 'creer',
-                'champs' => ['etat' => 'deposee', 'demandePar' => 'TAKI Alimatou', 'demandeRole' => 'direction', 'champs' => ['rccm' => 'NAT/2021/M02-020'], 'motif' => $motif]],
+                'champs' => ['etat' => 'deposee', 'demandePar' => 'TAKI Alimatou', 'demandeRole' => 'direction', 'champs' => ['rccm' => 'RB/NAT/2016-B-268'], 'motif' => $motif]],
             ['seq' => 3, 'id' => 'ref-3', 'appareil' => 'mere', 'collection' => 'optionsImpression', 'fiche' => 'OPT-filigrane', 'type' => 'creer',
                 'champs' => ['cle' => 'filigrane', 'valeur' => 'Confidentiel', 'modifiePar' => 'TAKI Alimatou']],
         ]];
@@ -58,7 +58,7 @@ class IdentiteOpaqueTest extends TestCase
         $ligne = DB::table('relais_enveloppes')->where('dir', 'journal')->first();
         $this->assertNotNull($ligne);
         $octets = base64_decode($ligne->ct, true);
-        foreach (['NAT/2021/M02-020', '3201642748214', 'CLINIQUE NASSIERA', 'NATITINGOU', '01 11 22 33 44', 'TAKI Alimatou', 'identiteLegale', 'demandesIdentite', 'optionsImpression', 'Confidentiel'] as $clair) {
+        foreach (['RB/NAT/2016-B-268', '3201642748214', 'CLINIQUE NASSIERA', 'NATITINGOU', '01 11 22 33 44', 'TAKI Alimatou', 'identiteLegale', 'demandesIdentite', 'optionsImpression', 'Confidentiel'] as $clair) {
             $this->assertStringNotContainsString($clair, $octets, "« $clair » ne doit pas se lire dans les octets stockés");
             $this->assertStringNotContainsString($clair, (string) $ligne->ct);
         }
@@ -70,7 +70,7 @@ class IdentiteOpaqueTest extends TestCase
         // Contre-épreuve : avec la clé de clinique (que le relais n'a pas), le RCCM est bien là. L'opacité ne vient donc pas d'une enveloppe vide.
         $brut = base64_decode($ligne->ct, true);
         $clair = openssl_decrypt(substr($brut, 0, -16), 'aes-256-gcm', $cle, OPENSSL_RAW_DATA, base64_decode($ligne->nonce, true), substr($brut, -16), "{$ligne->id}|mere|journal|1");
-        $this->assertStringContainsString('M02-020', (string) $clair);
+        $this->assertStringContainsString('2016-B-268', (string) $clair);
     }
 
     public function test_une_enveloppe_alteree_est_refusee_par_son_authentification_et_le_relais_ne_la_dechiffre_pas(): void

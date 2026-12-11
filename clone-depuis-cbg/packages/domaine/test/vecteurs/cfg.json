@@ -239,7 +239,7 @@
    "telephoneRdv": "01 95 44 51 51",
    "email": "cliniquenassiera@gmail.com",
    "ifu": "3201642748214",
-   "rccm": "NAT/2021/M02-020",
+   "rccm": "RB/NAT/2016-B-268",
    "autorisationExercice": null,
    "autorisationExerciceMotif": "Non applicable — l’inscription à l’ordre suffit depuis la loi 2025-1 de juin 2026. L’autorisation d’exercice n’est plus imprimée sur les états.",
    "devise": "FCFA",
@@ -1068,7 +1068,7 @@
    "telephones": "01 95 44 51 51 / 01 66 43 28 20",
    "email": "cliniquenassiera@gmail.com",
    "ifu": "3201642748214",
-   "rccm": "NAT/2021/M02-020",
+   "rccm": "RB/NAT/2016-B-268",
    "autorisation": "",
    "doubleLogo": true,
    "piedPage": true,
@@ -1090,7 +1090,7 @@
   "notes": [
    "Les états produits par le prototype reprennent déjà fidèlement l’entête réelle relevée sur les documents de la clinique."
   ],
-  "apercu": "CLINIQUE NASSIERA TOO SARLBP : 507 NATITINGOU (Rép. du Bénin) TÉL. : 01 95 44 51 51 / 01 66 43 28 20AUTORISATION D’OUVERTURE N° 066/MS/DC/SGM/CJ/DNSP/SRS/SA/058SGG20/N°20 du 02/07/2020IFU : 3201642748214 RCCM : NAT/2021/M02-020E-mail : cliniquenassiera@gmail.com— corps du document —CLINIQUE NASSIERA TOO SARL — IFU 3201642748214 — RCCM NAT/2021/M02-020 · Document généré par BICHIASI Cezoune Sichovian le 01/11/2026 à 18h32 · Réf. CNT-XXXXXXXX-0001",
+  "apercu": "CLINIQUE NASSIERA TOO SARLBP : 507 NATITINGOU (Rép. du Bénin) TÉL. : 01 95 44 51 51 / 01 66 43 28 20AUTORISATION D’OUVERTURE N° 066/MS/DC/SGM/CJ/DNSP/SRS/SA/058SGG20/N°20 du 02/07/2020IFU : 3201642748214 RCCM : RB/NAT/2016-B-268E-mail : cliniquenassiera@gmail.com— corps du document —CLINIQUE NASSIERA TOO SARL — IFU 3201642748214 — RCCM RB/NAT/2016-B-268 · Document généré par BICHIASI Cezoune Sichovian le 01/11/2026 à 18h32 · Réf. CNT-XXXXXXXX-0001",
   "ressources": [
    "Logo principalUtilisé sur tous les états et dans l’applicationÀ fournir",
    "Logo monochromePour les impressions en noir et blancÀ fournir",
@@ -1108,7 +1108,7 @@
      "nom": "TACHEDI Arialu"
     }
    ],
-   "texte": "Ce document illustre le gabarit officiel appliqué automatiquement à l’ensemble des états produits par le système : factures normalisées, ordonnances, bulletins de paie, bons de commande et de sortie, résultats de laboratoire, états comptables et rapports de direction.MentionValeurDénominationCLINIQUE NASSIERA TOO SARLAdresse postaleBP : 507 NATITINGOU (Rép. du Bénin)Téléphones01 95 44 51 51 / 01 66 43 28 20Adresse électroniquecliniquenassiera@gmail.comAutorisation d’ouvertureIFU3201642748214RCCMNAT/2021/M02-020"
+   "texte": "Ce document illustre le gabarit officiel appliqué automatiquement à l’ensemble des états produits par le système : factures normalisées, ordonnances, bulletins de paie, bons de commande et de sortie, résultats de laboratoire, états comptables et rapports de direction.MentionValeurDénominationCLINIQUE NASSIERA TOO SARLAdresse postaleBP : 507 NATITINGOU (Rép. du Bénin)Téléphones01 95 44 51 51 / 01 66 43 28 20Adresse électroniquecliniquenassiera@gmail.comAutorisation d’ouvertureIFU3201642748214RCCMRB/NAT/2016-B-268"
   },
   "enregistrement": {
    "toasts": [
@@ -2884,7 +2884,7 @@
    [
     "RCCM imprimé",
     "1",
-    "NAT/2021/M02-020"
+    "RB/NAT/2016-B-268"
    ],
    [
     "Autorisation d’ouverture",
@@ -2901,10 +2901,10 @@
    "Les pièces émises AVANT l’unification portent d’autres identités — trois IFU, trois RCCM et deux autorisations relevés sur les 37 documents collectés (certificats médico-légaux, rapport médical, comptes rendus de laboratoire et d’imagerie). Ces pièces restent valables et documentées par leurs scans dans docs/ ; elles ne sont simplement plus reproduites. Un document ancien qui diverge du présent en-tête n’est donc pas un faux."
   ],
   "grille": [
-   "IFU imprimé13201642748214RCCM imprimé1NAT/2021/M02-020Autorisation d’ouverture1États alimentésTous",
+   "IFU imprimé13201642748214RCCM imprimé1RB/NAT/2016-B-268Autorisation d’ouverture1États alimentésTous",
    ""
   ],
-  "texte": "IFU imprimé13201642748214RCCM imprimé1NAT/2021/M02-020Autorisation d’ouverture1États alimentésTousIdentité légale imprimée sur chaque étatDénominationCLINIQUE NASSIERA TOO SARL — Devise de l’établissementVotre santé, notre raison de vivreAdresseQuartier Tchirimina, Natitingou · BP : 507 NATITINGOU (Rép. du Bénin)Téléphones01 95 44 51 51 / 01 66 43 28 20Ligne rendez-vous01 95 44 51 51Courrielcliniquenassiera@gmail.comIFU3201642748214RCCMNAT/2021/M02-020Autorisation d’ouvertureAutorisation d’exerciceNon imprimée — Non applicable — l’inscription à l’ordre suffit depuis la loi 2025-1 de juin 2026. L’autorisation d’exercice n’est plus imprimée sur les états.Les pièces émises AVANT l’unification portent d’autres identités — trois IFU, trois RCCM et deux autorisations relevés sur les 37 documents collectés (certificats médico-légaux, rapport médical, comptes rendus de laboratoire et d’imagerie). Ces pièces restent valables et documentées par leurs scans dans docs/ ; elles ne sont simplement plus reproduites. Un document ancien qui diverge du présent en-tête n’est donc pas un faux."
+  "texte": "IFU imprimé13201642748214RCCM imprimé1RB/NAT/2016-B-268Autorisation d’ouverture1États alimentésTousIdentité légale imprimée sur chaque étatDénominationCLINIQUE NASSIERA TOO SARL — Devise de l’établissementVotre santé, notre raison de vivreAdresseQuartier Tchirimina, Natitingou · BP : 507 NATITINGOU (Rép. du Bénin)Téléphones01 95 44 51 51 / 01 66 43 28 20Ligne rendez-vous01 95 44 51 51Courrielcliniquenassiera@gmail.comIFU3201642748214RCCMRB/NAT/2016-B-268Autorisation d’ouvertureAutorisation d’exerciceNon imprimée — Non applicable — l’inscription à l’ordre suffit depuis la loi 2025-1 de juin 2026. L’autorisation d’exercice n’est plus imprimée sur les états.Les pièces émises AVANT l’unification portent d’autres identités — trois IFU, trois RCCM et deux autorisations relevés sur les 37 documents collectés (certificats médico-légaux, rapport médical, comptes rendus de laboratoire et d’imagerie). Ces pièces restent valables et documentées par leurs scans dans docs/ ; elles ne sont simplement plus reproduites. Un document ancien qui diverge du présent en-tête n’est donc pas un faux."
  },
  "typesPiece": {
   "kpis": [

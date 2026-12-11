@@ -497,7 +497,7 @@ void main() {
     await _poste(t, 'cfg-fiscalite');
     await _png(t, 'admin-12-fiscalite', {
       'IFU': find.textContaining('3201642748214'),
-      'RCCM': find.textContaining('NAT/2021/M02-020'),
+      'RCCM': find.textContaining('RB/NAT/2016-B-268'),
     });
   });
 

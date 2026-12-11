@@ -173,7 +173,7 @@ void main() {
         expect(sp(accTexteSansBalises(accFaq[i].r)), sp(faq[i]['r']));
       }
       expect([for (final l in a['apropos'] as List) (l as List)[1]],
-          ['Prototype v1.0 — août 2026', 'Non renseigné', 'CLINIQUE NASSIERA TOO SARL', '3201642748214', 'NAT/2021/M02-020']);
+          ['Prototype v1.0 — août 2026', 'Non renseigné', 'CLINIQUE NASSIERA TOO SARL', '3201642748214', 'RB/NAT/2016-B-268']);
       expect(accEditeur['version'], 'Prototype v1.0 — août 2026');
       // 24/11/2026 (Direction : « saisir à l'installation », pas dans le dépôt public) : la GRAINE de l'identité de l'éditeur est VIDE ; rien n'est dit « Non renseigné », l'écran dit « seront saisies à l'installation ».
       for (final s in [accEditeurAuteurSemence, accEditeurFonctionSemence, accEditeurEmailsSemence, accEditeurTelephoneSemence, accEditeurHorairesSemence]) {

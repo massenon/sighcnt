@@ -823,7 +823,7 @@ Règle : chaque ligne se coche « conforme » ou « écart » avec une capture. 
 - [ ] Les vérifications de chiffrement de 5.1.
 - [ ] Mettre la mère hors réseau : le poste continue de travailler. Rebrancher : la synchronisation reprend.
 - [ ] Sauvegarde de la clé de chiffrement faite et rangée.
-- [ ] Identité imprimée : le RCCM affiché est `NAT/2021/M02-020` (version 2, effet 16/11/2026) ; l'ancien numéro reste sur les pièces datées d'avant. Sur un poste déjà installé avant le lot IDENT-MIG, la migration automatique au démarrage pose la version 2 sans écraser la version 1. Sur un fileul rattaché, rien ne migre : l'identité vient de la mère.
+- [ ] Identité imprimée : le RCCM affiché est `RB/NAT/2016-B-268` (version 2, effet 16/11/2026) ; l'ancien numéro reste sur les pièces datées d'avant. Sur un poste déjà installé avant le lot IDENT-MIG, la migration automatique au démarrage pose la version 2 sans écraser la version 1. Sur un fileul rattaché, rien ne migre : l'identité vient de la mère.
 
 **Scénarios par rôle** (identifiants de `packages/rbac/data/rbac.json` ; adaptez aux comptes réellement créés)
 
