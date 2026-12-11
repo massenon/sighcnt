@@ -1,0 +1,153 @@
+{
+  "identite": {
+    "nom": "CLINIQUE NASSIERA TOO SARL",
+    "telephoneRdv": "01 95 44 51 51"
+  },
+  "auto": {
+    "du": true,
+    "jour": "2026-12-02",
+    "executeLe": 1796243502414,
+    "candidats": 2,
+    "deposes": {
+      "rappel_rdv": 1,
+      "anniversaire": 0
+    },
+    "dejaFaits": 0,
+    "refus": {
+      "SMS_CONSENTEMENT_REFUSE": 1
+    },
+    "plafondAtteint": false
+  },
+  "gabarit_rdv": {
+    "modele": "Bonjour {{nom}}, nous vous rappelons votre rendez-vous à {{clinique}} le {{rdv}}. Pour toute modification, appelez le {{telephone}}.",
+    "texte": "Bonjour, nous vous rappelons votre rendez-vous à CLINIQUE NASSIERA TOO SARL le 03/12/2026 à 14h30. Pour toute modification, appelez le 01 95 44 51 51.",
+    "nomRetire": true,
+    "refus": null
+  },
+  "manuel": {
+    "depose": true,
+    "id": "sms-567cd1e4a6cff8fe0a17f5a9",
+    "statut": "en_attente"
+  },
+  "resultat_disponible": {
+    "modele": "Bonjour {{nom}}, votre résultat est disponible à {{clinique}}. Vous pouvez le retirer aux heures d’ouverture.",
+    "refus": "SMS_CONTENU_MEDICAL",
+    "motif": "Le texte contient un mot interdit dans un SMS (« resultat ») : un SMS ne porte aucun contenu médical."
+  },
+  "resultat_refus_mere": {
+    "code": "SMS_CONTENU_MEDICAL",
+    "motif": "Le texte contient un mot interdit dans un SMS (« resultat ») : un SMS ne porte aucun contenu médical."
+  },
+  "relais_file_avant_cron": [
+    {
+      "uid": "sms-a-ac924fc9f51fb6cbc3e6ceab",
+      "statut": "en_attente",
+      "tentatives": 0,
+      "ln": 14,
+      "lt": 150
+    },
+    {
+      "uid": "sms-567cd1e4a6cff8fe0a17f5a9",
+      "statut": "en_attente",
+      "tentatives": 0,
+      "ln": 14,
+      "lt": 150
+    }
+  ],
+  "cron": "\u001b[32mSMS : 2 envoyÃ©(s), 0 Ã©chec(s) Ã  rÃ©essayer, 0 abandon(s), 0 expirÃ©(s), 0 ligne(s) purgÃ©e(s).\u001b[39m",
+  "passerelle_recu": [
+    {
+      "chemin": "/sms",
+      "methode": "POST",
+      "auth": "Bearer cle-essai-locale",
+      "corps": {
+        "to": "+2290100000001",
+        "text": "Bonjour, nous vous rappelons votre rendez-vous à CLINIQUE NASSIERA TOO SARL le 03/12/2026 à 09h00. Pour toute modification, appelez le 01 95 44 51 51.",
+        "from": "CNT"
+      }
+    },
+    {
+      "chemin": "/sms",
+      "methode": "POST",
+      "auth": "Bearer cle-essai-locale",
+      "corps": {
+        "to": "+2290100000001",
+        "text": "Bonjour, nous vous rappelons votre rendez-vous à CLINIQUE NASSIERA TOO SARL le 03/12/2026 à 14h30. Pour toute modification, appelez le 01 95 44 51 51.",
+        "from": "CNT"
+      }
+    }
+  ],
+  "journal_mere": [
+    {
+      "id": "sms-a-ac924fc9f51fb6cbc3e6ceab",
+      "numero_masque": "+229 •••••••• 01",
+      "longueur": 150,
+      "modele": "Envoi automatique : rappel_rdv",
+      "auteur": "automatique",
+      "essai": false,
+      "occasion": "rappel_rdv",
+      "patient_id": "P-OUI",
+      "depose_le": 1796243501732,
+      "tentatives": 1,
+      "statut": "envoye",
+      "envoye_le": 1796243505755
+    },
+    {
+      "id": "sms-567cd1e4a6cff8fe0a17f5a9",
+      "numero_masque": "+229 •••••••• 01",
+      "longueur": 150,
+      "modele": "Rappel de rendez-vous",
+      "auteur": "U-1",
+      "essai": false,
+      "occasion": "manuel",
+      "patient_id": "P-OUI",
+      "depose_le": 1796243502442,
+      "tentatives": 1,
+      "statut": "envoye",
+      "envoye_le": 1796243505755
+    }
+  ],
+  "relais_file_apres_cron": [
+    {
+      "uid": "sms-a-ac924fc9f51fb6cbc3e6ceab",
+      "statut": "envoye",
+      "tentatives": 1,
+      "numero": null,
+      "texte": null
+    },
+    {
+      "uid": "sms-567cd1e4a6cff8fe0a17f5a9",
+      "statut": "envoye",
+      "tentatives": 1,
+      "numero": null,
+      "texte": null
+    }
+  ],
+  "relais_audit": [
+    {
+      "acteur": "mere",
+      "action": "acces_cle_publiee",
+      "detail": "empreinte 50CA-C126-D54E-B817"
+    },
+    {
+      "acteur": "sms",
+      "action": "sms_depose",
+      "detail": "sms-a-ac924fc9f51fb6cbc3e6ceab longueur=150"
+    },
+    {
+      "acteur": "sms",
+      "action": "sms_depose",
+      "detail": "sms-567cd1e4a6cff8fe0a17f5a9 longueur=150"
+    },
+    {
+      "acteur": "sms",
+      "action": "sms_envoye",
+      "detail": "sms-a-ac924fc9f51fb6cbc3e6ceab pilote=http longueur=150"
+    },
+    {
+      "acteur": "sms",
+      "action": "sms_envoye",
+      "detail": "sms-567cd1e4a6cff8fe0a17f5a9 pilote=http longueur=150"
+    }
+  ]
+}

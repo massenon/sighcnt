@@ -1,0 +1,356 @@
+{
+ "nom": "relais-05-tableau",
+ "ecran": "/panneau",
+ "role": "superadmin",
+ "taille": [
+  1440,
+  1300
+ ],
+ "echelle": 2,
+ "largeurReference": 1440,
+ "boutons": [
+  {
+   "libelle": "Tableau de bord du relais",
+   "rect": [
+    12,
+    177.5,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Tableau de bord de la clinique",
+   "rect": [
+    12,
+    213.5,
+    246.4,
+    48.4
+   ]
+  },
+  {
+   "libelle": "Synchronisation",
+   "rect": [
+    12,
+    261.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Alertes et notifications",
+   "rect": [
+    12,
+    297.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Appareils",
+   "rect": [
+    12,
+    367.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Boîtes aux lettres",
+   "rect": [
+    12,
+    403.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Codes d’appairage",
+   "rect": [
+    12,
+    439.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Indicateurs reçus",
+   "rect": [
+    12,
+    475.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Consultation des copies",
+   "rect": [
+    12,
+    511.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Journal d’audit du relais",
+   "rect": [
+    12,
+    580.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Comptes superadmin",
+   "rect": [
+    12,
+    616.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Double authentification",
+   "rect": [
+    12,
+    652.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Preuve d’opacité",
+   "rect": [
+    12,
+    688.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Paramètres du relais",
+   "rect": [
+    12,
+    758.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Hébergement",
+   "rect": [
+    12,
+    794.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Sauvegarde du relais",
+   "rect": [
+    12,
+    830.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Se déconnecter",
+   "rect": [
+    16,
+    1207,
+    238.4,
+    44
+   ]
+  }
+ ],
+ "cles": {
+  "carte:Tableau de bord du relais": [
+   306,
+   90,
+   1102,
+   30
+  ],
+  "carte:MÈRE": [
+   306,
+   275.6,
+   263.5,
+   166.4
+  ],
+  "carte:APPAREILS ACTIFS": [
+   585.5,
+   275.6,
+   263.5,
+   166.4
+  ],
+  "carte:APPAREILS EN RETARD": [
+   865,
+   275.6,
+   263.5,
+   166.4
+  ],
+  "carte:ÉCHECS DE DÉPÔT": [
+   1144.5,
+   275.6,
+   263.5,
+   166.4
+  ],
+  "carte:ENVELOPPES STOCKÉES": [
+   306,
+   458,
+   263.5,
+   166.4
+  ],
+  "carte:ALERTES": [
+   585.5,
+   458,
+   263.5,
+   166.4
+  ],
+  "carte:DERNIÈRES ALERTES": [
+   306,
+   640.4,
+   1102,
+   172.2
+  ],
+  "carte:VOLUMES PAR SENS": [
+   306,
+   828.6,
+   1102,
+   263.8
+  ],
+  "puce:En ligne": [
+   330.8,
+   330.6,
+   79.1,
+   26.6
+  ],
+  "col:Quand": [
+   331.6,
+   696.2,
+   276.3,
+   45.4
+  ],
+  "col:Alerte": [
+   607.9,
+   696.2,
+   393.9,
+   45.4
+  ],
+  "col:Durée": [
+   1001.8,
+   696.2,
+   380.6,
+   45.4
+  ],
+  "col:Sens": [
+   331.6,
+   884.4,
+   618.4,
+   45.4
+  ],
+  "col:Enveloppes": [
+   950,
+   884.4,
+   227.1,
+   45.4
+  ],
+  "col:Taille (Ko)": [
+   1177.1,
+   884.4,
+   205.3,
+   45.4
+  ],
+  "col:Indicateur": [
+   331.6,
+   1164.2,
+   117.7,
+   45.4
+  ],
+  "col:Valeur": [
+   449.3,
+   1164.2,
+   933.1,
+   45.4
+  ],
+  "ligne:1:DERNIÈRES ALERTES": [
+   331.6,
+   741.6,
+   1050.8,
+   45.4
+  ],
+  "ligne:1:VOLUMES PAR SENS": [
+   331.6,
+   929.8,
+   1050.8,
+   45.8
+  ],
+  "ligne:2:VOLUMES PAR SENS": [
+   331.6,
+   975.6,
+   1050.8,
+   45.8
+  ],
+  "ligne:3:VOLUMES PAR SENS": [
+   331.6,
+   1021.4,
+   1050.8,
+   45.4
+  ],
+  "ligne:1:INDICATEURS DE LA CLINIQUE": [
+   331.6,
+   1209.6,
+   1050.8,
+   45.8
+  ],
+  "ligne:2:INDICATEURS DE LA CLINIQUE": [
+   331.6,
+   1255.4,
+   1050.8,
+   45.8
+  ],
+  "note:Le relais lève une alerte « battement » si la mère": [
+   306,
+   181,
+   1102,
+   70.6
+  ],
+  "valeur:2": [
+   610.3,
+   330.6,
+   213.9,
+   33.6
+  ],
+  "valeur:0": [
+   889.8,
+   330.6,
+   213.9,
+   33.6
+  ],
+  "valeur:36": [
+   330.8,
+   513,
+   213.9,
+   33.6
+  ],
+  "valeur:1": [
+   610.3,
+   513,
+   213.9,
+   33.6
+  ],
+  "barre": [
+   0,
+   0,
+   272,
+   1300
+  ],
+  "entete": [
+   306,
+   90,
+   1102,
+   161.6
+  ]
+ },
+ "infobulles": [],
+ "onglets": []
+}

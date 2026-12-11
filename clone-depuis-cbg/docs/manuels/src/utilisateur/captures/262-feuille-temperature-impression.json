@@ -1,0 +1,987 @@
+{
+ "nom": "262-feuille-temperature-impression",
+ "ecran": "m3-feuille-temperature",
+ "role": "admin",
+ "taille": [
+  1440.0,
+  1800.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Nouveau relevé",
+   "rect": [
+    845.0,
+    114.0,
+    160.1,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer la feuille",
+   "rect": [
+    1017.1,
+    112.0,
+    178.2,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Imprimer le tableau",
+   "rect": [
+    1207.2,
+    112.0,
+    187.8,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Colonnes",
+   "rect": [
+    907.1,
+    866.0,
+    102.3,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Exporter",
+   "rect": [
+    1017.3,
+    866.0,
+    97.1,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Page précédente",
+   "rect": [
+    1256.1,
+    1711.0,
+    38.0,
+    30.0
+   ]
+  },
+  {
+   "libelle": "1",
+   "rect": [
+    1298.1,
+    1712.0,
+    25.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "2",
+   "rect": [
+    1327.4,
+    1711.0,
+    29.6,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Page suivante",
+   "rect": [
+    1361.0,
+    1711.0,
+    38.0,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Fermer",
+   "rect": [
+    884.9,
+    1734.0,
+    79.1,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Enregistrer en PDF",
+   "rect": [
+    972.0,
+    1734.0,
+    183.5,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "rect": [
+    1163.5,
+    1734.0,
+    112.5,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Archiver ce relevé",
+   "icone": true,
+   "rect": [
+    1367.0,
+    978.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver ce relevé",
+   "icone": true,
+   "rect": [
+    1367.0,
+    1039.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver ce relevé",
+   "icone": true,
+   "rect": [
+    1367.0,
+    1100.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver ce relevé",
+   "icone": true,
+   "rect": [
+    1367.0,
+    1161.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver ce relevé",
+   "icone": true,
+   "rect": [
+    1367.0,
+    1222.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver ce relevé",
+   "icone": true,
+   "rect": [
+    1367.0,
+    1283.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver ce relevé",
+   "icone": true,
+   "rect": [
+    1367.0,
+    1344.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver ce relevé",
+   "icone": true,
+   "rect": [
+    1367.0,
+    1405.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver ce relevé",
+   "icone": true,
+   "rect": [
+    1367.0,
+    1466.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver ce relevé",
+   "icone": true,
+   "rect": [
+    1367.0,
+    1527.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver ce relevé",
+   "icone": true,
+   "rect": [
+    1367.0,
+    1588.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver ce relevé",
+   "icone": true,
+   "rect": [
+    1367.0,
+    1649.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Fermer",
+   "icone": true,
+   "rect": [
+    1240.0,
+    64.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    988.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    1049.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    1110.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    1171.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    1232.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    1293.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    1354.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    1415.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    1476.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    1537.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    1598.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    1659.0,
+    16.0,
+    16.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   1800.0
+  ],
+  "affichage:contraste": [
+   0.0,
+   0.0,
+   1440.0,
+   1800.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   1800.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   781.2,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   821.2,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-caisse": [
+   865.2,
+   10.0,
+   151.4,
+   36.0
+  ],
+  "pastille-sync": [
+   1024.6,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1130.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1155.0,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1170.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-profil": [
+   1216.0,
+   0.0,
+   212.0,
+   56.0
+  ],
+  "nom-courant": [
+   1262.0,
+   14.5,
+   144.0,
+   14.0
+  ],
+  "role-courant": [
+   1262.0,
+   28.5,
+   122.8,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   83.1,
+   36.0
+  ],
+  "domaine-Soins": [
+   91.1,
+   60.0,
+   71.3,
+   36.0
+  ],
+  "domaine-Examens": [
+   162.4,
+   60.0,
+   93.0,
+   36.0
+  ],
+  "domaine-Hospitalisation": [
+   255.4,
+   60.0,
+   130.8,
+   36.0
+  ],
+  "domaine-Maternité": [
+   386.2,
+   60.0,
+   96.4,
+   36.0
+  ],
+  "domaine-Logistique": [
+   482.6,
+   60.0,
+   101.7,
+   36.0
+  ],
+  "domaine-Caisse": [
+   584.3,
+   60.0,
+   78.7,
+   36.0
+  ],
+  "domaine-Compta": [
+   663.0,
+   60.0,
+   85.5,
+   36.0
+  ],
+  "domaine-Assurance": [
+   748.5,
+   60.0,
+   103.0,
+   36.0
+  ],
+  "domaine-RH": [
+   851.5,
+   60.0,
+   54.9,
+   36.0
+  ],
+  "domaine-Administration": [
+   906.4,
+   60.0,
+   127.2,
+   36.0
+  ],
+  "domaine-Système": [
+   1033.7,
+   60.0,
+   90.7,
+   36.0
+  ],
+  "domaine-Poste mère": [
+   1124.3,
+   60.0,
+   133.1,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   1257.4,
+   60.0,
+   87.4,
+   36.0
+  ],
+  "raccourci-Assistant": [
+   1361.8,
+   60.0,
+   107.0,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "m3-feuille-temperature|fileul": [
+   0.0,
+   96.0,
+   1440.0,
+   1675.0
+  ],
+  "kit:carte-corps": [
+   25.0,
+   70.0,
+   1390.0,
+   100.0
+  ],
+  "kit:formulaire": [
+   45.0,
+   90.0,
+   512.0,
+   60.0
+  ],
+  "kit:champ:admissionId": [
+   45.0,
+   90.0,
+   512.0,
+   60.0
+  ],
+  "kit:carte-entete": [
+   25.0,
+   188.0,
+   1390.0,
+   49.0
+  ],
+  "kit:carte-titre": [
+   45.0,
+   202.0,
+   1350.0,
+   20.0
+  ],
+  "graphique:en courbes": [
+   45.0,
+   552.0,
+   646.0,
+   218.8
+  ],
+  "kit:tableau": [
+   24.0,
+   849.0,
+   1392.0,
+   905.0
+  ],
+  "kit:tableau-barre": [
+   25.0,
+   850.0,
+   1390.0,
+   63.0
+  ],
+  "kit:tableau-table": [
+   25.0,
+   913.0,
+   1390.0,
+   785.0
+  ],
+  "kit:tableau-entete": [
+   65.0,
+   921.0,
+   103.4,
+   37.0
+  ],
+  "temperature:alerte:RELxmvvgxhq7x15gm": [
+   1144.2,
+   986.0,
+   149.1,
+   20.0
+  ],
+  "kit:tableau-ligne": [
+   1332.3,
+   968.0,
+   82.7,
+   57.0
+  ],
+  "temperature:alerte:RELxmvvgxhq7edj40": [
+   1144.2,
+   1108.0,
+   149.1,
+   20.0
+  ],
+  "temperature:alerte:RELxmvvgxhq7j4qbs": [
+   1144.2,
+   1161.0,
+   176.1,
+   36.0
+  ],
+  "temperature:alerte:RELxmvvgxhq7azrgc": [
+   1144.2,
+   1230.0,
+   89.1,
+   20.0
+  ],
+  "temperature:alerte:RELxmvvgxhq7724it": [
+   1144.2,
+   1413.0,
+   149.1,
+   20.0
+  ],
+  "temperature:alerte:RELxmvvgxhq7ai8x0": [
+   1144.2,
+   1474.0,
+   46.3,
+   20.0
+  ],
+  "temperature:alerte:RELxmvvgxhq7higfe": [
+   1144.2,
+   1596.0,
+   46.3,
+   20.0
+  ],
+  "kit:tableau-pied": [
+   25.0,
+   1698.0,
+   1390.0,
+   55.0
+  ],
+  "pied-legal": [
+   0.0,
+   1771.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   1778.0,
+   1392.0,
+   16.0
+  ],
+  "kit:modale-panneau": [
+   144.0,
+   48.0,
+   1152.0,
+   1736.0
+  ],
+  "kit:modale-entete": [
+   144.0,
+   48.0,
+   1152.0,
+   75.0
+  ],
+  "kit:modale-titre": [
+   164.0,
+   64.0,
+   216.0,
+   24.0
+  ],
+  "kit:modale-corps": [
+   144.0,
+   123.0,
+   1152.0,
+   1598.0
+  ],
+  "impression:a4": [
+   323.1,
+   155.0,
+   793.7,
+   1829.6
+  ],
+  "impression:entete": [
+   368.5,
+   200.4,
+   703.0,
+   90.0
+  ],
+  "impression:entete:nom": [
+   557.8,
+   200.4,
+   324.4,
+   28.0
+  ],
+  "impression:entete:ifu-rccm": [
+   603.8,
+   242.4,
+   232.3,
+   12.0
+  ],
+  "impression:titre": [
+   616.7,
+   306.4,
+   206.6,
+   23.0
+  ],
+  "kit:modale-pied": [
+   144.0,
+   1721.0,
+   1152.0,
+   63.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    781.2,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    821.2,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Ouvrir ma caisse",
+   "rect": [
+    865.2,
+    10.0,
+    151.4,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1024.6,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1130.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Notifications : aucune alerte en attente",
+   "rect": [
+    1170.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1216.0,
+    0.0,
+    212.0,
+    56.0
+   ]
+  },
+  {
+   "message": "Déplier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  },
+  {
+   "message": "Constantes",
+   "rect": [
+    214.5,
+    862.0,
+    200.0,
+    38.0
+   ]
+  },
+  {
+   "message": "Archiver ce relevé",
+   "rect": [
+    1367.0,
+    978.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver ce relevé",
+   "rect": [
+    1367.0,
+    1039.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver ce relevé",
+   "rect": [
+    1367.0,
+    1100.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver ce relevé",
+   "rect": [
+    1367.0,
+    1161.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver ce relevé",
+   "rect": [
+    1367.0,
+    1222.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver ce relevé",
+   "rect": [
+    1367.0,
+    1283.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver ce relevé",
+   "rect": [
+    1367.0,
+    1344.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver ce relevé",
+   "rect": [
+    1367.0,
+    1405.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver ce relevé",
+   "rect": [
+    1367.0,
+    1466.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver ce relevé",
+   "rect": [
+    1367.0,
+    1527.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver ce relevé",
+   "rect": [
+    1367.0,
+    1588.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver ce relevé",
+   "rect": [
+    1367.0,
+    1649.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Fermer",
+   "rect": [
+    1240.0,
+    64.0,
+    36.0,
+    36.0
+   ]
+  }
+ ],
+ "onglets": []
+}

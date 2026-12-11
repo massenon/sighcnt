@@ -1,0 +1,455 @@
+{
+ "nom": "chirurgien--236-bloc-dossier",
+ "ecran": "m3-bloc-dossier",
+ "role": "chirurgien",
+ "taille": [
+  1440.0,
+  1000.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Admissions",
+   "rect": [
+    795.9,
+    137.0,
+    134.0,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Mon service (poste de soins)",
+   "rect": [
+    937.8,
+    137.0,
+    255.1,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Programmation du bloc",
+   "rect": [
+    1200.9,
+    137.0,
+    215.1,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Colonnes",
+   "rect": [
+    1202.9,
+    365.0,
+    102.3,
+    30.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   1000.0
+  ],
+  "affichage:contraste": [
+   0.0,
+   0.0,
+   1440.0,
+   1000.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   1000.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   1021.1,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   1061.1,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "pastille-sync": [
+   1105.1,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1210.5,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1235.5,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1250.5,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-profil": [
+   1296.5,
+   0.0,
+   131.5,
+   56.0
+  ],
+  "nom-courant": [
+   1342.5,
+   14.5,
+   63.5,
+   14.0
+  ],
+  "role-courant": [
+   1342.5,
+   28.5,
+   54.2,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   83.1,
+   36.0
+  ],
+  "domaine-Soins": [
+   91.1,
+   60.0,
+   71.3,
+   36.0
+  ],
+  "domaine-Examens": [
+   162.4,
+   60.0,
+   93.0,
+   36.0
+  ],
+  "domaine-Hospitalisation": [
+   255.4,
+   60.0,
+   130.8,
+   36.0
+  ],
+  "domaine-Logistique": [
+   386.2,
+   60.0,
+   101.7,
+   36.0
+  ],
+  "domaine-RH": [
+   488.0,
+   60.0,
+   54.9,
+   36.0
+  ],
+  "domaine-Administration": [
+   542.9,
+   60.0,
+   127.2,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   670.1,
+   60.0,
+   87.4,
+   36.0
+  ],
+  "raccourci-Assistant": [
+   774.5,
+   60.0,
+   107.0,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "m3-bloc-dossier|fileul": [
+   0.0,
+   96.0,
+   1440.0,
+   875.0
+  ],
+  "fil-ariane": [
+   24.0,
+   112.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   112.0,
+   43.6,
+   17.0
+  ],
+  "fil-lien:2": [
+   202.8,
+   112.0,
+   169.1,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   137.0,
+   182.5,
+   28.0
+  ],
+  "heros:m3-bloc-dossier:m3-admissions": [
+   795.9,
+   137.0,
+   134.0,
+   38.0
+  ],
+  "heros:m3-bloc-dossier:m3-poste-soins": [
+   937.8,
+   137.0,
+   255.1,
+   38.0
+  ],
+  "heros:m3-bloc-dossier:m3-bloc-programmation": [
+   1200.9,
+   137.0,
+   215.1,
+   38.0
+  ],
+  "fiche-selecteur": [
+   24.0,
+   246.0,
+   1392.0,
+   367.0
+  ],
+  "kit:kpi": [
+   24.0,
+   246.0,
+   339.0,
+   86.0
+  ],
+  "kit:kpi-libelle": [
+   41.0,
+   263.0,
+   82.8,
+   16.0
+  ],
+  "kit:kpi-valeur": [
+   41.0,
+   283.0,
+   14.9,
+   32.0
+  ],
+  "kit:kpi-pastille": [
+   310.0,
+   263.0,
+   36.0,
+   36.0
+  ],
+  "kit:tableau": [
+   24.0,
+   348.0,
+   1392.0,
+   265.0
+  ],
+  "kit:tableau-barre": [
+   25.0,
+   349.0,
+   1390.0,
+   63.0
+  ],
+  "kit:tableau-recherche": [
+   225.0,
+   361.0,
+   207.9,
+   38.0
+  ],
+  "kit:tableau-table": [
+   25.0,
+   412.0,
+   1390.0,
+   159.0
+  ],
+  "kit:tableau-entete": [
+   25.0,
+   412.0,
+   175.9,
+   37.0
+  ],
+  "kit:tableau-ligne": [
+   25.0,
+   450.5,
+   175.9,
+   58.0
+  ],
+  "kit:tableau-pied": [
+   25.0,
+   571.0,
+   1390.0,
+   41.0
+  ],
+  "pied-legal": [
+   0.0,
+   971.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   978.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    1021.1,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    1061.1,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1105.1,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1210.5,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Notifications : aucune alerte en attente",
+   "rect": [
+    1250.5,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1296.5,
+    0.0,
+    131.5,
+    56.0
+   ]
+  },
+  {
+   "message": "Déplier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  },
+  {
+   "message": "Date",
+   "rect": [
+    441.0,
+    361.0,
+    200.0,
+    38.0
+   ]
+  },
+  {
+   "message": "Salle",
+   "rect": [
+    649.0,
+    361.0,
+    144.0,
+    38.0
+   ]
+  },
+  {
+   "message": "Statut",
+   "rect": [
+    801.0,
+    361.0,
+    186.0,
+    38.0
+   ]
+  }
+ ],
+ "onglets": []
+}

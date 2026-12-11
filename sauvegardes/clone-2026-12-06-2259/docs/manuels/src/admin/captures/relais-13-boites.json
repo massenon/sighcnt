@@ -1,0 +1,344 @@
+{
+ "nom": "relais-13-boites",
+ "ecran": "/panneau/boites",
+ "role": "superadmin",
+ "taille": [
+  1440,
+  1157
+ ],
+ "echelle": 2,
+ "largeurReference": 1440,
+ "boutons": [
+  {
+   "libelle": "Tableau de bord du relais",
+   "rect": [
+    12,
+    177.5,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Tableau de bord de la clinique",
+   "rect": [
+    12,
+    213.5,
+    246.4,
+    48.4
+   ]
+  },
+  {
+   "libelle": "Synchronisation",
+   "rect": [
+    12,
+    261.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Alertes et notifications",
+   "rect": [
+    12,
+    297.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Appareils",
+   "rect": [
+    12,
+    367.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Boîtes aux lettres",
+   "rect": [
+    12,
+    403.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Codes d’appairage",
+   "rect": [
+    12,
+    439.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Indicateurs reçus",
+   "rect": [
+    12,
+    475.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Consultation des copies",
+   "rect": [
+    12,
+    511.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Journal d’audit du relais",
+   "rect": [
+    12,
+    580.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Comptes superadmin",
+   "rect": [
+    12,
+    616.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Double authentification",
+   "rect": [
+    12,
+    652.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Preuve d’opacité",
+   "rect": [
+    12,
+    688.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Paramètres du relais",
+   "rect": [
+    12,
+    758.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Hébergement",
+   "rect": [
+    12,
+    794.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Sauvegarde du relais",
+   "rect": [
+    12,
+    830.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Se déconnecter",
+   "rect": [
+    16,
+    1064.6,
+    238.4,
+    44
+   ]
+  }
+ ],
+ "cles": {
+  "carte:Boîtes aux lettres": [
+   306,
+   90,
+   1102,
+   30
+  ],
+  "carte:BOÎTES": [
+   306,
+   320.6,
+   263.5,
+   139.6
+  ],
+  "carte:VERS LES MOBILES ET LES POSTES (EN ATTENTE)": [
+   585.5,
+   320.6,
+   263.5,
+   139.6
+  ],
+  "carte:DEPUIS LES MOBILES ET LES POSTES (EN ATTENTE)": [
+   865,
+   320.6,
+   263.5,
+   139.6
+  ],
+  "carte:ÉCHECS DE DÉPÔT (7 J)": [
+   1144.5,
+   320.6,
+   263.5,
+   139.6
+  ],
+  "carte:JOURNAL CHIFFRÉ DE LA MÈRE": [
+   306,
+   476.2,
+   1102,
+   102.3
+  ],
+  "carte:BOÎTES PAR APPAREIL": [
+   306,
+   594.5,
+   1102,
+   514.6
+  ],
+  "champ:Type d’appareil": [
+   330.8,
+   674.5,
+   142.4,
+   40
+  ],
+  "champ:": [
+   493.2,
+   673.5,
+   20,
+   20
+  ],
+  "champ:Appareils": [
+   330.8,
+   649.5,
+   142.4,
+   65
+  ],
+  "champ:Seulement en retard, silencieux ou en échec": [
+   489.2,
+   670.5,
+   327,
+   44
+  ],
+  "puce:Révoqué": [
+   448.9,
+   789.1,
+   84.7,
+   26.6
+  ],
+  "puce:À jour": [
+   448.9,
+   876.9,
+   65.6,
+   26.6
+  ],
+  "col:Appareil": [
+   331.6,
+   731.3,
+   101.3,
+   45.4
+  ],
+  "col:État": [
+   432.9,
+   731.3,
+   116.7,
+   45.4
+  ],
+  "col:Vers le mobile : publié par la mère": [
+   549.6,
+   731.3,
+   260.6,
+   45.4
+  ],
+  "col:Relevé": [
+   810.2,
+   731.3,
+   96,
+   45.4
+  ],
+  "col:Plancher": [
+   906.2,
+   731.3,
+   96,
+   45.4
+  ],
+  "col:En attente": [
+   1002.2,
+   731.3,
+   100.1,
+   45.4
+  ],
+  "col:Depuis le mobile : dernier rang reçu": [
+   1102.3,
+   731.3,
+   272.6,
+   45.4
+  ],
+  "ligne:1:BOÎTES PAR APPAREIL": [
+   331.6,
+   776.7,
+   1900.2,
+   87.8
+  ],
+  "ligne:2:BOÎTES PAR APPAREIL": [
+   331.6,
+   864.5,
+   1900.2,
+   87.4
+  ],
+  "note:Chaque boîte est une suite contiguë (appareil, sen": [
+   306,
+   203.5,
+   1102,
+   93.1
+  ],
+  "valeur:2": [
+   330.8,
+   375.6,
+   213.9,
+   33.6
+  ],
+  "valeur:11": [
+   889.8,
+   393.8,
+   213.9,
+   33.6
+  ],
+  "valeur:0": [
+   1169.3,
+   375.6,
+   213.9,
+   33.6
+  ],
+  "note:Les colonnes « mobile » valent aussi pour un poste": [
+   330.8,
+   968.7,
+   1052.4,
+   115.6
+  ],
+  "barre": [
+   0,
+   0,
+   272,
+   1157.6
+  ],
+  "entete": [
+   306,
+   90,
+   1102,
+   206.6
+  ]
+ },
+ "infobulles": [],
+ "onglets": []
+}

@@ -1,0 +1,17 @@
+{
+ "id": "m3-admissions",
+ "titre": "Admissions",
+ "libelle": "Admissions",
+ "domaine": "Hospitalisation",
+ "module": "M3",
+ "moduleLibelle": "Hospitalisation & surveillance",
+ "role": "admin",
+ "mode": "fileul",
+ "capture": true,
+ "ecransAffiches": [
+  "m3-admissions"
+ ],
+ "largeur": 1080,
+ "hauteur": 675,
+ "dureeMs": 667
+}

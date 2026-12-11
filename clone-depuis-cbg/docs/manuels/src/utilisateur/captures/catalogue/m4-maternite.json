@@ -1,0 +1,17 @@
+{
+ "id": "m4-maternite",
+ "titre": "Suivi maternité",
+ "libelle": "Suivi maternité",
+ "domaine": "Maternité",
+ "module": "M4",
+ "moduleLibelle": "Suivi & soins",
+ "role": "admin",
+ "mode": "fileul",
+ "capture": true,
+ "ecransAffiches": [
+  "m4-maternite"
+ ],
+ "largeur": 1080,
+ "hauteur": 675,
+ "dureeMs": 741
+}

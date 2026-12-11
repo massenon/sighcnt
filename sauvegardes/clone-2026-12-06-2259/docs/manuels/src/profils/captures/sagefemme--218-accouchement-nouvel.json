@@ -1,0 +1,1818 @@
+{
+ "nom": "sagefemme--218-accouchement-nouvel",
+ "ecran": "m4-accouchements",
+ "role": "sage_femme",
+ "taille": [
+  1440.0,
+  1100.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Colonnes",
+   "rect": [
+    975.7,
+    111.0,
+    102.3,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Exporter",
+   "rect": [
+    1086.0,
+    111.0,
+    97.1,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Nouveau",
+   "rect": [
+    1191.1,
+    112.0,
+    97.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Annuler",
+   "rect": [
+    965.4,
+    888.0,
+    84.1,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Créer",
+   "rect": [
+    1057.5,
+    888.0,
+    90.5,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1247.0,
+    223.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer l’état",
+   "icone": true,
+   "rect": [
+    1287.0,
+    223.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Modifier",
+   "icone": true,
+   "rect": [
+    1327.0,
+    223.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    223.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1247.0,
+    284.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer l’état",
+   "icone": true,
+   "rect": [
+    1287.0,
+    284.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Modifier",
+   "icone": true,
+   "rect": [
+    1327.0,
+    284.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    284.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1247.0,
+    345.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer l’état",
+   "icone": true,
+   "rect": [
+    1287.0,
+    345.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Modifier",
+   "icone": true,
+   "rect": [
+    1327.0,
+    345.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    345.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1247.0,
+    406.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer l’état",
+   "icone": true,
+   "rect": [
+    1287.0,
+    406.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Modifier",
+   "icone": true,
+   "rect": [
+    1327.0,
+    406.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    406.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1247.0,
+    467.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer l’état",
+   "icone": true,
+   "rect": [
+    1287.0,
+    467.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Modifier",
+   "icone": true,
+   "rect": [
+    1327.0,
+    467.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    467.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1247.0,
+    528.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer l’état",
+   "icone": true,
+   "rect": [
+    1287.0,
+    528.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Modifier",
+   "icone": true,
+   "rect": [
+    1327.0,
+    528.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    528.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1247.0,
+    589.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer l’état",
+   "icone": true,
+   "rect": [
+    1287.0,
+    589.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Modifier",
+   "icone": true,
+   "rect": [
+    1327.0,
+    589.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    589.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1247.0,
+    650.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer l’état",
+   "icone": true,
+   "rect": [
+    1287.0,
+    650.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Modifier",
+   "icone": true,
+   "rect": [
+    1327.0,
+    650.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    650.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1247.0,
+    711.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer l’état",
+   "icone": true,
+   "rect": [
+    1287.0,
+    711.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Modifier",
+   "icone": true,
+   "rect": [
+    1327.0,
+    711.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    711.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1247.0,
+    772.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer l’état",
+   "icone": true,
+   "rect": [
+    1287.0,
+    772.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Modifier",
+   "icone": true,
+   "rect": [
+    1327.0,
+    772.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    772.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1247.0,
+    833.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer l’état",
+   "icone": true,
+   "rect": [
+    1287.0,
+    833.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Modifier",
+   "icone": true,
+   "rect": [
+    1327.0,
+    833.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    833.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1247.0,
+    894.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer l’état",
+   "icone": true,
+   "rect": [
+    1287.0,
+    894.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Modifier",
+   "icone": true,
+   "rect": [
+    1327.0,
+    894.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    894.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1247.0,
+    955.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer l’état",
+   "icone": true,
+   "rect": [
+    1287.0,
+    955.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Modifier",
+   "icone": true,
+   "rect": [
+    1327.0,
+    955.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    955.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1247.0,
+    1016.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer l’état",
+   "icone": true,
+   "rect": [
+    1287.0,
+    1016.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Modifier",
+   "icone": true,
+   "rect": [
+    1327.0,
+    1016.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    1016.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1247.0,
+    1077.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer l’état",
+   "icone": true,
+   "rect": [
+    1287.0,
+    1077.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Modifier",
+   "icone": true,
+   "rect": [
+    1327.0,
+    1077.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    1077.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Fermer",
+   "icone": true,
+   "rect": [
+    1112.0,
+    64.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    233.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    294.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    355.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    416.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    477.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    538.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    599.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    660.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    721.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    782.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    843.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    904.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    965.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    1026.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    1087.0,
+    16.0,
+    16.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   1100.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   1100.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   924.6,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   964.6,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "pastille-sync": [
+   1008.6,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1114.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1139.0,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1154.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-profil": [
+   1200.0,
+   0.0,
+   228.0,
+   56.0
+  ],
+  "nom-courant": [
+   1246.0,
+   14.5,
+   160.0,
+   14.0
+  ],
+  "role-courant": [
+   1246.0,
+   28.5,
+   160.0,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   105.4,
+   36.0
+  ],
+  "domaine-Soins": [
+   113.4,
+   60.0,
+   92.2,
+   36.0
+  ],
+  "domaine-Hospitalisation": [
+   205.7,
+   60.0,
+   158.6,
+   36.0
+  ],
+  "domaine-Logistique": [
+   364.3,
+   60.0,
+   126.2,
+   36.0
+  ],
+  "domaine-RH": [
+   490.5,
+   60.0,
+   74.0,
+   36.0
+  ],
+  "domaine-Administration": [
+   564.5,
+   60.0,
+   154.7,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   719.1,
+   60.0,
+   110.2,
+   36.0
+  ],
+  "raccourci-Patients": [
+   846.3,
+   60.0,
+   99.1,
+   36.0
+  ],
+  "raccourci-Consultations": [
+   947.4,
+   60.0,
+   137.3,
+   36.0
+  ],
+  "raccourci-Assistant": [
+   1086.7,
+   60.0,
+   107.0,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "m4-accouchements|fileul": [
+   0.0,
+   96.0,
+   1440.0,
+   975.0
+  ],
+  "kit:kpi": [
+   24.0,
+   -87.0,
+   339.0,
+   106.0
+  ],
+  "kit:kpi-indice": [
+   392.0,
+   -14.0,
+   161.7,
+   16.0
+  ],
+  "kit:onglets-barre": [
+   24.0,
+   35.0,
+   1392.0,
+   43.0
+  ],
+  "kit:onglet:liste:actif": [
+   24.0,
+   35.0,
+   231.3,
+   42.0
+  ],
+  "kit:onglet:archives": [
+   255.3,
+   35.0,
+   113.5,
+   42.0
+  ],
+  "kit:tableau": [
+   24.0,
+   94.0,
+   1392.0,
+   1088.0
+  ],
+  "kit:tableau-barre": [
+   25.0,
+   95.0,
+   1390.0,
+   63.0
+  ],
+  "kit:tableau-recherche": [
+   41.0,
+   107.0,
+   255.4,
+   38.0
+  ],
+  "kit:tableau-table": [
+   25.0,
+   158.0,
+   1390.0,
+   968.0
+  ],
+  "kit:tableau-ligne": [
+   1231.0,
+   213.0,
+   184.0,
+   57.0
+  ],
+  "pied-legal": [
+   0.0,
+   1071.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   1078.0,
+   1392.0,
+   16.0
+  ],
+  "kit:modale-panneau": [
+   272.0,
+   48.0,
+   896.0,
+   890.0
+  ],
+  "kit:modale-entete": [
+   272.0,
+   48.0,
+   896.0,
+   75.0
+  ],
+  "kit:modale-titre": [
+   292.0,
+   64.0,
+   178.5,
+   24.0
+  ],
+  "kit:modale-corps": [
+   272.0,
+   123.0,
+   896.0,
+   752.0
+  ],
+  "kit:formulaire": [
+   292.0,
+   139.0,
+   856.0,
+   720.0
+  ],
+  "kit:champ:patientCode": [
+   292.0,
+   139.0,
+   856.0,
+   60.0
+  ],
+  "kit:champ:dateHeureDate": [
+   292.0,
+   215.0,
+   420.0,
+   60.0
+  ],
+  "kit:champ:dateHeureHeure": [
+   728.0,
+   215.0,
+   420.0,
+   60.0
+  ],
+  "kit:champ:type": [
+   292.0,
+   291.0,
+   420.0,
+   96.0
+  ],
+  "kit:champ:actes": [
+   728.0,
+   291.0,
+   420.0,
+   96.0
+  ],
+  "kit:champ:admissionId": [
+   292.0,
+   403.0,
+   856.0,
+   96.0
+  ],
+  "kit:champ:codePrestation": [
+   292.0,
+   515.0,
+   856.0,
+   96.0
+  ],
+  "kit:champ:duree": [
+   292.0,
+   627.0,
+   420.0,
+   60.0
+  ],
+  "kit:champ:sageFemme": [
+   728.0,
+   627.0,
+   420.0,
+   60.0
+  ],
+  "kit:champ:complications": [
+   292.0,
+   703.0,
+   420.0,
+   60.0
+  ],
+  "kit:champ:issue": [
+   728.0,
+   703.0,
+   420.0,
+   60.0
+  ],
+  "kit:champ:observations": [
+   292.0,
+   779.0,
+   856.0,
+   80.0
+  ],
+  "kit:modale-pied": [
+   272.0,
+   875.0,
+   896.0,
+   63.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    924.6,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    964.6,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1008.6,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1114.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Notifications : aucune alerte en attente",
+   "rect": [
+    1154.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1200.0,
+    0.0,
+    228.0,
+    56.0
+   ]
+  },
+  {
+   "message": "Déplier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  },
+  {
+   "message": "Type",
+   "rect": [
+    304.4,
+    107.0,
+    200.0,
+    38.0
+   ]
+  },
+  {
+   "message": "Issue",
+   "rect": [
+    512.4,
+    107.0,
+    200.0,
+    38.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1247.0,
+    223.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer l’état",
+   "rect": [
+    1287.0,
+    223.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Modifier",
+   "rect": [
+    1327.0,
+    223.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    223.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1247.0,
+    284.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer l’état",
+   "rect": [
+    1287.0,
+    284.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Modifier",
+   "rect": [
+    1327.0,
+    284.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    284.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1247.0,
+    345.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer l’état",
+   "rect": [
+    1287.0,
+    345.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Modifier",
+   "rect": [
+    1327.0,
+    345.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    345.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1247.0,
+    406.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer l’état",
+   "rect": [
+    1287.0,
+    406.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Modifier",
+   "rect": [
+    1327.0,
+    406.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    406.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1247.0,
+    467.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer l’état",
+   "rect": [
+    1287.0,
+    467.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Modifier",
+   "rect": [
+    1327.0,
+    467.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    467.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1247.0,
+    528.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer l’état",
+   "rect": [
+    1287.0,
+    528.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Modifier",
+   "rect": [
+    1327.0,
+    528.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    528.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1247.0,
+    589.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer l’état",
+   "rect": [
+    1287.0,
+    589.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Modifier",
+   "rect": [
+    1327.0,
+    589.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    589.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1247.0,
+    650.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer l’état",
+   "rect": [
+    1287.0,
+    650.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Modifier",
+   "rect": [
+    1327.0,
+    650.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    650.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1247.0,
+    711.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer l’état",
+   "rect": [
+    1287.0,
+    711.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Modifier",
+   "rect": [
+    1327.0,
+    711.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    711.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1247.0,
+    772.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer l’état",
+   "rect": [
+    1287.0,
+    772.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Modifier",
+   "rect": [
+    1327.0,
+    772.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    772.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1247.0,
+    833.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer l’état",
+   "rect": [
+    1287.0,
+    833.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Modifier",
+   "rect": [
+    1327.0,
+    833.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    833.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1247.0,
+    894.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer l’état",
+   "rect": [
+    1287.0,
+    894.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Modifier",
+   "rect": [
+    1327.0,
+    894.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    894.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1247.0,
+    955.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer l’état",
+   "rect": [
+    1287.0,
+    955.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Modifier",
+   "rect": [
+    1327.0,
+    955.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    955.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1247.0,
+    1016.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer l’état",
+   "rect": [
+    1287.0,
+    1016.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Modifier",
+   "rect": [
+    1327.0,
+    1016.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    1016.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1247.0,
+    1077.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer l’état",
+   "rect": [
+    1287.0,
+    1077.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Modifier",
+   "rect": [
+    1327.0,
+    1077.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    1077.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Fermer",
+   "rect": [
+    1112.0,
+    64.0,
+    36.0,
+    36.0
+   ]
+  }
+ ],
+ "onglets": []
+}

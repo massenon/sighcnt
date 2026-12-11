@@ -1,0 +1,55 @@
+{
+ "id": "cfg-catalogue",
+ "module": "CFG",
+ "domaine": "Système",
+ "libelleManifeste": "Catalogue tarifaire",
+ "acces": "ouvert",
+ "titre": "Catalogue tarifaire",
+ "description": "Le référentiel central des prestations, actes et produits de santé : le tarif en vigueur, les règles de facturation et les modalités de prise en charge, en quatre composantes.",
+ "fil": [
+  "Accueil",
+  "Système",
+  "Configuration Clinique",
+  "Catalogue tarifaire"
+ ],
+ "actions": [
+  "Imprimer le catalogue",
+  "Ouvrir « Tarifs et prix »"
+ ],
+ "regle": [
+  "Le catalogue tarifaire associe chaque prestation, acte ou produit de santé à un tarif, à des règles de facturation et à des modalités de prise en charge. Il relie l’activité médicale à la facturation du patient et au financement de l’établissement. Il se lit ici ; le tarif se décide à « Tarifs et prix » (le lien « Modifier le prix » y mène). Un prix absent se dit « à valider », jamais zéro."
+ ],
+ "onglets": [
+  "Actes médicaux et techniques",
+  "Séjours et forfaits",
+  "Examens médico-techniques",
+  "Pharmacie et consommables"
+ ],
+ "kpis": [
+  "Lignes du catalogue",
+  "Prix en vigueur",
+  "Prix provisoires",
+  "Sans prix en vigueur"
+ ],
+ "cartes": [],
+ "tableaux": [
+  [
+   "Code",
+   "Désignation",
+   "Famille",
+   "Tarif non assuré",
+   "Tarif assuré",
+   "Facturation",
+   "Prise en charge",
+   "État du prix",
+   "Actions"
+  ]
+ ],
+ "commandes": [
+  "Colonnes",
+  "Exporter"
+ ],
+ "champs": [],
+ "nbTableaux": 1,
+ "nbKpis": 4
+}

@@ -1,0 +1,3 @@
+[
+{"statut":"actif","numero":"FN-2026-00001","patientId":"PAT0001","patient":"DÉMO-UN Awa","patientCode":"CNT/001/26","date":"2026-11-16","type":"Maternité","lignes":[{"id":"L001","nature":"acte","designation":"Accouchement","quantite":1,"prixUnitaire":35000,"prixNet":35000,"categorie":"maternite","secteur":"Maternité","montant":35000,"partAssureur":0,"partPatient":35000,"statutPaiement":"du","montantRegle":0}],"montantHT":35000,"montantTTC":35000,"montantRemises":0,"tauxPriseEnCharge":0,"partAssurance":0,"partPatient":35000,"montantPaye":0,"reliquat":35000,"statutPaiement":"impayee","statutMecef":"en_attente","proforma":true,"accouchementId":"ACC0001","fictif":true,"id":"FAC00001"}
+]

@@ -1,0 +1,17 @@
+{
+ "id": "cfg-certificats",
+ "titre": "Certificats médicaux",
+ "libelle": "Registre des certificats délivrés",
+ "domaine": "Accueil",
+ "module": "CFG",
+ "moduleLibelle": "Tarification & information patient",
+ "role": "admin",
+ "mode": "fileul",
+ "capture": true,
+ "ecransAffiches": [
+  "cfg-certificats"
+ ],
+ "largeur": 1080,
+ "hauteur": 675,
+ "dureeMs": 718
+}

@@ -1,0 +1,17 @@
+{
+ "id": "m3-transfusion",
+ "titre": "Surveillance transfusionnelle",
+ "libelle": "Surveillance transfusionnelle",
+ "domaine": "Hospitalisation",
+ "module": "M3",
+ "moduleLibelle": "Hospitalisation & surveillance",
+ "role": "admin",
+ "mode": "fileul",
+ "capture": true,
+ "ecransAffiches": [
+  "m3-transfusion"
+ ],
+ "largeur": 1080,
+ "hauteur": 675,
+ "dureeMs": 2515
+}

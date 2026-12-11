@@ -1,0 +1,3 @@
+[
+{"statut":"actif","patientId":"PAT0003","patient":"DÉMO-TROIS Salamatou","patientCode":"CNT/003/26","date":"2026-12-08","dpa":"2027-02-24","termeSA":29,"poids":66,"cpn":3,"groupeSanguin":"B+","risque":"Normal","sageFemme":"Sage-femme de démonstration (fictive)","observations":"Grossesse évolutive (donnée fictive de démonstration)","grossesseId":"GRO0003","fictif":true,"id":"SUI00001"}
+]

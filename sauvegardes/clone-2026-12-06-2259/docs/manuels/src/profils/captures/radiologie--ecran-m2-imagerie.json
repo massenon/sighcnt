@@ -1,0 +1,1252 @@
+{
+ "nom": "radiologie--ecran-m2-imagerie",
+ "ecran": "m2-imagerie",
+ "role": "responsable_radiologie",
+ "taille": [
+  1440.0,
+  1000.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Agenda",
+   "rect": [
+    835.3,
+    137.0,
+    107.2,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Rendez-vous & visites",
+   "rect": [
+    950.5,
+    137.0,
+    207.6,
+    38.0
+   ]
+  },
+  {
+   "libelle": "RDV, Visites & Consultations",
+   "rect": [
+    1166.1,
+    137.0,
+    249.9,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Colonnes",
+   "rect": [
+    980.4,
+    345.0,
+    102.3,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Exporter",
+   "rect": [
+    1090.7,
+    345.0,
+    97.1,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Nouveau compte rendu",
+   "rect": [
+    1195.8,
+    346.0,
+    183.4,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Imprimer le compte rendu",
+   "icone": true,
+   "rect": [
+    1207.0,
+    441.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Poursuivre la saisie",
+   "icone": true,
+   "rect": [
+    1247.0,
+    441.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Rendre au prescripteur",
+   "icone": true,
+   "rect": [
+    1287.0,
+    441.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1327.0,
+    441.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    441.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer le compte rendu",
+   "icone": true,
+   "rect": [
+    1207.0,
+    502.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Poursuivre la saisie",
+   "icone": true,
+   "rect": [
+    1247.0,
+    502.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Rendre au prescripteur",
+   "icone": true,
+   "rect": [
+    1287.0,
+    502.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1327.0,
+    502.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    502.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer le compte rendu",
+   "icone": true,
+   "rect": [
+    1287.0,
+    563.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1327.0,
+    563.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    563.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer le compte rendu",
+   "icone": true,
+   "rect": [
+    1207.0,
+    624.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Poursuivre la saisie",
+   "icone": true,
+   "rect": [
+    1247.0,
+    624.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Rendre au prescripteur",
+   "icone": true,
+   "rect": [
+    1287.0,
+    624.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1327.0,
+    624.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    624.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer le compte rendu",
+   "icone": true,
+   "rect": [
+    1207.0,
+    685.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Poursuivre la saisie",
+   "icone": true,
+   "rect": [
+    1247.0,
+    685.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Rendre au prescripteur",
+   "icone": true,
+   "rect": [
+    1287.0,
+    685.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1327.0,
+    685.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    685.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer le compte rendu",
+   "icone": true,
+   "rect": [
+    1287.0,
+    746.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1327.0,
+    746.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    746.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer le compte rendu",
+   "icone": true,
+   "rect": [
+    1287.0,
+    807.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1327.0,
+    807.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    807.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer le compte rendu",
+   "icone": true,
+   "rect": [
+    1287.0,
+    868.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1327.0,
+    868.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    868.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer le compte rendu",
+   "icone": true,
+   "rect": [
+    1287.0,
+    929.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1327.0,
+    929.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    929.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Imprimer le compte rendu",
+   "icone": true,
+   "rect": [
+    1287.0,
+    990.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Consulter",
+   "icone": true,
+   "rect": [
+    1327.0,
+    990.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "icone": true,
+   "rect": [
+    1367.0,
+    990.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    451.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    512.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    573.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    634.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    695.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    756.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    817.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    878.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    939.0,
+    16.0,
+    16.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   1000.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   1000.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   940.6,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   980.6,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "pastille-sync": [
+   1024.6,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1130.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1155.0,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1170.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "cloche-badge": [
+   1190.0,
+   12.0,
+   16.0,
+   14.0
+  ],
+  "barre-profil": [
+   1216.0,
+   0.0,
+   212.0,
+   56.0
+  ],
+  "nom-courant": [
+   1262.0,
+   14.5,
+   144.0,
+   14.0
+  ],
+  "role-courant": [
+   1262.0,
+   28.5,
+   124.0,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   105.4,
+   36.0
+  ],
+  "domaine-Soins": [
+   113.4,
+   60.0,
+   92.8,
+   36.0
+  ],
+  "domaine-Hospitalisation": [
+   206.2,
+   60.0,
+   156.9,
+   36.0
+  ],
+  "domaine-Logistique": [
+   363.1,
+   60.0,
+   126.2,
+   36.0
+  ],
+  "domaine-RH": [
+   489.3,
+   60.0,
+   74.0,
+   36.0
+  ],
+  "domaine-Administration": [
+   563.3,
+   60.0,
+   154.7,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   717.9,
+   60.0,
+   110.2,
+   36.0
+  ],
+  "raccourci-Patients": [
+   845.1,
+   60.0,
+   99.1,
+   36.0
+  ],
+  "raccourci-Consultations": [
+   946.2,
+   60.0,
+   137.3,
+   36.0
+  ],
+  "raccourci-Assistant": [
+   1085.5,
+   60.0,
+   107.0,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "m2-imagerie|fileul": [
+   0.0,
+   96.0,
+   1440.0,
+   875.0
+  ],
+  "fil-ariane": [
+   24.0,
+   112.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   112.0,
+   43.6,
+   17.0
+  ],
+  "fil-lien:2": [
+   148.1,
+   112.0,
+   108.4,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   137.0,
+   208.2,
+   28.0
+  ],
+  "kit:kpi": [
+   24.0,
+   226.0,
+   339.0,
+   86.0
+  ],
+  "kit:kpi-libelle": [
+   41.0,
+   243.0,
+   98.1,
+   16.0
+  ],
+  "kit:kpi-valeur": [
+   41.0,
+   263.0,
+   44.8,
+   32.0
+  ],
+  "kit:kpi-pastille": [
+   310.0,
+   243.0,
+   36.0,
+   36.0
+  ],
+  "kit:tableau": [
+   24.0,
+   328.0,
+   1392.0,
+   889.0
+  ],
+  "kit:tableau-barre": [
+   25.0,
+   329.0,
+   1390.0,
+   63.0
+  ],
+  "kit:tableau-recherche": [
+   41.0,
+   341.0,
+   233.8,
+   38.0
+  ],
+  "kit:tableau-table": [
+   25.0,
+   392.0,
+   1390.0,
+   769.0
+  ],
+  "kit:tableau-entete": [
+   65.0,
+   392.0,
+   99.1,
+   37.0
+  ],
+  "kit:tableau-ligne": [
+   1191.0,
+   431.0,
+   224.0,
+   57.0
+  ],
+  "pied-legal": [
+   0.0,
+   971.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   978.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    940.6,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    980.6,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1024.6,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1130.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "3 alerte(s) en attente",
+   "rect": [
+    1170.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1216.0,
+    0.0,
+    212.0,
+    56.0
+   ]
+  },
+  {
+   "message": "Déplier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  },
+  {
+   "message": "Examen",
+   "rect": [
+    282.8,
+    341.0,
+    233.8,
+    38.0
+   ]
+  },
+  {
+   "message": "État",
+   "rect": [
+    524.6,
+    341.0,
+    214.0,
+    38.0
+   ]
+  },
+  {
+   "message": "Imprimer le compte rendu",
+   "rect": [
+    1207.0,
+    441.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Poursuivre la saisie",
+   "rect": [
+    1247.0,
+    441.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Rendre au prescripteur",
+   "rect": [
+    1287.0,
+    441.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1327.0,
+    441.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    441.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer le compte rendu",
+   "rect": [
+    1207.0,
+    502.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Poursuivre la saisie",
+   "rect": [
+    1247.0,
+    502.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Rendre au prescripteur",
+   "rect": [
+    1287.0,
+    502.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1327.0,
+    502.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    502.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer le compte rendu",
+   "rect": [
+    1287.0,
+    563.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1327.0,
+    563.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    563.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer le compte rendu",
+   "rect": [
+    1207.0,
+    624.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Poursuivre la saisie",
+   "rect": [
+    1247.0,
+    624.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Rendre au prescripteur",
+   "rect": [
+    1287.0,
+    624.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1327.0,
+    624.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    624.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer le compte rendu",
+   "rect": [
+    1207.0,
+    685.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Poursuivre la saisie",
+   "rect": [
+    1247.0,
+    685.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Rendre au prescripteur",
+   "rect": [
+    1287.0,
+    685.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1327.0,
+    685.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    685.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer le compte rendu",
+   "rect": [
+    1287.0,
+    746.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1327.0,
+    746.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    746.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer le compte rendu",
+   "rect": [
+    1287.0,
+    807.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1327.0,
+    807.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    807.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer le compte rendu",
+   "rect": [
+    1287.0,
+    868.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1327.0,
+    868.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    868.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer le compte rendu",
+   "rect": [
+    1287.0,
+    929.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1327.0,
+    929.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    929.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Imprimer le compte rendu",
+   "rect": [
+    1287.0,
+    990.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Consulter",
+   "rect": [
+    1327.0,
+    990.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Archiver",
+   "rect": [
+    1367.0,
+    990.0,
+    36.0,
+    36.0
+   ]
+  }
+ ],
+ "onglets": []
+}

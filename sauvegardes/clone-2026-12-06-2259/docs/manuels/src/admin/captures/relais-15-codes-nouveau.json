@@ -1,0 +1,359 @@
+{
+ "nom": "relais-15-codes-nouveau",
+ "ecran": "/panneau/codes",
+ "role": "superadmin",
+ "taille": [
+  1440,
+  900
+ ],
+ "echelle": 2,
+ "largeurReference": 1440,
+ "boutons": [
+  {
+   "libelle": "Tableau de bord du relais",
+   "rect": [
+    12,
+    177.5,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Tableau de bord de la clinique",
+   "rect": [
+    12,
+    213.5,
+    246.4,
+    48.4
+   ]
+  },
+  {
+   "libelle": "Synchronisation",
+   "rect": [
+    12,
+    261.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Alertes et notifications",
+   "rect": [
+    12,
+    297.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Appareils",
+   "rect": [
+    12,
+    367.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Boîtes aux lettres",
+   "rect": [
+    12,
+    403.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Codes d’appairage",
+   "rect": [
+    12,
+    439.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Indicateurs reçus",
+   "rect": [
+    12,
+    475.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Consultation des copies",
+   "rect": [
+    12,
+    511.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Journal d’audit du relais",
+   "rect": [
+    12,
+    580.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Comptes superadmin",
+   "rect": [
+    12,
+    616.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Double authentification",
+   "rect": [
+    12,
+    652.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Preuve d’opacité",
+   "rect": [
+    12,
+    688.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Paramètres du relais",
+   "rect": [
+    12,
+    758.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Hébergement",
+   "rect": [
+    12,
+    794.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Sauvegarde du relais",
+   "rect": [
+    12,
+    830.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Se déconnecter",
+   "rect": [
+    16,
+    807,
+    238.4,
+    44
+   ]
+  },
+  {
+   "libelle": "Couper",
+   "rect": [
+    1264.8,
+    607.6,
+    83,
+    40
+   ]
+  }
+ ],
+ "cles": {
+  "carte:Codes d’appairage": [
+   306,
+   90,
+   1102,
+   30
+  ],
+  "carte:CODES VALIDES": [
+   306,
+   275.6,
+   263.5,
+   121.4
+  ],
+  "carte:UTILISÉS (30 J)": [
+   585.5,
+   275.6,
+   263.5,
+   121.4
+  ],
+  "carte:EXPIRÉS": [
+   865,
+   275.6,
+   263.5,
+   121.4
+  ],
+  "carte:COUPÉS": [
+   1144.5,
+   275.6,
+   263.5,
+   121.4
+  ],
+  "carte:CODES": [
+   306,
+   413,
+   1102,
+   426.4
+  ],
+  "champ:État du code": [
+   330.8,
+   493,
+   103.2,
+   40
+  ],
+  "champ:Type d’appareil": [
+   450,
+   493,
+   142.4,
+   40
+  ],
+  "champ:État": [
+   330.8,
+   468,
+   103.2,
+   65
+  ],
+  "champ:Destiné à": [
+   450,
+   468,
+   142.4,
+   65
+  ],
+  "puce:Valide": [
+   1148.7,
+   607.6,
+   67.4,
+   26.6
+  ],
+  "puce:Expiré": [
+   1148.7,
+   672.4,
+   68,
+   26.6
+  ],
+  "puce:Utilisé": [
+   1148.7,
+   723.8,
+   67.8,
+   26.6
+  ],
+  "col:Empreinte": [
+   331.6,
+   549.8,
+   117.6,
+   45.4
+  ],
+  "col:Destiné à": [
+   449.2,
+   549.8,
+   257.7,
+   45.4
+  ],
+  "col:Créé": [
+   706.9,
+   549.8,
+   116,
+   45.4
+  ],
+  "col:Expire": [
+   822.9,
+   549.8,
+   193.8,
+   45.4
+  ],
+  "col:Utilisé": [
+   1016.7,
+   549.8,
+   116,
+   45.4
+  ],
+  "col:État": [
+   1132.7,
+   549.8,
+   116.1,
+   45.4
+  ],
+  "col:": [
+   1248.8,
+   549.8,
+   133.6,
+   45.4
+  ],
+  "ligne:1:CODES": [
+   331.6,
+   595.2,
+   1050.8,
+   64.8
+  ],
+  "ligne:2:CODES": [
+   331.6,
+   660,
+   1050.8,
+   51.4
+  ],
+  "ligne:3:CODES": [
+   331.6,
+   711.4,
+   1050.8,
+   51.4
+  ],
+  "ligne:4:CODES": [
+   331.6,
+   762.8,
+   1050.8,
+   51
+  ],
+  "note:Les codes se créent à la console de la mère ; le r": [
+   306,
+   181,
+   1102,
+   70.6
+  ],
+  "valeur:1": [
+   330.8,
+   330.6,
+   213.9,
+   33.6
+  ],
+  "valeur:2": [
+   610.3,
+   330.6,
+   213.9,
+   33.6
+  ],
+  "valeur:0": [
+   1169.3,
+   330.6,
+   213.9,
+   33.6
+  ],
+  "barre": [
+   0,
+   0,
+   272,
+   900
+  ],
+  "entete": [
+   306,
+   90,
+   1102,
+   161.6
+  ]
+ },
+ "infobulles": [],
+ "onglets": []
+}

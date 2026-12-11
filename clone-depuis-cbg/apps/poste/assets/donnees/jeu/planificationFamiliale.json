@@ -1,0 +1,3 @@
+[
+{"statut":"actif","reference":"PF-0001","patientId":"PAT0001","patient":"DÉMO-UN Awa","patientCode":"CNT/001/26","date":"2026-11-23","methode":"depo_im","methodeLabel":"Depo IM (Dépo-Provera)","acceptante":"nouvelle","rdv":"2027-02-23","rdvCalcule":true,"sageFemme":"Sage-femme de démonstration (fictive)","fictif":true,"id":"PF0001"}
+]

@@ -1,0 +1,4 @@
+[
+{"statut":"actif","date":"2026-12-09","heure":"08:00","patientId":"PAT0004","patient":"DÉMO-QUATRE Issifou","patientCode":"CNT/004/26","acte":"Injection intramusculaire","produit":"","quantite":0,"soignant":"Infirmier de démonstration (fictif)","observations":"Donnée fictive de démonstration","etat":"realise","id":"SOI00001"},
+{"statut":"actif","date":"2026-12-09","heure":"14:00","patientId":"PAT0004","patient":"DÉMO-QUATRE Issifou","patientCode":"CNT/004/26","acte":"Pansement","produit":"","quantite":0,"soignant":"Infirmier de démonstration (fictif)","observations":"Donnée fictive de démonstration","etat":"prevu","id":"SOI00002"}
+]

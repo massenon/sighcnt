@@ -1,0 +1,554 @@
+{
+ "nom": "50-facturation",
+ "ecran": "m8-facturation",
+ "role": "admin",
+ "taille": [
+  1440.0,
+  1400.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Tableau de bord facturation",
+   "rect": [
+    908.1,
+    137.0,
+    245.5,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Factures",
+   "rect": [
+    1161.5,
+    137.0,
+    114.1,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Facturation",
+   "rect": [
+    1283.6,
+    137.0,
+    132.4,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Nouvelle nature",
+   "rect": [
+    780.2,
+    394.0,
+    140.1,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Changer d’assurance",
+   "rect": [
+    734.6,
+    495.0,
+    172.7,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Ajouter",
+   "rect": [
+    45.0,
+    839.0,
+    102.3,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Enregistrer et encaisser",
+   "rect": [
+    978.3,
+    923.0,
+    217.0,
+    36.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   1400.0
+  ],
+  "affichage:contraste": [
+   0.0,
+   0.0,
+   1440.0,
+   1400.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   1400.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   769.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   809.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-caisse": [
+   853.0,
+   10.0,
+   163.6,
+   36.0
+  ],
+  "pastille-sync": [
+   1024.6,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1130.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1155.0,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1170.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-profil": [
+   1216.0,
+   0.0,
+   212.0,
+   56.0
+  ],
+  "nom-courant": [
+   1262.0,
+   14.5,
+   144.0,
+   14.0
+  ],
+  "role-courant": [
+   1262.0,
+   28.5,
+   122.8,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   83.1,
+   36.0
+  ],
+  "domaine-Soins": [
+   91.1,
+   60.0,
+   71.3,
+   36.0
+  ],
+  "domaine-Examens": [
+   162.4,
+   60.0,
+   93.0,
+   36.0
+  ],
+  "domaine-Hospitalisation": [
+   255.4,
+   60.0,
+   129.2,
+   36.0
+  ],
+  "domaine-Maternité": [
+   384.7,
+   60.0,
+   96.4,
+   36.0
+  ],
+  "domaine-Logistique": [
+   481.0,
+   60.0,
+   101.7,
+   36.0
+  ],
+  "domaine-Caisse": [
+   582.8,
+   60.0,
+   79.3,
+   36.0
+  ],
+  "domaine-Compta": [
+   662.0,
+   60.0,
+   85.5,
+   36.0
+  ],
+  "domaine-Assurance": [
+   747.5,
+   60.0,
+   103.0,
+   36.0
+  ],
+  "domaine-RH": [
+   850.5,
+   60.0,
+   54.9,
+   36.0
+  ],
+  "domaine-Administration": [
+   905.4,
+   60.0,
+   127.2,
+   36.0
+  ],
+  "domaine-Système": [
+   1032.7,
+   60.0,
+   90.7,
+   36.0
+  ],
+  "domaine-Poste mère": [
+   1123.3,
+   60.0,
+   133.1,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   1256.4,
+   60.0,
+   87.4,
+   36.0
+  ],
+  "raccourci-Assistant": [
+   1360.8,
+   60.0,
+   107.0,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "m8-facturation|fileul": [
+   0.0,
+   96.0,
+   1440.0,
+   1275.0
+  ],
+  "fil-ariane": [
+   24.0,
+   112.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   112.0,
+   43.6,
+   17.0
+  ],
+  "fil-lien:2": [
+   155.2,
+   112.0,
+   66.5,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   137.0,
+   163.3,
+   28.0
+  ],
+  "kit:note": [
+   24.0,
+   244.0,
+   1392.0,
+   34.0
+  ],
+  "kit:carte-entete": [
+   25.0,
+   295.0,
+   915.3,
+   49.0
+  ],
+  "kit:carte-titre": [
+   45.0,
+   309.0,
+   875.3,
+   20.0
+  ],
+  "kit:carte-corps": [
+   25.0,
+   344.0,
+   915.3,
+   260.0
+  ],
+  "kit:formulaire": [
+   45.0,
+   364.0,
+   431.7,
+   60.0
+  ],
+  "kit:champ:patient": [
+   45.0,
+   364.0,
+   431.7,
+   60.0
+  ],
+  "kit:champ:nature": [
+   488.7,
+   364.0,
+   283.6,
+   60.0
+  ],
+  "caisse:recap-assurance": [
+   45.0,
+   482.0,
+   875.3,
+   102.0
+  ],
+  "caisse:assurance-changer": [
+   734.6,
+   495.0,
+   172.7,
+   30.0
+  ],
+  "kit:champ:prestation": [
+   342.1,
+   691.0,
+   281.1,
+   60.0
+  ],
+  "kit:champ:quantite": [
+   639.2,
+   691.0,
+   132.6,
+   60.0
+  ],
+  "kit:champ:prix": [
+   787.8,
+   691.0,
+   132.6,
+   60.0
+  ],
+  "kit:champ:remise": [
+   45.0,
+   767.0,
+   132.6,
+   60.0
+  ],
+  "kit:champ:typeRemise": [
+   193.6,
+   767.0,
+   132.6,
+   60.0
+  ],
+  "kit:champ:motifRemise": [
+   342.1,
+   767.0,
+   281.1,
+   60.0
+  ],
+  "kit:vide": [
+   45.0,
+   887.0,
+   875.3,
+   192.0
+  ],
+  "kit:vide-icone": [
+   458.7,
+   943.0,
+   48.0,
+   48.0
+  ],
+  "kit:champ:mode": [
+   978.3,
+   484.0,
+   416.7,
+   60.0
+  ],
+  "kit:champ:regle": [
+   978.3,
+   560.0,
+   416.7,
+   60.0
+  ],
+  "kit:champ:dissocier": [
+   978.3,
+   636.0,
+   416.7,
+   60.0
+  ],
+  "kit:champ:typeFacture": [
+   978.3,
+   712.0,
+   416.7,
+   60.0
+  ],
+  "kit:champ:differe": [
+   978.3,
+   776.0,
+   416.7,
+   40.0
+  ],
+  "facturation:enregistrer-encaisser": [
+   978.3,
+   923.0,
+   217.0,
+   36.0
+  ],
+  "pied-legal": [
+   0.0,
+   1371.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   1378.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    769.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    809.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Clôturer ma caisse",
+   "rect": [
+    853.0,
+    10.0,
+    163.6,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1024.6,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1130.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Notifications : aucune alerte en attente",
+   "rect": [
+    1170.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1216.0,
+    0.0,
+    212.0,
+    56.0
+   ]
+  },
+  {
+   "message": "Déplier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  }
+ ],
+ "onglets": []
+}

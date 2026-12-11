@@ -1,0 +1,639 @@
+{
+ "nom": "da--237-caisse-verrouillee",
+ "ecran": "m8-caisse",
+ "role": "da",
+ "taille": [
+  1440.0,
+  800.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Ordonnances",
+   "rect": [
+    841.6,
+    137.0,
+    146.8,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Nouvelle facture",
+   "rect": [
+    996.4,
+    137.0,
+    166.1,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Tableau de bord facturation",
+   "rect": [
+    1170.5,
+    137.0,
+    245.5,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Colonnes",
+   "rect": [
+    940.3,
+    357.0,
+    102.3,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Exporter",
+   "rect": [
+    1050.6,
+    357.0,
+    97.1,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "icone": true,
+   "rect": [
+    1366.0,
+    451.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "icone": true,
+   "rect": [
+    1366.0,
+    509.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "icone": true,
+   "rect": [
+    1366.0,
+    567.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "icone": true,
+   "rect": [
+    1366.0,
+    625.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "icone": true,
+   "rect": [
+    1366.0,
+    683.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "icone": true,
+   "rect": [
+    1366.0,
+    741.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "icone": true,
+   "rect": [
+    1366.0,
+    799.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    38.0,
+    461.5,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    38.0,
+    519.5,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    38.0,
+    577.5,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    38.0,
+    635.5,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    38.0,
+    693.5,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    38.0,
+    751.5,
+    16.0,
+    16.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   800.0
+  ],
+  "affichage:contraste": [
+   0.0,
+   0.0,
+   1440.0,
+   800.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   800.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   888.3,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   928.3,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-caisse": [
+   972.3,
+   10.0,
+   163.6,
+   36.0
+  ],
+  "pastille-sync": [
+   1143.9,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1249.3,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1274.3,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1289.3,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "cloche-badge": [
+   1309.3,
+   12.0,
+   16.0,
+   14.0
+  ],
+  "barre-profil": [
+   1335.3,
+   0.0,
+   92.7,
+   56.0
+  ],
+  "nom-courant": [
+   1381.3,
+   14.5,
+   24.7,
+   14.0
+  ],
+  "role-courant": [
+   1381.3,
+   28.5,
+   21.4,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   83.1,
+   36.0
+  ],
+  "domaine-Soins": [
+   91.1,
+   60.0,
+   71.3,
+   36.0
+  ],
+  "domaine-Logistique": [
+   162.4,
+   60.0,
+   101.7,
+   36.0
+  ],
+  "domaine-Caisse": [
+   264.1,
+   60.0,
+   79.3,
+   36.0
+  ],
+  "domaine-Compta": [
+   343.4,
+   60.0,
+   85.5,
+   36.0
+  ],
+  "domaine-Assurance": [
+   428.9,
+   60.0,
+   103.0,
+   36.0
+  ],
+  "domaine-RH": [
+   531.9,
+   60.0,
+   54.9,
+   36.0
+  ],
+  "domaine-Administration": [
+   586.8,
+   60.0,
+   127.2,
+   36.0
+  ],
+  "domaine-Système": [
+   714.0,
+   60.0,
+   90.7,
+   36.0
+  ],
+  "domaine-Poste mère": [
+   804.7,
+   60.0,
+   133.1,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   937.8,
+   60.0,
+   87.4,
+   36.0
+  ],
+  "raccourci-Assistant": [
+   1042.2,
+   60.0,
+   107.0,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "m8-caisse|fileul": [
+   0.0,
+   96.0,
+   1440.0,
+   675.0
+  ],
+  "fil-ariane": [
+   24.0,
+   112.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   112.0,
+   43.6,
+   17.0
+  ],
+  "fil-lien:2": [
+   155.2,
+   112.0,
+   141.6,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   137.0,
+   237.6,
+   28.0
+  ],
+  "kit:note": [
+   24.0,
+   224.0,
+   1392.0,
+   50.0
+  ],
+  "kit:carte-entete": [
+   25.0,
+   291.0,
+   1390.0,
+   49.0
+  ],
+  "kit:carte-titre": [
+   45.0,
+   305.0,
+   1350.0,
+   20.0
+  ],
+  "kit:carte-corps": [
+   25.0,
+   340.0,
+   1390.0,
+   621.0
+  ],
+  "kit:tableau": [
+   25.0,
+   340.0,
+   1390.0,
+   621.0
+  ],
+  "kit:tableau-barre": [
+   26.0,
+   341.0,
+   1388.0,
+   63.0
+  ],
+  "kit:tableau-recherche": [
+   42.0,
+   353.0,
+   320.0,
+   38.0
+  ],
+  "kit:tableau-table": [
+   26.0,
+   404.0,
+   1388.0,
+   501.0
+  ],
+  "kit:tableau-entete": [
+   66.0,
+   404.0,
+   253.1,
+   37.0
+  ],
+  "kit:tableau-ligne": [
+   1331.3,
+   441.5,
+   82.7,
+   57.0
+  ],
+  "pied-legal": [
+   0.0,
+   771.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   778.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    888.3,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    928.3,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Clôturer ma caisse",
+   "rect": [
+    972.3,
+    10.0,
+    163.6,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1143.9,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1249.3,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "8 alerte(s) en attente",
+   "rect": [
+    1289.3,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1335.3,
+    0.0,
+    92.7,
+    56.0
+   ]
+  },
+  {
+   "message": "Déplier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  },
+  {
+   "message": "Encaisser",
+   "rect": [
+    1366.0,
+    451.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Encaisser",
+   "rect": [
+    1366.0,
+    509.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Encaisser",
+   "rect": [
+    1366.0,
+    567.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Encaisser",
+   "rect": [
+    1366.0,
+    625.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Encaisser",
+   "rect": [
+    1366.0,
+    683.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Encaisser",
+   "rect": [
+    1366.0,
+    741.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Encaisser",
+   "rect": [
+    1366.0,
+    799.5,
+    36.0,
+    36.0
+   ]
+  }
+ ],
+ "onglets": []
+}

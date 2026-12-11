@@ -1,0 +1,152 @@
+{
+ "nom": "mere-50-secours-refus-code",
+ "ecran": "auth-secours",
+ "role": "admin",
+ "taille": [
+  1440.0,
+  1000.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Remplacer le mot de passe",
+   "rect": [
+    875.0,
+    695.5,
+    384.0,
+    44.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-mere": [
+   0.0,
+   0.0,
+   1440.0,
+   1000.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   1000.0
+  ],
+  "autonome|auth-secours": [
+   0.0,
+   0.0,
+   1440.0,
+   1000.0
+  ],
+  "acces:scene": [
+   26.0,
+   20.0,
+   1388.0,
+   931.0
+  ],
+  "acces:panneau-contenu": [
+   93.0,
+   243.0,
+   560.0,
+   485.0
+  ],
+  "logo-clinique": [
+   99.0,
+   249.0,
+   36.0,
+   36.0
+  ],
+  "acces:nom-clinique": [
+   153.0,
+   249.0,
+   179.4,
+   20.0
+  ],
+  "acces:carte": [
+   843.0,
+   155.5,
+   448.0,
+   660.0
+  ],
+  "sec:identifiant": [
+   875.0,
+   343.5,
+   384.0,
+   38.0
+  ],
+  "sec:code": [
+   875.0,
+   419.5,
+   384.0,
+   38.0
+  ],
+  "sec:motdepasse": [
+   875.0,
+   495.5,
+   384.0,
+   40.0
+  ],
+  "sec:motdepasse:oeil": [
+   1219.0,
+   495.5,
+   40.0,
+   40.0
+  ],
+  "sec:confirmation": [
+   875.0,
+   573.5,
+   384.0,
+   40.0
+  ],
+  "sec:confirmation:oeil": [
+   1219.0,
+   573.5,
+   40.0,
+   40.0
+  ],
+  "acces:erreur": [
+   875.0,
+   645.5,
+   384.0,
+   34.0
+  ],
+  "sec:valider": [
+   875.0,
+   695.5,
+   384.0,
+   44.0
+  ],
+  "pied-legal": [
+   0.0,
+   971.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   978.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Afficher le mot de passe",
+   "rect": [
+    1223.0,
+    499.5,
+    32.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Afficher le mot de passe",
+   "rect": [
+    1223.0,
+    577.5,
+    32.0,
+    32.0
+   ]
+  }
+ ],
+ "onglets": []
+}

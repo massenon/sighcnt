@@ -1,0 +1,3 @@
+[
+{"statut":"actif","reference":"CPO-0001","patientId":"PAT0001","patient":"DÉMO-UN Awa","patientCode":"CNT/001/26","accouchementRef":"A/001/26","date":"2026-11-23","type":"cpon1","hemorragieAntePartum":false,"hpp":false,"examen":"Involution utérine normale (donnée fictive de démonstration)","conseilPF":true,"etatNouveauNe":"Bon état, allaitement établi","sageFemme":"Sage-femme de démonstration (fictive)","fictif":true,"id":"CPO0001"}
+]

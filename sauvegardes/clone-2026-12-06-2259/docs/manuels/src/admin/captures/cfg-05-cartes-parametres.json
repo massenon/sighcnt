@@ -1,0 +1,739 @@
+{
+ "nom": "cfg-05-cartes-parametres",
+ "ecran": "parametres-hub",
+ "ecrans": [
+  "parametres-hub"
+ ],
+ "role": "admin",
+ "taille": [
+  1440.0,
+  2400.0
+ ],
+ "echelle": 1.25,
+ "boutons": [],
+ "cles": {
+  "cap-cfg": [
+   0.0,
+   0.0,
+   1440.0,
+   2400.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   2400.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   781.2,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   821.2,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-caisse": [
+   865.2,
+   10.0,
+   151.4,
+   36.0
+  ],
+  "pastille-sync": [
+   1024.6,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1130.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1155.0,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1170.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-profil": [
+   1216.0,
+   0.0,
+   212.0,
+   56.0
+  ],
+  "nom-courant": [
+   1262.0,
+   14.5,
+   144.0,
+   14.0
+  ],
+  "role-courant": [
+   1262.0,
+   28.5,
+   122.8,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   105.4,
+   36.0
+  ],
+  "domaine-Soins": [
+   113.4,
+   60.0,
+   92.2,
+   36.0
+  ],
+  "domaine-Hospitalisation": [
+   205.7,
+   60.0,
+   156.9,
+   36.0
+  ],
+  "domaine-Logistique": [
+   362.5,
+   60.0,
+   126.2,
+   36.0
+  ],
+  "domaine-Finances": [
+   488.7,
+   60.0,
+   116.4,
+   36.0
+  ],
+  "domaine-RH": [
+   605.1,
+   60.0,
+   74.0,
+   36.0
+  ],
+  "domaine-Administration": [
+   679.1,
+   60.0,
+   154.7,
+   36.0
+  ],
+  "domaine-Système": [
+   833.8,
+   60.0,
+   113.9,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   947.7,
+   60.0,
+   110.2,
+   36.0
+  ],
+  "raccourci-Patients": [
+   1074.9,
+   60.0,
+   99.1,
+   36.0
+  ],
+  "raccourci-Consultations": [
+   1175.9,
+   60.0,
+   137.3,
+   36.0
+  ],
+  "raccourci-Pharmacie": [
+   1315.2,
+   60.0,
+   115.9,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "parametres-hub|fileul": [
+   0.0,
+   96.0,
+   1440.0,
+   2275.0
+  ],
+  "fil-ariane": [
+   24.0,
+   112.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   112.0,
+   43.6,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   137.0,
+   202.5,
+   28.0
+  ],
+  "groupes-cartes": [
+   24.0,
+   226.0,
+   1392.0,
+   2164.0
+  ],
+  "hub-carte:m14-utilisateurs": [
+   24.0,
+   254.0,
+   339.0,
+   96.0
+  ],
+  "kit:carte-acces-titre": [
+   92.0,
+   270.0,
+   79.9,
+   20.0
+  ],
+  "kit:carte-acces-description": [
+   92.0,
+   294.0,
+   227.0,
+   40.0
+  ],
+  "hub-carte:m14-securite-utilisateurs": [
+   375.0,
+   254.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:m14-roles": [
+   726.0,
+   254.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:m14-sessions": [
+   1077.0,
+   254.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:m14-audit": [
+   24.0,
+   362.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:m14-sauvegardes": [
+   375.0,
+   362.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:m14-taches": [
+   726.0,
+   362.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-organisation": [
+   24.0,
+   506.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-branding": [
+   375.0,
+   506.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-tarifs": [
+   726.0,
+   506.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-analyse-fiche": [
+   1077.0,
+   506.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-acte-fiche": [
+   24.0,
+   614.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-catalogue": [
+   375.0,
+   614.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-imagerie-catalogue": [
+   726.0,
+   614.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-entetes": [
+   1077.0,
+   614.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-types-piece": [
+   24.0,
+   722.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-types-piece": [
+   375.0,
+   722.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:cfg-rappels": [
+   726.0,
+   722.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:cfg-certificats": [
+   1077.0,
+   722.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:cfg-natures-facture": [
+   24.0,
+   850.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:cfg-operateurs-gsm": [
+   375.0,
+   850.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:cfg-centres-couts": [
+   726.0,
+   850.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:cfg-regles": [
+   1077.0,
+   850.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:cfg-fiscalite": [
+   24.0,
+   978.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:cfg-comptabilite": [
+   375.0,
+   978.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:cfg-validations-aib": [
+   726.0,
+   978.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:cfg-notifications": [
+   1077.0,
+   978.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:cfg-fiches-aide": [
+   24.0,
+   1106.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-compte": [
+   375.0,
+   1106.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-modules": [
+   726.0,
+   1106.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-systeme": [
+   1077.0,
+   1106.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-sonorisation": [
+   24.0,
+   1214.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-poste": [
+   375.0,
+   1214.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-parametres-poste": [
+   726.0,
+   1214.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-synchronisation": [
+   1077.0,
+   1214.0,
+   339.0,
+   96.0
+  ],
+  "hub-carte:cfg-pair": [
+   24.0,
+   1322.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:cfg-smtp": [
+   375.0,
+   1322.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:cfg-base-portable": [
+   726.0,
+   1322.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:m2-tarifs-consultation": [
+   1077.0,
+   1322.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-accueil": [
+   24.0,
+   1486.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-patients": [
+   375.0,
+   1486.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-personnel": [
+   726.0,
+   1486.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-grille-salariale": [
+   1077.0,
+   1486.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-actes": [
+   24.0,
+   1614.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-analyses": [
+   375.0,
+   1614.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-fournisseurs": [
+   726.0,
+   1614.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-assureurs": [
+   1077.0,
+   1614.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-souscripteurs": [
+   24.0,
+   1742.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-plan-comptable": [
+   375.0,
+   1742.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-soldes-ouverture": [
+   726.0,
+   1742.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-produits": [
+   1077.0,
+   1742.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-stock-detail": [
+   24.0,
+   1870.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-transferts": [
+   375.0,
+   1870.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-inventaire": [
+   726.0,
+   1870.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-emplacements": [
+   1077.0,
+   1870.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-courriers": [
+   24.0,
+   1998.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-natures-facture": [
+   375.0,
+   1998.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-centres-couts": [
+   726.0,
+   1998.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-unites-labo": [
+   1077.0,
+   1998.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-catalogue-imagerie": [
+   24.0,
+   2126.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-prestataires": [
+   375.0,
+   2126.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-immobilisations": [
+   726.0,
+   2126.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-budgets": [
+   1077.0,
+   2126.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-garanties": [
+   24.0,
+   2254.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-couvertures-assurance": [
+   375.0,
+   2254.0,
+   339.0,
+   116.0
+  ],
+  "hub-carte:imp-tarifs-produits": [
+   726.0,
+   2254.0,
+   339.0,
+   116.0
+  ],
+  "pied-legal": [
+   0.0,
+   2371.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   2378.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    781.2,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    821.2,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Ouvrir ma caisse",
+   "rect": [
+    865.2,
+    10.0,
+    151.4,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1024.6,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1130.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Notifications : aucune alerte en attente",
+   "rect": [
+    1170.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1216.0,
+    0.0,
+    212.0,
+    56.0
+   ]
+  },
+  {
+   "message": "Déplier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  }
+ ],
+ "onglets": []
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "fichier": "msg-1.eml",
+    "From": "Clinique Nassièra Too <admin@sighcnt.nassieratoo.com>",
+    "To": "destinataire-essai@example.test",
+    "Reply-To": "Clinique Nassièra Too <cliniquenassiera@gmail.com>",
+    "Subject": "SIGH-CNT : message de test de la messagerie du relais",
+    "type": "text/plain",
+    "corps": "Ce message confirme que la messagerie du relais SIGH-CNT envoie correctement.\r\nCLINIQUE NASSIERA TOO SARL, Natitingou (Bénin) : accents, œ et € pour vérifier l'encodage.\r\n\r\nSi vous le lisez, le réglage SMTP fonctionne. Aucune action n'est nécessaire.\r\n\r\n",
+    "autre_clinique": false
+  },
+  {
+    "fichier": "msg-2.eml",
+    "From": "Clinique Nassièra Too <admin@sighcnt.nassieratoo.com>",
+    "To": "destinataire-essai@example.test",
+    "Reply-To": "Clinique Nassièra Too <cliniquenassiera@gmail.com>",
+    "Subject": "SIGH-CNT : coffre de la clé de la clinique",
+    "type": "text/plain",
+    "corps": "Coffre de la clé de la clinique (chiffré par votre phrase secrète, inutilisable sans elle).\r\nÀ coller dans la page « Consultation des copies » du relais, rubrique « Ouvrir un coffre », puis saisir la phrase secrète.\r\n\r\n{\"v\":1,\"sel\":\"ESSAI\",\"iv\":\"ESSAI\",\"chiffre\":\"ESSAI-COFFRE-FACTICE\"}\r\n\r\n",
+    "autre_clinique": false
+  }
+]

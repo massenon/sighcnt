@@ -1,0 +1,17 @@
+{
+ "id": "m4-comptes-rendus",
+ "titre": "Comptes rendus de maternité",
+ "libelle": "Comptes rendus de maternité",
+ "domaine": "Maternité",
+ "module": "M4",
+ "moduleLibelle": "Registres & comptes rendus",
+ "role": "admin",
+ "mode": "fileul",
+ "capture": true,
+ "ecransAffiches": [
+  "m4-comptes-rendus"
+ ],
+ "largeur": 1080,
+ "hauteur": 675,
+ "dureeMs": 662
+}

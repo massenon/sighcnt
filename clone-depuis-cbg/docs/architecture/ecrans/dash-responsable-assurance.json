@@ -1,0 +1,44 @@
+{
+ "id": "dash-responsable-assurance",
+ "module": "DASH",
+ "domaine": "Pilotage",
+ "libelleManifeste": "Responsable Assurance",
+ "acces": "ouvert",
+ "titre": "Tableau de bord — Responsable Assurance",
+ "description": "Prises en charge du jour, cartes expirées, créances des assureurs par ancienneté, factures à un tiers, relevés à émettre et règlements du mois — sans comptabilité ni dossier médical.",
+ "fil": [
+  "Accueil",
+  "Pilotage",
+  "Tableaux de bord par poste",
+  "Responsable Assurance"
+ ],
+ "actions": [],
+ "regle": [],
+ "onglets": [],
+ "kpis": [
+  "Prises en charge du jour",
+  "Assurés actifs",
+  "Cartes expirées",
+  "Créances des assureurs",
+  "Factures à un tiers émises",
+  "Factures à un tiers en attente",
+  "Impayé des tiers",
+  "Règlements du mois"
+ ],
+ "cartes": [
+  "Accès rapides",
+  "Ce que vous faites ici — vos parcours",
+  "Alertes",
+  "Prises en charge du jour",
+  "Relevés mensuels à émettre",
+  "Créances des assureurs par ancienneté",
+  "Factures à un tiers, par tiers payeur"
+ ],
+ "tableaux": [],
+ "commandes": [
+  "Créances"
+ ],
+ "champs": [],
+ "nbTableaux": 4,
+ "nbKpis": 8
+}

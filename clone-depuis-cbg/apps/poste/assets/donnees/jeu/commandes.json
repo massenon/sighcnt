@@ -1,0 +1,3 @@
+[
+{"date":"2026-12-08","fournisseur":"FDEMO","statutCommande":"validee","fournisseurNom":"Fournisseur fictif de démonstration","delaiLivraison":7,"lignes":[{"produitId":"PRD0001","produit":"ABAISSE LANGUE","unite":"Unité","quantite":20,"prixUnitaire":650,"montant":13000},{"produitId":"PRD0002","produit":"ACCUZON","unite":"Unité","quantite":20,"prixUnitaire":1000,"montant":20000}],"montant":33000,"reference":"BC-2026-0001","fictif":true,"source":"Donnée fictive de démonstration (générateur du jeu de CNT, 10/12/2026), à archiver par la clinique","id":"CMD0001","statut":"actif"}
+]

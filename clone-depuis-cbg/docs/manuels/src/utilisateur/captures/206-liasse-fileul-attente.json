@@ -1,0 +1,489 @@
+{
+ "nom": "206-liasse-fileul-attente",
+ "ecran": "m12-liasse-import",
+ "role": "comptable",
+ "taille": [
+  1440.0,
+  1700.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Tableau de bord comptable",
+   "rect": [
+    741.3,
+    137.0,
+    243.0,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Dépenses journalières",
+   "rect": [
+    992.3,
+    137.0,
+    208.5,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Comptabilité courante",
+   "rect": [
+    1208.8,
+    137.0,
+    207.2,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Parcourir",
+   "rect": [
+    1301.2,
+    465.0,
+    93.8,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Vérifier le fichier (sans rien écrire)",
+   "rect": [
+    45.0,
+    515.0,
+    291.7,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Fermer",
+   "icone": true,
+   "rect": [
+    1375.0,
+    85.0,
+    36.0,
+    36.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   1700.0
+  ],
+  "affichage:contraste": [
+   0.0,
+   0.0,
+   1440.0,
+   1700.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   1700.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   114.1,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   21.8,
+   20.0
+  ],
+  "selecteur-exercice": [
+   366.1,
+   13.0,
+   188.4,
+   30.0
+  ],
+  "exercice-precedent": [
+   371.1,
+   16.0,
+   24.0,
+   24.0
+  ],
+  "exercice-affiche": [
+   399.1,
+   19.5,
+   136.4,
+   17.0
+  ],
+  "barre-actions": [
+   556.5,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   596.5,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-caisse": [
+   640.5,
+   10.0,
+   151.4,
+   36.0
+  ],
+  "barre-decisions-mere": [
+   799.9,
+   15.5,
+   297.2,
+   25.0
+  ],
+  "pastille-sync": [
+   1103.0,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1208.4,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1233.4,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1248.4,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "cloche-badge": [
+   1268.4,
+   12.0,
+   16.0,
+   14.0
+  ],
+  "barre-profil": [
+   1294.4,
+   0.0,
+   133.6,
+   56.0
+  ],
+  "nom-courant": [
+   1340.4,
+   14.5,
+   65.6,
+   14.0
+  ],
+  "role-courant": [
+   1340.4,
+   28.5,
+   56.3,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   83.1,
+   36.0
+  ],
+  "domaine-Soins": [
+   91.1,
+   60.0,
+   71.3,
+   36.0
+  ],
+  "domaine-Logistique": [
+   162.4,
+   60.0,
+   101.7,
+   36.0
+  ],
+  "domaine-Caisse": [
+   264.1,
+   60.0,
+   78.7,
+   36.0
+  ],
+  "domaine-Compta": [
+   342.8,
+   60.0,
+   86.0,
+   36.0
+  ],
+  "domaine-Assurance": [
+   428.9,
+   60.0,
+   103.0,
+   36.0
+  ],
+  "domaine-RH": [
+   531.9,
+   60.0,
+   54.9,
+   36.0
+  ],
+  "domaine-Administration": [
+   586.8,
+   60.0,
+   127.2,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   714.0,
+   60.0,
+   87.4,
+   36.0
+  ],
+  "raccourci-Assistant": [
+   818.4,
+   60.0,
+   107.0,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "m12-liasse-import|fileul|exonull": [
+   0.0,
+   96.0,
+   1440.0,
+   1575.0
+  ],
+  "fil-ariane": [
+   24.0,
+   112.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   112.0,
+   43.6,
+   17.0
+  ],
+  "fil-lien:2": [
+   161.7,
+   112.0,
+   92.2,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   137.0,
+   251.8,
+   28.0
+  ],
+  "liasse:fileul": [
+   24.0,
+   246.0,
+   1392.0,
+   50.0
+  ],
+  "kit:note": [
+   24.0,
+   246.0,
+   1392.0,
+   50.0
+  ],
+  "kit:carte-entete": [
+   25.0,
+   325.0,
+   1390.0,
+   49.0
+  ],
+  "kit:carte-titre": [
+   45.0,
+   339.0,
+   1350.0,
+   20.0
+  ],
+  "kit:carte-corps": [
+   25.0,
+   374.0,
+   1390.0,
+   199.0
+  ],
+  "liasse:fichier": [
+   45.0,
+   465.0,
+   1248.2,
+   38.0
+  ],
+  "liasse:verifier": [
+   45.0,
+   515.0,
+   291.7,
+   38.0
+  ],
+  "liasse:ok": [
+   24.0,
+   586.0,
+   1392.0,
+   50.0
+  ],
+  "liasse:demande:VDP-P-mwj3e4g0-1": [
+   737.8,
+   758.0,
+   218.6,
+   20.0
+  ],
+  "pied-legal": [
+   0.0,
+   1671.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   1678.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Exercice 2025",
+   "rect": [
+    371.1,
+    16.0,
+    24.0,
+    24.0
+   ]
+  },
+  {
+   "message": "Actions rapides",
+   "rect": [
+    556.5,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    596.5,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Ouvrir ma caisse",
+   "rect": [
+    640.5,
+    10.0,
+    151.4,
+    36.0
+   ]
+  },
+  {
+   "message": "1 validation · 0 demande de prix · 0 demande d’import · la plus ancienne depuis à l’instant",
+   "rect": [
+    799.9,
+    15.5,
+    297.2,
+    25.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1103.0,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1208.4,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "6 alerte(s) en attente",
+   "rect": [
+    1248.4,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1294.4,
+    0.0,
+    133.6,
+    56.0
+   ]
+  },
+  {
+   "message": "Déplier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  },
+  {
+   "message": "Fermer",
+   "rect": [
+    1375.0,
+    85.0,
+    36.0,
+    36.0
+   ]
+  }
+ ],
+ "onglets": []
+}

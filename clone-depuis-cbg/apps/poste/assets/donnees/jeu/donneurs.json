@@ -1,0 +1,4 @@
+[
+{"statut":"actif","reference":"DON-0001","nom":"DÉMO Donneur un","telephone":"","groupe":"O+","type":"Compensation","nbDons":1,"dernierDon":"2026-11-28","eligible":true,"fictif":true,"source":"Donneur fictif de démonstration","id":"DON0001"},
+{"statut":"actif","reference":"DON-0002","nom":"DÉMO Donneur deux","telephone":"","groupe":"A+","type":"Compensation","nbDons":1,"dernierDon":"2026-11-28","eligible":true,"fictif":true,"source":"Donneur fictif de démonstration","id":"DON0002"}
+]

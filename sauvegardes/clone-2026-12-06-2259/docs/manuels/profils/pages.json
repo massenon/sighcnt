@@ -1,0 +1,17 @@
+{
+ "comptable": 49,
+ "stock": 30,
+ "rh": 54,
+ "direction": 44,
+ "accueil": 31,
+ "caisse": 51,
+ "laboratoire": 25,
+ "medecin": 38,
+ "sagefemme": 31,
+ "infirmier": 31,
+ "administration": 34,
+ "general": 36,
+ "radiologie": 35,
+ "assurance": 40,
+ "bloc": 38
+}

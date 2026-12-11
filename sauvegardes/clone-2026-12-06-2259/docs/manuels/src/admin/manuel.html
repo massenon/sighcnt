@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Manuel administrateur SIGH-CNT</title>
+<meta name="pied" content="SIGH-CNT · Manuel administrateur · Clinique Nassiera Too">
+<link rel="stylesheet" href="../commun/manuel.css">
+<link rel="stylesheet" href="manuel.css">
+</head>
+<body>
+
+<!-- ============================================================ COUVERTURE -->
+<section class="couverture">
+  <div class="bandeau"></div>
+  <div class="contenu">
+    <img class="logo" src="../../../images/logo.png" alt="Logo de la Clinique Nassiera Too">
+    <div class="clinique">CLINIQUE NASSIERA TOO</div>
+    <div class="ville">Natitingou, Bénin</div>
+    <div class="devise">Votre santé, notre raison de vivre</div>
+    <div class="titre-manuel">Manuel administrateur</div>
+    <div class="sous-titre">Installer, configurer et surveiller le logiciel SIGH-CNT : le poste mère, les autres postes, la configuration de la clinique et le relais web.</div>
+    <div class="filets"></div>
+  </div>
+  <div class="meta">
+    <span>SIGH-CNT · Système intégré de gestion hospitalière</span>
+    <span>Édition du 2 décembre 2026</span>
+  </div>
+</section>
+
+<!-- ============================================================ AVIS SUR LES CAPTURES -->
+<section class="avis hors-tdm">
+  <h1 style="border-bottom-color: var(--sante)">À lire d’abord : d’où viennent les images</h1>
+  <p class="chapo">Ce manuel montre chaque écran du logiciel, étape par étape, avec une image annotée.</p>
+  <div class="encadre info"><span class="titre">Avis sur les captures</span>
+    <p>Les captures de ce manuel viennent d’un <b>poste de démonstration aux données fictives</b> : les noms d’agents sont remplacés par des noms neutres (« AGENT01 Démo »), les prix sont des montants posés pour l’illustration (par exemple 5 000 FCFA pour une consultation) et non les prix de la clinique, et les codes, les adresses et les numéros de téléphone sont inventés. Elles ne montrent aucune personne réelle ni aucune valeur officielle de la clinique.</p>
+    <p>Le <b>relais web</b> (partie III) est, lui, un <b>vrai relais de démonstration</b> : le même programme que celui de la clinique, installé sur un ordinateur d’essai et rempli de données fictives.</p>
+    <p>Les écrans, les textes, les boutons et les messages d’erreur sont ceux du logiciel. Vos chiffres, vos dates et vos noms seront différents de ceux des images : la mise en page et les gestes à faire sont les mêmes.</p>
+  </div>
+</section>
+
+<!-- ============================================================ SOMMAIRE -->
+<nav class="tdm">
+  <h1 id="sommaire" style="border-bottom-color: var(--sante)">Sommaire</h1>
+  <p class="tdm-intro">Quatre parties : installer, configurer, le relais web, les annexes. Cliquez sur un titre pour y aller ; le numéro à droite est la page.</p>
+  <ol id="tdm-liste"></ol>
+</nav>
+
+<main>
+
+<!-- ============================================================ COMMENT LIRE -->
+<h1 id="lire">Comment lire ce manuel</h1>
+<p class="chapo">Ce manuel est écrit pour la personne qui installe, règle et surveille le logiciel de la clinique. <b>Vous n’avez pas besoin d’être informaticien</b> : il suffit de savoir utiliser une souris, un clavier et un navigateur. Il ne décrit pas le travail quotidien des agents (accueil, caisse, soins) : le manuel utilisateur s’en charge.</p>
+
+<h2 id="lire-roles">Qui fait quoi : les trois rôles d’administration</h2>
+<div class="deux-colonnes">
+  <div class="carte-role">
+    <h3>Administrateur système</h3>
+    <ul>
+      <li>Installe les postes et active la mère.</li>
+      <li>Crée les comptes et règle les droits de chaque rôle.</li>
+      <li>Surveille la synchronisation, les sauvegardes et le relais.</li>
+    </ul>
+  </div>
+  <div class="carte-role">
+    <h3>Directrice administrative (DA)</h3>
+    <ul>
+      <li>Accède à la console de la mère, comme l’administrateur.</li>
+      <li>Règle la copie hors site, la configuration MECeF et les fichiers numérisés.</li>
+      <li>Confirme la mise en production en second profil.</li>
+    </ul>
+  </div>
+  <div class="carte-role" style="grid-column: span 2">
+    <h3>Direction / Gérance</h3>
+    <ul>
+      <li>Ouvre les droits des rôles, les utilisateurs, les paramètres système et l’activité des modules.</li>
+      <li>Décide des gestes réservés, par exemple étendre la validation des achats à un autre rôle.</li>
+      <li>N’accède pas à la console de la mère : ses écrans sont réservés à l’administrateur et à la DA.</li>
+    </ul>
+  </div>
+</div>
+<div class="encadre info"><span class="titre">Un bouton absent n’est pas une panne</span>
+  <p>Chaque rôle voit dans le ruban la liste de ses écrans. Un écran ou un bouton que votre rôle n’a pas le droit d’utiliser est <b>absent</b> (il n’est pas seulement grisé). Si vous ne le trouvez pas, demandez à l’administrateur système.</p>
+</div>
+
+<h2 id="lire-organisation">Comment le manuel est organisé</h2>
+<ul>
+  <li><b>Partie I : Installer et mettre en service.</b> Installer le logiciel sur une machine, mettre la clinique en réseau, créer la clinique, activer le poste mère, rattacher les autres postes et les téléphones, surveiller la mère.</li>
+  <li><b>Partie II : Configurer la clinique.</b> Chaque écran de l’onglet « Système », zone par zone : identité, tarifs, fiscalité, notifications, utilisateurs, droits, importation de données.</li>
+  <li><b>Partie III : Le relais web.</b> Le site Internet de la clinique : l’installer, s’y connecter, lire chaque page.</li>
+  <li><b>Partie IV : Annexes.</b> Le détail technique (réglages datés, sauvegarde et restauration, codes de refus, glossaire…) pour les moments où il faut aller plus loin.</li>
+</ul>
+
+<h2 id="lire-pages">Lire une page de ce manuel</h2>
+<p>Chaque tâche suit le même ordre : <b>à quoi sert l’écran</b>, <b>la procédure numérotée</b> (« 1. Cliquer sur… », à lire dans l’ordre, sans sauter d’étape), <b>l’image annotée</b>, puis un encadré <b>« Si cela ne marche pas »</b>.</p>
+<figure class="capture sans-numero" data-capture="captures/mere-01-installation-accueil" data-recadrage="780,30,660,360" data-cibles='[{"cle": "ins:premiere", "de": "bas", "long": 70, "num": 1}, {"cle": "ins:rejoindre", "de": "bas", "long": 70, "num": 2}]'>
+  <figcaption><b>Exemple d’image annotée.</b> Le cadre rouge entoure l’endroit à regarder ou sur lequel cliquer ; la flèche le relie à une pastille rouge numérotée.</figcaption>
+</figure>
+<ul class="legende-fleches">
+  <li><span class="num-rouge">1</span>Le numéro de la pastille est repris dans la liste qui suit l’image : elle dit ce que fait cet élément.</li>
+  <li><span class="num-rouge">2</span>Les images portent un numéro de figure (« Figure 2.14 » : chapitre 2, quatorzième image du chapitre).</li>
+</ul>
+
+<h2 id="lire-encadres">Les encadrés</h2>
+<div class="grille-legende">
+  <div class="encadre info"><span class="titre">Information</span><p>Un fait utile à connaître.</p></div>
+  <div class="encadre attention"><span class="titre">Si cela ne marche pas</span><p>Les refus que l’écran peut donner, et quoi faire.</p></div>
+  <div class="encadre alerte"><span class="titre">Ne faites pas</span><p>Un geste irréversible ou lourd de conséquences.</p></div>
+  <div class="encadre astuce"><span class="titre">Bonne pratique</span><p>La manière recommandée de procéder.</p></div>
+</div>
+<p>Un chemin de menu s’écrit avec des flèches rouges : <span class="ch">Système ➔ Sécurité &amp; Utilisateurs ➔ Utilisateurs</span>. Un élément d’écran s’écrit en gras, exactement comme à l’écran : <b>Nouveau</b>. Une valeur « <b>à valider</b> » affichée par un écran n’est pas une panne : c’est une valeur proposée que la clinique n’a pas encore validée.</p>
+<p>Les mots techniques sont expliqués au fil du texte ; leur liste se trouve dans le <b>glossaire</b> (annexe N).</p>
+
+<!-- ============================================================ PARTIE I -->
+<h1 id="partie-1" class="partie"><span class="partie-num">Partie I</span> Installer et mettre en service</h1>
+<div class="partie-resume">
+  <p>Cette partie suit l’ordre réel d’une installation :</p>
+  <ul>
+    <li><b>Chapitre 1</b> : installer le logiciel sur une machine Windows.</li>
+    <li><b>Chapitre 2</b> : mettre la clinique en réseau (la machine du poste mère, son adresse fixe, le port de la mère (9000 par défaut), le pare-feu, le test, les postes fileuls, le relais en secours, le dépannage, le démarrage automatique).</li>
+    <li><b>Chapitre 3</b> : créer la clinique, activer le poste mère, rattacher les autres postes et les téléphones, surveiller et entretenir la mère (adresse, pare-feu, envois de SMS et de courriels).</li>
+  </ul>
+</div>
+<!-- INCLURE ch-installation-logiciel.html -->
+<!-- INCLURE ch-reseau-local.html -->
+<!-- INCLURE ch-poste-mere.html -->
+
+<!-- ============================================================ PARTIE II -->
+<h1 id="partie-2" class="partie"><span class="partie-num">Partie II</span> Configurer la clinique</h1>
+<div class="partie-resume">
+  <p>Tout ce que l’onglet <b>Système</b> du ruban ouvre :</p>
+  <ul>
+    <li><b>Chapitre 4</b> : la configuration de la clinique, écran par écran (identité, tarifs, fiscalité, caisse et rapprochement Mobile Money, notifications, paramètres système).</li>
+    <li><b>Chapitre 5</b> : sécurité et utilisateurs (comptes, rôles, verrou de session, journal d’audit, sauvegardes).</li>
+    <li><b>Chapitre 6</b> : importation de données.</li>
+    <li><b>Chapitre 7</b> : écrans d’accès, d’erreur et d’aide.</li>
+  </ul>
+</div>
+<!-- INCLURE ch-configuration-clinique.html -->
+
+<!-- ============================================================ PARTIE III -->
+<h1 id="partie-3" class="partie"><span class="partie-num">Partie III</span> Le relais web</h1>
+<div class="partie-resume">
+  <p><b>Chapitre 8</b> : le relais est la « boîte aux lettres » de la clinique sur Internet. Ce chapitre apprend à l’installer sur un hébergement, à s’y connecter, à lire chacune de ses pages et à le garder en sécurité.</p>
+</div>
+<!-- INCLURE ch-relais-web.html -->
+
+<!-- ============================================================ PARTIE IV -->
+<h1 id="partie-4" class="partie"><span class="partie-num">Partie IV</span> Annexes</h1>
+<div class="partie-resume">
+  <p>Le détail technique, pour aller plus loin : architecture, droits et gestes réservés, réglages datés, numérotation et fiscalité, synchronisation, <b>sauvegarde et restauration</b>, mise en production, journal d’audit, compléments sur le relais, <b>dépannage (codes de refus)</b>, commandes, listes extraites du code et glossaire.</p>
+</div>
+<div class="annexes">
+<!-- INCLURE ch-annexes.html -->
+</div>
+
+</main>
+</body>
+</html>

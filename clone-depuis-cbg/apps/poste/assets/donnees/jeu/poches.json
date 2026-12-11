@@ -1,0 +1,5 @@
+[
+{"statut":"actif","reference":"PSL-DEMO-0001","groupe":"O+","volume":450,"datePrelevement":"2026-11-28","datePeremption":"2027-01-02","donneur":"DÉMO Donneur un","observations":"Poche fictive de démonstration","etat":"actif","reserve":false,"fictif":true,"id":"POC0001"},
+{"statut":"actif","reference":"PSL-DEMO-0002","groupe":"A+","volume":450,"datePrelevement":"2026-11-28","datePeremption":"2027-01-02","donneur":"DÉMO Donneur deux","observations":"Poche fictive de démonstration","etat":"actif","reserve":false,"fictif":true,"id":"POC0002"},
+{"statut":"actif","reference":"PSL-DEMO-0003","groupe":"O+","volume":450,"datePrelevement":"2026-11-28","datePeremption":"2027-01-02","donneur":"DÉMO Donneur un","observations":"Poche fictive de démonstration","etat":"actif","reserve":false,"fictif":true,"id":"POC0003"}
+]

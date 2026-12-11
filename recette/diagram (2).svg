@@ -1,0 +1,121 @@
+<svg class="dark " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 826.6 358" width="826.6" height="358" id="m90f152__root" data-diagram-type="ascii">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-note .m-shape{fill:var(--m-note-fill);stroke:var(--m-note-stroke);stroke-width:1px}.mercat .m-note .m-label{fill:var(--m-note-text)}.mercat .t-label{font-size:13px;font-weight:500}</style>
+  <style data-mercat-style="theme-light">#m90f152__root{--m-bg:#ffffff;--m-text:#1f1f1f;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-note-fill:#fef9e7;--m-note-stroke:#f39c12;--m-note-text:#1f1f1f}</style>
+  <style data-mercat-style="theme-dark">#m90f152__root.dark{--m-bg:#1f1f1f;--m-text:#e3e3e3;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-note-fill:#69550d;--m-note-stroke:#f39c12;--m-note-text:#e3e3e3}</style>
+  <style data-mercat-style="type">#m90f152__root .rect-pill,#m90f152__root .stadium-pill{fill:var(--m-bg);stroke:var(--m-node-stroke);stroke-width:1.5px}#m90f152__root .label-text{fill:var(--m-text);font-size:13px;font-weight:500;white-space:pre}#m90f152__root .arrow-line,#m90f152__root .bus-line{fill:none;stroke:var(--m-line);stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}#m90f152__root .annotation-text{fill:var(--m-text);font-size:12px;font-weight:500;white-space:pre}</style>
+  <style data-mercat-style="diagram">#m90f152__root text{font-family:Google Sans Mono, Roboto Mono, monospace}</style>
+  <g class="mercat mercat-ascii">
+    <defs>
+      <marker id="m90f152__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g class="m-node shape inner" id="m90f152__node__n0" data-role="step">
+      <rect x="17.1" y="15" width="174.5" height="42" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="104.35" y="25" class="m-label t-label label-text" text-anchor="middle">1. SUIVI PRÉNATAL</text>
+      <text x="104.35" y="47" class="m-label t-label label-text" text-anchor="middle">Dossier obstétrical</text>
+    </g>
+    <g class="m-node shape inner" id="m90f152__node__n1" data-role="step">
+      <rect x="391.1" y="37" width="200" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="491.1" y="47" class="m-label t-label label-text" text-anchor="middle">CPN &amp; carte maternelle</text>
+    </g>
+    <g class="m-node shape inner" id="m90f152__node__n2" data-role="step">
+      <rect x="620.6" y="37" width="123.5" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="682.35" y="47" class="m-label t-label label-text" text-anchor="middle">Registre PTME</text>
+    </g>
+    <g class="m-node shape inner" id="m90f152__node__n3" data-role="step">
+      <rect x="17.1" y="103" width="191.5" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="112.85" y="113" class="m-label t-label label-text" text-anchor="middle">2. SALLE DE NAISSANCE</text>
+    </g>
+    <g class="m-node shape inner" id="m90f152__node__n4" data-role="step">
+      <rect x="17.1" y="125" width="106.5" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="70.35" y="135" class="m-label t-label label-text" text-anchor="middle">Partogramme</text>
+    </g>
+    <g class="m-node shape inner" id="m90f152__node__n5" data-role="step">
+      <rect x="365.6" y="125" width="123.5" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="427.35" y="135" class="m-label t-label label-text" text-anchor="middle">Accouchements</text>
+    </g>
+    <g class="m-node shape inner" id="m90f152__node__n6" data-role="step">
+      <rect x="17.1" y="213" width="242.5" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="138.35" y="223" class="m-label t-label label-text" text-anchor="middle">Comptes rendus de maternité</text>
+    </g>
+    <g class="m-node shape inner" id="m90f152__node__n7" data-role="step">
+      <rect x="433.6" y="213" width="302" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="584.6" y="223" class="m-label t-label label-text" text-anchor="middle">Dossier bébé &amp; soins du nouveau-né</text>
+    </g>
+    <g class="m-node shape inner" id="m90f152__node__n8" data-role="step">
+      <rect x="15" y="235" width="51.2" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="40.6" y="245" class="m-label t-label label-text" text-anchor="middle">CPoN</text>
+    </g>
+    <g class="m-node shape inner" id="m90f152__node__n9" data-role="step">
+      <rect x="110.6" y="235" width="208.5" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="214.85" y="245" class="m-label t-label label-text" text-anchor="middle">Planification familiale</text>
+    </g>
+    <g class="m-node shape inner" id="m90f152__node__n10" data-role="step">
+      <rect x="433.6" y="235" width="336" height="20" rx="10" ry="10" class="m-shape stadium-pill"/>
+      <text x="601.6" y="245" class="m-label t-label label-text" text-anchor="middle">Apgar, Mensurations, Vaccins naissance</text>
+    </g>
+    <g class="m-node shape inner" id="m90f152__node__n11" data-role="step">
+      <rect x="17.1" y="301" width="285" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="159.6" y="311" class="m-label t-label label-text" text-anchor="middle">Facturation Forfait Accouchement</text>
+    </g>
+    <g class="m-node shape inner" id="m90f152__node__n12" data-role="step">
+      <rect x="433.6" y="301" width="208.5" height="20" rx="3" ry="3" class="m-shape rect-pill"/>
+      <text x="537.85" y="311" class="m-label t-label label-text" text-anchor="middle">Registre des naissances</text>
+    </g>
+    <g class="m-edge" id="m90f152__edge__a0__n1__0" data-role="connector">
+      <line x1="355.1" y1="47" x2="389.75" y2="47" class="m-path arrow-line" marker-end="url(#m90f152__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m90f152__edge__a2__n5__0" data-role="connector">
+      <line x1="329.6" y1="135" x2="364.25" y2="135" class="m-path arrow-line" marker-end="url(#m90f152__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m90f152__edge__pt__pt__0" data-role="connector">
+      <line x1="95.85" y1="179" x2="512.35" y2="179" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="m90f152__edge__n8__n9__0" data-role="connector">
+      <line x1="66.2" y1="245" x2="109.25" y2="245" class="m-path arrow-line" marker-end="url(#m90f152__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m90f152__edge__n0__n3__0" data-role="connector">
+      <line x1="95.85" y1="57" x2="95.85" y2="101.65" class="m-path arrow-line" marker-end="url(#m90f152__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m90f152__edge__n4__n6__0" data-role="connector">
+      <line x1="95.85" y1="145" x2="95.85" y2="211.65" class="m-path arrow-line" marker-end="url(#m90f152__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m90f152__edge__n6__n11__0" data-role="connector">
+      <line x1="95.85" y1="245" x2="95.85" y2="299.65" class="m-path arrow-line" marker-end="url(#m90f152__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m90f152__edge__pt__n7__0" data-role="connector">
+      <line x1="512.35" y1="179" x2="512.35" y2="211.65" class="m-path arrow-line" marker-end="url(#m90f152__mk-arrow)"/>
+    </g>
+    <g class="m-edge" id="m90f152__edge__n10__n12__0" data-role="connector">
+      <line x1="512.35" y1="255" x2="512.35" y2="299.65" class="m-path arrow-line" marker-end="url(#m90f152__mk-arrow)"/>
+    </g>
+    <g class="m-node m-note" id="m90f152__note__a0" data-role="annotation">
+      <text x="202.1" y="47" class="m-label t-label annotation-text" text-anchor="start">(DDR/DPA/Risques)</text>
+    </g>
+    <g class="m-node m-note" id="m90f152__note__a1" data-role="annotation">
+      <text x="601.6" y="47" class="m-label t-label annotation-text" text-anchor="start">+</text>
+    </g>
+    <g class="m-node m-note" id="m90f152__note__a2" data-role="annotation">
+      <text x="134.1" y="135" class="m-label t-label annotation-text" text-anchor="start">(Surveillance horaire)</text>
+    </g>
+    <g class="m-node m-note" id="m90f152__note__a3" data-role="annotation">
+      <text x="499.6" y="135" class="m-label t-label annotation-text" text-anchor="start">(Voie basse ou Césarienne / SONUB-SONUC)</text>
+    </g>
+    <g class="m-node m-note" id="m90f152__note__a4" data-role="annotation">
+      <text x="108.6" y="201" class="m-label t-label annotation-text" text-anchor="start">(Volet Mère)</text>
+    </g>
+    <g class="m-node m-note" id="m90f152__note__a5" data-role="annotation">
+      <text x="525.1" y="201" class="m-label t-label annotation-text" text-anchor="start">(Volet Nouveau-né)</text>
+    </g>
+    <g class="m-node m-note" id="m90f152__note__a6" data-role="annotation">
+      <text x="652.6" y="311" class="m-label t-label annotation-text" text-anchor="start">(Attestation PDF)</text>
+    </g>
+    <g class="m-node m-note" id="m90f152__note__a7" data-role="annotation">
+      <text x="15.1" y="333" class="m-label t-label annotation-text" text-anchor="start">(Caisse M8 MECeF / Assurance M9 / M10)</text>
+    </g>
+    <g class="m-node m-note" id="m90f152__note__a8" data-role="annotation">
+      <text x="431.6" y="333" class="m-label t-label annotation-text" text-anchor="start">+ Rattachement Assurance Parent (M9 / M10)</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,170 @@
+{
+ "nom": "cfg-171-acces-reinitialisation",
+ "ecran": "auth-reset",
+ "ecrans": [
+  "auth-reset"
+ ],
+ "role": "admin",
+ "taille": [
+  1440.0,
+  900.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Définir le mot de passe",
+   "rect": [
+    875.0,
+    554.5,
+    384.0,
+    44.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-cfg": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "autonome|auth-reset": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "acces:scene": [
+   26.0,
+   20.0,
+   1388.0,
+   831.0
+  ],
+  "acces:panneau-contenu": [
+   93.0,
+   193.0,
+   560.0,
+   485.0
+  ],
+  "logo-clinique": [
+   99.0,
+   199.0,
+   36.0,
+   36.0
+  ],
+  "acces:nom-clinique": [
+   153.0,
+   199.0,
+   179.4,
+   20.0
+  ],
+  "acces:carte": [
+   843.0,
+   114.5,
+   448.0,
+   642.0
+  ],
+  "acces:identifiant": [
+   875.0,
+   250.5,
+   384.0,
+   38.0
+  ],
+  "acces:actuel": [
+   875.0,
+   326.5,
+   384.0,
+   40.0
+  ],
+  "acces:actuel:oeil": [
+   1219.0,
+   326.5,
+   40.0,
+   40.0
+  ],
+  "acces:nouveau": [
+   875.0,
+   404.5,
+   384.0,
+   40.0
+  ],
+  "acces:nouveau:oeil": [
+   1219.0,
+   404.5,
+   40.0,
+   40.0
+  ],
+  "acces:confirmation": [
+   875.0,
+   482.5,
+   384.0,
+   40.0
+  ],
+  "acces:confirmation:oeil": [
+   1219.0,
+   482.5,
+   40.0,
+   40.0
+  ],
+  "acces:securite": [
+   875.0,
+   614.5,
+   384.0,
+   66.0
+  ],
+  "kit:note": [
+   875.0,
+   614.5,
+   384.0,
+   66.0
+  ],
+  "pied-legal": [
+   0.0,
+   871.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   878.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Afficher le mot de passe",
+   "rect": [
+    1223.0,
+    330.5,
+    32.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Afficher le mot de passe",
+   "rect": [
+    1223.0,
+    408.5,
+    32.0,
+    32.0
+   ]
+  },
+  {
+   "message": "Afficher le mot de passe",
+   "rect": [
+    1223.0,
+    486.5,
+    32.0,
+    32.0
+   ]
+  }
+ ],
+ "onglets": []
+}

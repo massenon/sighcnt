@@ -1,0 +1,3 @@
+[
+{"statut":"actif","dateOperation":"2026-12-04","patientCode":"CNT/004/26","nip":"CNT/004/26","diagnosticPeroperatoire":"Abcès collecté (donnée fictive de démonstration)","intervention":"Incision et drainage d’un abcès","anesthesie":"Anesthésie locale","cro":"Compte rendu fictif de démonstration : asepsie, incision, évacuation, lavage, mèche, pansement. Pas d’incident.","fictif":true,"reference":"CRO-0001","patientId":"PAT0004","patient":"DÉMO-QUATRE Issifou","operateur":"Chirurgien de démonstration (fictif)","id":"CRO0001"}
+]

@@ -1,0 +1,504 @@
+{
+ "nom": "chirurgien--19-patient-profil",
+ "ecran": "m1-patient-profil",
+ "role": "chirurgien",
+ "taille": [
+  1440.0,
+  900.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Répertoire des patients",
+   "rect": [
+    775.3,
+    137.0,
+    215.1,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Constantes à l’accueil",
+   "rect": [
+    998.4,
+    137.0,
+    205.6,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Patients & constantes",
+   "rect": [
+    1212.1,
+    137.0,
+    203.9,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Modifier le dossier",
+   "rect": [
+    505.0,
+    271.0,
+    181.3,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Fiche de consultation",
+   "rect": [
+    698.3,
+    269.0,
+    202.7,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Documents numérisés",
+   "rect": [
+    913.0,
+    269.0,
+    208.7,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Imprimer la fiche",
+   "rect": [
+    1133.7,
+    269.0,
+    170.9,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Retour au répertoire",
+   "rect": [
+    45.0,
+    319.0,
+    190.7,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner un dossier patient, AGENT44 Démo — CNT/1/25 — Boukoumbé",
+   "case": true,
+   "rect": [
+    45.0,
+    269.0,
+    448.0,
+    38.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   1021.1,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   1061.1,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "pastille-sync": [
+   1105.1,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1210.5,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1235.5,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1250.5,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-profil": [
+   1296.5,
+   0.0,
+   131.5,
+   56.0
+  ],
+  "nom-courant": [
+   1342.5,
+   14.5,
+   63.5,
+   14.0
+  ],
+  "role-courant": [
+   1342.5,
+   28.5,
+   54.2,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   105.4,
+   36.0
+  ],
+  "domaine-Soins": [
+   113.4,
+   60.0,
+   92.8,
+   36.0
+  ],
+  "domaine-Hospitalisation": [
+   206.2,
+   60.0,
+   156.9,
+   36.0
+  ],
+  "domaine-Logistique": [
+   363.1,
+   60.0,
+   126.2,
+   36.0
+  ],
+  "domaine-RH": [
+   489.3,
+   60.0,
+   74.0,
+   36.0
+  ],
+  "domaine-Administration": [
+   563.3,
+   60.0,
+   154.7,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   717.9,
+   60.0,
+   110.2,
+   36.0
+  ],
+  "raccourci-Patients": [
+   845.1,
+   60.0,
+   99.1,
+   36.0
+  ],
+  "raccourci-Consultations": [
+   946.2,
+   60.0,
+   137.3,
+   36.0
+  ],
+  "raccourci-Assistant": [
+   1085.5,
+   60.0,
+   107.0,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "m1-patient-profil|fileul": [
+   0.0,
+   96.0,
+   1440.0,
+   775.0
+  ],
+  "fil-ariane": [
+   24.0,
+   112.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   112.0,
+   43.6,
+   17.0
+  ],
+  "fil-lien:2": [
+   148.1,
+   112.0,
+   157.1,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   137.0,
+   128.6,
+   28.0
+  ],
+  "kit:carte-corps": [
+   25.0,
+   227.0,
+   1390.0,
+   148.0
+  ],
+  "kit:formulaire": [
+   45.0,
+   247.0,
+   448.0,
+   60.0
+  ],
+  "kit:champ:dossier": [
+   45.0,
+   247.0,
+   448.0,
+   60.0
+  ],
+  "PAT0001:null": [
+   24.0,
+   392.0,
+   1392.0,
+   963.0
+  ],
+  "kit:carte-entete": [
+   25.0,
+   393.0,
+   915.3,
+   49.0
+  ],
+  "kit:carte-titre": [
+   45.0,
+   407.0,
+   875.3,
+   20.0
+  ],
+  "kit:note": [
+   24.0,
+   607.0,
+   917.3,
+   34.0
+  ],
+  "kit:vide": [
+   45.0,
+   727.0,
+   875.3,
+   212.0
+  ],
+  "kit:vide-icone": [
+   458.7,
+   783.0,
+   48.0,
+   48.0
+  ],
+  "m1:rubrique:admin": [
+   978.3,
+   462.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:medical": [
+   978.3,
+   502.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:specialites": [
+   978.3,
+   542.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:antecedents": [
+   978.3,
+   582.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:soins": [
+   978.3,
+   622.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:hospi": [
+   978.3,
+   662.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:maternite": [
+   978.3,
+   702.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:laboratoire": [
+   978.3,
+   742.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:imagerie": [
+   978.3,
+   782.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:ordonnances": [
+   978.3,
+   822.0,
+   416.7,
+   36.0
+  ],
+  "m1:rubrique:domicile": [
+   978.3,
+   862.0,
+   416.7,
+   36.0
+  ],
+  "pied-legal": [
+   0.0,
+   871.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   878.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    1021.1,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    1061.1,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1105.1,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1210.5,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Notifications : aucune alerte en attente",
+   "rect": [
+    1250.5,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1296.5,
+    0.0,
+    131.5,
+    56.0
+   ]
+  },
+  {
+   "message": "Déplier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  }
+ ],
+ "onglets": []
+}

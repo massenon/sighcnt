@@ -1,0 +1,17 @@
+{
+ "id": "m3-administrations",
+ "titre": "Administration des traitements",
+ "libelle": "Administration des traitements",
+ "domaine": "Hospitalisation",
+ "module": "M3",
+ "moduleLibelle": "Hospitalisation & surveillance",
+ "role": "admin",
+ "mode": "fileul",
+ "capture": true,
+ "ecransAffiches": [
+  "m3-administrations"
+ ],
+ "largeur": 1080,
+ "hauteur": 675,
+ "dureeMs": 669
+}

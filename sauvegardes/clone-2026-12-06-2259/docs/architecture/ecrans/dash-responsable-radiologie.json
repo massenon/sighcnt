@@ -1,0 +1,42 @@
+{
+ "id": "dash-responsable-radiologie",
+ "module": "DASH",
+ "domaine": "Pilotage",
+ "libelleManifeste": "Responsable Radiologie",
+ "acces": "ouvert",
+ "titre": "Tableau de bord — Responsable Radiologie",
+ "description": "Demandes d’imagerie à exécuter, comptes rendus à rédiger et à rendre, délai de rendu, activité par modalité et alertes — sans prescription ni accès financier.",
+ "fil": [
+  "Accueil",
+  "Pilotage",
+  "Tableaux de bord par poste",
+  "Responsable Radiologie"
+ ],
+ "actions": [],
+ "regle": [],
+ "onglets": [],
+ "kpis": [
+  "En attente de la caisse",
+  "Payés, à exécuter",
+  "Demandes du jour",
+  "Urgentes en cours",
+  "Comptes rendus à rédiger",
+  "Comptes rendus à rendre",
+  "Rendus ce mois-ci",
+  "Délai moyen de rendu"
+ ],
+ "cartes": [
+  "Accès rapides",
+  "Ce que vous faites ici — vos parcours",
+  "Alertes",
+  "Demandes du jour",
+  "Demandes du mois par modalité"
+ ],
+ "tableaux": [],
+ "commandes": [
+  "Poste d’imagerie"
+ ],
+ "champs": [],
+ "nbTableaux": 2,
+ "nbKpis": 8
+}

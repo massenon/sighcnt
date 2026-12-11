@@ -1,0 +1,779 @@
+{
+ "nom": "175-facture-entreprise-apercu",
+ "ecran": "m9-facture-mere",
+ "role": "comptable",
+ "taille": [
+  1440.0,
+  1900.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Relevé & facture mensuelle",
+   "rect": [
+    788.9,
+    137.0,
+    241.6,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Créances",
+   "rect": [
+    1038.5,
+    137.0,
+    120.0,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Tableau de bord assurances",
+   "rect": [
+    1166.5,
+    137.0,
+    249.5,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Aperçu de la facture mère",
+   "rect": [
+    549.0,
+    382.0,
+    233.7,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Colonnes",
+   "rect": [
+    940.3,
+    833.0,
+    102.3,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Exporter",
+   "rect": [
+    1050.6,
+    833.0,
+    97.1,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Fermer",
+   "rect": [
+    884.9,
+    1322.5,
+    79.1,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Enregistrer en PDF",
+   "rect": [
+    972.0,
+    1322.5,
+    183.5,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "rect": [
+    1163.5,
+    1322.5,
+    112.5,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Aperçu et impression",
+   "icone": true,
+   "rect": [
+    1247.0,
+    929.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Émettre un avoir",
+   "icone": true,
+   "rect": [
+    1287.0,
+    929.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Transmettre à la MECeF",
+   "icone": true,
+   "rect": [
+    1327.0,
+    929.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Rattachement au relevé",
+   "icone": true,
+   "rect": [
+    1367.0,
+    929.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Fermer",
+   "icone": true,
+   "rect": [
+    1240.0,
+    64.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    939.0,
+    16.0,
+    16.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   1900.0
+  ],
+  "affichage:contraste": [
+   0.0,
+   0.0,
+   1440.0,
+   1900.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   1900.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   859.7,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   899.7,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-caisse": [
+   943.7,
+   10.0,
+   151.4,
+   36.0
+  ],
+  "pastille-sync": [
+   1103.0,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1208.4,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1233.4,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1248.4,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "cloche-badge": [
+   1268.4,
+   12.0,
+   16.0,
+   14.0
+  ],
+  "barre-profil": [
+   1294.4,
+   0.0,
+   133.6,
+   56.0
+  ],
+  "nom-courant": [
+   1340.4,
+   14.5,
+   65.6,
+   14.0
+  ],
+  "role-courant": [
+   1340.4,
+   28.5,
+   56.3,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   83.1,
+   36.0
+  ],
+  "domaine-Soins": [
+   91.1,
+   60.0,
+   71.3,
+   36.0
+  ],
+  "domaine-Logistique": [
+   162.4,
+   60.0,
+   101.7,
+   36.0
+  ],
+  "domaine-Caisse": [
+   264.1,
+   60.0,
+   78.7,
+   36.0
+  ],
+  "domaine-Compta": [
+   342.8,
+   60.0,
+   85.5,
+   36.0
+  ],
+  "domaine-Assurance": [
+   428.3,
+   60.0,
+   104.0,
+   36.0
+  ],
+  "domaine-RH": [
+   532.3,
+   60.0,
+   54.9,
+   36.0
+  ],
+  "domaine-Administration": [
+   587.2,
+   60.0,
+   127.2,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   714.4,
+   60.0,
+   87.4,
+   36.0
+  ],
+  "raccourci-Assistant": [
+   818.8,
+   60.0,
+   107.0,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "m9-facture-mere|fileul": [
+   0.0,
+   96.0,
+   1440.0,
+   1775.0
+  ],
+  "fil-ariane": [
+   24.0,
+   112.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   112.0,
+   43.6,
+   17.0
+  ],
+  "fil-lien:2": [
+   178.1,
+   112.0,
+   140.5,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   137.0,
+   238.5,
+   28.0
+  ],
+  "kit:note": [
+   24.0,
+   224.0,
+   1392.0,
+   50.0
+  ],
+  "kit:carte-entete": [
+   25.0,
+   291.0,
+   1390.0,
+   49.0
+  ],
+  "kit:carte-titre": [
+   45.0,
+   305.0,
+   1350.0,
+   20.0
+  ],
+  "kit:carte-corps": [
+   25.0,
+   340.0,
+   1390.0,
+   100.0
+  ],
+  "kit:formulaire": [
+   45.0,
+   360.0,
+   280.0,
+   60.0
+  ],
+  "kit:champ:compagnie": [
+   45.0,
+   360.0,
+   280.0,
+   60.0
+  ],
+  "kit:champ:periode": [
+   337.0,
+   360.0,
+   200.0,
+   60.0
+  ],
+  "kit:kpi": [
+   24.0,
+   457.0,
+   339.0,
+   106.0
+  ],
+  "kit:kpi-libelle": [
+   41.0,
+   474.0,
+   136.2,
+   16.0
+  ],
+  "kit:kpi-valeur": [
+   41.0,
+   494.0,
+   14.9,
+   32.0
+  ],
+  "kit:kpi-indice": [
+   41.0,
+   530.0,
+   180.2,
+   16.0
+  ],
+  "kit:kpi-pastille": [
+   310.0,
+   474.0,
+   36.0,
+   36.0
+  ],
+  "kit:onglets-barre": [
+   24.0,
+   645.0,
+   1392.0,
+   43.0
+  ],
+  "kit:onglet:consolidation": [
+   24.0,
+   645.0,
+   148.1,
+   42.0
+  ],
+  "kit:onglet:lignes": [
+   172.1,
+   645.0,
+   245.0,
+   42.0
+  ],
+  "kit:onglet:brouillons": [
+   417.0,
+   645.0,
+   121.6,
+   42.0
+  ],
+  "kit:onglet:emises": [
+   538.6,
+   645.0,
+   210.3,
+   42.0
+  ],
+  "kit:onglet:tiers:actif": [
+   748.9,
+   645.0,
+   227.3,
+   42.0
+  ],
+  "tiers:vide": [
+   24.0,
+   766.0,
+   1392.0,
+   34.0
+  ],
+  "tiers:table": [
+   24.0,
+   816.0,
+   1392.0,
+   204.0
+  ],
+  "kit:tableau": [
+   24.0,
+   816.0,
+   1392.0,
+   204.0
+  ],
+  "kit:tableau-barre": [
+   25.0,
+   817.0,
+   1390.0,
+   63.0
+  ],
+  "kit:tableau-recherche": [
+   41.0,
+   829.0,
+   320.0,
+   38.0
+  ],
+  "kit:tableau-table": [
+   25.0,
+   880.0,
+   1390.0,
+   98.0
+  ],
+  "kit:tableau-entete": [
+   65.0,
+   880.0,
+   122.5,
+   37.0
+  ],
+  "kit:tableau-ligne": [
+   1231.0,
+   919.0,
+   184.0,
+   57.0
+  ],
+  "tiers:imprimer:FTR00001": [
+   1247.0,
+   929.0,
+   36.0,
+   36.0
+  ],
+  "tiers:avoir:FTR00001": [
+   1287.0,
+   929.0,
+   36.0,
+   36.0
+  ],
+  "tiers:transmettre:FTR00001": [
+   1327.0,
+   929.0,
+   36.0,
+   36.0
+  ],
+  "kit:tableau-pied": [
+   25.0,
+   978.0,
+   1390.0,
+   41.0
+  ],
+  "pied-legal": [
+   0.0,
+   1871.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   1878.0,
+   1392.0,
+   16.0
+  ],
+  "kit:modale-panneau": [
+   144.0,
+   48.0,
+   1152.0,
+   1324.5
+  ],
+  "kit:modale-entete": [
+   144.0,
+   48.0,
+   1152.0,
+   75.0
+  ],
+  "kit:modale-titre": [
+   164.0,
+   64.0,
+   307.2,
+   24.0
+  ],
+  "kit:modale-corps": [
+   144.0,
+   123.0,
+   1152.0,
+   1186.5
+  ],
+  "impression:a4": [
+   323.1,
+   155.0,
+   793.7,
+   1122.5
+  ],
+  "impression:entete": [
+   368.5,
+   200.4,
+   703.0,
+   90.0
+  ],
+  "impression:entete:nom": [
+   557.8,
+   200.4,
+   324.4,
+   28.0
+  ],
+  "impression:entete:ifu-rccm": [
+   603.8,
+   242.4,
+   232.3,
+   12.0
+  ],
+  "impression:titre": [
+   544.8,
+   306.4,
+   350.3,
+   23.0
+  ],
+  "impression:cartouche": [
+   368.5,
+   371.4,
+   703.0,
+   110.0
+  ],
+  "impression:tableau": [
+   368.5,
+   481.4,
+   703.0,
+   76.0
+  ],
+  "impression:signature:nom": [
+   504.8,
+   1089.4,
+   78.9,
+   16.0
+  ],
+  "impression:pied": [
+   368.5,
+   1146.4,
+   703.0,
+   31.0
+  ],
+  "kit:modale-pied": [
+   144.0,
+   1309.5,
+   1152.0,
+   63.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    859.7,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    899.7,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Ouvrir ma caisse",
+   "rect": [
+    943.7,
+    10.0,
+    151.4,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1103.0,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1208.4,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "6 alerte(s) en attente",
+   "rect": [
+    1248.4,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1294.4,
+    0.0,
+    133.6,
+    56.0
+   ]
+  },
+  {
+   "message": "Déplier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  },
+  {
+   "message": "Aperçu et impression",
+   "rect": [
+    1247.0,
+    929.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Émettre un avoir",
+   "rect": [
+    1287.0,
+    929.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Transmettre à la MECeF",
+   "rect": [
+    1327.0,
+    929.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Rattachement au relevé",
+   "rect": [
+    1367.0,
+    929.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Fermer",
+   "rect": [
+    1240.0,
+    64.0,
+    36.0,
+    36.0
+   ]
+  }
+ ],
+ "onglets": []
+}

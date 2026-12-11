@@ -1,0 +1,17 @@
+{
+ "id": "m4-accouchements",
+ "titre": "Accouchements",
+ "libelle": "Accouchements",
+ "domaine": "Maternité",
+ "module": "M4",
+ "moduleLibelle": "Suivi & soins",
+ "role": "admin",
+ "mode": "fileul",
+ "capture": true,
+ "ecransAffiches": [
+  "m4-accouchements"
+ ],
+ "largeur": 1080,
+ "hauteur": 675,
+ "dureeMs": 862
+}

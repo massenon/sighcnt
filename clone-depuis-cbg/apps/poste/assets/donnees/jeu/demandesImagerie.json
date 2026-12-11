@@ -1,0 +1,3 @@
+[
+{"statut":"demandee","reference":"IME-00001","dateHeure":"2026-12-09T10:30:00.000Z","patientId":"PAT0003","patient":"DÉMO-TROIS Salamatou","patientCode":"CNT/003/26","examenCode":"IMG-ECHO-OBS","examen":"Échographie obstétricale","modalite":"echographie","prescripteur":"Sage-femme de démonstration (fictive)","indication":"Suivi de grossesse (donnée fictive de démonstration)","urgent":false,"origine":"consultation","bloqueParPaiement":false,"fictif":true,"id":"IME00001"}
+]

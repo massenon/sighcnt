@@ -1,0 +1,684 @@
+{
+ "nom": "cfg-01-ruban-systeme",
+ "ecran": "hub-cfg",
+ "ecrans": [
+  "hub-cfg",
+  "hub-m14"
+ ],
+ "role": "admin",
+ "taille": [
+  1440.0,
+  900.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Tarifs et prix",
+   "rect": [
+    794.9,
+    443.0,
+    141.3,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Catalogue tarifaire",
+   "rect": [
+    944.2,
+    443.0,
+    182.6,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Tarification & information patient",
+   "rect": [
+    1134.8,
+    443.0,
+    281.2,
+    38.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-cfg": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   781.2,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   821.2,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-caisse": [
+   865.2,
+   10.0,
+   151.4,
+   36.0
+  ],
+  "pastille-sync": [
+   1024.6,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1130.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1155.0,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1170.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-profil": [
+   1216.0,
+   0.0,
+   212.0,
+   56.0
+  ],
+  "nom-courant": [
+   1262.0,
+   14.5,
+   144.0,
+   14.0
+  ],
+  "role-courant": [
+   1262.0,
+   28.5,
+   122.8,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   105.4,
+   36.0
+  ],
+  "domaine-Soins": [
+   113.4,
+   60.0,
+   92.2,
+   36.0
+  ],
+  "domaine-Hospitalisation": [
+   205.7,
+   60.0,
+   156.9,
+   36.0
+  ],
+  "domaine-Logistique": [
+   362.5,
+   60.0,
+   126.2,
+   36.0
+  ],
+  "domaine-Finances": [
+   488.7,
+   60.0,
+   116.4,
+   36.0
+  ],
+  "domaine-RH": [
+   605.1,
+   60.0,
+   74.0,
+   36.0
+  ],
+  "domaine-Administration": [
+   679.1,
+   60.0,
+   154.7,
+   36.0
+  ],
+  "domaine-Système": [
+   833.8,
+   60.0,
+   114.8,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   948.5,
+   60.0,
+   110.2,
+   36.0
+  ],
+  "raccourci-Patients": [
+   1075.7,
+   60.0,
+   99.1,
+   36.0
+  ],
+  "raccourci-Consultations": [
+   1176.8,
+   60.0,
+   137.3,
+   36.0
+  ],
+  "raccourci-Pharmacie": [
+   1316.1,
+   60.0,
+   115.9,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "panneau-ruban": [
+   0.0,
+   96.0,
+   1440.0,
+   306.0
+  ],
+  "pastille-m14-utilisateurs": [
+   248.0,
+   100.0,
+   124.0,
+   32.0
+  ],
+  "pastille-m14-securite-utilisateurs": [
+   374.0,
+   100.0,
+   212.0,
+   32.0
+  ],
+  "pastille-m14-roles": [
+   587.9,
+   100.0,
+   238.4,
+   32.0
+  ],
+  "pastille-m14-sessions": [
+   828.3,
+   100.0,
+   161.3,
+   32.0
+  ],
+  "pastille-m14-audit": [
+   991.6,
+   100.0,
+   148.5,
+   32.0
+  ],
+  "pastille-m14-sauvegardes": [
+   1142.1,
+   100.0,
+   236.0,
+   32.0
+  ],
+  "pastille-m14-taches": [
+   248.0,
+   132.0,
+   166.7,
+   32.0
+  ],
+  "pastille-cfg-organisation": [
+   248.0,
+   173.0,
+   250.3,
+   32.0
+  ],
+  "pastille-cfg-branding": [
+   500.3,
+   173.0,
+   225.8,
+   32.0
+  ],
+  "pastille-cfg-tarifs": [
+   728.1,
+   173.0,
+   133.2,
+   32.0
+  ],
+  "pastille-cfg-analyse-fiche": [
+   863.3,
+   173.0,
+   141.2,
+   32.0
+  ],
+  "pastille-cfg-acte-fiche": [
+   1006.5,
+   173.0,
+   200.5,
+   32.0
+  ],
+  "pastille-cfg-catalogue": [
+   1209.0,
+   173.0,
+   173.9,
+   32.0
+  ],
+  "pastille-cfg-imagerie-catalogue": [
+   248.0,
+   205.0,
+   209.1,
+   32.0
+  ],
+  "pastille-cfg-entetes": [
+   459.1,
+   205.0,
+   207.7,
+   32.0
+  ],
+  "pastille-cfg-types-piece": [
+   668.9,
+   205.0,
+   240.7,
+   32.0
+  ],
+  "pastille-imp-types-piece": [
+   911.6,
+   205.0,
+   349.0,
+   32.0
+  ],
+  "pastille-cfg-rappels": [
+   248.0,
+   237.0,
+   188.5,
+   32.0
+  ],
+  "pastille-cfg-certificats": [
+   438.5,
+   237.0,
+   284.8,
+   32.0
+  ],
+  "pastille-cfg-natures-facture": [
+   725.3,
+   237.0,
+   174.8,
+   32.0
+  ],
+  "pastille-cfg-operateurs-gsm": [
+   902.1,
+   237.0,
+   272.1,
+   32.0
+  ],
+  "pastille-cfg-centres-couts": [
+   1176.2,
+   237.0,
+   163.9,
+   32.0
+  ],
+  "pastille-cfg-regles": [
+   248.0,
+   269.0,
+   227.9,
+   32.0
+  ],
+  "pastille-cfg-fiscalite": [
+   477.9,
+   269.0,
+   273.7,
+   32.0
+  ],
+  "pastille-cfg-comptabilite": [
+   753.6,
+   269.0,
+   301.6,
+   32.0
+  ],
+  "pastille-cfg-validations-aib": [
+   1057.2,
+   269.0,
+   176.4,
+   32.0
+  ],
+  "pastille-cfg-notifications": [
+   1235.6,
+   269.0,
+   133.8,
+   32.0
+  ],
+  "pastille-cfg-fiches-aide": [
+   248.0,
+   301.0,
+   230.5,
+   32.0
+  ],
+  "pastille-cfg-compte": [
+   480.5,
+   301.0,
+   132.6,
+   32.0
+  ],
+  "pastille-cfg-modules": [
+   615.1,
+   301.0,
+   189.9,
+   32.0
+  ],
+  "pastille-cfg-systeme": [
+   807.0,
+   301.0,
+   186.6,
+   32.0
+  ],
+  "pastille-cfg-sonorisation": [
+   995.6,
+   301.0,
+   132.8,
+   32.0
+  ],
+  "pastille-cfg-poste": [
+   1130.5,
+   301.0,
+   247.2,
+   32.0
+  ],
+  "pastille-cfg-parametres-poste": [
+   248.0,
+   333.0,
+   209.7,
+   32.0
+  ],
+  "pastille-cfg-synchronisation": [
+   459.7,
+   333.0,
+   157.1,
+   32.0
+  ],
+  "pastille-cfg-pair": [
+   618.8,
+   333.0,
+   287.4,
+   32.0
+  ],
+  "pastille-cfg-smtp": [
+   908.2,
+   333.0,
+   182.2,
+   32.0
+  ],
+  "pastille-cfg-base-portable": [
+   1092.4,
+   333.0,
+   240.9,
+   32.0
+  ],
+  "pastille-m2-tarifs-consultation": [
+   248.0,
+   365.0,
+   195.2,
+   32.0
+  ],
+  "hub-cfg|fileul": [
+   0.0,
+   402.0,
+   1440.0,
+   469.0
+  ],
+  "fil-ariane": [
+   24.0,
+   418.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   418.0,
+   43.6,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   443.0,
+   222.7,
+   28.0
+  ],
+  "hub": [
+   24.0,
+   532.0,
+   1392.0,
+   1222.0
+  ],
+  "hub-carte:cfg-organisation": [
+   24.0,
+   532.0,
+   456.0,
+   96.0
+  ],
+  "kit:carte-acces-titre": [
+   92.0,
+   548.0,
+   208.1,
+   20.0
+  ],
+  "kit:carte-acces-description": [
+   92.0,
+   572.0,
+   344.0,
+   40.0
+  ],
+  "hub-carte:cfg-branding": [
+   492.0,
+   532.0,
+   456.0,
+   96.0
+  ],
+  "hub-carte:cfg-tarifs": [
+   960.0,
+   532.0,
+   456.0,
+   96.0
+  ],
+  "hub-carte:cfg-analyse-fiche": [
+   24.0,
+   640.0,
+   456.0,
+   96.0
+  ],
+  "hub-carte:cfg-acte-fiche": [
+   492.0,
+   640.0,
+   456.0,
+   96.0
+  ],
+  "hub-carte:cfg-catalogue": [
+   960.0,
+   640.0,
+   456.0,
+   96.0
+  ],
+  "hub-carte:cfg-imagerie-catalogue": [
+   24.0,
+   748.0,
+   456.0,
+   96.0
+  ],
+  "hub-carte:cfg-entetes": [
+   492.0,
+   748.0,
+   456.0,
+   96.0
+  ],
+  "hub-carte:cfg-types-piece": [
+   960.0,
+   748.0,
+   456.0,
+   96.0
+  ],
+  "hub-carte:imp-types-piece": [
+   24.0,
+   856.0,
+   456.0,
+   96.0
+  ],
+  "hub-carte:cfg-rappels": [
+   492.0,
+   856.0,
+   456.0,
+   96.0
+  ],
+  "hub-carte:cfg-certificats": [
+   960.0,
+   856.0,
+   456.0,
+   96.0
+  ],
+  "pied-legal": [
+   0.0,
+   871.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   878.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    781.2,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    821.2,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Ouvrir ma caisse",
+   "rect": [
+    865.2,
+    10.0,
+    151.4,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1024.6,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1130.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Notifications : aucune alerte en attente",
+   "rect": [
+    1170.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1216.0,
+    0.0,
+    212.0,
+    56.0
+   ]
+  },
+  {
+   "message": "Replier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  }
+ ],
+ "onglets": []
+}

@@ -1,0 +1,625 @@
+{
+ "nom": "chirurgien--nv-03-facturer-ambulatoire",
+ "ecran": "m2-salle-soins",
+ "role": "chirurgien",
+ "taille": [
+  1440.0,
+  1000.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Agenda",
+   "rect": [
+    835.3,
+    137.0,
+    107.2,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Rendez-vous & visites",
+   "rect": [
+    950.5,
+    137.0,
+    207.6,
+    38.0
+   ]
+  },
+  {
+   "libelle": "RDV, Visites & Consultations",
+   "rect": [
+    1166.1,
+    137.0,
+    249.9,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Colonnes",
+   "rect": [
+    940.3,
+    475.0,
+    102.3,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Exporter",
+   "rect": [
+    1050.6,
+    475.0,
+    97.1,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Administrer",
+   "rect": [
+    1289.8,
+    697.0,
+    113.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Bloquée : la prescription n’est pas réglée",
+   "icone": true,
+   "rect": [
+    1367.0,
+    571.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Bloquée : la prescription n’est pas réglée",
+   "icone": true,
+   "rect": [
+    1367.0,
+    632.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Bloquée : la prescription n’est pas réglée",
+   "icone": true,
+   "rect": [
+    1367.0,
+    754.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Bloquée : la prescription n’est pas réglée",
+   "icone": true,
+   "rect": [
+    1367.0,
+    815.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Bloquée : la prescription n’est pas réglée",
+   "icone": true,
+   "rect": [
+    1367.0,
+    876.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Bloquée : la prescription n’est pas réglée",
+   "icone": true,
+   "rect": [
+    1367.0,
+    937.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Bloquée : la prescription n’est pas réglée",
+   "icone": true,
+   "rect": [
+    1367.0,
+    998.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    581.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    642.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    703.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    764.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    825.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    886.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    947.0,
+    16.0,
+    16.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   1000.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   1000.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   1021.1,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   1061.1,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "pastille-sync": [
+   1105.1,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1210.5,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1235.5,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1250.5,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-profil": [
+   1296.5,
+   0.0,
+   131.5,
+   56.0
+  ],
+  "nom-courant": [
+   1342.5,
+   14.5,
+   63.5,
+   14.0
+  ],
+  "role-courant": [
+   1342.5,
+   28.5,
+   54.2,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   105.4,
+   36.0
+  ],
+  "domaine-Soins": [
+   113.4,
+   60.0,
+   92.8,
+   36.0
+  ],
+  "domaine-Hospitalisation": [
+   206.2,
+   60.0,
+   156.9,
+   36.0
+  ],
+  "domaine-Logistique": [
+   363.1,
+   60.0,
+   126.2,
+   36.0
+  ],
+  "domaine-RH": [
+   489.3,
+   60.0,
+   74.0,
+   36.0
+  ],
+  "domaine-Administration": [
+   563.3,
+   60.0,
+   154.7,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   717.9,
+   60.0,
+   110.2,
+   36.0
+  ],
+  "raccourci-Patients": [
+   845.1,
+   60.0,
+   99.1,
+   36.0
+  ],
+  "raccourci-Consultations": [
+   946.2,
+   60.0,
+   137.3,
+   36.0
+  ],
+  "raccourci-Assistant": [
+   1085.5,
+   60.0,
+   107.0,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "m2-salle-soins|fileul": [
+   0.0,
+   96.0,
+   1440.0,
+   875.0
+  ],
+  "fil-ariane": [
+   24.0,
+   112.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   112.0,
+   43.6,
+   17.0
+  ],
+  "fil-lien:2": [
+   148.1,
+   112.0,
+   173.7,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   137.0,
+   136.3,
+   28.0
+  ],
+  "kit:note": [
+   24.0,
+   224.0,
+   1392.0,
+   50.0
+  ],
+  "kit:kpi": [
+   24.0,
+   290.0,
+   339.0,
+   86.0
+  ],
+  "kit:kpi-libelle": [
+   41.0,
+   307.0,
+   114.9,
+   16.0
+  ],
+  "kit:kpi-valeur": [
+   41.0,
+   327.0,
+   44.8,
+   32.0
+  ],
+  "kit:kpi-pastille": [
+   310.0,
+   307.0,
+   36.0,
+   36.0
+  ],
+  "kit:tableau": [
+   24.0,
+   458.0,
+   1392.0,
+   889.0
+  ],
+  "kit:tableau-barre": [
+   25.0,
+   459.0,
+   1390.0,
+   63.0
+  ],
+  "kit:tableau-recherche": [
+   41.0,
+   471.0,
+   320.0,
+   38.0
+  ],
+  "kit:tableau-table": [
+   25.0,
+   522.0,
+   1390.0,
+   769.0
+  ],
+  "kit:tableau-entete": [
+   65.0,
+   522.0,
+   144.9,
+   37.0
+  ],
+  "kit:tableau-ligne": [
+   1273.8,
+   561.0,
+   141.2,
+   57.0
+  ],
+  "pied-legal": [
+   0.0,
+   971.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   978.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    1021.1,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    1061.1,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1105.1,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1210.5,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Notifications : aucune alerte en attente",
+   "rect": [
+    1250.5,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1296.5,
+    0.0,
+    131.5,
+    56.0
+   ]
+  },
+  {
+   "message": "Déplier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  },
+  {
+   "message": "Bloquée : la prescription n’est pas réglée",
+   "rect": [
+    1367.0,
+    571.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Bloquée : la prescription n’est pas réglée",
+   "rect": [
+    1367.0,
+    632.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Bloquée : la prescription n’est pas réglée",
+   "rect": [
+    1367.0,
+    754.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Bloquée : la prescription n’est pas réglée",
+   "rect": [
+    1367.0,
+    815.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Bloquée : la prescription n’est pas réglée",
+   "rect": [
+    1367.0,
+    876.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Bloquée : la prescription n’est pas réglée",
+   "rect": [
+    1367.0,
+    937.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Bloquée : la prescription n’est pas réglée",
+   "rect": [
+    1367.0,
+    998.0,
+    36.0,
+    36.0
+   ]
+  }
+ ],
+ "onglets": []
+}

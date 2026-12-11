@@ -1,0 +1,78 @@
+# ---- dépendances et sorties de build ----
+node_modules/
+vendor/
+.phpunit.cache/
+.dart_tool/
+apps/poste/build/
+apps/mobile/build/
+dist/
+coverage/
+*.tsbuildinfo
+apps/poste/src-tauri/target/
+target/
+
+# ---- secrets et configuration locale (jamais versionnés) ----
+.env
+.env.*
+!.env.exemple
+*.local.php
+!*.local.exemple.php
+prototype_html/api/config.local.php
+# Signature Android : ni la configuration de signature, ni un fichier de clés, jamais dans le dépôt.
+apps/mobile/android/key.properties
+*.jks
+*.keystore
+
+# ---- données : un export de base est une donnée, pas du code ----
+*.sql
+!packages/schema/**/*.sql
+!infra/**/*.sql
+# Le schéma relationnel EXÉCUTABLE de la maquette (lu à l'exécution par api/projection.php) n'est pas un export de données : il se versionne.
+!prototype_html/api/schema/schema.sql
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+
+# ---- Flutter / Laravel ----
+.flutter-plugins*
+.packages
+pubspec.lock.bak
+apps/web/storage/*.key
+apps/web/public/hot
+apps/web/public/storage
+
+# ---- outillage ----
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+prototype_html/api/sauvegardes/
+packages/sync_dart/build/
+.claude/worktrees/
+.claude/settings.local.json
+
+# ---- moteur OCR local (Tesseract) : jamais committe, recupere par tools/ocr/telecharger-tesseract.mjs ----
+tools/ocr/.cache/
+apps/poste/installer/ocr/
+
+# ---- graines des coordonnées de l'éditeur (poste, relais, mobile) : écrites HORS git par tools/baguidi/construire-livrables-prives.mjs depuis un fichier PRIVÉ ----
+apps/poste/installer/donnees-editeur.json
+apps/web/storage/app/editeur.json
+editeur-define.json
+
+# ---- couverture des manuels et exemplaires de livraison (données personnelles de l'éditeur : jamais versionnées) ----
+docs/manuels/couverture.local.json
+livraison/
+
+# ---- graine des coordonnées de l'éditeur : écrite par build_windows.bat depuis un fichier PRIVÉ hors dépôt, jamais committée ----
+apps/poste/installer/donnees-editeur.json
+donnees-editeur.json
+apps/poste/installer/donnees-agents.json
+donnees-agents.json
+comptes-agents.json
+
+# ---- manuel de configuration : assemblage prive (donnees du serveur de la clinique), jamais committe ----
+docs/manuels/src/.configuration-prive/

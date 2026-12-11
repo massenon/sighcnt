@@ -1,0 +1,17 @@
+{
+ "id": "m10-evaluations",
+ "titre": "Évaluations mensuelles",
+ "libelle": "Évaluations",
+ "domaine": "RH",
+ "module": "M10",
+ "moduleLibelle": "Personnel & carrière",
+ "role": "admin",
+ "mode": "fileul",
+ "capture": true,
+ "ecransAffiches": [
+  "m10-evaluations"
+ ],
+ "largeur": 1080,
+ "hauteur": 675,
+ "dureeMs": 688
+}

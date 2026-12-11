@@ -1,0 +1,109 @@
+{
+ "nom": "mere-41-rejoindre-code-reprise",
+ "ecran": "ins-rejoindre",
+ "role": "admin",
+ "taille": [
+  1440.0,
+  900.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Aller à la connexion",
+   "rect": [
+    875.0,
+    533.5,
+    384.0,
+    44.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-mere": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "affichage:contraste": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "autonome|ins-rejoindre": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "acces:scene": [
+   26.0,
+   20.0,
+   1388.0,
+   831.0
+  ],
+  "acces:panneau-contenu": [
+   93.0,
+   193.0,
+   560.0,
+   485.0
+  ],
+  "logo-clinique": [
+   99.0,
+   199.0,
+   36.0,
+   36.0
+  ],
+  "acces:nom-clinique": [
+   153.0,
+   199.0,
+   179.4,
+   20.0
+  ],
+  "acces:carte": [
+   843.0,
+   261.5,
+   448.0,
+   348.0
+  ],
+  "rej:reprise-faite": [
+   875.0,
+   395.5,
+   384.0,
+   114.0
+  ],
+  "kit:note": [
+   875.0,
+   395.5,
+   384.0,
+   114.0
+  ],
+  "ins:vers-connexion": [
+   875.0,
+   533.5,
+   384.0,
+   44.0
+  ],
+  "pied-legal": [
+   0.0,
+   871.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   878.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [],
+ "onglets": []
+}

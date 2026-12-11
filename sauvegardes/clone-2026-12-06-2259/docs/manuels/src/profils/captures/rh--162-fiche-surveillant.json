@@ -1,0 +1,431 @@
+{
+ "nom": "rh--162-fiche-surveillant",
+ "ecran": "m10-employe-profil",
+ "role": "rh",
+ "taille": [
+  1440.0,
+  1000.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Fiches de poste",
+   "rect": [
+    840.9,
+    137.0,
+    163.6,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Tableau de bord RH",
+   "rect": [
+    1012.6,
+    137.0,
+    190.0,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Ressources humaines",
+   "rect": [
+    1210.5,
+    137.0,
+    205.5,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Retour à la liste",
+   "rect": [
+    569.0,
+    269.0,
+    160.3,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Imprimer la fiche",
+   "rect": [
+    1248.2,
+    453.0,
+    146.8,
+    30.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   1000.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   1000.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   986.6,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   1026.6,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "pastille-sync": [
+   1070.6,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1176.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1201.0,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1216.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-profil": [
+   1262.0,
+   0.0,
+   166.0,
+   56.0
+  ],
+  "nom-courant": [
+   1308.0,
+   14.5,
+   98.0,
+   14.0
+  ],
+  "role-courant": [
+   1308.0,
+   28.5,
+   84.7,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   105.4,
+   36.0
+  ],
+  "domaine-Soins": [
+   113.4,
+   60.0,
+   92.2,
+   36.0
+  ],
+  "domaine-Logistique": [
+   205.7,
+   60.0,
+   126.2,
+   36.0
+  ],
+  "domaine-RH": [
+   331.9,
+   60.0,
+   74.1,
+   36.0
+  ],
+  "domaine-Administration": [
+   405.9,
+   60.0,
+   154.7,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   560.6,
+   60.0,
+   110.2,
+   36.0
+  ],
+  "raccourci-Patients": [
+   687.8,
+   60.0,
+   99.1,
+   36.0
+  ],
+  "raccourci-Assistant": [
+   788.8,
+   60.0,
+   107.0,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "m10-employe-profil|fileul": [
+   0.0,
+   96.0,
+   1440.0,
+   875.0
+  ],
+  "fil-ariane": [
+   24.0,
+   112.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   112.0,
+   43.6,
+   17.0
+  ],
+  "fil-lien:2": [
+   132.8,
+   112.0,
+   128.9,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   137.0,
+   143.6,
+   28.0
+  ],
+  "kit:carte-corps": [
+   25.0,
+   227.0,
+   1390.0,
+   100.0
+  ],
+  "kit:formulaire": [
+   45.0,
+   247.0,
+   512.0,
+   60.0
+  ],
+  "kit:champ:agent": [
+   45.0,
+   247.0,
+   512.0,
+   60.0
+  ],
+  "fiche:poste": [
+   117.0,
+   397.0,
+   210.4,
+   16.0
+  ],
+  "fiche:imprimer": [
+   1248.2,
+   453.0,
+   146.8,
+   30.0
+  ],
+  "kit:onglets-barre": [
+   45.0,
+   491.0,
+   1350.0,
+   43.0
+  ],
+  "kit:onglet:infos:actif": [
+   45.0,
+   491.0,
+   115.3,
+   42.0
+  ],
+  "kit:onglet:affectations": [
+   160.3,
+   491.0,
+   112.4,
+   42.0
+  ],
+  "kit:onglet:remuneration": [
+   272.7,
+   491.0,
+   124.1,
+   42.0
+  ],
+  "kit:onglet:carriere": [
+   396.8,
+   491.0,
+   84.5,
+   42.0
+  ],
+  "kit:onglet:planning": [
+   481.3,
+   491.0,
+   146.4,
+   42.0
+  ],
+  "kit:onglet:planning-individuel": [
+   627.7,
+   491.0,
+   158.9,
+   42.0
+  ],
+  "kit:onglet:primes": [
+   786.7,
+   491.0,
+   75.8,
+   42.0
+  ],
+  "kit:onglet:presences": [
+   862.5,
+   491.0,
+   168.9,
+   42.0
+  ],
+  "kit:onglet:evaluations": [
+   1031.3,
+   491.0,
+   192.0,
+   42.0
+  ],
+  "kit:onglet:assurances": [
+   1223.4,
+   491.0,
+   109.4,
+   42.0
+  ],
+  "pied-legal": [
+   0.0,
+   971.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   978.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    986.6,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    1026.6,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1070.6,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1176.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Notifications : aucune alerte en attente",
+   "rect": [
+    1216.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1262.0,
+    0.0,
+    166.0,
+    56.0
+   ]
+  },
+  {
+   "message": "Déplier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  }
+ ],
+ "onglets": []
+}

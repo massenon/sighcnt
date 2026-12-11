@@ -1,0 +1,695 @@
+{
+ "nom": "cfg-101-notifications-ecran",
+ "ecran": "cfg-notifications",
+ "ecrans": [
+  "cfg-notifications"
+ ],
+ "role": "admin",
+ "taille": [
+  1440.0,
+  2200.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Tarifs et prix",
+   "rect": [
+    794.9,
+    137.0,
+    141.3,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Catalogue tarifaire",
+   "rect": [
+    944.2,
+    137.0,
+    182.6,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Tarification & information patient",
+   "rect": [
+    1134.8,
+    137.0,
+    281.2,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Tester la sonorisation",
+   "rect": [
+    45.0,
+    479.0,
+    203.2,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Enregistrer le paramétrage",
+   "rect": [
+    1191.6,
+    721.0,
+    203.4,
+    28.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-cfg": [
+   0.0,
+   0.0,
+   1440.0,
+   2200.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   2200.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   781.2,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   821.2,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-caisse": [
+   865.2,
+   10.0,
+   151.4,
+   36.0
+  ],
+  "pastille-sync": [
+   1024.6,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1130.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1155.0,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1170.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-profil": [
+   1216.0,
+   0.0,
+   212.0,
+   56.0
+  ],
+  "nom-courant": [
+   1262.0,
+   14.5,
+   144.0,
+   14.0
+  ],
+  "role-courant": [
+   1262.0,
+   28.5,
+   122.8,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   105.4,
+   36.0
+  ],
+  "domaine-Soins": [
+   113.4,
+   60.0,
+   92.2,
+   36.0
+  ],
+  "domaine-Hospitalisation": [
+   205.7,
+   60.0,
+   156.9,
+   36.0
+  ],
+  "domaine-Logistique": [
+   362.5,
+   60.0,
+   126.2,
+   36.0
+  ],
+  "domaine-Finances": [
+   488.7,
+   60.0,
+   116.4,
+   36.0
+  ],
+  "domaine-RH": [
+   605.1,
+   60.0,
+   74.0,
+   36.0
+  ],
+  "domaine-Administration": [
+   679.1,
+   60.0,
+   154.7,
+   36.0
+  ],
+  "domaine-Système": [
+   833.8,
+   60.0,
+   114.8,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   948.5,
+   60.0,
+   110.2,
+   36.0
+  ],
+  "raccourci-Patients": [
+   1075.7,
+   60.0,
+   99.1,
+   36.0
+  ],
+  "raccourci-Consultations": [
+   1176.8,
+   60.0,
+   137.3,
+   36.0
+  ],
+  "raccourci-Pharmacie": [
+   1316.1,
+   60.0,
+   115.9,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "cfg-notifications|fileul": [
+   0.0,
+   96.0,
+   1440.0,
+   2075.0
+  ],
+  "fil-ariane": [
+   24.0,
+   112.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   112.0,
+   43.6,
+   17.0
+  ],
+  "fil-lien:2": [
+   166.5,
+   112.0,
+   132.1,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   137.0,
+   127.1,
+   28.0
+  ],
+  "cfb:notif:visuel": [
+   45.0,
+   299.0,
+   669.0,
+   52.0
+  ],
+  "cfb:notif:son": [
+   726.0,
+   299.0,
+   669.0,
+   52.0
+  ],
+  "cfb:notif:reglages-son": [
+   45.0,
+   367.0,
+   1350.0,
+   96.0
+  ],
+  "kit:formulaire": [
+   45.0,
+   367.0,
+   669.0,
+   60.0
+  ],
+  "kit:champ:profil": [
+   45.0,
+   367.0,
+   669.0,
+   60.0
+  ],
+  "kit:champ:temporisation": [
+   726.0,
+   367.0,
+   669.0,
+   60.0
+  ],
+  "kit:note": [
+   45.0,
+   533.0,
+   1350.0,
+   34.0
+  ],
+  "kit:kpi": [
+   24.0,
+   604.0,
+   339.0,
+   86.0
+  ],
+  "kit:kpi-libelle": [
+   41.0,
+   621.0,
+   144.5,
+   16.0
+  ],
+  "kit:kpi-valeur": [
+   41.0,
+   641.0,
+   29.9,
+   32.0
+  ],
+  "kit:kpi-pastille": [
+   310.0,
+   621.0,
+   36.0,
+   36.0
+  ],
+  "kit:carte-entete": [
+   25.0,
+   707.0,
+   1390.0,
+   57.0
+  ],
+  "kit:carte-titre": [
+   45.0,
+   725.0,
+   1146.6,
+   20.0
+  ],
+  "kit:carte-corps": [
+   25.0,
+   764.0,
+   1390.0,
+   708.0
+  ],
+  "cfb:canal:admission:app": [
+   932.9,
+   804.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:admission:sms": [
+   1122.5,
+   804.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:admission:mail": [
+   1296.2,
+   804.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:sortie:app": [
+   932.9,
+   860.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:sortie:sms": [
+   1122.5,
+   860.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:sortie:mail": [
+   1296.2,
+   860.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:rupture:app": [
+   932.9,
+   916.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:rupture:sms": [
+   1122.5,
+   916.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:rupture:mail": [
+   1296.2,
+   916.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:peremption:app": [
+   932.9,
+   972.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:peremption:sms": [
+   1122.5,
+   972.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:peremption:mail": [
+   1296.2,
+   972.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:resultat:app": [
+   932.9,
+   1028.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:resultat:sms": [
+   1122.5,
+   1028.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:resultat:mail": [
+   1296.2,
+   1028.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:facture:app": [
+   932.9,
+   1084.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:facture:sms": [
+   1122.5,
+   1084.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:facture:mail": [
+   1296.2,
+   1084.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:commande:app": [
+   932.9,
+   1140.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:commande:sms": [
+   1122.5,
+   1140.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:commande:mail": [
+   1296.2,
+   1140.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:paie:app": [
+   932.9,
+   1196.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:paie:sms": [
+   1122.5,
+   1196.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:paie:mail": [
+   1296.2,
+   1196.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:carte:app": [
+   932.9,
+   1252.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:carte:sms": [
+   1122.5,
+   1252.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:carte:mail": [
+   1296.2,
+   1252.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:mecef:app": [
+   932.9,
+   1308.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:mecef:sms": [
+   1122.5,
+   1308.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:mecef:mail": [
+   1296.2,
+   1308.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:securite:app": [
+   932.9,
+   1364.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:securite:sms": [
+   1122.5,
+   1364.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:securite:mail": [
+   1296.2,
+   1364.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:sauvegarde:app": [
+   932.9,
+   1420.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:sauvegarde:sms": [
+   1122.5,
+   1420.0,
+   48.0,
+   48.0
+  ],
+  "cfb:canal:sauvegarde:mail": [
+   1296.2,
+   1420.0,
+   48.0,
+   48.0
+  ],
+  "pied-legal": [
+   0.0,
+   2171.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   2178.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    781.2,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    821.2,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Ouvrir ma caisse",
+   "rect": [
+    865.2,
+    10.0,
+    151.4,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1024.6,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1130.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Notifications : aucune alerte en attente",
+   "rect": [
+    1170.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1216.0,
+    0.0,
+    212.0,
+    56.0
+   ]
+  },
+  {
+   "message": "Déplier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  },
+  {
+   "message": "Notifications visuellesMessage à l’écran lorsqu’une alerte nouvelle apparaît. La cloche et le badge restent actifs même sans cette option.",
+   "rect": [
+    45.0,
+    299.0,
+    669.0,
+    52.0
+   ]
+  },
+  {
+   "message": "Sons d’alerteDÉSACTIVER LE SON NE DÉSACTIVE PAS L’ALERTE : cloche, badge, message et historique continuent de fonctionner.",
+   "rect": [
+    726.0,
+    299.0,
+    669.0,
+    52.0
+   ]
+  }
+ ],
+ "onglets": []
+}

@@ -1,0 +1,17 @@
+{
+ "id": "hub-m8",
+ "titre": "Facturation & Caisse",
+ "libelle": "Facturation & Caisse",
+ "domaine": "Caisse",
+ "module": "M8",
+ "moduleLibelle": "Facturation",
+ "role": "admin",
+ "mode": "fileul",
+ "capture": true,
+ "ecransAffiches": [
+  "hub-m8"
+ ],
+ "largeur": 1080,
+ "hauteur": 675,
+ "dureeMs": 559
+}

@@ -1,0 +1,4 @@
+[
+{"statut":"actif","reference":"LAB-00001","patientId":"PAT0005","patient":"DÉMO-CINQ Rachidatou","patientCode":"CNT/005/26","analyseCode":"L01","analyse":"AKOP","categorie":"Parasitologie","echantillon":"Selles","delai":"24 h","prix":2500,"dateHeure":"2026-12-09T09:10:00.000Z","prescripteur":"Médecin de démonstration (fictif)","urgent":false,"etatAnalyse":"attente_prelevement","origine":"ordonnance","bloqueParPaiement":false,"fictif":true,"id":"DEM00001"},
+{"statut":"actif","reference":"LAB-00002","patientId":"PAT0005","patient":"DÉMO-CINQ Rachidatou","patientCode":"CNT/005/26","analyseCode":"L02","analyse":"ASLO","categorie":"Sérologie","echantillon":"Sang","delai":"24 h","prix":3800,"dateHeure":"2026-12-09T09:20:00.000Z","prescripteur":"Médecin de démonstration (fictif)","urgent":false,"etatAnalyse":"en_attente","origine":"ordonnance","bloqueParPaiement":false,"fictif":true,"id":"DEM00002"}
+]

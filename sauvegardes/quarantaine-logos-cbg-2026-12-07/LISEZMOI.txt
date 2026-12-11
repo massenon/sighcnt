@@ -1,0 +1,2 @@
+Fichiers portant le logo de l autre installation, retires du dossier de code de CNT le 07/12/2026.
+Origine : racine et docs/images de clone-depuis-cbg.

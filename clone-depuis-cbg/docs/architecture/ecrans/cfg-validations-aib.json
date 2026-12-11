@@ -1,0 +1,10 @@
+{
+  "id": "cfg-validations-aib",
+  "module": "CFG",
+  "domaine": "Système",
+  "libelleManifeste": "Validations de l’AIB",
+  "acces": "ouvert",
+  "titre": "Validations de l’AIB",
+  "description": "Deux formulaires de validation : la base de la retenue sur les factures fournisseurs et les comptes de l’AIB. Les taux se saisissent à l’écran « Acompte sur impôt (AIB) ».",
+  "note": "Fiche rédigée pour le poste Nassiera Too (décisions D4 et D7 du 09/11/2026 ; décision du 01/12/2026 : validation du barème et branchement IFU retirés, D1 et D8 supprimées)."
+}

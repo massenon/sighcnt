@@ -1,0 +1,7 @@
+[
+{"code":"GPB","nom":"Grossiste Pharma Atacora","type":"Grossiste pharmaceutique","ville":"Natitingou","tel":"","delai":5,"habilite":true,"fictif":true,"source":"Fournisseur fictif de démonstration : nom générique, sans téléphone, IFU, compte ni agrément","id":"F001","statut":"actif"},
+{"code":"CAP","nom":"Centrale d’achat de Natitingou","type":"Centrale d’achat","ville":"Natitingou","tel":"","delai":7,"habilite":true,"fictif":true,"source":"Fournisseur fictif de démonstration : nom générique, sans téléphone, IFU, compte ni agrément","id":"F002","statut":"actif"},
+{"code":"REA","nom":"Comptoir des Réactifs du Nord","type":"Réactifs & consommables labo","ville":"Natitingou","tel":"","delai":10,"habilite":false,"fictif":true,"source":"Fournisseur fictif de démonstration : nom générique, sans téléphone, IFU, compte ni agrément","id":"F003","statut":"actif"},
+{"code":"MMN","nom":"Matériel Médical du Nord","type":"Matériel médical","ville":"Natitingou","tel":"","delai":14,"habilite":false,"fictif":true,"source":"Fournisseur fictif de démonstration : nom générique, sans téléphone, IFU, compte ni agrément","id":"F004","statut":"actif"},
+{"code":"FEB","nom":"Fournitures et Entretien du Atacora","type":"Fournitures & entretien","ville":"Natitingou","tel":"","delai":3,"habilite":false,"fictif":true,"source":"Fournisseur fictif de démonstration : nom générique, sans téléphone, IFU, compte ni agrément","id":"F005","statut":"actif"}
+]

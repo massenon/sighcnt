@@ -1,0 +1,751 @@
+{
+ "nom": "caisse--ruban",
+ "ecran": "dash-caissier",
+ "role": "caissier",
+ "taille": [
+  1440.0,
+  900.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Pharmacie",
+   "rect": [
+    1036.9,
+    420.0,
+    127.4,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Tableaux de bord par poste",
+   "rect": [
+    1172.3,
+    420.0,
+    243.7,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Colonnes",
+   "rect": [
+    940.3,
+    576.0,
+    102.3,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Exporter",
+   "rect": [
+    1050.6,
+    576.0,
+    97.1,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Ouvrir la caisse",
+   "icone": true,
+   "rect": [
+    1366.0,
+    670.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Ouvrir la caisse",
+   "icone": true,
+   "rect": [
+    1366.0,
+    728.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Ouvrir la caisse",
+   "icone": true,
+   "rect": [
+    1366.0,
+    786.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Ouvrir la caisse",
+   "icone": true,
+   "rect": [
+    1366.0,
+    844.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    38.0,
+    680.5,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    38.0,
+    738.5,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    38.0,
+    796.5,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    38.0,
+    854.5,
+    16.0,
+    16.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   765.3,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   805.3,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-caisse": [
+   849.3,
+   10.0,
+   151.4,
+   36.0
+  ],
+  "pastille-sync": [
+   1008.6,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1114.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1139.0,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1154.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "cloche-badge": [
+   1174.0,
+   12.0,
+   16.0,
+   14.0
+  ],
+  "barre-profil": [
+   1200.0,
+   0.0,
+   228.0,
+   56.0
+  ],
+  "nom-courant": [
+   1246.0,
+   14.5,
+   160.0,
+   14.0
+  ],
+  "role-courant": [
+   1246.0,
+   28.5,
+   160.0,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   105.4,
+   36.0
+  ],
+  "domaine-Soins": [
+   113.4,
+   60.0,
+   92.2,
+   36.0
+  ],
+  "domaine-Logistique": [
+   205.7,
+   60.0,
+   126.2,
+   36.0
+  ],
+  "domaine-Finances": [
+   331.9,
+   60.0,
+   117.2,
+   36.0
+  ],
+  "domaine-RH": [
+   449.1,
+   60.0,
+   74.0,
+   36.0
+  ],
+  "domaine-Administration": [
+   523.1,
+   60.0,
+   154.7,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   677.7,
+   60.0,
+   111.0,
+   36.0
+  ],
+  "raccourci-Patients": [
+   805.7,
+   60.0,
+   99.1,
+   36.0
+  ],
+  "raccourci-Pharmacie": [
+   906.7,
+   60.0,
+   115.9,
+   36.0
+  ],
+  "raccourci-Facturation": [
+   1024.6,
+   60.0,
+   120.7,
+   36.0
+  ],
+  "raccourci-Assistant": [
+   1147.3,
+   60.0,
+   107.0,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "panneau-ruban": [
+   0.0,
+   96.0,
+   1440.0,
+   283.0
+  ],
+  "pastille-m8-dashboard": [
+   248.0,
+   100.0,
+   236.6,
+   32.0
+  ],
+  "pastille-m8-facturation": [
+   486.6,
+   100.0,
+   159.7,
+   32.0
+  ],
+  "pastille-m8-factures": [
+   648.3,
+   100.0,
+   106.2,
+   32.0
+  ],
+  "pastille-m8-facture-fiche": [
+   756.6,
+   100.0,
+   137.2,
+   32.0
+  ],
+  "pastille-m8-factures-tiers": [
+   895.7,
+   100.0,
+   174.0,
+   32.0
+  ],
+  "pastille-m8-proforma": [
+   1071.7,
+   100.0,
+   179.9,
+   32.0
+  ],
+  "pastille-m8-paiements": [
+   1253.6,
+   100.0,
+   118.1,
+   32.0
+  ],
+  "pastille-m8-reliquats": [
+   248.0,
+   132.0,
+   109.5,
+   32.0
+  ],
+  "pastille-m8-remboursements": [
+   359.5,
+   132.0,
+   262.7,
+   32.0
+  ],
+  "pastille-m8-facture-avoir": [
+   624.2,
+   132.0,
+   155.9,
+   32.0
+  ],
+  "pastille-m8-caisse": [
+   782.1,
+   132.0,
+   211.5,
+   32.0
+  ],
+  "pastille-m8-sessions-caisse": [
+   995.7,
+   132.0,
+   177.8,
+   32.0
+  ],
+  "pastille-m8-remboursements-caisse": [
+   248.0,
+   164.0,
+   285.1,
+   32.0
+  ],
+  "pastille-m8-credits-patients": [
+   535.1,
+   164.0,
+   272.1,
+   32.0
+  ],
+  "pastille-m8-operations": [
+   809.2,
+   164.0,
+   191.5,
+   32.0
+  ],
+  "pastille-m8-recettes": [
+   1002.8,
+   164.0,
+   189.8,
+   32.0
+  ],
+  "pastille-m8-etat-caisse-modalite": [
+   1194.6,
+   164.0,
+   232.4,
+   32.0
+  ],
+  "pastille-m8-rapprochement-mm": [
+   248.0,
+   196.0,
+   256.1,
+   32.0
+  ],
+  "pastille-m9-dashboard": [
+   248.0,
+   237.0,
+   240.8,
+   32.0
+  ],
+  "pastille-m9-compagnies": [
+   490.8,
+   237.0,
+   214.5,
+   32.0
+  ],
+  "pastille-m9-compagnie-fiche": [
+   707.2,
+   237.0,
+   251.3,
+   32.0
+  ],
+  "pastille-m9-assures": [
+   960.5,
+   237.0,
+   162.7,
+   32.0
+  ],
+  "pastille-m9-conventions": [
+   1125.2,
+   237.0,
+   213.8,
+   32.0
+  ],
+  "pastille-m9-prises-en-charge": [
+   248.0,
+   269.0,
+   162.0,
+   32.0
+  ],
+  "pastille-m9-factures-assureur": [
+   412.0,
+   269.0,
+   251.6,
+   32.0
+  ],
+  "pastille-m9-facture-mere": [
+   665.6,
+   269.0,
+   212.3,
+   32.0
+  ],
+  "pastille-m9-historique": [
+   880.0,
+   269.0,
+   208.0,
+   32.0
+  ],
+  "pastille-m9-creances": [
+   1090.0,
+   269.0,
+   112.2,
+   32.0
+  ],
+  "pastille-m9-relances": [
+   1204.2,
+   269.0,
+   109.0,
+   32.0
+  ],
+  "pastille-mecef-dashboard": [
+   248.0,
+   310.0,
+   199.2,
+   32.0
+  ],
+  "pastille-mecef-factures": [
+   449.2,
+   310.0,
+   193.3,
+   32.0
+  ],
+  "pastille-mecef-transmission": [
+   644.6,
+   310.0,
+   218.5,
+   32.0
+  ],
+  "pastille-mecef-avoirs": [
+   865.1,
+   310.0,
+   185.6,
+   32.0
+  ],
+  "pastille-mecef-journal": [
+   1052.7,
+   310.0,
+   215.9,
+   32.0
+  ],
+  "pastille-mecef-boitier": [
+   248.0,
+   342.0,
+   175.8,
+   32.0
+  ],
+  "dash-caissier|fileul": [
+   0.0,
+   379.0,
+   1440.0,
+   492.0
+  ],
+  "fil-ariane": [
+   24.0,
+   395.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   395.0,
+   43.6,
+   17.0
+  ],
+  "fil-lien:2": [
+   163.4,
+   395.0,
+   162.3,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   420.0,
+   257.0,
+   28.0
+  ],
+  "kit:carte-entete": [
+   25.0,
+   510.0,
+   1390.0,
+   49.0
+  ],
+  "kit:carte-titre": [
+   45.0,
+   524.0,
+   1350.0,
+   20.0
+  ],
+  "kit:carte-corps": [
+   25.0,
+   559.0,
+   1390.0,
+   621.0
+  ],
+  "kit:tableau": [
+   25.0,
+   559.0,
+   1390.0,
+   621.0
+  ],
+  "kit:tableau-barre": [
+   26.0,
+   560.0,
+   1388.0,
+   63.0
+  ],
+  "kit:tableau-recherche": [
+   42.0,
+   572.0,
+   320.0,
+   38.0
+  ],
+  "kit:tableau-table": [
+   26.0,
+   623.0,
+   1388.0,
+   501.0
+  ],
+  "kit:tableau-entete": [
+   66.0,
+   623.0,
+   253.1,
+   37.0
+  ],
+  "kit:tableau-ligne": [
+   1331.3,
+   660.5,
+   82.7,
+   57.0
+  ],
+  "pied-legal": [
+   0.0,
+   871.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   878.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    765.3,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    805.3,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Ouvrir ma caisse",
+   "rect": [
+    849.3,
+    10.0,
+    151.4,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1008.6,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1114.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "2 alerte(s) en attente",
+   "rect": [
+    1154.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1200.0,
+    0.0,
+    228.0,
+    56.0
+   ]
+  },
+  {
+   "message": "Replier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  },
+  {
+   "message": "Ouvrir la caisse",
+   "rect": [
+    1366.0,
+    670.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Ouvrir la caisse",
+   "rect": [
+    1366.0,
+    728.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Ouvrir la caisse",
+   "rect": [
+    1366.0,
+    786.5,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Ouvrir la caisse",
+   "rect": [
+    1366.0,
+    844.5,
+    36.0,
+    36.0
+   ]
+  }
+ ],
+ "onglets": []
+}

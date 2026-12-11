@@ -1,0 +1,864 @@
+{
+ "nom": "caisse--19b-imprimer-selection",
+ "ecran": "m8-paiements",
+ "role": "caissier",
+ "taille": [
+  1440.0,
+  900.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Colonnes",
+   "rect": [
+    940.3,
+    57.0,
+    102.3,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Exporter",
+   "rect": [
+    1050.6,
+    57.0,
+    97.1,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Tout cocher (109)",
+   "rect": [
+    203.7,
+    113.0,
+    125.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Exporter la sélection",
+   "rect": [
+    336.9,
+    112.0,
+    168.7,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Imprimer la sélection",
+   "rect": [
+    513.6,
+    112.0,
+    171.1,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Tout désélectionner",
+   "rect": [
+    692.7,
+    113.0,
+    138.9,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "rect": [
+    1300.8,
+    202.0,
+    102.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "rect": [
+    1300.8,
+    259.0,
+    102.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "rect": [
+    1300.8,
+    316.0,
+    102.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "rect": [
+    1300.8,
+    373.0,
+    102.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "rect": [
+    1300.8,
+    430.0,
+    102.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "rect": [
+    1300.8,
+    487.0,
+    102.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "rect": [
+    1300.8,
+    544.0,
+    102.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "rect": [
+    1300.8,
+    601.0,
+    102.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "rect": [
+    1300.8,
+    658.0,
+    102.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "rect": [
+    1300.8,
+    715.0,
+    102.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "rect": [
+    1300.8,
+    772.0,
+    102.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Encaisser",
+   "rect": [
+    1300.8,
+    829.0,
+    102.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "Page précédente",
+   "rect": [
+    1154.6,
+    885.0,
+    38.0,
+    30.0
+   ]
+  },
+  {
+   "libelle": "1",
+   "rect": [
+    1196.6,
+    886.0,
+    25.2,
+    28.0
+   ]
+  },
+  {
+   "libelle": "2",
+   "rect": [
+    1225.8,
+    885.0,
+    29.6,
+    30.0
+   ]
+  },
+  {
+   "libelle": "3",
+   "rect": [
+    1259.4,
+    885.0,
+    29.8,
+    30.0
+   ]
+  },
+  {
+   "libelle": "4",
+   "rect": [
+    1293.2,
+    885.0,
+    30.1,
+    30.0
+   ]
+  },
+  {
+   "libelle": "5",
+   "rect": [
+    1327.3,
+    885.0,
+    29.7,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Page suivante",
+   "rect": [
+    1361.0,
+    885.0,
+    38.0,
+    30.0
+   ]
+  },
+  {
+   "libelle": "Fermer",
+   "rect": [
+    884.9,
+    834.0,
+    79.1,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Enregistrer en PDF",
+   "rect": [
+    972.0,
+    834.0,
+    183.5,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Archiver",
+   "rect": [
+    1163.5,
+    834.0,
+    112.5,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Fermer",
+   "icone": true,
+   "rect": [
+    1240.0,
+    64.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    208.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    265.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    322.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    379.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    436.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    493.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    550.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    607.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    664.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    721.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    778.0,
+    16.0,
+    16.0
+   ]
+  },
+  {
+   "libelle": "Sélectionner la ligne",
+   "case": true,
+   "rect": [
+    37.0,
+    835.0,
+    16.0,
+    16.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   753.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   793.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-caisse": [
+   837.0,
+   10.0,
+   163.6,
+   36.0
+  ],
+  "pastille-sync": [
+   1008.6,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1114.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1139.0,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1154.0,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "cloche-badge": [
+   1174.0,
+   12.0,
+   16.0,
+   14.0
+  ],
+  "barre-profil": [
+   1200.0,
+   0.0,
+   228.0,
+   56.0
+  ],
+  "nom-courant": [
+   1246.0,
+   14.5,
+   160.0,
+   14.0
+  ],
+  "role-courant": [
+   1246.0,
+   28.5,
+   160.0,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   105.4,
+   36.0
+  ],
+  "domaine-Soins": [
+   113.4,
+   60.0,
+   92.2,
+   36.0
+  ],
+  "domaine-Logistique": [
+   205.7,
+   60.0,
+   126.2,
+   36.0
+  ],
+  "domaine-Finances": [
+   331.9,
+   60.0,
+   117.2,
+   36.0
+  ],
+  "domaine-RH": [
+   449.1,
+   60.0,
+   74.0,
+   36.0
+  ],
+  "domaine-Administration": [
+   523.1,
+   60.0,
+   154.7,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   677.7,
+   60.0,
+   110.2,
+   36.0
+  ],
+  "raccourci-Patients": [
+   804.9,
+   60.0,
+   99.1,
+   36.0
+  ],
+  "raccourci-Pharmacie": [
+   906.0,
+   60.0,
+   115.9,
+   36.0
+  ],
+  "raccourci-Facturation": [
+   1023.8,
+   60.0,
+   120.7,
+   36.0
+  ],
+  "raccourci-Assistant": [
+   1146.5,
+   60.0,
+   107.0,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "m8-paiements|fileul": [
+   0.0,
+   96.0,
+   1440.0,
+   775.0
+  ],
+  "kit:onglets-barre": [
+   24.0,
+   -19.0,
+   1392.0,
+   43.0
+  ],
+  "kit:onglet:aregler:actif": [
+   24.0,
+   -19.0,
+   145.4,
+   42.0
+  ],
+  "kit:onglet:historique": [
+   169.4,
+   -19.0,
+   210.2,
+   42.0
+  ],
+  "kit:tableau": [
+   24.0,
+   40.0,
+   1392.0,
+   888.0
+  ],
+  "kit:tableau-barre": [
+   25.0,
+   41.0,
+   1390.0,
+   63.0
+  ],
+  "kit:tableau-recherche": [
+   41.0,
+   53.0,
+   320.0,
+   38.0
+  ],
+  "kit:tableau-selection": [
+   25.0,
+   104.0,
+   1390.0,
+   47.0
+  ],
+  "kit:tableau-compteur": [
+   41.0,
+   117.0,
+   154.7,
+   20.0
+  ],
+  "kit:tableau-tout-cocher": [
+   203.7,
+   113.0,
+   125.2,
+   28.0
+  ],
+  "kit:tableau-exporter-selection": [
+   336.9,
+   112.0,
+   168.7,
+   30.0
+  ],
+  "kit:tableau-imprimer-selection": [
+   513.6,
+   112.0,
+   171.1,
+   30.0
+  ],
+  "kit:tableau-table": [
+   25.0,
+   151.0,
+   1390.0,
+   721.0
+  ],
+  "kit:tableau-entete": [
+   65.0,
+   151.0,
+   174.3,
+   37.0
+  ],
+  "kit:tableau-ligne": [
+   1284.8,
+   192.0,
+   130.2,
+   49.0
+  ],
+  "kit:tableau-pied": [
+   25.0,
+   872.0,
+   1390.0,
+   55.0
+  ],
+  "pied-legal": [
+   0.0,
+   871.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   878.0,
+   1392.0,
+   16.0
+  ],
+  "kit:modale-panneau": [
+   144.0,
+   48.0,
+   1152.0,
+   836.0
+  ],
+  "kit:modale-entete": [
+   144.0,
+   48.0,
+   1152.0,
+   75.0
+  ],
+  "kit:modale-titre": [
+   164.0,
+   64.0,
+   168.4,
+   24.0
+  ],
+  "kit:modale-corps": [
+   144.0,
+   123.0,
+   1152.0,
+   698.0
+  ],
+  "impression:a4": [
+   323.1,
+   155.0,
+   793.7,
+   1122.5
+  ],
+  "impression:entete": [
+   368.5,
+   200.4,
+   703.0,
+   90.0
+  ],
+  "impression:entete:nom": [
+   557.8,
+   200.4,
+   324.4,
+   28.0
+  ],
+  "impression:entete:ifu-rccm": [
+   603.8,
+   242.4,
+   232.3,
+   12.0
+  ],
+  "impression:titre": [
+   624.9,
+   306.4,
+   190.2,
+   23.0
+  ],
+  "impression:filtres": [
+   368.5,
+   371.4,
+   703.0,
+   82.0
+  ],
+  "impression:tableau": [
+   368.5,
+   453.4,
+   703.0,
+   89.0
+  ],
+  "impression:pied": [
+   368.5,
+   618.4,
+   703.0,
+   31.0
+  ],
+  "kit:modale-pied": [
+   144.0,
+   821.0,
+   1152.0,
+   63.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    753.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    793.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Clôturer ma caisse",
+   "rect": [
+    837.0,
+    10.0,
+    163.6,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1008.6,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1114.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "2 alerte(s) en attente",
+   "rect": [
+    1154.0,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1200.0,
+    0.0,
+    228.0,
+    56.0
+   ]
+  },
+  {
+   "message": "Déplier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  },
+  {
+   "message": "Fermer",
+   "rect": [
+    1240.0,
+    64.0,
+    36.0,
+    36.0
+   ]
+  }
+ ],
+ "onglets": []
+}

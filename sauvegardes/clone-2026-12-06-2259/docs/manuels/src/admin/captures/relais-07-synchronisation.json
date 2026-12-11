@@ -1,0 +1,374 @@
+{
+ "nom": "relais-07-synchronisation",
+ "ecran": "/panneau/synchronisation",
+ "role": "superadmin",
+ "taille": [
+  1440,
+  1300
+ ],
+ "echelle": 2,
+ "largeurReference": 1440,
+ "boutons": [
+  {
+   "libelle": "Tableau de bord du relais",
+   "rect": [
+    12,
+    177.5,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Tableau de bord de la clinique",
+   "rect": [
+    12,
+    213.5,
+    246.4,
+    48.4
+   ]
+  },
+  {
+   "libelle": "Synchronisation",
+   "rect": [
+    12,
+    261.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Alertes et notifications",
+   "rect": [
+    12,
+    297.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Appareils",
+   "rect": [
+    12,
+    367.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Boîtes aux lettres",
+   "rect": [
+    12,
+    403.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Codes d’appairage",
+   "rect": [
+    12,
+    439.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Indicateurs reçus",
+   "rect": [
+    12,
+    475.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Consultation des copies",
+   "rect": [
+    12,
+    511.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Journal d’audit du relais",
+   "rect": [
+    12,
+    580.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Comptes superadmin",
+   "rect": [
+    12,
+    616.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Double authentification",
+   "rect": [
+    12,
+    652.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Preuve d’opacité",
+   "rect": [
+    12,
+    688.9,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Paramètres du relais",
+   "rect": [
+    12,
+    758.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Hébergement",
+   "rect": [
+    12,
+    794.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Sauvegarde du relais",
+   "rect": [
+    12,
+    830.4,
+    246.4,
+    36
+   ]
+  },
+  {
+   "libelle": "Se déconnecter",
+   "rect": [
+    16,
+    1207,
+    238.4,
+    44
+   ]
+  }
+ ],
+ "cles": {
+  "carte:Synchronisation": [
+   306,
+   90,
+   1102,
+   30
+  ],
+  "carte:MÈRE": [
+   306,
+   298.1,
+   1102,
+   295.5
+  ],
+  "carte:FILEULS": [
+   306,
+   609.6,
+   1102,
+   277.3
+  ],
+  "carte:MOBILES": [
+   306,
+   902.9,
+   1102,
+   299.8
+  ],
+  "puce:À jour": [
+   330.8,
+   359.4,
+   64,
+   26.6
+  ],
+  "puce:Silencieux": [
+   498.5,
+   774.6,
+   95.5,
+   26.6
+  ],
+  "col:Poste": [
+   331.6,
+   665.4,
+   150.9,
+   45.4
+  ],
+  "col:État": [
+   482.5,
+   665.4,
+   159.9,
+   45.4
+  ],
+  "col:Dernier contact": [
+   642.4,
+   665.4,
+   171.9,
+   45.4
+  ],
+  "col:Retard de journal": [
+   814.3,
+   665.4,
+   185.1,
+   45.4
+  ],
+  "col:Conflits ouverts": [
+   999.4,
+   665.4,
+   175.8,
+   45.4
+  ],
+  "col:Demandes d’import": [
+   1175.2,
+   665.4,
+   207.3,
+   45.4
+  ],
+  "col:Mobile": [
+   331.6,
+   958.7,
+   168.7,
+   45.4
+  ],
+  "col:Fonction": [
+   500.3,
+   958.7,
+   255.3,
+   45.4
+  ],
+  "col:Dernier dépôt": [
+   868.9,
+   958.7,
+   145,
+   45.4
+  ],
+  "col:Dernière relève": [
+   1013.9,
+   958.7,
+   156.8,
+   45.4
+  ],
+  "col:Enveloppes en attente": [
+   1170.7,
+   958.7,
+   211.7,
+   45.4
+  ],
+  "col:Appareil": [
+   331.6,
+   1274.5,
+   101.3,
+   45.4
+  ],
+  "col:Dernier échange": [
+   530.6,
+   1274.5,
+   144.3,
+   45.4
+  ],
+  "col:Retard (enveloppes non relevées)": [
+   674.9,
+   1274.5,
+   260,
+   45.4
+  ],
+  "col:File vers l’appareil": [
+   934.9,
+   1274.5,
+   154.4,
+   45.4
+  ],
+  "col:File vers la mère (non accusée)": [
+   1089.3,
+   1274.5,
+   244,
+   45.4
+  ],
+  "col:Renvois (7 j)": [
+   1333.3,
+   1274.5,
+   116.6,
+   45.4
+  ],
+  "ligne:1:FILEULS": [
+   331.6,
+   710.8,
+   1050.8,
+   51.4
+  ],
+  "ligne:2:FILEULS": [
+   331.6,
+   762.2,
+   1050.8,
+   51
+  ],
+  "ligne:1:MOBILES": [
+   331.6,
+   1004.1,
+   1050.8,
+   51.4
+  ],
+  "ligne:2:MOBILES": [
+   331.6,
+   1055.5,
+   1050.8,
+   51
+  ],
+  "note:Des compteurs et des horodatages, jamais un identi": [
+   306,
+   158.5,
+   1102,
+   115.6
+  ],
+  "valeur:À jour": [
+   330.8,
+   353.1,
+   1052.4,
+   33.6
+  ],
+  "note:En retard au-delà de 2 min, silencieuse au-delà de": [
+   330.8,
+   520.7,
+   1052.4,
+   48.1
+  ],
+  "note:En retard au-delà de 30 min ou de 500 opérations, ": [
+   330.8,
+   814,
+   1052.4,
+   48.1
+  ],
+  "note:En retard au-delà de 720 min, silencieux au-delà d": [
+   330.8,
+   1107.3,
+   1052.4,
+   70.6
+  ],
+  "barre": [
+   0,
+   0,
+   272,
+   1300
+  ],
+  "entete": [
+   306,
+   90,
+   1102,
+   184.1
+  ]
+ },
+ "infobulles": [],
+ "onglets": []
+}

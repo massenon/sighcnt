@@ -1,0 +1,92 @@
+{
+  "navigateurs_ignores": [
+    "BrowserType.launch: Executable doesn't exist at C:\\Users\\tempuser\\AppData\\Local\\",
+    "BrowserType.launch: Executable doesn't exist at C:\\Users\\tempuser\\AppData\\Local\\"
+  ],
+  "navigateur": "chrome 158.0.8127.37",
+  "page": {
+    "statut": 200,
+    "titre": "Votre avis compte",
+    "police": "Inter, \"Segoe UI\", system-ui, sans-serif",
+    "policeChargee": true,
+    "barre": "rgb(11, 30, 61)",
+    "bouton": "rgb(18, 49, 94)",
+    "clinique": "CLINIQUE NASSIERA TOO",
+    "devise": "Votre santé, notre raison de vivre",
+    "logo": 131,
+    "largeurDefilement": 412,
+    "largeurFenetre": 412,
+    "domaines": [
+      "127.0.0.1:58391"
+    ],
+    "enteteCsp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-sr"
+  },
+  "champs": [
+    [
+      "SELECT",
+      "Q_POINT"
+    ],
+    [
+      "SELECT",
+      "Q_ACCUEIL"
+    ],
+    [
+      "SELECT",
+      "Q_RECO"
+    ],
+    [
+      "TEXTAREA",
+      "Q_COM"
+    ]
+  ],
+  "depot": {
+    "statut": 202,
+    "corps_depot_octets": 498,
+    "enveloppe_en_clair": false
+  },
+  "erreurs_console": [],
+  "hotes_requetes": [
+    "127.0.0.1:58391"
+  ],
+  "relais": {
+    "enveloppes": 1,
+    "colonnes": [
+      "rid",
+      "id",
+      "lien_id",
+      "enveloppe",
+      "taille",
+      "recue_le"
+    ],
+    "texte_en_clair_trouve": false,
+    "extrait": {
+      "rid": "1...",
+      "id": "0578a8c4-58d6-4c1d-aec2-36c6e7c332ec...",
+      "lien_id": "1...",
+      "enveloppe": "{\"v\":\"sat1\",\"kid\":\"94eadcb9b5005f7e\",\"epk\":\"8FOh4FVz6SxUJvf6...",
+      "taille": "484...",
+      "recue_le": "2026-12-02..."
+    },
+    "enveloppes_apres_acquittement": 0
+  },
+  "mere": {
+    "reponses": [
+      {
+        "enqueteId": "ENQ00001",
+        "date": "2026-12-02",
+        "canal": "Lien public",
+        "reponses": {
+          "Q_POINT": "Sortie",
+          "Q_ACCUEIL": 5,
+          "Q_RECO": "Oui",
+          "Q_COM": "Commentaire-secret-ZEBRE-4217 : accueil trÃ¨s chaleureux"
+        },
+        "saisiPar": "RÃ©ponse anonyme â€” lien partagÃ©",
+        "jetonId": "JET00001",
+        "statut": "actif"
+      }
+    ],
+    "texte_secret_retrouve": true
+  },
+  "dart_code_retour": 0
+}

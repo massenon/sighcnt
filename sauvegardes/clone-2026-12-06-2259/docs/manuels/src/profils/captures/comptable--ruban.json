@@ -1,0 +1,737 @@
+{
+ "nom": "comptable--ruban",
+ "ecran": "dash-comptable",
+ "role": "comptable",
+ "taille": [
+  1440.0,
+  900.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Tableaux de bord par poste",
+   "rect": [
+    1172.3,
+    497.0,
+    243.7,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Valider les écritures",
+   "rect": [
+    865.0,
+    634.5,
+    163.0,
+    28.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   859.7,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   899.7,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-caisse": [
+   943.7,
+   10.0,
+   151.4,
+   36.0
+  ],
+  "pastille-sync": [
+   1103.0,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1208.4,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1233.4,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1248.4,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "cloche-badge": [
+   1268.4,
+   12.0,
+   16.0,
+   14.0
+  ],
+  "barre-profil": [
+   1294.4,
+   0.0,
+   133.6,
+   56.0
+  ],
+  "nom-courant": [
+   1340.4,
+   14.5,
+   65.6,
+   14.0
+  ],
+  "role-courant": [
+   1340.4,
+   28.5,
+   56.3,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Accueil": [
+   8.0,
+   60.0,
+   105.4,
+   36.0
+  ],
+  "domaine-Soins": [
+   113.4,
+   60.0,
+   92.2,
+   36.0
+  ],
+  "domaine-Logistique": [
+   205.7,
+   60.0,
+   126.2,
+   36.0
+  ],
+  "domaine-Finances": [
+   331.9,
+   60.0,
+   117.2,
+   36.0
+  ],
+  "domaine-RH": [
+   449.1,
+   60.0,
+   74.0,
+   36.0
+  ],
+  "domaine-Administration": [
+   523.1,
+   60.0,
+   154.7,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   677.7,
+   60.0,
+   111.0,
+   36.0
+  ],
+  "raccourci-Patients": [
+   805.7,
+   60.0,
+   99.1,
+   36.0
+  ],
+  "raccourci-Consultations": [
+   906.7,
+   60.0,
+   137.3,
+   36.0
+  ],
+  "raccourci-Pharmacie": [
+   1046.0,
+   60.0,
+   115.9,
+   36.0
+  ],
+  "raccourci-Facturation": [
+   1163.9,
+   60.0,
+   120.7,
+   36.0
+  ],
+  "raccourci-Assistant": [
+   1286.6,
+   60.0,
+   107.0,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "panneau-ruban": [
+   0.0,
+   96.0,
+   1440.0,
+   360.0
+  ],
+  "pastille-m8-dashboard": [
+   248.0,
+   100.0,
+   236.6,
+   32.0
+  ],
+  "pastille-m8-facturation": [
+   486.6,
+   100.0,
+   159.7,
+   32.0
+  ],
+  "pastille-m8-factures": [
+   648.3,
+   100.0,
+   106.2,
+   32.0
+  ],
+  "pastille-m8-facture-fiche": [
+   756.6,
+   100.0,
+   137.2,
+   32.0
+  ],
+  "pastille-m8-factures-tiers": [
+   895.7,
+   100.0,
+   174.0,
+   32.0
+  ],
+  "pastille-m8-proforma": [
+   1071.7,
+   100.0,
+   179.9,
+   32.0
+  ],
+  "pastille-m8-paiements": [
+   1253.6,
+   100.0,
+   118.1,
+   32.0
+  ],
+  "pastille-m8-reliquats": [
+   248.0,
+   132.0,
+   109.5,
+   32.0
+  ],
+  "pastille-m8-remboursements": [
+   359.5,
+   132.0,
+   262.7,
+   32.0
+  ],
+  "pastille-m8-facture-avoir": [
+   624.2,
+   132.0,
+   155.9,
+   32.0
+  ],
+  "pastille-m8-caisse": [
+   782.1,
+   132.0,
+   211.5,
+   32.0
+  ],
+  "pastille-m8-sessions-caisse": [
+   995.7,
+   132.0,
+   177.8,
+   32.0
+  ],
+  "pastille-m8-remboursements-caisse": [
+   248.0,
+   164.0,
+   285.1,
+   32.0
+  ],
+  "pastille-m8-credits-patients": [
+   535.1,
+   164.0,
+   272.1,
+   32.0
+  ],
+  "pastille-m8-operations": [
+   809.2,
+   164.0,
+   191.5,
+   32.0
+  ],
+  "pastille-m8-recettes": [
+   1002.8,
+   164.0,
+   189.8,
+   32.0
+  ],
+  "pastille-m8-etat-caisse-modalite": [
+   1194.6,
+   164.0,
+   232.4,
+   32.0
+  ],
+  "pastille-m8-rapprochement-mm": [
+   248.0,
+   196.0,
+   256.1,
+   32.0
+  ],
+  "pastille-m9-dashboard": [
+   248.0,
+   237.0,
+   240.8,
+   32.0
+  ],
+  "pastille-m9-compagnies": [
+   490.8,
+   237.0,
+   214.5,
+   32.0
+  ],
+  "pastille-m9-compagnie-fiche": [
+   707.2,
+   237.0,
+   251.3,
+   32.0
+  ],
+  "pastille-m9-assures": [
+   960.5,
+   237.0,
+   162.7,
+   32.0
+  ],
+  "pastille-m9-conventions": [
+   1125.2,
+   237.0,
+   213.8,
+   32.0
+  ],
+  "pastille-m9-prises-en-charge": [
+   248.0,
+   269.0,
+   162.0,
+   32.0
+  ],
+  "pastille-m9-factures-assureur": [
+   412.0,
+   269.0,
+   251.6,
+   32.0
+  ],
+  "pastille-m9-facture-mere": [
+   665.6,
+   269.0,
+   212.3,
+   32.0
+  ],
+  "pastille-m9-historique": [
+   880.0,
+   269.0,
+   208.0,
+   32.0
+  ],
+  "pastille-m9-creances": [
+   1090.0,
+   269.0,
+   112.2,
+   32.0
+  ],
+  "pastille-m9-relances": [
+   1204.2,
+   269.0,
+   109.0,
+   32.0
+  ],
+  "pastille-mecef-dashboard": [
+   248.0,
+   310.0,
+   199.2,
+   32.0
+  ],
+  "pastille-mecef-factures": [
+   449.2,
+   310.0,
+   193.3,
+   32.0
+  ],
+  "pastille-mecef-transmission": [
+   644.6,
+   310.0,
+   218.5,
+   32.0
+  ],
+  "pastille-mecef-avoirs": [
+   865.1,
+   310.0,
+   185.6,
+   32.0
+  ],
+  "pastille-mecef-journal": [
+   1052.7,
+   310.0,
+   215.9,
+   32.0
+  ],
+  "pastille-mecef-boitier": [
+   248.0,
+   342.0,
+   175.8,
+   32.0
+  ],
+  "pastille-mecef-config": [
+   425.8,
+   342.0,
+   189.8,
+   32.0
+  ],
+  "pastille-m12-dashboard": [
+   248.0,
+   383.0,
+   234.5,
+   32.0
+  ],
+  "pastille-m12-plan-comptable": [
+   484.5,
+   383.0,
+   208.3,
+   32.0
+  ],
+  "pastille-m12-compte-fiche": [
+   694.8,
+   383.0,
+   216.2,
+   32.0
+  ],
+  "pastille-m12-journaux": [
+   912.9,
+   383.0,
+   195.1,
+   32.0
+  ],
+  "pastille-m12-ecritures": [
+   1110.1,
+   383.0,
+   191.9,
+   32.0
+  ],
+  "pastille-m12-depenses": [
+   248.0,
+   415.0,
+   199.6,
+   32.0
+  ],
+  "pastille-m12-documents-numerises": [
+   449.6,
+   415.0,
+   283.7,
+   32.0
+  ],
+  "pastille-m12-grand-livre": [
+   735.3,
+   415.0,
+   122.0,
+   32.0
+  ],
+  "pastille-m12-balance": [
+   859.3,
+   415.0,
+   216.9,
+   32.0
+  ],
+  "pastille-m12-analytique": [
+   1078.2,
+   415.0,
+   208.5,
+   32.0
+  ],
+  "pastille-m12-budgets": [
+   1288.7,
+   415.0,
+   103.3,
+   32.0
+  ],
+  "pastille-m12-immobilisations": [
+   248.0,
+   447.0,
+   280.0,
+   32.0
+  ],
+  "pastille-m12-banques": [
+   530.0,
+   447.0,
+   236.3,
+   32.0
+  ],
+  "pastille-m12-compte-resultat": [
+   768.3,
+   447.0,
+   177.7,
+   32.0
+  ],
+  "pastille-m12-flux-tresorerie": [
+   948.0,
+   447.0,
+   251.7,
+   32.0
+  ],
+  "pastille-m12-seuil-rentabilite": [
+   1201.7,
+   447.0,
+   174.1,
+   32.0
+  ],
+  "pastille-m12-etats-financiers": [
+   248.0,
+   479.0,
+   152.9,
+   32.0
+  ],
+  "pastille-m12-baseline-2025": [
+   402.9,
+   479.0,
+   197.1,
+   32.0
+  ],
+  "pastille-m12-liasse-import": [
+   602.0,
+   479.0,
+   221.6,
+   32.0
+  ],
+  "pastille-m12-aib": [
+   825.6,
+   479.0,
+   215.0,
+   32.0
+  ],
+  "pastille-m12-echeances": [
+   1042.6,
+   479.0,
+   267.6,
+   32.0
+  ],
+  "pastille-m12-cloture": [
+   248.0,
+   511.0,
+   186.0,
+   32.0
+  ],
+  "pastille-m12-ouverture": [
+   436.0,
+   511.0,
+   261.6,
+   32.0
+  ],
+  "dash-comptable|fileul": [
+   0.0,
+   456.0,
+   1440.0,
+   415.0
+  ],
+  "fil-ariane": [
+   24.0,
+   472.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   472.0,
+   43.6,
+   17.0
+  ],
+  "fil-lien:2": [
+   163.4,
+   472.0,
+   162.3,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   497.0,
+   316.2,
+   28.0
+  ],
+  "tba:premier-regard": [
+   24.0,
+   586.0,
+   1392.0,
+   125.0
+  ],
+  "kit:carte-entete": [
+   25.0,
+   732.0,
+   1390.0,
+   49.0
+  ],
+  "kit:carte-titre": [
+   45.0,
+   746.0,
+   1350.0,
+   20.0
+  ],
+  "kit:carte-corps": [
+   25.0,
+   781.0,
+   1390.0,
+   112.0
+  ],
+  "pied-legal": [
+   0.0,
+   871.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   878.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    859.7,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    899.7,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Ouvrir ma caisse",
+   "rect": [
+    943.7,
+    10.0,
+    151.4,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1103.0,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1208.4,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "5 alerte(s) en attente",
+   "rect": [
+    1248.4,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1294.4,
+    0.0,
+    133.6,
+    56.0
+   ]
+  },
+  {
+   "message": "Replier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  }
+ ],
+ "onglets": []
+}

@@ -1,0 +1,3 @@
+[
+{"date":"2026-12-07","service":"Pharmacie","demandeur":"Pharmacien de démonstration (fictif)","motif":"Dotation de service","etape":"soumis","lignes":[{"produitId":"PRD0001","produit":"ABAISSE LANGUE","unite":"Unité","quantiteDemandee":10,"prixAchat":650},{"produitId":"PRD0002","produit":"ACCUZON","unite":"Unité","quantiteDemandee":10,"prixAchat":1000}],"montantEstime":16500,"reference":"BEB-2026-0001","fictif":true,"source":"Donnée fictive de démonstration (générateur du jeu de CNT, 10/12/2026), à archiver par la clinique","id":"BEB0001","statut":"actif"}
+]

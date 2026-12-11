@@ -1,0 +1,554 @@
+{
+ "nom": "stock--ruban",
+ "ecran": "dash-stock",
+ "role": "stock",
+ "taille": [
+  1440.0,
+  900.0
+ ],
+ "echelle": 1.25,
+ "boutons": [
+  {
+   "libelle": "Pharmacie",
+   "rect": [
+    1036.9,
+    379.0,
+    127.4,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Tableaux de bord par poste",
+   "rect": [
+    1172.3,
+    379.0,
+    243.7,
+    38.0
+   ]
+  },
+  {
+   "libelle": "Voir les alertes",
+   "rect": [
+    865.0,
+    574.5,
+    132.9,
+    28.0
+   ]
+  }
+ ],
+ "cles": {
+  "cap-manuel": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "actualisation-0": [
+   0.0,
+   0.0,
+   1440.0,
+   900.0
+  ],
+  "barre-superieure": [
+   0.0,
+   0.0,
+   1440.0,
+   56.0
+  ],
+  "barre-marque": [
+   12.0,
+   0.0,
+   220.0,
+   56.0
+  ],
+  "barre-logo": [
+   16.0,
+   10.0,
+   52.0,
+   36.0
+  ],
+  "logo-clinique": [
+   19.0,
+   12.0,
+   46.0,
+   32.0
+  ],
+  "barre-nom-clinique": [
+   78.0,
+   13.0,
+   150.0,
+   17.0
+  ],
+  "recherche-globale": [
+   244.0,
+   10.0,
+   448.0,
+   36.0
+  ],
+  "recherche-invite": [
+   281.0,
+   18.0,
+   355.7,
+   20.0
+  ],
+  "barre-actions": [
+   792.7,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-plein-ecran": [
+   832.7,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "barre-caisse": [
+   876.7,
+   10.0,
+   151.4,
+   36.0
+  ],
+  "pastille-sync": [
+   1036.0,
+   15.5,
+   97.4,
+   25.0
+  ],
+  "barre-synchro": [
+   1141.4,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "synchro-point-horsLigne": [
+   1166.4,
+   14.0,
+   9.0,
+   9.0
+  ],
+  "barre-cloche": [
+   1181.4,
+   10.0,
+   36.0,
+   36.0
+  ],
+  "cloche-badge": [
+   1201.4,
+   12.0,
+   16.0,
+   14.0
+  ],
+  "barre-profil": [
+   1227.4,
+   0.0,
+   200.6,
+   56.0
+  ],
+  "nom-courant": [
+   1273.4,
+   14.5,
+   132.6,
+   14.0
+  ],
+  "role-courant": [
+   1273.4,
+   28.5,
+   114.4,
+   13.0
+  ],
+  "onglets-domaines": [
+   0.0,
+   56.0,
+   1392.0,
+   40.0
+  ],
+  "domaine-Logistique": [
+   8.0,
+   60.0,
+   127.2,
+   36.0
+  ],
+  "domaine-Finances": [
+   135.2,
+   60.0,
+   116.4,
+   36.0
+  ],
+  "domaine-RH": [
+   251.7,
+   60.0,
+   74.0,
+   36.0
+  ],
+  "domaine-Administration": [
+   325.7,
+   60.0,
+   154.7,
+   36.0
+  ],
+  "domaine-Pilotage": [
+   480.3,
+   60.0,
+   111.0,
+   36.0
+  ],
+  "raccourci-Pharmacie": [
+   608.3,
+   60.0,
+   115.9,
+   36.0
+  ],
+  "raccourci-Facturation": [
+   726.2,
+   60.0,
+   120.7,
+   36.0
+  ],
+  "raccourci-Assistant": [
+   848.8,
+   60.0,
+   107.0,
+   36.0
+  ],
+  "ruban-bascule": [
+   1392.0,
+   56.0,
+   48.0,
+   40.0
+  ],
+  "panneau-ruban": [
+   0.0,
+   96.0,
+   1440.0,
+   242.0
+  ],
+  "pastille-m6-pharmacie-interne": [
+   248.0,
+   100.0,
+   258.1,
+   32.0
+  ],
+  "pastille-m6-pharmacie-externe": [
+   508.1,
+   100.0,
+   265.4,
+   32.0
+  ],
+  "pastille-m6-dashboard": [
+   775.5,
+   100.0,
+   199.6,
+   32.0
+  ],
+  "pastille-m6-produits": [
+   977.1,
+   100.0,
+   180.9,
+   32.0
+  ],
+  "pastille-m6-produit-fiche": [
+   1160.0,
+   100.0,
+   234.9,
+   32.0
+  ],
+  "pastille-m6-stock-gros": [
+   248.0,
+   132.0,
+   192.6,
+   32.0
+  ],
+  "pastille-m6-stock-detail": [
+   442.6,
+   132.0,
+   214.3,
+   32.0
+  ],
+  "pastille-m6-transferts": [
+   659.0,
+   132.0,
+   210.9,
+   32.0
+  ],
+  "pastille-m6-mouvements": [
+   871.9,
+   132.0,
+   197.9,
+   32.0
+  ],
+  "pastille-m6-lots": [
+   1071.7,
+   132.0,
+   230.9,
+   32.0
+  ],
+  "pastille-m6-alertes": [
+   248.0,
+   164.0,
+   152.6,
+   32.0
+  ],
+  "pastille-m6-inventaire": [
+   402.6,
+   164.0,
+   122.1,
+   32.0
+  ],
+  "pastille-m6-pertes": [
+   526.7,
+   164.0,
+   208.3,
+   32.0
+  ],
+  "pastille-m6-dispensation": [
+   737.0,
+   164.0,
+   135.8,
+   32.0
+  ],
+  "pastille-m6-etiquetage": [
+   874.8,
+   164.0,
+   237.7,
+   32.0
+  ],
+  "pastille-m6-point-ventes": [
+   1114.5,
+   164.0,
+   158.9,
+   32.0
+  ],
+  "pastille-m6-point-stock": [
+   248.0,
+   196.0,
+   202.7,
+   32.0
+  ],
+  "pastille-m6-import-grand-stock": [
+   452.7,
+   196.0,
+   214.2,
+   32.0
+  ],
+  "pastille-m7-besoins": [
+   248.0,
+   237.0,
+   250.8,
+   32.0
+  ],
+  "pastille-m7-commandes": [
+   500.8,
+   237.0,
+   182.6,
+   32.0
+  ],
+  "pastille-m7-livraisons": [
+   685.4,
+   237.0,
+   164.3,
+   32.0
+  ],
+  "pastille-m7-receptions": [
+   851.7,
+   237.0,
+   204.7,
+   32.0
+  ],
+  "pastille-m7-ecarts": [
+   1058.4,
+   237.0,
+   173.3,
+   32.0
+  ],
+  "pastille-m7-pv-reception-consommables": [
+   248.0,
+   269.0,
+   282.5,
+   32.0
+  ],
+  "pastille-m7-pv-reception-reactifs": [
+   532.5,
+   269.0,
+   230.6,
+   32.0
+  ],
+  "pastille-m7-fournisseurs": [
+   765.1,
+   269.0,
+   135.4,
+   32.0
+  ],
+  "pastille-m7-fournisseur-fiche": [
+   902.5,
+   269.0,
+   166.4,
+   32.0
+  ],
+  "pastille-m7-factures-fournisseurs": [
+   1070.9,
+   269.0,
+   195.9,
+   32.0
+  ],
+  "pastille-m7-facture-fournisseur-fiche": [
+   248.0,
+   301.0,
+   219.2,
+   32.0
+  ],
+  "dash-stock|fileul": [
+   0.0,
+   338.0,
+   1440.0,
+   533.0
+  ],
+  "fil-ariane": [
+   24.0,
+   354.0,
+   1392.0,
+   17.0
+  ],
+  "fil-lien:0": [
+   24.0,
+   354.0,
+   43.6,
+   17.0
+  ],
+  "fil-lien:2": [
+   163.4,
+   354.0,
+   162.3,
+   17.0
+  ],
+  "titre-page": [
+   24.0,
+   379.0,
+   378.7,
+   28.0
+  ],
+  "tba:alerte:m6-alertes": [
+   24.0,
+   468.0,
+   458.7,
+   38.0
+  ],
+  "tba:alerte:m6-lots": [
+   490.7,
+   468.0,
+   458.7,
+   38.0
+  ],
+  "tba:premier-regard": [
+   24.0,
+   526.0,
+   1392.0,
+   125.0
+  ],
+  "kit:carte-entete": [
+   25.0,
+   672.0,
+   1390.0,
+   49.0
+  ],
+  "kit:carte-titre": [
+   45.0,
+   686.0,
+   1350.0,
+   20.0
+  ],
+  "kit:carte-corps": [
+   25.0,
+   721.0,
+   1390.0,
+   112.0
+  ],
+  "pied-legal": [
+   0.0,
+   871.0,
+   1440.0,
+   29.0
+  ],
+  "pied-legal:texte": [
+   24.0,
+   878.0,
+   1392.0,
+   16.0
+  ]
+ },
+ "infobulles": [
+  {
+   "message": "Actions rapides",
+   "rect": [
+    792.7,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Plein écran (F11)",
+   "rect": [
+    832.7,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Ouvrir ma caisse",
+   "rect": [
+    876.7,
+    10.0,
+    151.4,
+    36.0
+   ]
+  },
+  {
+   "message": "Hors ligne",
+   "rect": [
+    1036.0,
+    15.5,
+    97.4,
+    25.0
+   ]
+  },
+  {
+   "message": "Synchronisation : Hors ligne",
+   "rect": [
+    1141.4,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "3 alerte(s) en attente",
+   "rect": [
+    1181.4,
+    10.0,
+    36.0,
+    36.0
+   ]
+  },
+  {
+   "message": "Profil utilisateur",
+   "rect": [
+    1227.4,
+    0.0,
+    200.6,
+    56.0
+   ]
+  },
+  {
+   "message": "Replier le menu",
+   "rect": [
+    1396.0,
+    56.0,
+    40.0,
+    40.0
+   ]
+  }
+ ],
+ "onglets": []
+}
