@@ -18,7 +18,7 @@ gabarit d’impression (`apps/poste/lib/impression`).
 Chaque pièce A4 reprend le **papier à en-tête** de la clinique, produit par le même gabarit que celui du poste (mesuré sur les PDF) :
 
 - **en-tête** (première page seulement) : logo, dénomination, BP, téléphones, autorisation d’ouverture, **IFU**, **RCCM**, e-mail et devise « Votre santé, notre raison de vivre » ; l’identité est celle **en
-  force à la date de la pièce** (une pièce du jeu datée d’avant le 16/11/2026 porte l’ancien RCCM, une pièce éditée à partir de cette date porte le RCCM à jour) ;
+  force à la date de la pièce** (depuis la correction du 11/12/2026, les deux versions datées de l’identité portent le même RCCM RB/NAT/2016-B-268 : une pièce porte ce RCCM quelle que soit sa date) ;
 - le **titre** de la pièce et son sous-titre, le **cartouche** d’identification, le **tableau**, le lieu et la date (« Fait à Natitingou, le … »), les **signatures** ;
 - le **pied normalisé** : dénomination, RCCM, IFU, utilisateur ayant édité, date et heure, référence `CNT-AAAAMMJJ-NNNN`, pagination « Page n / N », « Édité depuis le SIGH-CNT ».
 
