@@ -35,7 +35,7 @@ const String actPrefixeFamille = 'famille:';
 const String actPrefixeCategorie = 'categorie:';
 
 /// Le motif d'un comptage impossible, dit à l'écran à la place d'un nombre.
-const String actNonCalculable = 'non calculable';
+const String actNonCalculable = '_____';
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 // LA GRAINE DE CETTE INSTALLATION : la grille papier « Répartition des activités permettant l'évaluation des différents secteurs de la clinique » (8 secteurs), rattachée
