@@ -4,8 +4,8 @@ Les 17 manuels sont dans ce dossier. Ils sont engendrés avec la page de garde *
 
 | Manuel | Pour qui | Pages | Fichier |
 |---|---|---|---|
-| Administrateur | Installer, configurer, surveiller (poste mère, postes, configuration, relais web) | 612 | `Manuel-administrateur-SIGH-CNT.pdf` |
-| Utilisateur (complet) | Tous les écrans et gestes du poste | 597 | `Manuel-utilisateur-SIGH-CNT.pdf` |
+| Administrateur | Installer, configurer, surveiller (poste mère, postes, configuration, relais web) | 609 | `Manuel-administrateur-SIGH-CNT.pdf` |
+| Utilisateur (complet) | Tous les écrans et gestes du poste | 681 | `Manuel-utilisateur-SIGH-CNT.pdf` |
 | Comptable | Comptabilité, facturation, assurances, paie | 49 | `Manuel-Comptable-SIGH-CNT.pdf` |
 | Gestionnaire de stock | Pharmacie, stocks, achats | 30 | `Manuel-Gestionnaire-de-stock-SIGH-CNT.pdf` |
 | Ressources humaines | Personnel, planning, affectations, rémunération, statistiques RH | 54 | `Manuel-RH-SIGH-CNT.pdf` |
