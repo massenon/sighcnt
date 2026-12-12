@@ -26,9 +26,8 @@
     telephoneRdv: '60 33 92 92',
     email: 'cliniquenassiera@gmail.com',
     ifu: '3201642748214',
-    /* RCCM : RB/NAT/2016-B-268 (CORRECTION du 11/12/2026 : le « NAT/2021/M02-020 » posé le 16/11/2026 était erroné).
-       L’ancien numéro n’est plus un défaut : il est la VERSION 1 DATÉE de l'identité légale,
-       close au 15/11/2026 et jamais réécrite (store.js, `identiteLegale`). Une pièce émise avant le 16/11/2026 le garde. */
+    /* RCCM : RB/NAT/2016-B-268 (CORRECTION du 11/12/2026 : le numéro posé le 16/11/2026 était erroné,
+       il n’est plus écrit dans le code). Les deux versions datées de l'identité légale portent ce numéro. */
     rccm: 'RB/NAT/2016-B-268',
     /* L'AUTORISATION D'EXERCICE N'EST PLUS IMPRIMÉE : elle n'est plus valable,
        l'inscription à l'ordre suffisant depuis la loi 2025-1 de juin 2026.

@@ -2630,9 +2630,9 @@ async function viderMessages(page) {
       /Arrêtée la présente facture/.test(emission.texte));
     verifier('La facture porte la formule de la clinique',
       /QUE DIEU VOUS GUÉRISSE/.test(emission.texte));
-    /* Un seul RCCM depuis le 26/08/2026 : la pièce ne doit plus porter
-       l ancien NAT/2021/M02-020, qui distinguait les pièces de caisse. */
-    const ancienRccm = emission.texte.indexOf('NAT/2021/M02-020') !== -1;
+    /* Un seul RCCM depuis le 26/08/2026 : aucun numéro « …NAT/… » autre que
+       RB/NAT/2016-B-268 ne doit figurer sur la pièce (aucun ancien numéro n'est écrit dans le code, même ici). */
+    const ancienRccm = emission.texte.replace(/RB\/NAT\/2016-B-268/g, '').indexOf('NAT/') !== -1;
     const nouveauRccm = emission.texte.indexOf('RB/NAT/2016-B-268') !== -1;
     verifier('Un SEUL RCCM figure sur la pièce — décision du 26/08/2026',
       nouveauRccm && !ancienRccm,
@@ -5143,7 +5143,7 @@ async function viderMessages(page) {
       return {
         variantesRetirees: window.SIGH.store.raw().enteteVariantes === undefined,
         ifuUnique: /3201642748214/.test(t) && !/1201400032505/.test(t),
-        rccmUnique: /RB\/NAT\/2016-B-268/.test(t) && !/RB\/NAT\/2021\/M02-020/.test(t),
+        rccmUnique: /RB\/NAT\/2016-B-268/.test(t) && t.replace(/RB\/NAT\/2016-B-268/g, '').indexOf('NAT/') === -1,
         assume: /31\/08\/2026/.test(t),
       };
     });
@@ -28517,9 +28517,9 @@ async function viderMessages(page) {
     });
     await page.waitForFunction(() => /Mentions portées sur chaque facture/.test((document.getElementById('page-content') || document.body).textContent), { timeout: 30000 }).catch(() => null);
     const mec = await page.evaluate(() => {
-      const champ = [...document.querySelectorAll('#page-content input')].filter((i) => /M02-020|2016-B-268/.test(i.value))[0];
+      const champ = [...document.querySelectorAll('#page-content input')].filter((i) => /NAT\//.test(i.value))[0];
       const texte = (document.getElementById('page-content') || document.body).textContent;
-      return { valeur: champ ? champ.value : null, apercu: /RB\/NAT\/2016-B-268/.test(texte) && !/M02-020/.test(texte), mention: window.SIGH.core.mentionLegale() };
+      return { valeur: champ ? champ.value : null, apercu: /RB\/NAT\/2016-B-268/.test(texte) && texte.replace(/RB\/NAT\/2016-B-268/g, '').indexOf('NAT/') === -1, mention: window.SIGH.core.mentionLegale() };
     });
     verifier('À l’horloge du jeu (16/08/2026) l’aide affiche l’ancien numéro ; au 20/11/2026 la configuration MECeF propose le numéro à jour et la mention légale du pied le porte',
       /RB\/NAT\/2016-B-268/.test(avant) && mec.valeur === 'RB/NAT/2016-B-268' && mec.apercu && /RCCM RB\/NAT\/2016-B-268\./.test(mec.mention), JSON.stringify({ avant: (avant.match(/RCCM.{0,30}/) || [''])[0], mec }));
