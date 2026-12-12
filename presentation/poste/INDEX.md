@@ -2,7 +2,7 @@
 
 Fichier **engendré** par `apps/poste/tool/specimens/finaliser.py` à partir de `couverture.json` (écrit par `generer_specimens_test.dart`) : ne pas l’éditer à la main.
 
-**241 spécimens**, 316 pages, 9.8 Mo de PDF.
+**239 spécimens**, 314 pages, 9.8 Mo de PDF.
 
 ## Couverture par module
 
@@ -15,7 +15,7 @@ Fichier **engendré** par `apps/poste/tool/specimens/finaliser.py` à partir de 
 | M4 : Maternité, Naissances & Décès | 12 |
 | M5 : Laboratoire | 13 |
 | M6 : Pharmacie & Stocks | 19 |
-| M7 : Achats & Fournisseurs | 14 |
+| M7 : Achats & Fournisseurs | 13 |
 | M8 : Facturation & Caisse | 12 |
 | M9 : Assurances & Créances | 8 |
 | MECeF : Facture normalisée | 5 |
@@ -25,7 +25,7 @@ Fichier **engendré** par `apps/poste/tool/specimens/finaliser.py` à partir de 
 | M13 : Administration & Ambulance | 10 |
 | M14 : Sécurité & Utilisateurs | 7 |
 | GED : Gestion documentaire | 4 |
-| RAP : Rapports & Impression | 3 |
+| RAP : Rapports & Impression | 2 |
 | PIL : Pilotage & analyse | 4 |
 | DASH : Tableaux de bord par poste | 1 |
 | CFG : Configuration Clinique | 8 |
@@ -163,7 +163,6 @@ Fichier **engendré** par `apps/poste/tool/specimens/finaliser.py` à partir de 
 | Bon de commande | [`m07-achats/bon-de-commande.pdf`](m07-achats/bon-de-commande.pdf) | 1 | `m7-commandes` | stock |  |
 | Bon de livraison | [`m07-achats/bon-de-livraison.pdf`](m07-achats/bon-de-livraison.pdf) | 1 | `m7-livraisons` | stock |  |
 | Bon de livraison, lot et péremption par ligne | [`m07-achats/bon-de-livraison-lot-et-peremption-par-ligne.pdf`](m07-achats/bon-de-livraison-lot-et-peremption-par-ligne.pdf) | 1 | `m7-livraisons` | stock |  |
-| Bons de commande | [`m07-achats/bons-de-commande.pdf`](m07-achats/bons-de-commande.pdf) | 1 | `m7-commandes` | stock |  |
 | Bons de livraison | [`m07-achats/bons-de-livraison.pdf`](m07-achats/bons-de-livraison.pdf) | 1 | `m7-livraisons` | stock |  |
 | Commandes en attente de réception | [`m07-achats/commandes-en-attente-de-reception.pdf`](m07-achats/commandes-en-attente-de-reception.pdf) | 1 | `m7-receptions` | stock |  |
 | Factures fournisseurs | [`m07-achats/factures-fournisseurs.pdf`](m07-achats/factures-fournisseurs.pdf) | 1 | `m7-factures-fournisseurs` | stock |  |
@@ -343,7 +342,6 @@ Fichier **engendré** par `apps/poste/tool/specimens/finaliser.py` à partir de 
 
 | Document | Fichier | Pages | Écran source | Rôle | Particularité |
 |---|---|---|---|---|---|
-| Journal des éditions | [`rap-etats/journal-des-editions.pdf`](rap-etats/journal-des-editions.pdf) | 1 | `rapports-historique` | da |  |
 | Point mensuel : par client | [`rap-etats/point-mensuel-par-client.pdf`](rap-etats/point-mensuel-par-client.pdf) | 1 | `rapports-direction` | da |  |
 | Rapport d’activité | [`rap-etats/rapport-d-activite.pdf`](rap-etats/rapport-d-activite.pdf) | 1 | `rapports-generateur` | da |  |
 

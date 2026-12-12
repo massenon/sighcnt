@@ -118,7 +118,7 @@
    "ecran": "m1-antecedents",
    "role": "medecin",
    "geste": "vue › ligne 2 › Imprimer la sélection",
-   "octets": 36505,
+   "octets": 36693,
    "pages": 1
   },
   {
@@ -129,7 +129,7 @@
    "ecran": "m1-pieces",
    "role": "reception",
    "geste": "vue › ligne 10 › Imprimer l’état (ligne 10)",
-   "octets": 36631,
+   "octets": 36826,
    "pages": 1
   },
   {
@@ -140,7 +140,7 @@
    "ecran": "m1-documents",
    "role": "reception",
    "geste": "vue › Consulter › Imprimer la fiche",
-   "octets": 35053,
+   "octets": 35248,
    "pages": 1
   },
   {
@@ -151,7 +151,7 @@
    "ecran": "m1-pieces",
    "role": "reception",
    "geste": "vue › ligne 4 › Imprimer l’état (ligne 4)",
-   "octets": 36638,
+   "octets": 36829,
    "pages": 1
   },
   {
@@ -162,7 +162,7 @@
    "ecran": "m1-pieces",
    "role": "reception",
    "geste": "vue › ligne 3 › Imprimer l’état (ligne 3)",
-   "octets": 36414,
+   "octets": 36610,
    "pages": 1
   },
   {
@@ -173,7 +173,7 @@
    "ecran": "m1-pieces",
    "role": "reception",
    "geste": "vue › ligne 6 › Imprimer l’état (ligne 6)",
-   "octets": 34980,
+   "octets": 35171,
    "pages": 1
   },
   {
@@ -184,7 +184,7 @@
    "ecran": "m1-pieces",
    "role": "reception",
    "geste": "vue › ligne 12 › Imprimer l’état (ligne 12)",
-   "octets": 36370,
+   "octets": 36556,
    "pages": 1
   },
   {
@@ -195,7 +195,7 @@
    "ecran": "m1-pieces",
    "role": "reception",
    "geste": "vue › ligne 8 › Imprimer l’état (ligne 8)",
-   "octets": 35397,
+   "octets": 35590,
    "pages": 1
   },
   {
@@ -206,7 +206,7 @@
    "ecran": "m1-pieces",
    "role": "reception",
    "geste": "vue › ligne 2 › Imprimer l’état (ligne 2)",
-   "octets": 36101,
+   "octets": 36278,
    "pages": 1
   },
   {
@@ -217,7 +217,7 @@
    "ecran": "m1-pieces",
    "role": "reception",
    "geste": "vue › Imprimer l’état",
-   "octets": 35817,
+   "octets": 36002,
    "pages": 1
   },
   {
@@ -228,7 +228,7 @@
    "ecran": "m1-externe",
    "role": "reception",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36780,
+   "octets": 36971,
    "pages": 1
   },
   {
@@ -239,7 +239,7 @@
    "ecran": "m1-patients",
    "role": "reception",
    "geste": "fabrique : dossier-patient-complet",
-   "octets": 47536,
+   "octets": 47570,
    "pages": 2
   },
   {
@@ -250,7 +250,7 @@
    "ecran": "m1-reference",
    "role": "reception",
    "geste": "vue › Imprimer l’état",
-   "octets": 48136,
+   "octets": 48330,
    "pages": 2
   },
   {
@@ -261,7 +261,7 @@
    "ecran": "m1-patients",
    "role": "reception",
    "geste": "vue › Imprimer l’état",
-   "octets": 46081,
+   "octets": 46107,
    "pages": 2
   },
   {
@@ -272,7 +272,7 @@
    "ecran": "m1-numerisation",
    "role": "reception",
    "geste": "vue › Éditer l’état d’avancement",
-   "octets": 38398,
+   "octets": 38613,
    "pages": 1
   },
   {
@@ -283,7 +283,7 @@
    "ecran": "m2-agenda-medecin",
    "role": "medecin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36607,
+   "octets": 36617,
    "pages": 1
   },
   {
@@ -294,7 +294,7 @@
    "ecran": "m2-rendezvous",
    "role": "medecin",
    "geste": "vue › Imprimer l’état",
-   "octets": 36773,
+   "octets": 36967,
    "pages": 1
   },
   {
@@ -305,7 +305,7 @@
    "ecran": "m2-dossiers-consultation",
    "role": "medecin",
    "geste": "vue › Imprimer le dossier",
-   "octets": 40768,
+   "octets": 40947,
    "pages": 1
   },
   {
@@ -316,7 +316,7 @@
    "ecran": "m2-mdt-visites",
    "role": "medecin",
    "geste": "vue › Voir la visite › Imprimer la fiche d’aptitude",
-   "octets": 36907,
+   "octets": 37097,
    "pages": 1
   },
   {
@@ -327,7 +327,7 @@
    "ecran": "m2-imagerie-irm",
    "role": "medecin",
    "geste": "vue › ligne 2 › Imprimer le compte rendu (ligne 2)",
-   "octets": 39340,
+   "octets": 39534,
    "pages": 1
   },
   {
@@ -338,7 +338,7 @@
    "ecran": "m2-imagerie-irm",
    "role": "medecin",
    "geste": "vue › Imprimer le compte rendu",
-   "octets": 38744,
+   "octets": 38757,
    "pages": 1
   },
   {
@@ -349,7 +349,7 @@
    "ecran": "m2-imagerie-mammographie",
    "role": "medecin",
    "geste": "vue › Imprimer le compte rendu",
-   "octets": 39567,
+   "octets": 39584,
    "pages": 1
   },
   {
@@ -360,7 +360,7 @@
    "ecran": "m2-ordonnances",
    "role": "medecin",
    "geste": "vue › Imprimer",
-   "octets": 38198,
+   "octets": 38391,
    "pages": 1
   },
   {
@@ -371,7 +371,7 @@
    "ecran": "m2-imagerie-radiographie",
    "role": "medecin",
    "geste": "vue › ligne 2 › Imprimer le compte rendu (ligne 2)",
-   "octets": 39208,
+   "octets": 39410,
    "pages": 1
   },
   {
@@ -382,7 +382,7 @@
    "ecran": "m2-imagerie-radiographie",
    "role": "medecin",
    "geste": "vue › Imprimer le compte rendu",
-   "octets": 38748,
+   "octets": 38769,
    "pages": 1
   },
   {
@@ -393,7 +393,7 @@
    "ecran": "m2-imagerie-scanner",
    "role": "medecin",
    "geste": "vue › Imprimer le compte rendu",
-   "octets": 38723,
+   "octets": 38738,
    "pages": 1
   },
   {
@@ -404,7 +404,7 @@
    "ecran": "m2-imagerie-scanner",
    "role": "medecin",
    "geste": "vue › ligne 2 › Imprimer le compte rendu (ligne 2)",
-   "octets": 39382,
+   "octets": 39573,
    "pages": 1
   },
   {
@@ -415,7 +415,7 @@
    "ecran": "m2-pathologies",
    "role": "medecin",
    "geste": "vue › Imprimer le tableau",
-   "octets": 41239,
+   "octets": 41734,
    "pages": 1
   },
   {
@@ -426,7 +426,7 @@
    "ecran": "m2-tarifs-consultation",
    "role": "medecin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 37420,
+   "octets": 37599,
    "pages": 1
   },
   {
@@ -437,7 +437,7 @@
    "ecran": "m2-dashboard-imagerie",
    "role": "medecin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 35954,
+   "octets": 36141,
    "pages": 1
   },
   {
@@ -448,7 +448,7 @@
    "ecran": "m2-imagerie",
    "role": "medecin",
    "geste": "vue › Imprimer le compte rendu",
-   "octets": 38823,
+   "octets": 39014,
    "pages": 1
   },
   {
@@ -459,7 +459,7 @@
    "ecran": "m2-imagerie",
    "role": "medecin",
    "geste": "vue › ligne 2 › Imprimer le compte rendu (ligne 2)",
-   "octets": 37552,
+   "octets": 37733,
    "pages": 1
   },
   {
@@ -470,7 +470,7 @@
    "ecran": "spec-cardiologie-consultation",
    "role": "medecin",
    "geste": "vue › Voir la consultation › Imprimer",
-   "octets": 38474,
+   "octets": 38668,
    "pages": 1
   },
   {
@@ -481,7 +481,7 @@
    "ecran": "m3-bons-pansements",
    "role": "infirmier",
    "geste": "fabrique : bon-pansement",
-   "octets": 38251,
+   "octets": 38265,
    "pages": 1
   },
   {
@@ -492,7 +492,7 @@
    "ecran": "m3-sorties",
    "role": "infirmier",
    "geste": "vue › Préparer la sortie › Éditer le bon de sortie",
-   "octets": 38714,
+   "octets": 38726,
    "pages": 1
   },
   {
@@ -503,7 +503,7 @@
    "ecran": "m3-admissions",
    "role": "infirmier",
    "geste": "vue › Imprimer l’état",
-   "octets": 38040,
+   "octets": 38050,
    "pages": 1
   },
   {
@@ -514,7 +514,7 @@
    "ecran": "m3-bloc-cro",
    "role": "infirmier",
    "geste": "vue › Imprimer le compte rendu",
-   "octets": 37520,
+   "octets": 37706,
    "pages": 1
   },
   {
@@ -525,7 +525,7 @@
    "ecran": "m3-cpa",
    "role": "infirmier",
    "geste": "vue › Imprimer la fiche",
-   "octets": 37124,
+   "octets": 37313,
    "pages": 1
   },
   {
@@ -536,7 +536,7 @@
    "ecran": "m3-observation",
    "role": "infirmier",
    "geste": "vue › Imprimer la feuille",
-   "octets": 39372,
+   "octets": 39384,
    "pages": 1
   },
   {
@@ -547,7 +547,7 @@
    "ecran": "m3-soins",
    "role": "infirmier",
    "geste": "vue › Imprimer l’état",
-   "octets": 37187,
+   "octets": 37378,
    "pages": 1
   },
   {
@@ -558,7 +558,7 @@
    "ecran": "m3-feuille-temperature",
    "role": "infirmier",
    "geste": "vue › Imprimer la feuille",
-   "octets": 50280,
+   "octets": 50473,
    "pages": 2
   },
   {
@@ -569,7 +569,7 @@
    "ecran": "m3-chambres",
    "role": "infirmier",
    "geste": "vue › Imprimer le plan",
-   "octets": 40683,
+   "octets": 40874,
    "pages": 1
   },
   {
@@ -580,7 +580,7 @@
    "ecran": "m3-rapport",
    "role": "infirmier",
    "geste": "vue › Imprimer le rapport",
-   "octets": 40881,
+   "octets": 41067,
    "pages": 1
   },
   {
@@ -591,7 +591,7 @@
    "ecran": "m3-feuille-temperature",
    "role": "infirmier",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 37559,
+   "octets": 37750,
    "pages": 1
   },
   {
@@ -602,7 +602,7 @@
    "ecran": "m3-chambres",
    "role": "infirmier",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 37205,
+   "octets": 37393,
    "pages": 1
   },
   {
@@ -613,7 +613,7 @@
    "ecran": "m3-sortie-avis-medical",
    "role": "infirmier",
    "geste": "fabrique : sortie-avis-medical",
-   "octets": 39410,
+   "octets": 39599,
    "pages": 1
   },
   {
@@ -624,7 +624,7 @@
    "ecran": "m4-naissances",
    "role": "infirmier",
    "geste": "vue › Imprimer l’état",
-   "octets": 39634,
+   "octets": 39818,
    "pages": 1
   },
   {
@@ -635,7 +635,7 @@
    "ecran": "m4-cpn",
    "role": "infirmier",
    "geste": "vue › Imprimer l’état",
-   "octets": 38177,
+   "octets": 38193,
    "pages": 1
   },
   {
@@ -646,7 +646,7 @@
    "ecran": "m4-accouchements",
    "role": "infirmier",
    "geste": "vue › Consulter › Certificat de repos post-partum",
-   "octets": 37269,
+   "octets": 37461,
    "pages": 1
   },
   {
@@ -657,7 +657,7 @@
    "ecran": "m4-cpon",
    "role": "infirmier",
    "geste": "vue › Imprimer l’état",
-   "octets": 37052,
+   "octets": 37249,
    "pages": 1
   },
   {
@@ -668,7 +668,7 @@
    "ecran": "m4-dossier-obstetrical",
    "role": "infirmier",
    "geste": "vue › Imprimer l’état",
-   "octets": 85586,
+   "octets": 85648,
    "pages": 6
   },
   {
@@ -679,7 +679,7 @@
    "ecran": "m4-deces",
    "role": "infirmier",
    "geste": "vue › Imprimer l’état",
-   "octets": 37639,
+   "octets": 37832,
    "pages": 1
   },
   {
@@ -690,7 +690,7 @@
    "ecran": "m4-planification",
    "role": "infirmier",
    "geste": "vue › Imprimer l’état",
-   "octets": 37287,
+   "octets": 37477,
    "pages": 1
   },
   {
@@ -701,7 +701,7 @@
    "ecran": "m4-maternite",
    "role": "infirmier",
    "geste": "vue › Imprimer l’état",
-   "octets": 37341,
+   "octets": 37537,
    "pages": 1
   },
   {
@@ -712,7 +712,7 @@
    "ecran": "m4-accouchements",
    "role": "infirmier",
    "geste": "vue › Imprimer l’état",
-   "octets": 36758,
+   "octets": 36950,
    "pages": 1
   },
   {
@@ -723,7 +723,7 @@
    "ecran": "m4-partogramme",
    "role": "infirmier",
    "geste": "vue › Imprimer",
-   "octets": 38270,
+   "octets": 38286,
    "pages": 1
   },
   {
@@ -734,7 +734,7 @@
    "ecran": "m4-sonu",
    "role": "infirmier",
    "geste": "vue › Imprimer l’état",
-   "octets": 38767,
+   "octets": 38779,
    "pages": 1
   },
   {
@@ -745,7 +745,7 @@
    "ecran": "m4-dossier-bebe",
    "role": "infirmier",
    "geste": "vue › Imprimer l’état",
-   "octets": 37397,
+   "octets": 37585,
    "pages": 1
   },
   {
@@ -756,7 +756,7 @@
    "ecran": "m5-stats",
    "role": "laborantin",
    "geste": "vue › Imprimer l’état",
-   "octets": 37862,
+   "octets": 37871,
    "pages": 1
   },
   {
@@ -767,7 +767,7 @@
    "ecran": "m5-banque-sang",
    "role": "laborantin",
    "geste": "vue › Bon de demande de sang",
-   "octets": 37449,
+   "octets": 37457,
    "pages": 1
   },
   {
@@ -778,7 +778,7 @@
    "ecran": "m5-demandes",
    "role": "laborantin",
    "geste": "vue › Imprimer l’état",
-   "octets": 37302,
+   "octets": 37312,
    "pages": 1
   },
   {
@@ -789,7 +789,7 @@
    "ecran": "m5-reactifs",
    "role": "laborantin",
    "geste": "vue › Bon de demande de réactifs",
-   "octets": 40237,
+   "octets": 40559,
    "pages": 1
   },
   {
@@ -800,7 +800,7 @@
    "ecran": "m5-prelevement",
    "role": "laborantin",
    "geste": "vue › Imprimer le bon d’analyse",
-   "octets": 40474,
+   "octets": 40472,
    "pages": 1
   },
   {
@@ -811,7 +811,7 @@
    "ecran": "m5-donneurs",
    "role": "laborantin",
    "geste": "vue › Imprimer l’état",
-   "octets": 37048,
+   "octets": 37238,
    "pages": 1
   },
   {
@@ -822,7 +822,7 @@
    "ecran": "m5-prelevement",
    "role": "laborantin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 35944,
+   "octets": 36125,
    "pages": 1
   },
   {
@@ -833,7 +833,7 @@
    "ecran": "m5-reactifs-stats",
    "role": "laborantin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36550,
+   "octets": 36555,
    "pages": 1
   },
   {
@@ -844,7 +844,7 @@
    "ecran": "m5-valeurs-reference",
    "role": "laborantin",
    "geste": "vue › Imprimer le référentiel",
-   "octets": 77239,
+   "octets": 77476,
    "pages": 7
   },
   {
@@ -855,7 +855,7 @@
    "ecran": "m5-impression-resultats",
    "role": "laborantin",
    "geste": "vue › Imprimer",
-   "octets": 39762,
+   "octets": 39777,
    "pages": 1
   },
   {
@@ -866,7 +866,7 @@
    "ecran": "m5-reactifs",
    "role": "laborantin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36462,
+   "octets": 36466,
    "pages": 1
   },
   {
@@ -877,7 +877,7 @@
    "ecran": "m5-catalogue",
    "role": "laborantin",
    "geste": "vue › Imprimer le catalogue",
-   "octets": 44014,
+   "octets": 44649,
    "pages": 2
   },
   {
@@ -888,7 +888,7 @@
    "ecran": "m5-valeurs-reference",
    "role": "laborantin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36428,
+   "octets": 36437,
    "pages": 1
   },
   {
@@ -899,7 +899,7 @@
    "ecran": "m6-dispensation",
    "role": "stock",
    "geste": "fabrique : bon-dispensation",
-   "octets": 38146,
+   "octets": 38159,
    "pages": 1
   },
   {
@@ -910,7 +910,7 @@
    "ecran": "m6-transferts",
    "role": "stock",
    "geste": "vue › Imprimer le bon",
-   "octets": 40034,
+   "octets": 40044,
    "pages": 1
   },
   {
@@ -921,7 +921,7 @@
    "ecran": "m6-alertes",
    "role": "stock",
    "geste": "onglet « Besoins validés — achats & logistique » › Imprimer le bon",
-   "octets": 38843,
+   "octets": 38857,
    "pages": 1
   },
   {
@@ -932,7 +932,7 @@
    "ecran": "m6-import-grand-stock",
    "role": "stock",
    "geste": "vue › Éditer le bordereau",
-   "octets": 64292,
+   "octets": 64816,
    "pages": 4
   },
   {
@@ -943,7 +943,7 @@
    "ecran": "m6-pertes",
    "role": "stock",
    "geste": "vue › Éditer le constat",
-   "octets": 48492,
+   "octets": 49003,
    "pages": 2
   },
   {
@@ -954,7 +954,7 @@
    "ecran": "m6-produits",
    "role": "stock",
    "geste": "vue › Imprimer l’état",
-   "octets": 39067,
+   "octets": 39247,
    "pages": 1
   },
   {
@@ -965,7 +965,7 @@
    "ecran": "m6-lots",
    "role": "stock",
    "geste": "vue › Imprimer l’état",
-   "octets": 37348,
+   "octets": 37527,
    "pages": 1
   },
   {
@@ -976,7 +976,7 @@
    "ecran": "m6-point-ventes",
    "role": "stock",
    "geste": "vue › Point détaillé",
-   "octets": 42574,
+   "octets": 42876,
    "pages": 1
   },
   {
@@ -987,7 +987,7 @@
    "ecran": "m6-point-ventes",
    "role": "stock",
    "geste": "vue › Point global",
-   "octets": 41407,
+   "octets": 41720,
    "pages": 1
   },
   {
@@ -998,7 +998,7 @@
    "ecran": "m6-pertes",
    "role": "stock",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36706,
+   "octets": 36702,
    "pages": 1
   },
   {
@@ -1009,7 +1009,7 @@
    "ecran": "m6-transferts",
    "role": "stock",
    "geste": "vue › Imprimer le registre détaillé",
-   "octets": 77453,
+   "octets": 77827,
    "pages": 6
   },
   {
@@ -1020,7 +1020,7 @@
    "ecran": "m6-etiquetage",
    "role": "stock",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36401,
+   "octets": 36587,
    "pages": 1
   },
   {
@@ -1031,7 +1031,7 @@
    "ecran": "m6-point-stock",
    "role": "stock",
    "geste": "vue › Imprimer le point",
-   "octets": 74103,
+   "octets": 74626,
    "pages": 5
   },
   {
@@ -1042,7 +1042,7 @@
    "ecran": "m6-lots",
    "role": "stock",
    "geste": "vue › État des produits périmés",
-   "octets": 48428,
+   "octets": 48935,
    "pages": 2
   },
   {
@@ -1053,7 +1053,7 @@
    "ecran": "m6-stock-detail",
    "role": "stock",
    "geste": "vue › Éditer l’état",
-   "octets": 67382,
+   "octets": 68089,
    "pages": 4
   },
   {
@@ -1064,7 +1064,7 @@
    "ecran": "m6-stock-gros",
    "role": "stock",
    "geste": "vue › Éditer l’état",
-   "octets": 69034,
+   "octets": 69722,
    "pages": 4
   },
   {
@@ -1075,7 +1075,7 @@
    "ecran": "m6-transferts",
    "role": "stock",
    "geste": "onglet « Vue détaillée par article » › Imprimer l’état détaillé",
-   "octets": 70745,
+   "octets": 70919,
    "pages": 5
   },
   {
@@ -1086,7 +1086,7 @@
    "ecran": "m6-inventaire",
    "role": "stock",
    "geste": "vue › Imprimer l’état",
-   "octets": 39282,
+   "octets": 39943,
    "pages": 1
   },
   {
@@ -1097,7 +1097,7 @@
    "ecran": "m6-etiquetage",
    "role": "stock",
    "geste": "vue › Étiquettes",
-   "octets": 33677,
+   "octets": 33870,
    "pages": 1
   },
   {
@@ -1108,7 +1108,7 @@
    "ecran": "m7-commandes",
    "role": "stock",
    "geste": "vue › Imprimer",
-   "octets": 37839,
+   "octets": 37821,
    "pages": 1
   },
   {
@@ -1119,7 +1119,7 @@
    "ecran": "m7-livraisons",
    "role": "stock",
    "geste": "vue › Imprimer",
-   "octets": 39223,
+   "octets": 39230,
    "pages": 1
   },
   {
@@ -1130,18 +1130,7 @@
    "ecran": "m7-livraisons",
    "role": "stock",
    "geste": "fabrique : bon-livraison",
-   "octets": 39152,
-   "pages": 1
-  },
-  {
-   "module": "M7",
-   "dossier": "m07-achats",
-   "fichier": "m07-achats/bons-de-commande.pdf",
-   "document": "Bons de commande",
-   "ecran": "m7-commandes",
-   "role": "stock",
-   "geste": "vue › ligne 2 › Imprimer la sélection",
-   "octets": 36787,
+   "octets": 39163,
    "pages": 1
   },
   {
@@ -1152,7 +1141,7 @@
    "ecran": "m7-livraisons",
    "role": "stock",
    "geste": "vue › ligne 2 › Imprimer la sélection",
-   "octets": 36496,
+   "octets": 36505,
    "pages": 1
   },
   {
@@ -1163,7 +1152,7 @@
    "ecran": "m7-receptions",
    "role": "stock",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36245,
+   "octets": 36432,
    "pages": 1
   },
   {
@@ -1174,7 +1163,7 @@
    "ecran": "m7-factures-fournisseurs",
    "role": "stock",
    "geste": "vue › ligne 2 › Imprimer la sélection",
-   "octets": 37683,
+   "octets": 37690,
    "pages": 1
   },
   {
@@ -1185,7 +1174,7 @@
    "ecran": "m7-fournisseurs",
    "role": "stock",
    "geste": "vue › Imprimer l’état",
-   "octets": 37464,
+   "octets": 37647,
    "pages": 1
   },
   {
@@ -1196,7 +1185,7 @@
    "ecran": "m7-pv-reception-consommables",
    "role": "stock",
    "geste": "vue › Imprimer le PV",
-   "octets": 39588,
+   "octets": 39628,
    "pages": 1
   },
   {
@@ -1207,7 +1196,7 @@
    "ecran": "m7-pv-reception-consommables",
    "role": "stock",
    "geste": "fabrique : pv-consommables",
-   "octets": 39684,
+   "octets": 39725,
    "pages": 1
   },
   {
@@ -1218,7 +1207,7 @@
    "ecran": "m7-pv-reception-reactifs",
    "role": "stock",
    "geste": "fabrique : pv-reactifs",
-   "octets": 39581,
+   "octets": 39625,
    "pages": 1
   },
   {
@@ -1229,7 +1218,7 @@
    "ecran": "m7-pv-reception-consommables",
    "role": "stock",
    "geste": "vue › ligne 2 › Imprimer la sélection",
-   "octets": 37405,
+   "octets": 37413,
    "pages": 1
   },
   {
@@ -1240,7 +1229,7 @@
    "ecran": "m7-ecarts",
    "role": "stock",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36425,
+   "octets": 36431,
    "pages": 1
   },
   {
@@ -1251,7 +1240,7 @@
    "ecran": "m7-ecarts",
    "role": "stock",
    "geste": "vue › Éditer l’état des manquants",
-   "octets": 37810,
+   "octets": 37838,
    "pages": 1
   },
   {
@@ -1262,7 +1251,7 @@
    "ecran": "m8-remboursements",
    "role": "caissier",
    "geste": "fabrique : remboursement-attestation",
-   "octets": 36629,
+   "octets": 37085,
    "pages": 1
   },
   {
@@ -1273,7 +1262,7 @@
    "ecran": "m8-remboursements",
    "role": "caissier",
    "geste": "fabrique : annulation-avis",
-   "octets": 37807,
+   "octets": 38427,
    "pages": 1
   },
   {
@@ -1295,7 +1284,7 @@
    "ecran": "m8-facture-avoir",
    "role": "caissier",
    "geste": "fabrique : facture-avoir",
-   "octets": 38000,
+   "octets": 38445,
    "pages": 1
   },
   {
@@ -1328,7 +1317,7 @@
    "ecran": "m8-proforma",
    "role": "caissier",
    "geste": "fabrique : facture-proforma-reservation",
-   "octets": 42042,
+   "octets": 42238,
    "pages": 1
   },
   {
@@ -1339,7 +1328,7 @@
    "ecran": "m8-factures-tiers",
    "role": "caissier",
    "geste": "fabrique : facture-tiers",
-   "octets": 39448,
+   "octets": 39944,
    "pages": 1
   },
   {
@@ -1350,7 +1339,7 @@
    "ecran": "m8-recettes",
    "role": "caissier",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 35703,
+   "octets": 35878,
    "pages": 1
   },
   {
@@ -1383,7 +1372,7 @@
    "ecran": "m8-recettes",
    "role": "caissier",
    "geste": "vue › Éditer l’état",
-   "octets": 36244,
+   "octets": 36908,
    "pages": 1
   },
   {
@@ -1394,7 +1383,7 @@
    "ecran": "m9-assures",
    "role": "da",
    "geste": "vue › Attestation de prise en charge",
-   "octets": 40018,
+   "octets": 39945,
    "pages": 1
   },
   {
@@ -1405,7 +1394,7 @@
    "ecran": "m9-creances",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 37231,
+   "octets": 37235,
    "pages": 1
   },
   {
@@ -1416,7 +1405,7 @@
    "ecran": "m9-conventions",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la convention",
-   "octets": 36326,
+   "octets": 36521,
    "pages": 1
   },
   {
@@ -1427,7 +1416,7 @@
    "ecran": "m9-facture-mere",
    "role": "da",
    "geste": "vue › Aperçu de la facture mère",
-   "octets": 40706,
+   "octets": 41214,
    "pages": 1
   },
   {
@@ -1438,7 +1427,7 @@
    "ecran": "m9-facture-mere",
    "role": "da",
    "geste": "NSIA › Aperçu de la facture mère",
-   "octets": 40410,
+   "octets": 40918,
    "pages": 1
   },
   {
@@ -1449,7 +1438,7 @@
    "ecran": "m9-prises-en-charge",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 37703,
+   "octets": 37889,
    "pages": 1
   },
   {
@@ -1460,7 +1449,7 @@
    "ecran": "m9-compagnies",
    "role": "da",
    "geste": "vue › Imprimer l’état",
-   "octets": 38369,
+   "octets": 39192,
    "pages": 1
   },
   {
@@ -1471,7 +1460,7 @@
    "ecran": "m9-creances",
    "role": "da",
    "geste": "vue › Éditer l’état des créances",
-   "octets": 39871,
+   "octets": 40363,
    "pages": 1
   },
   {
@@ -1482,7 +1471,7 @@
    "ecran": "mecef-avoirs",
    "role": "da",
    "geste": "vue › Imprimer l’avoir",
-   "octets": 38797,
+   "octets": 39620,
    "pages": 1
   },
   {
@@ -1504,7 +1493,7 @@
    "ecran": "mecef-factures",
    "role": "da",
    "geste": "fabrique : mecef-facture-coordonnees-bancaires",
-   "octets": 47808,
+   "octets": 47998,
    "pages": 1
   },
   {
@@ -1515,7 +1504,7 @@
    "ecran": "mecef-journal",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 35785,
+   "octets": 35975,
    "pages": 1
   },
   {
@@ -1526,7 +1515,7 @@
    "ecran": "mecef-avoirs",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36239,
+   "octets": 36421,
    "pages": 1
   },
   {
@@ -1537,7 +1526,7 @@
    "ecran": "m10-securite-entretien",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36690,
+   "octets": 36871,
    "pages": 1
   },
   {
@@ -1548,7 +1537,7 @@
    "ecran": "m10-badges",
    "role": "da",
    "geste": "onglet « Agents sans badge (30) » › ligne 1 › Imprimer la sélection",
-   "octets": 36085,
+   "octets": 36088,
    "pages": 1
   },
   {
@@ -1570,7 +1559,7 @@
    "ecran": "m10-badges",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36124,
+   "octets": 36136,
    "pages": 1
   },
   {
@@ -1581,7 +1570,7 @@
    "ecran": "m10-badges-impression",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 37453,
+   "octets": 37465,
    "pages": 1
   },
   {
@@ -1592,7 +1581,7 @@
    "ecran": "m10-evaluations",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 38350,
+   "octets": 38359,
    "pages": 1
   },
   {
@@ -1603,7 +1592,7 @@
    "ecran": "m10-contrats",
    "role": "da",
    "geste": "vue › Imprimer l’état",
-   "octets": 39466,
+   "octets": 39841,
    "pages": 1
   },
   {
@@ -1614,7 +1603,7 @@
    "ecran": "m10-fiches-poste",
    "role": "da",
    "geste": "vue › Imprimer la fiche de poste",
-   "octets": 38582,
+   "octets": 38602,
    "pages": 1
   },
   {
@@ -1625,7 +1614,7 @@
    "ecran": "m10-conges",
    "role": "da",
    "geste": "vue › Imprimer l’état",
-   "octets": 36137,
+   "octets": 37038,
    "pages": 1
   },
   {
@@ -1636,7 +1625,7 @@
    "ecran": "m10-evaluations",
    "role": "da",
    "geste": "vue › Imprimer la fiche",
-   "octets": 38622,
+   "octets": 39348,
    "pages": 1
   },
   {
@@ -1647,7 +1636,7 @@
    "ecran": "m10-personnel",
    "role": "da",
    "geste": "vue › Imprimer l’état",
-   "octets": 37611,
+   "octets": 38423,
    "pages": 1
   },
   {
@@ -1658,7 +1647,7 @@
    "ecran": "m10-evenements",
    "role": "da",
    "geste": "vue › Imprimer la liste de collecte",
-   "octets": 46830,
+   "octets": 47333,
    "pages": 2
   },
   {
@@ -1669,7 +1658,7 @@
    "ecran": "m10-evaluations",
    "role": "da",
    "geste": "vue › Imprimer la note",
-   "octets": 42477,
+   "octets": 42491,
    "pages": 1
   },
   {
@@ -1680,7 +1669,7 @@
    "ecran": "m10-primes",
    "role": "da",
    "geste": "vue › Imprimer la note",
-   "octets": 40433,
+   "octets": 40449,
    "pages": 1
   },
   {
@@ -1691,7 +1680,7 @@
    "ecran": "m10-sanctions",
    "role": "da",
    "geste": "vue › Notification de sanction",
-   "octets": 38620,
+   "octets": 38838,
    "pages": 1
   },
   {
@@ -1702,7 +1691,7 @@
    "ecran": "m10-missions",
    "role": "da",
    "geste": "vue › Imprimer l’ordre",
-   "octets": 37801,
+   "octets": 38468,
    "pages": 1
   },
   {
@@ -1724,7 +1713,7 @@
    "ecran": "m10-planning",
    "role": "da",
    "geste": "vue › Imprimer le planning",
-   "octets": 43119,
+   "octets": 43332,
    "pages": 1
   },
   {
@@ -1735,7 +1724,7 @@
    "ecran": "m10-securite-entretien",
    "role": "da",
    "geste": "vue › Imprimer le planning",
-   "octets": 39688,
+   "octets": 39903,
    "pages": 1
   },
   {
@@ -1746,7 +1735,7 @@
    "ecran": "m10-assurance-personnel",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36789,
+   "octets": 36976,
    "pages": 1
   },
   {
@@ -1757,7 +1746,7 @@
    "ecran": "m10-primes",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36482,
+   "octets": 36493,
    "pages": 1
   },
   {
@@ -1768,7 +1757,7 @@
    "ecran": "m10-participations",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36180,
+   "octets": 36358,
    "pages": 1
   },
   {
@@ -1779,7 +1768,7 @@
    "ecran": "m10-sanctions",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36409,
+   "octets": 36598,
    "pages": 1
   },
   {
@@ -1790,7 +1779,7 @@
    "ecran": "m10-planning",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36755,
+   "octets": 36946,
    "pages": 1
   },
   {
@@ -1801,7 +1790,7 @@
    "ecran": "m10-participations",
    "role": "da",
    "geste": "vue › Imprimer le reçu",
-   "octets": 38607,
+   "octets": 38794,
    "pages": 1
   },
   {
@@ -1812,7 +1801,7 @@
    "ecran": "m10-stats-permanences",
    "role": "da",
    "geste": "vue › Imprimer l’état",
-   "octets": 37781,
+   "octets": 38119,
    "pages": 1
   },
   {
@@ -1823,7 +1812,7 @@
    "ecran": "m10-stats-presence",
    "role": "da",
    "geste": "vue › Imprimer l’état",
-   "octets": 39123,
+   "octets": 39499,
    "pages": 1
   },
   {
@@ -1834,7 +1823,7 @@
    "ecran": "m10-assurance-personnel",
    "role": "da",
    "geste": "vue › Imprimer l’état",
-   "octets": 43659,
+   "octets": 44334,
    "pages": 1
   },
   {
@@ -1845,7 +1834,7 @@
    "ecran": "m10-prestataires",
    "role": "da",
    "geste": "vue › Imprimer l’état",
-   "octets": 37405,
+   "octets": 38032,
    "pages": 1
   },
   {
@@ -1856,7 +1845,7 @@
    "ecran": "m10-stats-gardes",
    "role": "da",
    "geste": "vue › Imprimer l’état",
-   "octets": 39981,
+   "octets": 40200,
    "pages": 1
   },
   {
@@ -1867,7 +1856,7 @@
    "ecran": "m10-evenements",
    "role": "da",
    "geste": "vue › Voir les participations › Imprimer l’état",
-   "octets": 45602,
+   "octets": 45806,
    "pages": 2
   },
   {
@@ -1878,7 +1867,7 @@
    "ecran": "m10-primes",
    "role": "da",
    "geste": "vue › Éditer l’état des primes",
-   "octets": 42489,
+   "octets": 42985,
    "pages": 1
   },
   {
@@ -1889,7 +1878,7 @@
    "ecran": "m10-presences",
    "role": "da",
    "geste": "vue › Imprimer l’état",
-   "octets": 39140,
+   "octets": 39344,
    "pages": 1
   },
   {
@@ -1900,7 +1889,7 @@
    "ecran": "m10-evenements",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 35953,
+   "octets": 36139,
    "pages": 1
   },
   {
@@ -1911,7 +1900,7 @@
    "ecran": "m11-calcul",
    "role": "da",
    "geste": "vue › Bulletin de paie",
-   "octets": 41550,
+   "octets": 41879,
    "pages": 1
   },
   {
@@ -1922,7 +1911,7 @@
    "ecran": "m11-avances",
    "role": "da",
    "geste": "vue › Imprimer l’état",
-   "octets": 40261,
+   "octets": 41087,
    "pages": 1
   },
   {
@@ -1933,7 +1922,7 @@
    "ecran": "m11-cotisations",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 37009,
+   "octets": 37020,
    "pages": 1
   },
   {
@@ -1944,7 +1933,7 @@
    "ecran": "m11-calcul",
    "role": "da",
    "geste": "vue › Éditer le journal de paie",
-   "octets": 48963,
+   "octets": 48968,
    "pages": 2
   },
   {
@@ -1955,7 +1944,7 @@
    "ecran": "m11-ortb",
    "role": "da",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36489,
+   "octets": 36500,
    "pages": 1
   },
   {
@@ -1966,7 +1955,7 @@
    "ecran": "m11-cotisations",
    "role": "da",
    "geste": "vue › État ITS",
-   "octets": 46082,
+   "octets": 46531,
    "pages": 2
   },
   {
@@ -1977,7 +1966,7 @@
    "ecran": "m11-cotisations",
    "role": "da",
    "geste": "vue › État CNSS",
-   "octets": 48099,
+   "octets": 48646,
    "pages": 2
   },
   {
@@ -1988,7 +1977,7 @@
    "ecran": "m11-cotisations",
    "role": "da",
    "geste": "vue › État ORTB",
-   "octets": 45408,
+   "octets": 45925,
    "pages": 2
   },
   {
@@ -1999,7 +1988,7 @@
    "ecran": "m11-cotisations",
    "role": "da",
    "geste": "vue › État VPS",
-   "octets": 44898,
+   "octets": 45710,
    "pages": 2
   },
   {
@@ -2010,7 +1999,7 @@
    "ecran": "m12-grand-livre",
    "role": "comptable",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36141,
+   "octets": 36322,
    "pages": 1
   },
   {
@@ -2021,7 +2010,7 @@
    "ecran": "m12-analytique",
    "role": "comptable",
    "geste": "vue › Imprimer la balance analytique",
-   "octets": 38777,
+   "octets": 38788,
    "pages": 1
   },
   {
@@ -2032,7 +2021,7 @@
    "ecran": "m12-balance",
    "role": "comptable",
    "geste": "vue › Imprimer la balance",
-   "octets": 42259,
+   "octets": 42497,
    "pages": 1
   },
   {
@@ -2043,7 +2032,7 @@
    "ecran": "m12-bfr",
    "role": "comptable",
    "geste": "vue › Imprimer l’état du BFR",
-   "octets": 37747,
+   "octets": 38074,
    "pages": 1
   },
   {
@@ -2054,7 +2043,7 @@
    "ecran": "m12-immobilisations",
    "role": "comptable",
    "geste": "onglet « Report au bilan » › Ouvrir les états financiers › Imprimer le bilan",
-   "octets": 34965,
+   "octets": 34993,
    "pages": 2
   },
   {
@@ -2065,7 +2054,7 @@
    "ecran": "m12-ouverture",
    "role": "comptable",
    "geste": "vue › Imprimer le bilan d’ouverture",
-   "octets": 39814,
+   "octets": 40315,
    "pages": 1
   },
   {
@@ -2076,7 +2065,7 @@
    "ecran": "m12-compte-resultat",
    "role": "comptable",
    "geste": "vue › Imprimer le compte de résultat",
-   "octets": 48977,
+   "octets": 49646,
    "pages": 2
   },
   {
@@ -2087,7 +2076,7 @@
    "ecran": "m12-baseline-2025",
    "role": "comptable",
    "geste": "vue › Imprimer le compte de résultat 2025",
-   "octets": 46868,
+   "octets": 47371,
    "pages": 2
   },
   {
@@ -2098,7 +2087,7 @@
    "ecran": "m12-banques",
    "role": "comptable",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36937,
+   "octets": 36950,
    "pages": 1
   },
   {
@@ -2109,7 +2098,7 @@
    "ecran": "m12-cout-activite",
    "role": "comptable",
    "geste": "vue › Imprimer l’analyse",
-   "octets": 38164,
+   "octets": 38486,
    "pages": 1
   },
   {
@@ -2120,7 +2109,7 @@
    "ecran": "m12-cloture",
    "role": "comptable",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36244,
+   "octets": 36255,
    "pages": 1
   },
   {
@@ -2131,7 +2120,7 @@
    "ecran": "m12-etats-financiers",
    "role": "comptable",
    "geste": "vue › Fiche de synthèse",
-   "octets": 36141,
+   "octets": 36172,
    "pages": 2
   },
   {
@@ -2142,7 +2131,7 @@
    "ecran": "m12-immobilisations",
    "role": "comptable",
    "geste": "vue › Imprimer l’état",
-   "octets": 41790,
+   "octets": 42099,
    "pages": 1
   },
   {
@@ -2153,7 +2142,7 @@
    "ecran": "m12-grand-livre",
    "role": "comptable",
    "geste": "vue › Imprimer le grand livre",
-   "octets": 46912,
+   "octets": 47106,
    "pages": 2
   },
   {
@@ -2164,7 +2153,7 @@
    "ecran": "m12-journaux",
    "role": "comptable",
    "geste": "vue › Imprimer",
-   "octets": 46659,
+   "octets": 47194,
    "pages": 2
   },
   {
@@ -2175,7 +2164,7 @@
    "ecran": "m12-journaux",
    "role": "comptable",
    "geste": "vue › ligne 2 › Imprimer la sélection",
-   "octets": 36339,
+   "octets": 36347,
    "pages": 1
   },
   {
@@ -2186,7 +2175,7 @@
    "ecran": "m12-echeances",
    "role": "comptable",
    "geste": "vue › Éditer la quittance",
-   "octets": 39083,
+   "octets": 39749,
    "pages": 1
   },
   {
@@ -2197,7 +2186,7 @@
    "ecran": "m12-cloture",
    "role": "comptable",
    "geste": "onglet « Lettrage des tiers » › ligne 1 › Imprimer la sélection",
-   "octets": 35025,
+   "octets": 35208,
    "pages": 1
   },
   {
@@ -2208,7 +2197,7 @@
    "ecran": "m12-cout-activite",
    "role": "comptable",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36682,
+   "octets": 36694,
    "pages": 1
   },
   {
@@ -2219,7 +2208,7 @@
    "ecran": "m12-seuil-rentabilite",
    "role": "comptable",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36214,
+   "octets": 36232,
    "pages": 1
   },
   {
@@ -2230,7 +2219,7 @@
    "ecran": "m12-depenses",
    "role": "comptable",
    "geste": "vue › Imprimer la pièce",
-   "octets": 38270,
+   "octets": 38775,
    "pages": 1
   },
   {
@@ -2241,7 +2230,7 @@
    "ecran": "m12-plan-comptable",
    "role": "comptable",
    "geste": "vue › Imprimer le plan comptable",
-   "octets": 52385,
+   "octets": 52729,
    "pages": 3
   },
   {
@@ -2252,7 +2241,7 @@
    "ecran": "m12-cloture",
    "role": "comptable",
    "geste": "onglet « Périodes de l’exercice » › ligne 1 › Imprimer la sélection",
-   "octets": 35990,
+   "octets": 36000,
    "pages": 1
   },
   {
@@ -2263,7 +2252,7 @@
    "ecran": "m12-immobilisations",
    "role": "comptable",
    "geste": "onglet « Report au bilan » › Imprimer le report",
-   "octets": 39067,
+   "octets": 39595,
    "pages": 1
   },
   {
@@ -2274,7 +2263,7 @@
    "ecran": "m12-analytique",
    "role": "comptable",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36145,
+   "octets": 36329,
    "pages": 1
   },
   {
@@ -2285,7 +2274,7 @@
    "ecran": "m12-seuil-rentabilite",
    "role": "comptable",
    "geste": "vue › Imprimer l’analyse",
-   "octets": 41216,
+   "octets": 41252,
    "pages": 1
   },
   {
@@ -2296,7 +2285,7 @@
    "ecran": "m12-flux-tresorerie",
    "role": "comptable",
    "geste": "vue › Imprimer le tableau des flux",
-   "octets": 46568,
+   "octets": 47234,
    "pages": 2
   },
   {
@@ -2307,7 +2296,7 @@
    "ecran": "m12-aib",
    "role": "comptable",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36933,
+   "octets": 36942,
    "pages": 1
   },
   {
@@ -2318,7 +2307,7 @@
    "ecran": "m12-banques",
    "role": "comptable",
    "geste": "vue › Imprimer l’état",
-   "octets": 37843,
+   "octets": 38490,
    "pages": 1
   },
   {
@@ -2329,7 +2318,7 @@
    "ecran": "m12-depenses",
    "role": "comptable",
    "geste": "vue › État des dépenses",
-   "octets": 79606,
+   "octets": 80492,
    "pages": 7
   },
   {
@@ -2340,7 +2329,7 @@
    "ecran": "m13-plan-annuel",
    "role": "agentadmin",
    "geste": "vue › Imprimer le bilan",
-   "octets": 40371,
+   "octets": 40383,
    "pages": 1
   },
   {
@@ -2351,7 +2340,7 @@
    "ecran": "m13-reunions",
    "role": "agentadmin",
    "geste": "vue › Imprimer l’état",
-   "octets": 37164,
+   "octets": 37354,
    "pages": 1
   },
   {
@@ -2362,7 +2351,7 @@
    "ecran": "m13-plan-annuel",
    "role": "agentadmin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 37480,
+   "octets": 37484,
    "pages": 1
   },
   {
@@ -2373,7 +2362,7 @@
    "ecran": "m13-courriers",
    "role": "agentadmin",
    "geste": "vue › Imprimer l’état",
-   "octets": 37904,
+   "octets": 38383,
    "pages": 1
   },
   {
@@ -2384,7 +2373,7 @@
    "ecran": "m13-ambulance",
    "role": "agentadmin",
    "geste": "vue › Imprimer l’état",
-   "octets": 37859,
+   "octets": 38376,
    "pages": 1
   },
   {
@@ -2395,7 +2384,7 @@
    "ecran": "m13-maintenance",
    "role": "agentadmin",
    "geste": "vue › Imprimer l’état",
-   "octets": 38120,
+   "octets": 38338,
    "pages": 1
   },
   {
@@ -2406,7 +2395,7 @@
    "ecran": "adm-enquetes",
    "role": "agentadmin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 35373,
+   "octets": 35555,
    "pages": 1
   },
   {
@@ -2417,7 +2406,7 @@
    "ecran": "m13-plan-annuel",
    "role": "agentadmin",
    "geste": "vue › Imprimer le plan",
-   "octets": 40238,
+   "octets": 40414,
    "pages": 1
   },
   {
@@ -2428,7 +2417,7 @@
    "ecran": "m13-courriers",
    "role": "agentadmin",
    "geste": "vue › Imprimer le registre",
-   "octets": 45296,
+   "octets": 45797,
    "pages": 2
   },
   {
@@ -2439,7 +2428,7 @@
    "ecran": "m13-evenements",
    "role": "agentadmin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 37329,
+   "octets": 37519,
    "pages": 1
   },
   {
@@ -2450,7 +2439,7 @@
    "ecran": "m14-utilisateurs",
    "role": "admin",
    "geste": "vue › Imprimer l’état",
-   "octets": 40134,
+   "octets": 39722,
    "pages": 1
   },
   {
@@ -2461,7 +2450,7 @@
    "ecran": "m14-sauvegardes",
    "role": "admin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36471,
+   "octets": 36478,
    "pages": 1
   },
   {
@@ -2472,7 +2461,7 @@
    "ecran": "m14-sauvegardes",
    "role": "admin",
    "geste": "vue › Exporter le journal des sauvegardes",
-   "octets": 43361,
+   "octets": 43849,
    "pages": 2
   },
   {
@@ -2483,7 +2472,7 @@
    "ecran": "m14-audit",
    "role": "admin",
    "geste": "vue › Imprimer le journal",
-   "octets": 53750,
+   "octets": 53942,
    "pages": 3
   },
   {
@@ -2494,7 +2483,7 @@
    "ecran": "m14-roles",
    "role": "admin",
    "geste": "vue › Imprimer la matrice",
-   "octets": 46903,
+   "octets": 46514,
    "pages": 2
   },
   {
@@ -2505,7 +2494,7 @@
    "ecran": "m14-securite-utilisateurs",
    "role": "admin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36551,
+   "octets": 36675,
    "pages": 1
   },
   {
@@ -2516,7 +2505,7 @@
    "ecran": "m14-sessions",
    "role": "admin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36219,
+   "octets": 36405,
    "pages": 1
   },
   {
@@ -2527,7 +2516,7 @@
    "ecran": "ged-archives",
    "role": "agentadmin",
    "geste": "vue › Éditer le bordereau d’archivage",
-   "octets": 56002,
+   "octets": 56040,
    "pages": 3
   },
   {
@@ -2538,7 +2527,7 @@
    "ecran": "ged-archives",
    "role": "agentadmin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36993,
+   "octets": 37179,
    "pages": 1
   },
   {
@@ -2549,7 +2538,7 @@
    "ecran": "ged-workflow",
    "role": "agentadmin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 37367,
+   "octets": 37553,
    "pages": 1
   },
   {
@@ -2560,18 +2549,7 @@
    "ecran": "ged-bibliotheque",
    "role": "agentadmin",
    "geste": "vue › Imprimer la fiche",
-   "octets": 37380,
-   "pages": 1
-  },
-  {
-   "module": "RAP",
-   "dossier": "rap-etats",
-   "fichier": "rap-etats/journal-des-editions.pdf",
-   "document": "Journal des éditions",
-   "ecran": "rapports-historique",
-   "role": "da",
-   "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 37058,
+   "octets": 37860,
    "pages": 1
   },
   {
@@ -2582,7 +2560,7 @@
    "ecran": "rapports-direction",
    "role": "da",
    "geste": "vue › Éditer l’état",
-   "octets": 38904,
+   "octets": 39098,
    "pages": 1
   },
   {
@@ -2593,7 +2571,7 @@
    "ecran": "rapports-generateur",
    "role": "da",
    "geste": "vue › Prévisualiser et imprimer",
-   "octets": 39043,
+   "octets": 39802,
    "pages": 1
   },
   {
@@ -2604,7 +2582,7 @@
    "ecran": "m5-stats-examens",
    "role": "direction",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 34722,
+   "octets": 34911,
    "pages": 1
   },
   {
@@ -2615,7 +2593,7 @@
    "ecran": "dash-direction",
    "role": "direction",
    "geste": "vue › Éditer le rapport de direction",
-   "octets": 37867,
+   "octets": 38615,
    "pages": 1
   },
   {
@@ -2626,7 +2604,7 @@
    "ecran": "m3-stats-hospitalisations",
    "role": "direction",
    "geste": "vue › Éditer l’état",
-   "octets": 41182,
+   "octets": 41687,
    "pages": 1
   },
   {
@@ -2637,7 +2615,7 @@
    "ecran": "m12-tableau-decisionnel",
    "role": "direction",
    "geste": "vue › Imprimer la grille",
-   "octets": 39696,
+   "octets": 40283,
    "pages": 1
   },
   {
@@ -2648,7 +2626,7 @@
    "ecran": "dash-patient",
    "role": "medecin",
    "geste": "vue › Remettre la fiche",
-   "octets": 36250,
+   "octets": 36440,
    "pages": 1
   },
   {
@@ -2659,7 +2637,7 @@
    "ecran": "cfg-branding",
    "role": "admin",
    "geste": "vue › Prévisualiser un état",
-   "octets": 37321,
+   "octets": 38334,
    "pages": 1
   },
   {
@@ -2670,7 +2648,7 @@
    "ecran": "cfg-centres-couts",
    "role": "admin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 35775,
+   "octets": 35969,
    "pages": 1
   },
   {
@@ -2681,7 +2659,7 @@
    "ecran": "cfg-tarifs",
    "role": "admin",
    "geste": "vue › Imprimer la grille",
-   "octets": 66119,
+   "octets": 66809,
    "pages": 5
   },
   {
@@ -2692,7 +2670,7 @@
    "ecran": "cfg-regles",
    "role": "admin",
    "geste": "vue › Imprimer la matrice",
-   "octets": 45621,
+   "octets": 45662,
    "pages": 1
   },
   {
@@ -2703,7 +2681,7 @@
    "ecran": "cfg-regles",
    "role": "admin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 37332,
+   "octets": 37518,
    "pages": 1
   },
   {
@@ -2714,7 +2692,7 @@
    "ecran": "cfg-natures-facture",
    "role": "admin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 36221,
+   "octets": 36403,
    "pages": 1
   },
   {
@@ -2725,7 +2703,7 @@
    "ecran": "cfg-organisation",
    "role": "admin",
    "geste": "onglet Postes (organigramme) › Imprimer l’organigramme",
-   "octets": 38946,
+   "octets": 39119,
    "pages": 1
   },
   {
@@ -2736,7 +2714,7 @@
    "ecran": "cfg-organisation",
    "role": "admin",
    "geste": "vue › Imprimer la répartition",
-   "octets": 40453,
+   "octets": 41134,
    "pages": 1
   },
   {
@@ -2747,7 +2725,7 @@
    "ecran": "cfg-tarifs",
    "role": "admin",
    "geste": "vue › ligne 1 › Imprimer la sélection",
-   "octets": 37850,
+   "octets": 38025,
    "pages": 1
   },
   {
@@ -2758,7 +2736,7 @@
    "ecran": "m2-registre-appels",
    "role": "medecin",
    "geste": "vue › ligne 2 › Imprimer la sélection",
-   "octets": 36991,
+   "octets": 37178,
    "pages": 1
   }
  ],

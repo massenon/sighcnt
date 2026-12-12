@@ -11,7 +11,7 @@ gabarit d’impression (`apps/poste/lib/impression`).
 > Aucun de ces documents n’a de valeur : une mention diagonale **« SPÉCIMEN · DONNÉES FICTIVES »** est apposée sur chaque page **après coup** (`tool/specimens/tamponner.py`), le gabarit d’impression du
 > logiciel n’est pas modifié pour cela, et les vraies pièces n’ont pas cette mention.
 
-**241 spécimens** en 22 rubriques, 316 pages, 9.8 Mo (le plus lourd : m04-maternite/dossier-obstetrical.pdf, 86 Ko).
+**239 spécimens** en 22 rubriques, 314 pages, 9.8 Mo (le plus lourd : m04-maternite/dossier-obstetrical.pdf, 86 Ko).
 
 ## Ce que montrent les spécimens
 
@@ -149,7 +149,6 @@ listés en bas d’`INDEX.md`.
 - [Bon de commande](m07-achats/bon-de-commande.pdf) (1 p.)
 - [Bon de livraison](m07-achats/bon-de-livraison.pdf) (1 p.)
 - [Bon de livraison, lot et péremption par ligne](m07-achats/bon-de-livraison-lot-et-peremption-par-ligne.pdf) (1 p.)
-- [Bons de commande](m07-achats/bons-de-commande.pdf) (1 p.)
 - [Bons de livraison](m07-achats/bons-de-livraison.pdf) (1 p.)
 - [Commandes en attente de réception](m07-achats/commandes-en-attente-de-reception.pdf) (1 p.)
 - [Factures fournisseurs](m07-achats/factures-fournisseurs.pdf) (1 p.)
@@ -309,7 +308,6 @@ listés en bas d’`INDEX.md`.
 
 ### RAP : Rapports & Impression
 
-- [Journal des éditions](rap-etats/journal-des-editions.pdf) (1 p.)
 - [Point mensuel : par client](rap-etats/point-mensuel-par-client.pdf) (1 p.)
 - [Rapport d’activité](rap-etats/rapport-d-activite.pdf) (1 p.)
 
